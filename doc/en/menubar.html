@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta content="text/html; charset=UTF-8" http-equiv="content-type">
+    <title>The Menubar</title>
+    <meta content="Hanöfner Harald" name="author">
+    <meta content="BlueGriffon wysiwyg editor" name="generator">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <link href="../design.css" type="text/css" rel="stylesheet">
+    <script language="javascript" type="text/javascript" src="../helper.js">
+</script> </head>
+  <body onload="javascript:GenTableOfContents();">
+    <h1>The Menubar<br>
+    </h1>
+    <div id="globtoc"> <a class="signlink" title="Parent" href="index_elements.html">◄&nbsp;</a>
+      <a class="signlink" title="Table of contents" href="javascript:ToogleContent('toc')">&nbsp;Contents▼</a>
+    </div>
+    <div id="toc"> </div>
+    <p>The Menubar offers a fast and clearly arranged access to many important
+      functions of the TMOrganizer.</p>
+    <hr>
+    <h2>File<br>
+    </h2>
+    <h3>New<br>
+    </h3>
+    <p>Opens a new project. An already opened project will be closed during this
+      process - including a user query for potential changes. </p>
+    <h3>Open<br>
+    </h3>
+    <p>Opens an already existing project from a data storage device with a
+      file-open-dialog.</p>
+    <h3>Close<br>
+    </h3>
+    <p>Closes the current project and asks to save changes - if there are any.</p>
+    <h3>Save<br>
+    </h3>
+    <p>Saves the opened project and its changes to its current data storage
+      device path. The file extension (.tmo) is added automatically.</p>
+    <h3>Save as<br>
+    </h3>
+    <p>Allows to save the opened project on a specific data storage device path.
+      It shows a file-save-dialog, and you can give it a new name and path. The
+      file extension (.tmo) is added automatically. </p>
+    <h3><a id="printing" name="printing"></a>Print<br>
+    </h3>
+    <p>Prints the selected objects. For the representation <a href="printing.html">Print
+       templates</a> are used, which you can choose in the opening Print dialog.</p>
+    <table>
+      <tbody>
+        <tr>
+          <td><span style="color: #006600;">Print</span></td>
+          <td>Opens the Print dialog for selecting a print template. Here you
+            can select the print template and it is possible to define a
+            specific output path (right mouse click on the template). With the
+            filter line you can determine, whether whole meetings or only single
+            nodes (in accordance with the selection) to be printed with the
+            chosen Print template. It is also supported to narrow down the
+            printed assignment types. After it the printing starts.</td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">Print range</span> </td>
+          <td>Allows to limit the print range by selecting a start and end date.
+            If you haven't selected any object yet, this option will
+            automatically be executed. Afterwards the same happens as in option
+            1.<br>
+          </td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">Save as XML file<br>
+            </span></td>
+          <td>Saves the selected data directly into a XML-file. The Print dialog
+            isn't opened.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p> </p>
+    <h3>Project info</h3>
+    <p>Shows a detailed summary about the current project and its contents.</p>
+    <h3><a id="attributes" name="attributes"></a>Project properties<br>
+    </h3>
+    <p>Opens the Project properties. Here you can view and edit the global
+      project information. The data or information is stored together with the
+      current opened project.</p>
+    <h4>General</h4>
+    <p>Set general information about the current TMO-Project.</p>
+    <h4>Categories</h4>
+    <p>This tab contains the student groups, assignment types and assistant types (for a
+      brief description see below). Some defaults exist already; identifiable by
+      the defaults-marker. You can't remove or edit them, but you have the
+      possibility to create your own. When you edit or remove some of its
+      self-created groups or types all corresponding data is updated as
+      well.</p>
+    By removing the check mark you can switch off a group or type if you don't
+    want to use it currently. The group or type will be hidden in all
+    corresponding dialogs and windows. Of course you can switch it on at any time.<br>
+    <h5>Student groups</h5>
+    <p>Defines the groups you can allocate to a student in the&nbsp;<a href="members.html">Student
+        manager</a>. This will make the allocation process later on easier,
+      because you can filter groups in the student list of the <a href="mainview.html">Main
+        view</a>.</p>
+    <h5>Assignment types</h5>
+    <p>Defines the types you can set when allocating assignments. It makes it
+      possible to categorize the assignments. It is convenient for many
+      operations later in the process, e.g. filtering within the Student list of
+      the <a href="mainview.html">Main view</a> or when printing. </p>
+    <h5>Assistant types</h5>
+    <p>Defines the types you can set for an assistant. It is also possible to filter
+      for it in the Student list of the <a href="mainview.html">Hauptansicht</a>.</p>
+    
+    <h4>Studies</h4>
+    <p>Here you can record the titles/themes of the single studies in dependency
+    to its source. Define one study per line. These will be used later in the
+    program or at printing. If you let all empty it will be operated just with the
+    numbers of the studies.</p>
+    <p><u>Tip:</u> Copy/Paste the studies from the browser to the TMOrganizer. Go
+    to the appropriate publication in the Watchtower-Online-Library and open its
+    contents. Mark all lines which including studies and copy them. Back in the
+    TMOrganizer, paste all. Afterwards click on the button 'Tidy up and trim
+    pasted studies' and everything unnecessary is eliminated.</p>  
+    <h4>Notes</h4>
+    <p>Additionally notes for the current TMO-Project. Set the check mark in the
+      option below the text field if you want to see your notes when opening
+      this project.</p>
+    <h3>Exit<br>
+    </h3>
+    <p>Exits and closes the program completely. If you have any unsaved changes
+      you will be asked to save before closing.</p>
+    <h2><a id="meetings" name="meetings"></a>Meetings</h2>
+    <h3>Models</h3>
+    <p>Opens the Meeting manager, with it you can manage already saved meeting
+      templates of the <a href="mainview.html#meeting_tree">Metting Tree</a>.
+      If you delete or rename a template, the meeting type and all corresponding
+      assignments are updated as well.</p>
+    <p>To modify an existing meeting template the following steps are necessary:</p>
+    <ol class="narrowlist">
+      <li>Add the model to the meeting tree</li>
+      <li>Change the model there</li>
+      <li>Save the model back to the model manager</li>
+      <li>Remove the model from the meeting tree</li>
+    </ol>
+    <p> </p>
+    <h3>Add new meetings</h3>
+    <p>Facilitates the adding of new meetings based on meeting templates. It
+      opens the Meeting generator where you can define exactly (with the
+      criteria 'Start', 'Pattern' and 'End'), when and how often the new
+      meetings should be added to the <a href="mainview.html#meeting_tree">Meeting
+        tree</a>.</p>
+    <p>Meeting templates do offer a fast and efficient possibility to create
+      new, user-defined meetings.</p>  
+    <h3>Blocker</h3>
+    <p>Opens the <a href="blockers.html">Manager for blockers</a>.</p>
+    <p> </p>
+    <h3>Import LM-Meetings from .epub</h3>
+    <p>Enables the import of Live-And-Ministry-Meetings from epub-files at <a target="_blank"
+
+        href="http://www.jw.org">jw.org</a>. The epub-files are analyzed with
+      the TMOrganizer meeting parser. It will extract and transform all relevant
+      information like date, title, theme, source, ... and import it into the
+      current TMO-Project. </p>
+    <h4>Auto detect language</h4>
+    <p>Tries to detect the language from the epub-files itself. If a parser
+      exists for the detected language the meetings are imported into the
+      current TMO-Project.</p>
+    <h4>Languages</h4>
+    <p>All available and implemented parser languages will be listed in a
+      submenu. If you encounter a problem with the auto-detect option above, you
+      can also try to restart the import of an epub-file with the pre-specified
+      language import from this menu.</p>
+    <p>Would you like to import an epub-file and its language, isn't currently
+      supported in the TMOrganizer, please feel free to contact me, the author.
+      I will do my best to add an appropriate parser and implement your desired
+      language.</p>
+    <h4>Import process</h4>
+    <p>After the language selection, a file-open-dialog is shown. Select the
+      desired epub-files. Afterwards you will see the Meeting Import dialog.
+      Here you have to check - and potentially adapt - the following important
+      options: Week day, time, assignment length and the length for song/prayer.
+      After finishing the import the meetings appear in the Meeting tree of the
+      <a href="mainview.html">Main view</a>.</p>
+    <p>Please be aware of the import status before you start importing:</p>
+    <table>
+      <tbody>
+        <tr>
+          <td><span style="color: #006600;">New</span></td>
+          <td>The meeting is new and doesn't exist in the current project</td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">Existing</span> </td>
+          <td>The meeting exists already. When importing, then title, scheme and
+            length are updated.</td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">Existing, unequal<br>
+            </span></td>
+          <td>The meeting exists already, but has a different node structure. In
+            this case the import isn't permitted.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>If you encounter any problems at importing, feel free to send me, the
+      author, an email that explains the problem. Please describe the error and
+      the causal chain (e.g. the chosen language, the epub-file, etc.) as best
+      as you can. That will help me to eliminate the error. </p>
+    <p> </p>
+    <h2> </h2>
+    <h2>Assignments<br>
+    </h2>
+    <h3>Manage<br>
+    </h3>
+    <p>Opens the <a href="assignments.html">Assignment manager</a>.</p>
+    <p> </p>
+    <h2>Students<br>
+    </h2>
+    <h3>Manage</h3>
+    <h3> </h3>
+    <p>Opens the <a href="members.html">Student manager</a>. </p>
+    <h3>Absences<br>
+    </h3>
+    <p>Opens the <a href="absences.html">Absences manager</a>.</p>
+    <p> </p>
+    <h3>Import from other project<br>
+    </h3>
+    <p>Shows a file-open-dialog for selecting another project. The students from
+      this project will be imported. During the import a user query is shown,
+      whether the process should be started or not. Existing students are
+      overwritten after an affirmation.</p>
+    <h2>View<br>
+    </h2>
+    <h3>Layout 1-7<br>
+    </h3>
+    <p>Switch between different layouts for the <a href="mainview.html">Main
+        view</a>. The Meeting tree, the Student list and the Assignments/Details
+      will be arranged accordingly to each other.</p>
+    <h3>Layout free configurable</h3>
+    <p>Allows to make the layout free configurable. You can move the single
+      views/panels by clicking left mouse key on the caption.</p>
+    <h3>Show details</h3>
+    <p>Shows an additional window in the <a href="mainview.html">Main view</a>,
+      containing details to the current selection from one of the current active
+      views. For instance, if you select an object within the Meeting tree, the
+      details to exactly this selection will be shown. The same will happen for
+      a selection in one of the other views of the Main view.</p>
+    <h3>Show grid style</h3>
+    <p>Shows the Meeting tree and all other list controls with grid styling
+      (horizontal and vertical lines between rows and columns).</p>
+    <h3>Show zebra style</h3>
+    <p>Shows the rows within the Meeting tree and all other list controls in a
+      zebra like styling. That is an alternating color between white and lite
+      grey. The advantage can be a better visualization.</p>
+    <p> </p>
+    <h2>Extras</h2>
+    <h3>Settings</h3>
+    <h3> </h3>
+    <p>Opens the TMOrganizer <a href="configuration.html">settings</a>. </p>
+    <h2>Info<br>
+    </h2>
+    <h3>Help<br>
+    </h3>
+    <p>Opens the user manual.</p>
+    <h3>Changelog<br>
+    </h3>
+    <p>Shows the complete changelog of TMOrganizer.</p>    
+    <h3><a id="userdir" name="userdir"></a>User directory</h3>
+    <p>Opens the user directory of the TMOrganizer in the file manager of the
+      operating system. Into this directory the user-specific files are saved,
+      e.g. the <a href="configuration.html">Settings</a> and self-made <a href="printing.html">Print
+        templates</a>.</p>
+    <h3>Homepage<br>
+    </h3>
+    <p>Opens the Homepage of the TMOrganizer in the current browser of the
+      operating system.</p>
+    <h3>Check for updates<br>
+    </h3>
+    <p>Check for updates of the TMOrganizer. New updates will be shown. The newest
+      version can be downloaded and installed from the <a target="_blank" href="http://www.tmorganizer.4hy.de/en">Homepage</a>.
+      It is recommended to work always with the newest version.</p>    
+    <h3>Jw.org<br>
+    </h3>    
+    <p>Opens the website <a target="_blank" href="http://www.jw.org">jw.org</a> in
+      the current browser of the operating system.</p>
+    <h3>About TMOrganizer<br>
+    </h3>
+    <p>Shows the current version number, the author, the license and some other
+      important information about the TMOrganizer.</p>
+    <footer>
+      <table>
+        <tbody>
+          <tr>
+            <td>TMOrganizer - Help </td>
+            <td>Copyright © 2016-2019 Harald Hanöfner - All rights reserved </td>
+          </tr>
+        </tbody>
+      </table>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+# Definition rules for additional files within this package
+
+# Info files
+include *.txt *.md
+
+# Data files
+recursive-include tmorganizer/config *.*
+recursive-include tmorganizer/doc *.*
+recursive-include tmorganizer/locale *.mo
+recursive-include tmorganizer/resources *.*
+recursive-include tmorganizer/templates *.*
+
+# Excludes
+prune tests

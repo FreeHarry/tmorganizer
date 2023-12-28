@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <!--
+  This html script is definied in very limited HTML, because of using in the
+  object wx.html.HtmlWindow. It doesn't have CSS support. You can only use a
+  few simple CSS styles: "text-align", "width", "vertical-align" and
+  "background" with all elements and for SPAN elements the "color", "font-size"
+  and "font-weight" are additionally recognized.
+  -->
+  <head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type">
+    <meta content="Hanöfner Harald" name="author">
+    <title>
+      Template for the Student details in the Student manager
+    </title>
+  </head>
+  <body>
+    <p>
+      <span style="font-weight:bold"><font color="#005500" size=+2>$s_name</font></span>
+    </p>
+    <p>
+      <span style="font-weight:bold">Allocation priority:</span>
+      $s_aprio
+      <br>
+      <span style="font-weight:bold">Mode:</span>
+      $s_mode_str
+      <br>
+      <span style="font-weight:bold">E-Mail:</span>
+      $s_mailto
+      <br>
+      <span style="font-weight:bold">Phone no:</span>
+      $s_phone_no
+    </p>
+    <hr>
+    <span style="font-weight:bold">Group</span>
+    <br>
+    $s_groups_str
+    <hr>
+    <span style="font-weight:bold">Absences</span>
+    <br>
+    $s_absences
+    <hr>
+    <span style="font-weight:bold">Allocation note</span>
+    <br>
+    <font color="#FF0000">$s_amsg</font>
+    <hr>
+    <span style="font-weight:bold">Comment</span>
+    <br>
+    <font color="#0000FF">$s_comment</font>
+  </body>
+</html>

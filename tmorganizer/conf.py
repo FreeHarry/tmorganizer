@@ -1,0 +1,370 @@
+#=============================================================================#
+# Author:     Hanöfner Harald (C) Copyright 2016-2019
+# License:    MIT License
+#=============================================================================#
+
+"""
+Stores global environment options, settings, variables and constants.
+"""
+
+import os
+import re
+import datetime
+import calendar
+
+import wx
+import wx.dataview
+import wx.html
+import wx.lib.scrolledpanel as scrollPanel
+from wx.lib.embeddedimage import PyEmbeddedImage
+
+import aclib.ui.dim
+
+from tmorganizer import PKG_INFO, i18n
+from tmorganizer.utils import basic
+
+#=============================================================================#
+
+# Default paths
+APPDIR = os.path.dirname(PKG_INFO["initfile"])
+CONFIGDIR = os.path.join(APPDIR, "config")
+CONFIGDIR_USER = basic.get_user_config_dir()
+CONFIGFILE = os.path.join(CONFIGDIR_USER, "options.cfg")
+TEMPLDIR = os.path.join(APPDIR, "templates")
+TEMPLDIR_USER = os.path.join(CONFIGDIR_USER, "templates")
+
+EMAIL_LOGFILE = os.path.join(CONFIGDIR_USER, "email-notification.log")
+LICENSEFILE = os.path.join(PKG_INFO["basepath"], "LICENSE.txt")
+CHANGELOGFILE = os.path.join(PKG_INFO["basepath"], "CHANGELOG.md")
+APPICON = os.path.join(APPDIR, "resources", "app.ico")
+UPDICON = os.path.join(APPDIR, "resources", "update.ico")
+
+# Build user config and template directories
+for path in [CONFIGDIR_USER, TEMPLDIR_USER]:
+    if not os.path.exists(path):
+        os.makedirs(path)
+
+# Language, locale and translation settings
+LOCALEDIR = os.path.join(APPDIR, "locale")
+LANGFILE = os.path.join(CONFIGDIR_USER, "language")
+transl = i18n.Translation(LANGFILE, LOCALEDIR, PKG_INFO["name"])
+transl.init_translation()
+
+#=============================================================================#
+
+# Load message schemes (in current initialized language if possible)
+NOTIFY_MSG_HTML = i18n.get_msg_scheme(r"notification.html")
+NOTIFY_ICS_DESC = i18n.get_msg_scheme(r"notification_ics_desc.txt")
+DETAILS_N_TEMPLATE = i18n.get_msg_scheme(r"details_node.html")
+DETAILS_N_TEMPLATE_WITH_BLOCKER = i18n.get_msg_scheme(
+    r"details_node_with_blocker.html")
+DETAILS_S_TEMPLATE = i18n.get_msg_scheme(r"details_student.html")
+DETAILS_S_TEMPLATE_2 = i18n.get_msg_scheme(r"details_student2.html")
+PROJECT_INFO_TEMPLATE = i18n.get_msg_scheme(r"project_info.html")
+MMANANGER_INFO_TEMPLATE = i18n.get_msg_scheme(r"mmananger_info.html")
+MULTI_ALLOCATE_INFO_TEMPLATE = i18n.get_msg_scheme(r"multi_allocate_info.html")
+ABOUT_INFO_TEMPLATE = i18n.get_msg_scheme(r"about_info.html")
+UPDATE_INFO_TEMPLATE = i18n.get_msg_scheme(r"update_info.html")
+
+# Default options
+OPT_DEFAULT = dict([
+    # Global app
+    ("version", None),
+    ("user", None),
+    ("appId", None),
+    ("dimensions", {}),
+    ("perspective", [3, ""]),
+    ("lastUpdCheck", 0),
+    ("newUpdAvailable", False),
+    ("lastDir", "data"),
+    ("lastFile", None),
+
+    # Global view
+    ("view/showGrid", True),
+    ("view/showZebra", True),
+    ("view/showDetails", True),
+
+    # Properties
+    ("props/showNotesAtOpen", True),
+    ("props/activeStudySrc", "th"),
+
+    # General
+    ("general/autoUpdCheck", True),
+    ("general/go2curWeekAtOpen", False),
+    ("general/openLastFile", True),
+    ("general/advScroll", False),
+    ("general/cloudCheck", False),
+    ("general/cloudDirs", "*Dropbox*|*Google Drive*|*OneDrive*"),
+
+    # Display
+    ("display/hideMtgTitle", False),
+    ("display/show_exact_time", True),
+    ("display/detailsAtDnd", True),
+    ("display/askAtSwap", False),
+    ("display/popupAtDnd", True),
+    ("display/foldBlckMtg", False),
+    ("display/foldExpiredMtg", [False, 0]),
+    ("display/scopeExtn", 90),
+
+    # Printing
+    ("print/language", "en"),
+    ("print/userTempDir", os.path.join(".", "templates")),
+    ("print/convCmd", os.path.join(".", "xml2pdf.cmd")),
+    ("print/ignColors", False),
+    ("print/openSaveDlg", False),
+    ("print/showStatus", True),
+    ("print/autoCloseStatus", True),
+    ("print/lastAtypes", []),
+    ("print/lastSelAtypes", 0),
+    ("print/lastSelPrio", 0),
+    ("print/lastSelPrio2Template", {}),
+    ("print/outputPaths", {}),  # {lowercase templ_path: pdf path, ..}
+
+    # Allocation warnings
+    ("warning/stdntInPeriod", True),
+    ("warning/assistInPeriod", True),
+    ("warning/familyNameToStdnt", True),
+    ("warning/familyNameToAssist", True),
+    ("warning/stdntAllocMsg", True),
+    ("warning/assistAllocMsg", True),
+    ("warning/absences", True),
+    ("warning/ignAssigned", False),
+    ("warning/ignAllocMsgForNew", False),
+    ("warning/atNodeDlg", False),
+    ("warning/period", 60),  # period in days
+
+    # Mailing
+    ("email/userName", ""),
+    ("email/address", ""),
+    ("email/smtpHost", ""),
+    ("email/smtpPort", 465),
+    ("email/pwdFile", ""),
+    ("email/period", 8),
+    ("email/signalize", False),
+    ("email/attachIcs", True),
+    ("email/notifySubj", {}),
+    ("email/notifyMsg", {}),
+    ("email/mailToCc", False),
+
+    # Backup
+    ("backup/dirs", [os.path.join(".", "backup")]),
+    ("backup/maxnum", 20),
+    ("backup/atClosing", 20),
+
+    # Schedule tree
+    ("tree/searchOpt", {
+        "mode": 0,  # see conf.MW_SEARCH_MODES
+        "matchcase": False,
+        "inverse": False,
+    }),
+
+    # Node list
+    ("nlist/searchOpt", {
+        "mode": 0,  # see nodemanager.FILTER_MODES
+        "re": False,
+        "matchcase": False,
+        "inverse": False,
+        "showempty": True,
+    }),
+
+    # Allocation list
+    ("alist/sgroupsSel", {}),  # (values: 0=ignore, 1=include, 2=exclude)
+    ("alist/atypesSel", {}),   # (values: 0=ignore, 1=include, 2=exclude)
+    ("alist/asstypesSel", {}),   # (values: 0=ignore, 1=include, 2=exclude)
+    ("alist/sgroupsLogicOp", 0),  # (values: 0=or, 1=and)
+    ("alist/gender", 0),  # (values: 0=all, 1=males, 2=females)
+    ("alist/studentMode", 0),  # (values: 0=actives, 1=passives)
+
+    # Allocation dialog
+    ("adlg/warnMode", 2),  # (values: 0=None, 1=passive, 2=active)
+
+    # Student list
+    ("slist/showAllStudents", True),
+
+    # Blocker manager
+    ("blist/showExpired", True),
+])
+
+#=============================================================================#
+
+# Set current options
+opt = basic.load_options(CONFIGFILE, OPT_DEFAULT, PKG_INFO["version"])
+opt["dimensions"] = aclib.ui.dim.Dimension(opt["dimensions"])  # initialize it
+
+# Active project; will be set later after a projectfile is loaded
+p = None
+
+
+def set_activ_project(project):
+    global p
+    p = project
+
+#=============================================================================#
+
+# Web access paths
+WEB_URL = "http://www.tmorganizer.4hy.de"
+WEB_VERSION_CHECK_URL = "http://www.tmorganizer.4hy.de/builds/latestversion"
+
+# Wxpython specific
+MAX_COL_WIDTH = 500
+EXT_SCROLLING_WINS = (wx.ListCtrl, wx.CheckListBox, wx.dataview.DataViewCtrl,
+                      wx.html.HtmlWindow, scrollPanel.ScrolledPanel)
+
+# Wildcard settings for file choosers
+WILDCARDS = (
+    _("All files") + " (*)|*",
+    _("{app} file").format(app=PKG_INFO["title"]) + " (*.tmo)|*.tmo",
+    _("Text file") + " (*.txt)|*.txt",
+    _("vCard file") + " (*.vcf)|*.vcf",
+    _("Epub file") + " (*.epub)|*.epub",
+    _("Pdf file") + " (*.pdf)|*.pdf",
+    _("Html file") + " (*.htm;*.html)|*.htm;*.html",
+)
+
+# Standard print templates (file names and gui names)
+STD_TEMPLATES = [  # related to the path => TEMPLDIR
+    (r"uni-tree-a4.xsl", _("UNI Tree A4")),
+    (r"uni-list-a4.xsl", _("UNI List A4")),
+    (r"lmm-assignment-a6.xsl", _("LMM Assignment sheet A6")),
+    (r"lmm-assignment-extended-a6.xsl", _("LMM Assignment sheet A6 (extended)")),
+    (r"lmm-agenda-a4.xsl", _("LMM Agenda A4")),
+    (r"lmm-program-a4.xsl", _("LMM Program A4")),
+]
+
+# Search modes in the main window search engine
+MW_SEARCH_MODES = {
+    0: _("Search in all"),
+    1: _("Search in open"),
+    2: _("Search until end"),
+}
+
+#=============================================================================#
+
+# Default date formats and ranges
+DATE_FORM_STD = "%x"
+TIME_FORM_STD = "%X"
+TIME_FORM_HM = "%H:%M"
+DT_FORM_STD_LONG = "%a, %x %X"
+DT_FORM_NODE = "%a, %x %H:%M"
+DT_FORM_MEETING = "%a, %d-%b-%Y %H:%M"
+
+DAYNAMES = list(calendar.day_name)
+DAYABBR = list(calendar.day_abbr)
+
+EPOCHE_DATE = datetime.datetime.utcfromtimestamp(0)
+MIN_DATE = datetime.datetime(2016, 1, 4)  # first day of first full week
+MAX_DATE = datetime.datetime(2099, 12, 31, 23, 59, 59)
+MIN_OUT_DATE = MIN_DATE - datetime.timedelta(seconds=1)
+MAX_OUT_DATE = MAX_DATE + datetime.timedelta(seconds=1)
+
+# Default colors
+FG_COLOR_DEFAULT = wx.Colour(0, 0, 0)
+FG_COLOR_BLOCKED = wx.Colour(190, 190, 190)
+FG_COLOR_PASSIVE = wx.Colour(105, 105, 105)
+FG_COLOR_NODATA = wx.Colour(80, 80, 80)
+FG_COLOR_FUTURE = wx.Colour(0, 117, 205)
+FG_COLOR_PAST = wx.Colour(128, 128, 128)
+FG_COLOR_INVALID = wx.Colour(255, 0, 0)
+FG_COLOR_STD = wx.Colour(255, 69, 0)
+FG_COLOR_TITLE = wx.Colour(0, 0, 205)
+FG_COLOR_SPEC_VAL = wx.Colour(65, 105, 225)
+BG_COLOR_MULTI_VALUES = wx.Colour(255, 206, 157)
+BG_COLOR_MEETING = wx.Colour(224, 224, 224)
+
+# Some default special unicode symbols
+SYM_BULLET = "•"  # \u2022
+SYM_CHECKMARK = "✔"  # \u2714
+SYM_LINESEP = "↩"  # \u21a9
+SYM_ELLIPSIS = "…"  # \u2026
+SYM_BOX = "☐"  # \u2610
+SYM_BOX_CHECKED = "☑"  # \u2611
+SYM_BOX_X = "☒"  # \u2612
+SYM_ARROW_LEFT = "←"  # \u2190
+SYM_ARROW_UP = "↑"  # \u2191
+SYM_ARROW_RIGHT = "→"  # \u2192
+SYM_ARROW_DOWN = "↓"  # \u2193
+SYM_NOT_IN = "∌"  # \u220C
+SYM_FILTER = "↣"  # \u21A3
+JOKER = SYM_ELLIPSIS
+
+# Some global used regular expressions
+FIND_MINUTES = re.compile("[0-9]+")
+
+#=============================================================================#
+
+# Global typ definitions (student groups, assignment types, ..)
+# DONT'T DELETE OR CHANGE POSITIONS OF THIS TYPES; THEY ARE COMPLEX INTEGRATED
+# INSIDE THE APPLICATION!
+
+# Current available types of allocation warnings; see conflictdlg
+CONFLICT_TYPES = {
+    1: _(r"Name within the warning period"),
+    2: _(r"Family name already allocated"),
+    3: "{msg}",  # absence; filled dynamically
+    4: "{msg}",  # allocation message; filled dynamically
+}
+
+# Standard types for allocations
+ALLOC_TYPES = {
+    1: _("Song and Prayer"),
+    2: _("Chair"),
+    3: _("Talk"),
+    4: _("Discussion"),
+    5: _("Questions and answers"),
+    6: _("Discourse"),
+    7: _("Demonstration"),
+    8: _("Reading"),
+    9: _("Bible Reading"),
+    10: _("Initial Call"),
+    11: _("Return Visit"),
+    12: _("Bible Study"),
+}
+
+# Standard types for meetings
+MEETING_TYPES = {
+    1: _("Life and Ministry Meeting"),
+}
+
+# Standard groups for organizing students inside groups
+STUDENT_GROUPS = {
+    1: _("Elder"),
+    2: _("Ministerial servant"),
+    3: _("Baptized male"),
+    4: _("Baptized female"),
+    5: _("Unbaptized male"),
+    6: _("Unbaptized female"),
+}
+
+# Standard study allocation modes
+STUDENT_MODES = {
+    1: _("Active"),
+    2: _("Passive"),
+    3: _("Archived"),
+}
+
+# Standard types of assistants
+ASSISTANT_TYPES = {
+    1: _("Standard"),
+    2: _("Reader"),
+}
+
+# Standard study sources
+STUDY_SOURCES = {
+    "th": (
+        list(range(1, 20+1)),
+        _("Teaching (th) - 2018")
+        ),
+    "be": (
+        list(range(1, 53+1)),
+        _("Ministry School (be) - 2002")
+        ),
+}
+STUDY_SOURCES_LIST = list(STUDY_SOURCES.keys())
+
+#=============================================================================#
+
+ARROW_DN_IMG = PyEmbeddedImage(
+    b'AAABAAEABwQAAAEAIACoAAAAFgAAACgAAAAHAAAACAAAAAEAIAAAAAAAAAAAAAAAAAAAAAAA'
+    b'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AAAA/wAA'
+    b'AP8AAAAAAAAAAAAAAAAAAAD/AAAA/wAAAP8AAAD/AAAA/wAAAAAAAAD/AAAA/wAAAP8AAAD/'
+    b'AAAA/wAAAP8AAAD/7uCsQcbgrEGC4KxBAOCsQQ==')

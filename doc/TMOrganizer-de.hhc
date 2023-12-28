@@ -1,0 +1,83 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN">
+<HTML>
+<HEAD>
+<meta name="GENERATOR" content="Microsoft&reg; HTML Help Workshop 4.1">
+<!-- Sitemap 1.0 -->
+</HEAD><BODY>
+<OBJECT type="text/site properties">
+	<param name="ExWindow Styles" value="0x100">
+	<param name="Window Styles" value="0x0">
+</OBJECT>
+<UL>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="Einf&uuml;hrung">
+		<param name="Local" value="de\intro.html">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="Systemanforderungen">
+		<param name="Local" value="de\system_requirements.html">
+		</OBJECT>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="Elemente">
+		<param name="Local" value="de\index_elements.html">
+		</OBJECT>
+	<UL>
+		<LI> <OBJECT type="text/sitemap">
+			<param name="Name" value="Hauptansicht">
+			<param name="Local" value="de\mainview.html">
+			</OBJECT>
+		<LI> <OBJECT type="text/sitemap">
+			<param name="Name" value="Men&uuml;leiste">
+			<param name="Local" value="de\menubar.html">
+			</OBJECT>
+		<LI> <OBJECT type="text/sitemap">
+			<param name="Name" value="Toolbar">
+			<param name="Local" value="de\toolbar.html">
+			</OBJECT>
+		<LI> <OBJECT type="text/sitemap">
+			<param name="Name" value="Tastenkombinationen">
+			<param name="Local" value="de\shortcuts.html">
+			</OBJECT>
+	</UL>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="Konfiguration">
+		<param name="Local" value="de\index_configuration.html">
+		</OBJECT>
+	<UL>
+		<LI> <OBJECT type="text/sitemap">
+			<param name="Name" value="Einstellungen">
+			<param name="Local" value="de\configuration.html">
+			</OBJECT>
+		<LI> <OBJECT type="text/sitemap">
+			<param name="Name" value="Drucken und Druckvorlagen">
+			<param name="Local" value="de\printing.html">
+			</OBJECT>
+        <LI> <OBJECT type="text/sitemap">
+			<param name="Name" value="E-Mail-Benachrichtigung">
+			<param name="Local" value="de\mailing.html">
+			</OBJECT>
+	</UL>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="Verwaltung">
+		<param name="Local" value="de\index_managing.html">
+		</OBJECT>
+	<UL>		
+		<LI> <OBJECT type="text/sitemap">
+			<param name="Name" value="Aufgaben">
+			<param name="Local" value="de\assignments.html">
+			</OBJECT>
+		<LI> <OBJECT type="text/sitemap">
+			<param name="Name" value="Teilnehmer">
+			<param name="Local" value="de\members.html">
+			</OBJECT>     
+		<LI> <OBJECT type="text/sitemap">
+			<param name="Name" value="Abwesenheiten">
+			<param name="Local" value="de\absences.html">
+			</OBJECT>   
+		<LI> <OBJECT type="text/sitemap">
+			<param name="Name" value="Blocker">
+			<param name="Local" value="de\blockers.html">
+			</OBJECT>
+	</UL>
+</UL>
+</BODY></HTML>

@@ -6,22 +6,31 @@
 
   <!--GERMAN-->
   <url>
+    <loc>http://www.tmorganizer.4hy.de/home.html</loc>
+    <lastmod>2018-12-12T20:00:00+00:00</lastmod>
+    <xhtml:link
+      rel="alternate"
+      hreflang="de"
+      href="http://www.tmorganizer.4hy.de/home.html"
+    />
+  </url>
+  <url>
     <loc>http://www.tmorganizer.4hy.de/de</loc>
-    <lastmod>2017-11-19T20:00:00+00:00</lastmod>
+    <lastmod>2018-12-12T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="en"
-      href="http://www.tmorganizer.4hy.de/en"
+      href="http://www.tmorganizer.4hy.de/en/home.html"
     />
     <xhtml:link
       rel="alternate"
       hreflang="de"
-      href="http://www.tmorganizer.4hy.de/de"
+      href="http://www.tmorganizer.4hy.de/de/home.html"
     />
   </url>
   <url>
     <loc>http://www.tmorganizer.4hy.de/de/home.html</loc>
-    <lastmod>2017-11-19T20:00:00+00:00</lastmod>
+    <lastmod>2018-12-12T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="en"
@@ -35,7 +44,7 @@
   </url>
   <url>
     <loc>http://www.tmorganizer.4hy.de/de/screenshots.html</loc>
-    <lastmod>2017-11-19T20:00:00+00:00</lastmod>
+    <lastmod>2018-12-12T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="en"
@@ -49,7 +58,7 @@
   </url>
   <url>
     <loc>http://www.tmorganizer.4hy.de/de/features.html</loc>
-    <lastmod>2017-11-19T20:00:00+00:00</lastmod>
+    <lastmod>2018-12-12T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="en"
@@ -62,22 +71,22 @@
     />
   </url>
   <url>
-    <loc>http://www.tmorganizer.4hy.de/de/changelog.html</loc>
-    <lastmod>2017-11-19T20:00:00+00:00</lastmod>
+    <loc>http://www.tmorganizer.4hy.de/de/history.html</loc>
+    <lastmod>2018-12-12T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="en"
-      href="http://www.tmorganizer.4hy.de/en/changelog.html"
+      href="http://www.tmorganizer.4hy.de/en/history.html"
     />
     <xhtml:link
       rel="alternate"
       hreflang="de"
-      href="http://www.tmorganizer.4hy.de/de/changelog.html"
+      href="http://www.tmorganizer.4hy.de/de/history.html"
     />
   </url>
   <url>
     <loc>http://www.tmorganizer.4hy.de/de/download.html</loc>
-    <lastmod>2017-11-19T20:00:00+00:00</lastmod>
+    <lastmod>2018-12-12T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="en"
@@ -91,7 +100,7 @@
   </url>
   <url>
     <loc>http://www.tmorganizer.4hy.de/de/about.html</loc>
-    <lastmod>2017-11-19T20:00:00+00:00</lastmod>
+    <lastmod>2018-12-12T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="en"
@@ -106,22 +115,31 @@
 
   <!--ENGLISH-->
   <url>
+    <loc>http://www.tmorganizer.4hy.de/home.html</loc>
+    <lastmod>2018-12-12T20:00:00+00:00</lastmod>
+    <xhtml:link
+      rel="alternate"
+      hreflang="en"
+      href="http://www.tmorganizer.4hy.de/home.html"
+    />
+  </url>
+  <url>
     <loc>http://www.tmorganizer.4hy.de/en</loc>
-    <lastmod>2017-11-19T20:00:00+00:00</lastmod>
+    <lastmod>2018-12-12T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="de"
-      href="http://www.tmorganizer.4hy.de/de"
+      href="http://www.tmorganizer.4hy.de/de/home.html"
     />
     <xhtml:link
       rel="alternate"
       hreflang="en"
-      href="http://www.tmorganizer.4hy.de/en"
+      href="http://www.tmorganizer.4hy.de/en/home.html"
     />
   </url>
   <url>
     <loc>http://www.tmorganizer.4hy.de/en/home.html</loc>
-    <lastmod>2017-11-19T20:00:00+00:00</lastmod>
+    <lastmod>2018-12-12T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="de"
@@ -135,7 +153,7 @@
   </url>
   <url>
     <loc>http://www.tmorganizer.4hy.de/en/screenshots.html</loc>
-    <lastmod>2017-11-19T20:00:00+00:00</lastmod>
+    <lastmod>2018-12-12T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="de"
@@ -149,7 +167,7 @@
   </url>
   <url>
     <loc>http://www.tmorganizer.4hy.de/en/features.html</loc>
-    <lastmod>2017-11-19T20:00:00+00:00</lastmod>
+    <lastmod>2018-12-12T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="de"
@@ -162,22 +180,22 @@
     />
   </url>
   <url>
-    <loc>http://www.tmorganizer.4hy.de/en/changelog.html</loc>
-    <lastmod>2017-11-19T20:00:00+00:00</lastmod>
+    <loc>http://www.tmorganizer.4hy.de/en/history.html</loc>
+    <lastmod>2018-12-12T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="de"
-      href="http://www.tmorganizer.4hy.de/de/changelog.html"
+      href="http://www.tmorganizer.4hy.de/de/history.html"
     />
     <xhtml:link
       rel="alternate"
       hreflang="en"
-      href="http://www.tmorganizer.4hy.de/en/changelog.html"
+      href="http://www.tmorganizer.4hy.de/en/history.html"
     />
   </url>
   <url>
     <loc>http://www.tmorganizer.4hy.de/en/download.html</loc>
-    <lastmod>2017-11-19T20:00:00+00:00</lastmod>
+    <lastmod>2018-12-12T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="de"
@@ -191,7 +209,7 @@
   </url>
   <url>
     <loc>http://www.tmorganizer.4hy.de/en/about.html</loc>
-    <lastmod>2017-11-19T20:00:00+00:00</lastmod>
+    <lastmod>2018-12-12T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="de"

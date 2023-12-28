@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta content="text/html; charset=UTF-8" http-equiv="content-type">
+    <title>Die Toolbar</title>
+    <meta content="Hanöfner Harald" name="author">
+    <meta content="BlueGriffon wysiwyg editor" name="generator">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <link href="../design.css" type="text/css" rel="stylesheet">
+    <script language="javascript" type="text/javascript" src="../helper.js">
+</script> </head>
+  <body onload="javascript:GenTableOfContents();">
+    <h1>Die Toolbar<br>
+    </h1>
+    <div id="globtoc"> <a class="signlink" title="Parent" href="index_elements.html">◄&nbsp;</a>
+      <a class="signlink" title="Table of contents" href="javascript:ToogleContent('toc')">&nbsp;Inhalt▼</a>
+    </div>
+    <div id="toc"> </div>
+    <p>Die Toolbar eröffnet den direkten Zugriff auf einige wichtige Werkzeuge
+      und Aufgaben des TMOrganizer. Sie bietet auch eine Suchfunktion für den
+      Zusammenkunftsbaum der <a href="mainview.html">Hauptansicht</a>. </p>
+    <hr>
+    <h2>Neu<br>
+    </h2>
+    <p>Öffnet ein neues Projekt. Ein eventuell geöffnetes Projekt wird dabei
+      geschlossen. Wurden Änderungen vorgenommen, wird vor dem Schließen zum
+      Speichern nachgefragt.<br>
+    </p>
+    <h2>Öffnen<br>
+    </h2>
+    <p>Öffnet ein schon vorhandenes Projekt über einen Datei-Auswahl-Dialog.<br>
+    </p>
+    <h2>Speichern<br>
+    </h2>
+    <p>Speichert das aktuell geöffnete Projekt über einen
+      Datei-Speichern-Dialog. Die Dateiendung (.tmo) wird automatisch angehängt.<br>
+    </p>
+    <h2>Schließen<br>
+    </h2>
+    <p>Schließt das aktuell geöffnete Projekt. Wurden Änderungen vorgenommen,
+      wird vor dem Schließen zum Speichern nachgefragt.</p>
+    <h2>Drucken<br>
+    </h2>
+    <p> Druckt die markierten Objekte. Für die Darstellung der Objekte werden <a
+
+        href="printing.html">Druckvorlagen</a> verwendet. Zur detaillierten
+      Beschreibung <a href="menubar.html#printing">siehe in der Menübar</a>.</p>
+    <h2>Projektinformation</h2>
+    <p>Zeigt eine detaillierte Zusammenfassung über das Projekt und dessen
+      Inhalt.</p>
+    <h2>Projekteigenschaften<br>
+    </h2>
+    <p>Öffnet die Projekteigenschaften. Diese globale Informationen werden
+      direkt zum aktuell geöffneten TMO-Projekt abgespeichert. Zur detaillierten
+      Beschreibung <a href="menubar.html#attributes">siehe in der Menübar</a>.</p>
+    <p> </p>
+    <h2>Einstellungen<br>
+    </h2>
+    <p>Öffnet den Dialog für die <a href="configuration.html">Einstellungen</a>
+      des TMOrganizer.</p>
+    <h2>Details anzeigen</h2>
+    <p>Zeigt ein zusätzliches Fenster in der <a href="mainview.html">
+        Hauptansicht</a>, in dem Details zur aktuellen Selektion des jeweilig
+      aktiven Fenster der Hauptansicht eingeblendet werden. Selektiert man z.B.
+      einen Teilnehmer in der Teilnehmeransicht, werden die entsprechenden
+      Details dazu angezeigt. Genauso verhält es sich wenn man eine Aufgabe im
+      Zusammenkunftsbaum selektiert; dann erscheinen die Details zu dieser
+      Aufgabe, usw. </p>
+    <h2>Sende anstehende Benachrichtigungen<br>
+    </h2>
+    <p>Öffnet einen Dialog zur Anzeige und Auswahl der anstehenden
+      Benachrichtigungen. Über diesen können die entsprechenden Teilnehmer dann
+      direkt über ihre nächste Aufgabe benachrichtigt werden. Gesendet werden
+      immer nur die markierten Nachrichten!</p>
+    <p>Zur detaillierten Beschreibung <a href="mailing.html">siehe ...</a></p>
+    <h2>Baum einklappen/aufklappen<br>
+    </h2>
+    <p> Je nach aktuellem Status werden die einzelnen Knoten des
+      Zusammenkunftsbaums in folgendem Zyklus ein- und aufgeklappt:</p>
+    <ul class="narrowlist">
+      <li>Baum vollständig aufklappen</li>
+      <li>Baum vollständig einklappen</li>
+      <li>Baum aufklappen entsprechend der Konfiguration im Tab 'Darstellung' in
+        den <a href="configuration.html">Einstellungen</a>.</li>
+    </ul>
+    <h2>Aktuelles Jahr<br>
+    </h2>
+    <p>Öffnet das gewünschte Jahr in der <a href="mainview.html">Hauptansicht</a>.
+      Es sind die Jahre von 2016 bis 2099 erlaubt.<br>
+    </p>
+    <h2>Markiere die aktuelle Woche<br>
+    </h2>
+    <p>Springt im aktivierten Jahr zu der am nächsten liegenden Zusammenkunft
+      der aktuellen Woche. Weitere Optionen sind:</p>
+    <table>
+      <tbody>
+        <tr>
+          <td>Markiere bis zum Ende </td>
+          <td>Alle Knoten von der <span style="font-style: italic;">aktuellen
+              Selektion</span> bis zum Ende des Baumes<br>
+          </td>
+        </tr>
+        <tr>
+          <td>Markiere alle offenen Wochen </td>
+          <td>Alle Knoten von der <span style="font-style: italic;">aktuellen
+              Woche</span> bis zum Ende des Baumes </td>
+        </tr>
+        <tr>
+          <td>Markiere alle offenen, belegten Wochen</td>
+          <td>Alle belegten Knoten (Knoten mit mindestens einer Namenszuweisung)
+            von der <span style="font-style: italic;">aktuellen Woche</span>
+            bis zum Ende des Baumes</td>
+        </tr>
+      </tbody>
+    </table>
+    <h2><a id="searching" name="searching"></a>Suchen<br>
+    </h2>
+    <p>Ermöglicht das Suchen gewisser Informationen im Zusammenkunftsbaum der <a
+
+        href="mainview.html"> Hauptansicht</a>. Die Anzahl der Übereinstimmungen
+      sowie die aktuelle Position werden rechts des Suchfensters angezeigt.</p>
+    <h3>Wie wird gesucht?<br>
+    </h3>
+    <p>Gib im Textfenster der Suche den Suchtext ein und wähle die Suchoptionen
+      und Suchspalten. Jede Zelle des Zusammenkunftsbaumes wird jeweils getrennt
+      durchsucht. <br>
+    </p>
+    <p>Innerhalb der Suche sind 'Wildcards' erlaubt (<span style="color: red;">*</span>
+      und <span style="color: red;">?</span>). Dabei steht das Sternchen für
+      eine beliebige Anzahl beliebiger Zeichen. Das Fragezeichen sucht nur nach
+      einem einzelnen beliebigen Zeichen. Möchte man z.B. nach einem Nachnamen
+      suchen, dann gibt man in das Suchtextfenster folgenden Text ein: <span style="color: red;">Nachname*</span></p>
+    <p>Durch einen senkrechten Strich (<span style="color: red;">|</span>)
+      können Suchtexte im Suchtextfenster separiert werden. Es wird dann nach
+      jedem Suchtext getrennt gesucht. Beispielsweise bewirkt der folgende
+      Suchtext die Suche nach zwei unterschiedlichen Nachnamen: <span style="color: red;">Nachname1*|Nachname2*</span><br>
+    </p>
+    <h3>Suchoptionen</h3>
+    <table>
+      <tbody>
+        <tr>
+          <td>Suche in allen</td>
+          <td>Sucht in allen Zusammenkünften<br>
+          </td>
+        </tr>
+        <tr>
+          <td>Suche in offenen</td>
+          <td>Sucht nur in den offenen Zusammenkünften</td>
+        </tr>
+        <tr>
+          <td>Suche bis zum Ende</td>
+          <td>Sucht von der aktuell markierten Zusammenkunft bis zum Ende</td>
+        </tr>
+      </tbody>
+    </table>
+    Die verbliebenen Optionen sollten selbstverständlich sein.<br>
+    <h3>Übereinstimmungen anspringen<br>
+    </h3>
+    <ul style="text-decoration: underline;">
+    </ul>
+    <ul>
+    </ul>
+    <h4>Markiere alle Übereinstimmungen</h4>
+    <ul>
+    </ul>
+    <ul style="text-decoration: underline;">
+    </ul>
+    <p>Dies erreicht man durch Klick auf das nächste Tool nach dem
+      Suchtextfenster. Jede Zeile im Zusammenkunftsbaum, in der eine
+      Übereinstimmung zum Suchtext gefunden wurde, wird markiert. Das selbe
+      Resultat erhält man durch Drücken der Enter-Taste im Suchtextfenster.<br>
+    </p>
+    <ul style="text-decoration: underline;">
+    </ul>
+    <ul>
+    </ul>
+    <h4>Vorherige Übereinstimmung</h4>
+    <ul>
+    </ul>
+    <ul style="text-decoration: underline;">
+    </ul>
+    <p>Klicke auf die Pfeil-Links-Taste neben dem Suchtextfenster. Es wird die
+      vorherige Übereinstimmung angesprungen und die Zeile markiert.<br>
+    </p>
+    <ul style="text-decoration: underline;">
+    </ul>
+    <ul>
+    </ul>
+    <h4>Nächste Übereinstimmung</h4>
+    <ul>
+    </ul>
+    <ul style="text-decoration: underline;">
+    </ul>
+    <div>
+      <p>Klicke auf die Pfeil-Rechts-Taste neben dem Suchtextfenster. Es wird
+        die nächste Übereinstimmung angesprungen und die Zeile markiert.</p>
+    </div>
+    <h2>Aktueller Benutzer</h2>
+    <p>Diese Funktion erlaubt es einen projekt-unabhängigen Benutzernamen
+      festzulegen. Er wird auf den Ausdrucken, bei der E-Mail-Benachrichtigung
+      und der Prüfung der Schreibberechtigungen verwendet. Der Name wird in den
+      Einstellungen im Benutzerverzeichnis abgespeichert.</p>
+    <h2>Schreibberechtigungen</h2>
+    <p>Zeigt die aktuellen Schreibberechtigungen für das geöffnete
+      TMO-Projekt.&nbsp;Klickt man auf den Button öffnet sich ein Dialog, der
+      den Status und weitere Infos zu den aktuellen Berechtigungen zeigt. Die
+      Prüfung lässt sich hier auch manuell wiederholen.</p>
+    <p>Während der Prüfung der Schreibberechtigungen ist das Speichern der Datei
+      automatisch gesperrt. Siehe auch in den&nbsp;<a href="configuration.html#write_permission_check">Einstellungen</a>
+      wenn du die Prüfung der Berechtigungen anpassen möchtest.</p>
+    <h3>Symbolik</h3>
+    <table>
+      <tbody>
+        <tr>
+          <td><img alt="" src="../images/write-refresh.png"></td>
+          <td> Die Schreibberechtigungen werden gerade geprüft (benötigt max. 20
+            Sekunden)</td>
+        </tr>
+        <tr>
+          <td><img alt="" src="../images/write-off.png"></td>
+          <td>Es besteht nur Lesezugriff </td>
+        </tr>
+        <tr>
+          <td><img alt="" src="../images/write-on.png"></td>
+          <td>Es besteht Schreibzugriff; das Projekt kann verändert werden</td>
+        </tr>
+      </tbody>
+    </table>
+    <footer>
+      <table>
+        <tbody>
+          <tr>
+            <td>TMOrganizer - Hilfe </td>
+            <td>Copyright © 2016-2019 Harald Hanöfner - All rights reserved </td>
+          </tr>
+        </tbody>
+      </table>
+    </footer>
+  </body>
+</html>

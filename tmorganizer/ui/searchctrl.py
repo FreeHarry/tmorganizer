@@ -1,0 +1,32 @@
+#=============================================================================#
+# Author:     Hanöfner Harald (C) Copyright 2016-2019
+# License:    MIT License
+#=============================================================================#
+
+"""
+Implement a search control field.
+"""
+
+import wx
+
+
+class SearchCtrl(wx.SearchCtrl):
+    def __init__(self, parent, **kwargs):
+        kwargs.update({"style": wx.TE_PROCESS_ENTER})
+        super().__init__(parent, **kwargs)
+
+        self.ShowCancelButton(False)
+        self.SetDescriptiveText(_("Filter"))
+
+        self.Bind(wx.EVT_TEXT, self.OnSearchText)
+        self.Bind(wx.EVT_CHILD_FOCUS, self.OnSearchText)
+
+    def OnSearchText(self, event=None):
+        state = bool(self.GetValue())
+        if state != self.IsCancelButtonVisible():
+            wx.CallAfter(self.ShowCancelButton, state)
+        event and event.Skip()
+
+    def ChangeValue(self, value):
+        super().ChangeValue(value)
+        self.OnSearchText()

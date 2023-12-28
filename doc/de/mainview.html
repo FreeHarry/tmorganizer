@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta content="text/html; charset=UTF-8" http-equiv="content-type">
+    <title>Die Hauptansicht</title>
+    <meta content="Hanöfner Harald" name="author">
+    <meta content="BlueGriffon wysiwyg editor" name="generator">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <link href="../design.css" type="text/css" rel="stylesheet">
+    <script language="javascript" type="text/javascript" src="../helper.js">
+</script> </head>
+  <body onload="javascript:GenTableOfContents();">
+    <h1>Die Hauptansicht<br>
+    </h1>
+    <div id="globtoc"> <a class="signlink" title="Parent" href="index_elements.html">◄&nbsp;</a>
+      <a class="signlink" title="Table of contents" href="javascript:ToogleContent('toc')">&nbsp;Inhalt▼</a>
+    </div>
+    <div id="toc"> </div>
+    <p>Die Hauptansicht zeigt den Zusammenkunftsbaum, die Teilnehmerliste, die
+      Aufgabenliste und die Detailansicht. Viele der Funktionen der <a href="toolbar.html">Toolbar</a>
+      und der <a href="menubar.html">Menüleiste</a> finden ihre direkte
+      Anwendung in der Hauptansicht. Genauer gesagt läuft in der Hauptansicht
+      normalerweise der gesamte Zuweisungs- und Verwaltungsprozess ab.</p>
+    <p>Im folgenden wird die Handhabung innerhalb der Hauptansicht beschrieben.<br>
+    </p>
+    <hr>
+    <h2><a id="meeting_tree" name="meeting_tree"></a>Der Zusammenkunftsbaum<br>
+    </h2>
+    <p>Im Zusammenkunftsbaum werden alle Aufgaben des in der <a href="toolbar.html">Toolbar</a>
+      gewählten Jahres angezeigt. Existieren noch keine Zusammenkünfte für das
+      gewählte Jahr ist der Baum leer.</p>
+    <p>Über ein Kontextmenü (klicke mit rechter Maustaste auf einen Knoten) sind
+      diverse Operationen erreichbar. Sie werden hier nicht weiter erläutert, da
+      sie sich durch sich selbst hinreichend erklären. Nicht alle Operationen
+      sind bei jedem Knotentyp und/oder Mehrfachauswahl verfügbar.</p>
+    <p>Möchte man die Schulaufgaben in mehr als einem Klassenraum einteilen,
+      kann man über das Kontextmenü die entsprechenden Aufgaben duplizieren. Der
+      TMOrganizer kann bis zur 3 Klassenräume verwalten.</p>
+    <p>Lerneinheit und Übung lassen sich direkt über die in den entsprechenden
+      Spalten liegenden Kästchen abhaken.</p>
+    <p>Das Abspeichern eines kompletten Zusammenkunftsknoten als Vorlage für
+      zukünftige Zusammenkünfte ist über den Kontextmenüpunkt 'Als
+      Zusammenkunftsvorlage speichern' möglich. Über die im&nbsp;<a href="menubar.html#meetings">Manager
+        für Zusammenkunftsvorlagen</a> hinterlegten Vorlagen lassen sich dann
+      relativ praktisch zukünftige Zusammenkünfte generieren.</p>
+    <p>Per Drag-and-Drop können Aufgaben zugewiesen oder untereinander
+      ausgetauscht werden. Siehe dazu den unten stehenden Punkt: <a href="#assign_job">Zuweisung
+        der Aufgaben</a>.</p>
+    <h3><a id="symbolism" name="symbolism"></a>Symbolik und Farben</h3>
+    <p>Die folgende Symbolik und die verwendeten Farben sind in allen Listen,
+      die Aufgaben darstellen, die selben. Sie geben dem Benutzer eine besserer
+      Übersicht und Transparenz.</p>
+    <h4>Symbole</h4>
+    <table>
+      <tbody>
+        <tr>
+          <td><img alt="" src="../images/mnode.png"></td>
+          <td> Zusammenkunftsknoten</td>
+        </tr>
+        <tr>
+          <td><img alt="" src="../images/node.png"></td>
+          <td>Ordnerknoten</td>
+        </tr>
+        <tr>
+          <td><img alt="" src="../images/jnode-std.png"></td>
+          <td>Aufgabeknoten</td>
+        </tr>
+        <tr>
+          <td><img alt="" src="../images/jnode-room1.png"></td>
+          <td>Aufgabenknoten; dupliziert für weiteren Raum (drei sind maximal
+            möglich)</td>
+        </tr>
+        <tr>
+          <td><img alt="" src="../images/link-symbol.png"></td>
+          <td>Verlinkung; kombiniert mit einem der oberen Symbole, um eine
+            Zuweisung als Assistent zu kennzeichnen</td>
+        </tr>
+        <tr>
+          <td><img alt="" src="../images/block-symbol.png"><br>
+          </td>
+          <td>Blocker; kombiniert mit einem der oberen Symbole. Der aktuelle
+            Zusammenkunftsknoten wurde mit einem <a href="blockers.html">Blocker</a> gesperrt.<br>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p> </p>
+    <h4>Farben</h4>
+    <table>
+      <tbody>
+        <tr>
+          <td><font color="#505050">Dunkelgrau</font> </td>
+          <td>Aufgabe ohne Namen </td>
+        </tr>
+        <tr>
+          <td><font color="#3366ff">Blau</font> </td>
+          <td>Aufgabe liegt in der Zukunft </td>
+        </tr>
+        <tr>
+          <td><font color="#999999">Grau</font> </td>
+          <td>Die Zusammenkunft der Aufgabe ist gesperrt </td>
+        </tr>
+        <tr>
+          <td>Schwarz</td>
+          <td>Aufgabe abgeschlossen</td>
+        </tr>
+      </tbody>
+    </table>
+    <h3>Statusbar</h3>
+    <p>In der Statusbar des TMOrganizer werden einige Basisinformationen zu den
+      jeweils markierten Aufgaben im Zusammenkunftsbaum angezeigt.</p>
+    <table>
+      <tbody>
+        <tr>
+          <td nowrap="nowrap">Feld 1</td>
+          <td><span style="color: red;">Titelpfad</span> der aktuellen
+            Selektion.</td>
+        </tr>
+        <tr>
+          <td>Feld 2</td>
+          <td>Die <span style="color: red;">Knoten-Id</span> der aktuellen
+            Selektion. Sie setzt sich zusammen aus dem Typ der Zusammenkunft
+            (Wurzelknoten) und dem Knotenpfad des Objekts (Pfad bis zum
+            Wurzelknoten aufsteigend). Jeder Teil des Knotenpfades entspricht
+            der aktuellen Knotenposition innerhalb des Elternknoten.</td>
+        </tr>
+        <tr>
+          <td nowrap="nowrap">Feld 3</td>
+          <td>Zeigt das aktuelle <span style="color: red;">Datum und die Zeit</span>.</td>
+        </tr>
+      </tbody>
+    </table>
+    <h2>Teilnehmerliste<br>
+    </h2>
+    <p>In der Teilnehmerliste erscheinen alle aktuell aktiven Teilnehmer. Sie
+      sind standardmäßig nach ihrer voraussichtlich nächsten Zuteilung sortiert
+      (die Spalte 'Nächste Zuteilung' dient dieser Sortierung). Die
+      Zuweisung erfolgt per Drag-and-Drop von der Liste in den
+      Zusammenkunftsbaum. </p>
+    <p>Unterhalb der Liste befindet sich eine Suchfunktionalität (es gelten
+      dieselben Regeln wie in der <a href="toolbar.html#searching">Suchfunktion
+        der Toolbar</a>). Hier können die angezeigten Teilnehmer durch Eingabe
+      eines Textes eingeschränkt werden.</p>
+    <p>Über ein Kontextmenü in der Liste erhält man die Möglichkeit einen
+      Teilnehmer direkt in der <a href="members.html">Teilnehmerverwaltung</a>
+      zu öffnen. Dort kann man einen Teilnehmer auch als aktiv oder passiv
+      setzen. </p>
+    <h3>Erweiterte Filter</h3>
+    <p>Die erweiterten Filter ermöglichen eine sehr
+      spezifische Eingrenzung der Teilnehmer nach Gruppen, Geschlecht, ...
+      Außerdem lässt sich kontrollieren nach welchen Aufgaben- und Assistenttypen
+      die nächste Zuteilung berechnet werden soll. Beides führt zu mehr
+      Transparenz und erleichtert das Zuweisen.</p>
+    <h4>Filtern von Teilnehmergruppen</h4>
+    <p>Hier kannst du die Teilnehmer in Abhängigkeit zu definierten
+      Teilnehmergruppen filtern. Über den Selektionsmodus der Gruppen können
+      Teilnehmer beliebig 'eingeschlossen', 'ausgeschlossen' oder 'ignoriert'
+      werden. Gleichzeitig kann die Eingrenzung über zwei logische Operatoren
+      'OR' and 'AND' (je nach Schalterstellung) weiter beeinflusst werden. 
+      Zum Verwalten der Teilnehmergruppen
+      siehe bitte den <a href="menubar.html#attributes">Eigenschaftendialog</a>.</p>
+    <h4>Filtern von Aufgaben- und Assistenttypen</h4>
+    <p>Durch eine entsprechende Selektion kann man die 'Nächste Zuteilung' 
+      in Bezug zu einem oder mehreren bestimmten Typen
+      steuern. Dies ermöglicht einem eine Übersicht darüber, ob ein Typ einem
+      Teilnehmer bereits zugeteilt wurde und welcher Teilnehmer
+      der nächste ist, der diesem zugeteilt werden sollte. Zum Verwalten der 
+      Typen siehe die <a href="menubar.html#attributes">Projekteigenschaften</a>.</p>
+    <h4>Selektionsmodus</h4>
+    <table>
+      <tbody>
+        <tr>
+          <td><img alt="" src="../images/box-include.png"> </td>
+          <td>Die Gruppe oder der Typ wird eingeschlossen</td>
+        </tr>
+        <tr>
+          <td><img alt="" src="../images/box-exclude.png"> </td>
+          <td>Die Gruppe oder der Typ wird ausgeschlossen </td>
+        </tr>
+        <tr>
+          <td><img alt="" src="../images/box-empty.png"></td>
+          <td>Die Gruppe oder der Typ wird ignoriert </td>
+        </tr>
+      </tbody>
+    </table>
+    <p> Drückt man gleichzeitig die <i>CTRL-Taste</i> während man auf eine Box 
+      klickt wird der Modus sofort zurückgesetzt.</p>
+    <h4>Logische Operatoren</h4>
+    <table>
+      <tbody>
+        <tr>
+          <td><span style="color: rgb(255, 0, 0);"><img alt="" src="../images/logical-or.png"></span>
+          </td>
+          <td>Die selektierten Teilnehmergruppen werden mit logischem <span style="color: rgb(255, 0, 0);">OR</span>
+            kombiniert</td>
+        </tr>
+        <tr>
+          <td><span style="color: rgb(255, 0, 0);"><img alt="" src="../images/logical-and.png"></span>
+          </td>
+          <td>Die selektierten Teilnehmergruppen werden mit logischem <span style="color: rgb(255, 0, 0);">AND</span>
+            kombiniert </td>
+        </tr>
+      </tbody>
+    </table>
+    <h4>Weitere Optionen</h4>
+    <table>
+      <tbody>
+        <tr>
+          <td><span style="color: rgb(255, 0, 0);"><img alt="" src="../images/group.png"></span>
+          </td>
+          <td>Filtert das Geschlecht der Teilnehmer (Alle|Männlich|Weiblich)</td>
+        </tr>
+        <tr>
+          <td><span style="color: rgb(255, 0, 0);"><img alt="" src="../images/show-hidden.png"></span>
+          </td>
+          <td>Ein- oder Ausblenden passiver Teilnehmer</td>
+        </tr>
+        <tr>
+          <td><span style="color: rgb(255, 0, 0);"><img alt="" src="../images/clear.png"></span>
+          </td>
+          <td>Setzt alle gesetzten Filter zurück</td>
+        </tr>
+      </tbody>
+    </table>
+    <h2>Aufgabenliste<br>
+    </h2>
+    <p>Die zugehörige Liste zeigt alle Aufgaben des aktuell markierten Namens in
+      der Teilnehmerliste oder dem Zusammenkunftsbaum (je nachdem welche Ansicht
+      gerade aktiv ist). Sie gestattet eine schnelle Übersicht welches die
+      zuletzt zugeteilten Aufgaben des Teilnehmers waren und ist eine Hilfe bei
+      der Bestimmung der nächsten Zuteilung.</p>
+    <p>In der Liste werden auch diejenigen Aufgaben angezeigt, in der der
+      markierte Teilnehmer als Assistent mitgewirkt hat. Solche Aufgaben sind dann
+      mit einem Link-Symbol im Icon der Liste gekennzeichnet.</p>
+    <h3>Symbolik und Farben</h3>
+    Siehe die entsprechende Beschreibung <a href="#symbolism">weiter oben</a>.<br>
+    <h2>Detailansicht</h2>
+    <p>Die Detailansicht bietet eine Übersicht über die aktuell markierten
+      Objekte in der Teilnehmerliste, der Aufgabenliste oder dem
+      Zusammenkunftsbaum (je nachdem welche Ansicht gerade aktiv ist). Dadurch
+      hat man ein detailliere Info zu dem markierten Objekt, welches beim
+      Zuweisen sehr hilfreich sein kann.</p>
+    <h2><a id="assign_job" name="assign_job"></a>Zuweisung der Aufgaben<br>
+    </h2>
+    <p>Es gibt vier Möglichkeiten um Teilnehmer zuzuweisen oder auszutauschen.</p>
+    <h3> Möglichkeiten des Zuweisens</h3>
+    <h4><a id="dnd_allocate" name="dnd_allocate"></a>1. Zuweisen per
+      Drag-and-Drop<br>
+    </h4>
+    <p>Man kann ganz einfach per Drag-and-Drop die Teilnehmer von der
+      Teilnehmerliste in den Zusammenkunftsbaum auf die gewünschte Aufgabe
+      ziehen. Dabei öffnet sich der Zuweisungsdialog, womit sich gewisse
+      Optionen zu Aufgabe, Teilnehmer und Zuweisung definieren lassen.</p>
+    <p>Die Drag-and-Drop-Funktionalität unterstützt ebenfalls den
+      Teilnehmertausch. Dabei zieht man eine Aufgabe im Zusammenkunftsbaum
+      einfach auf eine andere. Diese beiden werden dann gegeneinander
+      ausgetauscht.</p>
+    <p>Drückt man vor Beendigung des Drag-and-Drop-Vorgangs gleichzeitig noch
+      die CTRL-Taste, öffnet sich ein Auswahlmenü mit erweiterten
+      Tauschfunktionen (z.B. 'Tausche nur Assistenten' oder 'Neu zuweisen'). In den
+      <a href="configuration.html#conflicts">Einstellungen</a> lässt sich dieses
+      Menü auch als Standard festlegen; dann wird es auch ohne die Betätigung
+      der CTRL-Taste angezeigt.</p>
+    <h4><a id="multi_allocate" name="multi_allocate"></a>2. Multi-Zuweisen<br>
+    </h4>
+    <p>Diese Funktion ist über das Kontextmenü der Teilnehmerliste erreichbar.
+      Damit kann eine Auswahl an Teilnehmern einer Auswahl an Aufgaben manuell
+      oder vollautomatisch zugewiesen werden. Es öffnet sich ein
+      Zuweisungsdialog - ähnlich wie beim Zuweisen per Drag-and-Drop.</p>
+    <p>Zum Multi-Zuweisen sind folgende Schritte notwendig:</p>
+    <ol class="narrowlist">
+      <li>Markiere die gewünschten Aufgaben im Zusammenkunftsbaum.</li>
+      <li>Setzte einen Filter und/oder eine Selektion in der Teilnehmerliste, um
+        die Teilnehmer für die Zuweisung zu definieren.</li>
+      <li>Starte das "Multi-Zuweisen". Dazu öffnet sich ein Dialog. Über das
+          Menü neben dem Info-Button läßt sich der Warnmodus einstellen.</li>
+      <li>Führe das Zuweisen mit den Pfeiltasten aus oder starte die
+          Automatik. Teilnehmer für Teilnehmer wird nun den markierten
+          Aufgaben zugewiesen. Abwesende Teilnehmer werden übersprungen.</li>
+    </ol>
+    <p>Über die Pfeiltasten des Dialog kann man durch die Selektion im
+    Zusammenkunftsbaum navigieren und/oder die Teilnehmer der Reihe nach auf die
+    ausgewählten Aufgaben übertragen. <a href="absences.html">Teilnehmerabwesenheiten</a>
+    werden immer beachtet. Warnungen werden je nach eingestellten Warnmodus
+    berücksichtigt (erreichbar über das Menü neben dem Info-Button).</p>
+    <p>Der Automatikmodus macht genau dasselbe als würde man manuell durch die
+      Objekte gehen. Er ermöglicht es alle Aufgaben mit einem Klick zu befüllen.
+      </p>
+    <h4><a id="edit_dialog" name="edit_dialog"></a> 3. Zuweisen oder Ändern mit
+      dem Aufgaben-Edit-Dialog</h4>
+    <p> Im Aufgaben-Edit-Dialog können Aufgaben direkt bearbeitet werden. Er
+      lässt sich mit Doppelklick auf das Objekt oder über das Kontextmenü
+      öffnen. Dabei ist es möglich mehrere Aufgaben gleichzeitig zu editieren.
+      Ungleiche Einträge werden durch '...' und eine unterschiedliche
+      Hintergrundfarbe ersichtlich.</p>
+    <p>Aus den Felder 'Länge' und 'Extra' ergibt sich die Gesamtlänge der
+      Aufgabe. Sie wird zur Berechnung des exakten Aufgabenzeitpunkts verwendet.
+      Im Feld 'Länge' kann man die Längenangabe (in Minuten) auch innerhalb
+      zusätzlichen Text einschließen. Enthält der Text keine Längenangabe wird
+      mit Länge 0 gerechnet. </p>
+    <h4>4. Teilnehmer in Aufgaben tauschen</h4>
+    <p>Selektiere (mit gedrückter CTRL-Taste) zuerst die zwei Aufgaben, bei
+      denen die Teilnehmer gegeneinander ausgetauscht werden sollen. Führe dann
+      die Operation "Tauschen" im Kontextmenü des Zusammenkunftsbaums aus
+      (klicke mit rechter Maustaste auf einen der selektierten Knoten).</p>
+    <p>Teilnehmer können aber auch per Drag-and-Drop getauscht werden. Siehe
+      bitte in <a href="#dnd_allocate">Punkt 1</a>.</p>
+    <h3><a id="alloc_process" name="alloc_process"></a>Wie funktioniert der Zuweisungsprozess?</h3>
+    <p>Anbei noch einige Erklärungen was während des Zuweisens und Bearbeitens
+      eingestellt werden kann und wie der Vorgang abläuft.</p>
+    <h4>Typ</h4>
+    <p>Es ist sehr empfehlenswert jeder Aufgabe den korrekten Typ zuzuweisen.
+      Der Typ kann in der Suche, der Teilnehmerliste und beim Drucken nützlich 
+      sein, z.B. zum Filtern von Aufgaben.</p>
+    <h4>Modus</h4>
+    <p>Erlaubt die Zuweisung als Teilnehmer, Assistent oder weiterer Assistent. Nur
+      im Zuweisungsdialog verfügbar.</p>
+    <h4>Zähler</h4>
+    <p>Ein Zähler rechts neben der Modusauswahl zeigt an, wie oft der aktuelle
+      Teilnehmer und die Assistenten schon eine gemeinsame Zuweisung hatten. Nur im
+      Zuweisungsdialog verfügbar.</p>
+    <h4>Teilnehmer und Assistenten</h4>
+    <p>Teilnehmer und Assistenten lassen sich über den untergeordneten
+      Edit-Dialog nochmal spezifisch ändern. Dieser Dialog bietet
+      zusätzliche Informationen zur Zuweisung des Teilnehmers und der Assistenten.</p>
+    <h4>Lerneinheit</h4>
+    <p>Über den untergeordneten Edit-Dialog kann bei Bedarf die
+      Lerneinheit getauscht werden.</p>
+    <h4>Zuweisungshinweis</h4>
+    <p>Dieses Feld zeigt den Zuweisungshinweis des Teilnehmers. Er kann hier
+      auch für die nächste Zuweisung verändert oder entfernt werden. Nur im
+      Zuweisungsdialog verfügbar.</p>
+    <h4>Warnungen</h4>
+    <p>Warnungen während des Zuweisens werden in der <a href="#warn_list">Warnliste</a>
+      angezeigt.</p>
+    <h3><a id="warn_list" name="warn_list"></a>Die Warnliste</h3>
+    <p>Die Warnliste zeigt Warnungen während des Zuweisens. Dies bietet eine
+      gewisse Kontrolle über potentielle Konflikte beim Zuteilen der Teilnehmer.
+      In den <a href="configuration.html#conflicts">Einstellungen</a> lässt
+      sich festlegen welche Art von Warnungen zu berücksichtigen sind.</p>
+    <p>Die Warnliste verfügt über eine gewisse Differenzierung der Warnungen.
+      Hier die Symbolik:</p>
+    <p> </p>
+    <table>
+      <tbody>
+        <tr>
+          <td><img alt="" src="../images/warn-period.png"></td>
+          <td> Name existiert innerhalb des Warnzeitraums</td>
+        </tr>
+        <tr>
+          <td><img alt="" src="../images/warn-family.png"></td>
+          <td>Familienname existiert bereits am selben Tag</td>
+        </tr>
+        <tr>
+          <td><img alt="" src="../images/warn-absence.png"></td>
+          <td>Teilnehmer ist abwesend</td>
+        </tr>
+        <tr>
+          <td><img alt="" src="../images/alloc-hint.png"></td>
+          <td>Zuweisungshinweis des Teilnehmers</td>
+        </tr>
+        <tr>
+          <td><img alt="" src="../images/link-symbol.png"></td>
+          <td>Verlinkung; kombiniert mit einem der oberen Symbole, um eine
+            Zuweisung als Assistent zu kennzeichnen</td>
+        </tr>
+      </tbody>
+    </table>
+    <footer>
+      <table>
+        <tbody>
+          <tr>
+            <td>TMOrganizer - Hilfe </td>
+            <td>Copyright © 2016-2019 Harald Hanöfner - All rights reserved </td>
+          </tr>
+        </tbody>
+      </table>
+    </footer>
+  </body>
+</html>
