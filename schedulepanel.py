@@ -3,7 +3,7 @@
 ===============================================================================
 Name:        schedulepanel.py
 Author:      Hanöfner Harald
-Created:     05.01.2010
+Created:     04.11.2015
 Modified:    08.12.2016
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License
@@ -104,6 +104,14 @@ class SchedulePanel(wx.Panel):
         popupmenu.Append(item)
         self.Bind(wx.EVT_MENU, self.EditNodes, item)
 
+        #popupmenu.AppendSeparator()
+        submenu1 = wx.Menu()
+        if selcount == 2:
+            self.SwapSubMenu(submenu1)
+        item = wx.MenuItem(popupmenu, -1, _("Swap"), subMenu=submenu1)
+        popupmenu.Append(item)
+        item.Enable(selcount == 2)
+
         popupmenu.AppendSeparator()
         item = wx.MenuItem(popupmenu, -1, _("Block/Unblock"))
         popupmenu.Append(item)
@@ -133,14 +141,14 @@ class SchedulePanel(wx.Panel):
         item.Enable(selcount == 1)
 
         popupmenu.AppendSeparator()
-        item = wx.MenuItem(popupmenu, -1, _("Copy") + "\tCtrl+C")
-        popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, self.CopyNodes, item)
-        item.Enable(level.pos > 1)
-
         item = wx.MenuItem(popupmenu, -1, _("Cut") + "\tCtrl+X")
         popupmenu.Append(item)
         self.Bind(wx.EVT_MENU, self.CutNodes, item)
+        item.Enable(level.pos > 1)
+
+        item = wx.MenuItem(popupmenu, -1, _("Copy") + "\tCtrl+C")
+        popupmenu.Append(item)
+        self.Bind(wx.EVT_MENU, self.CopyNodes, item)
         item.Enable(level.pos > 1)
 
         item = wx.MenuItem(popupmenu, -1, _("Paste") + "\tCtrl+V")
@@ -169,9 +177,9 @@ class SchedulePanel(wx.Panel):
         self.Bind(wx.EVT_MENU, self.SendEmailNotification, item)
 
         popupmenu.AppendSeparator()
-        submenu1 = wx.Menu()
-        self.PrintSubmenu(submenu1)
-        item = wx.MenuItem(popupmenu, -1, _("Print"), subMenu=submenu1)
+        submenu2 = wx.Menu()
+        self.PrintSubmenu(submenu2)
+        item = wx.MenuItem(popupmenu, -1, _("Print"), subMenu=submenu2)
         popupmenu.Append(item)
         item.Enable(bool(selcount))
 
@@ -193,6 +201,27 @@ class SchedulePanel(wx.Panel):
         item = wx.MenuItem(popupmenu, -1,  _("Save as XML file..."))
         popupmenu.Append(item)
         self.parent.Bind(wx.EVT_MENU, self.SaveAsXMLFile, item)
+
+    def SwapSubMenu(self, popupmenu):
+        nodes = self.scheduletree.GetSelectedLevelsData()
+        if len(nodes) != 2:
+            return
+
+        def do_swap(mode):
+            self.scheduletree.SwapNodes(*(nodes+[mode]))
+            self.scheduletree.RefreshTreeSelection()
+
+        item = wx.MenuItem(popupmenu, -1, _("Students and assistants"))
+        popupmenu.Append(item)
+        self.Bind(wx.EVT_MENU, hhCurry.fix(do_swap, 1), item)
+
+        item = wx.MenuItem(popupmenu, -1, _("Students only"))
+        popupmenu.Append(item)
+        self.Bind(wx.EVT_MENU, hhCurry.fix(do_swap, 2), item)
+
+        item = wx.MenuItem(popupmenu, -1, _("Assistants only"))
+        popupmenu.Append(item)
+        self.Bind(wx.EVT_MENU, hhCurry.fix(do_swap, 3), item)
 
     #=========================================================================#
 
@@ -511,8 +540,8 @@ class SchedulePanel(wx.Panel):
         msg += "\n" + _("It resets all student dependent attributes.")
         cbox = _("Delete completely")
         msgdlg = hhMsgDlg.MsgDlg(self.parent, msg, _("Clear/Delete?"),
-            [(0, cbox)], style=wx.YES_NO|wx.NO_DEFAULT,
-            bmp_style=wx.ICON_INFORMATION)
+            checks=[(cbox, 0)],
+            style=wx.YES_NO|wx.NO_DEFAULT|wx.ICON_INFORMATION)
         msgdlg.SetMinSize((350, -1))
         msgdlg.Fit()
         msgdlg.CenterOnParent()

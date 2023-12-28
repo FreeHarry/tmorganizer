@@ -3,7 +3,7 @@
 ===============================================================================
 Name:        printing.py
 Author:      Hanöfner Harald
-Created:     14.01.2010
+Created:     04.11.2015
 Modified:    08.12.2016
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License
@@ -168,15 +168,14 @@ class PrintBase:
         self.data = data  # a list of data objects
 
         # set this as pre default; can be changed in temp choice dlg
-        self.save_pdf2path = tmoglob.opt["print/pdfToPath"]
+        self.save_pdf2path = tmoglob.opt["print/openSaveDlg"]
         self.ign_fgbgcolors = tmoglob.opt["print/ignColors"]
 
     #=========================================================================#
 
     def _err_message(self, err):
-        msgdlg = wx.MessageDialog(self.parent,
-            _("Print error:") + " %s" % err,
-            _("Printing"), wx.OK|wx.ICON_ERROR)
+        msgdlg = wx.MessageDialog(self.parent, str(err),
+            _("Print error"), wx.OK|wx.ICON_ERROR)
         msgdlg.ShowModal()
 
     def _print_xsl2pdf(self, templatepath, template_name, xmltext):
@@ -189,7 +188,7 @@ class PrintBase:
             if fdlg.ShowModal() != wx.ID_OK:
                 return
 
-            xmlpath = os.path.splitext(fdlg.GetPath())[0] + ".xml"
+            xmlpath = fdlg.GetPath()
             with open(xmlpath, "w", encoding="utf-8") as f:
                 f.write(xmltext)
             return
@@ -206,35 +205,53 @@ class PrintBase:
                 f.write(xsldata)
             _tempfiles2remove.append(templatepath)
 
-        converter = tmoglob.get_abs_dir(tmoglob.opt["print/convCmd"])
-        xmlpath = None
+        # detect the converter
+        for searchpath in [tmoglob.configdir_user, tmoglob.configdir]:
+            converter = tmoglob.get_abs_dir(tmoglob.opt["print/convCmd"],
+                cwd=searchpath)
+            if os.path.exists(converter):
+                break
+        else:
+            raise PrintError("Converter '{}' does not exist!".format(
+                tmoglob.opt["print/convCmd"]))
+
+        # clean output path buffer
+        for templ in list(tmoglob.opt["print/outputPaths"].keys()):
+            if not os.path.exists(templ):
+                tmoglob.opt["print/outputPaths"].pop(templ, None)
+
+        # create a tempdir
+        tempdir = tempfile.mkdtemp()
+        _tempfiles2remove.append(tempdir)
+
+        # detect the pdf output path
+        pdfpath = tmoglob.opt["print/outputPaths"].get(templatepath.lower())
+        if not pdfpath:
+            if self.save_pdf2path:
+                pdfpath = os.path.join(os.path.expanduser("~"), template_name)
+            else:
+                pdfpath = os.path.join(tempdir, template_name)
+            pdfpath += ".pdf"
+
         if self.save_pdf2path:
             fdlg = wx.FileDialog(self.parent, _("Save PDF-file"),
-                "", template_name,
-                wildcard="PDF file (*.pdf)|*.pdf",
+                *os.path.split(pdfpath), wildcard=tmoglob.get_fd_wildcards(5),
                 style=wx.FD_SAVE)
             if fdlg.ShowModal() != wx.ID_OK:
                 return
-            xmlpath = os.path.splitext(fdlg.GetPath())[0]
-            with open(xmlpath, "w", encoding="utf-8") as f:
-                f.write(xmltext)
-            _tempfiles2remove.append(xmlpath)
-        else:
-            tempdir = tempfile.mkdtemp()
-            xmlpath = os.path.join(tempdir, template_name)
-            with open(xmlpath, "w", encoding="utf-8") as f:
-                f.write(xmltext)
-            _tempfiles2remove.append(tempdir)
+            pdfpath = fdlg.GetPath()
 
-        if not xmlpath:
-            return
+        pdfdir = os.path.dirname(pdfpath)
+        if not os.path.exists(pdfdir):
+            raise PrintError("Pdf output dir '{}' does not exist!".format(
+                pdfdir))
+        elif os.path.exists(pdfpath):
+            tmoglob.remove_path(pdfpath, silent=False)
 
-        # register files to remove
-        pdfpath = xmlpath + ".pdf"
-        if os.path.exists(pdfpath):
-            tmoglob.remove_path(pdfpath)
-        if not self.save_pdf2path:
-            _tempfiles2remove.append(pdfpath)
+        # write xml file
+        xmlpath = os.path.join(tempdir, template_name + ".xml")
+        with open(xmlpath, "w", encoding="utf-8") as f:
+            f.write(xmltext)
 
         # open process with args:
         # CONVERTER, XMLFILE, XSLFILE, PDFFILE, LANG
@@ -388,7 +405,8 @@ class PrintTemplate(PrintBase):
     #=========================================================================#
 
     def print_it(self, template="", whole_weeks=False, xml_output=False):
-        usertempdir = tmoglob.opt["print/userTempDir"]
+        usertempdir = tmoglob.get_abs_dir(tmoglob.opt["print/userTempDir"],
+            cwd=tmoglob.configdir_user)
         atypes = set()
 
         # check existing of printing template
@@ -418,7 +436,8 @@ class PrintTemplate(PrintBase):
                 path = os.path.join(tmoglob.templdir, templ)
                 templates.append((path, name, True))
             for templ in tmoglob.get_files2dir(usertempdir, 1, r".*\.(xsl)$"):
-                templates.append((templ, os.path.splitext(templ)[0], False))
+                path = os.path.join(usertempdir, templ)
+                templates.append((path, os.path.splitext(templ)[0], False))
 
             # open choice dialog
             dlg = ChoiceTemplateDialog(self.parent,
@@ -435,8 +454,7 @@ class PrintTemplate(PrintBase):
 
         # check the template path
         if template:
-            templatepath = os.path.join(tmoglob.get_abs_dir(usertempdir),
-                template)
+            templatepath = os.path.join(usertempdir, template)
             if not os.path.isfile(templatepath):
                 self._err_message(_("Printing template doesn't exist!"))
                 return
@@ -575,12 +593,14 @@ _columns = (
     # label, width, alignment, getter, [sorter]
     baselist.Column(_("Templates"), 200, 0,
         lambda a:a[1]),
+    baselist.Column(_("Output path"), 50, 0,
+        lambda a:tmoglob.opt["print/outputPaths"].get(a[0].lower(), "")),
     )
 
 class TemplateListCtrl(baselist.BaseList):
     def __init__(self, parent):
         super().__init__(parent, _columns, True,
-            style=wx.LC_REPORT|wx.LC_VIRTUAL|wx.LC_SINGLE_SEL|wx.LC_NO_HEADER)
+            style=wx.LC_REPORT|wx.LC_VIRTUAL|wx.LC_SINGLE_SEL)
 
         self.setResizeColumn(1)  # the real number; starts from one
         self.std_color = wx.Colour("Blue")
@@ -612,12 +632,14 @@ class ChoiceTemplateDialog(wx.Dialog):
         # create widgets
         self.printlist = TemplateListCtrl(self)
         self.Bind(wx.EVT_LIST_ITEM_ACTIVATED, self.OnOk, self.printlist)
+        self.printlist.Bind(wx.EVT_LIST_ITEM_RIGHT_CLICK, self.PopupPrintlist)
 
         # typ row
         self.st2 = wx.StaticText(self, -1, _("Type:"))
         self.cb1 = BitmapComboBox(self, -1, "", size=(250, -1),
             style=wx.CB_READONLY)
         self.BuildATypeList(last_template_choice[0])
+        self.cb1.Bind(wx.EVT_COMBOBOX, self.OnComboBox1)
 
         bmp = tmoimg.bmp(r"sel-categories")
         self.but1 = wx.Button(self, -1, style=wx.BU_EXACTFIT)
@@ -633,12 +655,12 @@ class ChoiceTemplateDialog(wx.Dialog):
         self.checkb1.SetValue(tmoglob.opt["print/ignColors"])
 
         self.checkb2 = wx.CheckBox(self, -1,
-            _("Save pdf output to specific path"))
-        self.checkb2.SetValue(tmoglob.opt["print/pdfToPath"])
+            _("Open 'Save as' dialog before printing"))
+        self.checkb2.SetValue(tmoglob.opt["print/openSaveDlg"])
 
         bmp = tmoimg.bmp(r"options-close")
         self.butOpt = wx.Button(self, -1, style=wx.BU_EXACTFIT)
-        self.butOpt.SetToolTip(_("Show/hide special options"))
+        self.butOpt.SetToolTip(_("Show/hide extra options"))
         self.butOpt.SetBitmap(bmp)
         self.Bind(wx.EVT_BUTTON, self.OnShowOptions, self.butOpt)
 
@@ -694,6 +716,43 @@ class ChoiceTemplateDialog(wx.Dialog):
 
     #=========================================================================#
 
+    def PopupPrintlist(self, event):
+        popupmenu = wx.Menu()
+
+        item = wx.MenuItem(popupmenu, -1, _("Edit output path"))
+        popupmenu.Append(item)
+        self.Bind(wx.EVT_MENU, self.OnSetOutputPath, item)
+
+        self.printlist.PopupMenu(popupmenu)
+        popupmenu.Destroy()
+        self.Update()
+        event.Skip()
+
+    def OnComboBox1(self, event):
+        if 2 < self.cb1.GetCount() == self.cb1.GetSelection()+1:
+            tmoglob.opt["print/lastAtypes"].clear()
+            last_template_choice[0] = 0
+            self.BuildATypeList()
+        event.Skip()
+
+    def OnSetOutputPath(self, event):
+        item_id = self.printlist.GetFirstSelected()
+        templpath, name, isstd = self.printlist.GetDataFromIndex(item_id)
+        key = templpath.lower()
+        path = tmoglob.opt["print/outputPaths"].get(key)
+        if not path:
+            path = os.path.join(os.path.expanduser("~"), name + ".pdf")
+
+        dlg = FilePickerDlg(self, _("Edit output path"), path,
+            tmoglob.get_fd_wildcards(5))
+        if dlg.ShowModal() == wx.ID_OK:
+            newpath = dlg.GetPath()
+            if not newpath:
+                tmoglob.opt["print/outputPaths"].pop(key, None)
+            tmoglob.opt["print/outputPaths"][key] = newpath
+            self.printlist.Refresh()
+        dlg.Destroy()
+
     def OnShowOptions(self, event):
         state = self.checkb1.IsShown()^1
         if state:
@@ -725,7 +784,8 @@ class ChoiceTemplateDialog(wx.Dialog):
                 return
             atypes = [active_atypes[i] for i in sel]
             if atypes:
-                tmoglob.update_history(tmoglob.opt["print/lastAtypes"], atypes, 10)
+                tmoglob.update_history(tmoglob.opt["print/lastAtypes"],
+                    atypes, 10)
             self.BuildATypeList(int(bool(atypes)))
 
         # show the popup right below or above the button
@@ -758,6 +818,8 @@ class ChoiceTemplateDialog(wx.Dialog):
         self.cb1.Clear()
         for item in items:
             self.cb1.Append(item, tmoimg.bmp(r"atype"))
+        if clean_atypes:
+            self.cb1.Append(_("[Clear this history]"), tmoimg.bmp(r"clear"))
         self.cb1.Select(sel)
         self.cb1.Thaw()
         self.printlist.SetFocus()
@@ -905,6 +967,8 @@ class ConsoleDlg(wx.Dialog):
         # set last dimension
         tmoglob.opt["dimensions"].load_dim(self)
 
+    #=========================================================================#
+
     def OnKeyAll(self, event):
         key = event.GetKeyCode()
         if key == wx.WXK_ESCAPE:
@@ -925,6 +989,71 @@ class ConsoleDlg(wx.Dialog):
         # save dimension
         tmoglob.opt["dimensions"].save_dim(self)
         self.Destroy()
+
+#=============================================================================#
+
+class FilePickerDlg(wx.Dialog):
+    def __init__(self, parent, title, path="",
+         wildcards=tmoglob.get_fd_wildcards(0)):
+        super().__init__(parent, -1, title,
+            style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER)
+        self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
+
+        self.parent = parent
+        self.path = path
+
+        # widgets
+        stbox1 = wx.StaticBox(self, -1, "")
+
+        self.st1 = wx.StaticText(self, -1, _("Path:"))
+        self.fbrowse1 = wx.FilePickerCtrl(self, -1, self.path,
+            wildcard=wildcards, size=(350, -1),
+            style=wx.FLP_USE_TEXTCTRL|wx.FLP_OPEN|wx.FLP_SMALL)
+        self.fbrowse1.GetTextCtrl().SetToolTip(
+            _("If empty, a temporary path is used"))
+
+        # events
+        self.Bind(wx.EVT_CLOSE, self.OnClose)
+        self.b1 = wx.Button(self, wx.ID_OK, _("Ok"))
+        self.Bind(wx.EVT_BUTTON, self.OnOk, self.b1)
+        self.b2 = wx.Button(self, wx.ID_CANCEL, _("Cancel"))
+        self.Bind(wx.EVT_BUTTON, self.OnClose, self.b2)
+
+        # sizer
+        self.Box100 = wx.StaticBoxSizer(stbox1, wx.HORIZONTAL)
+        self.Box100.Add(self.st1, 0, wx.ALIGN_CENTER_VERTICAL|wx.RIGHT, 2)
+        self.Box100.Add(self.fbrowse1, 1, wx.EXPAND)
+
+        self.Box500 = wx.BoxSizer(wx.HORIZONTAL)
+        self.Box500.Add(self.b1, 1, wx.EXPAND|wx.ALL, 5)
+        self.Box500.Add(self.b2, 1, wx.EXPAND|wx.ALL, 5)
+
+        self.BoxAll = wx.BoxSizer(wx.VERTICAL)
+        self.BoxAll.Add(self.Box100, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 2)
+        self.BoxAll.Add(self.Box500, 0, wx.ALIGN_RIGHT|wx.ALL, 2)
+
+        self.SetAutoLayout(True)
+        self.SetSizer(self.BoxAll)
+        self.Layout()
+        self.Fit()
+
+        w, h = self.GetBestSize()
+        self.SetMinSize((w, h))
+        self.SetMaxSize((-1, h))
+
+    #=========================================================================#
+
+    def GetPath(self):
+        return self.fbrowse1.GetPath().strip()
+
+    def OnOk(self, event):
+        self.OnClose(event)
+
+    def OnClose(self, event):
+        if self.parent:
+            self.EndModal(event.GetId())
+        else:
+            self.Destroy()
 
 if __name__ == '__main__' :
     pass

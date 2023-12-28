@@ -3,11 +3,11 @@
 ===============================================================================
 Name:        tmogui.py
 Author:      Hanöfner Harald
-Created:     05.01.2010
-Modified:    30.05.2017
-Copyright:   (C) 2017-2017 by Hanöfner
+Created:     04.11.2015
+Modified:    17.07.2017
+Copyright:   (C) 2016-2017 by Hanöfner
 Licence:     GNU General Public License
-Version:     1.6.0
+Version:     1.7.0
 OS:          Windows
 ===============================================================================
 
@@ -17,8 +17,8 @@ Jehovahs Witnesses.
 
 """
 
-__version__ =  "1.6.0"
-__date__ = "30.05.2017"
+__version__ =  "1.7.0"
+__date__ = "17.07.2017"
 __author__ = "Hanöfner Harald"
 
 import wx
@@ -36,8 +36,6 @@ import tempfile
 import threading
 import subprocess
 import webbrowser
-import io
-import queue
 
 import hhOptFile
 import hhStatusbar
@@ -46,6 +44,7 @@ import hhProgressBar
 import hhScrollMsgDlg
 import hhMsgDlg
 import hhCurry
+import hhPath
 
 import tmoglob  # load first; set global options and installing translation!!!
 import tmodata
@@ -68,6 +67,7 @@ import meetingmanager
 import absencemanager
 import checkdlg
 import allocdlg
+import renamedlg
 
 
 _search_modes = {
@@ -87,17 +87,17 @@ class TMOWin(wx.Frame):
         self.parent = parent
         self.win_title = title  # current name in window titlebar
         self.is_modify = False  # modify state of open file
+        self.cur_year = datetime.datetime.today().year  # current year in tbar
         self.globsel = {}  # buffer for current selections
-        self.cur_year = datetime.datetime.today().year  # current year in toolbar
         self.threads = []  # buffer for active threads
+        self.permissions = tmoglob.Permissions()  # current permissions
         self.search_cols = []  # buffer for choosen filter columns in searchbar
 
-        # menu and toolbar item buffer, to change item states
-        self.m_items_std = []  # menu items; disabled if no project opened
-        self.t_items_std = []  # toolbar items; disabled if no project opened
-        self.mt_items_save = []  # menu and toolbar items for saving
-        self.mt_items_toogle = [] # menu and toolbar items for details win
-        self.notifyitem = None  # toolbar item for notification
+        # menu and toolbar item buffers; offers separated access to specific
+        #  item classes
+        self.menu_items = {"project":[], "save":[], "toogle":[]}
+        self.tbar_items = {"project":[], "save":[], "toogle":[], "notify":[],
+            "user":[]}
 
         # set program icon
         appicon = os.path.join(tmoglob.appdir, r"app.ico")
@@ -123,36 +123,36 @@ class TMOWin(wx.Frame):
         item = wx.MenuItem(self.menu1, -1, _("Close") + "\tCtrl+W")
         self.menu1.Append(item)
         self.Bind(wx.EVT_MENU, self.CloseProject, item)
-        self.m_items_std.append(item)
+        self.menu_items["project"].append(item)
 
         self.menu1.AppendSeparator()
         item = wx.MenuItem(self.menu1, -1, _("Save") + "\tCtrl+S")
         self.menu1.Append(item)
         self.Bind(wx.EVT_MENU, self.SaveProject, item)
-        self.m_items_std.append(item)
-        self.mt_items_save.append(item)
+        self.menu_items["project"].append(item)
+        self.menu_items["save"].append(item)
 
         item = wx.MenuItem(self.menu1, -1, _("Save as..."))
         self.menu1.Append(item)
         self.Bind(wx.EVT_MENU, self.SaveProjectAs, item)
-        self.m_items_std.append(item)
+        self.menu_items["project"].append(item)
 
         self.menu1.AppendSeparator()
         self.m1_submenu1 = wx.Menu()
         item = wx.MenuItem(self.menu1, -1, _("Print"), subMenu=self.m1_submenu1)
         self.menu1.Append(item)
-        self.m_items_std.append(item)
+        self.menu_items["project"].append(item)
 
         self.menu1.AppendSeparator()
         item = wx.MenuItem(self.menu1, -1, _("Project info..."))
         self.menu1.Append(item)
         self.Bind(wx.EVT_MENU, self.ShowInfoWin, item)
-        self.m_items_std.append(item)
+        self.menu_items["project"].append(item)
 
         item = wx.MenuItem(self.menu1, -1, _("Project properties...") + "\tCtrl+E")
         self.menu1.Append(item)
         self.Bind(wx.EVT_MENU, self.EditProperties, item)
-        self.m_items_std.append(item)
+        self.menu_items["project"].append(item)
 
         self.menu1.AppendSeparator()
         item = wx.MenuItem(self.menu1, -1, _("Exit"))
@@ -198,7 +198,7 @@ class TMOWin(wx.Frame):
         item = wx.MenuItem(self.menu4, -1, _("Import from other project..."))
         self.menu4.Append(item)
         self.Bind(wx.EVT_MENU, self.ImportStudentsFromProject, item)
-        self.m_items_std.append(item)
+        self.menu_items["project"].append(item)
 
         self.menu5 = wx.Menu()
         self.menuBar.Append(self.menu5, _("View"))
@@ -250,7 +250,7 @@ class TMOWin(wx.Frame):
         self.menu5.Append(item)
         self.Bind(wx.EVT_MENU, self.ToggleDetails, item)
         item.Check(tmoglob.opt["view/showDetails"])
-        self.mt_items_toogle.append(item)
+        self.menu_items["toogle"].append(item)
 
         self.menu5.AppendSeparator()
         item = wx.MenuItem(self.menu5, -1, _("Show grid style"),
@@ -289,13 +289,17 @@ class TMOWin(wx.Frame):
         self.menu7.Append(item)
         self.Bind(wx.EVT_MENU, self.OnCheckForUpdates, item)
 
+        item = wx.MenuItem(self.menu7, -1, _("User directory"))
+        self.menu7.Append(item)
+        self.Bind(wx.EVT_MENU, self.OnOpenUserConfigDir, item)
+
         self.menu7.AppendSeparator()
         item = wx.MenuItem(self.menu7, -1, _("Jw.org"))
         self.menu7.Append(item)
         self.Bind(wx.EVT_MENU, self.OnOpenJwOrg, item)
 
         self.menu7.AppendSeparator()
-        item = wx.MenuItem(self.menu7, -1, _("About TMOrganizer..."))
+        item = wx.MenuItem(self.menu7, -1, _("About TMOrganizer"))
         self.menu7.Append(item)
         self.Bind(wx.EVT_MENU, self.OnInfo, item)
 
@@ -359,96 +363,97 @@ class TMOWin(wx.Frame):
 
         # add toolbar
         self.tb1 = aui.AuiToolBar(self, -1, wx.DefaultPosition, wx.DefaultSize,
-            agwStyle=aui.AUI_TB_OVERFLOW|aui.AUI_TB_TEXT|aui.AUI_TB_HORZ_TEXT)
+            agwStyle=aui.AUI_TB_OVERFLOW|aui.AUI_TB_HORZ_TEXT)
         self.tb1.SetToolBitmapSize(wx.Size(16, 16))
 
         idn = wx.NewId()
         bmp = tmoimg.bmp(r"file-new")
-        self.tb1.AddSimpleTool(idn, "", bmp, _("New...") + " (Ctrl+N)")
-        self.tb1.SetToolDisabledBitmap(idn, bmp.ConvertToDisabled())
+        self.tb1.AddTool(idn, "", bmp, bmp.ConvertToDisabled(), wx.ITEM_NORMAL,
+            _("New...") + " (Ctrl+N)")
         self.Bind(wx.EVT_TOOL, self.NewProject, id=idn)
 
         idn = wx.NewId()
         bmp = tmoimg.bmp(r"file-open")
-        self.tb1.AddSimpleTool(idn, "", bmp, _("Open...") + " (Ctrl+O)")
-        self.tb1.SetToolDisabledBitmap(idn, bmp.ConvertToDisabled())
+        self.tb1.AddTool(idn, "", bmp, bmp.ConvertToDisabled(), wx.ITEM_NORMAL,
+            _("Open...") + " (Ctrl+O)")
         self.Bind(wx.EVT_TOOL, self.OpenProject, id=idn)
 
         idn = wx.NewId()
         bmp = tmoimg.bmp(r"file-save")
-        self.tb1.AddSimpleTool(idn, "", bmp, _("Save") + " (Ctrl+S)")
-        self.tb1.SetToolDisabledBitmap(idn, bmp.ConvertToDisabled())
+        self.tb1.AddTool(idn, "", bmp, bmp.ConvertToDisabled(), wx.ITEM_NORMAL,
+            _("Save") + " (Ctrl+S)")
         self.Bind(wx.EVT_TOOL, self.SaveProject, id=idn)
-        self.t_items_std.append(idn)
-        self.mt_items_save.append(idn)
+        self.tbar_items["project"].append(idn)
+        self.tbar_items["save"].append(idn)
 
         idn = wx.NewId()
         bmp = tmoimg.bmp(r"file-close")
-        self.tb1.AddSimpleTool(idn, "", bmp, _("Close") + " (Ctrl+W)")
-        self.tb1.SetToolDisabledBitmap(idn, bmp.ConvertToDisabled())
+        self.tb1.AddTool(idn, "", bmp, bmp.ConvertToDisabled(), wx.ITEM_NORMAL,
+            _("Close") + " (Ctrl+W)")
         self.Bind(wx.EVT_TOOL, self.CloseProject, id=idn)
-        self.t_items_std.append(idn)
+        self.tbar_items["project"].append(idn)
 
         self.tb1.AddSeparator()
         idn = wx.NewId()
         bmp = tmoimg.bmp(r"print")
-        self.tb1.AddSimpleTool(idn, "", bmp, _("Print..."))
-        self.tb1.SetToolDisabledBitmap(idn, bmp.ConvertToDisabled())
-        self.Bind(aui.EVT_AUITOOLBAR_TOOL_DROPDOWN, self.PrintNodes, id=idn)
+        self.tb1.AddTool(idn, "", bmp, bmp.ConvertToDisabled(), wx.ITEM_NORMAL,
+            _("Print..."))
         self.tb1.SetToolDropDown(idn, True)
-        self.t_items_std.append(idn)
+        self.Bind(aui.EVT_AUITOOLBAR_TOOL_DROPDOWN, self.PrintNodes, id=idn)
+        self.tbar_items["project"].append(idn)
 
         self.tb1.AddSeparator()
         idn = wx.NewId()
         bmp = tmoimg.bmp(r"project-info")
-        self.tb1.AddSimpleTool(idn, "", bmp, _("Project info..."))
-        self.tb1.SetToolDisabledBitmap(idn, bmp.ConvertToDisabled())
+        self.tb1.AddTool(idn, "", bmp, bmp.ConvertToDisabled(), wx.ITEM_NORMAL,
+            _("Project info..."))
         self.Bind(wx.EVT_TOOL, self.ShowInfoWin, id=idn)
-        self.t_items_std.append(idn)
+        self.tbar_items["project"].append(idn)
 
         idn = wx.NewId()
         bmp = tmoimg.bmp(r"properties")
-        self.tb1.AddSimpleTool(idn, "", bmp, _("Project properties...") + " (Ctrl+E)")
-        self.tb1.SetToolDisabledBitmap(idn, bmp.ConvertToDisabled())
+        self.tb1.AddTool(idn, "", bmp, bmp.ConvertToDisabled(), wx.ITEM_NORMAL,
+            _("Project properties...") + " (Ctrl+E)")
         self.Bind(wx.EVT_TOOL, self.EditProperties, id=idn)
-        self.t_items_std.append(idn)
+        self.tbar_items["project"].append(idn)
 
         idn = wx.NewId()
         bmp = tmoimg.bmp(r"preferences")
-        self.tb1.AddSimpleTool(idn, "", bmp, _("Settings..."))
-        self.tb1.SetToolDisabledBitmap(idn, bmp.ConvertToDisabled())
+        self.tb1.AddTool(idn, "", bmp, bmp.ConvertToDisabled(), wx.ITEM_NORMAL,
+            _("Settings..."))
         self.Bind(wx.EVT_TOOL, self.OpenOptionDlg, id=idn)
 
         self.tb1.AddSeparator()
         idn = wx.NewId()
         bmp = tmoimg.bmp(r"details")
-        self.tb1.AddCheckTool(idn, "", bmp, bmp, _("Show details"))
-        self.tb1.SetToolDisabledBitmap(idn, bmp.ConvertToDisabled())
+        self.tb1.AddTool(idn, "", bmp, bmp.ConvertToDisabled(), wx.ITEM_CHECK,
+            _("Show details"))
         self.tb1.ToggleTool(idn, tmoglob.opt["view/showDetails"])
         self.Bind(wx.EVT_TOOL, self.ToggleDetails, id=idn)
-        self.t_items_std.append(idn)
-        self.mt_items_toogle.append(idn)
+        self.tbar_items["project"].append(idn)
+        self.tbar_items["toogle"].append(idn)
 
         self.tb1.AddSeparator()
-        idn = self.notifyitem = wx.NewId()
+        idn = wx.NewId()
         bmp = tmoimg.bmp(r"notify")
-        self.tb1.AddSimpleTool(idn, "", bmp, _("Send pending notifications..."))
-        self.tb1.SetToolDisabledBitmap(idn, bmp.ConvertToDisabled())
+        self.tb1.AddTool(idn, "", bmp, bmp.ConvertToDisabled(), wx.ITEM_NORMAL,
+            _("Send pending notifications..."))
         self.Bind(wx.EVT_TOOL, self.NotifyPendingStudents, id=idn)
-        self.t_items_std.append(idn)
+        self.tbar_items["project"].append(idn)
+        self.tbar_items["notify"].append(idn)
 
         self.tb1.AddSeparator()
         idn = wx.NewId()
         bmp = tmoimg.bmp(r"view-tree")
-        self.tb1.AddSimpleTool(idn, "", bmp, _("Fold/unfold tree"))
-        self.tb1.SetToolDisabledBitmap(idn, bmp.ConvertToDisabled())
+        self.tb1.AddTool(idn, "", bmp, bmp.ConvertToDisabled(), wx.ITEM_NORMAL,
+            _("Fold/unfold tree"))
         self.Bind(wx.EVT_TOOL, self.FoldUnfoldTree, id=idn)
-        self.t_items_std.append(idn)
+        self.tbar_items["project"].append(idn)
 
         self.tb1.AddSeparator()
         idn = wx.NewId()
-        label = _("Current year:")
-        self.tb1.AddLabel(idn, label, self.tb1.GetTextExtent(label)[0])
+        label = _("Year:")
+        self.tb1.AddLabel(idn, label, self.tb1.GetTextExtent(label).width)
 
         self.sc1 = wx.SpinCtrl(self.tb1, -1, "", size=(60, -1),
             style=wx.SP_ARROW_KEYS|wx.TE_PROCESS_ENTER)
@@ -456,15 +461,15 @@ class TMOWin(wx.Frame):
         self.sc1.SetValue(self.cur_year)
         self.sc1.Bind(wx.EVT_SPINCTRL, self.OnSpinButton)
         self.sc1.Bind(wx.EVT_TEXT_ENTER, self.OnSpinButton)
-        self.tb1.AddControl(self.sc1, _("Current Year:"))
+        self.tb1.AddControl(self.sc1)
 
         idn = wx.NewId()
         bmp = tmoimg.bmp(r"today")
-        self.tb1.AddSimpleTool(idn, "", bmp, _("Select the current week"))
-        self.tb1.SetToolDisabledBitmap(idn, bmp.ConvertToDisabled())
-        self.Bind(aui.EVT_AUITOOLBAR_TOOL_DROPDOWN, self.SelectNodes, id=idn)
+        self.tb1.AddTool(idn, "", bmp, bmp.ConvertToDisabled(), wx.ITEM_NORMAL,
+            _("Select the current week"))
         self.tb1.SetToolDropDown(idn, True)
-        self.t_items_std.append(idn)
+        self.Bind(aui.EVT_AUITOOLBAR_TOOL_DROPDOWN, self.SelectNodes, id=idn)
+        self.tbar_items["project"].append(idn)
 
         self.tb1.AddSeparator()
         self.searchc1 = searchctrl.SearchCtrl(self.tb1, size=(200, -1))
@@ -479,37 +484,57 @@ class TMOWin(wx.Frame):
 
         idn = wx.NewId()
         bmp = tmoimg.bmp(r"sel-columns")
-        self.tb1.AddSimpleTool(idn, "", bmp, _("Choose search columns"))
-        self.tb1.SetToolDisabledBitmap(idn, bmp.ConvertToDisabled())
+        self.tb1.AddTool(idn, "", bmp, bmp.ConvertToDisabled(), wx.ITEM_NORMAL,
+            _("Choose search columns"))
         self.Bind(wx.EVT_TOOL, self.OnSetColumns, id=idn)
         self.OnSetColumns(None, idn)  # initialize state
-        self.t_items_std.append(idn)
+        self.tbar_items["project"].append(idn)
 
         self.tb1.AddSeparator()
         idn = wx.NewId()
         bmp = tmoimg.bmp(r"mark-all")
-        self.tb1.AddSimpleTool(idn, "", bmp, _("Mark all matches"))
-        self.tb1.SetToolDisabledBitmap(idn, bmp.ConvertToDisabled())
+        self.tb1.AddTool(idn, "", bmp, bmp.ConvertToDisabled(), wx.ITEM_NORMAL,
+            _("Mark all matches"))
         self.Bind(wx.EVT_TOOL, self.MarkAllMatches, id=idn)
-        self.t_items_std.append(idn)
+        self.tbar_items["project"].append(idn)
 
         idn = wx.NewId()
         bmp = tmoimg.bmp(r"find-prev")
-        self.tb1.AddSimpleTool(idn, "", bmp, _("Previous match"))
-        self.tb1.SetToolDisabledBitmap(idn, bmp.ConvertToDisabled())
+        self.tb1.AddTool(idn, "", bmp, bmp.ConvertToDisabled(), wx.ITEM_NORMAL,
+            _("Previous match"))
         self.Bind(wx.EVT_TOOL, self.Go2PrevMatch, id=idn)
-        self.t_items_std.append(idn)
+        self.tbar_items["project"].append(idn)
 
         idn = wx.NewId()
         bmp = tmoimg.bmp(r"find-next")
-        self.tb1.AddSimpleTool(idn, "", bmp, _("Next match"))
-        self.tb1.SetToolDisabledBitmap(idn, bmp.ConvertToDisabled())
+        self.tb1.AddTool(idn, "", bmp, bmp.ConvertToDisabled(), wx.ITEM_NORMAL,
+            _("Next match"))
         self.Bind(wx.EVT_TOOL, self.Go2NextMatch, id=idn)
-        self.t_items_std.append(idn)
+        self.tbar_items["project"].append(idn)
 
         idn = wx.NewId()
         label = ""
         self.match_num_label = self.tb1.AddLabel(idn, label)
+
+        self.tb1.AddStretchSpacer()
+        self.tb1.AddSeparator()
+
+        idn = wx.NewId()
+        bmp = tmoimg.bmp(r"user")
+        self.tb1.AddTool(idn, tmoglob.get_user(), bmp, bmp.ConvertToDisabled(),
+             wx.ITEM_NORMAL, _("The current user"))
+        self.Bind(wx.EVT_TOOL, self.SetUserName, id=idn)
+        self.tbar_items["user"].append(idn)
+
+        self.tb1.AddSeparator()
+        idn = wx.NewId()
+        bmp = tmoimg.bmp(r"write-off")
+        self.tb1.AddTool(idn, "", bmp, bmp.ConvertToDisabled(), wx.ITEM_NORMAL,
+            _("Write permissions"))
+        self.Bind(wx.EVT_TOOL, self.CheckPermissions, id=idn)
+        self.tbar_items["project"].append(idn)
+        self.tbar_items["user"].append(idn)
+
         self.tb1.Realize()
 
         # add toolbar panes
@@ -628,10 +653,6 @@ class TMOWin(wx.Frame):
         # buffer for initial start functions
         start_func = []
 
-        # add 'check updates'-method to start buffer
-        if tmoglob.opt["general/autoUpdCheck"]:
-            start_func.append([self.OnCheckForUpdates, (None, True)])
-
         # add 'open project from cmd or last file'-method to start buffer
         if len(sys.argv) > 1:
             start_func.append([self.OpenProjectDirect,
@@ -639,6 +660,10 @@ class TMOWin(wx.Frame):
         elif tmoglob.opt["lastFile"][0] and tmoglob.opt["lastFile"][1]:
             start_func.append([self.OpenProjectDirect,
                 (tmoglob.opt["lastFile"][1],)])
+
+        # add 'check updates'-method to start buffer
+        if tmoglob.opt["general/autoUpdCheck"]:
+            start_func.append([self.OnCheckForUpdates, (None, True)])
 
         # do start initial functions
         def execute_start_func():
@@ -736,25 +761,44 @@ class TMOWin(wx.Frame):
     #=========================================================================#
 
     def start_threads(self):
-        # Threads are only activ at a open project! Will be closed/restarted
-        # at closing/opening projects
-        # load bitmaps outside threads; inside loading can cause a crash
-        self.notify_bmp1 = tmoimg.bmp(r"notify")
-        self.notify_bmp2 = tmoimg.bmp(r"notify-green")
+        # Threads are only active at an opened project. They will be
+        # closed/restarted at closing/opening projects.
 
-        # build threads
-        self.threads = []
-        for func in (self.NotifyAutomatic,):
-            new_thread = tmoglob.MonitorThread(target=func)
-            new_thread.daemon = True
-            new_thread.start()
-            self.threads.append(new_thread)
+        # 1. thread controls the notify automatic
+        # Loading bitmaps outside the thread; do it inside can cause a crash!
+        thread_1 = {
+            "target": self.NotifyAutomatic,
+            "name": "NotifyAutomatic",
+            "args": (tmoimg.bmp(r"notify"), tmoimg.bmp(r"notify-green")),
+            "kwargs": {},
+            }
+
+        # 2. thread controls the cloud checking
+        # Loading bitmaps outside the thread; do it inside can cause a crash!
+        thread_2 = {
+            "target": self.CloudChecker,
+            "name": "CloudChecker",
+            "args": (tmoimg.bmp(r"write-on"), tmoimg.bmp(r"write-off"),
+                tmoimg.bmp(r"write-refresh")),
+            "kwargs": {},
+            }
+
+        # Create and start threads
+        self.threads = {}
+        for data in [thread_1, thread_2]:
+            thread = tmoglob.MonitorThread(**data)
+            thread.daemon = True
+            thread.start()
+            self.threads[thread.name] = thread
+            #print("Thread '{}' started.".format(thread.name))
 
     def terminate_threads(self):
-        for t in self.threads:
-            t.terminate()
-            t.join()
-        self.threads = []
+        while self.threads:
+            name, thread = self.threads.popitem()
+            if thread:
+                thread.terminate()
+                thread.join()
+                #print("Thread '{}' terminated.".format(name))
 
     #=========================================================================#
 
@@ -792,64 +836,61 @@ class TMOWin(wx.Frame):
 
         return submenu
 
-    def create_backup(self, fname):
-        fpath = os.path.join(tmoglob.appdir, fname)
+    def create_backup(self, fpath):
+        if not tmoglob.opt["backup/dirs"]:
+            return
         try:
-            # check backup dirs
-            checkdir = os.path.dirname(fpath).lower()
+            # collect proper backupdirs
             backupdirs = []
-            for bpath in tmoglob.opt["backup/dirs"]:
-                # check computername, if it given
-                if "::" in bpath:
-                    computer, bpath = bpath.split("::", 1)
-                    cur_computer = str(
-                        os.environ.get("COMPUTERNAME", "").lower())
-                    if computer.lower() != cur_computer:
-                        continue
-                # check path
-                bpath = bpath.strip()
-                if bpath and not bpath.startswith("#"):
-                    bpath = tmoglob.get_abs_dir(bpath)
-                    # if file is a already backup file, pass backup creating
-                    if checkdir.startswith(bpath.lower()):
-                        return
-                    backupdirs.append(bpath)
+            for backupdir in tmoglob.opt["backup/dirs"]:
+                if not backupdir or backupdir.startswith("#"):
+                    continue
+                backupdir = tmoglob.get_abs_dir(backupdir,
+                    cwd=tmoglob.configdir_user)
+                if fpath.lower().startswith(backupdir.lower()):
+                    return  # file is already a backup!
+                elif backupdir not in backupdirs:
+                    backupdirs.append(backupdir)
 
-            # save file to backupdir(s) if they given
+            # save file to backupdirs
             maxnum = tmoglob.opt["backup/maxnum"]
+            dtstr = tmoglob.uts(time, "%Y-%m-%d-%H-%M-%S")
             for backupdir in backupdirs:
                 # create backup root
                 if maxnum and not os.path.exists(backupdir):
                     os.makedirs(backupdir)
 
                 if backupdir and os.path.exists(backupdir):
-                    # subdir
+                    # build subdir and name
                     path, ext = os.path.splitext(fpath)
-                    dir, name = os.path.split(path)
+                    base = os.path.basename(path)
+                    subdir = re.sub(r"[\\/:]+", "-", path)
+                    name = "{}_{}.backup.tmo".format(base, dtstr)
 
-                    # create backup dir with subroot
-                    path_wo_drive = os.path.splitdrive(path)[-1].lstrip("\/")
-                    filebackupdir = os.path.join(backupdir, path_wo_drive)
-                    if maxnum and not os.path.exists(filebackupdir):
-                        os.makedirs(filebackupdir)
+                    # ensure the backup path will be no longer than 260 chars
+                    max_subdir_len = 260 - len(backupdir) - len(name) - 2
+                    subdir = hhPath.trimname(subdir, max_subdir_len, side="C")
+
+                    # extend backup dir with subdir and create it
+                    backupdir = os.path.join(backupdir, subdir)
+                    if maxnum and not os.path.exists(backupdir):
+                        os.makedirs(backupdir)
 
                     # check if last file would changed
-                    bfiles = glob.glob(r"%s\*.backup.tmo" % filebackupdir)
-                    bfiles = sorted(bfiles, key=lambda x: os.path.getmtime(x))
+                    backups = glob.glob(backupdir+os.sep+"*.backup.tmo")
+                    backups = sorted(backups, key=lambda x: os.path.getmtime(x))
 
                     # create new backup, if file was changed
-                    if maxnum:
-                        if not bfiles or int(os.path.getmtime(fname)) != \
-                             int(os.path.getmtime(bfiles[-1])):
-                            dt = tmoglob.uts(time, "%y.%m.%d_%H-%M-%S")
-                            backupfname = os.path.join(filebackupdir,
-                                "%s_%s.backup.tmo" % (name, dt))
-                            shutil.copy2(fname, backupfname)
-                            bfiles.append(backupfname)
+                    if maxnum and not backups or \
+                         int(os.path.getmtime(fpath)) != \
+                         int(os.path.getmtime(backups[-1])):
+                        backupfname = os.path.join(backupdir, name)
+                        shutil.copy2(fpath, backupfname)
+                        backups.append(backupfname)
 
                     # delete existing files until max num; start by the oldest
-                    while bfiles and len(bfiles) > maxnum:
-                        tmoglob.remove_path(bfiles.pop(0))
+                    while backups and len(backups) > maxnum:
+                        tmoglob.remove_path(backups.pop(0))
 
         except Exception as err:
             msgdlg = wx.MessageDialog(self,
@@ -858,6 +899,56 @@ class TMOWin(wx.Frame):
             msgdlg.ShowModal()
 
     #=========================================================================#
+
+    def SetUserName(self, event):
+        toolid = event.GetId()
+        dlg = renamedlg.NameDialog(self, _("Set user name"), tmoglob.get_user())
+        dlg.SetAllowEmptyValue()
+        if dlg.ShowModal() == wx.ID_OK:
+            tmoglob.opt["user"] = dlg.GetValue()
+            self.tb1.SetToolLabel(toolid, tmoglob.get_user())
+            self.UpdateToolbar()
+            if tmoglob.p:
+                tmoglob.p.lock(upd_mode=2)
+        dlg.Destroy()
+
+    def CheckPermissions(self, event):
+        if not tmoglob.p:
+            return
+
+        extra_buttons = []
+        ids = [wx.NewId() for i in range(3)]
+        if not self.permissions.in_progress:
+            extra_buttons.append([ids[0], _("Retry check")])
+            if not self.permissions.write:
+                extra_buttons.append([ids[1], _("Release")])
+            extra_buttons.append(None)
+        extra_buttons.append([ids[2], _("Close")])
+
+        msgdlg = hhMsgDlg.MsgDlg(self, self.permissions.msg,
+            _("Information"), extra_buttons=extra_buttons,
+            style=wx.CENTRE|wx.ICON_INFORMATION)
+        msgdlg.SetButtonsStyle(wx.BU_EXACTFIT)
+        msgdlg.SetMinSize((400, -1))
+        msgdlg.Fit()
+        retcode = msgdlg.ShowModal()
+        msgdlg.Destroy()
+        if retcode == ids[0]:
+            self.terminate_threads()
+            self.start_threads()
+        elif retcode == ids[1]:
+            msg = _("Are you really sure to release the TMO-Project for writing?")
+            msg += "\n \n"
+            msg += _("It can lead to data loss if another person had opened\n"
+                "the project at the same time!")
+            dlg = wx.MessageDialog(self, msg,
+                _("Information"), wx.YES_NO|wx.NO_DEFAULT|wx.ICON_WARNING)
+            if dlg.ShowModal() == wx.ID_YES:
+                self.tb1.SetToolNormalBitmap(self.tbar_items["user"][1],
+                    tmoimg.bmp(r"write-on"))
+                self.permissions.update(True,
+                    _("You had released the write permissions by hand!"))
+                self.SetModify(self.is_modify)
 
     def ShowInfoWin(self, event):
         categories = tmoglob.p.properties["categories"]
@@ -886,8 +977,19 @@ class TMOWin(wx.Frame):
             atype_str = tmoglob.alloc_types.get(atype, atype or _("None"))
             rcells.append(cell.format(atype_str, studycat))
 
+        # get revision info
+        last_user = tmoglob.p.revision.user or _("Unknown")
+        last_modification = tmoglob.p.revision.date
+        if last_modification:
+            last_modification = tmoglob.uts(tmoglob.iso2dt(last_modification),
+                tmoglob.dt_form_std_long)
+        else:
+            last_modification = _("Unknown")
+
         # build variable mapping
         mapping = {
+            "last_rev_dt": "%s" % last_modification,
+            "last_rev_user": "%s" % last_user,
             "db_version": "%s" % tmoglob.p.get_version(True),
             "meetings": "%i" % len(tmoglob.p.meetings),
             "nodes": "%i" % len(tmoglob.p.meetings.filter_nodes()),
@@ -897,8 +999,9 @@ class TMOWin(wx.Frame):
             "models": "%i" % len(tmoglob.p.mmodels.models),
             #
             "students": "%i" % len(students),
-            "active": "%i" % len(students.get_active()),
-            "inactive": "%i" % len(students.get_inactive()),
+            "active": "%i" % len([s for s in students if s.is_active()]),
+            "passive": "%i" % len([s for s in students if s.is_passive()]),
+            "archived": "%i" % len([s for s in students if s.is_archived()]),
             "male": "%i" % len(students.get_males()),
             "female": "%i" % len(students.get_females()),
             "undefined": "%i" % len(students.get_undefined()),
@@ -920,7 +1023,9 @@ class TMOWin(wx.Frame):
         dlg.ShowModal()
 
     def OpenOptionDlg(self, event):
-        cur_lang = tmoglob.lang
+        lang = tmoglob.lang
+        cloud_opt = (tmoglob.opt["general/cloudCheck"],
+            tmoglob.opt["general/cloudDirs"])
 
         dlg = optdlg.OptionDlg(self, _("Settings"))
         if dlg.ShowModal() == wx.ID_OK:
@@ -929,10 +1034,18 @@ class TMOWin(wx.Frame):
                 self.UpdateMainView()
                 self.schedulepanel.ResetCopyBuffer()
                 tmoglob.opt.save()  # write options back now
+
+                # check cloud options
+                new_cloud_opt = (tmoglob.opt["general/cloudCheck"],
+                    tmoglob.opt["general/cloudDirs"])
+                if new_cloud_opt != cloud_opt:
+                    self.terminate_threads()
+                    self.start_threads()
+
         dlg.Destroy()
 
         # check language modification
-        if cur_lang != tmoglob.lang:
+        if lang != tmoglob.lang:
             msgdlg = wx.MessageDialog(self,
                 _("You have chosen a different language.\n"
                 "TMOrganizer will now restart!"),
@@ -951,29 +1064,31 @@ class TMOWin(wx.Frame):
         dlg.Destroy()
 
     def EditProperties(self, event, page=None):
-        if tmoglob.p:
-            properties = tmoglob.p.properties
-            dlg = propdlg.PropertiesDialog(self, properties, page)
-            if dlg.ShowModal() == wx.ID_OK:
-                if dlg.is_modify:
-                    self.UpdateMainView(tree_only_refresh=True)
-                    self.SetModify()
-                    self.schedulepanel.ResetCopyBuffer()
-            dlg.Destroy()
+        if not tmoglob.p:
+            return
+        properties = tmoglob.p.properties
+        dlg = propdlg.PropertiesDialog(self, properties, page)
+        if dlg.ShowModal() == wx.ID_OK:
+            if dlg.is_modify:
+                self.UpdateMainView(tree_only_refresh=True)
+                self.SetModify()
+                self.schedulepanel.ResetCopyBuffer()
+        dlg.Destroy()
 
     def EditStudyAllocSettings(self, event):
-        if tmoglob.p:
-            categories = tmoglob.p.properties["categories"]
-            studycat2atypes = categories.get_studycat2atypes()
-            dlg = propdlg.StudyAllocSettingDialog(self,
-                studycat2atypes=studycat2atypes)
-            if dlg.ShowModal() == wx.ID_OK:
-                new_studycat2atypes = dlg.GetStudyCat2Atypes()
-                if new_studycat2atypes != studycat2atypes:
-                    categories.set_studycat2atypes(new_studycat2atypes)
-                    self.schedulepanel.UpdateStatusbarInfo2Item()
-                    self.SetModify()
-            dlg.Destroy()
+        if not tmoglob.p:
+            return
+        categories = tmoglob.p.properties["categories"]
+        studycat2atypes = categories.get_studycat2atypes()
+        dlg = propdlg.StudyAllocSettingDialog(self,
+            studycat2atypes=studycat2atypes)
+        if dlg.ShowModal() == wx.ID_OK:
+            new_studycat2atypes = dlg.GetStudyCat2Atypes()
+            if new_studycat2atypes != studycat2atypes:
+                categories.set_studycat2atypes(new_studycat2atypes)
+                self.schedulepanel.UpdateStatusbarInfo2Item()
+                self.SetModify()
+        dlg.Destroy()
 
     def EditAssignments(self, event):
         dlg = nodemanager.ManageNodeDialog(self)
@@ -1122,10 +1237,18 @@ class TMOWin(wx.Frame):
         # update remain views and buffer at allocation finish
         if modified:
             self.UpdateMainView(tree=False)
-            self.SetModify(True)
+            self.SetModify()
         self.scheduletree.SetFocus()
 
     #=========================================================================#
+
+    def UpdateToolbar(self, upd_mgr=True):
+        # update/refresh the toolbar
+        self.tb1.Freeze()
+        self.tb1.Realize()
+        self.tb1.Thaw()
+        if upd_mgr:
+            self.mgr.Update()
 
     def UpdateScheduleTree(self):
         # update schedule panel
@@ -1245,7 +1368,8 @@ class TMOWin(wx.Frame):
             if from_alist:
                 # set details dependent to allocation list
                 msg, used_vars = replacer.replace(tmoglob.details_s_template)
-                title = combi.s.get_name_str()
+                values = [combi.s.get_name_str(), combi.s.get_mode_str()]
+                title = " – ".join(values)
             else:
                 # set details dependent to schedule tree
                 if combi.n.get_block():
@@ -1303,8 +1427,8 @@ class TMOWin(wx.Frame):
         if not self.schedulepanel.IsShown():
             self.ShowPerspective1(None)
         self.mgr.GetPane(self.detailswin).Show(tmoglob.opt["view/showDetails"])
-        self.mt_items_toogle[0].Check(tmoglob.opt["view/showDetails"])
-        self.tb1.ToggleTool(self.mt_items_toogle[1], tmoglob.opt["view/showDetails"])
+        self.menu_items["toogle"][0].Check(tmoglob.opt["view/showDetails"])
+        self.tb1.ToggleTool(self.tbar_items["toogle"][0], tmoglob.opt["view/showDetails"])
         self.ResetGlobalSelectionBuffer()
         self.ResetMainViewPaneIcons()
         self.ResetMenuAndToolbarStates(True)
@@ -1317,9 +1441,11 @@ class TMOWin(wx.Frame):
         self.ResetMenuAndToolbarStates(False)
 
     def ResetMenuAndToolbarStates(self, state):
-        for item in self.m_items_std:
+        self.tb1.SetToolNormalBitmap(self.tbar_items["user"][1],
+            tmoimg.bmp(r"write-off"))
+        for item in self.menu_items["project"]:
             item.Enable(state)
-        for item in self.t_items_std:
+        for item in self.tbar_items["project"]:
             self.tb1.EnableTool(item, state)
         for menu in (1, 2, 3, 4):
             self.menuBar.EnableTop(menu, state)
@@ -1361,17 +1487,18 @@ class TMOWin(wx.Frame):
         self.match_num_label.SetLabel(label)
         min_size = (self.tb1.GetTextExtent(label)[0], -1)
         self.match_num_label.SetMinSize(min_size)
-        self.tb1.Realize()
-        self.mgr.Update()
+        self.UpdateToolbar()
 
     def ResetGlobalSelectionBuffer(self):
         self.globsel = {}
 
     def SetModify(self, state=True):
         self.is_modify = state
-        self.mt_items_save[0].Enable(state)
-        self.tb1.EnableTool(self.mt_items_save[1], state)
-        self.tb1.Realize()
+        for item in self.tbar_items["save"]:
+            self.tb1.EnableTool(item, state and self.permissions.write)
+        for item in self.menu_items["save"]:
+            item.Enable(state and self.permissions.write)
+        self.UpdateToolbar()
 
     #=========================================================================#
 
@@ -1452,8 +1579,8 @@ class TMOWin(wx.Frame):
             tmoglob.opt["perspective"][1] = self.mgr.SavePerspective()
 
         self.mgr.GetPane(self.detailswin).Show(state)
-        self.mt_items_toogle[0].Check(state)
-        self.tb1.ToggleTool(self.mt_items_toogle[1], state)
+        self.menu_items["toogle"][0].Check(state)
+        self.tb1.ToggleTool(self.tbar_items["toogle"][0], state)
         self.ResetMenuAndToolbarStates(True)
         self.UpdateMainView(tree=False, alist=False, nlist=False)
 
@@ -1472,21 +1599,6 @@ class TMOWin(wx.Frame):
             win.Refresh()
 
     #=========================================================================#
-
-    def SaveAndMessage(self):
-        if tmoglob.p and self.is_modify:
-            msgdlg = wx.MessageDialog(self,
-                _("Save opened TMO-Project?"),
-                _("Save?"), wx.YES_NO|wx.CANCEL|wx.ICON_INFORMATION)
-
-            returncode = msgdlg.ShowModal()
-            if returncode == wx.ID_YES:
-                return self.SaveProject(None)
-            elif returncode == wx.ID_NO:
-                return True
-            elif returncode == wx.ID_CANCEL:
-                return False
-        return True
 
     def NewProject(self, event):
         if tmoglob.p and not self.is_modify:
@@ -1514,7 +1626,7 @@ class TMOWin(wx.Frame):
         self.start_threads()
 
     def OpenProjectDirect(self, path):
-        path = os.path.join(tmoglob.appdir, path)
+        path = tmoglob.get_abs_dir(path)
         if not os.path.exists(path):
             return
 
@@ -1571,10 +1683,10 @@ class TMOWin(wx.Frame):
             return
         self.OpenProjectDirect(fdlg.GetPath())
 
-    def SaveProject(self, event):
+    def SaveProject(self, event, called_at_closing=False):
         if not tmoglob.p.fname:
-            return self.SaveProjectAs(None)
-        elif self.is_modify:
+            return self.SaveProjectAs(None, called_at_closing)
+        elif self.is_modify and self.permissions.write:
             self.Enable(False)
             self.setProgress(maxval=tmoglob.p.get_elem_num())
             if tmoglob.p.save():
@@ -1583,7 +1695,7 @@ class TMOWin(wx.Frame):
             self.Enable(True)
         return True
 
-    def SaveProjectAs(self, event):
+    def SaveProjectAs(self, event, called_at_closing=False):
         opendir = self.getCurWorkDir()
         fdlg = wx.FileDialog(self, _("Save TMO-Project as"), opendir,
             wildcard=tmoglob.get_fd_wildcards(1,),
@@ -1591,8 +1703,10 @@ class TMOWin(wx.Frame):
         if fdlg.ShowModal() != wx.ID_OK:
             return
 
+        oldpath = tmoglob.p.fname
         path = fdlg.GetPath()
         path = os.path.splitext(path)[0] + ".tmo"
+        fdlg.Destroy()
 
         # ask, if file exist
         if os.path.exists(path):
@@ -1602,7 +1716,11 @@ class TMOWin(wx.Frame):
             if msgdlg.ShowModal() != wx.ID_YES:
                 return
 
+        # close running threads
+        self.terminate_threads()
+
         # save tmodata as
+        tmoglob.p.unlock()
         tmoglob.p.set_fname(path)
         self.Enable(False)
         self.setProgress(maxval=tmoglob.p.get_elem_num())
@@ -1611,12 +1729,31 @@ class TMOWin(wx.Frame):
         self.setProgress(reset=True)
         self.Enable(True)
 
+         # (re)starts thread if application is not at closing
+        if not called_at_closing:
+            self.start_threads()
+
         tmoglob.opt["lastDir"] = os.path.dirname(path)
         self.SetTitle("%s [%s]" % (self.win_title, path))
         return True
 
+    def SaveProjectAtClosing(self):
+        if tmoglob.p and self.is_modify and self.permissions.write:
+            msgdlg = wx.MessageDialog(self,
+                _("Save opened TMO-Project?"),
+                _("Save?"), wx.YES_NO|wx.CANCEL|wx.ICON_INFORMATION)
+
+            returncode = msgdlg.ShowModal()
+            if returncode == wx.ID_YES:
+                return self.SaveProject(None, called_at_closing=True)
+            elif returncode == wx.ID_NO:
+                return True
+            elif returncode == wx.ID_CANCEL:
+                return False
+        return True
+
     def CloseProject(self, event):
-        if not self.SaveAndMessage():
+        if not self.SaveProjectAtClosing():
             return
 
         if tmoglob.p:
@@ -1626,6 +1763,7 @@ class TMOWin(wx.Frame):
 
             # save last perspective
             tmoglob.opt["dimensions"].save_dim(self.mgr)
+            tmoglob.p.unlock()
         else:
             tmoglob.opt["lastFile"][1] = None
         tmoglob.p = None
@@ -1651,6 +1789,7 @@ class TMOWin(wx.Frame):
         self.UpdateMainView()
         tmoglob.set_activ_project(None)
 
+        self.permissions.update(False, in_progress=True)
         self.SetModify(False)
         self.HideMainView()
         self.SetTitle(self.win_title)
@@ -1912,8 +2051,7 @@ class TMOWin(wx.Frame):
                     column += " ..."
                 self.tb1.SetToolLabel(item, _("in {col}").format(col=column))
             if not init_item:
-                self.tb1.Realize()
-                self.mgr.Update()
+                self.UpdateToolbar()
                 if self.searchc1.GetValue().strip():
                     self.MarkAllMatches()
 
@@ -2112,8 +2250,9 @@ class TMOWin(wx.Frame):
 
             msgdlg = hhMsgDlg.MsgDlg(self,
                 _("Select, which students you want to import ..."),
-                _("Import choice"), [(bool(new_students), msg_n), (0, msg_u)],
-                style=wx.OK|wx.CANCEL, bmp_style=wx.ICON_QUESTION)
+                _("Import choice"),
+                checks=[(msg_n, bool(new_students)), (msg_u, 0)],
+                style=wx.OK|wx.CANCEL|wx.ICON_QUESTION)
             msgdlg.CenterOnParent()
             if msgdlg.ShowModal() == wx.ID_CANCEL:
                 return
@@ -2127,7 +2266,6 @@ class TMOWin(wx.Frame):
                 tmoglob.p.students.update(upd_students)
             else:
                 upd_students.clear()
-            msgdlg.Destroy()
 
         except Exception as err:
             msgdlg = wx.MessageDialog(self, "{}".format(err),
@@ -2155,7 +2293,7 @@ class TMOWin(wx.Frame):
         self.schedulepanel.AddNewMeetings(None)
 
     def ImportLMMeetings(self, event, lang=""):
-        opendir = str(os.environ.get("USERPROFILE"))
+        opendir = os.path.expanduser("~")
         fdlg = wx.FileDialog(self, _("Import Life and Ministry Meetings"),
             opendir, wildcard=tmoglob.get_fd_wildcards(4,),
             style=wx.FD_OPEN|wx.FD_MULTIPLE|wx.FD_FILE_MUST_EXIST)
@@ -2220,35 +2358,130 @@ class TMOWin(wx.Frame):
                 pending_nodes.append(node)
             return pending_nodes
 
-    def NotifyAutomatic(self):
-        bitmaps = [self.notify_bmp1, self.notify_bmp2]
+    def NotifyAutomatic(self, bmp_red, bmp_green):
         thread = threading.current_thread()
-        rect = self.tb1.GetToolRect(self.notifyitem)
+        bitmaps = [bmp_red, bmp_green]
+        item = self.tbar_items["notify"][0]
+        rect = self.tb1.GetToolRect(item)
 
         # signalizing function
         def do_signal(bmp_num):
-            if self.tb1.GetToolEnabled(self.notifyitem):
-                self.tb1.SetToolNormalBitmap(self.notifyitem, bitmaps[bmp_num])
+            if self.tb1.GetToolEnabled(item):
+                self.tb1.SetToolNormalBitmap(item, bitmaps[bmp_num])
                 self.RefreshRect(rect)
 
         # start observing signalizing
         try:
-            while not thread.stop.wait(1):
+            thread.wait(1)
+            while not thread.terminated:
                 # signalizing pending nodes
                 if tmoglob.opt["email/signalize"]:
                     if self.GetPendingNotifyNodes():
                         for i in range(1,11):
                             # signal blinking bitmap
                             wx.CallAfter(do_signal, i % 2)
-                            if thread.stop.wait(0.4):
-                                return
+                            if thread.wait(0.5) or \
+                                 not tmoglob.opt["email/signalize"]:
+                                wx.CallAfter(do_signal, 0)
+                                break
                     else:
-                        # wait
-                        if thread.stop.wait(4):
-                            return
+                        thread.wait(5)
+                thread.wait(1)
 
         except Exception as err:
-            print("NotifyAutomaticError: %s" % err)
+            print("NotifyAutomaticError: {}".format(err))
+
+    def CloudChecker(self, bmp_on, bmp_off, bmp_refresh):
+        thread = threading.current_thread()
+        bitmaps = [bmp_on, bmp_off, bmp_refresh]
+        item = self.tbar_items["user"][1]
+        rect = self.tb1.GetToolRect(item)
+        check_interval = 20
+
+        # change bitmap
+        def change_bmp(bmp_num):
+            if self.tb1.GetToolEnabled(item):
+                self.tb1.SetToolNormalBitmap(item, bitmaps[bmp_num])
+                self.SetModify(self.is_modify)
+
+        # message dialog
+        def show_read_only_msg():
+            self.permissions.add_msg("\n \n",
+                 _("The TMO-Project is opened only in read mode.\n"
+                 "Subsequent modifications cannot be saved!"))
+            dlg = hhMsgDlg.MsgDlg(self, self.permissions.msg,
+                _("Information"),
+                style=wx.OK|wx.CENTRE|wx.STAY_ON_TOP|wx.ICON_INFORMATION)
+            dlg.SetButtonsStyle(wx.BU_EXACTFIT)
+            dlg.SetMinSize((400, -1))
+            dlg.Fit()
+            dlg.ShowModal()
+            dlg.Destroy()
+
+        # start cloud checking
+        try:
+            self.permissions.update(False, in_progress=True)
+            wx.CallAfter(change_bmp, 2)
+            thread.wait()
+            while not thread.terminated:
+                if not tmoglob.p:
+                    self.permissions.update(False, in_progress=True)
+                    wx.CallAfter(change_bmp, 1)
+
+                elif not tmoglob.p.fname:
+                    self.permissions.update(True,
+                        _("The TMO-Project has not yet been saved."),
+                        in_progress=True)
+                    wx.CallAfter(change_bmp, 0)
+
+                elif not tmoglob.opt["general/cloudCheck"]:
+                    tmoglob.p.unlock()
+                    self.permissions.update(True,
+                        _("The checking of write permissions in cloud folders\n"
+                        "is disabled in the settings."),
+                        in_progress=True)
+                    wx.CallAfter(change_bmp, 0)
+
+                elif not tmoglob.is_cloud_dir(tmoglob.p.fname):
+                    tmoglob.p.unlock()
+                    self.permissions.update(True,
+                        _("The checking of write permissions in cloud folders\n"
+                        "is not active on this TMO-Project path."),
+                        in_progress=True)
+                    wx.CallAfter(change_bmp, 0)
+
+                elif not tmoglob.is_cloud_accessible(tmoglob.p.fname):
+                    if not tmoglob.p:
+                        continue  # if project was closed during cloud check!
+                    tmoglob.p.unlock()
+                    self.permissions.update(False,
+                        _("It seems there is no cloud access. Please check\n"
+                        "your internet connection."))
+                    wx.CallAfter(change_bmp, 1)
+                    wx.CallAfter(show_read_only_msg)
+
+                else:
+                    tmoglob.p.lock(upd_mode=1)
+                    if not thread.wait(timeout=check_interval):
+                        info = tmoglob.p.get_access_info(exclude_self=True)
+                        if info:
+                            tmoglob.p.unlock()
+                            user = [v.user for v in info.values()]
+                            self.permissions.update(False,
+                                _("This TMO-Project is already opened by:\n"
+                                "{user}").format(user=", ".join(user)))
+                            wx.CallAfter(change_bmp, 1)
+                            wx.CallAfter(show_read_only_msg)
+                        else:
+                            self.permissions.update(True)
+                            wx.CallAfter(change_bmp, 0)
+                    else:
+                        wx.CallAfter(change_bmp, 0)
+
+                thread.wait()
+
+        except Exception as err:
+            print("CloudCheckerError: {}".format(err))
 
     def NotifyPendingStudents(self, event):
         pending_nodes = self.GetPendingNotifyNodes()
@@ -2264,7 +2497,7 @@ class TMOWin(wx.Frame):
         if server.arrange_and_send(pending_nodes):
             self.scheduletree.RefreshTreeSelection()
             self.scheduletree.SetFocus()
-            self.SetModify(True)
+            self.SetModify()
 
     #=========================================================================#
 
@@ -2290,7 +2523,7 @@ class TMOWin(wx.Frame):
             shutil.copy(chmfile, temp)
             os.startfile(temp)
         except OSError:
-            dlg = wx.MessageDialog(self, _("Help is already opened."),
+            dlg = wx.MessageDialog(self, _("Help is already opened!"),
                 _("Information"), wx.OK|wx.ICON_INFORMATION)
             dlg.ShowModal()
 
@@ -2318,8 +2551,8 @@ class TMOWin(wx.Frame):
         pdlg = None
         keepGoing = True
         while keepGoing:
-            updater.join(0.5)
-            wx.GetApp().Yield(onlyIfNeeded=False)
+            wx.GetApp().Yield()
+            updater.join(0.1)
             if not updater.isAlive():
                 break
 
@@ -2337,9 +2570,10 @@ class TMOWin(wx.Frame):
 
         # check results
         if updater.upd_err:
-            msgdlg = wx.MessageDialog(self,
-                _("Update check error:") + "\n%s" % updater.upd_err,
+            msgdlg = wx.RichMessageDialog(self,
+                _("The update check has failed!"),
                 _("Error"), wx.OK|wx.ICON_ERROR)
+            msgdlg.ShowDetailedText("{}".format(updater.upd_err))
             msgdlg.ShowModal()
             return
         elif updater.upd_version:
@@ -2352,14 +2586,16 @@ class TMOWin(wx.Frame):
         if not is_upd and not event:
             return  # don't show 'no version msg' if method starts without evt
         elif not is_upd:
-            msg = _("Update check: No new version found!")
-            msgdlg = wx.MessageDialog(self, msg,
-                _("Information"), wx.OK|wx.ICON_INFORMATION)
-            msgdlg.ShowModal()
-            return
+            msg = _("No new version found!\n"
+                "The TMOrganizer is up to date.")
+        else:
+            msg = _("There is an update for the TMOrganizer available!\n"
+                "You can download it from the homepage.")
 
         # show update-message
+        msg = tmoglob.escape_html(msg, {ord("\n"):"<br>"})
         htmlmsg = tmoglob.update_info_template.format(
+            message=msg,
             newversion=latestversion,
             changelogurl=tmoglob.get_web_url_lang_domain("changelog.html"),
             downloadurl=tmoglob.get_web_url_lang_domain("download.html"),
@@ -2372,6 +2608,9 @@ class TMOWin(wx.Frame):
         dlg.ShowGoButtons(False)
         dlg.CenterOnParent()
         dlg.ShowModal()
+
+    def OnOpenUserConfigDir(self, event):
+        os.startfile(tmoglob.configdir_user)
 
     def OnInfo(self, event):
         htmlmsg = tmoglob.about_info_template.format(
@@ -2406,7 +2645,7 @@ class TMOWin(wx.Frame):
         tmoglob.opt["dimensions"].save_dim(self)
         self.mgr.UnInit()
 
-        # save last file relativ to appdir (if it is relativ!)
+        # save last file relativ to appdir (if is relative!)
         if tmoglob.opt["lastFile"][1]:
             try:
                 if tmoglob.opt["lastFile"][1].startswith(tmoglob.appdir):
@@ -2478,12 +2717,25 @@ class BaseApp(wx.App):
         return True
 
     def loadOptions(self):
-        cfgpath = os.path.join(tmoglob.configdir, r"options")
+        cfgpath_user = os.path.join(tmoglob.configdir_user, "options")
         default = tmoglob.default_opt
 
-        opt = hhOptFile.OptFile(cfgpath)
+        # just temporary, because of the change into user-config-dir
+        # see also tmoglob.get_lang; there is also a temporary code piece
+        for name in ["options", "email-notification.log"]:
+            p1 = os.path.join(tmoglob.configdir, name)
+            p2 = os.path.join(tmoglob.configdir_user, name)
+            if os.path.exists(p1) and not os.path.exists(p2):
+                shutil.copy2(p1, p2)
+                tmoglob.remove_path(p1)
+
+        opt = hhOptFile.OptFile(cfgpath_user)
         opt.load(default, sort=True)
         #opt.reset(default, "dimensions", "perspective")
+
+        # set the application Id if it not already exists
+        if not opt["appId"]:
+            opt["appId"] = str(tmoglob.get_uuid())
 
         tmoglob.opt = opt  # set as global activ options
         if __version__ == opt.get("version"):
@@ -2492,109 +2744,26 @@ class BaseApp(wx.App):
         # update options, if old version
         curversion = [int(v) for v in (opt.get("version") or "0").split(".")]
 
-        # reset options for version < 1.1.1
-        if [0] < curversion < [1, 1, 1]:
-            # reset some options
-            opt.reset(default, "email/notifyMsg")
-
-        # reset options for version < 1.3.0
-        if [0] < curversion < [1, 3, 0]:
-            opt.reset(default, "alist/sgroupsSel",
-                "alist/atypesSel", "display/askAtSwap", "display/foldExpiredMtg",
-                "email/notifySubj", "email/notifyMsg")
-
-            # remove old/obsolete files
-            tmoglob.remove_path(tmoglob.appdir, "license.txt")
-            tmoglob.remove_path(tmoglob.configdir, "*.xsl")
-            tmoglob.remove_path(tmoglob.templdir,
-                "*Detailed*.xsl|UNI-Tree.xsl|*Larger*.xsl")
-
-        # reset options for version < 1.4.0
-        if [0] < curversion < [1, 4, 0]:
-            # remove old/obsolete files
-            tmoglob.remove_path(os.path.join(tmoglob.configdir, "schemes"),
-                r"*\notification.ics")
-            tmoglob.remove_path(os.path.join(tmoglob.configdir, "stylesheets"))
-
-        # reset options for version < 1.4.3
-        if [0] < curversion < [1, 4, 3]:
-            # remove old/obsolete files
-            tmoglob.remove_path(os.path.join(tmoglob.appdir,
-                r"help\TMOrganizer.chm"))
-
-        # reset options for version < 1.5
-        if [0] < curversion < [1, 5, 0]:
-            opt.reset(default, "dimensions", "perspective")
-
         # reset options for version < 1.6
         if [0] < curversion < [1, 6, 0]:
-            old2new_names = {  # option renaming from up to this version!
-                "lastupdcheck": "lastUpdCheck",
-                "newupdavailable": "newUpdAvailable",
-                "lastdir": "lastDir",
-                "lastfile": "lastFile",
-                "show_grid": "view/showGrid",
-                "show_zebra": "view/showZebra",
-                "show_details": "view/showDetails",
-                "auto_upd_check": "general/autoUpdCheck",
-                "show_notes_at_open_project": "general/showNotesAtOpen",
-                "go2curweek_at_open": "general/go2curWeekAtOpen",
-                "advancedScrolling": "general/advScroll",
-                "hide_meeting_title": "display/hideMtgTitle",
-                "show_exact_time": "display/show_exact_time",
-                "details_at_dnd": "display/detailsAtDnd",
-                "ask_before_swap": "display/askAtSwap",
-                "menu_at_dnd": "display/popupAtDnd",
-                "fold_blocked_meetings": "display/foldBlckMtg",
-                "fold_expired_meetings": "display/foldExpiredMtg",
-                "scope_extension": "display/scopeExtn",
-                "print_usertemp_dir": "print/userTempDir",
-                "converter_cmd": "print/convCmd",
-                "ign_bg_fg_colors": "print/ignColors",
-                "save_pdf2path": "print/pdfToPath",
-                "show_print_status": "print/showStatus",
-                "auto_close_print_status": "print/autoCloseStatus",
-                "last_atypes": "print/lastAtypes",
-                "check_stud_in_warn_period": "warning/stdntInPeriod",
-                "check_asst_in_warn_period": "warning/assistInPeriod",
-                "check_family2stud_at_day": "warning/familyNameToStdnt",
-                "check_family2asst_at_day": "warning/familyNameToAssist",
-                "check_student_amsg": "warning/stdntAllocMsg",
-                "check_assistant_amsg": "warning/assistAllocMsg",
-                "check_absences": "warning/absences",
-                "ign_already_assigned": "warning/ignAssigned",
-                "ign_amsg_at_new_assign": "warning/ignAllocMsgForNew",
-                "warn_at_node_dlg": "warning/atNodeDlg",
-                "warn_period": "warning/period",
-                "email_username": "email/userName",
-                "email_address": "email/address",
-                "smtp_host": "email/smtpHost",
-                "smtp_port": "email/smtpPort",
-                "email_pwd_file": "email/pwdFile",
-                "email_period": "email/period",
-                "email_signalize": "email/signalize",
-                "email_attach_ics": "email/attachIcs",
-                "email_notify_subject": "email/notifySubj",
-                "email_notify_msg": "email/notifyMsg",
-                "email_notify_is_html": "email/notifyIsHtml",
-                "email_font": "email/font",
-                "email_fontsize": "email/fontSize",
-                "mail_cc": "email/mailToCc",
-                "backupdirs": "backup/dirs",
-                "maxbackups": "backup/maxnum",
-                "save_also_on_close": "backup/atClosing",
-                "searchopt": "tree/searchOpt",
-                "searchopt2": "nlist/searchOpt",
-                "cur_sel_sgroups": "alist/sgroupsSel",
-                "cur_sel_atypes": "alist/atypesSel",
-                "student_groups_logical_op": "alist/sgroupsLogicOp",
-                "gender": "alist/gender",
-                "consider_allocation_as_assistant": "alist/mindAllocAsAssist",
-                "show_inactiv_user": "slist/showInactvUser",
+            opt.reset(default)  # reset all before version 1.6.0 !
+
+        # reset options for version < 1.7
+        if [0] < curversion < [1, 7, 0]:
+            old2new_names = {  # option was renamed in this version!
+                "slist/showInactvUser": "slist/showAllStudents",
+                "print/pdfToPath": "print/openSaveDlg",
                 }
             opt.rename(old2new_names)
+            opt.reset(default, "print/userTempDir", "print/convCmd")
 
-        # set new version string
+            # remove old/obsolete dirs and files
+            tmoglob.remove_path(tmoglob.appdir, "backup")
+            tmoglob.remove_path(tmoglob.templdir, "user")
+            tmoglob.remove_path(tmoglob.templdir, "default")
+            tmoglob.remove_path(tmoglob.configdir, "language")
+
+        # update the version string
         opt["version"] = __version__
 
         # tidy obsolete options; do it if all modifications/adaptions done

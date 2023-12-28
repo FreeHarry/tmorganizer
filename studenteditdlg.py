@@ -3,7 +3,7 @@
 ===============================================================================
 Name:        studenteditdlg.py
 Author:      Hanöfner Harald
-Created:     21.04.2010
+Created:     04.11.2015
 Modified:    08.12.2016
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License
@@ -66,7 +66,7 @@ class StudentEditDialog(wx.Dialog):
                  ("female", wx.CHK_UNDETERMINED),
                  ("phone_no", tmoglob.joker),
                  ("mailto", tmoglob.joker),
-                 ("active", wx.CHK_UNDETERMINED),
+                 ("mode", tmoglob.joker),
                  ("smode", tmoglob.joker),
                  ("aprio", -310),
                  ("amsg", tmoglob.joker),
@@ -155,7 +155,7 @@ class StudentEditDialog(wx.Dialog):
         name, afname, male, female, phone_no, mailto, comment = self.win1.GetValues()
         name = tuple([tmoglob.validname(n) for n in name])
         groups = self.win2.GetValues()
-        active, smode, aprio, amsg = self.win3.GetValues()
+        mode, smode, aprio, amsg = self.win3.GetValues()
 
         is_changed = ID_UNCHANGED
         if len(self.students) == 1:
@@ -187,7 +187,7 @@ class StudentEditDialog(wx.Dialog):
             self.student.female = female
             self.student.phone_no = phone_no
             self.student.mailto = mailto
-            self.student.active = active
+            self.student.mode = mode
             self.student.groups = set(g for g, s in groups.items() if s)
             self.student.smode = smode
             self.student.aprio = aprio
@@ -231,8 +231,8 @@ class StudentEditDialog(wx.Dialog):
                     student.phone_no = phone_no
                 if mailto != tmoglob.joker:
                     student.mailto = mailto
-                if active != wx.CHK_UNDETERMINED:
-                    student.active = active
+                if mode != tmoglob.joker:
+                    student.mode = mode
                 if smode != tmoglob.joker:
                     student.smode = smode
                 if aprio > -310:
@@ -526,17 +526,15 @@ class StudentAllocation(wx.Panel):
         self.student = student
 
         # is filled later
-        self.smodes = []
+        self.modes = []
+        self.study_modes = []
 
         # widgets
         stbox1 = wx.StaticBox(self)
 
         self.st1 = wx.StaticText(self, -1, _("Student mode:"))
-        style = wx.CHK_3STATE
-        if self.student.active == wx.CHK_UNDETERMINED:
-            style = style|wx.CHK_ALLOW_3RD_STATE_FOR_USER
-        self.checkb1 = wx.CheckBox(self, -1, _("Is active"), style=style)
-        self.checkb1.Set3StateValue(self.student.active)
+        self.cb1 = wx.ComboBox(self, -1, "", style=wx.CB_READONLY)
+        self.BuildStudentModeList()
 
         self.st2 = wx.StaticText(self, -1, _("Priority:"))
         self.slider = wx.Slider(self, -1, self.student.aprio/10,
@@ -547,8 +545,8 @@ class StudentAllocation(wx.Panel):
         self.scroll_label.Bind(wx.EVT_LEFT_DCLICK, self.OnSliderLeftDouble)
 
         self.st3 = wx.StaticText(self, -1, _("Study mode:"))
-        self.cb1 = wx.ComboBox(self, -1, "", style=wx.CB_READONLY)
-        self.BuildSModeList()
+        self.cb2 = wx.ComboBox(self, -1, "", style=wx.CB_READONLY)
+        self.BuildStudyModeList()
 
         self.st4 = wx.StaticText(self, -1, _("Allocation note:"))
         self.tc1 = wx.TextCtrl(self, -1, self.student.amsg,
@@ -560,7 +558,7 @@ class StudentAllocation(wx.Panel):
 
         # sizer
         self.Box50 = wx.BoxSizer(wx.HORIZONTAL)
-        self.Box50.Add(self.checkb1, 0, wx.ALIGN_CENTER_VERTICAL|wx.RIGHT, 0)
+        self.Box50.Add(self.cb1, 0, wx.EXPAND|wx.RIGHT, 0)
         self.Box50.Add(wx.StaticLine(self, style=wx.LI_VERTICAL), 0,
             wx.EXPAND|wx.RIGHT|wx.LEFT, 10)
         self.Box50.Add(self.st2, 0, wx.ALIGN_CENTER_VERTICAL|wx.RIGHT, 2)
@@ -572,7 +570,7 @@ class StudentAllocation(wx.Panel):
         self.Box100.Add(self.st1, 0, wx.ALIGN_CENTER_VERTICAL|wx.RIGHT, 5)
         self.Box100.Add(self.Box50, 1, wx.EXPAND)
         self.Box100.Add(self.st3, 0, wx.ALIGN_CENTER_VERTICAL|wx.RIGHT, 5)
-        self.Box100.Add(self.cb1, 1, wx.EXPAND)
+        self.Box100.Add(self.cb2, 1, wx.EXPAND)
         self.Box100.AddGrowableCol(1, 0)
 
         self.Box200 = wx.BoxSizer(wx.VERTICAL)
@@ -588,22 +586,39 @@ class StudentAllocation(wx.Panel):
 
     #=========================================================================#
 
-    def BuildSModeList(self):
+    def BuildStudentModeList(self):
         # build smode buffer
-        defaults = tmoglob.study_modes
-        self.smodes = [k for k in sorted(defaults)]
-        if self.student.smode == tmoglob.joker:
-            self.smodes.insert(0, tmoglob.joker)
+        defaults = tmoglob.student_modes
+        self.modes = [k for k in sorted(defaults)]
+        if self.student.mode == tmoglob.joker:
+            self.modes.insert(0, tmoglob.joker)
 
         # build item list
-        sel = self.smodes.index(self.student.smode)
-        items = [defaults.get(m, m) or "" for m in self.smodes]
+        sel = self.modes.index(self.student.mode)
+        items = [defaults.get(m, m) or "" for m in self.modes]
 
         # set combobox items
         self.cb1.Freeze()
         self.cb1.SetItems(items)
         self.cb1.Select(sel)
         self.cb1.Thaw()
+
+    def BuildStudyModeList(self):
+        # build smode buffer
+        defaults = tmoglob.study_modes
+        self.study_modes = [k for k in sorted(defaults)]
+        if self.student.smode == tmoglob.joker:
+            self.study_modes.insert(0, tmoglob.joker)
+
+        # build item list
+        sel = self.study_modes.index(self.student.smode)
+        items = [defaults.get(m, m) or "" for m in self.study_modes]
+
+        # set combobox items
+        self.cb2.Freeze()
+        self.cb2.SetItems(items)
+        self.cb2.Select(sel)
+        self.cb2.Thaw()
 
     def ChangePriority(self, event):
         self.scroll_label.SetLabel(get_prio_string(self.slider.GetValue()))
@@ -613,11 +628,11 @@ class StudentAllocation(wx.Panel):
         self.ChangePriority(None)
 
     def GetValues(self):
-        active = int(self.checkb1.Get3StateValue())
-        smode = self.smodes[self.cb1.GetSelection()]
+        mode = self.modes[self.cb1.GetSelection()]
+        smode = self.study_modes[self.cb2.GetSelection()]
         aprio = self.slider.GetValue() * 10
         amsg = self.tc1.GetValue().rstrip()
-        return active, smode, aprio, amsg
+        return mode, smode, aprio, amsg
 
 if __name__ == "__main__":
     pass

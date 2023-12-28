@@ -84,12 +84,12 @@
   <Room2>
   	<tmsg lang="en">Auxiliary classroom</tmsg>
   	<tmsg lang="de">Nebenraum</tmsg>
-  	<tmsg lang="pt_PT">1ª Sala auxiliar</tmsg>
+  	<tmsg lang="pt_PT">Segunda Sala</tmsg>
   </Room2>
   <Room3>
   	<tmsg lang="en">Auxiliary classroom 2</tmsg>
   	<tmsg lang="de">Nebenraum 2</tmsg>
-  	<tmsg lang="pt_PT">2ª Sala auxiliar</tmsg>
+  	<tmsg lang="pt_PT">Terceira Sala</tmsg>
   </Room3>
   <Date>
   	<tmsg lang="en">Date</tmsg>
@@ -149,7 +149,7 @@
   <Counselor2>
   	<tmsg lang="en">Auxiliary Classroom Counselor</tmsg>
   	<tmsg lang="de">Ratgeber Nebenraum</tmsg>
-  	<tmsg lang="pt_PT">Dirigente Segundo Salão</tmsg>
+  	<tmsg lang="pt_PT">Dirigente Segunda Sala</tmsg>
   </Counselor2>
   <Reader>
   	<tmsg lang="en">Reader</tmsg>
@@ -159,7 +159,7 @@
   <Conductor>
   	<tmsg lang="en">Conductor</tmsg>
   	<tmsg lang="de">Leiter</tmsg>
-  	<tmsg lang="pt_PT">Condutor</tmsg>
+  	<tmsg lang="pt_PT">Dirigente</tmsg>
   </Conductor>
   <Page>
   	<tmsg lang="en">Page</tmsg>

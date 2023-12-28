@@ -3,7 +3,7 @@
 ===============================================================================
 Name:        studyeditdlg.py
 Author:      Hanöfner Harald
-Created:     05.01.2010
+Created:     04.11.2015
 Modified:    16.05.2017
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License

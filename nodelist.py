@@ -3,7 +3,7 @@
 ===============================================================================
 Name:        nodelist.py
 Author:      Hanöfner Harald
-Created:     05.01.2010
+Created:     04.11.2015
 Modified:    08.12.2016
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License
@@ -104,9 +104,9 @@ class NodeList(baselist.BaseListSorted):
         text = func(data)
         if text and self.assistant_checker:
             if col == 6 and not self.IsAssistant(data):
-                text = tmoglob.sym_arrow_right + text
+                text = tmoglob.sym_arrow_right + " " + text
             elif col == 7 and self.IsAssistant(data):
-                text = tmoglob.sym_arrow_right + text
+                text = tmoglob.sym_arrow_right + " " + text
         return text
 
     #=========================================================================#

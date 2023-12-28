@@ -3,7 +3,7 @@
 ===============================================================================
 Name:        notifydlg.py
 Author:      Hanöfner Harald
-Created:     05.01.2010
+Created:     04.11.2015
 Modified:    08.12.2016
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License
@@ -22,6 +22,8 @@ import tmoimg
 import tmodata
 import tmoglob
 import baselist
+
+import hhPwdDialog
 
 _columns = (
     # label, width, alignment, getter, sorter
@@ -91,19 +93,7 @@ class NotifyDialog(wx.Dialog):
 
         # the first control hide the pwd, second shows it
         self.st2 = wx.StaticText(self, -1, _("Password:"))
-        self.pwdView1 = wx.TextCtrl(self, -1, password, size=(200, -1),
-            style=wx.TE_PASSWORD)
-        self.pwdView1.SetToolTip(_("Password for e-mail notification"))
-        self.pwdView2 = wx.TextCtrl(self, -1, password, size=(200, -1),
-            style=wx.TE_RICH2)
-        self.pwdView2.SetToolTip(self.pwdView1.GetToolTipText())
-        self.pwdView2.Show(False)
-
-        self.showPwdButton = wx.ToggleButton(self, -1, "***",
-            style=wx.BU_EXACTFIT)
-        self.showPwdButton.SetValue(True)
-        self.showPwdButton.SetToolTip(_("Show password"))
-        self.Bind(wx.EVT_TOGGLEBUTTON, self.OnShowPwd, self.showPwdButton)
+        self.pwdField = hhPwdDialog.PwdField(self, password, size=(250, -1))
 
         self.cb1 = wx.CheckBox(self, -1, _("Mail 'Cc' to assistants, too"))
         self.cb1.SetValue(tmoglob.opt["email/mailToCc"])
@@ -135,10 +125,7 @@ class NotifyDialog(wx.Dialog):
         self.Box150.Add(self.cb1, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 0)
         self.Box150.Add(wx.Size(20, -1), 1, wx.EXPAND|wx.RIGHT, 0)
         self.Box150.Add(self.st2, 0, wx.ALIGN_CENTER_VERTICAL|wx.RIGHT, 2)
-        self.Box150.Add(self.pwdView1, 0, wx.EXPAND|wx.ALL, 0)
-        self.Box150.Add(self.pwdView2, 0, wx.EXPAND|wx.ALL, 0)
-        self.Box150.Add(self.showPwdButton, 0,
-             wx.ALIGN_CENTER_VERTICAL|wx.ALL, 0)
+        self.Box150.Add(self.pwdField, 0, wx.EXPAND|wx.ALL, 0)
 
         self.Box200 = wx.BoxSizer(wx.HORIZONTAL)
         self.Box200.Add(self.buttonCom, 0, wx.EXPAND|wx.ALL, 5)
@@ -164,7 +151,6 @@ class NotifyDialog(wx.Dialog):
         tmoglob.opt["dimensions"].load_dim(self)
 
         # update list ans set objects
-        wx.CallAfter(self.pwdView1.SetInsertionPointEnd)
         wx.CallAfter(self.notifylist.UpdateList, combis)
         if globalcomment:
             wx.CallAfter(self.OnShowCommentField)
@@ -184,32 +170,8 @@ class NotifyDialog(wx.Dialog):
         self.Refresh()
         event and event.Skip()
 
-    def OnShowPwd(self, event):
-        state = event.IsChecked()
-        if state:
-            insertp = self.pwdView2.GetInsertionPoint()
-            self.pwdView1.SetValue(self.pwdView2.GetValue())
-            self.pwdView2.Show(False)
-            self.pwdView1.Show(True)
-            self.pwdView1.SetInsertionPoint(insertp)
-            self.showPwdButton.SetToolTip(_("Show password"))
-            wx.CallAfter(self.pwdView1.SetFocus)
-        else:
-            insertp = self.pwdView1.GetInsertionPoint()
-            self.pwdView2.SetValue(self.pwdView1.GetValue())
-            self.pwdView1.Show(False)
-            self.pwdView2.Show(True)
-            self.pwdView2.SetInsertionPoint(insertp)
-            self.showPwdButton.SetToolTip(_("Hide password"))
-            wx.CallAfter(self.pwdView2.SetFocus)
-        self.Layout()
-        self.Refresh()
-        event.Skip()
-
     def GetPassword(self):
-        if self.pwdView1.IsShown():
-            return self.pwdView1.GetValue()
-        return self.pwdView2.GetValue()
+        return self.pwdField.GetPassword()
 
     def GetGlobalComment(self):
         return self.tc1.GetValue()

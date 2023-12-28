@@ -3,7 +3,7 @@
 ===============================================================================
 Name:        tmodata.py
 Author:      Hanöfner Harald
-Created:     05.01.2010
+Created:     04.11.2015
 Modified:    08.12.2016
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License
@@ -21,6 +21,7 @@ import wx
 import sys
 import os
 import re
+import glob
 import copy
 import zipfile
 import pickle
@@ -30,9 +31,12 @@ import io
 import random
 import fnmatch
 import pprint
-from collections import OrderedDict
+import win32file
+import atexit
+from collections import OrderedDict, namedtuple
 
 import hhComparable
+import hhPath
 
 import tmoglob
 import tmoimg
@@ -221,12 +225,14 @@ class Student(BaseData):
         self.phone_no = phone_no
         self.mailto = mailto
         self.groups = groups or set()
-        self.active = False
         self.male = False
         self.female = False
 
         # represents the abbreviation of students firstname
         self.afname = ""
+
+        # student mode; 1 => active, 2 => passive, 3 => archived
+        self.mode = 1
 
         # study allocation mode; 1 => Not any, 2 => ascending and 3 => random
         self.smode = 1
@@ -264,6 +270,8 @@ class Student(BaseData):
             (r"s_firstname_abbr", self.afname),
             (r"s_phone_no", self.phone_no),
             (r"s_mailto", self.mailto),
+            (r"s_mode", str(int(self.mode))),
+            (r"s_mode_str", self.get_mode_str()),
             (r"s_groups", "; ".join(str(g) for g in self.groups)),
             (r"s_groups_str", self.get_groups_str()),
             (r"s_smode", str(self.smode)),
@@ -273,7 +281,6 @@ class Student(BaseData):
             (r"s_comment", self.comment),
             (r"s_absences", self.get_absences_str()),
             (r"s_lstudies", self.get_lstudies_str()),
-            (r"s_active", str(int(self.active))),
             (r"s_male", str(int(self.is_male()))),
             (r"s_female", str(int(self.is_female()))),
             ]
@@ -323,6 +330,10 @@ class Student(BaseData):
                 slist.append(g)
         return slist
 
+    def get_mode_str(self):
+        """Returns the student mode name string"""
+        return tmoglob.student_modes[self.mode]
+
     def get_smode_str(self):
         """Returns the study allocation mode name string"""
         return tmoglob.study_modes[self.smode]
@@ -355,16 +366,19 @@ class Student(BaseData):
                  returned image. Default is 'tmoimg.num'
         """
         if self.is_female():
-            return getter(r"user-female", not self.active)
+            name = "student-female"
         elif self.is_male():
-            return getter(r"user-male", not self.active)
+            name = "student-male"
         else:
-            return getter(r"user", not self.active)
+            name = "student"
+        if self.is_archived():
+            name += "-archive"
+        return getter(name, not self.is_active())
 
     def get_textcolor(self):
         """Returns the text color for gui lists, depended on the student"""
-        if not self.active:
-            return tmoglob.color_inactive
+        if not self.is_active():
+            return tmoglob.color_passive
         return tmoglob.color_default
 
     def get_dts2studies(self, meetings, at_same_dt=False, ign_nodes=None):
@@ -527,7 +541,8 @@ class Student(BaseData):
             if date1 == date2:
                 dates.append(date1)
             else:
-                dates.append("{}{}{}".format(date1, tmoglob.sym_until, date2))
+                dates.append("{} {} {}".format(date1, tmoglob.sym_arrow_right,
+                    date2))
         return ", ".join(dates)
 
     #=========================================================================#
@@ -538,9 +553,17 @@ class Student(BaseData):
         """
         return not (self.name[0] or self.name[1])
 
-    def is_active_str(self):
-        """Returns Yes if student is active, else No"""
-        return _("Yes") if self.active else _("No")
+    def is_active(self):
+        """Returns True if the student is in active mode"""
+        return self.mode == 1
+
+    def is_passive(self):
+        """Returns True if the student is in passive mode"""
+        return self.mode == 2
+
+    def is_archived(self):
+        """Returns True if the student is in archived mode"""
+        return self.mode == 3
 
     def is_male(self):
         """Returns True if student is male"""
@@ -659,22 +682,6 @@ class Students:
     def get_all_names(self):
         """Returns all student name strings"""
         return [s.get_name_str() for s in sorted(self)]
-
-    def get_active(self):
-        """Returns all active students"""
-        return [s for s in sorted(self) if s.active]
-
-    def get_active_names(self):
-        """Returns all active students name strings"""
-        return [s.get_name_str() for s in sorted(self) if s.active]
-
-    def get_inactive(self):
-        """Returns all inactive students"""
-        return [s for s in sorted(self) if not s.active]
-
-    def get_inactive_names(self):
-        """Returns all inactive students name strings"""
-        return [s.get_name_str() for s in sorted(self) if not s.active]
 
     def get_males(self):
         """Returns all male students"""
@@ -1172,15 +1179,24 @@ class BaseNode(BaseData):
             return []
         return [tmoglob.joinname(a) for a in sorted(self.assistants)]
 
-    def get_snapshot(self):
+    def get_snapshot(self, extended=False):
         """Returns a pretty printed snapshot of the object itself"""
-        def get_nested_list(parent):
-            l = [parent.title]
+        def shorten(s, maxlen=40):
+            return hhPath.trimname(s, maxlen, side="C").replace("\n", " ")
+
+        def iter_object(parent, level=1):
+            indent = (level*2) * " "
+            lines = ["{}{} {}".format(indent, tmoglob.sym_bullet,
+                shorten(parent.title, 70))]
+            if extended:
+                lines.append("{}  SCHEME: '{}'   LENGTH: '{}'".format(indent,
+                    shorten(parent.scheme), parent.length[1]))
             if parent.children:
                 for child in parent.children:
-                    l.append(get_nested_list(child))
-            return l
-        return pprint.pformat(get_nested_list(self))
+                    lines.extend(iter_object(child, level=level+1))
+            return lines
+
+        return "\n".join(iter_object(self))
 
     def get_gui_img(self, getter=tmoimg.num, is_assistent=False):
         """
@@ -1950,10 +1966,6 @@ class Categories:
         # {assignment typ: study category,..}            (key is int or string)
         self.studycat_rel = {}
 
-        # relation alternatives regarding the assignment type relations
-        # {node relation id: assignment typ,..}                  (key is tuple)
-        #self.atype_rel_alternatives
-
         self.__setstate__(self.__dict__)  # initialize defaults
 
     #=========================================================================#
@@ -2081,9 +2093,12 @@ def restricted_loads(s):
 #        string info in a separate zfile object.
 #        Add Student().absences attribute
 # 1.4.0  Remove support of database version < 1.3.0 because of compatibility
-#        and security reasons
+#        and security reasons. Separate the attribute 'relations' into the two
+#        attributes 'atype_rel' and 'studycat_rel' for a better distinction.
+# 1.5.0  Add revision info and rename student attribute 'active' to 'mode'
 
-_data_version = (1, 4, 0)
+_data_version = (1, 5, 0)
+_revision_tuple = namedtuple("Revision", ["date", "appid", "user"])
 
 class TMOData:
     def __init__(self, fname=None, show_err_msg=False):
@@ -2094,10 +2109,11 @@ class TMOData:
         show_err_msg = if True, shows an error message dialog when open, read
                        or write processes are failed
         """
-        self.fname = fname
         self.show_err_msg = show_err_msg
         self.progress_func = lambda value:None
+        self.access_file_templ = ".{}.{}.access"
 
+        self.set_fname(fname)  # initialize the file name
         self.flush()  # set all to defaults
 
         self.__is_open = False
@@ -2106,6 +2122,7 @@ class TMOData:
     def __reset_initdata(self):
         """Reset initialization data to defaults"""
         self.version = _data_version
+        self.revision = _revision_tuple("", "", "")
         self.attributes = {
             r"elem_number": 0,
             r"cur_mimp_tvalues": {},  # like {mtyp:(weekday, time, length)}
@@ -2164,6 +2181,14 @@ class TMOData:
                     else:
                         studycat_rel[key] = value
                 del data["categories"].relations
+        if self.version < (1, 5, 0):
+            if isinstance(data, Student):
+                # Rename student attribute 'active' to 'mode'
+                is_active = data.__dict__.pop("active", True)
+                if is_active:
+                    data.mode = 1  # means mode 'active'
+                else:
+                    data.mode = 2  # means mode 'passive'
 
         return data
 
@@ -2262,6 +2287,7 @@ class TMOData:
 
                 # write additionally data
                 self.write_version(zfile_obj)
+                self.write_revision(zfile_obj)
                 self.write_attributes(zfile_obj)
                 self.write_properties(zfile_obj)
                 self.write_mmodels(zfile_obj)
@@ -2280,6 +2306,100 @@ class TMOData:
         """Flush all internal buffers to default"""
         self.__reset_initdata()
         self.__reset_data()
+
+    #=========================================================================#
+
+    def list_access_files(self):
+        """
+        Return a list of all current access files linked to the current tmodata
+        project.
+        """
+        if not self.fname:
+            return
+        fdir, fbase = os.path.split(self.fname)
+        pattern = fdir + os.sep + self.access_file_templ.format(fbase, "*")
+        return sorted(glob.glob(pattern))  # sorting to appid; is randomly
+
+    def get_access_info(self, exclude_self=False):
+        """
+        Return a dict which contains the access info, that having currently
+        access to the tmodata project, related to its access file path.
+        exclude_self = if True, the access info linked to this instance is
+                       excluded
+        """
+        if not self.fname:
+            return
+        access = {}
+        for path in self.list_access_files():
+            if exclude_self and self.access_file.lower() == path.lower():
+                continue
+            try:
+                with open(path, "r", encoding="utf-8") as f:
+                    date = f.readline().strip()
+                    appid = f.readline().strip()
+                    user = f.readline().strip()
+                    access[path] = _revision_tuple(date, appid, user)
+            except Exception as err:
+                print("AccessFileReadError: {}".format(err))  # only logging
+        return access
+
+    def lock(self, upd_mode=0, attempts=10, interval=0.1):
+        """
+        Lock the current tmodata project for the current appid and user. It
+        creates the access file.
+        upd_mode = 0: Create a new access file
+                   1: Create a new access file only if it doesn't exist
+                   2: Update id and user only for an existing access file
+        """
+        if not self.fname:
+            return
+        elif upd_mode == 1 and os.path.exists(self.access_file):
+            return
+
+        # purge existing, obsolete access files
+        self.purge(appid_pattern=tmoglob.get_appid())
+
+        # try to write the accessfile with the given number of attempts
+        for i in range(attempts):
+            try:
+                mode = "w"
+                if os.path.exists(self.access_file):
+                    # on windows, mode 'w' doesn't works with existing
+                    # hidden files!
+                    mode = "r+"
+                elif upd_mode == 2:
+                    return
+
+                with open(self.access_file, mode, encoding="utf-8") as f:
+                    f.truncate(0)
+                    f.write(self.get_new_revision(True))
+                win32file.SetFileAttributesW(self.access_file, 2)
+                return True
+            except Exception as err:
+                print("AccessFileWriteError: {}".format(err))  # only logging
+                time.sleep(interval)
+
+    def unlock(self):
+        """Unlock the current tmodata project (it removes the access file)"""
+        if not self.fname:
+            return
+        tmoglob.remove_path(self.access_file)
+
+    def purge(self, appid_pattern=None, user_pattern=None, exclude_self=True):
+        """
+        Purge all access files dependent to the given conditions and releated
+        to the current tmodata project.
+        appid_pattern = glob style pattern for the appid you wish to purge
+        user_pattern = glob style pattern for the user you wish to purge
+        exclude_self = if True, the access info linked to this instance is
+                       excluded
+        """
+        if not self.fname:
+            return
+        for path, info in self.get_access_info(exclude_self).items():
+            if appid_pattern and fnmatch.fnmatch(info.appid, appid_pattern) or \
+                 user_pattern and fnmatch.fnmatch(info.user, user_pattern):
+                tmoglob.remove_path(path)
 
     #=========================================================================#
 
@@ -2334,7 +2454,15 @@ class TMOData:
                 "outdated or corrupted.\nIn important cases, please contact "
                 "the author of the TMOrganizer for support!")
 
-        # second read project initialization data
+        # second read the database revision info
+        try:
+            zinfo = zfile_obj.getinfo("revision")
+            bytstr = zfile_obj.read(zinfo)
+            self.revision = _revision_tuple(*bytstr.decode().split("\n"))
+        except KeyError:
+            pass  # revision is empty for db-version < 1.5
+
+        # third read project initialization data
         for typ in ("attributes", "properties", "mmodels"):
             current_pobj = getattr(self, typ)
             try:
@@ -2391,6 +2519,15 @@ class TMOData:
         bytstr = self.get_version(True).encode()
         zfile_obj.writestr("version", bytstr)
 
+    def write_revision(self, zfile_obj):
+        """
+        Write revision info to zipfile.
+        zfile_obj = the open zipfile.ZipFile instance
+        """
+        self.revision = self.get_new_revision()  # update current state!
+        bytstr = self.get_revision(True).encode()
+        zfile_obj.writestr("revision", bytstr)
+
     def write_attributes(self, zfile_obj):
         """
         Write attributes to zipfile.
@@ -2425,8 +2562,19 @@ class TMOData:
         self.progress_func = func
 
     def set_fname(self, fname):
-        """Set filename path"""
-        self.fname = fname
+        """Set filename path and update dependent attributes"""
+        if not fname:
+            self.fname = self.access_file = None
+            return
+        elif hasattr(self, "fname"):
+            if self.fname and self.fname.lower() == fname.lower():
+                return
+
+        self.fname = os.path.abspath(fname)
+        uuid = tmoglob.get_uuid().hex
+        fdir, fbase = os.path.split(self.fname)
+        self.access_file = os.path.join(fdir,
+            self.access_file_templ.format(fbase, uuid))
 
     def set_students(self, students):
         """Set students"""
@@ -2462,6 +2610,22 @@ class TMOData:
             return ".".join(map(str, self.version))
         return self.version
 
+    def get_revision(self, as_string=False):
+        """Return the database current (last written) revision info"""
+        if as_string:
+            return "\n".join(self.revision)
+        return self.revision
+
+    def get_new_revision(self, as_string=False):
+        """Return a new revision info for the database"""
+        date = datetime.datetime.today().isoformat()
+        appid = tmoglob.get_appid()
+        user = tmoglob.get_user()
+        revision = _revision_tuple(date, appid, user)
+        if as_string:
+            return "\n".join(revision)
+        return revision
+
     def get_elem_num(self):
         """Returns the current element number"""
         if not self.__is_read:
@@ -2488,7 +2652,8 @@ class TMOData:
             (r"p_congregation", self.properties.get(r"congregation", "")),
             (r"p_description", self.properties.get(r"description", "")),
             (r"p_notes", self.properties.get(r"notes", "")),
-            (r"p_cuser", tmoglob.opt["email/userName"] or tmoglob.get_user()),
+            (r"p_cuser", tmoglob.get_user()),
+            (r"p_appid", tmoglob.get_appid()),
             ]
 
         if as_dict:

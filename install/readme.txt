@@ -7,13 +7,17 @@ Before building installer, check the following...
 
 * Are there any unusable print/debug messages?
 
-* Is DEBUG in 'tmoparse.py' off?
+* Is flag 'DEBUG' in 'tmoparse.py' off?
 
-* Is the compiling date up to date?
+* Is flag 'IS_BETA' in 'tmoglob.py' off?
 
-* Is copyright info up to date?
+* Up to date?
+  - Version date
+  - Copyright info
+  - Translation files (locale\*, scheme\*, messages.xml)
+  - Help files (.chm)
 
-* Is the version string in following files up to date?
+* Is the version string correct?
   - tmogui.py (header and method self.loadOptions)
   - helpfiles/changelog.html
   - web/changelog.html

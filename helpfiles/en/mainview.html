@@ -128,12 +128,12 @@
         </tr>
         <tr>
           <td>Field 3</td>
-          <td>The <span style="color: red;">assignment type</span> in correlation
-            to the structure-id; the link is built dynamically at allocating.
-            Notice: This field references to the last set link. It indicates,
-            which assignment type is the default for the next allocation to an
-            object with the same structure-id. Thus it can be vary from the
-            current selected assignment in the Meeting tree.</td>
+          <td>The <span style="color: red;">assignment type</span> in
+            correlation to the structure-id; the link is built dynamically at
+            allocating. Notice: This field references to the last set link. It
+            indicates, which assignment type is the default for the next
+            allocation to an object with the same structure-id. Thus it can be
+            vary from the current selected assignment in the Meeting tree.</td>
         </tr>
         <tr>
           <td>Field 4</td>
@@ -159,26 +159,27 @@
       the name implies, it allows to filter the names in the list.</p>
     <p>If you want to open a student in the <a href="members.html">Student
         manager</a> directly from the list, double click or open it through the
-      context menu. There you can also set a student as active or inactive.</p>
-    <h3>Filter students</h3>
-    <p>There are two options to filter students: Through the filter entry field
-      below the list and the buttons at the right to the filter entry. The
-      advantage is a more transparent overview.</p>
-    <h4>Student groups</h4>
-    <p>Click on the first button in the toolbar below the list and choose the <i>first
-        check-list-box</i>. Using the selection mode you can include, exclude or
-      ignore students with respect to the listed groups. Additionally there are
-      two logical operators 'or' and 'and'. These influence the kind of
-      combination of the selected groups. This all helps you to allocate
-      students faster. For managing student groups please see the <a href="menubar.html#attributes">Project
-      properties</a>.</p>
-    <h4>Assignment types</h4>
-    <p>Click on the first button in the toolbar below the list and choose the <i>second
-        check-list-box</i>. With it you can control the distance to the last
-      allocation with respect to one (or more) specific assignment type(s).
-      Thus, after selection, you will see immediately, which students could be
-      used next for a specific type of assignment. For managing assignment types
-      please see the <a href="menubar.html#attributes">Project properties</a>.</p>
+      context menu. There you can also set a student as active or passive.</p>
+    <h3>Advanced filter and control options</h3>
+    <p>The advanced filter and control options enables a very specific selection
+      in relation to groups, gender, ... You can furthermore control which
+      assignment types should be used for calculating the distance to the last
+      allocation. Both leads to more transparency and makes allocating easier.</p>
+    <h4>Filter student groups</h4>
+    <p>Here you can filter students depending to the defined student groups.
+      Using the selection mode you can include, exclude or ignore students with
+      respect to the listed groups. Additionally there are two logical operators
+      'or' and 'and'. These influence the kind of combination of the selected
+      groups. This all helps you to allocate students faster. For managing
+      student groups please see the <a href="menubar.html#attributes">Project
+        properties</a>.</p>
+    <h4>Filter assignment types</h4>
+    <p>With it you can control the distance to the last allocation with respect
+      to one (or more) specific assignment type(s). Thus, after selection, you
+      will see immediately, which students could be used next for a specific
+      type of assignment. If nothing is selected all assignment types are
+      considered in the same way. For managing assignment types please see the <a
+        href="menubar.html#attributes">Project properties</a>.</p>
     <h4>Selection mode</h4>
     <table>
       <tbody>
@@ -222,21 +223,27 @@
         <tr>
           <td><span style="color: rgb(255, 0, 0);"><img alt="" src="../images/group.png"></span>
           </td>
-          <td>Does filter additionally the student gender (All|Male|Female)</td>
+          <td>Does filter the student gender (All|Male|Female)</td>
+        </tr>
+        <tr>
+          <td><span style="color: rgb(255, 0, 0);"><img alt="" src="../images/show-hidden.png"></span>
+          </td>
+          <td>Show or hide passive students</td>
+        </tr>
+        <tr>
+          <td><span style="color: rgb(255, 0, 0);"><img alt="" src="../images/assistent.png"></span>
+          </td>
+          <td>For the calculation of the estimated next student allocation also
+            allocations as assistant should be taken into account (On|Off)</td>
         </tr>
         <tr>
           <td><span style="color: rgb(255, 0, 0);"><img alt="" src="../images/clear.png"></span>
           </td>
-          <td>Reset all filters</td>
+          <td>Reset the filters; a click with the right-mouse-button resets all
+            options</td>
         </tr>
       </tbody>
     </table>
-    <h4>Consider allocations as assistant</h4>
-    <p>For the calculation of the estimated next student allocation, the
-      previous allocations as partners will be additionally taken into
-      consideration. Otherwise they are ignored.</p>
-    <ol>
-    </ol>
     <h2>The Assignment list<br>
     </h2>
     <p>This list shows all assignments of the currently selected student -
@@ -256,9 +263,10 @@
       assignment. </p>
     <h2><a id="assign_job" name="assign_job"></a>Setting assignments<br>
     </h2>
-    <p>There are three ways to allocate students to assignments.</p>
+    <p>There are four ways to allocate or swap students.</p>
     <h3>Ways to allocate</h3>
-    <h4>1. Allocating per drag-and-drop<br>
+    <h4><a id="dnd_allocate" name="dnd_allocate"></a>1. Allocating per
+      drag-and-drop<br>
     </h4>
     <p>Simply drag the Student from the Student list to the Meeting tree. After
       dropping the student, a special dialog is opened - the Allocation dialog.
@@ -272,8 +280,7 @@
       is done for you.</p>
     <p>You have the option of opening extended exchange operations (via a
       selection menu; e.g. 'Swap assistant only' or 'Assign new') by pressing
-      the CTRL-key simultaneously before releasing the drag mode. Go to the <a
-
+      the CTRL-key simultaneously before releasing the drag mode. Go to the <a
         href="configuration.html#conflicts">Settings</a> to make the selection
       menu a default option - without pressing the CTRL-key.</p>
     <h4><a id="quick_allocate" name="quick_allocate"></a>2. Quick-Allocate<br>
@@ -317,6 +324,14 @@
       as 0.</p>
     <p>If you want to add studies from an earlier period, please see the tab
       'studies' in the <a href="members.html">Student manager</a>.</p>
+    <h4>4. Swap students in assignments</h4>
+    <p>Firstly select (with pressed CTRL-key) the two assignments, whose
+      students should be swapped against each other. Afterwards start the
+      operation "Swap" within the context menu of the Meeting tree
+      (right-mouse-click on one of the selected nodes).</p>
+    <p>You can also swap students via drag-and-drop. Please see to <a href="#dnd_allocate">point
+        1</a> for more info.</p>
+    <p></p>
     <h3><a id="alloc_process" name="alloc_process"></a>How works the allocation
       process?</h3>
     <p>Additional information on the happenings while allocating and modifying

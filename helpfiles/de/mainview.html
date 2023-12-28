@@ -130,8 +130,8 @@
         </tr>
         <tr>
           <td>Feld 3</td>
-          <td>Der <span style="color: red;">Aufgabentyp</span> in Korrelation zur
-            Struktur-Id; die Verknüpfung erfolgt dynamisch beim Zuweisen.
+          <td>Der <span style="color: red;">Aufgabentyp</span> in Korrelation
+            zur Struktur-Id; die Verknüpfung erfolgt dynamisch beim Zuweisen.
             Beachte: Dieses Feld verweist auf die zuletzt erfolgte Verknüpfung.
             Es zeigt an, welcher Aufgabentyp als Standard für die nächste
             Zuweisung auf ein Objekt mit derselben Struktur-Id verwendet wird.
@@ -165,28 +165,31 @@
       eines Textes eingeschränkt werden.</p>
     <p>Über ein Kontextmenü in der Liste erhält man die Möglichkeit einen
       Teilnehmer direkt in der <a href="members.html">Teilnehmerverwaltung</a>
-      zu öffnen. Dort kann man einen Teilnehmer auch als aktiv oder inaktiv
-      setzen.</p>
-    <h3>Filtern der Teilnehmer</h3>
-    <p>Über den Filter, und die zwei Optionen rechts der Filterzeile lassen sich
-      die Teilnehmer für eine bessere Übersicht beim Zuweisen eingrenzen.</p>
-    <h4>Teilnehmergruppen</h4>
-    <p>Erreichbar über den ersten Button neben der Filterzeile. Es ermöglicht
-      die Eingrenzung der Teilnehmer nach ihren zugeordneten Gruppen. Über den
-      Selektionsmodus der Gruppen können Teilnehmer beliebig 'eingeschlossen',
-      'ausgeschlossen' oder 'ignoriert' werden. Gleichzeitig kann die
-      Eingrenzung über zwei logische Operatoren 'OR' and 'AND' (je nach
-      Schalterstellung) weiter beeinflusst werden. Alles zusammen gestattet eine
-      bessere Übersicht beim Zuweisen von bestimmten Teilnehmer zu bestimmten
-      Aufgaben. Zum Verwalten der Teilnehmergruppen siehe bitte den <a href="menubar.html#attributes">Eigenschaftendialog</a>.</p>
-    <h4>Aufgabentypen</h4>
-    <p>Erreichbar über den ersten Button neben der Filterzeile. Durch eine
-      entsprechende Selektion kann man die 'Distanz zur letzten Zuteilung' in
-      Bezug zu einem oder mehreren bestimmten Aufgabentypen steuern. Dies
-      ermöglicht einem eine Übersicht darüber, ob ein Typ von Aufgaben einem
-      Teilnehmer bereits zugeteilt wurde und welcher Teilnehmer der nächste ist,
-      der diesem Aufgabentyp zugeteilt werden sollte. Zum Verwalten der
-      Aufgabentypen siehe die <a href="menubar.html#attributes">Projekteigenschaften</a>.</p>
+      zu öffnen. Dort kann man einen Teilnehmer auch als aktiv oder passiv
+      setzen. </p>
+    <h3>Erweiterte Filter- und Steuerungsoptionen</h3>
+    <p>Die erweiterten Filter- und Steuerungsoptionen ermöglichen eine sehr
+      spezifische Eingrenzung der Teilnehmer nach Gruppen, Geschlecht, ...
+      Außerdem lässt sich kontrollieren nach welchen Aufgabetypen die Distanz
+      zur letzten Zuteilung berechnet werden soll. Beides führt zu mehr
+      Transparenz und erleichtert das Zuweisen.</p>
+    <h4>Filtern von Teilnehmergruppen</h4>
+    <p>Hier kannst du die Teilnehmer in Abhängigkeit zu definierten
+      Teilnehmergruppen filtern. Über den Selektionsmodus der Gruppen können
+      Teilnehmer beliebig 'eingeschlossen', 'ausgeschlossen' oder 'ignoriert'
+      werden. Gleichzeitig kann die Eingrenzung über zwei logische Operatoren
+      'OR' and 'AND' (je nach Schalterstellung) weiter beeinflusst werden. Alles
+      zusammen gestattet eine bessere Übersicht beim Zuweisen von bestimmten
+      Teilnehmer zu bestimmten Aufgaben. Zum Verwalten der Teilnehmergruppen
+      siehe bitte den <a href="menubar.html#attributes">Eigenschaftendialog</a>.</p>
+    <h4>Filtern von Aufgabentypen</h4>
+    <p>Durch eine entsprechende Selektion kann man die 'Distanz zur letzten
+      Zuteilung' in Bezug zu einem oder mehreren bestimmten Aufgabentypen
+      steuern. Dies ermöglicht einem eine Übersicht darüber, ob ein Typ von
+      Aufgaben einem Teilnehmer bereits zugeteilt wurde und welcher Teilnehmer
+      der nächste ist, der diesem Aufgabentyp zugeteilt werden sollte. Wurde
+      nichts selektiert werden alle Aufgabentypen in gleicher Weise
+      berücksichtigt. Zum Verwalten der Aufgabentypen siehe die <a href="menubar.html#attributes">Projekteigenschaften</a>.</p>
     <h4>Selektionsmodus</h4>
     <table>
       <tbody>
@@ -232,21 +235,27 @@
         <tr>
           <td><span style="color: rgb(255, 0, 0);"><img alt="" src="../images/group.png"></span>
           </td>
-          <td>Filtert zusätzlich das Geschlecht der Teilnehmer
-            (Alle|Männlich|Weiblich)</td>
+          <td>Filtert das Geschlecht der Teilnehmer (Alle|Männlich|Weiblich)</td>
+        </tr>
+        <tr>
+          <td><span style="color: rgb(255, 0, 0);"><img alt="" src="../images/show-hidden.png"></span>
+          </td>
+          <td>Ein- oder Ausblenden passiver Teilnehmer</td>
+        </tr>
+        <tr>
+          <td><span style="color: rgb(255, 0, 0);"><img alt="" src="../images/assistent.png"></span>
+          </td>
+          <td>Berücksichtige auch Zuweisungen als Partner zur Berechnung der
+            voraussichtlich nächsten Zuteilung (Ein|Aus)</td>
         </tr>
         <tr>
           <td><span style="color: rgb(255, 0, 0);"><img alt="" src="../images/clear.png"></span>
           </td>
-          <td>Setzt alle gesetzten Filter zurück</td>
+          <td>Setzt die gesetzten Filter zurück; klickt man mit der rechten
+            Maustaste werden alle Optionen zurückgesetzt</td>
         </tr>
       </tbody>
     </table>
-    <h4>Berücksichtige Zuweisungen als Partner</h4>
-    <p>Zur Berechnung der voraussichtlich nächsten Zuteilung werden Zuweisungen
-      als 'Partner' mit berücksichtigt. Anderseits wird dies ignoriert. </p>
-    <ol>
-    </ol>
     <h2>Aufgabenliste<br>
     </h2>
     <p>Die zugehörige Liste zeigt alle Aufgaben des aktuell markierten Namens in
@@ -268,9 +277,10 @@
       Zuweisen sehr hilfreich sein kann.</p>
     <h2><a id="assign_job" name="assign_job"></a>Zuweisung der Aufgaben<br>
     </h2>
-    <p>Es gibt drei Möglichkeiten um Teilnehmer den Aufgaben zuzuweisen.</p>
+    <p>Es gibt vier Möglichkeiten um Teilnehmer zuzuweisen oder auszutauschen.</p>
     <h3> Möglichkeiten des Zuweisens</h3>
-    <h4>1. Zuweisen per Drag-and-Drop<br>
+    <h4><a id="dnd_allocate" name="dnd_allocate"></a>1. Zuweisen per
+      Drag-and-Drop<br>
     </h4>
     <p>Man kann ganz einfach per Drag-and-Drop die Teilnehmer von der
       Teilnehmerliste in den Zusammenkunftsbaum auf die gewünschte Aufgabe
@@ -330,6 +340,13 @@
       mit Länge 0 gerechnet. </p>
     <p>Zum Hinzufügen von Lerneinheiten aus früherer Zeit siehe den Reiter
       'Lerneinheiten' in der <a href="members.html">Teilnehmerverwaltung</a>.</p>
+    <h4>4. Teilnehmer in Aufgaben tauschen</h4>
+    <p>Selektiere (mit gedrückter CTRL-Taste) zuerst die zwei Aufgaben, bei
+      denen die Teilnehmer gegeneinander ausgetauscht werden sollen. Führe dann
+      die Operation "Tauschen" im Kontextmenü des Zusammenkunftsbaums aus
+      (klicke mit rechter Maustaste auf einen der selektierten Knoten).</p>
+    <p>Teilnehmer können aber auch per Drag-and-Drop getauscht werden. Siehe
+      bitte in <a href="#dnd_allocate">Punkt 1</a>.</p>
     <h3>Wie funktioniert der Zuweisungsprozess?</h3>
     <p>Anbei noch einige Erklärungen was während des Zuweisens und Bearbeitens
       eingestellt werden kann und wie der Vorgang abläuft.</p>

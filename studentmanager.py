@@ -3,7 +3,7 @@
 ===============================================================================
 Name:        studentmanager.py
 Author:      Hanöfner Harald
-Created:     16.04.2010
+Created:     04.11.2015
 Modified:    08.12.2016
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License
@@ -19,8 +19,8 @@ modifying, removing, printing and other student depending functions.
 
 import wx
 import re
-import wx.lib.agw.aui as aui
 import sys
+import os
 
 import hhVcard
 import hhLrtScheduler
@@ -35,7 +35,7 @@ import searchctrl
 import studentlist
 import studytree
 import studenteditdlg
-import userimportdlg
+import studentimportdlg
 import studyeditdlg
 import checkdlg
 
@@ -55,7 +55,7 @@ class ManageStudentDialog(wx.Dialog):
         self.select_names = select_names  # list of names
         self.filter_cols = _filter_cols
 
-        self.active_student = None
+        self.focused_student = None
         self.is_modify = False
 
         # create LRT scheduler
@@ -68,7 +68,7 @@ class ManageStudentDialog(wx.Dialog):
         self.b1.SetBitmap(bmp)
         self.b1.Bind(wx.EVT_BUTTON, self.ImportStudentData)
 
-        bmp = tmoimg.bmp(r"user")
+        bmp = tmoimg.bmp(r"student")
         self.b2 = wx.Button(self, -1, style=wx.BU_EXACTFIT)
         self.b2.SetToolTip(_("Add a new student") + " (Ctrl+I)")
         self.b2.SetBitmap(bmp)
@@ -83,12 +83,12 @@ class ManageStudentDialog(wx.Dialog):
         self.b3.SetBitmap(bmp)
         self.Bind(wx.EVT_BUTTON, self.OnSetColumns, self.b3)
 
-        bmp = tmoimg.bmp(r"group-delete-male_female")
+        bmp = tmoimg.bmp(r"show-hidden")
         self.b4 = wx.BitmapToggleButton(self, -1, style=wx.BU_EXACTFIT)
-        self.b4.SetToolTip(_("Show inactive students"))
+        self.b4.SetToolTip(_("Show/hide passive and archived students"))
         self.b4.SetBitmap(bmp)
-        self.b4.SetValue(tmoglob.opt["slist/showInactvUser"])
-        self.b4.Bind(wx.EVT_TOGGLEBUTTON, self.ShowInactiveDatasets)
+        self.b4.SetValue(tmoglob.opt["slist/showAllStudents"])
+        self.b4.Bind(wx.EVT_TOGGLEBUTTON, self.ShowPassiveStudents)
 
         bmp = tmoimg.bmp(r"study")
         self.b5 = wx.BitmapToggleButton(self, -1, style=wx.BU_EXACTFIT)
@@ -270,11 +270,11 @@ class ManageStudentDialog(wx.Dialog):
             self.Bind(wx.EVT_MENU, self.GenFirstnameAbbreviations, item)
 
             popupmenu.AppendSeparator()
-            item = wx.MenuItem(popupmenu, -1, _("Show inactive students"),
-                kind=wx.ITEM_CHECK)
+            item = wx.MenuItem(popupmenu, -1,
+                _("Passive and archived students"), kind=wx.ITEM_CHECK)
             popupmenu.Append(item)
-            item.Check(tmoglob.opt["slist/showInactvUser"])
-            self.Bind(wx.EVT_MENU, self.ShowInactiveDatasets, item)
+            item.Check(tmoglob.opt["slist/showAllStudents"])
+            self.Bind(wx.EVT_MENU, self.ShowPassiveStudents, item)
 
             popupmenu.AppendSeparator()
             submenu = wx.Menu()
@@ -291,6 +291,15 @@ class ManageStudentDialog(wx.Dialog):
 
         popupmenu = wx.Menu()
 
+        item = wx.MenuItem(popupmenu, -1, _("Add new") + "\tCtrl+I")
+        popupmenu.Append(item)
+        self.Bind(wx.EVT_MENU, self.InsertNewStudent, item)
+
+        item = wx.MenuItem(popupmenu, -1, _("Import students"))
+        popupmenu.Append(item)
+        self.Bind(wx.EVT_MENU, self.ImportStudentData, item)
+
+        popupmenu.AppendSeparator()
         item = wx.MenuItem(popupmenu, -1, _("Edit") + "\tF2")
         popupmenu.Append(item)
         self.Bind(wx.EVT_MENU, self.EditStudents, item)
@@ -308,6 +317,13 @@ class ManageStudentDialog(wx.Dialog):
         item = wx.MenuItem(popupmenu, -1, _("Generate abbreviation"))
         popupmenu.Append(item)
         self.Bind(wx.EVT_MENU, self.GenFirstnameAbbreviations, item)
+
+        popupmenu.AppendSeparator()
+        item = wx.MenuItem(popupmenu, -1, _("Passive and archived students"),
+            kind=wx.ITEM_CHECK)
+        popupmenu.Append(item)
+        item.Check(tmoglob.opt["slist/showAllStudents"])
+        self.Bind(wx.EVT_MENU, self.ShowPassiveStudents, item)
 
         popupmenu.AppendSeparator()
         submenu = wx.Menu()
@@ -330,26 +346,24 @@ class ManageStudentDialog(wx.Dialog):
         self.Bind(wx.EVT_MENU, self.PrintStudents, item)
 
     def PopupTree(self, event):
-        if not self.active_student:
+        if not self.focused_student:
             event.Skip()
             return
 
-        win = self.studytree
-        win.SetFocus()
-
+        self.studytree.SetFocus()
         treeitem = event.GetItem()
         if not treeitem:
             return
 
-        level = win.ItemToLevel(treeitem)
+        level = self.studytree.ItemToLevel(treeitem)
         levels = self.studytree.GetSelectedLevels()
         has_unlinked_data = [l for l in levels if isinstance(l.data,
             tmodata.JNode) and not l.data.has_name()]
 
         if level.pos == 1:
-            lstudies = self.active_student.lstudies
+            lstudies = self.focused_student.lstudies
             allowed_studies = set(tmoglob.studies)
-            sel_studies = set(l.data for i, l in win.IterSelection()
+            sel_studies = set(l.data for i, l in self.studytree.IterSelection()
                 if level.pos == 1)
             locked = lstudies.intersection(sel_studies)
 
@@ -396,13 +410,11 @@ class ManageStudentDialog(wx.Dialog):
         if self.splitwin.IsSplit():
             if selnum == 1:
                 student = self.studentlist.GetDataFromIndex(sel[0])
-                if student != self.active_student:
-                    self.active_student = student
+                if student != self.focused_student:
+                    self.focused_student = student
                     self.UpdateStudies()
-                elif not self.studytree.IsEnabled() and self.IsEnabled():
-                    self.EnableStudies(True)
             elif self.studytree.IsEnabled():
-                self.active_student = None
+                self.focused_student = None
                 self.UpdateStudies()
 
         c = self.studentlist.GetItemCount()
@@ -440,7 +452,8 @@ class ManageStudentDialog(wx.Dialog):
         # searcher
         def _searcher(student):
             # first check global showing state
-            if not (tmoglob.opt["slist/showInactvUser"] or student.active):
+            if not (tmoglob.opt["slist/showAllStudents"] or \
+                 student.is_active()):
                 return
 
             # second check input filter
@@ -462,14 +475,12 @@ class ManageStudentDialog(wx.Dialog):
             self.studentlist.Select(selection)
 
     def UpdateStudies(self):
-        if self.active_student:
-            self.studytree.SetLockedStudies(self.active_student.lstudies)
-            self.studytree.UpdateTree(self.active_student)  # update
-            self.EnableStudies(True)
+        if self.focused_student:
+            self.studytree.SetLockedStudies(self.focused_student.lstudies)
+            self.studytree.UpdateTree(self.focused_student)  # update
         else:
             self.studytree.SetLockedStudies([])
             self.studytree.UpdateTree(None) # reset to zero input
-            self.EnableStudies(False)
 
     def ToogleStudies(self, event):
         sashpos = self.splitwin.GetSashPosition()
@@ -480,48 +491,45 @@ class ManageStudentDialog(wx.Dialog):
             self.splitwin.SplitVertically(self.studentlist,
                 self.studytree, sashpos)
 
-    def EnableStudies(self, state=True):
-        if not state: self.studytree.Refresh()
-        self.studytree.Enable(state)
-        if state: self.studytree.Refresh()
-
-    def ShowInactiveDatasets(self, event):
-        state = tmoglob.opt["slist/showInactvUser"]
-        tmoglob.opt["slist/showInactvUser"] = state^1
+    def ShowPassiveStudents(self, event):
+        state = tmoglob.opt["slist/showAllStudents"]^1
+        tmoglob.opt["slist/showAllStudents"] = state
+        self.b4.SetValue(state)
         self.UpdateStudentList()
 
     #=========================================================================#
 
     def ImportStudentData(self, event):
         # choose vCard-files
+        opendir = os.path.expanduser("~")
         fdlg = wx.FileDialog(self, _("Import student data from vCard-files"),
-            "%userprofile%", wildcard=tmoglob.get_fd_wildcards(3,),
+            opendir, wildcard=tmoglob.get_fd_wildcards(3,),
             style=wx.FD_OPEN|wx.FD_MULTIPLE|wx.FD_FILE_MUST_EXIST)
         if fdlg.ShowModal() != wx.ID_OK:
             return
         paths = fdlg.GetPaths()
 
         # updating states
-        ALLOCATE = userimportdlg.ALLOCATE
-        REPLACE = userimportdlg.REPLACE
-        COMBINE = userimportdlg.COMBINE
-        IGNORE = userimportdlg.IGNORE
+        ALLOCATE = studentimportdlg.ALLOCATE
+        REPLACE = studentimportdlg.REPLACE
+        COMBINE = studentimportdlg.COMBINE
+        IGNORE = studentimportdlg.IGNORE
 
-        # read vCard files and build userdata buffer
+        # read vCard files and build studentdata
         try:
             vcardreader = hhVcard.LimitedVcardReader()
             vcardreader.read_vcard_files(paths)
 
-            userdata = []
+            studentdata = []
             for vcard in vcardreader.get_sorted_vcards():
-                user = [
+                studn = [
                     (vcard.get_names()[0], IGNORE),
                     (vcard.get_names()[1], IGNORE),
                     (vcard.get_phones_str(sep=", "), IGNORE),
                     (vcard.get_emails_str(sep=", "), IGNORE),
                     ]
-                if user[0][0] or user[1][0]:  # ignore empty users
-                    userdata.append(user)
+                if studn[0][0] or studn[1][0]:  # ignore empty students
+                    studentdata.append(studn)
         except Exception as err:
             msgdlg = wx.MessageDialog(self,
                 _("Couldn't import vCard files. Follow error occurs:") +
@@ -530,18 +538,18 @@ class ManageStudentDialog(wx.Dialog):
             return
 
         # open import dialog
-        dlg = userimportdlg.ImportDialog(self,
-            _("Import/update student data"), userdata)
+        dlg = studentimportdlg.ImportDialog(self,
+            _("Import/update student data"), studentdata)
         if dlg.ShowModal() == wx.ID_OK:
-            userdata = dlg.GetUserData()
+            studentdata = dlg.GetStudentData()
 
             new_students = set()
             upd_students = set()
-            for user in userdata:
-                name, name_state = user[0]
-                firstname, firstname_state = user[1]
-                phone, phone_state = user[2]
-                email, email_state = user[3]
+            for studn in studentdata:
+                name, name_state = studn[0]
+                firstname, firstname_state = studn[1]
+                phone, phone_state = studn[2]
+                email, email_state = studn[3]
 
                 phones = tmoglob.splitname(phone, ",")
                 emails = tmoglob.splitname(email, ",")
@@ -615,8 +623,9 @@ class ManageStudentDialog(wx.Dialog):
 
             msgdlg = hhMsgDlg.MsgDlg(self,
                 _("Select, which students you want to import ..."),
-                _("Import choice"), [(bool(new_students), msg_n), (0, msg_u)],
-                style=wx.OK|wx.CANCEL, bmp_style=wx.ICON_QUESTION)
+                _("Import choice"),
+                checks=[(msg_n, bool(new_students)), (msg_u, 0)],
+                style=wx.OK|wx.CANCEL|wx.ICON_QUESTION)
             msgdlg.CenterOnParent()
             if msgdlg.ShowModal() == wx.ID_CANCEL:
                 return
@@ -741,8 +750,8 @@ class ManageStudentDialog(wx.Dialog):
         msg += "\n" + _("(Generated from the firstname)")
         cbox = _("Reset also existing abbreviations")
         msgdlg = hhMsgDlg.MsgDlg(self, msg,
-            _("Generate abbreviations?"), [(0, cbox)],
-            style=wx.YES_NO, bmp_style=wx.ICON_INFORMATION)
+            _("Generate abbreviations?"), checks=[(cbox, 0)],
+            style=wx.YES_NO|wx.ICON_INFORMATION)
         msgdlg.SetMinSize((350, -1))
         msgdlg.Fit()
         msgdlg.CenterOnParent()
@@ -777,31 +786,31 @@ class ManageStudentDialog(wx.Dialog):
     #=========================================================================#
 
     def LockStudy(self, event):
-        if self.active_student:
+        if self.focused_student:
             levels = self.studytree.GetSelectedLevels()
             for level in levels:
                 if level.pos == 1:
                     study = level.data
-                    self.active_student.lock_study(study)
+                    self.focused_student.lock_study(study)
                     self.is_modify = True
 
-            self.studytree.SetLockedStudies(self.active_student.lstudies)
+            self.studytree.SetLockedStudies(self.focused_student.lstudies)
             self.UpdateStudies()
 
     def UnlockStudy(self, event):
-        if self.active_student:
+        if self.focused_student:
             levels = self.studytree.GetSelectedLevels()
             for level in levels:
                 if level.pos == 1:
                     study = level.data
-                    self.active_student.unlock_study(study)
+                    self.focused_student.unlock_study(study)
                     self.is_modify = True
 
-            self.studytree.SetLockedStudies(self.active_student.lstudies)
+            self.studytree.SetLockedStudies(self.focused_student.lstudies)
             self.UpdateStudies()
 
     def AddEStudyDate(self, event):
-        if self.active_student:
+        if self.focused_student:
             levels = self.studytree.GetSelectedLevels()
             if not levels or levels[0].pos != 1:
                 if levels and levels[0].pos == 2:
@@ -810,7 +819,7 @@ class ManageStudentDialog(wx.Dialog):
 
             level = levels[0]
             study = level.data
-            estudies = self.active_student.estudies
+            estudies = self.focused_student.estudies
 
             # open dialog
             title = _("Add a unlinked date to study {study}").format(study=study)
@@ -837,7 +846,7 @@ class ManageStudentDialog(wx.Dialog):
                 self.UpdateStudies()
 
     def EditEStudyDate(self, event):
-        if self.active_student:
+        if self.focused_student:
             levels = self.studytree.GetSelectedLevels()
             if not levels or levels[0].pos != 2:
                 return
@@ -848,7 +857,7 @@ class ManageStudentDialog(wx.Dialog):
 
             study = level.parent.data
             dt = level.data.dt
-            estudies = self.active_student.estudies
+            estudies = self.focused_student.estudies
             dtdata = {dt:estudies[study][dt]}
             sdata = studyeditdlg.StudyData(study, dt, *dtdata[dt])
 
@@ -867,7 +876,7 @@ class ManageStudentDialog(wx.Dialog):
                     self.UpdateStudies()
 
     def DeleteEStudyDates(self, event):
-        if self.active_student:
+        if self.focused_student:
             levels = self.studytree.GetSelectedLevels()
             del_levels = [l for l in levels if isinstance(l.data,
                 tmodata.JNode) and not l.data.has_name()]
@@ -887,7 +896,7 @@ class ManageStudentDialog(wx.Dialog):
             for level in del_levels:
                 study = level.parent.data
                 dt = level.data.dt
-                estudies = self.active_student.estudies
+                estudies = self.focused_student.estudies
                 estudies[study].pop(dt, None)
 
             self.is_modify = True

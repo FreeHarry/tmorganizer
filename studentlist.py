@@ -3,7 +3,7 @@
 ===============================================================================
 Name:        studentlist.py
 Author:      Hanöfner Harald
-Created:     05.01.2010
+Created:     04.11.2015
 Modified:    08.12.2016
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License
@@ -29,6 +29,8 @@ _columns = (
         lambda a:a.get_name_str()),
     baselist.Column(_("Abbr. firstname"), 50, wx.LIST_FORMAT_CENTRE,
         lambda a:a.afname),
+    baselist.Column(_("Mode"), 60, wx.LIST_FORMAT_CENTRE,
+        lambda a:a.get_mode_str()),
     baselist.Column(_("Group"), 150, wx.LIST_FORMAT_CENTRE,
         lambda a:a.get_groups_str()),
     baselist.Column(_("Priority"), 100, wx.LIST_FORMAT_CENTRE,
@@ -43,8 +45,6 @@ _columns = (
         lambda a:a.phone_no),
     baselist.Column(_("E-Mail"), 100, wx.LIST_FORMAT_CENTRE,
         lambda a:a.mailto),
-    baselist.Column(_("Active"), 60, wx.LIST_FORMAT_CENTRE,
-        lambda a:a.is_active_str()),
     baselist.Column(_("Gender"), 80, wx.LIST_FORMAT_CENTRE,
         lambda a:a.get_gender_str()),
     baselist.Column(_("Allocation note"), 150, 0,

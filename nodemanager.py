@@ -3,7 +3,7 @@
 ===============================================================================
 Name:        nodemanager.py
 Author:      Hanöfner Harald
-Created:     05.01.2010
+Created:     04.11.2015
 Modified:    08.12.2016
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License
@@ -483,8 +483,9 @@ class ManageNodeDialog(wx.Dialog):
             len(sel)).format(num=len(sel))
         msg += "\n" + _("It resets all student dependent attributes.")
         cbox = _("Delete completely")
-        msgdlg = hhMsgDlg.MsgDlg(self, msg, _("Clear/Delete?"), [(0, cbox)],
-            style=wx.YES_NO|wx.NO_DEFAULT, bmp_style=wx.ICON_INFORMATION)
+        msgdlg = hhMsgDlg.MsgDlg(self, msg, _("Clear/Delete?"),
+            checks=[(cbox, 0)],
+            style=wx.YES_NO|wx.NO_DEFAULT|wx.ICON_INFORMATION)
         msgdlg.SetMinSize((350, -1))
         msgdlg.Fit()
         msgdlg.CenterOnParent()

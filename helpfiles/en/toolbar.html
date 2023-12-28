@@ -45,32 +45,36 @@
       <tbody>
         <tr>
           <td><span style="color: #006600;">Print</span></td>
-          <td>Opens a dialog for selecting a print template; after a successful
-            choice the printing starts</td>
+          <td>Opens the Print dialog for selecting a print template. Here you
+            can select the print template and it is possible to define a
+            specific output path (right mouse click on the template). After it
+            the printing starts.</td>
         </tr>
         <tr>
           <td><span style="color: #006600;">Print range</span> </td>
-          <td>Allows to limit the print range by selecting a start and end date.<br>
-            Afterwards the same happens as in option 1<br>
+          <td>Allows to limit the print range by selecting a start and end date.
+            If you haven't selected any object yet, this option will
+            automatically be executed. Afterwards the same happens as in option
+            1.<br>
           </td>
         </tr>
         <tr>
           <td><span style="color: #006600;">Save as XML file<br>
             </span></td>
-          <td>Saves the selected data directly into a XML-file</td>
+          <td>Saves the selected data directly into a XML-file. The Print dialog
+            isn't opened.</td>
         </tr>
       </tbody>
     </table>
     <p>If you click directly on the tool (and not on the arrow-marked choice) it
-      will open the Print dialog&nbsp;at once (option 1). If you haven't
-      selected any object yet, option 2 will automatically be executed. </p>
+      will open the Print dialog&nbsp;at once (option 1).</p>
     <h2>Project info</h2>
     <p>Shows a detailed summary about the current project and its contents.</p>
     <h2>Project properties<br>
     </h2>
-    <p>Opens the Project properties, where you can view and edit the
-      global project information. These data are stored together with the
-      current opened project. For a detailed description go to the page <a href="menubar.html#attributes">Menubar</a>.</p>
+    <p>Opens the Project properties, where you can view and edit the global
+      project information. These data are stored together with the current
+      opened project. For a detailed description go to the page <a href="menubar.html#attributes">Menubar</a>.</p>
     <p> </p>
     <h2>Settings<br>
     </h2>
@@ -127,8 +131,7 @@
     </table>
     <h2><a id="searching" name="searching"></a>Search<br>
     </h2>
-    <p>The engine offers searching of objects within the Meeting tree in the <a
-
+    <p>The engine offers searching of objects within the Meeting tree in the <a
         href="mainview.html">Main view</a>. The number of matches and the
       position of the current reference appears to the right of the search
       field.</p>
@@ -139,15 +142,13 @@
       separately.</p>
     <p>The input field works with 'wildcards', too. The asterisk sign (<span style="color: red;">*</span>)
       matches zero or more characters and the question mark (<span style="color: red;">?</span>)
-      matches a single character. E.g. would you like to search for a family
+      matches one single character. E.g. would you like to search for a family
       name only, then type: <span style="color: red;">Family name*</span> </p>
     <p>Furthermore, with a vertical bar (<span style="color: red;">|</span>) you
       can separate several text and search for it at once. Each text will be
       treated isolated. For instance, the following search text cause an
-      investigation of two different family names:&nbsp;<span style="color: red;"></span><span
-
-        style="color: red;"><span style="color: red;">Family name1</span>*|</span><span
-
+      investigation of two different family names:&nbsp;<span style="color: red;"></span><span
+        style="color: red;"><span style="color: red;">Family name1</span>*|</span><span
         style="color: red;"><span style="color: red;">Family name</span>2*</span><br>
     </p>
     <p>After pressing the Enter key or clicking one of the buttons right next to
@@ -213,6 +214,38 @@
       <p>Click on the right arrow button close to the search input field. The
         pointer will jump to the next match and the row is selected.</p>
     </div>
+    <h2>Current user</h2>
+    <p>This function allows you to set a project-independent user name. The name
+      is used on printings, at email-notification and during the checking of
+      write permissions. The name will be saved in the settings in the user
+      directory.</p>
+    <h2>Write permissions</h2>
+    <p>Shows the current write permissions for the opened TMO-Project. If you
+      click on the button a dialog is opened, that indicates the status and
+      further info to the current permissions. It is also possible here to retry
+      the checking by hand.</p>
+    <p>When the write permissions check is running it is automatically locked to
+      save the file. See also the <a href="configuration.html#write_permission_check">settings</a>
+      if you want to adjust the permission check.</p>
+    <h3>Symbols</h3>
+    <table>
+      <tbody>
+        <tr>
+          <td><img alt="" src="../images/write-refresh.png"></td>
+          <td> The permission check is currently running (it needs max. 20
+            seconds)</td>
+        </tr>
+        <tr>
+          <td><img alt="" src="../images/write-off.png"></td>
+          <td>You have only read permissions</td>
+        </tr>
+        <tr>
+          <td><img alt="" src="../images/write-on.png"></td>
+          <td>You have write permissions and can modify the project</td>
+        </tr>
+      </tbody>
+    </table>
+    <p></p>
     <footer>
       <table>
         <tbody>

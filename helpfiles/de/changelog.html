@@ -19,27 +19,79 @@
     <p>Die folgende Auflistung zeigt die Änderungshistorie der einzelnen
       Versionen des TMOrganizer.</p>
     <hr>
+    <h2>1.7.0 (17.07.2017)<br>
+    </h2>
+    <ul>
+      <li>Neue Funktion zur Prüfung der Schreibberechtigungen, falls in einem
+        Cloudordner gearbeitet wird</li>
+      <ul>
+        <li>Die Prüfung kann in den Einstellungen eingeschaltet werden. Sie
+          verhindert das gleichzeitige Editieren derselben Datei durch
+          verschiedene Benutzer und minimiert somit das Risiko von
+          Datenverlusten erheblich. Für weitere Infos siehe die Programmhilfe.</li>
+        <li>Die aktuellen Schreibberechtigungen können über einen neuen Button
+          in der Toolbar abgefragt werden</li>
+      </ul>
+      <li>Es ist nun möglich einen projekt-unabhängigen Benutzernamen zu
+        vergeben. Er wird auf den Ausdrucken, bei der E-Mail-Benachrichtigung
+        und der Prüfung der Schreibberechtigungen verwendet. Die Funktion ist
+        über die Toolbar erreichbar.</li>
+      <li>Neuer Menüeintrag 'Info/Benutzerverzeichnis'. In diesem Verzeichnis
+        (und nicht mehr direkt im Anwendungsverzeichnis) werden ab sofort alle
+        benutzer-spezifischen Dateien&nbsp;abgespeichert. Dies betrifft z.B. die
+        Programmeinstellungen und selbst erstellte Druckvorlagen.</li>
+      <li>Erweiterte Unterscheidung des Teilnehmermodus in der
+        Teilnehmerverwaltung: Aktiv, passiv, archiviert</li>
+      <li>Passive Teilnehmer können in der Teilnehmerliste der Hauptansicht ein-
+        oder ausgeblendet werden</li>
+      <li>Über die neue Operation 'Tauschen' im Kontextmenü des
+        Zusammenkunftsbaums lassen sich die Teilnehmer von zwei selektierten
+        Aufgaben gegeneinander austauschen. Das Tauschen per Drag-and-Drop wird
+        nach wie vor unterstützt.</li>
+      <li>Die Option 'Berücksichtige Zuweisungen als Partner' in der
+        Teilnehmerliste der Hauptansicht wurde in die erweiterten Filter- und
+        Steuerungsoptionen verschoben</li>
+      <li>Im Druckdialog lässt sich für jede Druckvorlage optional ein fester
+        Ausgabepfad festlegen (rechter Mausklick auf die Vorlage)</li>
+      <li>Erweiterungen in den Einstellungen</li>
+      <ul>
+        <li>Neue Option: 'Allgemein/Schreibberechtigungen in Cloudordnern
+          prüfen'</li>
+        <li>Geänderte Option: 'Drucken/Benutzervorlagen'; relative Pfadangaben
+          beziehen sich nun auf das Benutzerverzeichnis</li>
+        <li>Geänderte Option: 'Drucken/Konverter'; relative Pfadangaben beziehen
+          sich auf das Benutzerverzeichnis und das Anwendungsverzeichnis</li>
+      </ul>
+      <li>Die Backupautomatik (falls aktiviert) generiert nur noch einen
+        einzigen Unterordner mit dem Namen des Pfades, anstelle den Pfad
+        komplett nachzubilden</li>
+      <li>Eine Info zur letzten Revision wir nun im TMO-Projekt gespeichert</li>
+      <li>Verbesserungen von Fehlertoleranz und Exaktheit im Epub-Parser</li>
+      <li>Update auf Datenbankversion 1.5.0</li>
+      <li>Bugfixes und kleinere Optimierungen</li>
+    </ul>
     <h2>1.6.0 (30.05.2017)<br>
     </h2>
     <ul>
-      <li>Die Korrelation des Aufgabentyps zur Kategorie der Lerneinheit
-        läßt sich nun über einen zusätzlichen Dialog explizit festlegen. Dies
-        macht das Zuweisungsverhalten von Lerneinheiten transparent und
+      <li>Die Korrelation des Aufgabentyps zur Kategorie der Lerneinheit läßt
+        sich nun über einen zusätzlichen Dialog explizit festlegen. Dies macht
+        das Zuweisungsverhalten von Lerneinheiten transparent und
         kontrollierbar. Der Dialog ist über
-        "Datei/Projekteigenschaften/Kategorien/Einstellungen zum Zuweisen der
-        Lerneinheit" erreichbar. Beim ersten Start dieser Version wird empfohlen
+        'Datei/Projekteigenschaften/Kategorien/Einstellungen zum Zuweisen der
+        Lerneinheit' erreichbar. Beim ersten Start dieser Version wird empfohlen
         die Voreinstellung einmalig zu prüfen und eventuell zu korrigieren.</li>
       <li>Infos in der Statusbar übersichtlicher</li>
       <li>Erweiterter Update-Info Dialog</li>
       <li>Der Pfad zum Speichern des Email-Passwort's im lokalen
         Benutzerverzeichnis ist nun ebenfalls verschlüsselt</li>
       <li>Verbesserte Darstellung der Lerneinheit; auch bei zwei Klassenräumen
-        (Standarddruckvorlage "LDZ Agenda A4")</li>
+        (Standarddruckvorlage 'LDZ Agenda A4')</li>
       <li>Besser strukturiertes Format der Konfigurationsdatei</li>
       <li>Update auf Datenbankversion 1.4.0. Aus Kompatibilitäts- und
-        Sicherheitsgründen wird die Datenbankversion &lt; 1.3.0 nicht
-        mehr unterstützt.</li>
-      <li>Genauere Unterscheidung zwischen Titel und Schema innerhalb des Epub-Parser</li>
+        Sicherheitsgründen wird die Datenbankversion &lt; 1.3.0 nicht mehr
+        unterstützt.</li>
+      <li>Genauere Unterscheidung zwischen Titel und Schema innerhalb des
+        Epub-Parser</li>
       <li>Einige wichtige Bugfixes, Optimierungen und GUI-Verbesserungen</li>
     </ul>
     <h2>1.5.2 (17.04.2017)<br>
@@ -49,9 +101,9 @@
       <ul>
         <li>Der Name des Vorsitzenden wird nicht mehr automatisch in jeder
           Aufgabe eingetragen in der der Name fehlt, sondern nur noch beim
-          ersten Gebet ("LDZ Programm A4" und "LDZ Agenda A4")</li>
+          ersten Gebet ('LDZ Programm A4' und 'LDZ Agenda A4')</li>
         <li>Eine zugewiesene Lerneinheit erscheint jetzt immer komplett
-          ausgeschrieben ("LDZ Agenda A4")</li>
+          ausgeschrieben ('LDZ Agenda A4')</li>
       </ul>
       <li>Verbesserung der englischen Programmhilfe; vielen Dank an Jacqueline
         Hanöfner für die Überarbeitung und eine Menge an Korrekturen!</li>
@@ -70,7 +122,7 @@
     </h2>
     <ul>
       <li>Abwesenheitsverwaltung hinzugefügt</li>
-      <li>Funktion "Schnell-Zuweisen" hinzugefügt</li>
+      <li>Funktion 'Schnell-Zuweisen' hinzugefügt</li>
       <li>Hauptansicht</li>
       <ul>
         <li>Auswahl der Suchspalte möglich und zusätzliche Optionen im Suchfeld</li>
@@ -80,7 +132,7 @@
       <li>Aufgabenverwaltung</li>
       <ul>
         <li>Auswahl der Filterspalte möglich</li>
-        <li>Filter kann umgekehrt werden =&gt; "Invers"</li>
+        <li>Filter kann umgekehrt werden =&gt; 'Invers'</li>
       </ul>
       <li>Teilnehmerverwaltung</li>
       <ul>
@@ -90,9 +142,9 @@
         <li>Layout optimiert</li>
       </ul>
       <li>Der Benachrichtigungsdialog zeigt nun auch die E-Mail-Adressen</li>
-      <li>Neue Option in den Einstellungen: Warnungen/Teilnehmerabwesenheiten</li>
+      <li>Neue Option in den Einstellungen: 'Warnungen/Teilnehmerabwesenheiten'</li>
       <li>Erweiterung der Projektinformationen</li>
-      <li>Standarddruckvorlage "LDZ Agenda A4": Schriftstyling für "Schema"
+      <li>Standarddruckvorlage 'LDZ Agenda A4': Schriftstyling für 'Schema'
         lesbarer</li>
       <li>Interne Datenbank ist nun Version 1.3.0. Sie ist nicht
         abwärtskompatibel zu älteren Versionen des TMOrganizer.</li>
@@ -137,10 +189,10 @@
       <li>Einige Meldungen wurden überarbeitet und präzisiert</li>
       <li>Erweiterungen in den Einstellungen</li>
       <ul>
-        <li>Neue Option: Warnungen/Zuweisungshinweis beim Teilnehmer</li>
-        <li>Neue Option: Warnungen/Zuweisungshinweis beim&nbsp; Partner</li>
-        <li>Neue Option: Warnungen/Ignoriere Zuweisungshinweise beim
-          Neu-Zuweisen</li>
+        <li>Neue Option: 'Warnungen/Zuweisungshinweis beim Teilnehmer'</li>
+        <li>Neue Option: 'Warnungen/Zuweisungshinweis beim&nbsp; Partner'</li>
+        <li>Neue Option: 'Warnungen/Ignoriere Zuweisungshinweise beim
+          Neu-Zuweisen'</li>
       </ul>
       <li>In der Detailanzeige der Hauptansicht kann Text mit CTRL+C
         herauskopiert werden</li>
@@ -186,14 +238,14 @@
         für Lied/Gebet und Rat eingestellt werden</li>
       <li>Erweiterungen in den Einstellungen</li>
       <ul>
-        <li>Neue Option: Allgemein/Gehe beim Öffnen eines Projekts zur aktuellen
-          Woche</li>
-        <li>Neue Option: Darstellung/Die exakte Zeit der Aufgabe im Titel aller
-          Knoten anzeigen</li>
-        <li>Neue Option: Darstellung/Abgelaufene Zusammenkünfte einklappen, nach
-          ... Tagen</li>
-        <li>Neue Option: Darstellung/Nach Drag'n'Drop-Tausch immer ein
-          Auswahlmenü einblenden</li>
+        <li>Neue Option: 'Allgemein/Gehe beim Öffnen eines Projekts zur
+          aktuellen Woche'</li>
+        <li>Neue Option: 'Darstellung/Die exakte Zeit der Aufgabe im Titel aller
+          Knoten anzeigen'</li>
+        <li>Neue Option: 'Darstellung/Abgelaufene Zusammenkünfte einklappen,
+          nach ... Tagen'</li>
+        <li>Neue Option: 'Darstellung/Nach Drag'n'Drop-Tausch immer ein
+          Auswahlmenü einblenden'</li>
         <li>Das Email-Passwort wird jetzt verschlüsselt im lokalen
           Benutzerverzeichnis gespeichert</li>
       </ul>

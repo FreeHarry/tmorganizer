@@ -3,7 +3,7 @@
 ===============================================================================
 Name:        setup_cx.py
 Author:      Hanöfner Harald
-Created:     31.03.2010
+Created:     04.11.2015
 Modified:    08.12.2016
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License
@@ -104,7 +104,7 @@ with open(os.path.abspath(r"web\builds\latestversion"), "w") as f:
     f.write(__version__)
 
 # create empty folders
-for folder in [r"config", r"backup"]:
+for folder in []:
     folder = os.path.join(targetDir, folder)
     if not os.path.exists(folder):
         os.makedirs(folder)

@@ -51,14 +51,12 @@ Name: "quicklaunchicon"; Description: "{cm:CreateQuickLaunchIcon}"; GroupDescrip
 
 [Files]
 Source: "{#MyAppSourceDir}\TMOrganizer.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "{#MyAppSourceDir}\*"; DestDir: "{app}"; Excludes: "config\options"; Flags: ignoreversion recursesubdirs createallsubdirs; 
+Source: "{#MyAppSourceDir}\*"; DestDir: "{app}"; Excludes: "config\options"; Flags: ignoreversion recursesubdirs createallsubdirs;
 Source: "vc_redist.x86.exe"; DestDir: {tmp}; Flags: deleteafterinstall
 ; NOTE: Don't use "Flags: ignoreversion" on any shared system files
 
 [Dirs]
-Name: "{app}"; Permissions: users-modify          
-Name: "{app}\backup"   
-Name: "{app}\templates\user"          
+Name: "{app}"; Permissions: users-modify
 
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
@@ -82,7 +80,7 @@ var
   UninstPath: string;
   UninstallPage: TOutputMsgWizardPage;
 
-// Get the uninstall path of the last installation  
+// Get the uninstall path of the last installation
 function GetUninstallerPath: string;
 var
   RegKey: string;
@@ -112,7 +110,7 @@ begin
   UninstPath := RemoveQuotes(GetUninstallerPath);
   if UninstPath <> '' then begin
     UninstallPage := CreateOutputMsgPage(wpSelectTasks,
-      CustomMessage('MyUninstallCaption'), CustomMessage('MyUninstallDescription'), 
+      CustomMessage('MyUninstallCaption'), CustomMessage('MyUninstallDescription'),
       FmtMessage(CustomMessage('MyUninstallMsg'), ['{#SetupSetting("AppName")}']));
   end;
 end;

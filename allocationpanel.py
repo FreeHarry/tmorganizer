@@ -3,7 +3,7 @@
 ===============================================================================
 Name:        allocationpanel.py
 Author:      Hanöfner Harald
-Created:     05.01.2010
+Created:     04.11.2015
 Modified:    08.12.2016
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License
@@ -65,23 +65,30 @@ class CategoriesPopup(wx.PopupTransientWindow):
 
         bmp = self.GetLogicalOpBmp(tmoglob.opt["alist/sgroupsLogicOp"])
         self.but_and = wx.Button(self, -1, style=wx.BU_EXACTFIT)
-        self.but_and.SetToolTip(_("Switch between logical Or/And"))
+        self.but_and.SetToolTip(_("Toggle logical operation (Or|And)"))
         self.but_and.SetBitmap(bmp)
-        self.but_and.Bind(wx.EVT_BUTTON, self.OnToogleStudentGroupOpAnd)
+        self.but_and.Bind(wx.EVT_BUTTON, self.OnToogleOpMode)
 
         bmp = self.GetGenderBmp(tmoglob.opt["alist/gender"])
         self.but_gender = wx.Button(self, -1, style=wx.BU_EXACTFIT)
         self.but_gender.SetToolTip(
-            _("Switch between gender All/Male/Female"))
+            _("Toggle gender filter (All|Male|Female)"))
         self.but_gender.SetBitmap(bmp)
-        self.but_gender.Bind(wx.EVT_BUTTON, self.OnToogleGenderState)
-        self.but_gender.Bind(wx.EVT_RIGHT_UP, self.OnGenderButtonMouseRight)
+        self.but_gender.Bind(wx.EVT_BUTTON, self.OnToogleGenderMode)
+        self.but_gender.Bind(wx.EVT_RIGHT_UP, self.OnToogleGenderMode)
+
+        bmp = self.GetStudentModeBmp(tmoglob.opt["alist/studentMode"])
+        self.but_student_mode = wx.Button(self, -1, style=wx.BU_EXACTFIT)
+        self.but_student_mode.SetToolTip(_("Show/hide passive students"))
+        self.but_student_mode.SetBitmap(bmp)
+        self.but_student_mode.Bind(wx.EVT_BUTTON, self.OnToogleStudentMode)
 
         bmp = tmoimg.bmp(r"clear")
         self.but_reset1 = wx.Button(self, -1, style=wx.BU_EXACTFIT)
         self.but_reset1.SetToolTip(_("Reset all selections"))
         self.but_reset1.SetBitmap(bmp)
         self.but_reset1.Bind(wx.EVT_BUTTON, self.OnResetSGroups)
+        self.but_reset1.Bind(wx.EVT_RIGHT_UP, self.OnResetSGroups)
 
         bcolor = wx.SystemSettings.GetColour(wx.SYS_COLOUR_LISTBOX)
         self.panel1 = scrollPanel.ScrolledPanel(self, -1, size=(200, 150),
@@ -98,11 +105,19 @@ class CategoriesPopup(wx.PopupTransientWindow):
         self.panel2.SetBackgroundColour(bcolor)
         self.SetItems(self.panel2, self.atypes)
 
+        bmp = self.GetAssistModeBmp(tmoglob.opt["alist/inclAllocAsAssist"])
+        self.but_assist_mode = wx.Button(self, -1, style=wx.BU_EXACTFIT)
+        self.but_assist_mode.SetToolTip(
+            _("Allocations as assistant should be taken into account"))
+        self.but_assist_mode.SetBitmap(bmp)
+        self.but_assist_mode.Bind(wx.EVT_BUTTON, self.OnToogleAssistMode)
+
         bmp = tmoimg.bmp(r"clear")
         self.but_reset2 = wx.Button(self, -1, style=wx.BU_EXACTFIT)
         self.but_reset2.SetToolTip(_("Reset all selections"))
         self.but_reset2.SetBitmap(bmp)
         self.but_reset2.Bind(wx.EVT_BUTTON, self.OnResetATypes)
+        self.but_reset2.Bind(wx.EVT_RIGHT_UP, self.OnResetATypes)
 
         self.Bind(wx.EVT_KEY_UP, self.OnKey)
 
@@ -112,18 +127,20 @@ class CategoriesPopup(wx.PopupTransientWindow):
         self.Box10.Add(self.st1, 1, wx.ALIGN_CENTER_VERTICAL|wx.RIGHT, 0)
 
         self.Box15 = wx.BoxSizer(wx.HORIZONTAL)
-        self.Box15.Add(self.but_and, 0, wx.ALIGN_CENTER_VERTICAL|wx.LEFT, 2)
+        self.Box15.Add(self.but_and, 0, wx.ALIGN_CENTER_VERTICAL|wx.LEFT, 0)
         self.Box15.Add(self.but_gender, 0, wx.ALIGN_CENTER_VERTICAL|wx.LEFT, 2)
+        self.Box15.Add(self.but_student_mode, 0, wx.ALIGN_CENTER_VERTICAL|wx.LEFT, 2)
         self.Box15.Add(wx.Size(-1, -1), 1, wx.EXPAND|wx.RIGHT, 0)
-        self.Box15.Add(self.but_reset1, 0, wx.EXPAND|wx.RIGHT, 0)
+        self.Box15.Add(self.but_reset1, 0, wx.ALIGN_CENTER_VERTICAL|wx.RIGHT, 0)
 
         self.Box20 = wx.BoxSizer(wx.HORIZONTAL)
         self.Box20.Add(self.sb3, 0, wx.EXPAND|wx.LEFT|wx.RIGHT, 2)
         self.Box20.Add(self.st2, 1, wx.ALIGN_CENTER_VERTICAL|wx.RIGHT, 0)
 
         self.Box25 = wx.BoxSizer(wx.HORIZONTAL)
+        self.Box25.Add(self.but_assist_mode, 0, wx.ALIGN_CENTER_VERTICAL|wx.LEFT, 0)
         self.Box25.Add(wx.Size(-1, -1), 1, wx.EXPAND|wx.RIGHT, 0)
-        self.Box25.Add(self.but_reset2, 0, wx.EXPAND|wx.RIGHT, 0)
+        self.Box25.Add(self.but_reset2, 0, wx.ALIGN_CENTER_VERTICAL|wx.RIGHT, 0)
 
         self.Box50 = wx.BoxSizer(wx.VERTICAL)
         self.Box50.Add(self.Box10, 0, wx.EXPAND)
@@ -138,7 +155,7 @@ class CategoriesPopup(wx.PopupTransientWindow):
         self.Box100 = wx.BoxSizer(wx.HORIZONTAL)
         self.Box100.Add(self.Box50, 1, wx.EXPAND)
         self.Box100.Add(wx.StaticLine(self, style=wx.LI_VERTICAL), 0,
-            wx.EXPAND|wx.RIGHT|wx.LEFT, 2)
+            wx.EXPAND|wx.RIGHT|wx.LEFT, 5)
         self.Box100.Add(self.Box60, 1, wx.EXPAND)
 
         self.BoxAll = wx.BoxSizer(wx.VERTICAL)
@@ -182,15 +199,7 @@ class CategoriesPopup(wx.PopupTransientWindow):
             self.UpdateSelections()
         event.Skip()
 
-    def OnGenderButtonMouseRight(self, event):
-        # do reseting the state
-        state = tmoglob.opt["alist/gender"] = 0
-        bmp = self.GetGenderBmp(state)
-        self.but_gender.SetBitmap(bmp)
-        self.UpdateSelections()
-        event.Skip()
-
-    def OnToogleStudentGroupOpAnd(self, event):
+    def OnToogleOpMode(self, event):
         state = tmoglob.opt["alist/sgroupsLogicOp"] + 1
         if state == 2:
             state = 0
@@ -199,28 +208,60 @@ class CategoriesPopup(wx.PopupTransientWindow):
         self.but_and.SetBitmap(bmp)
         self.UpdateSelections()
 
-    def OnToogleGenderState(self, event):
-        state = tmoglob.opt["alist/gender"] + 1
-        if state == 3:
+    def OnToogleGenderMode(self, event):
+        if isinstance(event, wx.MouseEvent) and event.RightUp():
             state = 0
+        else:
+            state = tmoglob.opt["alist/gender"] + 1
+            if state == 3:
+                state = 0
         tmoglob.opt["alist/gender"] = state
         bmp = self.GetGenderBmp(state)
         self.but_gender.SetBitmap(bmp)
         self.UpdateSelections()
+        event.Skip()
+
+    def OnToogleStudentMode(self, event):
+        state = tmoglob.opt["alist/studentMode"] + 1
+        if state == 2:
+            state = 0
+        tmoglob.opt["alist/studentMode"] = state
+        bmp = self.GetStudentModeBmp(state)
+        self.but_student_mode.SetBitmap(bmp)
+        self.UpdateSelections()
+
+    def OnToogleAssistMode(self, event):
+        state = tmoglob.opt["alist/inclAllocAsAssist"] + 1
+        if state == 2:
+            state = 0
+        tmoglob.opt["alist/inclAllocAsAssist"] = state
+        bmp = self.GetAssistModeBmp(state)
+        self.but_assist_mode.SetBitmap(bmp)
+        self.UpdateSelections()
 
     def OnResetSGroups(self, event):
-        state = tmoglob.opt["alist/sgroupsLogicOp"] = 0
-        bmp = self.GetLogicalOpBmp(state)
-        self.but_and.SetBitmap(bmp)
-        state = tmoglob.opt["alist/gender"] = 0
-        bmp = self.GetGenderBmp(state)
-        self.but_gender.SetBitmap(bmp)
+        if isinstance(event, wx.MouseEvent) and event.RightUp():
+            state = tmoglob.opt["alist/sgroupsLogicOp"] = 0
+            bmp = self.GetLogicalOpBmp(state)
+            self.but_and.SetBitmap(bmp)
+            state = tmoglob.opt["alist/gender"] = 0
+            bmp = self.GetGenderBmp(state)
+            self.but_gender.SetBitmap(bmp)
+            state = tmoglob.opt["alist/studentMode"] = 0
+            bmp = self.GetStudentModeBmp(state)
+            self.but_student_mode.SetBitmap(bmp)
         self.UncheckAllItems(self.panel1, self.sgroups)
         self.UpdateSelections()
+        event.Skip()
 
     def OnResetATypes(self, event):
+        if isinstance(event, wx.MouseEvent) and event.RightUp():
+            state = tmoglob.opt["alist/inclAllocAsAssist"] = 0
+            bmp = self.GetAssistModeBmp(state)
+            self.but_assist_mode.SetBitmap(bmp)
         self.UncheckAllItems(self.panel2, self.atypes)
         self.UpdateSelections()
+        event.Skip()
 
     #=========================================================================#
 
@@ -232,19 +273,31 @@ class CategoriesPopup(wx.PopupTransientWindow):
         else:
             return tmoimg.bmp(r"box-empty")
 
-    def GetGenderBmp(self, state):
-        if state == 1:
-            return tmoimg.bmp(r"user-male")
-        elif state == 2:
-            return tmoimg.bmp(r"user-female")
-        else:
-            return tmoimg.bmp(r"group-male_female")
-
     def GetLogicalOpBmp(self, state):
         if state == 1:
             return tmoimg.bmp(r"logical-and")
         else:
             return tmoimg.bmp(r"logical-or")
+
+    def GetGenderBmp(self, state):
+        if state == 1:
+            return tmoimg.bmp(r"student-male")
+        elif state == 2:
+            return tmoimg.bmp(r"student-female")
+        else:
+            return tmoimg.bmp(r"group-male_female")
+
+    def GetStudentModeBmp(self, state):
+        if state == 1:
+            return tmoimg.bmp(r"show-hidden")
+        else:
+            return tmoimg.bmp(r"show-hidden", True)
+
+    def GetAssistModeBmp(self, state):
+        if state == 1:
+            return tmoimg.bmp(r"assistent")
+        else:
+            return tmoimg.bmp(r"assistent", True)
 
     def SetItems(self, panel, items):
         gridsizer = wx.FlexGridSizer(cols=2, vgap=2, hgap=2)
@@ -323,23 +376,13 @@ class AllocationPanel(wx.Panel):
 
         bmp = tmoimg.bmp(r"sel-categories")
         self.but1 = wx.Button(self, -1, style=wx.BU_EXACTFIT)
-        self.but1.SetToolTip(
-            _("Select student groups and assignment types"))
+        self.but1.SetToolTip(_("Advanced filter and control options"))
         self.but1.SetBitmap(bmp)
         self.Bind(wx.EVT_BUTTON, self.OnSelectGroupAndTyp, self.but1)
-
-        bmp = tmoimg.bmp("group-add")
-        self.but2 = wx.BitmapToggleButton(self, -1, style=wx.BU_EXACTFIT)
-        self.but2.SetToolTip(_("Consider allocations as assistant"))
-        self.but2.SetBitmap(bmp)
-        self.but2.SetValue(tmoglob.opt["alist/mindAllocAsAssist"])
-        self.Bind(wx.EVT_TOGGLEBUTTON, self.OnToogleConsiderAlloc2Assist,
-            self.but2)
 
         self.Box10 = wx.BoxSizer(wx.HORIZONTAL)
         self.Box10.Add(self.searchc1, 1, wx.ALIGN_CENTER_VERTICAL|wx.LEFT, 0)
         self.Box10.Add(self.but1, 0, wx.EXPAND|wx.LEFT, 2)
-        self.Box10.Add(self.but2, 0, wx.EXPAND|wx.LEFT, 2)
 
         self.BoxAll = wx.BoxSizer(wx.VERTICAL)
         self.BoxAll.Add(self.allocationlist, 1, wx.EXPAND|wx.ALL, 0)
@@ -362,11 +405,6 @@ class AllocationPanel(wx.Panel):
         win.Position(pos, (0, size.height))
         win.Popup()
 
-    def OnToogleConsiderAlloc2Assist(self, event):
-        tmoglob.opt["alist/mindAllocAsAssist"] ^= 1
-        self.parent.UpdateMainView(tree=False)
-        self.allocationlist.SetFocus()
-
     #=========================================================================#
 
     def PopupList(self, event):
@@ -380,6 +418,13 @@ class AllocationPanel(wx.Panel):
             item = wx.MenuItem(popupmenu, -1, _("Quick-Allocate"))
             popupmenu.Append(item)
             self.Bind(wx.EVT_MENU, self.QuickAllocate, item)
+
+            popupmenu.AppendSeparator()
+            item = wx.MenuItem(popupmenu, -1, _("Passive students"),
+                kind=wx.ITEM_CHECK)
+            popupmenu.Append(item)
+            item.Check(tmoglob.opt["alist/studentMode"])
+            self.Bind(wx.EVT_MENU, self.ShowPassiveStudents, item)
 
             self.allocationlist.PopupMenu(popupmenu)
             popupmenu.Destroy()
@@ -409,6 +454,13 @@ class AllocationPanel(wx.Panel):
         popupmenu.Append(item)
         self.Bind(wx.EVT_MENU, self.SelectAllAllocations2FamName, item)
 
+        popupmenu.AppendSeparator()
+        item = wx.MenuItem(popupmenu, -1, _("Passive students"),
+            kind=wx.ITEM_CHECK)
+        popupmenu.Append(item)
+        item.Check(tmoglob.opt["alist/studentMode"])
+        self.Bind(wx.EVT_MENU, self.ShowPassiveStudents, item)
+
         self.allocationlist.PopupMenu(popupmenu)
         popupmenu.Destroy()
         self.Update()
@@ -424,15 +476,19 @@ class AllocationPanel(wx.Panel):
         # build name filter function; filters can separated with "|"
         findstr = self.searchc1.GetValue().strip()
         if not findstr:
-            name_filter = (lambda x:True)
+            name_filter = lambda x: True
         else:
             regex = re.compile(tmoglob.get_enhanced_findstr(findstr), re.I|re.A)
-            name_filter = (lambda x:regex.match(x.get_name_str()))
+            name_filter = lambda x: regex.match(x.get_name_str())
 
         # build gender filter function
         gender = tmoglob.opt["alist/gender"]
         gender_filter = (lambda x: not gender or gender == 1 and x.is_male()
             or gender == 2 and x.is_female())
+
+        # build mode filter function
+        mode = tmoglob.opt["alist/studentMode"]
+        mode_filter = lambda x: x.is_active() or (mode and not x.is_archived())
 
         # build group filter function and set student searcher
         sgroups = tmoglob.opt["alist/sgroupsSel"]
@@ -444,7 +500,7 @@ class AllocationPanel(wx.Panel):
         excgroups.intersection_update(active_sgroups) # clear up
 
         if not incgroups and not excgroups:
-            group_filter = (lambda x:True)
+            group_filter = lambda x: True
         elif tmoglob.opt["alist/sgroupsLogicOp"]:  # 0=or, 1=and
             group_filter = (lambda x:
                 (not incgroups or incgroups.issubset(x.groups)) and
@@ -456,8 +512,8 @@ class AllocationPanel(wx.Panel):
 
         def _student_filter(s):
             self.lrt_scheduler.interrupt(wx_yield=True)
-            state = (gender_filter(s) and group_filter(s) and name_filter(s))
-            return s.active and state
+            return gender_filter(s) and mode_filter(s) and group_filter(s) \
+                 and name_filter(s)
 
         # build type filter function and set node searcher
         atypes = tmoglob.opt["alist/atypesSel"]
@@ -469,7 +525,7 @@ class AllocationPanel(wx.Panel):
         exctypes.intersection_update(active_atypes) # clear up
 
         if not inctypes and not exctypes:
-            type_filter = (lambda x:True)
+            type_filter = lambda x: True
         else:
             type_filter = (lambda x:
                 (not inctypes or x.typ in inctypes) and
@@ -477,7 +533,7 @@ class AllocationPanel(wx.Panel):
 
         # build node filter function
         node2name = {}
-        check_assistants = tmoglob.opt["alist/mindAllocAsAssist"]
+        check_assistants = tmoglob.opt["alist/inclAllocAsAssist"]
         def _node_filter(n):
             self.lrt_scheduler.interrupt(wx_yield=True)
             if type_filter(n):
@@ -521,6 +577,11 @@ class AllocationPanel(wx.Panel):
         if not data:
             data = self.allocationlist.GetAllData()
         self.parent.QuickAllocate(data)
+
+    def ShowPassiveStudents(self, event):
+        state = tmoglob.opt["alist/studentMode"]^1
+        tmoglob.opt["alist/studentMode"] = state
+        self.GroupOrTypIsChanged()
 
     def ShowStudentManager(self, event):
         if not tmoglob.p:

@@ -48,35 +48,36 @@
       <tbody>
         <tr>
           <td><span style="color: #006600;">Drucken</span></td>
-          <td>Öffnet den Auswahldialog für Druckvorlagen; nach erfolgreicher
-            Auswahl wird der Druck gestartet.</td>
+          <td>Öffnet den Druckdialog zum Auswählen der Druckvorlage. Hier lassen
+            sich unter anderem die gewünschte Druckvorlage auswählen und es ist
+            möglich einen Ausgabepfad als Standard festzulegen (rechter
+            Mausklick auf die Vorlage). Anschließend wird der Druck gestartet.</td>
         </tr>
         <tr>
           <td><span style="color: #006600;">Druckbereich</span> </td>
           <td>Über diese Funktion lässt sich der Druckbereich direkt über ein
-            Start- und Enddatum eingrenzen.<br>
-            Danach geschieht dasselbe wie in Option 1.</td>
+            Start- und Enddatum eingrenzen. Wurde kein Objekt zum Drucken
+            ausgewählt, erscheint sie automatisch. Danach geschieht dasselbe wie
+            in Option 1.</td>
         </tr>
         <tr>
           <td><span style="color: #006600;">Als XML-Datei speichern</span></td>
           <td>Erlaubt es die selektierten Daten direkt als XML-Datei
-            abzuspeichern</td>
+            abzuspeichern. Der Druckdialog wird nicht geöffnet.</td>
         </tr>
       </tbody>
     </table>
     <p>Wird direkt auf das Tool geklickt (also nicht auf den Pfeil des Tools),
       dann öffnet sich sofort der Auswahldialog zur Selektion der Druckvorlage
-      (Option 1). Wurde kein Objekt zum Drucken ausgewählt wird automatisch
-      Option 2 ausgeführt. </p>
+      (Option 1).</p>
     <h2>Projektinformation</h2>
     <p>Zeigt eine detaillierte Zusammenfassung über das Projekt und dessen
       Inhalt.</p>
     <h2>Projekteigenschaften<br>
     </h2>
-    <p>Öffnet die Projekteigenschaften. Diese globale Informationen
-      werden direkt zum aktuell geöffneten TMO-Projekt abgespeichert. Zur
-      detaillierten Beschreibung <a href="menubar.html#attributes">siehe in der
-        Menübar</a>.</p>
+    <p>Öffnet die Projekteigenschaften. Diese globale Informationen werden
+      direkt zum aktuell geöffneten TMO-Projekt abgespeichert. Zur detaillierten
+      Beschreibung <a href="menubar.html#attributes">siehe in der Menübar</a>.</p>
     <p> </p>
     <h2>Einstellungen<br>
     </h2>
@@ -139,8 +140,7 @@
     </table>
     <h2><a id="searching" name="searching"></a>Suchen<br>
     </h2>
-    <p>Ermöglicht das Suchen gewisser Informationen im Zusammenkunftsbaum der <a
-
+    <p>Ermöglicht das Suchen gewisser Informationen im Zusammenkunftsbaum der <a
         href="mainview.html"> Hauptansicht</a>. Die Anzahl der Übereinstimmungen
       sowie die aktuelle Position werden rechts des Suchfensters angezeigt.</p>
     <h3>Wie wird gesucht?<br>
@@ -219,6 +219,37 @@
       <p>Klicke auf die Pfeil-Rechts-Taste neben dem Suchtextfenster. Es wird
         die nächste Übereinstimmung angesprungen und die Zeile markiert.</p>
     </div>
+    <h2>Aktueller Benutzer</h2>
+    <p>Diese Funktion erlaubt es einen projekt-unabhängigen Benutzernamen
+      festzulegen. Er wird auf den Ausdrucken, bei der E-Mail-Benachrichtigung
+      und der Prüfung der Schreibberechtigungen verwendet. Der Name wird in den
+      Einstellungen im Benutzerverzeichnis abgespeichert.</p>
+    <h2>Schreibberechtigungen</h2>
+    <p>Zeigt die aktuellen Schreibberechtigungen für das geöffnete
+      TMO-Projekt.&nbsp;Klickt man auf den Button öffnet sich ein Dialog, der
+      den Status und weitere Infos zu den aktuellen Berechtigungen zeigt. Die
+      Prüfung lässt sich hier auch manuell wiederholen.</p>
+    <p>Während der Prüfung der Schreibberechtigungen ist das Speichern der Datei
+      automatisch gesperrt. Siehe auch in den&nbsp;<a href="configuration.html#write_permission_check">Einstellungen</a>
+      wenn du die Prüfung der Berechtigungen anpassen möchtest.</p>
+    <h3>Symbolik</h3>
+    <table>
+      <tbody>
+        <tr>
+          <td><img alt="" src="../images/write-refresh.png"></td>
+          <td> Die Schreibberechtigungen werden gerade geprüft (benötigt max. 20
+            Sekunden)</td>
+        </tr>
+        <tr>
+          <td><img alt="" src="../images/write-off.png"></td>
+          <td>Es besteht nur Lesezugriff </td>
+        </tr>
+        <tr>
+          <td><img alt="" src="../images/write-on.png"></td>
+          <td>Es besteht Schreibzugriff; das Projekt kann verändert werden</td>
+        </tr>
+      </tbody>
+    </table>
     <footer>
       <table>
         <tbody>

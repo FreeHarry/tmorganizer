@@ -9,28 +9,13 @@
 * Detect overwritten of classes
 * Absent student in different color (lists and tree); if assigned
 * Allow ignoring specific groups at calculating next allocation time
-* User config in %appdata%
-* agw.aui?
-
+* SpinCtrl error at clicking arrows. It send no event sometimes.
+* Sortable groups and types
 
 
 ------
 |Done|
 ------
-* Save pwd file path encrypted
-* Improved statusbar info
-* Improved handling long study string for two classrooms in LMM-Agenda
-* Dialog for setting relations between allocation types and study categories.
-  Ask also after manually connecting a study category to a allocation typ
-* Improved internal settings format
-* Bugfix: Allow Multi-edit study/name on Assignment-Edit-Dialog again
-* Bugfix: Properties dialog didn't set modify flag, after adding/deleting ...
-  a group or type.
-* Bugfix: If a group or allocation type is deleted all relations are cleared
-* Make better New-Version-Dialog (with changelog and download link)
-* Some GUI enhancements
-* Remove py2 pickle behaviour (maybe also some other old things); cancel 
-  opening db-versions < 1.3.0
 
 
 -------------------------------
@@ -39,28 +24,19 @@
 * Add user-configurable mask, that enables to set an alternative correlation 
   between the assignment-type and the node-title
 * Processing blocking comment in print templates
-* Better cloud support and change management
-  + Check open file to local copy at start
-    - Check removed objects
-    - Check modified objects
-    - Check new created objects      
-  + Add file open/close datetime and guid for testing cloud modifications, plus
-    the name of last modificator
-  + Add result dialog (nodelist; use two lines after each other to show 
-    differences)
 * Support additional node parameters with respect to the meeting type
   + Make columns in Meeting tree and Node list configurable
   + Meeting typ selection in the Toolbar in addition to the year choice
 * Implement contact-import from csv-files
-* 'Working as specific User' field in the Toolbar (default is 'Anonymous')
 * Allow parsing/import meeting text from website
-* Write html-list at program closing
-* Printout (defined over Template, Range, Outputpath) at program closing
+* Auto-Write html or pdf
+  - Defined over Template, Range, Outputpath (Sub-Dialog?)
+  - Optional: At program closing
 * Undo/redo
 * Offer Tree model definition in an extern textfile
 * Filter in UserImportDialog
 * Edit meeting in meetingmanager directly
-* Assignment validating in Meeting tree; check warnings, etc.
+* Allow to re-check warnings for already allocated assignments (validating)
 
 
 -------------
@@ -68,17 +44,4 @@
 -------------
 * Html to PDF
 * XSL + Html
-
-
-
-
-
-
-
-
-
-
-
-
-
 

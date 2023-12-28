@@ -3,7 +3,7 @@
 ===============================================================================
 Name:        searchctrl.py
 Author:      Hanöfner Harald
-Created:     30.10.2010
+Created:     04.11.2015
 Modified:    08.12.2016
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License

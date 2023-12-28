@@ -3,7 +3,7 @@
 ===============================================================================
 Name:        renamedlg.py
 Author:      Hanöfner Harald
-Created:     05.01.2010
+Created:     04.11.2015
 Modified:    08.12.2016
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License
@@ -33,6 +33,7 @@ class NameDialog(wx.Dialog):
         self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
 
         self.parent = parent
+        self.allow_empty_value = False
 
         # widgets
         stbox1 = wx.StaticBox(self, -1, "")
@@ -86,6 +87,9 @@ class NameDialog(wx.Dialog):
 
     #=========================================================================#
 
+    def SetAllowEmptyValue(self, state=True):
+        self.allow_empty_value = state
+
     def GetValue(self):
         return self.tc1.GetValue().strip()
 
@@ -94,7 +98,7 @@ class NameDialog(wx.Dialog):
 
     def OnOk(self, event):
         newname = self.GetValue()
-        if not newname:
+        if not self.allow_empty_value and not newname:
             return
         self.OnClose(event)
 

@@ -3,7 +3,7 @@
 ===============================================================================
 Name:        detailspanel.py
 Author:      Hanöfner Harald
-Created:     05.01.2010
+Created:     04.11.2015
 Modified:    08.12.2016
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License
@@ -18,7 +18,7 @@ Builds the details panel that is shown on the mainview.
 
 import wx
 import wx.html
-import wx.html2
+import wx.html2 as webview
 import webbrowser
 
 import tmoglob

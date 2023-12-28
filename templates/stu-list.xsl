@@ -159,7 +159,7 @@
                   <!-- iterate through all students -->
                   <xsl:for-each select="$selstudents">
                     <fo:table-row page-break-inside="avoid">
-                      <xsl:if test="tmo:s_active = '0'">
+                      <xsl:if test="number(tmo:s_mode) &gt; 1">
                         <xsl:attribute name="color">#696969</xsl:attribute>
                       </xsl:if>
 

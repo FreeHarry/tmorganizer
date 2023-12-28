@@ -3,7 +3,7 @@
 ===============================================================================
 Name:        conflictdlg.py
 Author:      Hanöfner Harald
-Created:     26.04.2010
+Created:     04.11.2015
 Modified:    08.12.2016
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License
@@ -73,7 +73,8 @@ class ConflictData:
             if date1 == date2:
                 msg += " ({})".format(date1)
             else:
-                msg += " ({}{}{})".format(date1, tmoglob.sym_until, date2)
+                msg += " ({} {} {})".format(date1, tmoglob.sym_arrow_right,
+                    date2)
             return tmoglob.conflict_types[self.ctyp].format(msg=msg)
         elif self.ctyp == 4:
             return tmoglob.conflict_types[self.ctyp].format(
@@ -223,9 +224,8 @@ def DoFindConflicts(parent, *newnodes, **kwargs):
 
     # show swap message (optionally)
     if ask_before_swap and len(namestrings) == 2:
-        msg = _("Swap '{names1}' with '{names2}'?").format(
-            names1=namestrings[1], names2=namestrings[0])
-
+        msg = "{}\n{}{}\n{}".format(namestrings[1],
+            tmoglob.sym_arrow_up, tmoglob.sym_arrow_down, namestrings[0])
         msgdlg = wx.MessageDialog(parent, msg,
             _("Swap assignments?"), wx.YES_NO|wx.ICON_INFORMATION)
         if msgdlg.ShowModal() != wx.ID_YES:

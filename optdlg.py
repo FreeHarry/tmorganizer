@@ -3,7 +3,7 @@
 ===============================================================================
 Name:        optdlg.py
 Author:      Hanöfner Harald
-Created:     05.01.2010
+Created:     04.11.2015
 Modified:    08.12.2016
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License
@@ -126,7 +126,18 @@ class General(wx.Panel):
             _("Enable advanced scrolling"))
         self.cb4.SetValue(tmoglob.opt["general/advScroll"])
 
-        stbox2 = wx.StaticBox(self, -1, _("Localization/Language"))
+        stbox2 = wx.StaticBox(self, -1,
+            _("Check write permissions in cloud folders"))
+
+        self.cb10 = wx.CheckBox(self, -1, "")
+        self.cb10.SetValue(tmoglob.opt["general/cloudCheck"])
+        self.Bind(wx.EVT_CHECKBOX, self.OnCheckBox10, self.cb10)
+        self.st0 = wx.StaticText(self, -1, _("Filter:"))
+        self.tc1 = wx.TextCtrl(self, -1, tmoglob.opt["general/cloudDirs"],
+            style=wx.TE_RICH2)
+        self.OnCheckBox10()  # initialize!
+
+        stbox3 = wx.StaticBox(self, -1, _("Localization/Language"))
 
         self.st1 = wx.StaticText(self, -1, _("User interface:"))
         self.cbox1 = wx.ComboBox(self, -1, "", size=(-1, -1),
@@ -141,6 +152,16 @@ class General(wx.Panel):
         self.cbox2.SetStringSelection(tmoglob.get_cur_lang_pt_name())
 
         # sizer
+        self.Box5 = wx.BoxSizer(wx.HORIZONTAL)
+        self.Box5.Add(self.cb10, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 0)
+        self.Box5.Add(wx.StaticLine(self, style=wx.LI_VERTICAL), 0,
+            wx.EXPAND|wx.ALL, 5)
+        self.Box5.Add(self.st0, 0, wx.ALIGN_CENTER_VERTICAL|wx.RIGHT, 5)
+        self.Box5.Add(self.tc1, 1, wx.EXPAND|wx.ALL, 0)
+
+        self.Box10 = wx.StaticBoxSizer(stbox2, wx.VERTICAL)
+        self.Box10.Add(self.Box5, 0, wx.EXPAND|wx.BOTTOM, 5)
+
         self.Box20 = wx.GridBagSizer(2, 2)
         self.Box20.Add(self.st1, (0, 0),
             flag=wx.ALIGN_CENTER_VERTICAL|wx.RIGHT, border=3)
@@ -151,8 +172,8 @@ class General(wx.Panel):
 
         self.Box20.AddGrowableCol(1, 0)
 
-        self.Box30 = wx.StaticBoxSizer(stbox2, wx.HORIZONTAL)
-        self.Box30.Add(self.Box20, 1, wx.EXPAND|wx.ALL, 0)
+        self.Box30 = wx.StaticBoxSizer(stbox3, wx.HORIZONTAL)
+        self.Box30.Add(self.Box20, 1, wx.EXPAND|wx.BOTTOM, 5)
 
         self.Box50 = wx.BoxSizer(wx.VERTICAL)
         self.Box50.Add(self.cb1, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
@@ -160,13 +181,34 @@ class General(wx.Panel):
         self.Box50.Add(self.cb3, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
         self.Box50.Add(self.cb4, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
         self.Box50.Add(wx.Size(-1, -1), 1, wx.EXPAND|wx.ALL, 2)
-        self.Box50.Add(wx.StaticLine(stbox1), 0, wx.EXPAND|wx.ALL, 5)
+        self.Box50.Add(self.Box10, 0, wx.EXPAND|wx.ALL, 2)
+        self.Box50.Add(wx.StaticLine(stbox1), 0, wx.EXPAND|wx.TOP|wx.BOTTOM, 10)
         self.Box50.Add(self.Box30, 0, wx.EXPAND|wx.ALL, 2)
 
         self.BoxAll = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
         self.BoxAll.Add(self.Box50, 1, wx.EXPAND|wx.ALL, 5)
 
         self.SetSizer(self.BoxAll)
+
+    def OnCheckBox10(self, event=None):
+        state = self.cb10.GetValue()
+        self.tc1.Enable(state)
+        self.st0.Enable(state)
+        if event and state:
+            msg = _(
+                "This function will minimize file modification conflicts if working in\n"
+                "cloud-synchronized folders. It prevents multiple users from editing\n"
+                "the same file at the same time.\n\n"
+                "Ensure the following conditions in order to work properly with it:\n"
+                "- Internet connection is available.\n"
+                "- Cloud synchronization is active.\n"
+                "- The folder is registered in the input box 'Filter'.")
+            msgdlg = wx.MessageDialog(self, msg, _("Information"),
+                wx.OK|wx.ICON_INFORMATION)
+            msgdlg.ShowModal()
+            msgdlg.Destroy()
+
+        event and event.Skip()
 
     def ResetLanguage(self):
         names = []
@@ -181,6 +223,8 @@ class General(wx.Panel):
         tmoglob.opt["lastFile"][0] = self.cb2.GetValue()
         tmoglob.opt["general/go2curWeekAtOpen"] = self.cb3.GetValue()
         tmoglob.opt["general/advScroll"] = self.cb4.GetValue()
+        tmoglob.opt["general/cloudCheck"] = self.cb10.GetValue()
+        tmoglob.opt["general/cloudDirs"] = self.tc1.GetValue().strip("\t |")
 
 
 class Display(wx.Panel):
@@ -203,12 +247,12 @@ class Display(wx.Panel):
         self.cb3.SetValue(tmoglob.opt["display/detailsAtDnd"])
 
         self.cb4 = wx.CheckBox(self, -1,
-            _("Ask while swapping assignments per drag and drop"))
-        self.cb4.SetValue(tmoglob.opt["display/askAtSwap"])
+            _("Show always a selection menu after drag and drop swapping"))
+        self.cb4.SetValue(tmoglob.opt["display/popupAtDnd"])
 
         self.cb5 = wx.CheckBox(self, -1,
-            _("Show always a selection menu after drag and drop swapping"))
-        self.cb5.SetValue(tmoglob.opt["display/popupAtDnd"])
+            _("Ask while swapping assignments"))
+        self.cb5.SetValue(tmoglob.opt["display/askAtSwap"])
 
         self.cb6 = wx.CheckBox(self, -1,
             _("Fold blocked meetings"))
@@ -249,11 +293,11 @@ class Display(wx.Panel):
         self.Box50.Add(self.cb3, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
         self.Box50.Add(self.cb4, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
         self.Box50.Add(self.cb5, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
-        self.Box50.Add(wx.StaticLine(stbox1), 0, wx.EXPAND|wx.ALL, 5)
+        self.Box50.Add(wx.StaticLine(stbox1), 0, wx.EXPAND|wx.TOP|wx.BOTTOM, 5)
         self.Box50.Add(self.cb6, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
         self.Box50.Add(self.Box10, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
         self.Box50.Add(wx.Size(-1, -1), 1, wx.EXPAND|wx.ALL, 2)
-        self.Box50.Add(wx.StaticLine(stbox1), 0, wx.EXPAND|wx.ALL, 5)
+        self.Box50.Add(wx.StaticLine(stbox1), 0, wx.EXPAND|wx.TOP|wx.BOTTOM, 5)
         self.Box50.Add(self.Box20, 0, wx.EXPAND|wx.ALL, 2)
 
         self.BoxAll = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
@@ -270,8 +314,8 @@ class Display(wx.Panel):
         tmoglob.opt["display/hideMtgTitle"] = self.cb1.GetValue()
         tmoglob.opt["display/show_exact_time"] = self.cb2.GetValue()
         tmoglob.opt["display/detailsAtDnd"] = self.cb3.GetValue()
-        tmoglob.opt["display/askAtSwap"] = self.cb4.GetValue()
-        tmoglob.opt["display/popupAtDnd"] = self.cb5.GetValue()
+        tmoglob.opt["display/popupAtDnd"] = self.cb4.GetValue()
+        tmoglob.opt["display/askAtSwap"] = self.cb5.GetValue()
         tmoglob.opt["display/foldBlckMtg"] = self.cb6.GetValue()
         tmoglob.opt["display/foldExpiredMtg"][0] = self.cb7.GetValue()
         tmoglob.opt["display/foldExpiredMtg"][1] = int(self.sc1.GetValue())
@@ -289,7 +333,7 @@ class Printing(wx.Panel):
         self.tc1 = wx.TextCtrl(self, -1, tmoglob.opt["print/userTempDir"],
             style=wx.TE_RICH2)
 
-        self.st1 = wx.StaticText(self, -1, _("Converter command:"))
+        self.st1 = wx.StaticText(self, -1, _("Converter:"))
         self.tc2 = wx.TextCtrl(self, -1, tmoglob.opt["print/convCmd"],
             style=wx.TE_RICH2)
 
@@ -297,8 +341,9 @@ class Printing(wx.Panel):
             _("Ignore foreground and background colors"))
         self.cb1.SetValue(tmoglob.opt["print/ignColors"])
 
-        self.cb2 = wx.CheckBox(self, -1, _("Save pdf output to specific path"))
-        self.cb2.SetValue(tmoglob.opt["print/pdfToPath"])
+        self.cb2 = wx.CheckBox(self, -1,
+            _("Open 'Save as' dialog before printing"))
+        self.cb2.SetValue(tmoglob.opt["print/openSaveDlg"])
 
         self.cb3 = wx.CheckBox(self, -1, _("Show status while printing"))
         self.cb3.SetValue(tmoglob.opt["print/showStatus"])
@@ -322,7 +367,7 @@ class Printing(wx.Panel):
 
         self.Box50 = wx.BoxSizer(wx.VERTICAL)
         self.Box50.Add(self.Box20, 0, wx.EXPAND|wx.ALL, 2)
-        self.Box50.Add(wx.StaticLine(stbox1), 0, wx.EXPAND|wx.ALL, border=10)
+        self.Box50.Add(wx.StaticLine(stbox1), 0, wx.EXPAND|wx.TOP|wx.BOTTOM, 10)
         self.Box50.Add(self.cb1, 0, wx.EXPAND|wx.ALL, 2)
         self.Box50.Add(self.cb2, 0, wx.EXPAND|wx.ALL, 2)
         self.Box50.Add(self.cb3, 0, wx.EXPAND|wx.ALL, 2)
@@ -344,7 +389,7 @@ class Printing(wx.Panel):
         tmoglob.opt["print/userTempDir"] = self.tc1.GetValue()
         tmoglob.opt["print/convCmd"] = self.tc2.GetValue()
         tmoglob.opt["print/ignColors"] = self.cb1.GetValue()
-        tmoglob.opt["print/pdfToPath"] = self.cb2.GetValue()
+        tmoglob.opt["print/openSaveDlg"] = self.cb2.GetValue()
         tmoglob.opt["print/showStatus"] = self.cb3.GetValue()
         tmoglob.opt["print/autoCloseStatus"] = self.cb4.GetValue()
 
@@ -410,7 +455,7 @@ class Warnings(wx.Panel):
         self.Box5 = wx.BoxSizer(wx.VERTICAL)
         self.Box5.Add(self.st0, 0, wx.LEFT|wx.LEFT|wx.TOP, 2)
         self.Box5.Add(wx.StaticLine(stbox1,
-            size=(self.st0.GetSize().width, -1)), 0, wx.LEFT|wx.ALL, 2)
+            size=(self.st0.GetSize().width, -1)), 0, wx.LEFT|wx.TOP|wx.BOTTOM, 2)
 
         self.Box10 = wx.BoxSizer(wx.HORIZONTAL)
         self.Box10.Add(self.st1, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 0)
@@ -426,12 +471,12 @@ class Warnings(wx.Panel):
         self.Box50.Add(self.cb5, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
         self.Box50.Add(self.cb6, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
         self.Box50.Add(self.cb7, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
-        self.Box50.Add(wx.StaticLine(stbox1), 0, wx.EXPAND|wx.ALL, 5)
+        self.Box50.Add(wx.StaticLine(stbox1), 0, wx.EXPAND|wx.TOP|wx.BOTTOM, 5)
         self.Box50.Add(self.cb8, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
         self.Box50.Add(self.cb9, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
         self.Box50.Add(self.cb10, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
         self.Box50.Add(wx.Size(-1, -1), 1, wx.EXPAND|wx.ALL, 2)
-        self.Box50.Add(wx.StaticLine(stbox1), 0, wx.EXPAND|wx.ALL, 5)
+        self.Box50.Add(wx.StaticLine(stbox1), 0, wx.EXPAND|wx.TOP|wx.BOTTOM, 5)
         self.Box50.Add(self.Box10, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
 
         self.BoxAll = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
@@ -484,16 +529,9 @@ class Email(wx.Panel):
 
         pwdfile = tmoglob.PwdFile(tmoglob.opt["email/pwdFile"])
         self.st5 = wx.StaticText(self, -1, _("Password:"))
-        self.tc5 = wx.TextCtrl(self, -1, pwdfile.get_pwd(),
-            style=wx.TE_PASSWORD|wx.TE_READONLY)
-        self.tc5.SetToolTip(_("The password (stored encrypted in the "
-            "local user directory)"))
-
-        bmp = tmoimg.bmp(r"lock")
-        self.but_pwd = wx.Button(self, -1, style=wx.BU_EXACTFIT)
-        self.but_pwd.SetToolTip(_("Edit password"))
-        self.but_pwd.SetBitmap(bmp)
-        self.Bind(wx.EVT_BUTTON, self.EditPassword, self.but_pwd)
+        self.pwdField = hhPwdDialog.PwdField(self, pwdfile.get_pwd())
+        self.pwdField.pwdView1.SetToolTip(_("The password (stored encrypted "
+            "in the local user directory)"))
 
         self.st6 = wx.StaticText(self, -1,
             _("Check period for pending notifications:"))
@@ -529,8 +567,7 @@ class Email(wx.Panel):
         self.Box15.Add(self.st8, 0, wx.ALIGN_CENTER_VERTICAL|wx.LEFT, 5)
 
         self.Box16 = wx.BoxSizer(wx.HORIZONTAL)
-        self.Box16.Add(self.tc5, 1, wx.EXPAND|wx.LEFT, 0)
-        self.Box16.Add(self.but_pwd, 0, wx.ALIGN_CENTER_VERTICAL|wx.LEFT, 2)
+        self.Box16.Add(self.pwdField, 1, wx.EXPAND|wx.LEFT, 0)
 
         self.Box17 = wx.BoxSizer(wx.HORIZONTAL)
         self.Box17.Add(self.b1, 0, wx.EXPAND|wx.ALL, 0)
@@ -557,27 +594,18 @@ class Email(wx.Panel):
 
         self.Box50 = wx.BoxSizer(wx.VERTICAL)
         self.Box50.Add(self.Box30, 0, wx.EXPAND|wx.ALL, 2)
-        self.Box50.Add(wx.StaticLine(stbox1), 0, wx.EXPAND|wx.ALL, 10)
+        self.Box50.Add(wx.StaticLine(stbox1), 0, wx.EXPAND|wx.TOP|wx.BOTTOM, 10)
         self.Box50.Add(self.st6, 0, wx.EXPAND|wx.ALL, 2)
         self.Box50.Add(self.Box15, 0, wx.EXPAND|wx.ALL, 2)
         self.Box50.Add(self.cb1, 0, wx.EXPAND|wx.ALL, 2)
         self.Box50.Add(self.cb2, 0, wx.EXPAND|wx.ALL, 2)
-        self.Box50.Add(wx.StaticLine(stbox1), 0, wx.EXPAND|wx.ALL, 10)
+        self.Box50.Add(wx.StaticLine(stbox1), 0, wx.EXPAND|wx.TOP|wx.BOTTOM, 10)
         self.Box50.Add(self.Box17, 0, wx.ALIGN_LEFT|wx.ALL, 2)
 
         self.BoxAll = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
         self.BoxAll.Add(self.Box50, 1, wx.EXPAND|wx.ALL, 5)
 
         self.SetSizer(self.BoxAll)
-
-    def EditPassword(self, event):
-        pwd = self.tc5.GetValue()
-        dlg = hhPwdDialog.PwdDialog(self, _("Edit password"), pwd,
-            _("Set e-mail password here:"))
-        dlg.ShowCancelButton()
-        dlg.CenterOnParent()
-        if dlg.ShowModal() == wx.ID_OK:
-            self.tc5.SetValue(dlg.GetPassword())
 
     def SetEmailFormat(self, event):
         dlg = mailformatdlg.MailFormatDialog(self,
@@ -620,7 +648,7 @@ class Email(wx.Panel):
         # change password if necessary
         pwdfile = tmoglob.PwdFile(tmoglob.opt["email/pwdFile"])
         pwd_old = pwdfile.get_pwd()
-        pwd_new = self.tc5.GetValue()
+        pwd_new = self.pwdField.GetPassword()
         if pwd_old != pwd_new:
             tmoglob.opt["email/pwdFile"] = pwdfile.set_pwd(pwd_new)
             mailing._password[0] = pwd_new
@@ -632,9 +660,15 @@ class Backup(wx.Panel):
         # widgets
         stbox1 = wx.StaticBox(self)
 
-        self.st1 = wx.StaticText(self, -1, _("Backup directories:"))
+        stbox2 = wx.StaticBox(self, -1, _("Backup directories"))
         self.tc1 = wx.TextCtrl(self, -1, "\n".join(tmoglob.opt["backup/dirs"]),
             size=(-1, 60), style=wx.TE_MULTILINE|wx.TE_RICH2)
+
+        self.st1 = wx.StaticText(self, -1, _("Info: Each line represents "
+            "a new backup directory. If you set no directories, no backup "
+            "will be created. Relative paths are possible; they refer to the "
+            "user folder."))
+        self.st1.Wrap(400)
 
         self.st2 = wx.StaticText(self, -1, _("Maximum backups per file:"))
         self.sc1 = wx.SpinCtrl(self, -1, str(tmoglob.opt["backup/maxnum"]),
@@ -645,9 +679,9 @@ class Backup(wx.Panel):
         self.cb1.SetValue(tmoglob.opt["backup/atClosing"])
 
         # sizer
-        self.Box10 = wx.BoxSizer(wx.VERTICAL)
-        self.Box10.Add(self.st1, 0, wx.ALIGN_CENTER_VERTICAL|wx.BOTTOM, 2)
-        self.Box10.Add(self.tc1, 0, wx.EXPAND|wx.TOP, 2)
+        self.Box10 = wx.StaticBoxSizer(stbox2, wx.VERTICAL)
+        self.Box10.Add(self.tc1, 0, wx.EXPAND|wx.BOTTOM, 5)
+        self.Box10.Add(self.st1, 0, wx.EXPAND|wx.ALL, 0)
 
         self.Box20 = wx.GridBagSizer(2, 2)
         self.Box20.Add(self.st2, (0, 0), flag=wx.ALIGN_CENTER_VERTICAL)
@@ -656,7 +690,7 @@ class Backup(wx.Panel):
 
         self.Box50 = wx.BoxSizer(wx.VERTICAL)
         self.Box50.Add(self.Box10, 0, wx.EXPAND|wx.ALL, 2)
-        self.Box50.Add(wx.StaticLine(stbox1), 0, wx.EXPAND|wx.ALL, 10)
+        self.Box50.Add(wx.StaticLine(stbox1), 0, wx.EXPAND|wx.TOP|wx.BOTTOM, 10)
         self.Box50.Add(self.Box20, 0, wx.EXPAND|wx.ALL, 2)
 
         self.BoxAll = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
@@ -666,7 +700,7 @@ class Backup(wx.Panel):
 
     def ResetVars(self):
         tmoglob.opt["backup/dirs"] = [s.strip() for s in
-            self.tc1.GetValue().split("\n")]
+            self.tc1.GetValue().strip().split("\n")]
         tmoglob.opt["backup/maxnum"] = int(self.sc1.GetValue())
 
 

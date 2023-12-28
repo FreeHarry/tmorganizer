@@ -30,7 +30,7 @@
     <p>With the filter engine you can search for specific students or
       attributes. The search reacts instantly when inputting. The rules are the
       same as for the search engine in the <a href="toolbar.html#searching">Toolbar</a>.
-      Inactive students can be shown or hidden with the button to the right of
+      Passive students can be shown or hidden with the button to the right of
       the search field.</p>
     <h3>Context menu</h3>
     <p>Over the context menu (right-mouse-click on a student selection) are
@@ -56,8 +56,12 @@
           <td>Student, undefined</td>
         </tr>
         <tr>
-          <td><img alt="" src="../images/user_inactive.png"></td>
-          <td>Student, inactive</td>
+          <td><img alt="" src="../images/user_passive.png"></td>
+          <td>Student, passive</td>
+        </tr>
+        <tr>
+          <td><img alt="" src="../images/user_archived.png"></td>
+          <td>Student, archived</td>
         </tr>
       </tbody>
     </table>
@@ -67,7 +71,7 @@
       <tbody>
         <tr>
           <td><font color="#999999">Grey</font> </td>
-          <td>Student is inactive</td>
+          <td>Student is passive</td>
         </tr>
         <tr>
           <td>Black</td>
@@ -88,7 +92,7 @@
       tree.</p>
     <p>Sometimes it is necessary to add data from past assignments, e.g. a
       student has moved from another congregation. For the completeness of the
-      studies it's important to have this data within the TMOrganizer. How to
+      studies it is important to have this data within the TMOrganizer. How to
       import it? Work with the context menu operation 'Add unlinked date'.
       'Unlinked' means a date that hasn't any link to a real, existing
       assignment in the current TMO-Project. So, with this operation you can add
@@ -177,8 +181,8 @@
         view</a> you can filter to these groups.</p>
     <p>The most important groups already exist by default. You can add several
       other groups manually. Open the <a href="menubar.html#attributes">Project
-      properties</a> and see the tab 'Categories'. There it is possible to edit or
-      delete groups.</p>
+        properties</a> and see the tab 'Categories'. There it is possible to
+      edit or delete groups.</p>
     For each student, you can select the corresponding groups individually. The
     number of groups a student can belong to is unlimited. Be aware,
     categorizing into groups should make the process easier not more complicate.
@@ -187,8 +191,11 @@
     </h3>
     <h4>Student mode</h4>
     <p>Allows you to control the activity state and the allocation priority. If
-      a student is set as inactive it will be hidden in the Student List of the
-      <a href="mainview.html">Main view</a>.&nbsp; </p>
+      a student is currently not active and does not want to be allocated for an
+      indefinite period, it can be marked as 'Passive'. Correspondingly it will
+      be distinguished in the Student list and you can show or hide it.</p>
+    <p>If you set a student to the mode 'Archived' it will no longer appear in
+      any selection list and you cannot allocate this student.</p>
     <p>The allocation priority affects the allocation order in the Student List
       of the <a href="mainview.html">Main view</a>, in particular within the
       column 'Distance'. The priority range is between maximum -300% and minimum

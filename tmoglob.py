@@ -3,7 +3,7 @@
 ===============================================================================
 Name:        tmoglob.py
 Author:      Hanöfner Harald
-Created:     24.04.2010
+Created:     04.11.2015
 Modified:    08.12.2016
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License
@@ -25,6 +25,7 @@ import os
 import re
 import sys
 import glob
+import socket
 import urllib.request
 import shutil
 import fnmatch
@@ -37,19 +38,39 @@ import gettext
 import getpass
 import hashlib
 import base64
+import uuid
 import threading
 from collections import OrderedDict
 
 import hhCurry
 
+IS_BETA = False
 
 #=============================================================================#
 # localization/internationalization specific functions
 
+def get_user_config_dir(default):
+    """Return the user config directory and if not accessible, the default"""
+    if sys.platform == "win32":
+        path = os.environ.get("APPDATA")
+        if path is None:
+            return default
+    else:
+        path = os.path.expanduser("~")
+        if path == "~":
+            return default
+    if IS_BETA:
+        return os.path.join(path, "TMOrganizer_Beta")
+    return os.path.join(path, "TMOrganizer")
+
 def get_lang():
     """Read gui and printtemplate language from specific config file"""
     try:
-        with open(os.path.join(configdir, "language"), "r") as f:
+        # this path switcher is only temporary!!
+        path = os.path.join(configdir, "language")
+        if not os.path.exists(path):
+            path = os.path.join(configdir_user, "language")
+        with open(path, "r") as f:
             lang = [l.strip() for l in str(f.read()).split(";")]
         if len(lang) == 1:
             lang += lang
@@ -62,7 +83,7 @@ def set_lang(language, language_pt=""):
     global lang
     global lang_pt
     try:
-        with open(os.path.join(configdir, "language"), "w") as f:
+        with open(os.path.join(configdir_user, "language"), "w") as f:
             f.write("{};{}".format(language, language_pt))
         lang, lang_pt = language, language_pt
     except OSError:
@@ -141,11 +162,17 @@ def get_studies_from_xml():
 # global fix options
 appdir = os.path.dirname(os.path.abspath(sys.argv[0]))
 configdir = os.path.join(appdir, "config")
-templdir = os.path.join(appdir, "templates\default" )
-email_logfile = os.path.join(configdir, "email-notification.log")
+configdir_user = get_user_config_dir(configdir)
+templdir = os.path.join(appdir, "templates")
+templdir_user = os.path.join(configdir_user, "templates")
+email_logfile = os.path.join(configdir_user, "email-notification.log")
 max_col_width = 500
 ext_scrolling_wins = (wx.ListCtrl, wx.CheckListBox, wx.dataview.DataViewCtrl,
     wx.html.HtmlWindow, scrollPanel.ScrolledPanel)
+
+# build user config and template dir
+if not os.path.exists(templdir_user):
+    os.makedirs(templdir_user)
 
 # registered languages (gui and printtemplates)
 langs = ["en", "de"]
@@ -181,6 +208,8 @@ web_version_check_url = "http://www.tmorganizer.4hy.de/builds/latestversion"
 default_opt = dict([
     # global app options
     ("version", None),
+    ("user", None),
+    ("appId", None),
     ("dimensions", {}),
     ("perspective", [1, ""]),
     ("lastUpdCheck", 0),
@@ -198,6 +227,8 @@ default_opt = dict([
     ("general/showNotesAtOpen", True),
     ("general/go2curWeekAtOpen", False),
     ("general/advScroll", False),
+    ("general/cloudCheck", False),
+    ("general/cloudDirs", "*Dropbox*|*Google Drive*|*OneDrive*"),
 
     # display options
     ("display/hideMtgTitle", False),
@@ -210,13 +241,14 @@ default_opt = dict([
     ("display/scopeExtn", 90),
 
     # print options
-    ("print/userTempDir", r".\templates\user"),
-    ("print/convCmd", r".\config\xml2pdf.cmd"),
+    ("print/userTempDir", r".\templates"),
+    ("print/convCmd", r".\xml2pdf.cmd"),
     ("print/ignColors", False),
-    ("print/pdfToPath", False),
+    ("print/openSaveDlg", False),
     ("print/showStatus", True),
     ("print/autoCloseStatus", True),
     ("print/lastAtypes", []),
+    ("print/outputPaths", {}),  # {lowercase templ_path: pdf path, ..}
 
     # allocation warnings
     ("warning/stdntInPeriod", True),
@@ -248,8 +280,7 @@ default_opt = dict([
     ("email/mailToCc", False),
 
     # backup options
-    ("backup/dirs", [
-        r".\backup"]),
+    ("backup/dirs", [r".\backup"]),
     ("backup/maxnum", 20),
     ("backup/atClosing", 20),
 
@@ -274,10 +305,11 @@ default_opt = dict([
     ("alist/atypesSel", {}),   # (values: 0=ignore, 1=include, 2=exclude)
     ("alist/sgroupsLogicOp", 0),  # (values: 0=or, 1=and)
     ("alist/gender", 0),  # (values: 0=all, 1=males, 2=females)
-    ("alist/mindAllocAsAssist", False),
+    ("alist/studentMode", 0),  # (values: 0=actives, 1=passives)
+    ("alist/inclAllocAsAssist", 0),  # (values: 0=no, 1=yes)
 
     # student list options
-    ("slist/showInactvUser", True),
+    ("slist/showAllStudents", True),
     ])
 
 #=============================================================================#
@@ -299,7 +331,7 @@ wildcards = (
     _("Text file") + " (*.txt)|*.txt",
     _("vCard file") + " (*.vcf)|*.vcf",
     _("Epub file") + " (*.epub)|*.epub",
-    _("TMSOrganizer file") + " (*.tms)|*.tms",  # only temporary!
+    _("Pdf file") + " (*.pdf)|*.pdf",
     )
 
 std_templates = [  # related to the path => templdir
@@ -338,7 +370,7 @@ color_default = wx.Colour(0, 0, 0)
 color_grid = wx.Colour(247, 247, 247)
 color_review = wx.Colour(0, 0, 255)
 color_blocked = wx.Colour(190, 190, 190)
-color_inactive = wx.Colour(105, 105, 105)
+color_passive = wx.Colour(105, 105, 105)
 color_ignored = wx.Colour(176, 196, 222)
 color_nodata = wx.Colour(80, 80, 80)
 color_future = wx.Colour(0, 117, 205)
@@ -356,8 +388,10 @@ sym_ellipsis = "…" # \u2026
 sym_box = "☐" # \u2610
 sym_box_checked = "☑" # \u2611
 sym_box_x = "☒" # \u2612
-sym_arrow_right = "➔" # \u2794
-sym_until = "→" # \u2192
+sym_arrow_left = "←" # \u2190
+sym_arrow_up = "↑" # \u2191
+sym_arrow_right = "→" # \u2192
+sym_arrow_down = "↓" # \u2193
 sym_not_in = "∌" # \u220C
 joker = sym_ellipsis
 
@@ -502,26 +536,59 @@ study_modes = {
     3: _("Random"),
     }
 
+# standard study allocation modes
+student_modes = {
+    1: _("Active"),
+    2: _("Passive"),
+    3: _("Archived"),
+    }
+
 #=============================================================================#
 # thread class for monitoring and application-updating subprocesses
 
 class MonitorThread(threading.Thread):
-    def __init__(self, target):
+    def __init__(self, target, name=None, args=(), kwargs={}):
+        """Monitoring class for running the given target in background"""
+        self.terminated = False
         self.stop  = threading.Event()
-        super().__init__(target=target)
+        self.release()
+        super().__init__(target=target, name=name, args=args, kwargs=kwargs)
+
+    def wait(self, timeout=None):
+        """
+        Block until another thread calls release() or until the optional
+        timeout occurs. It returns True if and only if the blocking was
+        unlocked after calling release() directly.
+        """
+        if self.terminated:
+            return True
+        result = self.stop.wait(timeout=timeout)
+        self.stop.clear()
+        return result
+
+    def release(self):
+        """Release the current blocking"""
+        self.stop.set()
 
     def terminate(self):
-         self.stop.set()
+        """
+        Terminates the thread and unlock all blockings. The flag 'terminated'
+        is set to True.
+        """
+        self.terminated = True
+        self.stop.set()
 
 
 class UpdaterThread(threading.Thread):
     def __init__(self):
+        """This class is used for running the update check in background"""
         self.upd_version = None
         self.upd_info = None
         self.upd_err = None
         super().__init__()
 
     def run(self):
+        """Do checking the version from website"""
         try:
             f = urllib.request.urlopen(web_version_check_url)
             version, *info = (f.read().strip()).decode("utf-8").split(":", 1)
@@ -634,7 +701,7 @@ class PwdFile:
         name = the path of the current password file; the name changed
                automatically at setting a new password inside.
         """
-        user, pc = get_user(), os.environ.get("COMPUTERNAME", "NoName")
+        user, pc = get_pc_user(), os.environ.get("COMPUTERNAME", "NoName")
         self.salt = hashlib.sha256((user+pc).encode("utf-8")).hexdigest()
         if isinstance(name, str):
             self.name = name  # this will be removed in a future release!
@@ -679,8 +746,80 @@ class PwdFile:
                 self.name = f.name
         return self.__encrypt_string(self.name)
 
+
+#=============================================================================#
+# class for storing current permissions and info messages to it
+
+class Permissions:
+    def __init__(self, write=False, msg=None):
+        """
+        This class stores current permissions and dependent info messages.
+        write = the write permission flag; True or False
+        msg = a message to the current permissions
+        """
+        self.update(write, msg)
+
+    def update(self, write=False, msg=None, in_progress=False):
+        """
+        Update the write permission flag, the info message and the
+        in_progress flag.
+        """
+        if write and msg is None:
+            msg = _("You have write permissions!")
+        elif msg is None:
+            msg = _("The write permission check is still running ...")
+        self.write = write
+        self.msg = msg
+        self.in_progress = in_progress
+
+    def add_msg(self, *messages):
+        """Add additionally messages to the info message"""
+        for msg in messages:
+            self.msg += msg
+
+
 #=============================================================================#
 # misc global functions
+
+def is_web_accessible(host, port=80, timeout=3):
+    """Return True if the given host and port is currently accessible"""
+    sock = None
+    try:
+        sock = socket.create_connection((host, port), timeout=timeout)
+        return True
+    except Exception as err:
+        pass
+    finally:
+        if sock:
+            sock.close()
+    return False
+
+def is_cloud_accessible(path):
+    """
+    Return True if the cloud is presumable accessible in relation to the given
+    path.
+    """
+    path_lower = path.lower()
+    if "dropbox" in path_lower:
+        host = "www.dropbox.com"
+    elif "box" in path_lower:
+        host = "www.box.com"
+    elif "onedrive" in path_lower:
+        host = "www.onedrive.live.com"
+    else:
+        host = "www.google.com"
+
+    return is_web_accessible(host)
+
+def is_cloud_dir(path):
+    """
+    Return True if the given path is a cloud snychronized directory and if this
+    option is activated. The result is dependent to the current settings.
+    """
+    if not opt["general/cloudCheck"]:
+        return False
+    pattern = get_enhanced_findstr(opt["general/cloudDirs"], False)
+    return bool(re.match(pattern, path, flags=re.I))
 
 def get_web_url_lang_domain(page=""):
     """
@@ -694,12 +833,24 @@ def get_web_url_lang_domain(page=""):
         return "{}/{}/{}".format(web_url, domain, page)
     return "{}/{}".format(web_url, domain)
 
-def get_user():
-    """Return the 'login name' of the user"""
+def get_appid(default=_("Unknown")):
+    """Return the current registered tmorganizer appid"""
+    return opt.get("appId") or default
+
+def get_user(default=_("Unknown")):
+    """Return the current registered tmorganizer user"""
+    return opt.get("user") or default
+
+def get_pc_user():
+    """Return the 'login name' of the pc-user"""
     try:
         return getpass.getuser()
     except Exception:
         return ""
+
+def get_uuid():
+    """Returns a uuid"""
+    return uuid.uuid4()
 
 def get_abs_dir(path, cwd=appdir):
     """
@@ -916,7 +1067,7 @@ def remove_path(path, pattern=None, silent=True):
         paths = [path]
     for path in paths:
         if os.path.isdir(path):
-            shutil.rmtree(path, silent)
+            shutil.rmtree(path, ignore_errors=silent)
         elif os.path.isfile(path):
             if silent:
                 try:
@@ -1098,6 +1249,11 @@ def uts(obj, form, *args):
     if not obj:
         return ""
     return obj.strftime(form, *args)
+
+def iso2dt(dt_iso_string, seps="-T:."):
+    """Return the given iso-format string as datetime.datetime object"""
+    args = map(int, re.split("[{}]".format(seps), dt_iso_string))
+    return datetime.datetime(*args)
 
 def tol_sorted(items, reverse=False):
     """

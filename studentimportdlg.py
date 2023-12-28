@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """
 ===============================================================================
-Name:        userimportdlg.py
+Name:        studentimportdlg.py
 Author:      Hanöfner Harald
-Created:     03.07.2013
+Created:     04.11.2015
 Modified:    08.12.2016
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License
@@ -12,7 +12,8 @@ OS:          Windows, Linux
 ===============================================================================
 
 Usage:
-Shows a dialog for edit and import user information in a grid-like sheet.
+Shows a dialog for edit and import student information from outside into a
+grid-like sheet.
 
 """
 
@@ -40,12 +41,12 @@ _sel_fore = "BLACK"
 #=============================================================================#
 
 class DataGrid(wx.grid.Grid):
-    def __init__(self, parent, userdata):
+    def __init__(self, parent, studentdata):
         super().__init__(parent, -1, style=wx.BORDER_THEME)
-        self.userdata = userdata
+        self.studentdata = studentdata
 
         # create grid
-        rownum = max(len(self.userdata)+5, 25)
+        rownum = max(len(self.studentdata)+5, 25)
         self.CreateGrid(rownum, 4)
         self.SetColLabelValue(0, _("Name"))
         self.SetColLabelValue(1, _("Firstname"))
@@ -72,7 +73,7 @@ class DataGrid(wx.grid.Grid):
         self.Bind(wx.grid.EVT_GRID_LABEL_RIGHT_CLICK, self.OnLabelRightClick)
 
         # fill data
-        self.set_userdata()
+        self.set_studentdata()
         wx.CallAfter(self.fit_cols2window)
 
     #=========================================================================#
@@ -84,7 +85,7 @@ class DataGrid(wx.grid.Grid):
             value = self.GetCellValue(row, col)
             color = _cell
             try:
-                if value != self.userdata[row][col][0]:
+                if value != self.studentdata[row][col][0]:
                     color = _cell_changed
                 elif state == IGNORE:
                     color = _cell_ignore
@@ -132,7 +133,7 @@ class DataGrid(wx.grid.Grid):
         newvalue = event.GetString()
         color = _cell_changed
         try:
-            if newvalue == self.userdata[row][col][0]:
+            if newvalue == self.studentdata[row][col][0]:
                 color = _cell
         except IndexError:
             pass
@@ -194,11 +195,11 @@ class DataGrid(wx.grid.Grid):
 
     #=========================================================================#
 
-    def set_userdata(self):
+    def set_studentdata(self):
         for row in range(self.GetNumberRows()):
             for col in range(self.GetNumberCols()):
                 try:
-                    value, bgcolor = self.userdata[row][col]
+                    value, bgcolor = self.studentdata[row][col]
                 except IndexError:
                     value, bgcolor = "", IGNORE
                 color = _cell
@@ -212,8 +213,8 @@ class DataGrid(wx.grid.Grid):
         self.AutoSizeColumns()
         self.SetFocus()
 
-    def get_userdata(self):
-        userdata = []
+    def get_studentdata(self):
+        studentdata = []
         for row in range(self.GetNumberRows()):
             rowdata = []
             for col in range(self.GetNumberCols()):
@@ -221,8 +222,8 @@ class DataGrid(wx.grid.Grid):
                 bgcolor = self.GetCellBackgroundColour(row, col)
                 rowdata.append((value, bgcolor))
             if rowdata[0][0]:
-                userdata.append(rowdata)
-        return userdata
+                studentdata.append(rowdata)
+        return studentdata
 
     def delete_selected_cell_values(self):
         for row, col in self.get_all_selected_cells(True):
@@ -246,17 +247,17 @@ class DataGrid(wx.grid.Grid):
 
 
 class ImportDialog(wx.Dialog):
-    def __init__(self, parent, title, userdata, pos=(-1, -1),
+    def __init__(self, parent, title, studentdata, pos=(-1, -1),
         size=(650, 450)):
         super().__init__(parent, -1, title, pos, size,
             style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER)
         self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
 
         self.parent = parent
-        self.userdata = userdata
+        self.studentdata = studentdata
 
         # create widgets
-        self.grid = DataGrid(self, userdata)
+        self.grid = DataGrid(self, studentdata)
 
 
         stbox1 = wx.StaticBox(self, -1, "")
@@ -345,21 +346,21 @@ class ImportDialog(wx.Dialog):
             wx.YES_NO|wx.ICON_INFORMATION)
         if msgdlg.ShowModal() == wx.ID_YES:
             self.grid.ClearGrid()
-            self.grid.set_userdata()
+            self.grid.set_studentdata()
             self.grid.fit_cols2window()
 
-    def GetUserData(self):
-        return self.grid.get_userdata()
+    def GetStudentData(self):
+        return self.grid.get_studentdata()
 
-    def IsUserData(self):
-        for user in self.grid.get_userdata():
-            name, name_state = user[0]
-            firstname, firstname_state = user[1]
+    def IsStudentData(self):
+        for student in self.grid.get_studentdata():
+            name, name_state = student[0]
+            firstname, firstname_state = student[1]
             if name_state != IGNORE or firstname_state != IGNORE:
                 return True
 
     def OnOk(self, event):
-        if not self.IsUserData():
+        if not self.IsStudentData():
             msg = _("No relevant data marked. There is currently nothing "
                 "to import!")
             msgdlg = wx.MessageDialog(self, msg, _("Nothing to import"),

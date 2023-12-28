@@ -3,7 +3,7 @@
 ===============================================================================
 Name:        studytree.py
 Author:      Hanöfner Harald
-Created:     05.01.2010
+Created:     04.11.2015
 Modified:    08.12.2016
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License
@@ -53,7 +53,7 @@ class TreeModel(basetree.BaseTreeModel):
         level = self.ItemToLevel(item)
         if level.pos == 1:
             if level.data in self.lstudies:
-                attr.SetColour(tmoglob.color_inactive)
+                attr.SetColour(tmoglob.color_passive)
                 return True
         elif level.pos == 2:
             color = level.data.get_textcolor()

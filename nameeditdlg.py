@@ -3,7 +3,7 @@
 ===============================================================================
 Name:        nameeditdlg.py
 Author:      Hanöfner Harald
-Created:     05.01.2010
+Created:     04.11.2015
 Modified:    08.12.2016
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License
@@ -79,7 +79,7 @@ class AssistantList(baselist.BaseListSorted):
 
 class NameEditDialog(wx.Dialog):
     def __init__(self, parent, node, students, edit_name=True,
-         edit_assistant=True):
+         edit_assistant=True, hide_archived=True):
         super().__init__(parent, -1, "", (-1, -1), (450, 400),
             style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER)
         self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
@@ -90,14 +90,21 @@ class NameEditDialog(wx.Dialog):
         # set variables
         self.parent = parent
         self.node = node
-        self.students = [tmodata.Student()] + list(students) # allow empty
+        self.students = [tmodata.Student()] # allow empty
+        if hide_archived:
+            self.students += [s for s in students if not s.is_archived()]
+        else:
+            self.students += list(students)
 
         # ensure node assistants are in student list
         for name in self.node.assistants.union([self.node.name]):
             if max(name):
                 student = tmodata.Student(name)
                 if student not in self.students:
-                    self.students.append(student)
+                    if student in students:
+                        self.students.append(students.get(student.get_id()))
+                    else:
+                        self.students.append(student)
         self.students = sorted(self.students)
 
         # create widgets
@@ -128,7 +135,7 @@ class NameEditDialog(wx.Dialog):
         self.butdel2.SetBitmap(bmp)
         self.Bind(wx.EVT_BUTTON, self.ClearAssistants, self.butdel2)
 
-        bmp = tmoimg.bmp(r"switch-user")
+        bmp = tmoimg.bmp(r"switch-student")
         self.butswap = wx.Button(self, -1, style=wx.BU_EXACTFIT)
         self.butswap.SetToolTip(_("Swap name and assistant"))
         self.butswap.SetBitmap(bmp)

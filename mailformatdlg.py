@@ -3,7 +3,7 @@
 ===============================================================================
 Name:        mailformatdlg.py
 Author:      Hanöfner Harald
-Created:     14.01.2013
+Created:     04.11.2015
 Modified:    08.12.2016
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License

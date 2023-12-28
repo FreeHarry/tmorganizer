@@ -3,7 +3,7 @@
 ===============================================================================
 Name:        mailing.py
 Author:      Hanöfner Harald
-Created:     14.01.2013
+Created:     04.11.2015
 Modified:    08.12.2016
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License
@@ -138,19 +138,20 @@ _password = [""]
 _globalcomment = [""]
 
 class Email:
-    def __init__(self, host, port):
+    def __init__(self, host, port, username=""):
         self.host = host
         self.port = port
+        self.username = username
         self.server = None
 
-    def login(self, emailadress, password, name=""):
+    def login(self, emailadress, password):
         user = emailadress.split("@")[0]
         self.server = smtplib.SMTP_SSL()
         self.server.connect(self.host, self.port)
         self.server.login(user, password)
         log(logger.info,
             "Login to host '{0}' at port '{1:d}' as user '{2} ({3})'".format(
-            self.host, self.port, user, name))
+            self.host, self.port, user, self.username))
 
     def quit(self):
         try:
@@ -163,7 +164,7 @@ class Email:
         toaddr_list = tmoglob.splitname(toaddr, ",")
         outer = MIMEMultipart("mixed")
         outer['Subject'] = subject.strip()
-        outer['From'] = fromaddr
+        outer['From'] = self.username
         outer['To'] = ", ".join(toaddr_list)
         if ccaddr:
             ccaddr_list = tmoglob.splitname(ccaddr, ",")
@@ -191,7 +192,8 @@ class Email:
 
 class EmailNotification(Email):
     def __init__(self, parent):
-        super().__init__(tmoglob.opt["email/smtpHost"], tmoglob.opt["email/smtpPort"])
+        super().__init__(tmoglob.opt["email/smtpHost"],
+            tmoglob.opt["email/smtpPort"], tmoglob.opt["email/userName"])
 
         self.parent = parent
         self.__find_opt = re.compile("(.*)\$([0-9]*)\:?([0-9]*)\??([0-9]*)$")
@@ -294,7 +296,7 @@ class EmailNotification(Email):
 
         uid = "%s@TMOrganizer" % str(dtinit+mapping["n_index"])
         uid = hashlib.md5(uid.encode("utf-8")).hexdigest()
-        sender = mapping["sendername"]
+        sender = self.username
         location = mapping["p_congregation"]
 
         form = _("{mtyp}: {title} ({typ}) [!]")
@@ -371,8 +373,7 @@ class EmailNotification(Email):
         wx.GetApp().Yield(onlyIfNeeded=False)
         try:
             # login to server
-            self.login(tmoglob.opt["email/address"], _password[0],
-                tmoglob.opt["email/userName"])
+            self.login(tmoglob.opt["email/address"], _password[0])
 
             # send notifications to students, by combi information
             for combi in selcombis:
@@ -422,9 +423,7 @@ class EmailNotification(Email):
                 mapping = {}
                 mapping.update(tmoglob.p.get_unique_attr())
                 mapping.update(combi.get_unique_attr())
-                mapping.update(
-                    globalcomment=_globalcomment[0],
-                    sendername=tmoglob.opt["email/userName"])
+                mapping.update(globalcomment=_globalcomment[0])
 
                 # form and build subject
                 subject = self.form_text(tmoglob.get_notify_subject2lang(),

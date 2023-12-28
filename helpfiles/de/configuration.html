@@ -38,9 +38,49 @@
     <p>Erlaubt das Scrolling über den Listen des TMOrganizer, die gerade keinen
       Fokus haben und wenn der Mauscursor im Bereich der Liste steht. Man muss
       also nicht erst in das gewünschte Fenster klicken um die Ansicht zu
-      verschieben. In Windows 10 ist diese Option normalerweise bereits standardmäßig
-      integriert und kann deswegen hier ausgeschaltet werden.</p>
+      verschieben. In Windows 10 ist diese Option normalerweise bereits
+      standardmäßig integriert und kann deswegen hier ausgeschaltet werden.</p>
     <h3>---</h3>
+    <h3><a id="write_permission_check" name="write_permission_check"></a>Schreibberechtigungen
+      in Cloudordnern prüfen</h3>
+    <p>Diese Funktion ermöglicht es Schreibberechtigungen in Cloudordnern zu
+      prüfen und verhindert das gleichzeitige Editieren derselben Datei durch
+      verschiedene Benutzer. Falls ein bestimmtes TMO-Projekt in einem
+      synchronisierten Cloudordner liegt und es schon ein anderer Benutzer
+      geöffnet hat, ist die Datei für alle anderen Benutzer zum Bearbeiten
+      gesperrt. Sie erhalten dann nur noch Leserechte.</p>
+    <p>Damit die Funktion ordnungsgemäß arbeitet sind folgende Bedingungen
+      sicherzustellen:</p>
+    <ol>
+      <li>Der Cloudordner, der vom Cloudclient synchronisiert wird und in dem
+        sich das gemeinsame TMO-Projekt befindet, ist im Textfeld <a href="#cloudfilter">Filter</a>
+        registriert</li>
+      <li>Die Synchronisierung dieses Cloudordners durch den Cloudclient (z.B.
+        DropBox, GoogleDrive, ...)&nbsp; ist eingeschaltet</li>
+      <li>Eine vorhandene und aktive Internetverbindung</li>
+    </ol>
+    Beachte: Die Funktion bietet keinen absoluten Schutz vor Datenverlusten
+    durch gleichzeitiges Bearbeiten derselben Datei, aber sie minimiert dieses
+    Risiko erheblich. Dazu ist es wichtig, dass jeder Bearbeiter des
+    TMO-Projekts auch oben genannte Bedingungen sicherstellt, falls in einem
+    Cloudordner zusammengearbeitet wird!
+    <h4><a id="cloudfilter" name="cloudfilter"></a>Filter</h4>
+    <p>In diesem Textfeld muss der verwendete Cloudordner registriert sein. Ist
+      das nicht der Fall, so ist die Prüfung für diesen Ordner (und das
+      TMO-Projekt darin) grundsätzlich ausgeschaltet.</p>
+    <p>Um einen Ordner zu registrieren kann der Pfad entweder vollständig
+      eingetragen werden oder man verwendet sogenannte 'Wildcards' (<span style="color: red;">*</span>
+      und <span style="color: red;">?</span>). Dabei steht ein Sternchen für
+      eine beliebige Anzahl beliebiger Zeichen, wobei ein Fragezeichen nur für
+      ein einzelnes Zeichen steht. Entspricht der Cloudordner z.B. dem Pfad <span
+        style="color: red;">C:\Users\MyName\Google Drive\TMOrganizer</span><span
+        style="color: red;"></span> genügt es <span style="color: red;">*Google
+        Drive*</span> in das Textfeld einzutragen. Befindet sich dann ein
+      TMO-Projekt in diesem Ordner und wird dieses geöffnet, ist die Prüfung der
+      Schreibberechtigungen für dieses Projekt aktiv.</p>
+    <p>Unterschiedliche Cloudordner lassen sich durch einen senkrechten Strich (<span
+        style="color: red;">|</span>) voneinander separiert in das Textfeld
+      eintragen.</p>
     <h3>Lokalisierung/Sprache</h3>
     <p>Im TMOrganizer kann die Sprache für die Benutzeroberfläche und die
       Druckvorlagen separat eingestellt werden.</p>
@@ -64,12 +104,7 @@
     <p>Es werden zusätzliche Details in der Info-Box am Cursor während
       Drag'n'Drop eingeblendet. Dazu zählen die Art der Zuweisung von
       Lerneinheit und Rahmen, die Zuweisungspriorität, die Teilnehmergruppen und
-      der Zuweisungshinweis.<br>
-    </p>
-    <h3>Beim Tauschen von Aufgaben per Drag'n'Drop nachfragen</h3>
-    <p>Werden im Zusammenkunftsbaum der <a href="mainview.html">Hauptansicht</a>
-      Aufgaben per Drag'n'Drop ausgetauscht, erscheint immer eine
-      Benutzernachfrage, falls diese Option aktiv ist.</p>
+      der Zuweisungshinweis.</p>
     <h3>Nach Drag'n'Drop-Tausch immer ein Auswahlmenü einblenden</h3>
     <p>Wenn aktiviert, erscheint nach dem Austauschen von Aufgaben im
       Zusammenkunftsbaum der <a href="mainview.html">Hauptansicht</a> ein
@@ -77,6 +112,11 @@
       Partner' oder 'Name an dieser Position neu zuweisen'). Ist die Option
       deaktiviert, wird das Auswahlmenü nur eingeblendet wenn mit gedrückter
       CTRL-Taste verschoben wurde.</p>
+    <h3>Beim Tauschen von Aufgaben nachfragen</h3>
+    <p>Werden im Zusammenkunftsbaum der <a href="mainview.html">Hauptansicht</a>
+      Aufgaben ausgetauscht (per Drag'n'Drop oder über das Kontextmenü),
+      erscheint immer eine Benutzernachfrage, falls diese Option aktiv ist.</p>
+    <p></p>
     <h3>---</h3>
     <h3>Gesperrte Zusammenkünfte einklappen</h3>
     <p>Wenn aktiv, werden gesperrte Zusammenkünfte bei einer Aktualisierung des
@@ -99,9 +139,7 @@
     </h2>
     <h3><a id="template_root" name="template_root"></a>Benutzervorlagen</h3>
     <p>Der Suchorder für die <a href="printing.html#standard_templates">Benutzervorlagen</a>.
-      Der Pfad kann auch relativ angegeben werden und bezieht sich dann auf den
-      Anwendungsordner des TMOrganizer. Standard ist das Verzeichnis <span style="color: red;">.\templates\user</span>
-      im&nbsp; Anwendungsordner des TMOrganizer.</p>
+      Relative Pfadangaben beziehen sich auf das <a href="menubar.html#userdir">Benutzerverzeichnis</a>.</p>
     <p>Werden neue Benutzervorlagen erstellt müssen sie sich in dem hier
       definierten Ordner befinden. Die nächst tiefere Verzeichnisebene innerhalb
       dieses Ordners wird mit einbezogen, d.h. Druckvorlagen können unterhalb
@@ -109,14 +147,16 @@
       Benutzervorlagen stehen dann im Druckdialog des TMOrganizer zur Auswahl
       bereit.</p>
     <p>Die <a href="printing.html#standard_templates">Standardvorlagen</a> des
-      TMOrganizer befinden sich immer im Verzeichnis <span style="color: red;">.\templates\default</span>
-      des Anwendungsordner. Sie sollten nicht verändert werden!</p>
-    <h3>Konverteraufruf</h3>
-    <p>Definiert das Kommando, dass den Konverter zur Erstellung eines
-      PDF-Ausdrucks aufruft. Der Standardaufruf ist <span style="color: red;">.\config\xml2pdf.cmd</span>
-      und startet ein Windows-Script zur Ausführung des FOP (siehe <a href="printing.html#workingmethod">hier</a>).
+      TMOrganizer befinden sich immer im Verzeichnis <span style="color: red;">.\templates</span>
+      des Anwendungsverzeichnisses. Sie sollten nicht verändert werden!</p>
+    <h3>Konverter</h3>
+    <p>Definiert den Pfad des Konverters zur Erstellung eines PDF-Ausdrucks. Der
+      Standardaufruf ist <span style="color: red;">.\xml2pdf.cmd</span> und
+      startet ein Windows-Script zur Ausführung des FOP (siehe <a href="printing.html#workingmethod">hier</a>).
       Dieses befindet sich im Unterordner <span style="color: red;">config</span>
-      des Anwendungsverzeichnisses des TMOrganizer.</p>
+      des Anwendungsverzeichnisses des TMOrganizer. Relative Pfadangaben
+      beziehen sich entweder auf das <a href="menubar.html#userdir">Benutzerverzeichnis</a>
+      oder das Anwendungsverzeichnis - in dieser Reihenfolge.</p>
     <p>An den Konverter werden vom TMOrganizer exakt 4 Variablen übergeben:</p>
     <table>
       <tbody>
@@ -147,13 +187,14 @@
         zur Auswahl der Druckvorlagen</a> verfügbar; dort wirkt sie aber nur
       temporär für den aktuellen Druck.</p>
     <p> </p>
-    <h3>Speichere die PDF-Ausgabe in einem spezifischen Pfad</h3>
+    <h3>Öffne den 'Speichern als' Dialog vor dem Drucken</h3>
     <p> Ist diese Option aktiviert, so erscheint vor der PDF-Ausgabe ein
-      Datei-Auswahldialog; normalerweise wird die bei einem Druck erzeugte
-      PDF-Datei temporär im Temp-Verzeichnis des Betriebssystems abgelegt. Über
-      den Datei-Auswahldialog kann man dann einen spezifischen Pfad angeben, in
-      welchem die PDF-Datei abgespeichert werden soll. Die PDF-Datei wird davon
-      unabhängig nach der Ausgabe geöffnet.</p>
+      Datei-Auswahldialog, in dem man einen spezifischen Pfad zum Abspeichern
+      der Datei angeben kann. Anderseits wird die bei einem Druck erzeugte
+      PDF-Datei direkt in den Ausgabepfad (im Druckdialog einstellbar)
+      geschrieben oder falls dieser nicht definiert wurde, temporär im
+      Temp-Verzeichnis des Betriebssystems abgelegt. Die PDF-Datei wird in jedem
+      Fall nach der Ausgabe geöffnet.</p>
     <p>Die Option ist auch in dem <a href="menubar.html#printing">Dialog zur
         Auswahl der Druckvorlagen</a> verfügbar; dort wirkt sie aber nur
       temporär für den aktuellen Druck. </p>
@@ -241,7 +282,8 @@
       <tbody>
         <tr>
           <td><span style="color: #006600;">Name</span></td>
-          <td>Der Name des Kontoinhabers</td>
+          <td>Der Name des Kontoinhabers; erscheint als Absendername in der
+            E-Mail</td>
         </tr>
         <tr>
           <td><span style="color: #006600;">E-Mail-Adresse</span> </td>
@@ -369,15 +411,12 @@
     <h3>Backupverzeichnisse</h3>
     <p>In dieser Textbox können ein oder mehrere Backupverzeichnisse eingetragen
       werden. Jede einzelne Zeile repräsentiert einen neuen Sicherungspfad. Die
-      Pfade können auch relativ angegeben werden und beziehen sich dann auf den
-      Anwendungs-Ordner des TMOrganizer.</p>
-    <p>Möchte man ein Backup nur auf einem bestimmten Computer ausführen lassen,
-      kann man den Computernamen vor die Pfadangabe setzen und durch einen
-      doppelten Doppelpunkt vom restlichen Pfad differenzieren (z.B. <span style="color: red;">Computername::Pfad</span>).</p>
+      Pfade können auch relativ angegeben werden und beziehen sich dann auf das
+      <a href="menubar.html#userdir">Benutzerverzeichnis</a>.</p>
     <p>Ein Backup des Projekts wird automatisch jedes Mal vor dem Öffnen der
-      Datei erzeugt. Das Backup wird mit dessen vollständigen Pfad innerhalb des
-      Backupverzeichnisses erzeugt und es wird nur angelegt, wenn sich die Daten
-      zum letzten Stand verändert haben.<br>
+      Datei erzeugt. Das Backup wird mit dessen vollständigen Pfad in einem
+      Unterordner innerhalb des Backupverzeichnisses erzeugt. Es wird nur
+      angelegt, wenn sich die Daten zum letzten Stand verändert haben.<br>
     </p>
     <h3>Maximale Anzahl Backups/Datei</h3>
     <p>Hier kann man die Anzahl der Backups pro Datei definieren. Ältere Backups

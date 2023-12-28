@@ -32,7 +32,7 @@
       angezeigten Namen in der Liste einschränken. Der eingegebene Text wird
       instantan gesucht. Für die Filterfunktionalität gelten dieselben Regeln
       wie in der <a href="toolbar.html#searching">Suchfunktion der Toolbar</a>.
-      Deaktivierte Teilnehmer sind über den nebenstehenden Button aus- bzw.
+      Passive Teilnehmer sind über den nebenstehenden Button aus- bzw.
       einzublenden.</p>
     <h3>Kontextmenü</h3>
     <p>Das Kontextmenü bietet die Möglichkeit einen Schulungsplan der markierten
@@ -60,8 +60,12 @@
           <td>Teilnehmer, unbestimmt</td>
         </tr>
         <tr>
-          <td><img alt="" src="../images/user_inactive.png"></td>
-          <td>Teilnehmer, deaktiviert</td>
+          <td><img alt="" src="../images/user_passive.png"></td>
+          <td>Teilnehmer, passiv</td>
+        </tr>
+        <tr>
+          <td><img alt="" src="../images/user_archived.png"></td>
+          <td>Teilnehmer, archiviert</td>
         </tr>
       </tbody>
     </table>
@@ -71,7 +75,7 @@
       <tbody>
         <tr>
           <td><font color="#999999">Grau</font> </td>
-          <td>Teilnehmer ist deaktiviert</td>
+          <td>Teilnehmer ist passiv</td>
         </tr>
         <tr>
           <td>Schwarz</td>
@@ -212,9 +216,13 @@
     <h3>Zuweisung<br>
     </h3>
     <h4>Teilnehmermodus</h4>
-    <p>Hier läßt sich regeln ob eine Teilnehmer aktiv gesetzt ist und welche
-      Zuweisungspriorität er hat. Ist ein Teilnehmer deaktiviert erscheint er
-      nicht zur Zuteilung in der Teilnehmerliste der <a href="mainview.html">Hauptansicht</a>.</p>
+    <p>Hier lässt sich regeln ob eine Teilnehmer aktiv gesetzt ist und welche
+      Zuweisungspriorität er hat. Ist ein Teilnehmer momentan nicht aktiv und
+      möchte auf unbestimmte Zeit keine Zuteilungen erhalten, kann man ihn als
+      'Passiv' kennzeichnen. Entsprechend wird er dann auch in der
+      Teilnehmerliste unterschieden und kann ein- oder ausgeblendet werden.</p>
+    <p>Setzt man den Teilnehmer auf 'Archiviert' erscheint er in keiner
+      Auswahlliste mehr und kann nicht mehr zugewiesen werden.</p>
     <p>Die Zuweisungspriorität beeinflusst die Zuteilungsreihenfolge in der
       Teilnehmerliste der <a href="mainview.html">Hauptansicht</a>,
       insbesondere innerhalb der Spalte 'Distanz'. Die Priorität kann innerhalb

@@ -3,7 +3,7 @@
 ===============================================================================
 Name:        blockdlg.py
 Author:      Hanöfner Harald
-Created:     05.01.2010
+Created:     04.11.2015
 Modified:    08.12.2016
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License
@@ -63,8 +63,16 @@ class BlockMeetingDialog(wx.Dialog):
             size=(300, -1), style=wx.TE_RICH2)
         self.tc1.SetToolTip(
             _("An empty blocking reason means no blocking!"))
+        self.Bind(wx.EVT_TEXT, self.OnText, self.tc1)
         if self.node.block == tmoglob.joker:
             self.tc1.SetBackgroundColour(tmoglob.color_multi_values)
+
+        bmp = tmoimg.bmp(r"delete")
+        self.butdel = wx.Button(self, -1, style=wx.BU_EXACTFIT)
+        self.butdel.SetToolTip(_("Remove the blocking"))
+        self.butdel.SetBitmap(bmp)
+        self.butdel.Enable(not self.tc1.IsEmpty())
+        self.Bind(wx.EVT_BUTTON, self.OnRemoveBlocking, self.butdel)
 
         # events
         self.Bind(wx.EVT_CLOSE, self.OnClose)
@@ -74,8 +82,9 @@ class BlockMeetingDialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.OnClose, self.b2)
 
         # sizer
-        self.Box100 = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
-        self.Box100.Add(self.tc1, 1, wx.EXPAND|wx.ALL, 2)
+        self.Box100 = wx.StaticBoxSizer(stbox1, wx.HORIZONTAL)
+        self.Box100.Add(self.tc1, 1, wx.EXPAND|wx.RIGHT, 2)
+        self.Box100.Add(self.butdel, 0, wx.EXPAND|wx.ALL, 0)
 
         self.Box500 = wx.BoxSizer(wx.HORIZONTAL)
         self.Box500.Add(self.b1, 1, wx.EXPAND|wx.ALL, 5)
@@ -94,6 +103,13 @@ class BlockMeetingDialog(wx.Dialog):
         self.SetMinSize(self.GetBestSize())
 
     #=========================================================================#
+
+    def OnText(self, event):
+        self.butdel.Enable(not self.tc1.IsEmpty())
+        event.Skip()
+
+    def OnRemoveBlocking(self, event):
+        self.tc1.SetValue("")
 
     def GetBlock(self):
         return self.tc1.GetValue().strip()

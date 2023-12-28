@@ -3,7 +3,7 @@
 ===============================================================================
 Name:        absencemanager.py
 Author:      Hanöfner Harald
-Created:     28.01.2017
+Created:     04.11.2015
 Modified:    28.01.2017
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License
@@ -61,7 +61,7 @@ class ListDataObj:
         date1, date2 = get_date_str(self.start), get_date_str(self.end)
         if date1 == date2:
             return get_date_str(self.start)
-        return "{}{}{}".format(date1, tmoglob.sym_until, date2)
+        return "{} {} {}".format(date1, tmoglob.sym_arrow_right, date2)
 
 
 class AbsenceList(baselist.BaseListSorted):
@@ -195,8 +195,8 @@ class ManageAbsenceDialog(wx.Dialog):
             if date1 == date2:
                 msg = msg.format(name=name, date=date1)
             else:
-                msg = msg.format(name=name, date="{}{}{}".format(date1,
-                    tmoglob.sym_until, date2))
+                msg = msg.format(name=name, date="{} {} {}".format(date1,
+                    tmoglob.sym_arrow_right, date2))
             msgdlg = wx.MessageDialog(self, msg, _("Overwrite?"),
                wx.YES_NO|wx.NO_DEFAULT|wx.ICON_INFORMATION)
             if msgdlg.ShowModal() != wx.ID_YES:

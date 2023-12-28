@@ -4,7 +4,7 @@
 Name:        tmoparse.py
 Author:      Hanöfner Harald
 Created:     04.11.2015
-Modified:    08.12.2016
+Modified:    29.06.2017
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License
 Version:     1.0.0
@@ -69,6 +69,16 @@ def get_compiled_pattern(pattern, flags=_std_flags):
         return _compiled_pattern.get(attr)
     return pattern
 
+def re_search(pattern, string, flags=_std_flags):
+    """It is like re.search but pattern can also be a list of pattern"""
+    if isinstance(pattern, list):
+        for branch in pattern:
+            match = get_compiled_pattern(branch, flags).search(string)
+            if match:
+                return match
+    else:
+        return get_compiled_pattern(pattern, flags).search(string)
+
 def correct_whitespaces(text, strip=False):
     """
     Correct whitespaces in text.
@@ -97,6 +107,19 @@ bullet = tmoglob.sym_bullet
 ## TreeParserModel definitions
 #=============================================================================#
 
+# Some remarks:
+#
+# Used regular expressions within the models can also be list of regular
+# expressions!
+#
+# Searching for 'title' and 'scheme' based on the following text assumptions
+# regarding the assignment definition in the meeting program.
+# It can have the format:
+#  "Title(Minutes):Scheme" or
+#  "Title:(Minutes)Scheme" or
+#  "Title:Scheme(Minutes)" or
+#  "Title:Scheme"
+
 #=============================================================================#
 # Life and Ministry Meeting - ENGLISH #
 
@@ -116,8 +139,12 @@ class TPM_LMM_en:
 
         # treenode-data-regex EXTRACTORS
         self.dt = "^(?P<month>%s) +(?P<fday>[0-9]{1,2})(, *[0-9]{4})* *[–-].*" % monthstr
-        self.title = "(?P<title>.+?): "
-        self.scheme = ": (?P<scheme>.+)"
+        self.title = [
+            "(?P<title>.+?)(: *\(.*?[0-9]+ +min.*?\)|\(.*?[0-9]+ +min.*?\): *|:$)",
+            "(?P<title>.+?): +"]
+        self.scheme = [
+            "(: *\(.*?[0-9]+ +min.*?\)|\(.*?[0-9]+ +min.*?\): *)(?P<scheme>.+)",
+            ": +(?P<scheme>.+)"]
         self.length = "(?P<length>\([0-9]+ +min[^\)]*\))"
 
         # proper tree model representation with treenode-title-regex SEARCHERS
@@ -156,8 +183,12 @@ class TPM_LMM_de:
 
         # treenode-data-regex EXTRACTORS
         self.dt = "^(?P<fday>[0-9]{1,2})\.( *[–-] *[0-9]{1,2}\.)? +?(?P<month>%s).*" % monthstr
-        self.title = "(?P<title>.+?): "
-        self.scheme = ": (?P<scheme>.+)"
+        self.title = [
+            "(?P<title>.+?)(: *\(.*?[0-9]+ +Min.*?\)|\(.*?[0-9]+ +Min.*?\): *|:$)",
+            "(?P<title>.+?): +"]
+        self.scheme = [
+            "(: *\(.*?[0-9]+ +Min.*?\)|\(.*?[0-9]+ +Min.*?\): *)(?P<scheme>.+)",
+            ": +(?P<scheme>.+)"]
         self.length = "(?P<length>\([^\)]*?[0-9]+ +Min[^\)]*\))"
 
         # proper tree model representation with treenode-title-regex SEARCHERS
@@ -196,8 +227,12 @@ class TPM_LMM_pt:
 
         # treenode-data-regex EXTRACTORS
         self.dt = "^(?P<fday>[0-9]{1,2})( *(-|a|de) *[0-9]{1,2})? *?(de +)?(?P<month>%s).*" % monthstr
-        self.title = "(?P<title>.+?): "
-        self.scheme = ": (?P<scheme>.+)"
+        self.title = [
+            "(?P<title>.+?)(: *\(.*?[0-9]+ +min.*?\)|\(.*?[0-9]+ +min.*?\): *|:$)",
+            "(?P<title>.+?): +"]
+        self.scheme = [
+            "(: *\(.*?[0-9]+ +min.*?\)|\(.*?[0-9]+ +min.*?\): *)(?P<scheme>.+)",
+            ": +(?P<scheme>.+)"]
         self.length = "(?P<length>\([^\)]*?[0-9]+ +min[^\)]*\))"
 
         # proper tree model representation with treenode-title-regex SEARCHERS
@@ -236,9 +271,13 @@ class TPM_LMM_tr:
 
         # treenode-data-regex EXTRACTORS
         self.dt = "^(?P<fday>[0-9]{1,2})( *[–-] *[0-9]{1,2})? +?(?P<month>%s).*" % monthstr
-        self.title = "(?P<title>.+?): "
-        self.scheme = ": (?P<scheme>.+)"
-        self.length = "(?P<length>\([^\)]*?[0-9]+ +dk[^\)]*\))"
+        self.title = [
+            "(?P<title>.+?)(: *\(.*?[0-9]+[. ]+dk.*?\)|\(.*?[0-9]+[. ]+dk.*?\): *|:$)",
+            "(?P<title>.+?): +"]
+        self.scheme = [
+            "(: *\(.*?[0-9]+[. ]+dk.*?\)|\(.*?[0-9]+[. ]+dk.*?\): *)(?P<scheme>.+)",
+            ": +(?P<scheme>.+)"]
+        self.length = "(?P<length>\([^\)]*?[0-9]+[. ]+dk[^\)]*\))"
 
         # proper tree model representation with treenode-title-regex SEARCHERS
         # format: [(level, typ, copies, parse regex, [greedy]), ..]
@@ -403,7 +442,7 @@ class TreeParserNode:
 
     def is_match(self, text):
         """Returns True if the given text match this node"""
-        return self.regex.search(text)
+        return re_search(self.regex, text)
 
 
 class TreeParser:
@@ -559,14 +598,14 @@ class TreeParser:
         Extract and returns the datetime from the given text. The year is
         determined to the nearest year.
         """
-        match = get_compiled_pattern(self.treemodel.dt).search(text)
+        match = re_search(self.treemodel.dt, text)
         if not match:
             return datetime.datetime.today()
 
         # detect month
         monthname = match.group("month")
         for i, m in enumerate(self.treemodel.months):
-            if get_compiled_pattern(m).search(monthname):
+            if re_search(m, monthname):
                 month = i+1
                 break
         else:
@@ -596,7 +635,7 @@ class TreeParser:
         Extract and returns the title from the given text.
         with_length = if is True, add length to title, if there is one
         """
-        match = get_compiled_pattern(self.treemodel.title).search(text)
+        match = re_search(self.treemodel.title, text)
         if match:
             title = match.group("title")
         else:
@@ -614,7 +653,7 @@ class TreeParser:
         remove_brackets = if True, remove leading/trailing brackets '([{}])'
                           and spaces from the string
         """
-        match = get_compiled_pattern(self.treemodel.length).search(text)
+        match = re_search(self.treemodel.length, text)
         if not match:
             return ""
 
@@ -628,7 +667,7 @@ class TreeParser:
         Extract and returns the scheme from the given text.
         with_length = if is True, add length to scheme, if there is one
         """
-        match = get_compiled_pattern(self.treemodel.scheme).search(text)
+        match = re_search(self.treemodel.scheme, text)
         if not match:
             return ""
 
@@ -844,7 +883,7 @@ class EpubImporter:
 
     def __repr__(self):
         """Returns a snapshot of the imported epub file"""
-        snapshot = ["{} {}".format(obj.dt.date(), obj.get_snapshot())
+        snapshot = ["[{}]\n{}".format(obj.dt.date(), obj.get_snapshot(True))
             for obj in self.get_meetings()]
         return "\n".join(snapshot)
 
@@ -1016,7 +1055,7 @@ class EpubImporter:
             for tm in (treemodel, treemodel2):
                 if tm:
                     regex = getattr(tm, tm_attr)
-                    match = get_compiled_pattern(regex).search(name)
+                    match = re_search(regex, name)
                     if match:
                         return match
 
@@ -1078,8 +1117,8 @@ class EpubImporter:
 if __name__ == "__main__":
     debug("", truncate=True)
     # TEST
-    #path = os.path.expandvars(r"test\meeting books")
-    path = os.path.expandvars(r"%USERPROFILE%\Downloads\meeting workbooks")
+    #path = os.path.expanduser(r"test\meeting books")
+    path = os.path.expanduser(r"~\Downloads\meeting workbooks")
 
     epubfiles = []
     #epubfiles += glob.glob(path + r"\en\*.epub")

@@ -38,14 +38,15 @@
     <p>The TMOrganizer creates, based on the selected objects from the user, a
       temporary <a target="_blank" href="https://en.wikipedia.org/wiki/XML">XML-file</a>
       within the system temp-directory. This contains all the data in the
-      XML-format. After it, this file is given to the external converter <a target="_blank"
+      XML-format. After it, this file is given to the external converter <a target="_blank"
+
         href="https://xmlgraphics.apache.org/fop/">FOP</a> (Formatting Objects
       Processor). That is a <a target="_blank" href="https://java.com/">Java</a>
       application and a part of the Apache Software Foundation, that can
       generate various output formats based on XSL-FO-Stylesheets. The package
       is Open Source and Licensed under the&nbsp;<a target="_blank" href="https://xmlgraphics.apache.org/fop/license.html">Apache
         License, Version 2.0</a>. The FOP converter is located in the subfolder
-      <span style="color: red;">.\fop</span>, referring to the application root
+      <span style="color: red;">.\fop</span>, referring to the application directory
       of the TMOrganizer. For running it, Java have to be installed.</p>
     <p>With the FOP converter all given XML-data now will be
       formed&nbsp;according to the <a target="_blank" href="https://en.wikipedia.org/wiki/XSL_Formatting_Objects">XSL-FO-Stylesheets</a>
@@ -123,16 +124,21 @@
             &nbsp;&nbsp;&nbsp; &lt;!-- ... --&gt;</span><br>
           &nbsp; &lt;/project&gt;<br>
           &nbsp; &lt;students&gt;<br>
-          &nbsp;&nbsp;&nbsp; <span style="color: rgb(191, 143, 47);">&lt;!-- </span></code></span><span
+          &nbsp;&nbsp;&nbsp; <span style="color: rgb(191, 143, 47);">&lt;!-- </span></code></span><span
+
         style="color: rgb(0, 102, 0);"><code><span style="color: rgb(191, 143, 47);">Student-specific
-            output</span></code></span><span style="color: rgb(0, 102, 0);"><code><span
+            output</span></code></span><span style="color: rgb(0, 102, 0);"><code><span
+
             style="color: rgb(191, 143, 47);"> --&gt;<br>
             &nbsp;&nbsp;&nbsp; &lt;!-- ... --&gt;</span><br>
           &nbsp;&nbsp;&nbsp; &lt;student&gt;<br>
           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span style="color: rgb(191, 143, 47);">&lt;!--
-            </span></code></span><span style="color: rgb(0, 102, 0);"><code><span
-            style="color: rgb(191, 143, 47);"><span style="color: rgb(0, 102, 0);"><code><span
-                  style="color: rgb(191, 143, 47);"><span style="color: rgb(0, 102, 0);"><code><span
+            </span></code></span><span style="color: rgb(0, 102, 0);"><code><span
+
+            style="color: rgb(191, 143, 47);"><span style="color: rgb(0, 102, 0);"><code><span
+
+                  style="color: rgb(191, 143, 47);"><span style="color: rgb(0, 102, 0);"><code><span
+
                         style="color: rgb(191, 143, 47);">Single students</span></code></span></span></code></span>
             --&gt;<br>
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;!-- ... --&gt;</span><br>
@@ -140,16 +146,21 @@
           &nbsp; &lt;/students&gt;<br>
           &nbsp; &lt;meetings&gt;<br>
           &nbsp;&nbsp;&nbsp; <span style="color: rgb(191, 143, 47);">&lt;!--
-            Meeting</span></code></span><span style="color: rgb(0, 102, 0);"><code><span
-            style="color: rgb(191, 143, 47);"><span style="color: rgb(0, 102, 0);"><code><span
+            Meeting</span></code></span><span style="color: rgb(0, 102, 0);"><code><span
+
+            style="color: rgb(191, 143, 47);"><span style="color: rgb(0, 102, 0);"><code><span
+
                   style="color: rgb(191, 143, 47);">-specific output</span></code></span>
             --&gt;<br>
             &nbsp;&nbsp;&nbsp; &lt;!-- ... --&gt;</span><br>
           &nbsp;&nbsp;&nbsp; &lt;node selected="1" typ="MNode"&gt;<br>
           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span style="color: rgb(191, 143, 47);">&lt;!--
-            Assignment-And-Folder</span></code></span><span style="color: rgb(0, 102, 0);"><code><span
-            style="color: rgb(191, 143, 47);"><span style="color: rgb(0, 102, 0);"><code><span
-                  style="color: rgb(191, 143, 47);"><span style="color: rgb(0, 102, 0);"><code><span
+            Assignment-And-Folder</span></code></span><span style="color: rgb(0, 102, 0);"><code><span
+
+            style="color: rgb(191, 143, 47);"><span style="color: rgb(0, 102, 0);"><code><span
+
+                  style="color: rgb(191, 143, 47);"><span style="color: rgb(0, 102, 0);"><code><span
+
                         style="color: rgb(191, 143, 47);">-specific output</span></code></span></span></code></span>
             --&gt;<br>
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;!-- Attribute 'typ': MNode
@@ -166,7 +177,8 @@
     <h2><a id="variables" name="variables"></a>Variables<br>
     </h2>
     <p>In the following you will find all variables listed, that are available
-      in the TMOrganizer. You have to use the variables in the <a target="_blank"
+      in the TMOrganizer. You have to use the variables in the <a target="_blank"
+
         href="https://en.wikipedia.org/wiki/XSL_Formatting_Objects">XSL-FO-Stylesheets</a>
       according to the conditions of the XML-structure above. The variables are
       also applicable within the definition of the <a href="mailing.html">E-Mail
@@ -189,6 +201,10 @@
         <tr>
           <td><span style="color: #006600;">p_db_version</span></td>
           <td>Version of the internal database</td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">p_appid</span></td>
+          <td>Unique UUID of the current TMOrganizer installation</td>
         </tr>
         <tr>
           <td><span style="color: #006600;">p_lang</span></td>
@@ -229,8 +245,8 @@
         </tr>
         <tr>
           <td><span style="color: #006600;">p_cuser</span></td>
-          <td>Current user name (as in 'Settings/Email/Name'). Is there no name
-            set, then the system login-name of the user</td>
+          <td>Current user name, as it is shown in the Toolbar, respectively set
+            from the user</td>
         </tr>
         <tr>
           <td colspan="2" rowspan="1">
@@ -266,6 +282,14 @@
           <td> E-mail address</td>
         </tr>
         <tr>
+          <td><span style="color: #006600;">s_mode</span></td>
+          <td>Student mode (1|2|3)</td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">s_mode_str</span></td>
+          <td>Student mode as text (Aktive|Passive|Archived)</td>
+        </tr>
+        <tr>
           <td><span style="color: #006600;">s_groups</span></td>
           <td> Student groups (the default groups here as ascending number)</td>
         </tr>
@@ -275,7 +299,7 @@
         </tr>
         <tr>
           <td><span style="color: #006600;">s_smode</span></td>
-          <td>Study mode (0|1|2)</td>
+          <td>Study mode (1|2|3)</td>
         </tr>
         <tr>
           <td><span style="color: #006600;">s_smode_str</span></td>
@@ -300,10 +324,6 @@
         <tr>
           <td><span style="color: #006600;">s_lstudies </span></td>
           <td>Manually locked sutdies (Study, ...)</td>
-        </tr>
-        <tr>
-          <td><span style="color: #006600;">s_active</span></td>
-          <td> 1 if the student is active, else 0</td>
         </tr>
         <tr>
           <td><span style="color: #006600;">s_male</span></td>

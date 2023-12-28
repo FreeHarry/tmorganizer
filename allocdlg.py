@@ -3,7 +3,7 @@
 ===============================================================================
 Name:        allocdlg.py
 Author:      Hanöfner Harald
-Created:     05.01.2010
+Created:     04.11.2015
 Modified:    08.12.2016
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License
@@ -469,7 +469,7 @@ class AllocDialog(wx.Dialog):
         items = [defaults.get(m, m) or "" for m in self.amodes]
 
         # set combobox items
-        bitmaps = [tmoimg.bmp(r"user"),
+        bitmaps = [tmoimg.bmp(r"student"),
             tmoimg.bmp(r"group"), tmoimg.bmp(r"group-add")]
         self.SetComboBoxItems(self.cb2, items, bitmaps, sel)
 

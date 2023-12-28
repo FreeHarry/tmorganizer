@@ -3,7 +3,7 @@
 ===============================================================================
 Name:        scheduletree.py
 Author:      Hanöfner Harald
-Created:     05.01.2010
+Created:     04.11.2015
 Modified:    08.12.2016
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License
@@ -132,7 +132,24 @@ class DragImage(wx.DragImage):
         self.bitmap = self.create_bmp()
         self.bitmapsize = self.bitmap.GetSize()
 
+        self.move_calls = 0
+
         super().__init__(self.bitmap)#, wx.Cursor(wx.CURSOR_HAND))
+
+    #=========================================================================#
+    # necessary, because of a flicker bug at top-left screen corner
+
+    def Move(self, *args, **kwargs):
+        self.move_calls += 1
+        if self.move_calls > 5:
+            self.Show()  # make an automatical, delayed SHOW
+        super().Move(*args, **kwargs)
+
+    def Hide(self):
+        self.move_calls = 0
+        super().Hide()
+
+    #=========================================================================#
 
     def create_bmp(self):
         student = self.data.s
@@ -144,11 +161,8 @@ class DragImage(wx.DragImage):
         details = ""
         allocmsg = ""
         if student:
-            if not student.active:
-                availability = _("Student is currently inactive!")
-            else:
-                groups = student.get_groups_str()
-                availability = "{}: {}".format(_("Group"), groups)
+            groups = student.get_groups_str()
+            availability = "{}: {}".format(_("Group"), groups)
 
             # build details
             if tmoglob.opt["display/detailsAtDnd"]:
@@ -172,15 +186,15 @@ class DragImage(wx.DragImage):
 
         text = "{}\n{}{}".format(name, availability, details)
 
-        # get right user bitmap
+        # get proper student bitmap
         if not self.from_outside and assistants:
             path = "group-male_female"
         elif student and student.is_female():
-            path = r"user-female"
+            path = r"student-female"
         elif student and student.is_male():
-            path = r"user-male"
+            path = r"student-male"
         else:
-            path = r"user"
+            path = r"student"
         bmp = tmoimg.bmp(path, bool(not student))
 
         # combine all to a bitmap
@@ -497,7 +511,10 @@ class ScheduleTree(basetree.BaseTree):
         self.dragimage = DragImage(srcwin, aagent, item)
         point = 0, self.dragimage.get_size().height
         self.dragimage.BeginDrag(point, srcwin, fullScreen=True)
-        self.dragimage.Show()
+
+        # Show is done automatical within DragImage. Move, because of a bug,
+        # that flicker the window at top-left screen corner when start dragging
+        #self.dragimage.Show()
 
         result = dragsrc.DoDragDrop(flags=wx.Drag_AllowMove)
 
@@ -520,6 +537,12 @@ class ScheduleTree(basetree.BaseTree):
 
         self.dragimage.Move(cpoint)  # show and update dragimage
         if from_outside or not item.IsOk():
+            if from_outside:
+                # refresh the info panels dependent to name in allocation list
+                sel = self.mainwin.allocationlist.GetSelections()
+                if self.mainwin.globsel.get("alist") != sel:
+                    self.mainwin.globsel = {"alist":sel}
+                    self.mainwin.UpdateMainView(tree=False, alist=False)
             event.Veto()
             return
 
@@ -528,6 +551,11 @@ class ScheduleTree(basetree.BaseTree):
             self.ExpandAll(item)
         if not self.IsSelected(item):
             self.SelectSingle(item, raise_event=False)
+
+        # refresh the info panels dependent to name in schedule tree
+        sel = self.GetSelectedLevelsData()
+        if self.mainwin.globsel.get("tree") != sel:
+            self.mainwin.globsel = {"tree":sel}
             self.mainwin.UpdateMainView(tree=False, alist=False)
 
         # scroll up or down, if it's necessary
@@ -552,8 +580,8 @@ class ScheduleTree(basetree.BaseTree):
         level = self.ItemToLevel(item)
 
         aagent = get_aagent(level.data)
-        if not self.dragimage.from_outside and (tmoglob.opt["display/popupAtDnd"] or
-             is_ctrl_down):
+        if not self.dragimage.from_outside and \
+             (tmoglob.opt["display/popupAtDnd"] or is_ctrl_down):
             self.OnDropPopupMenu(point, aagent, item)
         else:
             self.ApplyDropData(aagent, item)

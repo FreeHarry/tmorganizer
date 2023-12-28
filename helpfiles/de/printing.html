@@ -16,7 +16,8 @@
       <a class="signlink" title="Table of contents" href="javascript:ToogleContent('toc')">&nbsp;Inhalt▼</a>
     </div>
     <div id="toc"> </div>
-    <p>Der TMOrganizer bietet zum Drucken das Potential von <a target="_blank"
+    <p>Der TMOrganizer bietet zum Drucken das Potential von <a target="_blank"
+
         href="http://de.wikipedia.org/wiki/Extensible_Stylesheet_Language_%E2%80%93_Formatting_Objects">XSL-FO</a>
       an (Extensible Stylesheet Language – Formatting Objects). XSL-FO ist eine
       <a target="_blank" href="http://de.wikipedia.org/wiki/Xml"> XML</a>-Anwendung,
@@ -31,7 +32,8 @@
       ausreichende Kenntnisse zu XSL-FO besitzt (oder sich diese erarbeiten
       will), Informationen zum Einsatz und zur Erstellung von XSL-FO-Stylesheets
       als Druckvorlagen.</p>
-    <p>Alle anderen Benutzer können - ohne sich hier zu vertiefen - auf die <a
+    <p>Alle anderen Benutzer können - ohne sich hier zu vertiefen - auf die <a
+
         href="#standard_templates">Standardvorlagen</a> im TMOrganizer
       zurückgreifen.</p>
     <hr>
@@ -39,16 +41,20 @@
     </h2>
     <h3><a id="workingmethod" name="workingmethod"></a>Arbeitsweise</h3>
     <p>Der TMOrganizer erstellt anhand der vom Benutzer selektierten Objekte,
-      temporär in das Temp-Verzeichnis des Betriebssystems, eine <a target="_blank"
+      temporär in das Temp-Verzeichnis des Betriebssystems, eine <a target="_blank"
+
         href="http://de.wikipedia.org/wiki/Xml">XML-Datei</a>. Diese enthält
       alle Daten der Objekte im XML-Format. Danach wird diese XML-Datei an den
       externen Konverter <a target="_blank" href="http://xmlgraphics.apache.org/fop/">FOP</a>
-      übergeben. FOP (Formatting Objects Processor) ist eine <a target="_blank"
+      übergeben. FOP (Formatting Objects Processor) ist eine <a target="_blank"
+
         href="http://java.com/">Java</a>-Anwendung der Apache Software
       Foundation, die aus den XSL-FO-Stylesheets verschiedene Ausgabeformate
-      erstellt. Das Programm ist Open Source und unterliegt der <a target="_blank"
+      erstellt. Das Programm ist Open Source und unterliegt der <a target="_blank"
+
         href="http://xmlgraphics.apache.org/fop/license.html">Apache License,
-        Version 2.0</a>. Der FOP-Konverter befindet sich im Untervereichnis <span
+        Version 2.0</a>. Der FOP-Konverter befindet sich im Untervereichnis <span
+
         style="color: red;">.\fop</span> des Anwendungsverzeichnisses des
       TMOrganizer. Für dessen Funktionstüchtigkeit muss Java auf dem Computer
       installiert sein.</p>
@@ -134,16 +140,21 @@
             &nbsp;&nbsp;&nbsp; &lt;!-- ... --&gt;</span><br>
           &nbsp; &lt;/project&gt;<br>
           &nbsp; &lt;students&gt;<br>
-          &nbsp;&nbsp;&nbsp; <span style="color: rgb(191, 143, 47);">&lt;!-- </span></code></span><span
-        style="color: rgb(0, 102, 0);"><code><span style="color: rgb(191, 143, 47);"><span
+          &nbsp;&nbsp;&nbsp; <span style="color: rgb(191, 143, 47);">&lt;!-- </span></code></span><span
+
+        style="color: rgb(0, 102, 0);"><code><span style="color: rgb(191, 143, 47);"><span
+
               style="color: rgb(0, 102, 0);"><code><span style="color: rgb(191, 143, 47);">Teilnehmer</span></code></span>-spezifische
             Ausgabe --&gt;<br>
             &nbsp;&nbsp;&nbsp; &lt;!-- ... --&gt;</span><br>
           &nbsp;&nbsp;&nbsp; &lt;student&gt;<br>
           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span style="color: rgb(191, 143, 47);">&lt;!--
-            </span></code></span><span style="color: rgb(0, 102, 0);"><code><span
-            style="color: rgb(191, 143, 47);"><span style="color: rgb(0, 102, 0);"><code><span
-                  style="color: rgb(191, 143, 47);"><span style="color: rgb(0, 102, 0);"><code><span
+            </span></code></span><span style="color: rgb(0, 102, 0);"><code><span
+
+            style="color: rgb(191, 143, 47);"><span style="color: rgb(0, 102, 0);"><code><span
+
+                  style="color: rgb(191, 143, 47);"><span style="color: rgb(0, 102, 0);"><code><span
+
                         style="color: rgb(191, 143, 47);">Einzelne Teilnehmer</span></code></span></span></code></span>
             --&gt;<br>
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;!-- ... --&gt;</span><br>
@@ -194,6 +205,10 @@
           <td>Version der internen Datenbank</td>
         </tr>
         <tr>
+          <td><span style="color: #006600;">p_appid</span></td>
+          <td>Eindeutige UUID der aktuellen TMOrganizer Installation</td>
+        </tr>
+        <tr>
           <td><span style="color: #006600;">p_lang</span></td>
           <td> Aktuell aktive GUI-Sprache des TMOrganizer</td>
         </tr>
@@ -232,9 +247,8 @@
         </tr>
         <tr>
           <td><span style="color: #006600;">p_cuser</span></td>
-          <td>Der aktuelle Benutzer (wie in 'Einstellungen/Email/Name'). Ist in
-            den Einstellungen keine Name eingetragen, dann der Login-Name des
-            Benutzers am aktuellen PC.</td>
+          <td>Aktueller Benutzer, wie in der Toolbar angezeigt, bzw. vom
+            Benutzer vergeben</td>
         </tr>
         <tr>
           <td colspan="2" rowspan="1">
@@ -270,6 +284,14 @@
           <td> E-Mail Adresse</td>
         </tr>
         <tr>
+          <td><span style="color: #006600;">s_mode</span></td>
+          <td>Teilnehmermodus (1|2|3)</td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">s_mode_str</span></td>
+          <td>Teilnehmermodus als Text (Aktiv|Passiv|Archiviert)</td>
+        </tr>
+        <tr>
           <td><span style="color: #006600;">s_groups</span></td>
           <td> Teilnehmergruppen (Standardgruppen hier als aufsteigende Nummer)</td>
         </tr>
@@ -279,7 +301,7 @@
         </tr>
         <tr>
           <td><span style="color: #006600;">s_smode</span></td>
-          <td>Lerneinheitenmodus (0|1|2)</td>
+          <td>Lerneinheitenmodus (1|2|3)</td>
         </tr>
         <tr>
           <td><span style="color: #006600;">s_smode_str</span></td>
@@ -304,10 +326,6 @@
         <tr>
           <td><span style="color: #006600;">s_lstudies </span></td>
           <td>Manuell gesperrte Lerneinheiten (Lerneinheit, ...)</td>
-        </tr>
-        <tr>
-          <td><span style="color: #006600;">s_active</span></td>
-          <td> 1 falls der Teilnehmer aktiv ist, ansonsten 0</td>
         </tr>
         <tr>
           <td><span style="color: #006600;">s_male</span></td>
