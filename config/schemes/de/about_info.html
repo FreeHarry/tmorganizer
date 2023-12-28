@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de">
+  <!--
+  This html script is definied in very limited HTML, because of using in the
+  object wx.html.HtmlWindow. It doesn't have CSS support. You can only use a
+  few simple CSS styles: "text-align", "width", "vertical-align" and
+  "background" with all elements and for SPAN elements the "color", "font-size"
+  and "font-weight" are additionally recognized.
+  -->
+  <head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type">
+    <meta content="Hanöfner Harald" name="author">
+    <title>
+      Template for the About info in TMOrganizer
+    </title>
+  </head>
+  <body>
+    <h1><img src="app.ico" align=center> {name}<hr></h1>
+    <p>
+        <b>
+        Version: {version}<br>
+        Letzte Änderungen: {changedate}<br>
+        Lizenz: Freeware [for details see <a href=config\{licfile}>{licfile}</a>]<br>
+        Copyright: (C) 2016 Hanöfner Harald - All rights reserved
+        </b>
+    </p>
+    <p>
+        <b>
+        Website: <a href={weburl}>{weburl}</a><br>
+        Support: <a href={email}>{email}</a>
+        </b>
+    </p>
+  </body>
+</html>

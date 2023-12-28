@@ -1,0 +1,43 @@
+TMOrganizer License
+===================
+
+Except where otherwise noted, all of the documentation and software included
+in the TMOrganizer package is copyrighted by Hanöfner Harald.
+
+Copyright (C) 2016-2017 Hanöfner Harald. All rights reserved.
+
+This software is provided as "as-is" without any express or implied warranty
+and only for non-commercial use. In no event shall the author be held liable
+for any damages arising from the use of this software.
+
+By installing, copying, or otherwise using the Software Product, you agree
+to be bounded by the terms of this EULA. If you do not agree to the terms
+of this EULA, do not install or use the Software Product.
+
+Permission is granted, provided that the additional conditions are met:
+
+1. This Software is being distributed as Freeware and may not be used for
+commercial or milatary purposes.
+
+2. You may not distribute, rent, sub-license or otherwise make available to
+others the Software or documentation or copies thereof, except as expressly
+permitted in this License without prior written consent from the author. In
+the case of an authorized transfer, the transferee must agree to be bound by
+the terms and conditions of this License Agreement.
+
+3. You may not remove any proprietary notices, labels, trademarks on the
+Software or documentation. You may not change (add, delete or modify),
+de-compile, disassemble or reverse engineer the Software.
+
+4. The enclosed Apache FOP (Formatting Objects Processor) package is under
+the Apache License, Version 2.0. The license is included in this package (or
+optional at http://www.apache.org/licenses/) and have to be accepted apart
+from the TMOrganizer License.
+
+5. The enclosed Microsoft Visual C++ 2015 Redistributable Package is under
+the appropriate Microsoft license.
+
+
+Hanöfner Harald
+mailto:support@tmorganizer.4hy.de
+http://www.tmorganizer.4hy.de

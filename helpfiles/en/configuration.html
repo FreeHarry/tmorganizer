@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta content="text/html; charset=UTF-8" http-equiv="content-type">
+    <title>Settings</title>
+    <meta content="Hanöfner Harald" name="author">
+    <meta content="BlueGriffon wysiwyg editor" name="generator">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <link href="../design.css" type="text/css" rel="stylesheet">
+    <script language="javascript" type="text/javascript" src="../helper.js">
+</script> </head>
+  <body onload="javascript:GenTableOfContents();">
+    <h1>Settings<br>
+    </h1>
+    <div id="globtoc"> <a class="signlink" title="Parent" href="index_configuration.html">◄&nbsp;</a>
+      <a class="signlink" title="Table of contents" href="javascript:ToogleContent('toc')">&nbsp;Contents▼</a>
+    </div>
+    <div id="toc"> </div>
+    <p>In the Settings the user can set specific adjustments for the
+      TMOrganizer. The possible options are described in the following.</p>
+    <hr>
+    <h2>General<br>
+    </h2>
+    <h3>Check automatically for updates</h3>
+    <p>Checks at application start automatically once per week for updates of
+      the TMOrganizer. If a new update was found, the check is done once more
+      for each program start, as long as the new version is downloaded and
+      installed.</p>
+    <h3>Open last project at application start</h3>
+    <p>The last opened project at application end is reloaded automatically at
+      the next application start.</p>
+    <h3>Go to current week at opening a project</h3>
+    If a project is opened, then try to jump automatically to the nearest
+    meeting within the current week and select it. Otherwise the first meeting
+    of the active year is selected.
+    <h3>Enable advanced scrolling</h3>
+    <p>Enables the scrolling when hover the mouse over the views that currently
+      haven't the focus. Very helpful, because you must not click into the other
+      views for scrolling.</p>
+    <h3>---</h3>
+    <h3>Localization/Language</h3>
+    <p>In the TMOrganizer you can set the language for the User interface and
+      the Print templates separately.</p>
+    <h4> User interface</h4>
+    <p>Choose here the language for the User interface. A selection menu shows
+      all currently available languages. For initializing a new language, the
+      TMOrganizer have to restart automatically. </p>
+    <h4>Print templates</h4>
+    <p>Sets the language for the&nbsp;<a href="printing.html">Print templates</a>.
+      A selection menu shows all currently available languages.</p>
+    <h2>Display<br>
+    </h2>
+    <h3>Hide the title of meeting nodes</h3>
+    <p>Hides the title of all meeting nodes. After it, only the current date and
+      the type of the meeting is shown.</p>
+    <h3>Show the exact time of assignments in the title of all nodes</h3>
+    <p>Shows the exact time of assignments in the title of all nodes. If
+      inactive, you will see the time only in the top node (the meeting node
+      itself).</p>
+    <h3>Show details at student or assignment drag and drop</h3>
+    <p>Shows additional details in the info-box at the cursor while the
+      drag-and-drop process (e.g. the student group, the kind of the allocation
+      and the student allocation note).</p>
+    <h3>Ask while swapping assignments per drag and drop</h3>
+    <p>Show always a user query after swapping assignments per drag-and-drop in
+      the Meeting tree of the <a href="mainview.html">Main view</a>. </p>
+    <h3>Show always a selection menu after drag and drop swapping</h3>
+    <p>If active, an extended selection menu is appearing after swapping
+      assignments per drag-and-drop within the Meeting tree of the <a href="mainview.html">Main
+        view</a> (e.g. 'Swap only assistant' or 'Assign name new'). If the
+      option is inactive, the selection menu is only shown when you press the
+      CTRL-key simultaneously.</p>
+    <h3>---</h3>
+    <h3>Fold blocked meetings</h3>
+    <p>Blocked meetings will be folded automatically in the Meeting tree.</p>
+    <h3>Fold expired meetings, after ... days</h3>
+    <p>Expired meetings will be folded automatically in the Meeting tree after
+      the chosen days.</p>
+    <h3>---</h3>
+    <h3>Scope extension: ... days, before and after the activated year</h3>
+    Here you can define the number of days, that should be shown additionally
+    before and after the selected year. This allows a better overview,
+    especially if you working between two adjacent years; you must not
+    constantly switch from the current year to the previous/next year. Also some
+    other functions like printing between two years is much more easier.
+    <p> </p>
+    <p> </p>
+    <h2>Printing<br>
+    </h2>
+    <h3><a id="template_root" name="template_root"></a>User templates</h3>
+    <p>That is the search folder for <a href="printing.html#standard_templates">User
+        templates</a>. It can also be a relative path, referring to the
+      application root of the TMOrganizer. The default path is the folder <span
+        style="color: red;">.\templates\user</span> inside the application root.</p>
+    <p>When you create new User templates they have to be located in this folder
+      or a subfolder of it. The subfolder technique might be convenient for
+      grouping your templates. After it, they can be selected in the Printing
+      dialog.</p>
+    The <a href="printing.html#standard_templates">Default templates</a> are
+    located always in the folder <span style="color: red;">.\templates\default</span>
+    of the application root. They shouldn't be modified!
+    <h3>Converter command</h3>
+    <p>Defines the command for calling the PDF-converter. The default command is
+      <span style="color: red;">.\config\xml2pdf.cmd</span>. It starts a script
+      that executes the FOP (see <a href="printing.html#workingmethod">here</a>).
+      You find it in the <span style="color: red;">config </span>folder of the
+      application root of the TMOrganizer.</p>
+    <p>The TMOrganizer is calling the converter with exactly four parameters:</p>
+    <table>
+      <tbody>
+        <tr>
+          <td><span style="color: #006600;">Parameter 1 </span></td>
+          <td>Path of the XML-file (contains the printing data) </td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">Parameter 2 </span></td>
+          <td>Path of the XSL-file (the chosen print template) </td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">Parameter 3</span> </td>
+          <td>Path of the PDF-Output (the generating pdf-file) </td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">Parameter 4</span> </td>
+          <td>The currently chosen template language (as language code, e.g.
+            'en' for English or 'de' for German) </td>
+        </tr>
+      </tbody>
+    </table>
+    <p>These parameters can be used correspondingly in the converter.</p>
+    <h3>Ignore foreground and background colors</h3>
+    <p>If active, the color definitions (foreground color, background color and
+      border color) within the <a href="printing.html">Print templates</a> are
+      ignored. This option is also temporary available in the <a href="menubar.html#printing">Print
+        dialog</a> and have then only an effect for the current printout.</p>
+    <p> </p>
+    <h3>Save pdf output to specific path</h3>
+    <p>If active, you will see a file-save-dialog before the pdf output starts
+      and you can define a specific location for the pdf-file. Otherwise the
+      output is going to the temp-directory of the operating system. The
+      pdf-file is opened afterwards in any case.</p>
+    <p>This option is also temporary available in the <a href="menubar.html#printing">Print
+        dialog</a> and have then only an effect for the current printout. </p>
+    <h3>Show status while printing</h3>
+    <p>Shows a status display for informing about the printing process. It helps
+      also at testing new Print templates, because you can retrace errors much
+      easier. If this option is off, the printing process runs in silent mode.</p>
+    <p> </p>
+    <h3>Close automatically, if the window loose the focus</h3>
+    <p>Closes the status display automatically if the window loose its focus.</p>
+    <h2><a id="conflicts" name="conflicts"></a>Warnings</h2>
+    <p>Warnings give the user a feedback over potential conflicts <a href="mainview.html#assign_job">at
+        allocating students</a> per drag-and-drop within the <a href="mainview.html">Main
+        view</a>. For instance, if you are unintentional allocating a student in
+      quick succession. The warnings will be shown in the <a href="mainview.html#warn_list">Warning
+        list</a>. You can control which warnings are active with the following
+      conditions.</p>
+    <h3>Name exist as student within the warning period</h3>
+    <p>Shows a warning, if there is already an existing allocation of the
+      complete name within the warning period. This warning helps to avoid
+      allocations of the same student in quick succession.</p>
+    <h3>Name exist as assistant within the warning period</h3>
+    <p>Shows a warning, if there is already an existing allocation of the
+      complete name as assistant within the warning period. This warning helps
+      to avoid allocations of the same student in quick succession.</p>
+    <h3>Family name exist as student at same day</h3>
+    <p>Shows a warning, if there is already an existing allocation of the family
+      name at the same day. </p>
+    <h3>Family name exist as assistant at same day</h3>
+    <p>Shows a warning, if there is already an existing allocation of the family
+      name as assistant at the same day.</p>
+    <h3>Allocation note for student</h3>
+    <p>Shows a warning, if the name have an existing allocation note and it will
+      be allocated as student. This helps to verify the allocation once again
+      with respect to the allocation note.</p>
+    <h3>Allocation note for assistant</h3>
+    <p>Shows a warning, if the name have an existing allocation note and it will
+      be allocated as assistant. This helps to verify the allocation once again
+      with respect to the allocation note.</p>
+    <h3>Student absences</h3>
+    <p>Is the student absent at the allocated date a warning note will appear.
+      If this option is off, the allocation to this date is locked. At <a href="mainview.html#quick_allocate">Quick-Allocating</a>
+      any allocations within <a href="absences.html">student absences</a> are
+      disallowed - no matter if this option is on or off.</p>
+    <h3>---</h3>
+    <h3>Ignore warnings for already allocated names</h3>
+    <p>Do you allocating and there are already allocated names, then ignore the
+      warnings for these names. This applies only for new allocations and not
+      when you moving/swapping assignments.</p>
+    <h3>Ignore allocation notes at new-allocating</h3>
+    <p>At new-allocating with the Allocation dialog you will see the allocation
+      note inherently. Would you like to avoid a further displaying in the
+      Warning list, you can control this with this option.</p>
+    <h3>Show warnings also at Assignment-Edit-Dialog</h3>
+    <p>If active, the warnings will be shown also at allocating or modifying
+      with the Assignment-Edit-Dialog.</p>
+    <h3>---</h3>
+    <h3>Warning period: ... days, before and after allocation</h3>
+    <p>Here you can set the range of warning period. It will be defined as a
+      number of days before and after the allocation point. It is recommended to
+      use a realistic value. Otherwise you will get to many or to less warnings.</p>
+    <h2>Email</h2>
+    <p>Below this tab you can set the options for the <a href="mailing.html">E-Mail
+        notification</a>.</p>
+    <h3>My e-mail account</h3>
+    <table>
+      <thead>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span style="color: #006600;">Your Name</span></td>
+          <td>The owner of the e-mail account</td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">E-Mail address</span> </td>
+          <td> The email address</td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;"><span style="color: #006600;">SMTP</span>-Server<br>
+            </span></td>
+          <td> The Outgoing SMTP-server of the e-mail account</td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">Port</span> </td>
+          <td> Server-Port</td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">Password </span></td>
+          <td>The Password. It is stored encrypted in the local user directory
+            (if you didn't defined a password here, then it have to be enter
+            before each notification process of the current instance).</td>
+        </tr>
+      </tbody>
+    </table>
+    <h3><a id="check_scope" name="check_scope"></a>Check period for pending
+      notifications</h3>
+    <p>Defines the check period for pending notifications, given as a number of
+      days. The start point of searching is always the current date. Pending
+      notifications can be retrieved and sent through the notification button in
+      the <a href="toolbar.html">Toolbar</a>.</p>
+    <h3><a id="signal_notify" name="signal_notify"></a>Signalize pending
+      notifications in the toolbar</h3>
+    <h4> </h4>
+    <p>If active, then you will see the notification button blinking&nbsp;as
+      soon as there are new pending notifications within the check period.</p>
+    <h3>Attach an iCalendar (*.ics) information</h3>
+    <h4> </h4>
+    <p>It attaches an iCalendar-file (*.ics) to the outgoing e-mail
+      notifications. This file contains a calendar entry for the specified
+      assignment. Later, the recipient can add or import this in its desired
+      calendar.</p>
+    <p> </p>
+    <h3>Set message</h3>
+    <p>Opens a dialog for the definition and formatting of the email subject and
+      message. There are two kinds of formatting possible: 'Normal text' and
+      'Html code'. Which one you had activated before closing the dialog decides
+      which formatting is used. In the following the differences and the using
+      of this two formats is described.</p>
+    <p>The button 'Set defaults' resets to the default message.</p>
+    <h3>Set message - Tab 'Normal Text'</h3>
+    <p>In the first dialog-tab you can define the e-mail message as normal or
+      pure text, the font and the font size. There are some restricted
+      formatting capabilities.</p>
+    <h4><a id="variables" name="variables"></a>Variables</h4>
+    <p>Within the e-mail-message the usage of variables is supported. You can
+      use the same variables as with the <a href="printing.html#variables">Print
+        templates</a>. Thus, the TMOrganizer knows what is a variable and what
+      not, you have to designate the variables with a preceding dollar sign (<span
+        style="color: red;">$</span>). Examples: <span style="color: red;">$n_mdate_str,
+        $n_name, $p_congregation, $n_study</span> ... Please inspect the default
+      message - it makes the usage more clear.</p>
+    <p>One variable is still additional available here: <span style="color: red;">$globalcomment</span>.
+      It contains the global comment applicable from the <a href="mailing.html">Notification
+        dialog</a>.</p>
+    <h4><span>Line wrap and indentation</span></h4>
+    <p>You can set also the line length and the hanging indentation for pure
+      text e-mail-messages. This makes it possible to control the line length
+      even when you using variables, because it can have a variable length.
+      Moreover there is a chance to ignore a single line (and also its trailing
+      lines) completely, if the used variables within this line are all empty.
+      Altogether makes this formatting very flexible.</p>
+    <p>The specification is: <span style="color: red;">$[Line
+        length][:indentation][?:line skip]</span>.<br>
+      But notice, this formatting definition has to be positioning always at the
+      end of a line!</p>
+    <h4>Examples</h4>
+    <ul>
+      <li>If you want wrap a long line after 79 characters, then add to the line
+        end: <span style="color: red;">$79</span></li>
+      <li>If you need additionally an hanging indentation of 10 characters, add
+        to the line end: <span style="color: red;">$79:10</span></li>
+      <li>In the case, you want skip the current and the next line, if all used
+        variables might be empty, add: <span style="color: red;">$?2<br>
+        </span> The counter represents the skipped lines, if all used variables
+        are empty.<br>
+      </li>
+      <li>A complete line with variable and line wrapping might look like: <span
+          style="color: red;"><span>SCHEME:&nbsp;&nbsp;&nbsp; $n_scheme $79:10</span></span></li>
+      <li>A complete line with variable, line wrapping and line skipping might
+        look like: <span style="color: red;"><span>COMMENT: $n_comment $79:9?2</span></span></li>
+    </ul>
+    <h3>Set message - Tab 'Html Code'</h3>
+    <p>In the second dialog-tab you can define the e-mail message as html-code.
+      You have to follow the rules of html coding. If you prefer to create/edit
+      the html-code in your desired text editor, then you can operate with
+      copy/paste out and into the intern dialog editor. A few more explanations.</p>
+    <h4>Variables</h4>
+    <p>You can use the same set of variables as for Normal text messages (<a href="#variables">see
+        above</a>). But, the variables have to be only inside the html
+      &lt;body&gt; element and must set outside of html markup tags (all what is
+      within &lt;&gt;). Otherwise they are ignored as variables!</p>
+    <h4>Preview</h4>
+    <p>This button opens the current html-code in the default browser of the
+      operating system. So you can check your code with this preview.</p>
+    <h3>Show report</h3>
+    <p>Opens the e-mail report. It might be helpful for logging or debugging.</p>
+    <p> </p>
+    <h2>Backup<br>
+    </h2>
+    <h3>Backup directories</h3>
+    <p>Set one or more backup paths in the text box. Each single line represents
+      a new backup path. You can use also relative paths; they referring to the
+      application root of the TMOrganizer. If you set no backup path, also no
+      backup will be created.</p>
+    <p>Would you prefer to create a backup only on a specific computer, set the
+      computer name before the path specification and separate both with a
+      doubled colon (e.g. <span style="color: red;">Computer name::Path </span>).<br>
+    </p>
+    <p>The backup is created each time before opening a project and the whole
+      source path is emulated inside the backup root. It will be created only if
+      the data is changed (file size or file date).</p>
+    <h3>Maximum backups per file</h3>
+    <p>Here you can regulate how many backups should be stored. Older backups
+      are removed automatically.</p>
+    <h3>Create backup also at closing</h3>
+    <p>Normally a backup is created only before opening a project. But if you
+      want to do the same after closing a project, you have to activate this
+      option, too. Since, then possible changes are saved at closing, a backup
+      at opening is logically omitted in almost all cases.</p>
+    <footer>
+      <table>
+        <tbody>
+          <tr>
+            <td>TMOrganizer - Help </td>
+            <td>Copyright © 2016-2017 Harald Hanöfner - All rights reserved </td>
+          </tr>
+        </tbody>
+      </table>
+    </footer>
+  </body>
+</html>

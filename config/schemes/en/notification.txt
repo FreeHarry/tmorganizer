@@ -1,0 +1,35 @@
+Dear $n_firstname,
+
+This is an automatic generated notification for a future assignment in the
+congregation. The message was sent at $p_cdt_str.
+
+$globalcomment $79?2
+
+-------------------------------------------------------------------------------
+DETAILS TO YOUR NEXT ASSIGNMENT:
+-------------------------------------------------------------------------------
+
+MEETING:    $n_mtyp_str
+DATE:       $n_mdt_str
+NAME:       $n_name
+ASSISTANTS: $n_assistants
+ROOM:       $n_room
+
+ASSIGNMENT: $n_title_trimmed $79:12
+TYPE:       $n_typ_str $79:12
+SCHEME:     $n_scheme $79:12
+COMMENT:    $n_comment $79:12
+
+STUDY:      [$n_study] $n_study_str $79:12
+-------------------------------------------------------------------------------
+
+Best wishes,
+your brother, $p_cuser!
+
+
+---
+Before you start working on your assignment please check also jw.org for
+up-to-date information. If you have already changed or returned your
+assignment this notification is obsolete.
+
+* Do you have received this e-mail in error please contact the sender *

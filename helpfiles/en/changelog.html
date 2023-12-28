@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta content="text/html; charset=UTF-8" http-equiv="content-type">
+    <title>Version history</title>
+    <meta content="Hanöfner Harald" name="author">
+    <meta content="BlueGriffon wysiwyg editor" name="generator">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <link href="../design.css" type="text/css" rel="stylesheet">
+    <script language="javascript" type="text/javascript" src="../helper.js">
+</script> </head>
+  <body onload="javascript:GenTableOfContents();">
+    <h1>Version history<br>
+    </h1>
+    <div id="globtoc"> <a class="signlink" title="Parent" href="index.html">◄&nbsp;</a>
+      <a class="signlink" title="Table of contents" href="javascript:ToogleContent('toc')">&nbsp;Contents▼</a>
+    </div>
+    <div id="toc"> </div>
+    <p>The following list shows the revision history of the TMOrganizer.</p>
+    <hr>
+    <h2>1.5.0 (19.02.2017)<br>
+    </h2>
+    <ul>
+      <li>Absence manager added</li>
+      <li>Quick-Allocate function added</li>
+      <li>Main view</li>
+      <ul>
+        <li>Selection of search column possible and additional options in the
+          search field</li>
+        <li>The filter function in the Student list can now filter to the gender</li>
+      </ul>
+      <li>Assignment manager</li>
+      <ul>
+        <li>Selection of search column possible</li>
+        <li>Filter can become inverted =&gt; "Inverse"</li>
+      </ul>
+      <li>Student manager</li>
+      <ul>
+        <li>Changing of gender can be done for lots of students at once</li>
+        <li>Selection of search column possible</li>
+        <li>Layout optimized</li>
+      </ul>
+      <li>The Notification dialog shows now the email addresses</li>
+      <li>New option in settings: Warnings/Student absences</li>
+      <li>Enhancements in the project information</li>
+      <li>Default print template "LMM Agenda A4": Font styling for "Scheme" more
+        readable</li>
+      <li>Internal database version is now 1.3.0. It is not downward compatible
+        to older versions of the TMOrganizer.</li>
+      <li>Upgrade to Python 3.5 and wxPython Phoenix</li>
+      <li>The Installer contains now the Microsoft Visual C++ 2015
+        Redistributable Package</li>
+      <li>Various bugfixes, optimizations and improvements on the GUI and CORE</li>
+    </ul>
+    <h2>1.4.4 (20.10.2016)<br>
+    </h2>
+    <ul>
+      <li>Minor bugfixes</li>
+    </ul>
+    <h2>1.4.3 (21.09.2016)<br>
+    </h2>
+    <ul>
+      <li>The homepage and the user manual are now available in two languages -
+        English and German</li>
+      <li>Added update check interruption and if applicable show of progress
+        update</li>
+      <li>Improvements to the Live-And-Ministry-Meeting parser due to an
+        inconsistency in the English epub-files</li>
+      <li>Some minor bugfixes and optimizations</li>
+    </ul>
+    <h2>1.4.0 (01.09.2016)<br>
+    </h2>
+    <ul>
+      <li>Support email address changed; see the website</li>
+      <li>Removed the package for the usb-installation</li>
+      <li>E-Mail notification</li>
+      <ul>
+        <li>Instead setting the meeting time in the *.ics-files, it sets now the
+          exact assignment time</li>
+        <li>Assistants can be notified as 'Cc'</li>
+      </ul>
+      <li>Enhancements at the warning management: More meaningful messages,
+        clearer symbolism, display of allocation notes and bugfixes</li>
+      <li>Language differentiation between User interface and Print templates;
+        you can choose the language for it separately</li>
+      <li>The menu entry 'Meetings/Import LM-Meetings from .epub' has been
+        extended to a submenu</li>
+      <li>Some messages are reworked and improved</li>
+      <li>Enhancements in the Settings</li>
+      <ul>
+        <li>New option: Warnings/Allocation note for student</li>
+        <li>New option: Warnings/Allocation note for assistant</li>
+        <li>New option: Warnings/Ignore allocation notes at new-allocating</li>
+      </ul>
+      <li>Copy text with CTRL+C in the Details View of the Main View</li>
+      <li>The project information is available over the toolbar; and it shows
+        the number of nodes in the project</li>
+      <li>Default Print templates available in Portuguese language (Region:
+        Portugal) </li>
+      <li>Import parser for Live-And-Ministry-Meetings in Portuguese language
+        (Region: Portugal) added</li>
+      <li>Enhanced tree parser; stability improvements</li>
+      <li>Some minor bugfixes and enhancements</li>
+    </ul>
+    <h2>1.3.0 (30.06.2016)<br>
+    </h2>
+    <ul>
+      <li>Modified, simplified license for the TMOrganizer (callable in the
+        installation routine)</li>
+      <li>Old, obsolete menu entry 'Import from old TMS-Project' removed</li>
+      <li>New function in the Toolbar: 'Fold/unfold tree'</li>
+      <li>The function 'Go to current week' in the Toolbar has now an additional
+        selection menu</li>
+      <li>More transparent design of the context menus</li>
+      <li>Name and assistant exchange in the Name-Edit-Dialog with one click</li>
+      <li>Enhanced student group and assignment type selection in the Student
+        list of the Main view; supports now three modes</li>
+      <li>Support of abbreviations of the first name and duplicating of students
+        in the Student manager</li>
+      <li>Enhancements in the Meeting generator; extended pattern are available</li>
+      <li>Additional selection menu at swapping assignments; configurable in the
+        Settings</li>
+      <li>During the function 'Add new nodes' you can modify the title of the
+        new node at once</li>
+      <li>Combined the operations 'Clear' and 'Delete' in the Meeting tree and
+        Assignment list into one single affirmation dialog</li>
+      <li>Evaluation of the assignment length (length and buffer) implemented;
+        can be modified in the Assignment-Edit-Dialog</li>
+      <li>The exact assignment time is now shown in the Meeting tree and the
+        Assignment list</li>
+      <li>Additional fields for the length definition of song/prayer and counsel
+        within the Import dialog</li>
+      <li>Enhancements in the Settings</li>
+      <ul>
+        <li>New option: General/Go to current week at opening a project</li>
+        <li>New option: Display/Show the exact time of assignments in the title
+          of all nodes</li>
+        <li>New option: Display/Fold expired meetings, after ... days</li>
+        <li>New option: Display/Show always a selection menu after drag and drop
+          swapping</li>
+        <li>The email password can now stored encrypted in the locale user
+          directory</li>
+      </ul>
+      <li> The design of the Print templates was equalized to the current
+        templates on jw.org</li>
+      <li>Improved info window</li>
+      <li>Extended disclaimer in the Email notification</li>
+      <li>Enhancements at the Live-And-Ministry-Meeting parser</li>
+      <li>Close a potential security hole at opening projects</li>
+      <li>Many further bugfixes, enhancements and optimizations</li>
+    </ul>
+    <h2>1.1.3 (06.03.2016)<br>
+    </h2>
+    <ul>
+      <li>Enhancements at auto-setting the next study when allocating with
+        drag-and-drop</li>
+      <li>The LMM-Agenda now prints the study, if there is one</li>
+      <li>Bugfixes</li>
+    </ul>
+    <h2>1.1.2 (25.02.2016)<br>
+    </h2>
+    <ul>
+      <li>Own homepage for the TMOrganizer available; see in menu 'Info'</li>
+      <li>Added a manually and automatically check for updates of the
+        TMOrganizer; configurable in the Settings.</li>
+      <li>Bugfixes</li>
+    </ul>
+    <h2>1.1.1 (21.02.2016)<br>
+    </h2>
+    <ul>
+      <li>The LMM-Assignment sheet now prints the assignment comment, if there
+        is one</li>
+      <li>Bugfix in iCalendar-file (Email notifications)</li>
+      <li>Fix two minor bugs at allocating</li>
+    </ul>
+    <h2>1.1.0 (20.02.2016)<br>
+    </h2>
+    <ul>
+      <li>Meeting manager implemented; with it you can manage and organize
+        various meeting templates</li>
+      <li>Meeting generator implemented; available over the menu 'File' or the
+        context menu of the Meeting tree</li>
+      <li>New operations in the Meeting tree: Add, Copy, Cut and Paste nodes</li>
+      <li>Project information available in the 'File' menu</li>
+      <li>Delete buttons in the name and study selection dialog added; the
+        delete key is also supported now</li>
+      <li>Lock the study in the Allocation dialog if no name is active</li>
+      <li>Display a message if you try to open more than one instance</li>
+      <li>Additional field for the gender at editing students; it will no more
+        deduced from the group definition</li>
+      <li>Import parser for Live-And-Ministry-Meetings in Turkish language</li>
+      <li>Improvements and corrections in the help</li>
+      <li>Tree parser models modified; now they are more tolerant and less
+        error-prone</li>
+      <li>Some minor bugfixes and enhancements</li>
+    </ul>
+    <h2>1.0.0 (08.02.2016)<br>
+    </h2>
+    <ul>
+      <li>The birth of the TMOrganizer ☺<br>
+      </li>
+    </ul>
+    <footer>
+      <table>
+        <tbody>
+          <tr>
+            <td>TMOrganizer - Help </td>
+            <td>Copyright © 2016-2017 Harald Hanöfner - All rights reserved </td>
+          </tr>
+        </tbody>
+      </table>
+    </footer>
+  </body>
+</html>

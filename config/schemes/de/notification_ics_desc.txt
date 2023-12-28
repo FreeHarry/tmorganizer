@@ -1,0 +1,16 @@
+*DETAILS ZU DIESER AUFGABE*
+
+$globalcomment $?2
+
+ZUSAMMENKUNFT: $n_mtyp_str
+DATUM: $n_mdt_str
+NAME: $n_name
+PARTNER: $n_assistants
+RAUM: $n_room
+
+AUFGABE: $n_title_trimmed
+TYP: $n_typ_str
+SCHEMA: $n_scheme
+KOMMENTAR: $n_comment
+
+LERNEINHEIT: [$n_study] $n_study_str

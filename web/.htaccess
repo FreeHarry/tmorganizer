@@ -1,0 +1,25 @@
+# Rules for TMOrganizer website
+# =============================
+
+DirectoryIndex home.html home.html home.html
+Options +FollowSymLinks
+ 
+RewriteEngine On
+RewriteBase /
+
+ErrorDocument 404 /home.html
+
+# Requiret www before all url's that doesn't have it
+RewriteCond %{HTTP_HOST} !^www\..* [NC]
+RewriteRule ^(.*) http://www.%{HTTP_HOST}/$1 [R=301,L]
+
+# If no language specified in url pipe to browser language
+RewriteCond %{HTTP:Accept-Language} ^en [NC]
+RewriteRule ^$ http://%{HTTP_HOST}/en [R=301,L]
+
+RewriteCond %{HTTP:Accept-Language} ^de [NC]
+RewriteRule ^$ http://%{HTTP_HOST}/de [R=301,L]
+
+# If browser language not supported pipe to 'en'
+RewriteCond %{HTTP:Accept-Language} !^(en|de) [NC]
+RewriteRule ^$ http://%{HTTP_HOST}/en [R=301,L]

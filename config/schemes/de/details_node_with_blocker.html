@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+  <!--
+  This html script is definied in very limited HTML, because of using in the
+  object wx.html.HtmlWindow. It doesn't have CSS support. You can only use a
+  few simple CSS styles: "text-align", "width", "vertical-align" and
+  "background" with all elements and for SPAN elements the "color", "font-size"
+  and "font-weight" are additionally recognized.
+  -->
+  <head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type">
+    <meta content="Hanöfner Harald" name="author">
+    <title>
+      Template for the Node details with blocker
+    </title>
+  </head>
+  <body>
+    <table border="0" cellpadding="0" cellspacing="0" valign="top">
+      <tbody>
+        <tr>
+          <td nowrap>
+            <span style="font-weight:bold;">
+              <font color="#ff0000">GESPERRT:</font>
+            </span>
+          </td>
+          <td>
+            <span style="font-weight:bold;">
+              <font color="#ff0000">$n_mblock</font>
+            </span>
+          </td>
+        </tr>
+        <tr>
+          <td nowrap>
+            <font color="#005500">TITEL:</font>
+          </td>
+          <td>
+            $n_title_trimmed
+          </td>
+        </tr>
+        <tr>
+          <td nowrap>
+            <font color="#005500">NAMEN:</font>
+          </td>
+          <td>
+            $n_name ($n_assistants)
+          </td>
+        </tr>
+        <tr>
+          <td nowrap>
+            <font color="#005500">SCHEMA:</font>
+          </td>
+          <td>
+            $n_scheme
+          </td>
+        </tr>
+        <tr>
+          <td nowrap>
+            <font color="#005500">LERNEINHEIT:</font>
+          </td>
+          <td>
+            [$n_study] $n_study_str
+          </td>
+        </tr>
+        <tr>
+          <td nowrap>
+            <font color="#005500">BENACHR.:</font>
+          </td>
+          <td>
+            $n_notified
+          </td>
+        </tr>
+        <tr>
+          <td nowrap>
+            <font color="#005500">KOMMENTAR:</font>
+          </td>
+          <td>
+            <font color="#0000FF">$n_comment</font>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>

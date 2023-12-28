@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta content="text/html; charset=UTF-8" http-equiv="content-type">
+    <title>Teilnehmerverwaltung</title>
+    <meta content="Hanöfner Harald" name="author">
+    <meta content="BlueGriffon wysiwyg editor" name="generator">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <link href="../design.css" type="text/css" rel="stylesheet">
+    <script language="javascript" type="text/javascript" src="../helper.js">
+</script> </head>
+  <body onload="javascript:GenTableOfContents();">
+    <h1>Teilnehmerverwaltung </h1>
+    <div id="globtoc"> <a class="signlink" title="Parent" href="index_managing.html">◄&nbsp;</a>
+      <a class="signlink" title="Table of contents" href="javascript:ToogleContent('toc')">&nbsp;Inhalt▼</a>
+    </div>
+    <div id="toc"> </div>
+    <p>In der Teilnehmerverwaltung sind alle Teilnehmer registriert, die in den
+      Zusammenkünften mitwirken. Jeder Teilnehmer erhält gewisse Attribute, die
+      für spezifische Funktionen und Operationen im TMOrganizer notwendig sind.</p>
+    <hr>
+    <h2>Die Teilnehmerliste<br>
+    </h2>
+    <p>In dieser Liste werden alle im aktuell geöffneten TMO-Projekt enthaltenen
+      Teilnehmer angezeigt. Sie bietet einen Überblick über die vorhandenen
+      Eigenschaften der einzelnen Teilnehmer. Über ein Kontextmenü, dass über
+      die rechte Maustaste erreichbar ist, lassen sich die Teilnehmer editieren
+      oder entfernen. Oberhalb der Liste befinden sich einige Buttons, über die
+      man Teilnehmer importieren, hinzufügen und suchen kann.</p>
+    <h3>Filter</h3>
+    <p>Über die Filterfunktionen lassen sich bestimmte Teilnehmer suchen und die
+      angezeigten Namen in der Liste einschränken. Der eingegebene Text wird
+      instantan gesucht. Für die Filterfunktionalität gelten dieselben Regeln
+      wie in der <a href="toolbar.html#searching">Suchfunktion der Toolbar</a>.
+      Deaktivierte Teilnehmer sind über den nebenstehenden Button aus- bzw.
+      einzublenden.</p>
+    <h3>Kontextmenü</h3>
+    <p>Das Kontextmenü bietet die Möglichkeit einen Schulungsplan der markierten
+      Teilnehmer zu erstellen und auszudrucken. Dies kann zum Abgleich der Daten
+      im Schulungsbuch des Teilnehmers hilfreich sein. Außerdem lässt sich eine
+      Liste mit sämtlichen Informationen der markierten Teilnehmer ausgeben. Die
+      weitere Funktionen erklären sich von selbst.</p>
+    <h3>Symbolik und Farben</h3>
+    <p>Die folgende Symbolik und die verwendeten Farben kommen in der
+      Teilnehmerliste zur Geltung. Sie geben dem Benutzer eine besserer
+      Übersicht und Transparenz.</p>
+    <h4>Symbole</h4>
+    <table>
+      <tbody>
+        <tr>
+          <td><img alt="" src="../images/user.png"></td>
+          <td> Teilnehmer, männlich</td>
+        </tr>
+        <tr>
+          <td><img alt="" src="../images/user-female.png"></td>
+          <td>Teilnehmer, weiblich</td>
+        </tr>
+        <tr>
+          <td><img alt="" src="../images/user-green.png"></td>
+          <td>Teilnehmer, unbestimmt</td>
+        </tr>
+        <tr>
+          <td><img alt="" src="../images/user_inactive.png"></td>
+          <td>Teilnehmer, deaktiviert</td>
+        </tr>
+      </tbody>
+    </table>
+    <p> </p>
+    <h4>Farben</h4>
+    <table>
+      <tbody>
+        <tr>
+          <td><font color="#999999">Grau</font> </td>
+          <td>Teilnehmer ist deaktiviert</td>
+        </tr>
+        <tr>
+          <td>Schwarz</td>
+          <td>Teilnehmer ist vollständig und erscheint in der Teilnehmerliste
+            der Hauptansicht</td>
+        </tr>
+      </tbody>
+    </table>
+    <h2>Lerneinheiten</h2>
+    <h2> </h2>
+    <p>Ist ein Teilnehmer markiert können dessen Lerneinheiten bearbeitet
+      werden. Wurde mehr als ein Teilnehmer markiert, ist die Modifikation der
+      Lerneinheiten gesperrt.</p>
+    <p>Über das Kontextmenü lassen sich Lerneinheiten für die automatische
+      Zuweisung sperren. Dies kann sich als praktisch erweisen, falls ein
+      Teilnehmer für gewisse Lerneinheiten noch nicht bereit ist. Freigegebene
+      und gesperrte Lerneinheiten sind durch ein entsprechendes Symbol
+      unterscheidbar.</p>
+    <p>Das Hinzufügen von Daten aus älteren Aufgaben ist ebenfalls möglich - und
+      nötig! Nur so kann die automatische Zuweisung auch diese Lerneinheiten mit
+      berücksichtigen. Über das Kontextmenü ist das Hinzufügen eines vergangenen
+      Datums zu einer Lerneinheit sehr einfach. Klicke einfach auf 'Unverlinktes
+      Datum hinzufügen'. 'Unverlinkt' bedeutet, dass das Datum keine interne
+      Verknüpfung zu einer Aufgabe innerhalb des aktuellen TMO-Projekts besitzt
+      - es wurde von extern importiert. Allerdings wird es nun zukünftig bei der
+      Zuweisung neuer Lerneinheiten mit beachtet.</p>
+    <p>Unverlinkte Daten können jederzeit editiert oder gelöscht werden.</p>
+    <h3>Farbgebung</h3>
+    Die Unterscheidung der Schriftfarbe bei den Daten der Lerneinheiten ist die
+    selbe wie in der <a href="mainview.html#symbolism">Hauptansicht</a>.<br>
+    <h2>Import<br>
+    </h2>
+    <p>Über den Import lassen sich die Adressdaten der Teilnehmer effizient
+      hinzufügen oder aktualisieren. Dabei können ein oder mehrere vCard-Dateien
+      (*.vcf) ausgewählt werden. Dieser Typ von Dateien wird oft für den
+      Austausch von Adressdaten gedacht.</p>
+    <p>Nach Bestätigung der Dateiauswahl erscheinen die darin enthaltenen
+      Adressdaten in einem Dialog zur Voransicht. Hier hat man die Möglichkeit
+      den Importmodus festzulegen, beispielsweise welche Teilnehmer
+      aktualisiert, welche Daten ignoriert oder ob Teilnehmer neu hinzugefügt
+      werden sollen. Ein Rechtsklick auf eine Spalte passt die Spaltenbreite an
+      den längsten Text der Spalte an. Klickt man auf den Knotenpunkt, werden
+      alle Spalten gleichzeitig angepasst und es wird zwischen Anpassung an die
+      Fenstergröße und Anpassung an jede einzelne Spalte hin und her geschaltet
+      - je nach dem wie oft man darauf klickt.</p>
+    <p>Mit der F5-Taste kann die Liste neu geladen werden. Dabei werden die
+      zuvor gewählten vCard-Dateien neu gelesen und alle bereits erfolgten
+      Änderungen überschrieben.</p>
+    <p>Über die entsprechenden Buttons lässt sich der Importmodus der markierten
+      Werte definieren. Dazu muss man die Zellen entweder einzeln, zeilen- oder
+      spaltenweise selektieren; auch Mehrfachselektion ist möglich. Die
+      ausgewählten Zellen erscheinen jetzt in der Farbe des gesetzten
+      Importmodus und werden beim Import entsprechend behandelt. Nach erfolgter
+      Kategorisierung der gewünschten Bereiche kann man den Import mit Ok
+      starten.</p>
+    <p>Die Bedeutung der einzelnen Importmodi wird nun im Folgenden noch etwas
+      detaillierter beschrieben.</p>
+    <h3>Zuweisen</h3>
+    <p>Wert neu zuweisen wenn leer. Bestehende, nicht leere Werte bleiben
+      unverändert.</p>
+    <h3>Ersetzen</h3>
+    <p>Ersetze den alten Wert durch den neuen - in jedem Fall.</p>
+    <h3>Kombinieren</h3>
+    <p>Kombiniere den alten Wert mit dem neuen.</p>
+    <h3>Ignorieren</h3>
+    <p>Ignoriere den Wert. Es wird weder zugewiesen, noch ersetzt, noch
+      kombiniert.</p>
+    <h3>Felder ergänzen oder modifizieren</h3>
+    <p>Die Felder der Liste können auch direkt bearbeitet werden. Man kann sie
+      verändern, ergänzen oder löschen. Dies erlaubt es z.B. Namen vor dem
+      Import anzupassen, oder weitere Werte manuell hinzuzufügen. Wurde eine
+      Zelle modifiziert ist dies durch eine blaue Schriftfarbe ersichtlich. </p>
+    <h3>Was passiert beim Import</h3>
+    <p>Beim Import wird zuerst der vollständige Name (Name und Vorname) geprüft.
+      Vollständige Namen, die mit dem Importmodus 'Ignorieren' versehen sind,
+      werden nicht importiert. Wird nur der Name oder nur der Vorname als
+      ignoriert markiert, werden alle mit dem verbliebenen Namensteil
+      übereinstimmenden Werte entsprechend ihres gesetzten Modus behandelt. In
+      den Spalten 'Name' und 'Vorname' erfolgt zudem auch eine Auswertung von
+      'Wildcards' (<span style="color: red;">*</span> und <span style="color: red;">?</span>).
+      Sie können verwendet werden um bestimmte Namen übergreifend anzupassen.</p>
+    <p>Nach der Prüfung werden alle Werte entsprechend ihres Importmodus
+      importiert und die Teilnehmerliste aktualisiert. Für Teilnehmer, die noch
+      nicht in der Teilnehmerverwaltung existieren wird nochmals explizit
+      nachgefragt, ob diese neu hinzugefügt werden sollen.</p>
+    <h2>Editieren von Teilnehmern<br>
+    </h2>
+    <p>Ein entsprechender Dialog ist über das Kontextmenü der Teilnehmerliste
+      erreichbar. Es ist auch möglich mehrere Teilnehmer gleichzeitig zu
+      editieren. Ungleiche Einträge werden durch '...' und eine unterschiedliche
+      Hintergrundfarbe ersichtlich.</p>
+    <p>Es folgen noch einige Erklärungen.</p>
+    <h3>Teilnehmer</h3>
+    <p>Name und Geschlecht sind zwingend anzugeben. Ansonsten kann keine
+      Zuordnung der Aufgaben erfolgen, was logisch ist. Die restlichen Angaben
+      sind optional.</p>
+    <h4>Telefonnummer und E-Mail</h4>
+    <p>In diesen Feldern lassen sich auch mehr als ein Wert eingeben, z.B. zwei
+      E-Mail-Adressen. Multiple Werte sind durch ein Komma voneinander zu
+      trennen. Im Falle der E-Mail-Adressen wird eine <a href="configuration.html#signal_notify">Nachricht</a>
+      dann immer an alle eingetragenen Adressen versandt.</p>
+    <h4>Abkürzung des Vornamens</h4>
+    In diesem Feld kann man die Abkürzung des Vornamens eintragen. Wird eine
+    Abkürzung vergeben, die zu einer Namenskollision mit einem anderen
+    Teilnehmer führt (Nachname+Abkürzung), so wechselt die Schriftfarbe als
+    Hinweis von Schwarz auf Rot. <br>
+    <p>Der Abkürzung läßt sich auch automatisch generieren (einzeln über den
+      nebenstehenden Button oder mehrere auf einmal über das Kontextmenü der
+      Teilnehmerverwaltung). Bei der automatischen Generierung wird die kürzest
+      mögliche Abkürzung gewählt und es wird ausgeschlossen, dass eine Abkürzung
+      doppelt oder mehrfach vorkommt. Natürlich kann sie nachträglich noch
+      manuell angepasst werden.</p>
+    <p>Abkürzungen sind beim Drucken hilfreich, falls man Platz sparen möchte.
+      Nach der Vergabe von Abkürzungen werden sie in den <a href="printing.html#standard_templates">Standarddruckvorlagen</a>
+      automatisch verwendet.</p>
+    <h4>Kommentar</h4>
+    <p>Zusätzliche Bemerkungen zum Teilnehmer.</p>
+    <h3>Gruppen</h3>
+    <p>Über Gruppen lassen sich die Teilnehmer kategorisieren; dies ist dann
+      später beim Zuweisen der Aufgaben sehr hilfreich. In der Teilnehmerliste
+      der <a href="mainview.html">Hauptansicht</a> hat man dann die Möglichkeit
+      nach diesen Gruppen zu filtern.</p>
+    <p>Die wichtigsten Gruppen existieren bereits als Standard. Es können aber
+      auch weitere manuell hinzugefügt werden. Öffne den <a href="menubar.html#attributes">Eigenschaftendialog</a>
+      unter dem Reiter 'Kategorien'. Du kannst die Gruppen dort auch ändern oder
+      löschen.</p>
+    <p>Für jeden Teilnehmer kann separat selektiert werden zu welcher Gruppe er
+      gehört. Ein Teilnehmer kann zu beliebig vielen Gruppen gehören. Es ist
+      aber zu beachten, dass die Zugehörigkeit zu verschiedenen Gruppen nicht
+      widersprüchlich sein sollte. Beispiel: Wenn ein Teilnehmer zur Gruppe
+      Bruder UND Schwester gehört, hat man wahrscheinlich etwas falsch gemacht
+      :-)</p>
+    <p><span style="text-decoration: underline;">Wichtig ist:</span> Die Anzahl
+      der verschiedenen Gruppen und die Zuordnung der Teilnehmer zu den Gruppen
+      soll die spätere Zuweisung der Aufgaben erleichtern und nicht
+      verkomplizieren! Zu viele Gruppen sind ebenso sinnlos wie widersprüchliche
+      Zuordnungen.</p>
+    <h3>Zuweisung<br>
+    </h3>
+    <h4>Teilnehmermodus</h4>
+    <p>Hier läßt sich regeln ob eine Teilnehmer aktiv gesetzt ist und welche
+      Zuweisungspriorität er hat. Ist ein Teilnehmer deaktiviert erscheint er
+      nicht zur Zuteilung in der Teilnehmerliste der <a href="mainview.html">Hauptansicht</a>.</p>
+    <p>Die Zuweisungspriorität beeinflusst die Zuteilungsreihenfolge in der
+      Teilnehmerliste der <a href="mainview.html">Hauptansicht</a>,
+      insbesondere innerhalb der Spalte 'Distanz'. Die Priorität kann innerhalb
+      eines Bereichs von -300% bis +300% angegeben werden. Wurde die Priorität
+      z.B. auf +100% eingestellt, so ist der Zuteilungszyklus ungefähr doppelt
+      so schnell als normal.</p>
+    <h4>Lerneinheitmodus</h4>
+    <p>Dabei gibt es drei unterschiedliche Kategorien. Sie steuern die
+      automatische Zuweisung von Lerneinheiten.<br>
+    </p>
+    <table>
+      <tbody>
+        <tr>
+          <td><span style="color: #006600;">Keine</span> </td>
+          <td> Es wird keine Lerneinheit zugewiesen</td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">Aufsteigend</span> </td>
+          <td> Lerneinheiten werden aufsteigend zugewiesen</td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">Zufällig</span> </td>
+          <td> Lerneinheiten werden zufällig zugewiesen</td>
+        </tr>
+      </tbody>
+    </table>
+    <h4>Zuweisungshinweis </h4>
+    <p>Existiert ein Zuweisungs-Hinweis wird dieser beim Zuweisen dieses
+      Teilnehmers angezeigt. Er könnte z.B. irgendeine wichtige Information
+      enthalten, die bei der Zuweisung des Teilnehmers beachtet werden muss.
+      Siehe auch die Erklärungen zum <a href="mainview.html#alloc_process">Zuweisungsprozess</a>.
+    </p>
+    <footer>
+      <table>
+        <tbody>
+          <tr>
+            <td>TMOrganizer - Hilfe </td>
+            <td>Copyright © 2016-2017 Harald Hanöfner - All rights reserved </td>
+          </tr>
+        </tbody>
+      </table>
+    </footer>
+  </body>
+</html>

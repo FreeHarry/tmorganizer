@@ -1,0 +1,676 @@
+# -*- coding: utf-8 -*-
+"""
+===============================================================================
+Name:        optdlg.py
+Author:      Hanöfner Harald
+Created:     05.01.2010
+Modified:    08.12.2016
+Copyright:   (C) 2017 by Hanöfner
+Licence:     GNU General Public License
+Version:     1.0.0
+OS:          Windows
+===============================================================================
+
+Usage:
+Shows an options dialog.
+
+"""
+
+import wx
+import wx.lib.intctrl as intctrl
+import os
+import sys
+
+import hhScrollMsgDlg
+import hhPwdDialog
+
+import tmoglob
+import tmoimg
+import mailing
+import mailformatdlg
+
+_lastpage = [0]
+
+#=============================================================================#
+
+class OptionDlg(wx.Dialog):
+    def __init__(self, parent, title, style=wx.DEFAULT_DIALOG_STYLE):
+        super().__init__(parent, -1, title, style=style)
+        self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
+
+        self.parent = parent
+
+        # widgets
+        self.nb = wx.Notebook(self, -1)
+
+        self.win1 = General(self.nb)
+        self.nb.AddPage(self.win1, _("General"))
+
+        self.win2 = Display(self.nb)
+        self.nb.AddPage(self.win2, _("Display"))
+
+        self.win3 = Printing(self.nb)
+        self.nb.AddPage(self.win3, _("Printing"))
+
+        self.win4 = Warnings(self.nb)
+        self.nb.AddPage(self.win4, _("Warnings"))
+
+        self.win5 = Email(self.nb)
+        self.nb.AddPage(self.win5, _("Email"))
+
+        self.win6 = Backup(self.nb)
+        self.nb.AddPage(self.win6, _("Backup"))
+
+        self.b1 = wx.Button(self, wx.ID_OK, _("Ok"))
+        self.Bind(wx.EVT_BUTTON, self.OnOk, self.b1)
+        self.b2 = wx.Button(self, wx.ID_CANCEL, _("Cancel"))
+        self.Bind(wx.EVT_BUTTON, self.OnClose, self.b2)
+
+        self.Bind(wx.EVT_CLOSE, self.OnClose)
+
+        # sizer
+        self.Box2000 = wx.BoxSizer(wx.HORIZONTAL)
+        self.Box2000.Add(self.b1, 0, wx.EXPAND|wx.ALL, 5)
+        self.Box2000.Add(self.b2, 0, wx.EXPAND|wx.ALL, 5)
+
+        self.BoxAll = wx.BoxSizer(wx.VERTICAL)
+        self.BoxAll.Add(self.nb, 0, wx.EXPAND|wx.ALL, 2)
+        self.BoxAll.Add(self.Box2000, 0, wx.ALIGN_RIGHT|wx.ALL, 2)
+
+        self.nb.SetSelection(_lastpage[0])
+        self.SetAutoLayout(True)
+        self.SetSizer(self.BoxAll)
+        self.Layout()
+
+        self.Fit()
+        self.CenterOnParent()
+
+    def OnOk(self, event):
+        self.win1.ResetVars()
+        self.win2.ResetVars()
+        self.win3.ResetVars()
+        self.win4.ResetVars()
+        self.win5.ResetVars()
+        self.win6.ResetVars()
+        self.OnClose(event)
+
+    def OnClose(self, event):
+        _lastpage[0] = self.nb.GetSelection()
+        if self.parent:
+            self.EndModal(event.GetId())
+        else:
+            self.Destroy()
+
+#=============================================================================#
+
+class General(wx.Panel):
+    def __init__(self, parent):
+        super().__init__(parent, -1)
+
+        # widgets
+        stbox1 = wx.StaticBox(self)
+
+        self.cb1 = wx.CheckBox(self, -1,
+            _("Check automatically for updates"))
+        self.cb1.SetValue(tmoglob.opt["auto_upd_check"])
+
+        self.cb2 = wx.CheckBox(self, -1,
+            _("Open last project at application start"))
+        self.cb2.SetValue(tmoglob.opt["lastfile"][0])
+
+        self.cb3 = wx.CheckBox(self, -1,
+            _("Go to current week at opening a project"))
+        self.cb3.SetValue(tmoglob.opt["go2curweek_at_open"])
+
+        self.cb4 = wx.CheckBox(self, -1,
+            _("Enable advanced scrolling"))
+        self.cb4.SetValue(tmoglob.opt["advancedScrolling"])
+
+        stbox2 = wx.StaticBox(self, -1, _("Localization/Language"))
+
+        self.st1 = wx.StaticText(self, -1, _("User interface:"))
+        self.cbox1 = wx.ComboBox(self, -1, "", size=(-1, -1),
+            choices=tmoglob.get_installed_lang_names(),
+            style=wx.CB_READONLY|wx.CB_SORT)
+        self.cbox1.SetStringSelection(tmoglob.get_cur_lang_name())
+
+        self.st2 = wx.StaticText(self, -1, _("Print templates:"))
+        self.cbox2 = wx.ComboBox(self, -1, "", size=(-1, -1),
+            choices=tmoglob.get_install_lang_pt_names(),
+            style=wx.CB_READONLY|wx.CB_SORT)
+        self.cbox2.SetStringSelection(tmoglob.get_cur_lang_pt_name())
+
+        # sizer
+        self.Box20 = wx.GridBagSizer(2, 2)
+        self.Box20.Add(self.st1, (0, 0),
+            flag=wx.ALIGN_CENTER_VERTICAL|wx.RIGHT, border=3)
+        self.Box20.Add(self.cbox1, (0, 1), flag=wx.EXPAND)
+        self.Box20.Add(self.st2, (1, 0),
+            flag=wx.ALIGN_CENTER_VERTICAL|wx.RIGHT, border=3)
+        self.Box20.Add(self.cbox2, (1, 1), flag=wx.EXPAND)
+
+        self.Box20.AddGrowableCol(1, 0)
+
+        self.Box30 = wx.StaticBoxSizer(stbox2, wx.HORIZONTAL)
+        self.Box30.Add(self.Box20, 1, wx.EXPAND|wx.ALL, 0)
+
+        self.Box50 = wx.BoxSizer(wx.VERTICAL)
+        self.Box50.Add(self.cb1, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
+        self.Box50.Add(self.cb2, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
+        self.Box50.Add(self.cb3, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
+        self.Box50.Add(self.cb4, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
+        self.Box50.Add(wx.Size(-1, -1), 1, wx.EXPAND|wx.ALL, 2)
+        self.Box50.Add(wx.StaticLine(stbox1), 0, wx.EXPAND|wx.ALL, 5)
+        self.Box50.Add(self.Box30, 0, wx.EXPAND|wx.ALL, 2)
+
+        self.BoxAll = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
+        self.BoxAll.Add(self.Box50, 1, wx.EXPAND|wx.ALL, 5)
+
+        self.SetSizer(self.BoxAll)
+
+    def ResetLanguage(self):
+        names = []
+        for cbox, langs in ((self.cbox1, tmoglob.langs),
+             (self.cbox2, tmoglob.langs_pt)):
+            names.append(langs[cbox.GetSelection()])
+        tmoglob.set_lang(*names)
+
+    def ResetVars(self):
+        self.ResetLanguage()
+        tmoglob.opt["auto_upd_check"] = self.cb1.GetValue()
+        tmoglob.opt["lastfile"][0] = self.cb2.GetValue()
+        tmoglob.opt["go2curweek_at_open"] = self.cb3.GetValue()
+        tmoglob.opt["advancedScrolling"] = self.cb4.GetValue()
+
+
+class Display(wx.Panel):
+    def __init__(self, parent):
+        super().__init__(parent, -1)
+
+        # widgets
+        stbox1 = wx.StaticBox(self)
+
+        self.cb1 = wx.CheckBox(self, -1,
+            _("Hide the title of meeting nodes"))
+        self.cb1.SetValue(tmoglob.opt["hide_meeting_title"])
+
+        self.cb2 = wx.CheckBox(self, -1,
+            _("Show the exact time of assignments in the title of all nodes"))
+        self.cb2.SetValue(tmoglob.opt["show_exact_time"])
+
+        self.cb3 = wx.CheckBox(self, -1,
+            _("Show details at student or assignment drag and drop"))
+        self.cb3.SetValue(tmoglob.opt["details_at_dnd"])
+
+        self.cb4 = wx.CheckBox(self, -1,
+            _("Ask while swapping assignments per drag and drop"))
+        self.cb4.SetValue(tmoglob.opt["ask_before_swap"])
+
+        self.cb5 = wx.CheckBox(self, -1,
+            _("Show always a selection menu after drag and drop swapping"))
+        self.cb5.SetValue(tmoglob.opt["menu_at_dnd"])
+
+        self.cb6 = wx.CheckBox(self, -1,
+            _("Fold blocked meetings"))
+        self.cb6.SetValue(tmoglob.opt["fold_blocked_meetings"])
+
+        self.cb7 = wx.CheckBox(self, -1,
+            _("Fold expired meetings, after"))
+        self.cb7.SetValue(tmoglob.opt["fold_expired_meetings"][0])
+        self.Bind(wx.EVT_CHECKBOX, self.OnCheckBox5, self.cb7)
+
+        self.sc1 = wx.SpinCtrl(self, -1,
+            str(tmoglob.opt["fold_expired_meetings"][1]), size=(50, -1))
+        self.sc1.SetRange(0, 999)
+        self.sc1.Enable(tmoglob.opt["fold_expired_meetings"][0])
+        self.st1 = wx.StaticText(self, -1, _("days"))
+
+        self.st2 = wx.StaticText(self, -1, _("Scope extension:"))
+        self.sc2 = wx.SpinCtrl(self, -1,
+            str(tmoglob.opt["scope_extension"]), size=(70, -1))
+        self.sc2.SetRange(0, 99999)
+        self.st3 = wx.StaticText(self, -1,
+            _("days, before and after the activated year"))
+
+        # sizer
+        self.Box10 = wx.BoxSizer(wx.HORIZONTAL)
+        self.Box10.Add(self.cb7, 0, wx.ALIGN_CENTER_VERTICAL|wx.RIGHT, 0)
+        self.Box10.Add(self.sc1, 0, wx.EXPAND|wx.RIGHT, 3)
+        self.Box10.Add(self.st1, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 0)
+
+        self.Box20 = wx.BoxSizer(wx.HORIZONTAL)
+        self.Box20.Add(self.st2, 0, wx.ALIGN_CENTER_VERTICAL|wx.RIGHT, 3)
+        self.Box20.Add(self.sc2, 0, wx.EXPAND|wx.RIGHT, 3)
+        self.Box20.Add(self.st3, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 0)
+
+        self.Box50 = wx.BoxSizer(wx.VERTICAL)
+        self.Box50.Add(self.cb1, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
+        self.Box50.Add(self.cb2, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
+        self.Box50.Add(self.cb3, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
+        self.Box50.Add(self.cb4, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
+        self.Box50.Add(self.cb5, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
+        self.Box50.Add(wx.StaticLine(stbox1), 0, wx.EXPAND|wx.ALL, 5)
+        self.Box50.Add(self.cb6, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
+        self.Box50.Add(self.Box10, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
+        self.Box50.Add(wx.Size(-1, -1), 1, wx.EXPAND|wx.ALL, 2)
+        self.Box50.Add(wx.StaticLine(stbox1), 0, wx.EXPAND|wx.ALL, 5)
+        self.Box50.Add(self.Box20, 0, wx.EXPAND|wx.ALL, 2)
+
+        self.BoxAll = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
+        self.BoxAll.Add(self.Box50, 1, wx.EXPAND|wx.ALL, 5)
+
+        self.SetSizer(self.BoxAll)
+
+    def OnCheckBox5(self, event):
+        state = self.cb7.GetValue()
+        self.sc1.Enable(state)
+        event.Skip()
+
+    def ResetVars(self):
+        tmoglob.opt["hide_meeting_title"] = self.cb1.GetValue()
+        tmoglob.opt["show_exact_time"] = self.cb2.GetValue()
+        tmoglob.opt["details_at_dnd"] = self.cb3.GetValue()
+        tmoglob.opt["ask_before_swap"] = self.cb4.GetValue()
+        tmoglob.opt["menu_at_dnd"] = self.cb5.GetValue()
+        tmoglob.opt["fold_blocked_meetings"] = self.cb6.GetValue()
+        tmoglob.opt["fold_expired_meetings"][0] = self.cb7.GetValue()
+        tmoglob.opt["fold_expired_meetings"][1] = int(self.sc1.GetValue())
+        tmoglob.opt["scope_extension"] = int(self.sc2.GetValue())
+
+
+class Printing(wx.Panel):
+    def __init__(self, parent):
+        super().__init__(parent, -1)
+
+        # widgets
+        stbox1 = wx.StaticBox(self)
+
+        self.st0 = wx.StaticText(self, -1, _("User templates:"))
+        self.tc1 = wx.TextCtrl(self, -1, tmoglob.opt["print_usertemp_dir"],
+            style=wx.TE_RICH2)
+
+        self.st1 = wx.StaticText(self, -1, _("Converter command:"))
+        self.tc2 = wx.TextCtrl(self, -1, tmoglob.opt["converter_cmd"],
+            style=wx.TE_RICH2)
+
+        self.cb1 = wx.CheckBox(self, -1,
+            _("Ignore foreground and background colors"))
+        self.cb1.SetValue(tmoglob.opt["ign_bg_fg_colors"])
+
+        self.cb2 = wx.CheckBox(self, -1, _("Save pdf output to specific path"))
+        self.cb2.SetValue(tmoglob.opt["save_pdf2path"])
+
+        self.cb3 = wx.CheckBox(self, -1, _("Show status while printing"))
+        self.cb3.SetValue(tmoglob.opt["show_print_status"])
+        self.Bind(wx.EVT_CHECKBOX, self.OnCheckBox3, self.cb3)
+
+        self.cb4 = wx.CheckBox(self, -1,
+            _("Close automatically, if the window loose the focus"))
+        self.cb4.SetValue(tmoglob.opt["auto_close_print_status"])
+        self.cb4.Enable(tmoglob.opt["show_print_status"])
+
+        # sizer
+        self.Box20 = wx.GridBagSizer(2, 2)
+        self.Box20.Add(self.st0, (0, 0),
+            flag=wx.ALIGN_CENTER_VERTICAL|wx.RIGHT, border=2)
+        self.Box20.Add(self.tc1, (0, 1), flag=wx.EXPAND)
+        self.Box20.Add(self.st1, (1, 0),
+            flag=wx.ALIGN_CENTER_VERTICAL|wx.RIGHT, border=2)
+        self.Box20.Add(self.tc2, (1, 1), flag=wx.EXPAND)
+
+        self.Box20.AddGrowableCol(1, 0)
+
+        self.Box50 = wx.BoxSizer(wx.VERTICAL)
+        self.Box50.Add(self.Box20, 0, wx.EXPAND|wx.ALL, 2)
+        self.Box50.Add(wx.StaticLine(stbox1), 0, wx.EXPAND|wx.ALL, border=10)
+        self.Box50.Add(self.cb1, 0, wx.EXPAND|wx.ALL, 2)
+        self.Box50.Add(self.cb2, 0, wx.EXPAND|wx.ALL, 2)
+        self.Box50.Add(self.cb3, 0, wx.EXPAND|wx.ALL, 2)
+        b = wx.BoxSizer(wx.VERTICAL)
+        b.Add(self.cb4, 0, wx.EXPAND|wx.LEFT, 18)
+        self.Box50.Add(b, 0, wx.EXPAND|wx.ALL, 2)
+
+        self.BoxAll = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
+        self.BoxAll.Add(self.Box50, 1, wx.EXPAND|wx.ALL, 5)
+
+        self.SetSizer(self.BoxAll)
+
+    def OnCheckBox3(self, event):
+        state = self.cb3.GetValue()
+        self.cb4.Enable(state)
+        event.Skip()
+
+    def ResetVars(self):
+        tmoglob.opt["print_usertemp_dir"] = self.tc1.GetValue()
+        tmoglob.opt["converter_cmd"] = self.tc2.GetValue()
+        tmoglob.opt["ign_bg_fg_colors"] = self.cb1.GetValue()
+        tmoglob.opt["save_pdf2path"] = self.cb2.GetValue()
+        tmoglob.opt["show_print_status"] = self.cb3.GetValue()
+        tmoglob.opt["auto_close_print_status"] = self.cb4.GetValue()
+
+
+class Warnings(wx.Panel):
+    def __init__(self, parent):
+        super().__init__(parent, -1)
+
+        # widgets
+        stbox1 = wx.StaticBox(self)
+
+        self.st0 = wx.StaticText(self, -1,
+            _("Warnings when allocating:"))
+
+        self.cb1 = wx.CheckBox(self, -1,
+            _("Name exist as student within the warning period"))
+        self.cb1.SetValue(tmoglob.opt["check_stud_in_warn_period"])
+
+        self.cb2 = wx.CheckBox(self, -1,
+            _(r"Name exist as assistant within the warning period"))
+        self.cb2.SetValue(tmoglob.opt["check_asst_in_warn_period"])
+
+        self.cb3 = wx.CheckBox(self, -1,
+            _("Family name exist as student at same day"))
+        self.cb3.SetValue(tmoglob.opt["check_family2stud_at_day"])
+
+        self.cb4 = wx.CheckBox(self, -1,
+            _("Family name exist as assistant at same day"))
+        self.cb4.SetValue(tmoglob.opt["check_family2asst_at_day"])
+
+        self.cb5 = wx.CheckBox(self, -1,
+            _(r"Allocation note for student"))
+        self.cb5.SetValue(tmoglob.opt["check_student_amsg"])
+
+        self.cb6 = wx.CheckBox(self, -1,
+            _(r"Allocation note for assistant"))
+        self.cb6.SetValue(tmoglob.opt["check_assistant_amsg"])
+
+        self.cb7 = wx.CheckBox(self, -1,
+            _(r"Student absences"))
+        self.cb7.SetValue(tmoglob.opt["check_absences"])
+
+        self.cb8 = wx.CheckBox(self, -1,
+            _(r"Ignore warnings for already allocated names"))
+        self.cb8.SetValue(tmoglob.opt["ign_already_assigned"])
+
+        self.cb9 = wx.CheckBox(self, -1,
+            _(r"Ignore allocation notes at new-allocating"))
+        self.cb9.SetValue(tmoglob.opt["ign_amsg_at_new_assign"])
+
+        self.cb10 = wx.CheckBox(self, -1,
+            _(r"Show warnings also at Assignment-Edit-Dialog"))
+        self.cb10.SetValue(tmoglob.opt["warn_at_node_dlg"])
+
+        self.st1 = wx.StaticText(self, -1, _("Warning period:"))
+        self.sc1 = wx.SpinCtrl(self, -1,
+            str(tmoglob.opt["warn_period"]), size=(60, -1))
+        self.sc1.SetRange(0, 1000)
+        self.st2 = wx.StaticText(self, -1,
+            _("days, before and after allocation"))
+
+        # sizer
+        self.Box5 = wx.BoxSizer(wx.VERTICAL)
+        self.Box5.Add(self.st0, 0, wx.LEFT|wx.LEFT|wx.TOP, 2)
+        self.Box5.Add(wx.StaticLine(stbox1,
+            size=(self.st0.GetSize().width, -1)), 0, wx.LEFT|wx.ALL, 2)
+
+        self.Box10 = wx.BoxSizer(wx.HORIZONTAL)
+        self.Box10.Add(self.st1, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 0)
+        self.Box10.Add(self.sc1, 0, wx.EXPAND|wx.LEFT, 5)
+        self.Box10.Add(self.st2, 0, wx.ALIGN_CENTER_VERTICAL|wx.LEFT, 5)
+
+        self.Box50 = wx.BoxSizer(wx.VERTICAL)
+        self.Box50.Add(self.Box5, 0, wx.EXPAND|wx.BOTTOM, 5)
+        self.Box50.Add(self.cb1, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
+        self.Box50.Add(self.cb2, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
+        self.Box50.Add(self.cb3, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
+        self.Box50.Add(self.cb4, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
+        self.Box50.Add(self.cb5, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
+        self.Box50.Add(self.cb6, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
+        self.Box50.Add(self.cb7, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
+        self.Box50.Add(wx.StaticLine(stbox1), 0, wx.EXPAND|wx.ALL, 5)
+        self.Box50.Add(self.cb8, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
+        self.Box50.Add(self.cb9, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
+        self.Box50.Add(self.cb10, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
+        self.Box50.Add(wx.Size(-1, -1), 1, wx.EXPAND|wx.ALL, 2)
+        self.Box50.Add(wx.StaticLine(stbox1), 0, wx.EXPAND|wx.ALL, 5)
+        self.Box50.Add(self.Box10, 0, wx.ALIGN_CENTER_VERTICAL|wx.ALL, 2)
+
+        self.BoxAll = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
+        self.BoxAll.Add(self.Box50, 1, wx.EXPAND|wx.ALL, 5)
+
+        self.SetSizer(self.BoxAll)
+
+    def ResetVars(self):
+        tmoglob.opt["check_stud_in_warn_period"] = self.cb1.GetValue()
+        tmoglob.opt["check_asst_in_warn_period"] = self.cb2.GetValue()
+        tmoglob.opt["check_family2stud_at_day"] = self.cb3.GetValue()
+        tmoglob.opt["check_family2asst_at_day"] = self.cb4.GetValue()
+        tmoglob.opt["check_student_amsg"] = self.cb5.GetValue()
+        tmoglob.opt["check_assistant_amsg"] = self.cb6.GetValue()
+        tmoglob.opt["check_absences"] = self.cb7.GetValue()
+        tmoglob.opt["ign_already_assigned"] = self.cb8.GetValue()
+        tmoglob.opt["ign_amsg_at_new_assign"] = self.cb9.GetValue()
+        tmoglob.opt["warn_at_node_dlg"] = self.cb10.GetValue()
+        tmoglob.opt["warn_period"] = int(self.sc1.GetValue())
+
+
+class Email(wx.Panel):
+    def __init__(self, parent):
+        super().__init__(parent, -1)
+
+        # widgets
+        stbox1 = wx.StaticBox(self)
+
+        stbox2 = wx.StaticBox(self, -1, _("My e-mail account"))
+
+        self.st1 = wx.StaticText(self, -1, _("Your name:"))
+        self.tc1 = wx.TextCtrl(self, -1, tmoglob.opt["email_username"],
+            size=(300, -1), style=wx.TE_RICH2)
+
+        self.st2 = wx.StaticText(self, -1, _("E-Mail address:"))
+        self.tc2 = wx.TextCtrl(self, -1, tmoglob.opt["email_address"],
+            size=(-1, -1), style=wx.TE_RICH2)
+
+        self.st3 = wx.StaticText(self, -1, _("SMTP-server:"))
+        self.tc3 = wx.TextCtrl(self, -1, tmoglob.opt["smtp_host"],
+            size=(-1, -1), style=wx.TE_RICH2)
+        self.tc3.SetToolTip(_("The Outgoing SMTP-server"))
+
+        self.st4 = wx.StaticText(self, -1, _("Port:"))
+        self.tc4 = intctrl.IntCtrl(self, -1, tmoglob.opt["smtp_port"],
+            size=(30, -1), style=wx.TE_RICH2|wx.TE_CENTRE)
+        self.tc4.SetMin(0)
+        self.tc4.SetMax(999)
+        self.tc4.SetLimited(True)
+
+        pwdfile = tmoglob.PwdFile(tmoglob.opt["email_pwd_file"])
+        self.st5 = wx.StaticText(self, -1, _("Password:"))
+        self.tc5 = wx.TextCtrl(self, -1, pwdfile.get_pwd(),
+            style=wx.TE_PASSWORD|wx.TE_READONLY)
+        self.tc5.SetToolTip(_("The password (stored encrypted in the "
+            "local user directory)"))
+
+        bmp = tmoimg.bmp(r"lock")
+        self.but_pwd = wx.Button(self, -1, style=wx.BU_EXACTFIT)
+        self.but_pwd.SetToolTip(_("Edit password"))
+        self.but_pwd.SetBitmap(bmp)
+        self.Bind(wx.EVT_BUTTON, self.EditPassword, self.but_pwd)
+
+        self.st6 = wx.StaticText(self, -1,
+            _("Check period for pending notifications:"))
+        self.st7 = wx.StaticText(self, -1, _("Maximal"))
+        self.sc1 = wx.SpinCtrl(self, -1,
+            str(tmoglob.opt["email_period"]), size=(50, -1))
+        self.sc1.SetRange(1, 365)
+        self.st8 = wx.StaticText(self, -1, _("days, before assignment"))
+
+        self.cb1 = wx.CheckBox(self, -1,
+            _("Signalize pending notifications in the toolbar"))
+        self.cb1.SetValue(tmoglob.opt["email_signalize"])
+
+        self.cb2 = wx.CheckBox(self, -1,
+            _("Attach an iCalendar (*.ics) information"))
+        self.cb2.SetValue(tmoglob.opt["email_attach_ics"])
+
+        self.b1 = wx.Button(self, -1, _("Set message"))
+        self.Bind(wx.EVT_BUTTON, self.SetEmailFormat, self.b1)
+
+        self.b2 = wx.Button(self, -1, _("Show report"))
+        self.Bind(wx.EVT_BUTTON, self.OpenLogfile, self.b2)
+
+        # sizer
+        self.Box10 = wx.BoxSizer(wx.HORIZONTAL)
+        self.Box10.Add(self.tc3, 1, wx.EXPAND|wx.RIGHT, 7)
+        self.Box10.Add(self.st4, 0, wx.ALIGN_CENTER_VERTICAL|wx.RIGHT, 2)
+        self.Box10.Add(self.tc4, 0, wx.EXPAND|wx.RIGHT, 0)
+
+        self.Box15 = wx.BoxSizer(wx.HORIZONTAL)
+        self.Box15.Add(self.st7, 0, wx.ALIGN_CENTER_VERTICAL|wx.LEFT, 20)
+        self.Box15.Add(self.sc1, 0, wx.EXPAND|wx.LEFT, 5)
+        self.Box15.Add(self.st8, 0, wx.ALIGN_CENTER_VERTICAL|wx.LEFT, 5)
+
+        self.Box16 = wx.BoxSizer(wx.HORIZONTAL)
+        self.Box16.Add(self.tc5, 1, wx.EXPAND|wx.LEFT, 0)
+        self.Box16.Add(self.but_pwd, 0, wx.ALIGN_CENTER_VERTICAL|wx.LEFT, 2)
+
+        self.Box17 = wx.BoxSizer(wx.HORIZONTAL)
+        self.Box17.Add(self.b1, 0, wx.EXPAND|wx.ALL, 0)
+        self.Box17.Add(self.b2, 0, wx.EXPAND|wx.LEFT, 10)
+
+        self.Box20 = wx.GridBagSizer(2, 2)
+        self.Box20.Add(self.st1, (0, 0),
+            flag=wx.ALIGN_CENTER_VERTICAL|wx.RIGHT, border=3)
+        self.Box20.Add(self.tc1, (0, 1), flag=wx.EXPAND)
+        self.Box20.Add(self.st2, (1, 0),
+            flag=wx.ALIGN_CENTER_VERTICAL|wx.RIGHT, border=3)
+        self.Box20.Add(self.tc2, (1, 1), flag=wx.EXPAND)
+        self.Box20.Add(self.st3, (2, 0),
+            flag=wx.ALIGN_CENTER_VERTICAL|wx.RIGHT, border=3)
+        self.Box20.Add(self.Box10, (2, 1), flag=wx.EXPAND)
+        self.Box20.Add(self.st5, (3, 0),
+            flag=wx.ALIGN_CENTER_VERTICAL|wx.RIGHT, border=3)
+        self.Box20.Add(self.Box16, (3, 1), flag=wx.EXPAND)
+
+        self.Box20.AddGrowableCol(1, 0)
+
+        self.Box30 = wx.StaticBoxSizer(stbox2, wx.VERTICAL)
+        self.Box30.Add(self.Box20, 0, wx.EXPAND|wx.ALL, 0)
+
+        self.Box50 = wx.BoxSizer(wx.VERTICAL)
+        self.Box50.Add(self.Box30, 0, wx.EXPAND|wx.ALL, 2)
+        self.Box50.Add(wx.StaticLine(stbox1), 0, wx.EXPAND|wx.ALL, 10)
+        self.Box50.Add(self.st6, 0, wx.EXPAND|wx.ALL, 2)
+        self.Box50.Add(self.Box15, 0, wx.EXPAND|wx.ALL, 2)
+        self.Box50.Add(self.cb1, 0, wx.EXPAND|wx.ALL, 2)
+        self.Box50.Add(self.cb2, 0, wx.EXPAND|wx.ALL, 2)
+        self.Box50.Add(wx.StaticLine(stbox1), 0, wx.EXPAND|wx.ALL, 10)
+        self.Box50.Add(self.Box17, 0, wx.ALIGN_LEFT|wx.ALL, 2)
+
+        self.BoxAll = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
+        self.BoxAll.Add(self.Box50, 1, wx.EXPAND|wx.ALL, 5)
+
+        self.SetSizer(self.BoxAll)
+
+    def EditPassword(self, event):
+        pwd = self.tc5.GetValue()
+        dlg = hhPwdDialog.PwdDialog(self, _("Edit password"), pwd,
+            _("Set e-mail password here:"))
+        dlg.ShowCancelButton()
+        dlg.CenterOnParent()
+        if dlg.ShowModal() == wx.ID_OK:
+            self.tc5.SetValue(dlg.GetPassword())
+
+    def SetEmailFormat(self, event):
+        dlg = mailformatdlg.MailFormatDialog(self,
+            _("Set e-mail notification format"),
+            tmoglob.get_notify_subject2lang(),
+            tmoglob.get_notify_msg2lang(False),
+            tmoglob.get_notify_msg2lang(True),
+            tmoglob.opt["email_notify_is_html"])
+        if dlg.ShowModal() != wx.ID_OK:
+            return
+
+        tmoglob.set_notify_subject2lang(dlg.GetSubject())
+        tmoglob.set_notify_msg2lang(dlg.GetTextMessage(), False)
+        tmoglob.set_notify_msg2lang(dlg.GetHtmlMessage(), True)
+        tmoglob.opt["email_notify_is_html"] = dlg.IsMessageHtml()
+
+    def OpenLogfile(self, event):
+        logmsg = ""
+        if os.path.exists(tmoglob.email_logfile):
+            try:
+                with open(tmoglob.email_logfile, "r", encoding="utf-8") as f:
+                    logmsg = f.read()
+            except OSError:
+                pass
+
+        dlg = hhScrollMsgDlg.ScrolledMessageDialog(self,
+            _("E-mail notification report"), logmsg, size=(850, 500))
+        dlg.SetFont(tmoglob.get_font())
+        dlg.ShowModal()
+
+    def ResetVars(self):
+        tmoglob.opt["email_username"] = self.tc1.GetValue()
+        tmoglob.opt["email_address"] = self.tc2.GetValue().strip()
+        tmoglob.opt["smtp_host"] = self.tc3.GetValue().strip()
+        tmoglob.opt["smtp_port"] = self.tc4.GetValue()
+        tmoglob.opt["email_signalize"] = self.cb1.GetValue()
+        tmoglob.opt["email_attach_ics"] = self.cb2.GetValue()
+        tmoglob.opt["email_period"] = int(self.sc1.GetValue())
+
+        # change password if necessary
+        pwdfile = tmoglob.PwdFile(tmoglob.opt["email_pwd_file"])
+        pwd_old = pwdfile.get_pwd()
+        pwd_new = self.tc5.GetValue()
+        if pwd_old != pwd_new:
+            tmoglob.opt["email_pwd_file"] = pwdfile.set_pwd(pwd_new)
+            mailing._password[0] = pwd_new
+
+class Backup(wx.Panel):
+    def __init__(self, parent):
+        super().__init__(parent, -1)
+
+        # widgets
+        stbox1 = wx.StaticBox(self)
+
+        self.st1 = wx.StaticText(self, -1, _("Backup directories:"))
+        self.tc1 = wx.TextCtrl(self, -1, "\n".join(tmoglob.opt["backupdirs"]),
+            size=(-1, 60), style=wx.TE_MULTILINE|wx.TE_RICH2)
+
+        self.st2 = wx.StaticText(self, -1, _("Maximum backups per file:"))
+        self.sc1 = wx.SpinCtrl(self, -1, str(tmoglob.opt["maxbackups"]),
+            size=(50, -1))
+        self.sc1.SetRange(0, 100)
+
+        self.cb1 = wx.CheckBox(self, -1, _("Create backup also at closing"))
+        self.cb1.SetValue(tmoglob.opt["save_also_on_close"])
+
+        # sizer
+        self.Box10 = wx.BoxSizer(wx.VERTICAL)
+        self.Box10.Add(self.st1, 0, wx.ALIGN_CENTER_VERTICAL|wx.BOTTOM, 2)
+        self.Box10.Add(self.tc1, 0, wx.EXPAND|wx.TOP, 2)
+
+        self.Box20 = wx.GridBagSizer(2, 2)
+        self.Box20.Add(self.st2, (0, 0), flag=wx.ALIGN_CENTER_VERTICAL)
+        self.Box20.Add(self.sc1, (0, 1), flag=wx.LEFT, border=3)
+        self.Box20.Add(self.cb1, (1, 0), (1, 2), flag=wx.TOP, border=5)
+
+        self.Box50 = wx.BoxSizer(wx.VERTICAL)
+        self.Box50.Add(self.Box10, 0, wx.EXPAND|wx.ALL, 2)
+        self.Box50.Add(wx.StaticLine(stbox1), 0, wx.EXPAND|wx.ALL, 10)
+        self.Box50.Add(self.Box20, 0, wx.EXPAND|wx.ALL, 2)
+
+        self.BoxAll = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
+        self.BoxAll.Add(self.Box50, 1, wx.EXPAND|wx.ALL, 5)
+
+        self.SetSizer(self.BoxAll)
+
+    def ResetVars(self):
+        tmoglob.opt["backupdirs"] = [s.strip() for s in
+            self.tc1.GetValue().split("\n")]
+        tmoglob.opt["maxbackups"] = int(self.sc1.GetValue())
+
+
+#=============================================================================#
+
+if __name__ == "__main__":
+    pass

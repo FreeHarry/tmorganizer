@@ -1,0 +1,1087 @@
+# -*- coding: utf-8 -*-
+"""
+===============================================================================
+Name:        tmoglob.py
+Author:      Hanöfner Harald
+Created:     24.04.2010
+Modified:    08.12.2016
+Copyright:   (C) 2017 by Hanöfner
+Licence:     GNU General Public License
+Version:     1.0.0
+OS:          Windows
+===============================================================================
+
+Usage:
+Stores global classes, functions and variables for this package.
+
+"""
+
+import wx
+import wx.dataview
+import wx.html
+import wx.lib.scrolledpanel as scrollPanel
+import os
+import re
+import sys
+import glob
+import urllib.request
+import shutil
+import fnmatch
+import tempfile
+import time
+import datetime
+import locale
+import calendar
+import gettext
+import getpass
+import hashlib
+import base64
+import threading
+from collections import OrderedDict
+
+import hhCurry
+
+
+#=============================================================================#
+# localization/internationalization specific functions
+
+def get_lang():
+    """Read gui and printtemplate language from specific config file"""
+    try:
+        with open(os.path.join(configdir, "language"), "r") as f:
+            lang = [l.strip() for l in str(f.read()).split(";")]
+        if len(lang) == 1:
+            lang += lang
+    except OSError:
+        lang = ["en", "en"]
+    return lang
+
+def set_lang(language, language_pt=""):
+    """Write gui and printtemplate language to specific config file"""
+    global lang
+    global lang_pt
+    try:
+        with open(os.path.join(configdir, "language"), "w") as f:
+            f.write("{};{}".format(language, language_pt))
+        lang, lang_pt = language, language_pt
+    except OSError:
+        pass
+
+def get_installed_lang_names():
+    """Returns the english names of installed gui languages"""
+    languages = []
+    for lang in langs:
+        langinfo = wx.Locale.FindLanguageInfo(lang)
+        languages.append(langinfo.Description)
+    return languages
+
+def get_install_lang_pt_names():
+    """Returns the english names of installed printtemplate languages"""
+    languages = []
+    for lang in langs_pt:
+        langinfo = wx.Locale.FindLanguageInfo(lang)
+        languages.append(langinfo.Description)
+    return languages
+
+def get_lang_name(language):
+    """Returns the english name of the given language code"""
+    langinfo = wx.Locale.FindLanguageInfo(language)
+    if langinfo is None:
+        return language
+    return langinfo.Description
+
+def get_cur_lang_name():
+    """Returns the english name of current activ gui language code"""
+    return get_lang_name(lang)
+
+def get_cur_lang_pt_name():
+    """Returns the english name of current activ printtemplate language code"""
+    return get_lang_name(lang_pt)
+
+def get_notify_subject2lang():
+    """Returns the notification subject to the current active language"""
+    default = _("! Notification to your Assignment !")
+    return opt["email_notify_subject"].setdefault(lang, default)
+
+def get_notify_msg2lang(html=False):
+    """Returns the notification message to the current active language"""
+    msg = notify_msg_html if html else notify_msg
+    return opt["email_notify_msg"].setdefault((lang, html), msg)
+
+def set_notify_subject2lang(subject):
+    """Set the current active language notification subject"""
+    opt["email_notify_subject"][lang] = subject
+
+def set_notify_msg2lang(msg, html=False):
+    """Returns the current active language notification message"""
+    opt["email_notify_msg"][(lang, html)] = msg
+
+def get_msg_scheme(name):
+    """Return a message scheme from the given name"""
+    path = os.path.join(configdir, "schemes", lang, name)
+    if not lang or not os.path.exists(path):
+        path = os.path.join(configdir, "schemes", "en", name)
+    with open(path, "r", encoding="utf-8") as f:
+        return f.read().strip()
+
+#=============================================================================#
+
+# global fix options
+appdir = os.path.dirname(os.path.abspath(sys.argv[0]))
+configdir = os.path.join(appdir, "config")
+email_logfile = os.path.join(configdir, "email-notification.log")
+max_col_width = 500
+ext_scrolling_wins = (wx.ListCtrl, wx.CheckListBox, wx.dataview.DataViewCtrl,
+    wx.html.HtmlWindow, scrollPanel.ScrolledPanel)
+
+# registered languages (gui and printtemplates)
+langs = ["en", "de"]
+langs_pt = ["en", "de", "pt_PT"]
+
+# language, locale and translation settings
+lang, lang_pt = get_lang()
+langinfo = wx.Locale.FindLanguageInfo(lang)
+locale.setlocale(locale.LC_ALL, langinfo.GetLocaleName())
+localedir = os.path.join(appdir, "locale")
+localedomain = "TMOrganizer"
+t = gettext.translation(localedomain, localedir, [lang], fallback=True)
+t.install(names='ngettext')
+
+# load message schemes (in specific language if possible)
+notify_msg = get_msg_scheme(r"notification.txt")
+notify_msg_html = get_msg_scheme(r"notification.html")
+notify_ics_desc = get_msg_scheme(r"notification_ics_desc.txt")
+details_n_template = get_msg_scheme(r"details_node.html")
+details_n_template_with_blocker = get_msg_scheme(r"details_node_with_blocker.html")
+details_s_template = get_msg_scheme(r"details_student.html")
+project_info_template = get_msg_scheme(r"project_info.html")
+mmananger_info_template = get_msg_scheme(r"mmananger_info.html")
+quick_allocate_info_template = get_msg_scheme(r"quick_allocate_info.html")
+about_info_template = get_msg_scheme(r"about_info.html")
+
+# web access paths
+web_url = "http://www.tmorganizer.4hy.de"
+web_version_check_url = "http://www.tmorganizer.4hy.de/builds/latestversion"
+
+# global default options
+default_opt = dict([
+    # general app options
+    ("version", None),
+    ("dimensions", {}),
+    ("perspective", [1, ""]),
+    ("lastupdcheck", 0),
+    ("newupdavailable", False),
+    ("lastdir", "data"),
+    ("lastfile", [True, None]),  # [open automatical on restart, filename]
+
+    # view options
+    ("show_grid", True),
+    ("show_zebra", True),
+    ("show_details", True),
+
+    # common control options
+    ("go2curweek_at_open", False),
+    ("advancedScrolling", False),
+    ("show_notes_at_open_project", True),
+    ("auto_upd_check", True),
+    ("scope_extension", 90),
+    ("details_at_dnd", True),
+    ("ask_before_swap", False),
+    ("menu_at_dnd", True),
+    ("hide_meeting_title", False),
+    ("show_exact_time", True),
+    ("fold_blocked_meetings", False),
+    ("fold_expired_meetings", [False, 0]),
+
+    # print options
+    ("print_stdtemp_dir", r".\\templates\default"),
+    ("print_usertemp_dir", r".\\templates\user"),
+    ("converter_cmd", r".\config\xml2pdf.cmd"),
+    ("save_pdf2path", False),
+    ("show_print_status", True),
+    ("auto_close_print_status", True),
+    ("ign_bg_fg_colors", False),
+    ("last_atypes", []),
+
+    # allocation warnings
+    ("check_stud_in_warn_period", True),
+    ("check_asst_in_warn_period", True),
+    ("check_family2stud_at_day", True),
+    ("check_family2asst_at_day", True),
+    ("check_student_amsg", True),
+    ("check_assistant_amsg", True),
+    ("check_absences", True),
+    ("warn_at_node_dlg", False),
+    ("ign_already_assigned", False),
+    ("ign_amsg_at_new_assign", False),
+    ("warn_period", 60),  # period in days
+
+    # mailing options
+    ("email_address", ""),
+    ("smtp_host", ""),
+    ("smtp_port", 465),
+    ("email_username", ""),
+    ("email_pwd_file", ""),
+    ("email_signalize", False),
+    ("email_attach_ics", True),
+    ("email_period", 8),
+    ("email_notify_subject", {}),
+    ("email_notify_msg", {}),
+    ("email_notify_is_html", True),
+    ("email_font", "Consolas"),
+    ("email_fontsize", "9"),
+    ("mail_cc", False),
+
+    # backup options
+    ("backupdirs", [
+        r".\backup"]),
+    ("maxbackups", 20),
+    ("save_also_on_close", 20),
+
+    # schedule tree options
+    ("searchopt", {
+        "mode": 0,  # see tmogui._search_modes
+        "matchcase": False,
+        "inverse": False,
+        }),
+
+    # node list options
+    ("searchopt2", {
+        "mode": 0,  # see nodemanager._filter_modes
+        "re": False,
+        "matchcase": False,
+        "inverse": False,
+        "showempty": True,
+        }),
+
+    # allocation list options
+    ("consider_allocation_as_assistant", False),
+    ("student_groups_logical_op", 0),  # (values: 0=or, 1=and)
+    ("gender", 0),  # (values: 0=all, 1=males, 2=females)
+    ("cur_sel_sgroups", {}),  # (values: 0=ignore, 1=include, 2=exclude)
+    ("cur_sel_atypes", {}),   # (values: 0=ignore, 1=include, 2=exclude)
+
+    # student list options
+    ("show_inactiv_user", True),
+    ])
+
+#=============================================================================#
+
+# global dynamic options; depended on activ loaded options and projectfile
+opt = default_opt
+p = None
+
+def set_activ_project(project):
+    global p
+    p = project
+
+#=============================================================================#
+
+# misc
+wildcards = (
+    _("All files") + " (*)|*",
+    _("TMOrganizer file") + " (*.tmo)|*.tmo",
+    _("Text file") + " (*.txt)|*.txt",
+    _("vCard file") + " (*.vcf)|*.vcf",
+    _("Epub file") + " (*.epub)|*.epub",
+    _("TMSOrganizer file") + " (*.tms)|*.tms",  # only temporary!
+    )
+
+std_templates = [  # related to the path => opt["print_stdtemp_dir"]
+    (r"uni-tree-a4.xsl", _("UNI Tree A4")),
+    (r"lmm-assignment-a6.xsl", _("LMM Assignment sheet A6")),
+    (r"lmm-agenda-a4.xsl", _("LMM Agenda A4")),
+    (r"lmm-program-a4.xsl", _("LMM Program A4")),
+    ]
+
+#=============================================================================#
+
+# default date formats and ranges
+date_form_std = "%x"
+date_form_ext = "%a, %x"
+time_form_std = "%X"
+time_form_hm = "%H:%M"
+dt_form_std = "%x %X"
+dt_form_std_long = "%a, %x %X"
+dt_form_node = "%a, %x %H:%M"
+dt_form_meeting = "%a, %d-%b-%Y %H:%M"
+dt_form_dmya = "%x, %a"
+dt_form_dfullmy = "%d.%b %Y"
+dt_form_dfullm = "%d.%b"
+
+daynames = list(calendar.day_name)
+dayabbr = list(calendar.day_abbr)
+
+epoche_date = datetime.datetime.utcfromtimestamp(0)
+min_date = datetime.datetime(2016, 1, 4)
+max_date = datetime.datetime(2099, 12, 31, 23, 59, 59)
+min_out_date = min_date - datetime.timedelta(seconds=1)
+max_out_date = max_date + datetime.timedelta(seconds=1)
+
+# default colors
+color_default = wx.Colour(0, 0, 0)
+color_grid = wx.Colour(247, 247, 247)
+color_review = wx.Colour(0, 0, 255)
+color_blocked = wx.Colour(190, 190, 190)
+color_inactive = wx.Colour(105, 105, 105)
+color_ignored = wx.Colour(176, 196, 222)
+color_nodata = wx.Colour(80, 80, 80)
+color_future = wx.Colour(0, 117, 205)
+color_past = wx.Colour(147, 105, 9)
+color_uncomplete = wx.Colour(224, 102, 255)
+color_study_undone = wx.Colour(180, 70, 0)
+color_multi_values = wx.Colour(255, 206, 157)
+color_invalid = wx.Colour(255, 0, 0)
+
+# some default special unicode symbols
+sym_bullet = "•" # \u2022
+sym_checkmark = "✔" # \u2714
+sym_linesep = "↩" # \u21a9
+sym_ellipsis = "…" # \u2026
+sym_box = "☐" # \u2610
+sym_box_checked = "☑" # \u2611
+sym_box_x = "☒" # \u2612
+sym_arrow_right = "➔" # \u2794
+sym_until = "→" # \u2192
+joker = sym_ellipsis
+
+# some global used regular expressions
+find_minutes = re.compile("[0-9]+")
+
+#=============================================================================#
+
+# global typ definitions (student groups, allocation types, ..)
+# DONT'T DELETE OR CHANGE POSITIONS OF THIS TYPES; THEY ARE COMPLEX ASSOCIATED
+# INSIDE THIS PROGRAM
+
+def multi_range(*range_args):
+    """Return a single list of multi range arguments"""
+    l = []
+    for args in range_args:
+        l.extend(list(range(*args)))
+    return l
+
+
+# current available types of allocation warnings; see conflictdlg
+conflict_types = {
+    1: _(r"Name within the warning period"),
+    2: _(r"Family name already allocated"),
+    3: "{msg}",  # absence; filled dynamically
+    4: "{msg}",  # allocation message; filled dynamically
+    }
+
+# standard groups for organizing students inside groups
+student_std_groups = {
+    1: _("Elder"),
+    2: _("Ministerial servant"),
+    3: _("Baptized male"),
+    4: _("Baptized female"),
+    5: _("Unbaptized male"),
+    6: _("Unbaptized female"),
+    7: _("Assistant"),
+    8: _("Reader"),
+    9: _("Chairman"),
+    10: _("Prayer"),
+    }
+
+# standard types for allocations
+alloc_std_types = {
+    1: _("Song and Prayer"),
+    2: _("Chair"),
+    3: _("Talk"),
+    4: _("Discussion"),
+    5: _("Questions and answers"),
+    6: _("Discourse"),
+    7: _("Demonstration"),
+    8: _("Reading"),
+    9: _("Bible Reading"),
+    10: _("Initial Call"),
+    11: _("Return Visit"),
+    12: _("Bible Study"),
+    13: _("Other"),
+    }
+
+# standard modes for allocations
+alloc_std_modes = {
+    1: _("As student"),
+    2: _("As assistant"),
+    3: _("As additional assistant"),
+    }
+
+# standard types for meetings
+meeting_std_types = {
+    1: _("Life and Ministry Meeting"),
+    }
+
+# standard studies
+studies = {
+    1: _("Accurate reading"),
+    2: _("Words clearly spoken"),
+    3: _("Correct pronunciation"),
+    4: _("Fluent delivery"),
+    5: _("Appropriate pausing"),
+    6: _("Proper sense stress"),
+    7: _("Principal ideas emphasized"),
+    8: _("Suitable volume"),
+    9: _("Modulation"),
+    10: _("Enthusiasm"),
+    11: _("Warmth and feeling"),
+    12: _("Gestures and facial expressions"),
+    13: _("Visual contact"),
+    14: _("Naturalness"),
+    15: _("Good personal appearance"),
+    16: _("Poise"),
+    17: _("Use of microphone"),
+    18: _("Use of Bible in replying"),
+    19: _("Use of Bible encouraged"),
+    20: _("Scriptures effectively introduced"),
+    21: _("Scriptures read with proper emphasis"),
+    22: _("Scriptures correctly applied"),
+    23: _("Practical value made clear"),
+    24: _("Choice of words"),
+    25: _("Use of an outline"),
+    26: _("Logical development of material"),
+    27: _("Extemporaneous delivery"),
+    28: _("Conversational manner"),
+    29: _("Voice quality"),
+    30: _("Interest shown in the other person"),
+    31: _("Respect shown to others"),
+    32: _("Expressed with conviction"),
+    33: _("Tactful yet firm"),
+    34: _("Upbuilding and positive"),
+    35: _("Repetition for emphasis"),
+    36: _("Theme developed"),
+    37: _("Main points made to stand out"),
+    38: _("Interest-arousing introduction"),
+    39: _("Effective conclusion"),
+    40: _("Accuracy of statement"),
+    41: _("Understandable to others"),
+    42: _("Informative to your audience"),
+    43: _("Use of assigned material"),
+    44: _("Effective use of questions"),
+    45: _("Illustrations/examples that teach"),
+    46: _("Illustrations from familiar situations"),
+    47: _("Effective use of visual aids"),
+    48: _("Reasoning manner"),
+    49: _("Sound arguments given"),
+    50: _("Effort to reach the heart"),
+    51: _("Accurately timed, properly proportioned"),
+    52: _("Effective exhortation"),
+    53: _("Audience encouraged and strengthened"),
+    }
+
+study_categories = {
+    1: (multi_range([1, 53+1]), _("All")),
+    2: (multi_range([1, 17+1]), _("Reading")),
+    3: (multi_range([1, 6+1], [8, 51+1]), _("Demonstration")),
+    4: (multi_range([1, 6+1], [8, 17+1], [19, 29+1], [31, 53+1]), _("Discourse")),
+    }
+
+study_modes = {
+    1: _("Not any"),
+    2: _("Ascending"),
+    3: _("Random"),
+    }
+
+#=============================================================================#
+# thread class for monitoring and application-updating subprocesses
+
+class MonitorThread(threading.Thread):
+    def __init__(self, target):
+        self.stop  = threading.Event()
+        super().__init__(target=target)
+
+    def terminate(self):
+         self.stop.set()
+
+
+class UpdaterThread(threading.Thread):
+    def __init__(self):
+        self.upd_info = None
+        self.upd_err = None
+        super().__init__()
+
+    def run(self):
+        try:
+            f = urllib.request.urlopen(web_version_check_url)
+            self.upd_info = (f.read().strip()).decode("utf-8")
+        except Exception as err:
+            self.upd_err = err
+
+#=============================================================================#
+# class for replacing variables in text or html format
+
+default_replace_levels = [
+    re.compile(
+        "< *body[^>]*>.+?< */ *body *>", re.S
+        ),
+    re.compile(
+        ">[^<]+<", re.S
+        ),
+    re.compile(
+        "(?P<esc>\$?)"
+        "(?P<id>\$)"
+        "(?P<var>[a-zA-Z0-9_]+)"
+        )
+    ]
+
+class VariableReplacer:
+    def __init__(self, initial_level=-1, replace_levels=default_replace_levels,
+         escape_var_chars=False, additional_esc_seq={ord("\n"):"<br>"}):
+        """
+        Represent the recursive variable replacer.
+        initial_level = the initial (start) level
+        replace_levels = a list of regex strings defining the increasing
+                         number of replace levels
+        escape_var_chars =  a dict like {char code point:replace char, ..} for
+                            escaping chars inside variable values
+        additional_esc_seq = additional escape sequences considered in text
+                             (the chars &, <, and > will be replaces in any
+                             case). Default is {ord("\n"): "<br>"}.
+        """
+
+        if initial_level < 0:
+            initial_level = len(replace_levels) + initial_level
+        self.level = initial_level
+        self.replace_levels = replace_levels
+        self.escape_var_chars = escape_var_chars
+        self.additional_esc_seq = additional_esc_seq
+
+        self.mapping = {}
+
+        self.__max_level = len(replace_levels)-1
+        self.__used_vars = {}
+
+    def __replacer(self, matchobj, level):
+        """
+        Regular expression replace function. It replace recursive according
+        the set replace levels.
+        matchobj = the current regex match object
+        level = the current replace level
+        """
+        if level >= self.__max_level:
+            # do replacing in current level
+            var = matchobj.group("var")
+            if var not in self.mapping:
+                value = matchobj.group()
+            elif matchobj.group("esc"):
+                value = matchobj.group("id") + var
+            else:
+                value = self.__used_vars[var] = self.mapping.get(var, "")
+
+            if self.escape_var_chars:
+                value = escape_html(value, self.additional_esc_seq)
+        else:
+            # open new level
+            value = matchobj.group()
+            if value:
+                level += 1
+                value = self.replace_levels[level].sub(
+                    hhCurry.right(self.__replacer, level), value)
+
+        return value
+
+    def set_mapping(self, mapping):
+        """
+        Set the current mapping using for replacing variables.
+        Mapping is a dict like {variable:value, ..}.
+        """
+        self.mapping = mapping
+
+    def replace(self, text):
+        """
+        Replace variables in given text.
+        It returns the replaced text and the used variables at replacing. The
+        used variables are a dict like {variable:value, ..}.
+        """
+        self.__used_vars = {}  # clear before new replacing
+        newtext = self.replace_levels[self.level].sub(
+            hhCurry.right(self.__replacer, self.level), text)
+        return newtext, self.__used_vars
+
+
+#=============================================================================#
+# class for load/store email password in local temp directory
+
+class PwdFile:
+    def __init__(self, name):
+        """
+        This class is for loading/storing a password in a file located in the
+        local temp directory. The password is stored encrypted.
+        name = the path of the current password file; the name changed
+               automatically at setting a new password inside.
+        """
+        user, pc = get_user(), os.environ.get("COMPUTERNAME", "NoName")
+        self.name = name
+        self.salt = hashlib.sha256((user+pc).encode("utf-8")).hexdigest()
+
+    def get_pwd(self):
+        """Returns the password from the file"""
+        pwd = ""
+        if self.name and os.path.exists(self.name):
+            try:
+                with open(self.name, "rb") as f:
+                    pwd = f.read()
+                    pwd = pwd[32:-32]
+                    pwd = base64.b64decode(b"".fromhex(pwd.decode())[::-1])
+                    pwd = pwd.decode("utf-8")[:-len(self.salt)]
+            except Exception:
+                pwd = ""
+        return pwd
+
+    def set_pwd(self, pwd):
+        """
+        Sets the password to a file in the local temp directory and returns
+        the new file name.
+        """
+        if self.name:
+            remove_path(self.name)
+            self.name = ""
+
+        if pwd:
+            pwd = (pwd + self.salt).encode("utf-8")
+            pwd = base64.b64encode(pwd)[::-1].hex()
+            pwd_hash = hashlib.sha256(pwd.encode()).hexdigest()
+            pwd = (pwd_hash[:32] + pwd + pwd_hash[32:]).encode()
+            with tempfile.NamedTemporaryFile("wb", delete=False) as f:
+                f.write(pwd)
+                self.name = f.name
+        return self.name
+
+#=============================================================================#
+# misc global functions
+
+def get_web_url_lang_domain():
+    """Return the tmorganizer web url with current specific language"""
+    domain = "en"
+    if lang in ("de",):
+        domain = lang
+    return "{}/{}".format(web_url, domain)
+
+def get_user():
+    """Return the 'login name' of the user"""
+    try:
+        return getpass.getuser()
+    except Exception:
+        return ""
+
+def get_abs_dir(path, cwd=appdir):
+    """
+    Return an absolut path from relativ path to cwd (special environment
+    variables are accepted)
+    path = the relative path
+    cwd = the wanted current working directory
+    """
+    joinpath = os.path.join(os.path.expandvars(cwd.rstrip("\/")+os.sep),
+        os.path.expandvars(path.lstrip("\/")))
+    return os.path.normpath(joinpath)
+
+def get_files2dir(dir, sublevel=0, filter=None):
+    """
+    Return a list of files in given directory (special environment
+    variables are accepted in dirname)
+    dir = the directory name
+    sublevel = the sub levels for researching
+    filter = regular expression as file filter or None
+    """
+    absdir = get_abs_dir(dir)
+    if os.path.exists(absdir):
+        files = []
+        for name in os.listdir(absdir):
+            path = os.path.join(absdir, name)
+            if sublevel > 0 and os.path.isdir(path):
+                for sname in get_files2dir(path, sublevel-1, filter):
+                    files.append(os.path.join(name, sname))
+            elif os.path.isfile(path):
+                if filter is None or re.match(filter, name, re.I|re.A):
+                    files.append(name)
+
+        return sublevel and files or sorted(files,
+            key=lambda x: os.path.splitext(x.lower())[::-1])
+    else:
+        return []
+
+def get_fd_wildcards(*l):
+    """Return the given id's as a wx.FileDialog wildcard string"""
+    s = ""
+    for i in l:
+        s += wildcards[i] + "|"
+    return s.rstrip("|")
+
+def get_tolerant_findstr(findstr):
+    """Make the given fnmatch string more tolerant, when useful"""
+    if findstr:
+        if not fnmatch.fnmatch(findstr, "*[[?*]*"):
+            return "*" + findstr + "*"
+    return findstr
+
+def get_enhanced_findstr(findstr, tolerant=True):
+    """
+    Return the given multi fnmatch string (can be separated with '|') as one
+    complete regex pattern.
+    tolerant = if True, make it more tolerant, when useful
+    """
+    l = findstr.split("|")
+    if tolerant:
+        return '|'.join(fnmatch.translate(get_tolerant_findstr(s)) for s in l)
+    else:
+        return '|'.join(fnmatch.translate(s) for s in l)
+
+def get_font(size=None, facename="Consolas"):
+    """Return a font"""
+    font = wx.SystemSettings.GetFont(wx.SYS_DEFAULT_GUI_FONT)
+    font.SetFaceName(facename)
+    if size:
+        font.SetPointSize(int(size))
+    return font
+
+def get_study_str(study, with_num=False):
+    """
+    Returns the study name string. If there is no string representation,
+    return the given study back.
+    """
+    if not study:
+        return ""
+
+    elif with_num and study in studies:
+        return "{}.{}".format(study, studies[study])
+    return studies.get(study, study)
+
+def get_minutes2str(minutes_str):
+    """
+    Returns the last founded number in given minutes string or 0, if nothing
+    is found inside.
+    """
+    result = find_minutes.findall(minutes_str)
+    if not result:
+        return 0
+    else:
+        return int(result[-1])  # return the last founded number
+
+def get_neighbor_value(l, v, higher=True):
+    """
+    Returns the neighbor value to a list value.
+    l = list or tuple
+    v = current value
+    higher = if True returns the higher neighbor value, else the lower one. If
+             the current value doesn't exist, returns None.
+    """
+    down, up = None, None
+    for nv in l:
+        if nv > v:
+            up = nv
+            break
+        elif nv < v:
+            down = nv
+    if higher:
+        return up
+    return down
+
+def get_clipbrd_text():
+    """Get text from clipboard"""
+    try:
+        data = wx.TextDataObject()
+        clipboard = wx.Clipboard()
+        clipboard.Open()
+        clipboard.GetData(data)
+        return data.GetText()
+    except Exception:
+        print("Couldn't get text from clipboard!")
+        return ""
+    finally:
+        clipboard.Close()
+
+def set_clipbrd_text(text):
+    """Set text to clipboard"""
+    data = wx.TextDataObject(text)
+    try:
+        clipboard = wx.Clipboard()
+        clipboard.Open()
+        clipboard.SetData(data)
+        clipboard.Flush()
+    except Exception:
+        print("Couldn't set text to clipboard!")
+    finally:
+        clipboard.Close()
+
+def conv_pydt2wxdt(pydt):
+    """Converts a datetime.datetime object in a wx.DateTime object"""
+    tt = pydt.timetuple()  # time.struct_time
+    wxdt = wx.DateTime()
+    wxdt.Set(tt[2], tt[1]-1, tt[0], *tt[3:6])
+    return wxdt
+
+def conv_wxdt2pydt(wxdt, hour=None, minute=None, second=None):
+    """
+    Converts a wx.DateTime object in a datetime.datetime object according to
+    the given values
+    """
+    if hour is None:
+        hour = wxdt.GetHour()
+    if minute is None:
+        minute = wxdt.GetMinute()
+    if second is None:
+        second = wxdt.GetSecond()
+    tt = (wxdt.GetYear(), wxdt.GetMonth()+1, wxdt.GetDay(), hour, minute, second,
+        wxdt.GetWeekDay()-1, wxdt.GetDayOfYear(), -1)  # time.struct_time
+    pydt = datetime.datetime.fromtimestamp(time.mktime(tt))
+    return pydt
+
+def conv_dt(dt_or_date, hour=0, minute=0, second=0):
+    """
+    Converts the given datetime.date or datetime.datetime object into a
+    datetime.datetime object according the given values.
+    """
+    return datetime.datetime(dt_or_date.year, dt_or_date.month, dt_or_date.day,
+        hour, minute, second)
+
+def add_month2dt(dt_or_date, months, day=None):
+    """
+    Add a number of months to a given datetime.date or datetime.datetime
+    object and returns the new built object. If day is also given and not None
+    this day is set to the new object.
+    """
+    year, month = dt_or_date.year, dt_or_date.month + months
+    while month > 12:
+        month -= 12
+        year += 1
+    if day is None:
+        day = dt_or_date.day
+    return dt_or_date.replace(year, month, day)
+
+def update_history(items, item, maxlenght=30, pos=0):
+    """
+    Updates a list-like history buffer. The new item is inserting or moving -
+    if it exists - at the given position. The history will be shorten to the
+    max length parameter.
+    items = current history buffer (list object)
+    item = the new item
+    maxlength = maximal lenght of history
+    pos = the inserting position
+    """
+    if item in items:
+        items.remove(item)
+    items.insert(pos, item)
+    del items[maxlenght:]
+
+def remove_path(path, pattern=None, silent=True):
+    """
+    Removes the given file or directory.
+    path = file or directory path
+    pattern = if given, use glob.glob for find matching files or directories.
+              More pattern can be separated with a vertical bar (|)
+    silent = if True, do removing in silent mode (without error raising)
+    """
+    if pattern:
+        paths = []
+        for pat in pattern.split("|"):
+            paths.extend(glob.glob(path+os.sep+pat))
+    else:
+        paths = [path]
+    for path in paths:
+        if os.path.isdir(path):
+            shutil.rmtree(path, silent)
+        elif os.path.isfile(path):
+            if silent:
+                try:
+                    os.remove(path)
+                except Exception:
+                    pass
+            else:
+                os.remove(path)
+
+def is_equal(obj1, obj2, _memo=None):
+    """
+    Returns True if obj1 is equal to obj2. This method compares recursively in
+    python tuple, list, dict, set and class.__dict__.
+    _memo = only used internally for avoiding endless recursions, because
+            of later references to the same object or references to themselve.
+    """
+    if _memo is None:
+        _memo = set()
+    cmpobj = (id(obj1), id(obj2))
+    if cmpobj in _memo:
+        return True
+    _memo.add(cmpobj)
+
+    if not isinstance(obj1, type(obj2)):
+        return False
+    elif obj1 is None:
+        return True
+    elif isinstance(obj1, (tuple, list)):
+        if len(obj1) != len(obj2):
+            return False
+        for i, v in enumerate(obj1):
+            if not is_equal(v, obj2[i], _memo):
+                return False
+    elif isinstance(obj1, dict):
+        if len(obj1) != len(obj2):
+            return False
+        for k in obj1:
+            if k not in obj2 or not is_equal(obj1[k], obj2[k], _memo):
+                return False
+    elif isinstance(obj1, set):
+        if len(obj1) != len(obj2):
+            return False
+        return is_equal(sorted(obj1), sorted(obj2), _memo)
+    elif hasattr(obj1, "__dict__"):
+        return is_equal(obj1.__dict__, obj2.__dict__, _memo)
+    else:
+        return obj1 == obj2
+    return True
+
+def flatten(nested_elem):
+    """Return a nested list/tuple/set as a one single flatten list"""
+    l = []
+    for elem in nested_elem:
+        if isinstance(elem, (list, tuple, set)):
+            l.extend(flatten(elem))
+        else:
+            l.append(elem)
+    return l
+
+_escape_map = {ord('&'): '&amp;', ord('<'): '&lt;', ord('>'): '&gt;'}
+def escape_html(s, additional_map={}):
+    """
+    Returns a clean and save html string; replace '&<>'-chars
+    additional_map = a additional_mapping extending the standard map
+    """
+    mapping = _escape_map
+    if additional_map:
+        mapping = _escape_map.copy()
+        mapping.update(additional_map)
+    return s.translate(mapping)
+
+def validname(name, split=False, lowercase=False):
+    """
+    Returns the given name as valid name, replacing multiple spaces with
+    single one and removing leading and trailing spaces.
+    split = if is True, split the name at the first space in two components
+            and returns it
+    lowercase = if is True, make the name lowercase
+    """
+    name = re.sub(" +", " ", name.strip())
+    if lowercase:
+        name = name.lower()
+    if split:
+        if " " in name:
+            return name.split(" ", 1)
+        return name, ""
+    return name
+
+def joinname(names, sep=" "):
+    """
+    Returns a valid fullname and join all given names correctly
+    names = a tuple or list of names to be joined
+    sep = a string of separators. Each sign will operate as a separator
+    """
+    return sep.join(names).strip()
+
+def splitname(name, sep=" "):
+    """
+    Returns a list of splited names. Emtpy or double names will be remove, as
+    well as removing leading and trailing spaces of separated parts.
+    name = the full name string
+    sep = a string of separators. Each sign will operate as a separator
+    """
+    names = []
+    for n in re.split("[%s]" % sep, name):
+        n = n.strip()
+        if n and n not in names:
+            names.append(n)
+    return names
+
+def abbrevname(name, exclude=set(), cutter=".", min_length=1):
+    """
+    Returns a abbreviated name. It abbreviates each single word of name and
+    returns the shortest possible name.
+    name = the name string
+    exclude = a set or list of names that should be exclude as abbreviation
+    cutter = a string used as cutter
+    min_length = the minimal abbreviation length
+    """
+    if not name:
+        return name
+
+    # generator function: produce list-like levels that represents the
+    # increasing char positions towards a list of words
+    # e.g [1,1,1], [2,1,1], [1,2,1], [1,1,2], [2,2,1], [2,2,2], [3,1,1] ...
+    def _gen_levels(start, end, levellength):
+        level = [start] * levellength
+        pos = lastpos = maxpos = levellength-1
+        while start < end:
+            if lastpos == maxpos:
+                pos = lastpos = 0
+                level[pos] = start
+                start += 1
+            elif pos > maxpos:
+                level[-1] = start-1
+                level[lastpos+1] = level[lastpos] = start
+                lastpos, pos = lastpos+1, lastpos+2
+                if lastpos == maxpos:
+                    continue
+            else:
+                level[pos] = start
+                if pos > lastpos:
+                    level[pos-1] = start-1
+                pos += 1
+            yield level
+
+    # split name in single words
+    words = [w for w in name.split(" ") if w.rstrip()]
+
+    # iterate over the generated levels
+    for level in _gen_levels(min_length, len(max(words, key=len))+1, len(words)):
+        awords = []  # save abbreviated words temporary
+
+        # iterate over the words and current level char positions
+        for word, charpos in zip(words, level):
+            if charpos >= len(word) or word.endswith(cutter):
+                # append already full word or word ends with a cutter
+                awords.append(word)
+            else:
+                # append abbreviated word
+                awords.append(word[:charpos] + cutter)
+
+        # build complete name and check it to exclude; if there is no match,
+        # return this new, none-existing abbreviation
+        abbrev = " ".join(awords)
+        if abbrev not in exclude:
+            return abbrev
+
+    return name
+
+def uts(obj, form, *args):
+    """
+    Returns a time string representation of the given time like object.
+    That object have to support a '.strftime' method.
+    obj = the time like object
+    form = the time like format
+    args = further arguments, e.g. possible for 'time.strftime'
+    """
+    if not obj:
+        return ""
+    return obj.strftime(form, *args)
+
+def tol_sorted(items, reverse=False):
+    """
+    Return a sorted list, that items can be a mix of numbers and strings or
+    tuples/lists of numbers and strings. If an item is a tuple only the first
+    index of it is used for sorting.
+    Numbers are always prioritized before strings.
+    """
+    def _sort(x):
+        if isinstance(x, (int, float)):
+            return (x,)
+        elif isinstance(x, (tuple, list)):
+            return _sort(x[0])
+        else:
+            return (sys.maxsize, x)
+
+    return sorted(items, key=_sort, reverse=reverse)
+
+#=============================================================================#
+
+if __name__ == "__main__":
+    pass
+

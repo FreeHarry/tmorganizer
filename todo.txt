@@ -1,0 +1,81 @@
+Todo TMOrganizer (Theocratic Meeting Organizer)
+===============================================
+
+|Queueing todo|
+* Detect overwritten of classes
+* check => [sys.executable, __file__] in tmogui.py
+* Add validate method in Meeting tree
+* Absent student in different color (lists and tree); if assigned
+
+
+|Done|
+* New project attribute => p_version, p_db_version
+* New node attribute => n_mweek_of_month, n_week_of_month
+* New student attribute => s_absences
+* Improvments on project info window => more information (Db-version, 
+  study-category correlations)
+* Re-build student manager view without wx.agw.aui
+* Add gender selection all/male/female to the group selection popup
+* Add a "Column selection" button to the toolbar and the managers search bar
+* Add 'Invers' option to the nodemanager and meeting tree filter
+* Add 'Quick Allocate' at meeting tree
+* Allow modifying of gender in Student-Edit-Dialog for multi-selections
+* Meeting row in Node-Edit-Dialog is hided if not meetings are edited
+* Show email adresses additional to the names in Notify-Dialog
+* Add an Absences manager (with key codes DEL, ...)
+* Add new allocation warning: "Student absences"
+* Fix updating allocation selection after updating with filter
+* Export only neccassary students at xml-output and printing
+* Print templates:
+  - Make the font size and style on the Agenda-A4 more readable
+* Control dragimage width at long groups/absences string
+* Some gui changes and improvements
+
+
+
+|Probably for future releases|
+* Processing blocking comment in print templates
+* Better cloud support and change management
+  + Check open file to local copy at start
+    - Check removed objects
+    - Check modified objects
+    - Check new created objects      
+  + Add file open/close datetime and guid for testing cloud modifications, plus
+    the name of last modificator
+  + Add result dialog (nodelist; use two lines after each other to show 
+    differences)
+* Support additional node parameters with respect to the meeting type
+  + Make columns in Meeting tree and Node list configurable
+  + Meeting typ selection in the Toolbar in addition to the year choice
+* Implement contact-import from csv-files
+* 'Working as specific User' field in the Toolbar (default is 'Anonymous')
+* Allow parsing/import meeting text from website
+* Write html-list at program closing
+* Printout (defined over Template, Range, Outputpath) at program closing
+* Undo/redo
+* Offer Tree model definition in an extern textfile
+* Filter in UserImportDialog
+* Edit meeting in meetingmanager directly
+* Assignment validating; check warnings, etc.
+
+
+|Bug fixes|
+
+
+|Other notes|
+* Html to PDF
+* XSL + Html
+
+
+
+
+
+
+
+
+
+
+
+
+
+

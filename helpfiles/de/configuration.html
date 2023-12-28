@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta content="text/html; charset=UTF-8" http-equiv="content-type">
+    <title>Einstellungen</title>
+    <meta content="Hanöfner Harald" name="author">
+    <meta content="BlueGriffon wysiwyg editor" name="generator">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <link href="../design.css" type="text/css" rel="stylesheet">
+    <script language="javascript" type="text/javascript" src="../helper.js">
+</script> </head>
+  <body onload="javascript:GenTableOfContents();">
+    <h1>Einstellungen<br>
+    </h1>
+    <div id="globtoc"> <a class="signlink" title="Parent" href="index_configuration.html">◄&nbsp;</a>
+      <a class="signlink" title="Table of contents" href="javascript:ToogleContent('toc')">&nbsp;Inhalt▼</a>
+    </div>
+    <div id="toc"> </div>
+    <p>In den Einstellungen kann der Benutzer spezifische Anpassungen des
+      TMOrganizer vornehmen. Die möglichen Optionen werden im Folgenden erklärt.</p>
+    <hr>
+    <h2>Allgemein<br>
+    </h2>
+    <h3>Automatisch auf Updates prüfen</h3>
+    <p>Prüft automatisch einmal pro Woche beim Starten des Programms auf neue
+      Updates des TMOrganizer. Wurde ein Update gefunden, dann wir bei jedem
+      weiteren Start erneut geprüft - so lange bis auf die aktuelle Version
+      aktualisiert wurde.</p>
+    <h3>Öffne das zuletzt geöffnete Projekt beim nächsten Programmstart</h3>
+    <p>Das beim Programmende geschlossene Projekt wird beim nächsten
+      Programmstart automatisch wieder geöffnet</p>
+    <h3>Gehe beim Öffnen eines Projekts zur aktuellen Woche</h3>
+    Wird ein Projekt geöffnet so wird automatisch versucht sofort zur
+    nächstliegenden Zusammenkunft der aktuellen Woche zu springen und diese zu
+    selektieren. Ansonsten wird immer die erste Zusammenkunft des aktivierten
+    Jahres selektiert.<br>
+    <h3>Aktiviere erweitertes Scrolling</h3>
+    <p>Erlaubt das Scrolling über den Listen des TMOrganizer, die gerade keinen
+      Fokus haben und wenn der Mauscursor im Bereich der Liste steht. Man muss
+      also nicht erst in das gewünschte Fenster klicken um die Ansicht zu
+      verschieben.</p>
+    <h3>---</h3>
+    <h3>Lokalisierung/Sprache</h3>
+    <p>Im TMOrganizer kann die Sprache für die Benutzeroberfläche und die
+      Druckvorlagen separat eingestellt werden.</p>
+    <h4> Benutzeroberfläche</h4>
+    <p>Wähle hier die Sprache für die Benutzeroberfläche. Ein Auswahlmenü zeigt
+      die aktuell verfügbaren Sprachen. Um die neu gewählte Sprache zu
+      initialisieren, wird der TMOrganizer automatisch neu gestartet.</p>
+    <h4>Druckvorlagen</h4>
+    <p>Setzt die Sprache für die <a href="printing.html">Druckvorlagen</a>. Ein
+      Auswahlmenü zeigt die aktuell verfügbaren Sprachen.</p>
+    <h2>Darstellung<br>
+    </h2>
+    <h3>Titel von Zusammenkunftsknoten verbergen</h3>
+    <p>Verbirgt den Titel von Zusammenkunftsknoten. Gezeigt wird dann nur noch
+      das aktuelle Datum und der Typ der Zusammenkunft.</p>
+    <h3>Die exakte Zeit der Aufgabe im Titel aller Knoten anzeigen</h3>
+    <p>Zeigt die exakte Zeit der Aufgaben im Titel aller Knoten. Wenn
+      deaktiviert, wird die Zeit nur im obersten Knoten (Zusammenkunftsknoten)
+      angezeigt.</p>
+    <h3>Zeige Details bei Drag'n'Drop von Teilnehmern oder Aufgaben</h3>
+    <p>Es werden zusätzliche Details in der Info-Box am Cursor während
+      Drag'n'Drop eingeblendet. Dazu zählen die Art der Zuweisung von
+      Lerneinheit und Rahmen, die Zuweisungspriorität, die Teilnehmergruppen und
+      der Zuweisungshinweis.<br>
+    </p>
+    <h3>Beim Tauschen von Aufgaben per Drag'n'Drop nachfragen</h3>
+    <p>Werden im Zusammenkunftsbaum der <a href="mainview.html">Hauptansicht</a>
+      Aufgaben per Drag'n'Drop ausgetauscht, erscheint immer eine
+      Benutzernachfrage, falls diese Option aktiv ist.</p>
+    <h3>Nach Drag'n'Drop-Tausch immer ein Auswahlmenü einblenden</h3>
+    <p>Wenn aktiviert, erscheint nach dem Austauschen von Aufgaben im
+      Zusammenkunftsbaum der <a href="mainview.html">Hauptansicht</a> ein
+      Auswahlmenü mit erweiterten Zuweisungsfunktionen (z.B. 'Tausche nur
+      Partner' oder 'Name an dieser Position neu zuweisen'). Ist die Option
+      deaktiviert, wird das Auswahlmenü nur eingeblendet wenn mit gedrückter
+      CTRL-Taste verschoben wurde.</p>
+    <h3>---</h3>
+    <h3>Gesperrte Zusammenkünfte einklappen</h3>
+    <p>Wenn aktiv, werden gesperrte Zusammenkünfte bei einer Aktualisierung des
+      Zusammenkunftbaums automatisch eingeklappt.</p>
+    <h3>Abgelaufene Zusammenkünfte einklappen, nach ... Tagen</h3>
+    <p>Wenn aktiv, werden abgelaufene Zusammenkünfte bei einer Aktualisierung
+      des Zusammenkunftbaums automatisch nach der eingestellten Anzahl an Tagen
+      eingeklappt.</p>
+    <h3>---</h3>
+    <h3>Bereichserweiterung: ... Tage, vor und nach dem aktivierten Jahr</h3>
+    Hier kann die Anzahl der Tage eingetragen werden, die vor und nach dem
+    aktuell in der Hauptansicht gewählten Jahr zusätzlich mit eingeblendet
+    werden sollen. Dies erlaubt eine bessere Übersicht des Programms zwischen
+    angrenzenden Jahren, da man nicht immer zwischen diesen hin- und her
+    schalten muss. Auch andere Funktionen, wie z.B. das Drucken von Objekten an
+    der Jahresgrenze, sind dadurch einfacher möglich.
+    <p> </p>
+    <p> </p>
+    <h2>Drucken<br>
+    </h2>
+    <h3><a id="template_root" name="template_root"></a>Benutzervorlagen</h3>
+    <p>Der Suchorder für die <a href="printing.html#standard_templates">Benutzervorlagen</a>.
+      Der Pfad kann auch relativ angegeben werden und bezieht sich dann auf den
+      Anwendungsordner des TMOrganizer. Standard ist das Verzeichnis <span style="color: red;">.\templates\user</span>
+      im&nbsp; Anwendungsordner des TMOrganizer.</p>
+    <p>Werden neue Benutzervorlagen erstellt müssen sie sich in dem hier
+      definierten Ordner befinden. Die nächst tiefere Verzeichnisebene innerhalb
+      dieses Ordners wird mit einbezogen, d.h. Druckvorlagen können unterhalb
+      des Benutzervorlagenordners in Unterverzeichnissen gruppiert werden. Die
+      Benutzervorlagen stehen dann im Druckdialog des TMOrganizer zur Auswahl
+      bereit.</p>
+    <p>Die <a href="printing.html#standard_templates">Standardvorlagen</a> des
+      TMOrganizer befinden sich immer im Verzeichnis <span style="color: red;">.\templates\default</span>
+      des Anwendungsordner. Sie sollten nicht verändert werden!</p>
+    <h3>Konverteraufruf</h3>
+    <p>Definiert das Kommando, dass den Konverter zur Erstellung eines
+      PDF-Ausdrucks aufruft. Der Standardaufruf ist <span style="color: red;">.\config\xml2pdf.cmd</span>
+      und startet ein Windows-Script zur Ausführung des FOP (siehe <a href="printing.html#workingmethod">hier</a>).
+      Dieses befindet sich im Unterordner <span style="color: red;">config</span>
+      des Anwendungsverzeichnisses des TMOrganizer.</p>
+    <p>An den Konverter werden vom TMOrganizer exakt 4 Variablen übergeben:</p>
+    <table>
+      <tbody>
+        <tr>
+          <td><span style="color: #006600;">Parameter 1 </span></td>
+          <td>Pfad der XML-Datei (enthält die zu druckenden Daten) </td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">Parameter 2 </span></td>
+          <td>Pfad der XSL-Datei (die ausgewählte Druckvorlage) </td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">Parameter 3</span> </td>
+          <td>Pfad der PDF-Ausgabe (die zu generierende PDF-Datei) </td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">Parameter 4</span> </td>
+          <td>Die aktuell gewählte Vorlagensprache (als Sprachcode, z.B. 'de'
+            für Deutsch oder 'en' für Englisch) </td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Diese Variablen können im Konverter entsprechend verwendet werden.</p>
+    <h3>Ignoriere Vorder- und Hintergrundfarben</h3>
+    <p>Wenn eingeschaltet, werden beim Drucken sämtliche in den <a href="printing.html">Druckvorlagen</a>
+      hinterlegten Farbdefinitionen ignoriert (Vordergrund-, Hintergrund- und
+      Rahmenfarbe). Diese Option ist auch in dem <a href="menubar.html#printing">Dialog
+        zur Auswahl der Druckvorlagen</a> verfügbar; dort wirkt sie aber nur
+      temporär für den aktuellen Druck.</p>
+    <p> </p>
+    <h3>Speichere die PDF-Ausgabe in einem spezifischen Pfad</h3>
+    <p> Ist diese Option aktiviert, so erscheint vor der PDF-Ausgabe ein
+      Datei-Auswahldialog; normalerweise wird die bei einem Druck erzeugte
+      PDF-Datei temporär im Temp-Verzeichnis des Betriebssystems abgelegt. Über
+      den Datei-Auswahldialog kann man dann einen spezifischen Pfad angeben, in
+      welchem die PDF-Datei abgespeichert werden soll. Die PDF-Datei wird davon
+      unabhängig nach der Ausgabe geöffnet.</p>
+    <p>Die Option ist auch in dem <a href="menubar.html#printing">Dialog zur
+        Auswahl der Druckvorlagen</a> verfügbar; dort wirkt sie aber nur
+      temporär für den aktuellen Druck. </p>
+    <h3>Zeige eine Statusanzeige während des Druckens</h3>
+    <p>Die Druckstatusanzeige informiert einen über den Ablauf der einzelnen
+      Kommandos während des Druckens. Sie hilft einem auch eventuell auftretende
+      Fehler zu erkennen, die bei der Verarbeitung der Vorlagen entstehen
+      könnten. Dies kann besonders bei der Erstellung neuer Vorlagen hilfreich
+      sein.</p>
+    <p>Bei Deaktivierung werden keine Informationen während des Druckens
+      angezeigt.</p>
+    <p> </p>
+    <h3>Fenster automatisch schließen wenn es keinen Fokus mehr hat</h3>
+    <p>Sorgt dafür, dass die Druckstatusanzeige automatisch geschlossen wird,
+      sobald sie keinen Fokus mehr hat - beispielsweise wenn ein anders Programm
+      geöffnet wird.<br>
+    </p>
+    <h2><a id="conflicts" name="conflicts"></a>Warnungen</h2>
+    <p>Warnungen geben dem Benutzer des TMOrganizer Hinweise auf potentielle
+      Konflikte während des <a href="mainview.html#assign_job">Zuweisens von
+        Aufgaben</a> per Drag-and-Drop in der <a href="mainview.html">Hauptansicht</a>.
+      So kann beispielsweise ein Hinweis erfolgen, wenn ein Teilnehmer
+      kurzfristig hintereinander eingeteilt wird. Die Hinweise erscheinen in
+      einer <a href="mainview.html#warn_list">Warnliste</a>. Die möglichen
+      Warnungen können nach folgenden Konditionen ein- oder ausgeschaltet
+      werden.</p>
+    <h3>Name existiert als Teilnehmer innerhalb des Warnzeitraums </h3>
+    <p>Existiert bereits eine Zuweisung des vollständigen Namens als
+      Teilnehmer&nbsp;innerhalb des Warnzeitraums, wird bei einer weiteren
+      Zuweisung darauf aufmerksam gemacht. Diese Warnung hilft dabei zeitnahe
+      Zuteilungen des selben Teilnehmers zu vermeiden. </p>
+    <h3>Name existiert als Partner innerhalb des Warnzeitraums</h3>
+    <p>Existiert bereits eine Zuweisung des vollständigen Namens als Partner
+      innerhalb des Warnzeitraums, wird bei einer weiteren Zuweisung darauf
+      aufmerksam gemacht. Diese Warnung hilft dabei zeitnahe Zuteilungen des
+      selben Teilnehmers zu vermeiden.</p>
+    <h3>Familienname existiert als Teilnehmer am selben Tag</h3>
+    <p>Existiert bereits eine Zuweisung des Familiennamens als Teilnehmer an
+      diesem Tag, wird bei einer weiteren Zuweisung darauf aufmerksam gemacht. </p>
+    <h3>Familienname existiert als Partner am selben Tag</h3>
+    <p>Existiert bereits eine Zuweisung des Familiennamens als Partner an diesem
+      Tag, wird bei einer weiteren Zuweisung darauf aufmerksam gemacht.</p>
+    <h3>Zuweisungshinweis beim Teilnehmer</h3>
+    <p>Ist bei dem zugewiesenen Namen ein Zuweisungshinweis hinterlegt und wird
+      der Name als Teilnehmer zugewiesen, erscheint der Hinweis in der
+      Warnliste. So kann man die Zuweisung nochmals mit dem Hinweis
+      verifizieren.</p>
+    <h3>Zuweisungshinweis beim Partner</h3>
+    <p>Ist bei dem zugewiesenen Namen ein Zuweisungshinweis hinterlegt und wird
+      der Name als Partner zugewiesen, erscheint der Hinweis in der Warnliste.
+      So kann man die Zuweisung nochmals mit dem Hinweis verifizieren.</p>
+    <h3>Teilnehmerabwesenheiten</h3>
+    <p>Falls der Teilnehmer zu dem zugewiesenen Datum abwesend ist erscheint ein
+      Hinweis in der Warnliste. Ist diese Option ausgeschaltet, ist der
+      Teilnehmer für eine Zuweisung an dem entsprechenden Datum gesperrt. Beim <a
+        href="mainview.html#quick_allocate">Schnell-Zuweisen</a> erfolgt nie
+      eine Zuweisung innerhalb von <a href="absences.html">Teilnehmerabwesenheiten</a>.</p>
+    <h3>---</h3>
+    <h3>Ignoriere Warnungen für bereits zugewiesene Namen</h3>
+    <p>Erfolgt eine weitere Zuweisung zu einer Aufgabe, wird für die schon
+      zugewiesenen Namen keine Warnung mehr angezeigt. Dies gilt nur wenn die
+      Aufgabe nicht verschoben/getauscht wurde.</p>
+    <h3>Ignoriere Zuweisungshinweise beim Neu-Zuweisen</h3>
+    <p>Beim Neu-Zuweisen mit dem Zuweisungsdialog erscheint grundsätzlich schon
+      eine Anzeige des Zuweisungshinweises. Möchte man ihn nicht nochmals
+      zusätzlich in der Warnliste angezeigt bekommen, kann man dies hier
+      konfigurieren.</p>
+    <h3>Zeige Warnungen auch im Aufgaben-Edit-Dialog</h3>
+    <p>Wenn aktiv, werden Warnungen auch beim Zuweisen oder Ändern im
+      Aufgaben-Edit-Dialog angezeigt.</p>
+    <h3>---</h3>
+    <h3>Warnzeitraum: ... Tage, vor und nach der Zuweisung</h3>
+    <p>Hier kann der Zeitrahmen des Warnzeitraums definiert werden. Es wird
+      innerhalb der eingestellte Anzahl von Tagen vor und nach dem
+      Zuweisungspunkt geprüft. Der Warnzeitraum ist auf einen realistischen Wert
+      zu setzen. Wird er zu niedrig gewählt, erscheint wahrscheinlich bei fast
+      jeder Zuteilung eine Warnung. Ist er zu hoch wird zu selten gewarnt.</p>
+    <h2>Email</h2>
+    <p>Hier können Einstellungen zur <a href="mailing.html">E-Mail-Benachrichtigung</a>
+      getroffen werden.</p>
+    <h3>Mein E-Mail Konto</h3>
+    <table>
+      <thead>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span style="color: #006600;">Name</span></td>
+          <td>Der Name des Kontoinhabers</td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">E-Mail-Adresse</span> </td>
+          <td> Die E-Mail Adresse</td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;"><span style="color: #006600;">SMTP</span>-Server<br>
+            </span></td>
+          <td> Postausgang Server des E-Mail-Postfach</td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">Port</span> </td>
+          <td> Server-Port</td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">Passwort </span></td>
+          <td> Das Passwort. Es wird verschlüsselt im lokalen
+            Benutzerverzeichnis gespeichert (wurde hier kein Passwort
+            eingetragen, ist es bei jedem ersten Benachrichtigungsprozess der
+            aktuellen Sitzung neu einzugeben).</td>
+        </tr>
+      </tbody>
+    </table>
+    <h3><a id="check_scope" name="check_scope"></a>Prüfzeitraum für anstehende
+      Benachrichtigungen</h3>
+    <p>Definiert den Prüfzeitraum innerhalb dessen anstehende automatische
+      Benachrichtigungen gesucht werden. Er wird in Tagen angegeben und beginnt
+      immer ab dem aktuellen Datum. Anstehende Benachrichtigungen, die innerhalb
+      des Prüfzeitraums liegen, können dann über den E-Mail-Button in der
+      Toolbar abgefragt und verschickt werden.</p>
+    <h3><a id="signal_notify" name="signal_notify"></a>Signalisiere anstehende
+      Benachrichtigungen in der Toolbar</h3>
+    <h4> </h4>
+    <p>Ist die Signalisierung eingeschaltet, so blinkt der E-Mail-Button in der
+      <a href="toolbar.html">Toolbar</a>, sobald anstehende Benachrichtigungen
+      innerhalb des Prüfzeitraums gefunden werden.</p>
+    <h3>Eine iCalendar (*.ics) Information anhängen</h3>
+    <h4> </h4>
+    <p> Hängt eine iCalendar-Datei (*.ics) an die ausgehenden
+      E-Mail-Benachrichtigungen. Sie enthält einen Kalendereintrag zur
+      entsprechenden Aufgabe. Falls vom E-Mail-Programm des Empfängers
+      unterstützt, kann man diese iCalendar-Datei dann direkt in den Kalenders
+      des Empfängers importieren. Ansonsten muss sie zuerst zwischengespeichert
+      und dann als Schritt 2 in den gewünschten Kalender eingelesen werden.</p>
+    <p> </p>
+    <h3>Nachricht definieren</h3>
+    <p>Es öffnet sich ein Dialog zur Definition und Formatierung des Betreffs
+      und des E-Mail-Textes. Zur Formatierung des E-Mail-Textes gibt es zwei
+      mögliche Formate, die über Tab's&nbsp;konfigurierbar sind: 'Normaler Text'
+      und 'Html Code'. Das beim Schließen des Dialogs gerade aktive Tab bestimmt
+      über das Format der Benachrichtigungen. Verwendung und Unterschied dieser
+      zwei Formate sind aus den folgenden Erklärungen ersichtlich.</p>
+    <p>Der Button 'Standard' setzt zurück auf den
+      Standard-Benachrichtigungstext.</p>
+    <h3>Nachricht definieren - Tab 'Normaler Text'</h3>
+    <p>Im ersten Dialog-Tab zur Definition einer Normal-Text-Benachrichtigung
+      kann der E-Mail-Text, die Schriftart und die Schriftgröße eingegeben und
+      formatiert werden. Die Formatierung des Textes bietet folgende
+      Möglichkeiten.</p>
+    <h4><a id="variables" name="variables"></a>Variablen</h4>
+    <p> Innerhalb des E-Mail-Textes wird der Gebrauch von Variablen unterstützt.
+      Als Variablen sind <a href="printing.html#variables">dieselben wie
+        innerhalb der XSL-FO-Druckvorlagen</a> einsetzbar. Um hier im
+      E-Mail-Text als Variable erkannt zu werden, muss der Variable nur das
+      Dollar-Zeichen (<span style="color: red;">$</span>) vorangestellt werden.
+      Beispiele: <span style="color: red;">$n_mdate_str, $n_name,
+        $p_congregation, $n_study</span> ... Aus dem Standard-Text ist der
+      Einsatz der Variablen gut ersichtlich.</p>
+    <p>Eine Variable die nur in der E-Mail-Benachrichtigung zur Verfügung steht
+      ist: <span style="color: red;">$globalcomment</span>. Sie enthält den
+      globalen Kommentar der im <a href="mailing.html">Benachrichtigungsdialog</a>
+      eingetragen werden kann.</p>
+    <h4><span>Zeilenumbruch und Einrückung</span><span></span></h4>
+    <p> Für einzelne Zeilen in der E-Mail-Text-Definition, kann der
+      Zeilenumbruch ab einer gewissen Zeilenlänge, sowie die Einrückung der
+      umgebrochenen Zeilen eingestellt werden. Dies ist besonders praktisch für
+      flexible Zeilen, deren Länge im Voraus nicht abzusehen ist, beispielsweise
+      beim Einsatz von Variablen. Zudem ist es möglich eine oder mehrere Zeilen
+      komplett zu ignorieren, falls die in der Definitionszeile verwendeten
+      Variablen alle ohne Inhalt, also leer sind.</p>
+    <p>Das Format sieht folgendermaßen aus: <span style="color: red;">$[Zeilenlänge][:Einrückung][?:Zeilensprung]</span>.<br>
+      Die Definition dafür muss <span style="text-decoration: underline;">immer
+        am Ende</span> der jeweiligen Zeile stehen!</p>
+    <h4>Beispiele</h4>
+    <ul>
+      <li>Um eine lange Zeile, ab einer Länge von 79 Zeichen umzubrechen, setze
+        an das Zeilenende: <span style="color: red;">$79</span></li>
+      <li>Um die umgebrochenen Zeilen zusätzlich um 10 Zeichen einzurücken,
+        setze an das Zeilenende: <span style="color: red;">$79:10</span></li>
+      <li>Um die umgebrochene und die folgende Zeile zu überspringen, <span style="text-decoration: underline;">in
+          dem Fall</span> das die verwendeten Variablen dort alle leer sind,
+        setze: <span style="color: red;">$?2<br>
+        </span> Der Zähler bezeichnet hier die Zeilen die übersprungen werden
+        sollen, wenn alle verwendeten Variablen dieser Zeile leer sind.<br>
+      </li>
+      <li>Eine komplette Zeile mit Variable und Umbruchdefinition könnte so
+        aussehen: <span style="color: red;"><span>SCHEMA:&nbsp;&nbsp;&nbsp;
+            $n_scheme $79:10</span></span></li>
+      <li>Eine komplette Zeile mit Variable, Umbruchdefinition und Zeilensprung
+        könnte so aussehen: <span style="color: red;"><span>KOMMENTAR:
+            $n_comment $79:9?2</span></span></li>
+    </ul>
+    <h3>Nachricht definieren - Tab 'Html Code'</h3>
+    <p>In dem zweiten Dialog-Tab kann die Benachrichtigung als Html-Code
+      definiert werden. Es gelten sie entsprechenden Regeln zur Definition von
+      Html-Code. Der Html-Code kann auch in einem dafür geeigneten Html-Editor
+      erstellt und dann per Copy/Paste hier eingefügt werden. Im Folgenden noch
+      einige Erläuterungen dazu.</p>
+    <h4>Variablen</h4>
+    <p>Es können dieselben Variablen eingesetzt werden wie bei der Definition
+      von Normal-Text-Benachrichtigungen (<a href="#variables">siehe oben</a>).
+      Die Variablen dürfen nur innerhalb des &lt;body&gt; Elements und müssen
+      außerhalb von Markup Tags (alles was innerhalb von &lt;&gt; definiert ist)
+      stehen; anderseits werden sie als Variablen ignoriert.</p>
+    <h4>Vorschau</h4>
+    <p>Über den Button 'Vorschau' lässt sich der aktuelle Code im
+      Standardbrowser des Betriebssystem anzeigen. </p>
+    <h3>Report anzeigen</h3>
+    <p>Öffnet den E-Mail-Report. Dieser ermöglicht es z.B. versandte
+      Benachrichtigungen nachzuvollziehen oder eventuelle Fehler in der
+      E-Mail-Übermittlung aufzuspüren.</p>
+    <p> </p>
+    <h2>Backup<br>
+    </h2>
+    <h3>Backupverzeichnisse</h3>
+    <p>In dieser Textbox können ein oder mehrere Backupverzeichnisse eingetragen
+      werden. Jede einzelne Zeile repräsentiert einen neuen Sicherungspfad. Die
+      Pfade können auch relativ angegeben werden und beziehen sich dann auf den
+      Anwendungs-Ordner des TMOrganizer.</p>
+    <p>Möchte man ein Backup nur auf einem bestimmten Computer ausführen lassen,
+      kann man den Computernamen vor die Pfadangabe setzen und durch einen
+      doppelten Doppelpunkt vom restlichen Pfad differenzieren (z.B. <span style="color: red;">Computername::Pfad</span>).</p>
+    <p>Ein Backup des Projekts wird automatisch jedes Mal vor dem Öffnen der
+      Datei erzeugt. Das Backup wird mit dessen vollständigen Pfad innerhalb des
+      Backupverzeichnisses erzeugt und es wird nur angelegt, wenn sich die Daten
+      zum letzten Stand verändert haben.<br>
+    </p>
+    <h3>Maximale Anzahl Backups/Datei</h3>
+    <p>Hier kann man die Anzahl der Backups pro Datei definieren. Ältere Backups
+      werden automatisch entfernt.<br>
+    </p>
+    <h3>Backup auch beim Schließen</h3>
+    <p>Ein Backup wird, im Falle einer Modifikation, zusätzlich auch beim
+      Schließen des Projekts angelegt. Da dann eventuelle Änderungen beim
+      Schließen der Datei gespeichert werden, entfällt logischerweise ein Backup
+      beim Öffnen in den meisten Fällen.<br>
+    </p>
+    <footer>
+      <table>
+        <tbody>
+          <tr>
+            <td>TMOrganizer - Hilfe </td>
+            <td>Copyright © 2016-2017 Harald Hanöfner - All rights reserved </td>
+          </tr>
+        </tbody>
+      </table>
+    </footer>
+  </body>
+</html>

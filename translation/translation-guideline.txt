@@ -1,0 +1,65 @@
+===============================================================================
+TRANSLATION GUIDELINE FOR TMORGANIZER
+===============================================================================
+
+This script give you some short practical rules for the translation process. 
+There are three different categories of files to translate: User interface, 
+print templates and schemes. For each category you will find here a step by 
+step list to translate these files.
+
+Please consider especially the important hints at the end of this document!
+
+If you finish the process send the translated files back to the author. He 
+will integrate it to the TMOrganizer project. Thank you very much!
+
+Currently, this guideline isn't in a finish state and can be incomplete in 
+some details. In case of obscurities ask/mail the author.
+
+Hanöfner Harald
+support@tmorganizer.4hy.de
+http://www.tmorganizer.4hy.de
+
+
+===================
+  USER INTERFACE
+===================
+
+1. Download Poedit from https://poedit.net/ and install it.
+2. Open the file "TMOrganizer.po" with Poedit
+3. Check/Set file properties over the menu item "Catalogue/Properties..."
+4. Start translating and don't forget saving :-)
+
+
+===================
+  PRINT TEMPLATES
+===================
+
+1. Open the file "messages.xml" in your desired text/xml editor
+2. Translate the text inside the specific lines for your language in
+   consideration of the line length and line breaks of the source language
+
+
+===================
+     SCHEMES
+===================
+
+1. Open the html template files one by one with your desired text/wysiwyg 
+   editor
+2. Translate the content text in consideration of the line length and line
+   breaks of the source language
+
+
+===================
+ !IMPORTANT HINTS!
+===================
+
+* Never translate words with a leading dollar sign '$', percent sign '%' or 
+  words inside curly brackets '{}'. These are variables!
+* Use line breaks at the same position and with the same quantity as in the 
+  source language
+* Consider the text length of the source language as well as possible
+
+And: You can do it ;-)
+
+
+===============================================================================

@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- *********************************************************************** -->
+<!-- XML language translation file for TMOrganizer XSL-Templates -->
+<!-- Author: Hanöfner Harald -->
+<!-- Translator for Portuguese: Mürnseer Thomas -->
+<!-- *********************************************************************** -->
+
+<messages>
+  <NoValidData>
+  	<tmsg lang="en">No valid data for printing found!</tmsg>
+  	<tmsg lang="de">Keine gültigen Druckdaten vorhanden!</tmsg>
+  	<tmsg lang="pt_PT">Não existem dados correctos!</tmsg>
+  </NoValidData>
+  <ProgramCaptionUNI>
+  	<tmsg lang="en">Meetings</tmsg>
+  	<tmsg lang="de">Zusammenkünfte</tmsg>
+  	<tmsg lang="pt_PT">Reuniões</tmsg>
+  </ProgramCaptionUNI>
+  <MidWeekMeeting>
+  	<tmsg lang="en">Midweek Meeting Schedule</tmsg>
+  	<tmsg lang="de">Zusammenkunft unter der Woche</tmsg>
+  	<tmsg lang="pt_PT">Reunião durante a semana</tmsg>
+  </MidWeekMeeting>
+  <AssignmentCaption>
+  	<tmsg lang="en">OUR CHRISTIAN LIFE AND MINISTRY
+  	  MEETING ASSIGNMENT</tmsg>
+  	<tmsg lang="de">AUFGABE IN DER
+  	  LEBEN-UND-DIENST-ZUSAMMENKUNFT</tmsg>
+  	<tmsg lang="pt_PT">DESIGNAÇÃO PARA A REUNIÃO
+      VIDA E MINISTÉRIO CRISTÃOS</tmsg>
+  </AssignmentCaption>
+  <AssignmentFootnoteP1>
+  	<tmsg lang="en">Note to student:</tmsg>
+  	<tmsg lang="de">Hinweis:</tmsg>
+  	<tmsg lang="pt_PT">Nota ao estudante:</tmsg>
+  </AssignmentFootnoteP1>
+  <AssignmentFootnoteP2>
+  	<tmsg lang="en">The source material for your assignment can
+      be found in the Life and Ministry Meeting Workbook. Please
+      work on the counsel point noted above, which is discussed in
+      the Ministry School book. You should</tmsg>
+  	<tmsg lang="de">Das Quellenmaterial für deine Aufgabe steht im
+      Arbeitsheft der Leben-und-Dienst-Zusammenkunft. Achte bitte
+      auf den oben genannten Schulungspunkt aus dem
+      Predigtdienstschul-Buch.</tmsg>
+  	<tmsg lang="pt_PT">A fonte de matéria para a sua
+      designação encontra-se no manual de actividades da Reunião
+      Vida e Ministério. Por favor, trabalhe o ponto de conselho que
+      está mencionado acima e que é abordado no livro Escola
+      do Ministério.</tmsg>
+  </AssignmentFootnoteP2>
+  <AssignmentFootnoteP3>
+  	<tmsg lang="en">bring your book with
+      you to the Life and Ministry Meeting.</tmsg>
+  	<tmsg lang="de">Bringe bitte dein Buch zur Leben-und-Dienst-Zusammenkunft mit.</tmsg>
+  	<tmsg lang="pt_PT">Deverá trazer consigo o seu livro para a
+      Reunião Vida e Ministério.</tmsg>
+  </AssignmentFootnoteP3>
+  <Assignment>
+  	<tmsg lang="en">Assignment</tmsg>
+  	<tmsg lang="de">Aufgabe</tmsg>
+  	<tmsg lang="pt_PT">Designação</tmsg>
+  </Assignment>
+  <CounselPoint>
+  	<tmsg lang="en">Counsel point</tmsg>
+  	<tmsg lang="de">Schulungspunkt</tmsg>
+  	<tmsg lang="pt_PT">Ponto de conselho</tmsg>
+  </CounselPoint>
+  <StudyShort>
+  	<tmsg lang="en">S</tmsg>
+  	<tmsg lang="de">L</tmsg>
+  	<tmsg lang="pt_PT">E</tmsg>
+  </StudyShort>
+  <Room>
+  	<tmsg lang="en">Room</tmsg>
+  	<tmsg lang="de">Raum</tmsg>
+  	<tmsg lang="pt_PT">Sala</tmsg>
+  </Room>
+  <Room1>
+  	<tmsg lang="en">Main hall</tmsg>
+  	<tmsg lang="de">Hauptsaal</tmsg>
+  	<tmsg lang="pt_PT">Salão principal</tmsg>
+  </Room1>
+  <Room2>
+  	<tmsg lang="en">Auxiliary classroom</tmsg>
+  	<tmsg lang="de">Nebenraum</tmsg>
+  	<tmsg lang="pt_PT">1ª Sala auxiliar</tmsg>
+  </Room2>
+  <Room3>
+  	<tmsg lang="en">Auxiliary classroom 2</tmsg>
+  	<tmsg lang="de">Nebenraum 2</tmsg>
+  	<tmsg lang="pt_PT">2ª Sala auxiliar</tmsg>
+  </Room3>
+  <Date>
+  	<tmsg lang="en">Date</tmsg>
+  	<tmsg lang="de">Datum</tmsg>
+  	<tmsg lang="pt_PT">Data</tmsg>
+  </Date>
+  <Time>
+  	<tmsg lang="en">Time</tmsg>
+  	<tmsg lang="de">Zeit</tmsg>
+  	<tmsg lang="pt_PT">Tempo</tmsg>
+  </Time>
+  <Name>
+  	<tmsg lang="en">Name</tmsg>
+  	<tmsg lang="de">Name</tmsg>
+  	<tmsg lang="pt_PT">Nome</tmsg>
+  </Name>
+  <Assistant>
+  	<tmsg lang="en">Assistant</tmsg>
+  	<tmsg lang="de">Partner</tmsg>
+  	<tmsg lang="pt_PT">Ajudante</tmsg>
+  </Assistant>
+  <Exercise>
+  	<tmsg lang="en">Exercise</tmsg>
+  	<tmsg lang="de">Übung</tmsg>
+  	<tmsg lang="pt_PT">Exercício</tmsg>
+  </Exercise>
+  <Scheme>
+  	<tmsg lang="en">Scheme</tmsg>
+  	<tmsg lang="de">Schema</tmsg>
+  	<tmsg lang="pt_PT">Modelo</tmsg>
+  </Scheme>
+  <Prayer>
+  	<tmsg lang="en">Prayer</tmsg>
+  	<tmsg lang="de">Gebet</tmsg>
+  	<tmsg lang="pt_PT">Oração</tmsg>
+  </Prayer>
+  <Congregation>
+  	<tmsg lang="en">Congregation</tmsg>
+  	<tmsg lang="de">Versammlung</tmsg>
+  	<tmsg lang="pt_PT">Congregação</tmsg>
+  </Congregation>
+  <Creator>
+  	<tmsg lang="en">Creator</tmsg>
+  	<tmsg lang="de">Ersteller</tmsg>
+  	<tmsg lang="pt_PT">Criador</tmsg>
+  </Creator>
+  <Student>
+  	<tmsg lang="en">Student</tmsg>
+  	<tmsg lang="de">Teilnehmer</tmsg>
+  	<tmsg lang="pt_PT">Estudante</tmsg>
+  </Student>
+  <Chairman>
+  	<tmsg lang="en">Chairman</tmsg>
+  	<tmsg lang="de">Vorsitzender</tmsg>
+  	<tmsg lang="pt_PT">Presidente</tmsg>
+  </Chairman>
+  <Counselor2>
+  	<tmsg lang="en">Auxiliary Classroom Counselor</tmsg>
+  	<tmsg lang="de">Ratgeber Nebenraum</tmsg>
+  	<tmsg lang="pt_PT">Dirigente Segundo Salão</tmsg>
+  </Counselor2>
+  <Reader>
+  	<tmsg lang="en">Reader</tmsg>
+  	<tmsg lang="de">Leser</tmsg>
+  	<tmsg lang="pt_PT">Leitor</tmsg>
+  </Reader>
+  <Conductor>
+  	<tmsg lang="en">Conductor</tmsg>
+  	<tmsg lang="de">Leiter</tmsg>
+  	<tmsg lang="pt_PT">Condutor</tmsg>
+  </Conductor>
+  <Page>
+  	<tmsg lang="en">Page</tmsg>
+  	<tmsg lang="de">Seite</tmsg>
+  	<tmsg lang="pt_PT">Pagina</tmsg>
+  </Page>
+  <Comment>
+  	<tmsg lang="en">Comment</tmsg>
+  	<tmsg lang="de">Kommentar</tmsg>
+  	<tmsg lang="pt_PT">Comentário</tmsg>
+  </Comment>
+  <None>
+  	<tmsg lang="en">None</tmsg>
+  	<tmsg lang="de">Keiner</tmsg>
+  	<tmsg lang="pt_PT">Ninguém</tmsg>
+  </None>
+  <CounselForm>
+  	<tmsg lang="en">Counsel Form</tmsg>
+  	<tmsg lang="de">Schulungsplan</tmsg>
+  	<tmsg lang="pt_PT">Características de Oratória</tmsg>
+  </CounselForm>
+  <Study>
+  	<tmsg lang="en">Study</tmsg>
+  	<tmsg lang="de">Lerneinheit</tmsg>
+  	<tmsg lang="pt_PT">Estudo</tmsg>
+  </Study>
+  <Dates>
+  	<tmsg lang="en">Dates</tmsg>
+  	<tmsg lang="de">Daten</tmsg>
+  	<tmsg lang="pt_PT">Dados</tmsg>
+  </Dates>
+  <ExerciseDone>
+  	<tmsg lang="en">Exercise done</tmsg>
+  	<tmsg lang="de">Übung erledigt</tmsg>
+  	<tmsg lang="pt_PT">Exercício feito</tmsg>
+  </ExerciseDone>
+  <Of>
+  	<tmsg lang="en">of</tmsg>
+  	<tmsg lang="de">von</tmsg>
+  	<tmsg lang="pt_PT">de</tmsg>
+  </Of>
+  <Students>
+  	<tmsg lang="en">Students</tmsg>
+  	<tmsg lang="de">Teilnehmer</tmsg>
+  	<tmsg lang="pt_PT">Estudante</tmsg>
+  </Students>
+  <PhoneNo>
+  	<tmsg lang="en">Phone no.</tmsg>
+  	<tmsg lang="de">Telefon-Nr.</tmsg>
+  	<tmsg lang="pt_PT">Numero telefone</tmsg>
+  </PhoneNo>
+  <Email>
+  	<tmsg lang="en">E-Mail</tmsg>
+  	<tmsg lang="de">E-Mail</tmsg>
+  	<tmsg lang="pt_PT">E-Mail</tmsg>
+  </Email>
+  <Group>
+  	<tmsg lang="en">Group</tmsg>
+  	<tmsg lang="de">Gruppe</tmsg>
+  	<tmsg lang="pt_PT">Grupo</tmsg>
+  </Group>
+  <Annotations>
+  	<tmsg lang="en">Annotations</tmsg>
+  	<tmsg lang="de">Anmerkungen</tmsg>
+  	<tmsg lang="pt_PT">Anotações</tmsg>
+  </Annotations>
+  <Note>
+  	<tmsg lang="en">Note</tmsg>
+  	<tmsg lang="de">Hinweis</tmsg>
+  	<tmsg lang="pt_PT">Nota</tmsg>
+  </Note>
+  <MonthsNames>
+  	<tmsg lang="en">January,February,March,April,May,June,July,August,September,October,November,December</tmsg>
+  	<tmsg lang="de">Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember</tmsg>
+  	<tmsg lang="pt_PT">janeiro,fevereiro,março,abril,maio,junho,julho,agosto,setembro,outubro,novembro,dezembro</tmsg>
+  </MonthsNames>
+  <Weekdays_short>
+  	<tmsg lang="en">Mon,Tue,Wed,Thu,Fri,Sat,Sun</tmsg>
+  	<tmsg lang="de">Mo,Di,Mi,Do,Fr,Sa,So</tmsg>
+  	<tmsg lang="pt_PT">seg,ter,qua,qui,sex,sáb,dom</tmsg>
+  </Weekdays_short>
+  <DateFormat>
+  	<tmsg lang="en">$B, $D $M $Y</tmsg>
+  	<tmsg lang="de">$B, $D. $M $Y</tmsg>
+  	<tmsg lang="pt_PT">$B, $D de $M de $Y</tmsg>
+  </DateFormat>
+</messages>

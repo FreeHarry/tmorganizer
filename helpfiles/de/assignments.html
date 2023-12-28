@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta content="text/html; charset=UTF-8" http-equiv="content-type">
+    <title>Aufgaben</title>
+    <meta content="Hanöfner Harald" name="author">
+    <meta content="BlueGriffon wysiwyg editor" name="generator">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <link href="../design.css" type="text/css" rel="stylesheet">
+    <script language="javascript" type="text/javascript" src="../helper.js">
+</script> </head>
+  <body onload="javascript:GenTableOfContents();">
+    <h1>Aufgabenverwaltung </h1>
+    <div id="globtoc"> <a class="signlink" title="Parent" href="index_managing.html">◄&nbsp;</a>
+      <a class="signlink" title="Table of contents" href="javascript:ToogleContent('toc')">&nbsp;Inhalt▼</a>
+    </div>
+    <div id="toc"> </div>
+    <p> Die Aufgabenverwaltung zeigt alle im Projekt enthaltenen Aufgaben an.
+      Dort lassen sich die Aufgaben editieren, drucken oder löschen. Über eine
+      Filterfunktion kann man Aufgaben schnell finden und bearbeiten.
+      Modifikationen in der Aufgabenverwaltung werden nach dem Schließen des
+      Fensters auch im Zusammenkunftsbaum der <a href="mainview.html">Hauptansicht</a>
+      wirksam. </p>
+    <hr>
+    <h2> Die Liste der Aufgaben<br>
+    </h2>
+    <p> In der Aufgabenliste erscheinen alle Aufgaben des geöffneten
+      TMO-Projekts. Die einzelnen Spalten zeichnen eine Übersicht der
+      Eigenschaften jeder Aufgaben. Über ein Kontextmenü sind diverse Funktionen
+      zum Bearbeiten der Aufgaben möglich. Die einzelnen Funktionen des
+      Kontextmenüs werden hier nicht weiter erläutert, da sie sich eigentlich
+      schon durch sich selbst gut erklären.</p>
+    <h3>Symbolik und Farben</h3>
+    Siehe die entsprechende Beschreibung in der <a href="mainview.html#symbolism">Hauptansicht</a>.<br>
+    <h3>Der Aufgaben-Edit-Dialog</h3>
+    <h3> </h3>
+    <p> Siehe die entsprechende Beschreibung in der <a href="mainview.html#edit_dialog">Hauptansicht</a>.<br>
+    </p>
+    <h3> Die Filterfunktionalität<br>
+    </h3>
+    <p> Die Filterfunktion in der Aufgabenverwaltung ist der Suche in der <a href="toolbar.html">Toolbar</a>
+      relativ ähnlich, mit einem signifikanten Unterschied: Die Unterstützung
+      von <a href="#regex">regulären Ausdrücken</a>. Im Folgenden einige
+      Details ...<br>
+    </p>
+    <h4> Standard<br>
+    </h4>
+    <p> Als Standard sind sogenannte 'Wildcards' erlaubt (<span style="color: red;">*</span>
+      und <span style="color: red;">?</span>). Dabei steht das Sternchen für
+      eine beliebige Anzahl beliebiger Zeichen. Das Fragezeichen filtert nur
+      nach einem einzelnen beliebigen Zeichen. Die Beachtung von
+      Groß/Kleinschreibung kann im Filtermenü eingestellt werden. Jede Zelle der
+      Aufgabenliste wird jeweils getrennt betrachtet.</p>
+    <p>Durch einen senkrechten Strich (<span style="color: red;">|</span>)
+      können Filtertexte im Filtertextfenster separiert werden. Es wird dann
+      nach jedem Filtertext getrennt gefiltert.<br>
+    </p>
+    <h4> Filtermenü<br>
+    </h4>
+    <p> Das Filtermenü stellt unter anderem die Auswahl diverser Filterbereiche
+      zur Verfügung, beispielsweise das Filtern in allen Aufgaben der letzten
+      Woche oder des aktuellen Jahres. Wird ein Bereich angewählt bleibt er bis
+      zur Anwahl eines anderen aktiv.</p>
+    <p>Über die Funktion 'Leere Aufgaben anzeigen' lassen sich auch leere
+      Aufgaben anzeigen. Des weiteren kann man im Menü zwei Optionen an- oder
+      ausschalten. Erstens, die Beachtung von Groß/Kleinschreibung und zweitens,
+      die Verwendung 'Regulärer Ausdrücke'. Letzteres wird im nächsten Abschnitt
+      erklärt.<br>
+    </p>
+    <h4> <a id="regex" name="regex"></a>Reguläre Ausdrücke<br>
+    </h4>
+    <p> Reguläre Ausdrücke sind eine mächtige Form des Suchens. Im TMOrganizer
+      wird die Syntax der regulären Ausdrücke der Programmiersprache Python
+      verwendet. In einem 'Regulären Ausdruck' haben bestimmte Zeichen,
+      sogenannte Metazeichen, eine spezifische Bedeutung (z.B. <span style="color: red;">[
+        ] ( ) { } | ? + - * ^ $ \ .</span> ). Die Metaqualität eines Zeichens
+      kann durch einen vorangestellten Backslash (<span style="color: red;">\</span>)
+      aufgehoben werden. Alle übrigen Zeichen des Alphabets stehen für sich
+      selbst. Um weitere Details und Infos zu erhalten, siehe auch in <a target="_blank"
+        href="http://de.wikipedia.org/wiki/Regul%C3%A4rer_Ausdruck">Wikipedia</a>.</p>
+    <p>Die folgende Tabelle zeigt einen kurzen Auszug von einigen wichtigen
+      regulären Ausdrücken und ihrer Bedeutung.<br>
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <td>Metazeichen</td>
+          <td>Bedeutung<br>
+          </td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span style="color: #006600;">^</span><br>
+          </td>
+          <td>Steht für den Zeilen- oder Zeichenkettenanfang.</td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">$</span><br>
+          </td>
+          <td>Steht für das Zeilen- oder Zeichenkettenende.<br>
+          </td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">\</span><br>
+          </td>
+          <td>Hebt die Metabedeutung des nächsten Zeichens auf (erlaubt z.B.
+            nach '*', '?', usw. zu suchen)<br>
+          </td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">.</span><br>
+          </td>
+          <td>Steht normalerweise für ein beliebiges Zeichen, außer dem
+            Zeilenende. Innerhalb [ ] ist die Metabedeutung aufgehoben.<br>
+          </td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">?</span><br>
+          </td>
+          <td>Der voranstehende Ausdruck muss null- oder einmal vorkommen.<br>
+          </td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">+</span><br>
+          </td>
+          <td>Der voranstehende Ausdruck muss mindestens einmal vorkommen, darf
+            aber auch mehrfach vorkommen.<br>
+          </td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">*</span><br>
+          </td>
+          <td>Der voranstehende Ausdruck darf beliebig oft (auch keinmal)
+            vorkommen.<br>
+          </td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">|</span><br>
+          </td>
+          <td>Erlaubt die Anordnung alternativer Ausdrücke (z.B. 'ABC|abc'). </td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">{M,N}</span> </td>
+          <td>Kennzeichnet das Minimum M und das Maximum N an Übereinstimmungen.
+            M kann 0 sein und N kann weggelassen werden.</td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">[…]</span> </td>
+          <td>Kennzeichnet einen Satz von Zeichen.</td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">[^…]</span> </td>
+          <td>Passt auf jedes Zeichen, ausgenommen die Zeichen innerhalb der
+            Klammer.<br>
+          </td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">\d</span><br>
+          </td>
+          <td>Eine Ziffer [0-9]<br>
+          </td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">\D</span><br>
+          </td>
+          <td>Ein Zeichen, das keine Ziffer ist, also [^\d]<br>
+          </td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">\s</span></td>
+          <td>Ein Leerraumzeichen; meist zumindest das Leerzeichen und die
+            Klasse der Steuerzeichen \f, \n, \r, \t und \v</td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">\S</span></td>
+          <td>Ein Zeichen, das kein Leerraumzeichen ist, also [^\s]</td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">\w</span><br>
+          </td>
+          <td>Ein Buchstabe, eine Ziffer oder der Unterstrich, also [a-zA-Z_0-9]
+            (und evtl. weitere Buchstaben, z.B. Umlaute)<br>
+          </td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">\W</span><br>
+          </td>
+          <td>Ein Zeichen, das weder Buchstabe noch Zahl noch Unterstrich ist,
+            also [^\w]<br>
+          </td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">(abc)</span><br>
+          </td>
+          <td>Klammern fassen Ausdrücke zu Gruppen zusammen.</td>
+        </tr>
+      </tbody>
+    </table>
+    <footer>
+      <table>
+        <tbody>
+          <tr>
+            <td>TMOrganizer - Hilfe </td>
+            <td>Copyright © 2016-2017 Harald Hanöfner - All rights reserved </td>
+          </tr>
+        </tbody>
+      </table>
+    </footer>
+  </body>
+</html>

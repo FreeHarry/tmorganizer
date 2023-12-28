@@ -1,0 +1,37 @@
+[OPTIONS]
+Compatibility=1.1 or later
+Compiled file=..\help\TMOrganizer-en.chm
+Contents file="TMOrganizer-en.hhc"
+Default Window=TMOrganizer
+Default topic=en\intro.html
+Display compile progress=No
+Full-text search=Yes
+Language=0x809 Englisch (Groﬂbritannien)
+Title=TMOrganizer
+
+[WINDOWS]
+TMOrganizer="TMOrganizer","TMOrganizer-en.hhc",,"en\intro.html","en\index.html",,,,,0x63520,220,0x384e,[286,316,855,698],,,,,,,0
+
+
+[FILES]
+en\intro.html
+en\absences.html
+en\assignments.html
+en\configuration.html
+en\mailing.html
+en\mainview.html
+en\members.html
+en\menubar.html
+en\printing.html
+en\shortcuts.html
+en\system_requirements.html
+en\toolbar.html
+en\changelog.html
+en\index.html
+en\index_configuration.html
+en\index_elements.html
+en\index_managing.html
+..\app.ico
+
+[INFOTYPES]
+
