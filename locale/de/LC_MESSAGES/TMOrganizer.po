@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer\n"
-"POT-Creation-Date: 2017-07-24 20:00+0200\n"
+"POT-Creation-Date: 2017-07-30 14:45+0200\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Hanöfner Harald <>\n"
 "Language-Team: Hanöfner Harald <support@tmorganizer.4hy.de>\n"
@@ -60,8 +60,8 @@ msgstr "Abgelaufene Abwesenheiten bereinigen"
 
 #: apps/TMOrganizer/absencemanager.py:131
 #: apps/TMOrganizer/meetingmanager.py:106 apps/TMOrganizer/nodemanager.py:93
-#: apps/TMOrganizer/studentmanager.py:129 apps/TMOrganizer/tmogui.py:123
-#: apps/TMOrganizer/tmogui.py:392 apps/TMOrganizer/tmogui.py:923
+#: apps/TMOrganizer/studentmanager.py:129 apps/TMOrganizer/tmogui.py:121
+#: apps/TMOrganizer/tmogui.py:390 apps/TMOrganizer/tmogui.py:917
 msgid "Close"
 msgstr "Schließen"
 
@@ -71,7 +71,7 @@ msgid "The absence '{date}, {name}' exist already. Overwrite?"
 msgstr "Die Abwesenheit '{date}, {name}' existiert bereits. Überschreiben?"
 
 #: apps/TMOrganizer/absencemanager.py:200 apps/TMOrganizer/schedulepanel.py:430
-#: apps/TMOrganizer/tmogui.py:1713
+#: apps/TMOrganizer/tmogui.py:1711
 msgid "Overwrite?"
 msgstr "Überschreiben?"
 
@@ -95,13 +95,14 @@ msgstr[1] "{num} selektierte Abwesenheiten wurden übersprungen!"
 #: apps/TMOrganizer/printing.py:849 apps/TMOrganizer/schedulepanel.py:306
 #: apps/TMOrganizer/schedulepanel.py:363 apps/TMOrganizer/schedulepanel.py:526
 #: apps/TMOrganizer/schedulepanel.py:596 apps/TMOrganizer/schedulepanel.py:640
-#: apps/TMOrganizer/studyeditdlg.py:296
+#: apps/TMOrganizer/studyeditdlg.py:300
 #: apps/TMOrganizer/test/import_from_tms_project.py:104
-#: apps/TMOrganizer/tmogui.py:926 apps/TMOrganizer/tmogui.py:942
-#: apps/TMOrganizer/tmogui.py:1049 apps/TMOrganizer/tmogui.py:1131
-#: apps/TMOrganizer/tmogui.py:1226 apps/TMOrganizer/tmogui.py:2411
-#: apps/TMOrganizer/tmogui.py:2490 apps/TMOrganizer/tmogui.py:2515
-#: apps/TMOrganizer/tmogui.py:2525 apps/TMOrganizer/tmogui.py:2712
+#: apps/TMOrganizer/tmogui.py:919 apps/TMOrganizer/tmogui.py:932
+#: apps/TMOrganizer/tmogui.py:946 apps/TMOrganizer/tmogui.py:1053
+#: apps/TMOrganizer/tmogui.py:1135 apps/TMOrganizer/tmogui.py:1230
+#: apps/TMOrganizer/tmogui.py:2413 apps/TMOrganizer/tmogui.py:2492
+#: apps/TMOrganizer/tmogui.py:2517 apps/TMOrganizer/tmogui.py:2527
+#: apps/TMOrganizer/tmogui.py:2714
 msgid "Information"
 msgstr "Information"
 
@@ -136,8 +137,8 @@ msgid "Add absences"
 msgstr "Abwesenheiten hinzufügen"
 
 #: apps/TMOrganizer/absencemanager.py:399 apps/TMOrganizer/printing.py:580
-#: apps/TMOrganizer/tmogui.py:187 apps/TMOrganizer/tmogui.py:1284
-#: apps/TMOrganizer/tmogui.py:1466
+#: apps/TMOrganizer/tmogui.py:185 apps/TMOrganizer/tmogui.py:1288
+#: apps/TMOrganizer/tmogui.py:1470
 msgid "Students"
 msgstr "Teilnehmer"
 
@@ -152,11 +153,11 @@ msgstr "Bis:"
 #: apps/TMOrganizer/absencemanager.py:432 apps/TMOrganizer/allocdlg.py:138
 #: apps/TMOrganizer/blockdlg.py:79 apps/TMOrganizer/mailformatdlg.py:137
 #: apps/TMOrganizer/meetingmanager.py:374 apps/TMOrganizer/nameeditdlg.py:145
-#: apps/TMOrganizer/nameeditdlg.py:332 apps/TMOrganizer/nodeeditdlg.py:247
+#: apps/TMOrganizer/nameeditdlg.py:331 apps/TMOrganizer/nodeeditdlg.py:247
 #: apps/TMOrganizer/optdlg.py:64 apps/TMOrganizer/printing.py:893
 #: apps/TMOrganizer/printing.py:1017 apps/TMOrganizer/propdlg.py:58
 #: apps/TMOrganizer/renamedlg.py:51 apps/TMOrganizer/studenteditdlg.py:115
-#: apps/TMOrganizer/studyeditdlg.py:148 apps/TMOrganizer/studyeditdlg.py:342
+#: apps/TMOrganizer/studyeditdlg.py:151 apps/TMOrganizer/studyeditdlg.py:346
 msgid "Ok"
 msgstr "Ok"
 
@@ -164,13 +165,13 @@ msgstr "Ok"
 #: apps/TMOrganizer/blockdlg.py:81 apps/TMOrganizer/conflictdlg.py:136
 #: apps/TMOrganizer/importdlg.py:148 apps/TMOrganizer/maildlg.py:113
 #: apps/TMOrganizer/mailformatdlg.py:138 apps/TMOrganizer/meetingmanager.py:375
-#: apps/TMOrganizer/nameeditdlg.py:146 apps/TMOrganizer/nameeditdlg.py:334
+#: apps/TMOrganizer/nameeditdlg.py:146 apps/TMOrganizer/nameeditdlg.py:333
 #: apps/TMOrganizer/nodeeditdlg.py:249 apps/TMOrganizer/optdlg.py:66
 #: apps/TMOrganizer/printing.py:669 apps/TMOrganizer/printing.py:894
 #: apps/TMOrganizer/printing.py:1019 apps/TMOrganizer/propdlg.py:60
 #: apps/TMOrganizer/renamedlg.py:53 apps/TMOrganizer/studenteditdlg.py:117
 #: apps/TMOrganizer/studentimportdlg.py:298
-#: apps/TMOrganizer/studyeditdlg.py:149 apps/TMOrganizer/studyeditdlg.py:343
+#: apps/TMOrganizer/studyeditdlg.py:152 apps/TMOrganizer/studyeditdlg.py:347
 #: lib/gui/hhMsgDlg.py:134 lib/gui/hhPwdDialog.py:136
 #: lib/gui/hhScrollMsgDlg.py:151
 msgid "Cancel"
@@ -333,7 +334,7 @@ msgid "Allocate {name}"
 msgstr "{name} zuweisen"
 
 #: apps/TMOrganizer/allocdlg.py:362 apps/TMOrganizer/conflictdlg.py:223
-#: apps/TMOrganizer/tmogui.py:1326
+#: apps/TMOrganizer/tmogui.py:1330
 msgid "No name"
 msgstr "Ohne Name"
 
@@ -489,8 +490,8 @@ msgid "Import"
 msgstr "Importieren"
 
 #: apps/TMOrganizer/importdlg.py:198 apps/TMOrganizer/tmoglob.py:836
-#: apps/TMOrganizer/tmoglob.py:840 apps/TMOrganizer/tmogui.py:978
-#: apps/TMOrganizer/tmogui.py:984
+#: apps/TMOrganizer/tmoglob.py:840 apps/TMOrganizer/tmogui.py:982
+#: apps/TMOrganizer/tmogui.py:988
 msgid "Unknown"
 msgstr "Unbekannt"
 
@@ -692,8 +693,8 @@ msgid "Pattern"
 msgstr "Muster"
 
 #: apps/TMOrganizer/meetingmanager.py:324 apps/TMOrganizer/nodemanager.py:154
-#: apps/TMOrganizer/studentmanager.py:211 apps/TMOrganizer/tmogui.py:1282
-#: apps/TMOrganizer/tmogui.py:2030
+#: apps/TMOrganizer/studentmanager.py:211 apps/TMOrganizer/tmogui.py:1286
+#: apps/TMOrganizer/tmogui.py:2032
 msgid "All"
 msgstr "Alle"
 
@@ -722,7 +723,7 @@ msgid "meetings"
 msgstr "Zusammenkünften"
 
 #: apps/TMOrganizer/meetingmanager.py:367
-#: apps/TMOrganizer/studentmanager.py:662 apps/TMOrganizer/tmogui.py:2283
+#: apps/TMOrganizer/studentmanager.py:662 apps/TMOrganizer/tmogui.py:2285
 msgid "Summary"
 msgstr "Zusammenfassung"
 
@@ -745,9 +746,9 @@ msgstr[1] "{num} Zusammenkünfte um {time} zwischen {date1} und {date2}"
 #: apps/TMOrganizer/meetingmanager.py:546
 #: apps/TMOrganizer/meetingmanager.py:552
 #: apps/TMOrganizer/meetingmanager.py:555 apps/TMOrganizer/propdlg.py:581
-#: apps/TMOrganizer/schedulepanel.py:251 apps/TMOrganizer/studyeditdlg.py:207
-#: apps/TMOrganizer/studyeditdlg.py:295 apps/TMOrganizer/tmogui.py:973
-#: apps/TMOrganizer/tmogui.py:974
+#: apps/TMOrganizer/schedulepanel.py:251 apps/TMOrganizer/studyeditdlg.py:210
+#: apps/TMOrganizer/studyeditdlg.py:299 apps/TMOrganizer/tmogui.py:977
+#: apps/TMOrganizer/tmogui.py:978
 msgid "None"
 msgstr "Keine"
 
@@ -781,7 +782,7 @@ msgid "Student name"
 msgstr "Teilnehmername"
 
 #: apps/TMOrganizer/nameeditdlg.py:119 apps/TMOrganizer/nameeditdlg.py:134
-#: apps/TMOrganizer/studyeditdlg.py:143
+#: apps/TMOrganizer/studyeditdlg.py:146
 msgid "Remove selection"
 msgstr "Selektion entfernen"
 
@@ -800,11 +801,11 @@ msgid_plural "{num} assistants: {names}"
 msgstr[0] "Partner: {names}"
 msgstr[1] "{num} Partner: {names}"
 
-#: apps/TMOrganizer/nameeditdlg.py:317
+#: apps/TMOrganizer/nameeditdlg.py:316
 msgid "Swap names"
 msgstr "Tausche Namen"
 
-#: apps/TMOrganizer/nameeditdlg.py:325
+#: apps/TMOrganizer/nameeditdlg.py:324
 msgid "Choose the assistant you want to swap"
 msgstr "Wähle den Teilnehmer, den du tauschen möchtest"
 
@@ -923,12 +924,12 @@ msgid "Study no."
 msgstr "Lerneinheit-Nr."
 
 #: apps/TMOrganizer/nodelist.py:59 apps/TMOrganizer/scheduletree.py:50
-#: apps/TMOrganizer/studyeditdlg.py:336 apps/TMOrganizer/studytree.py:34
+#: apps/TMOrganizer/studyeditdlg.py:340 apps/TMOrganizer/studytree.py:34
 msgid "Study closed"
 msgstr "Lerneinheit abgeschlossen"
 
 #: apps/TMOrganizer/nodelist.py:63 apps/TMOrganizer/scheduletree.py:55
-#: apps/TMOrganizer/studyeditdlg.py:338 apps/TMOrganizer/studytree.py:37
+#: apps/TMOrganizer/studyeditdlg.py:342 apps/TMOrganizer/studytree.py:37
 msgid "Exercise done"
 msgstr "Übung erledigt"
 
@@ -973,7 +974,7 @@ msgid "Choose filter columns"
 msgstr "Filterspalten auswählen"
 
 #: apps/TMOrganizer/nodemanager.py:174 apps/TMOrganizer/studentmanager.py:231
-#: apps/TMOrganizer/tmogui.py:2050
+#: apps/TMOrganizer/tmogui.py:2052
 #, python-brace-format
 msgid "in {col}"
 msgstr "in {col}"
@@ -982,7 +983,7 @@ msgstr "in {col}"
 #: apps/TMOrganizer/nodemanager.py:571 apps/TMOrganizer/printing.py:668
 #: apps/TMOrganizer/schedulepanel.py:182 apps/TMOrganizer/schedulepanel.py:713
 #: apps/TMOrganizer/studentmanager.py:282
-#: apps/TMOrganizer/studentmanager.py:331 apps/TMOrganizer/tmogui.py:142
+#: apps/TMOrganizer/studentmanager.py:331 apps/TMOrganizer/tmogui.py:140
 msgid "Print"
 msgstr "Drucken"
 
@@ -1004,7 +1005,7 @@ msgid "Send e-mail notification"
 msgstr "Sende E-Mail Benachrichtigung"
 
 #: apps/TMOrganizer/nodemanager.py:253 apps/TMOrganizer/schedulepanel.py:192
-#: apps/TMOrganizer/tmogui.py:400
+#: apps/TMOrganizer/tmogui.py:398
 msgid "Print..."
 msgstr "Drucken..."
 
@@ -1020,7 +1021,7 @@ msgstr "Als XML-Datei speichern..."
 msgid "Show empty assignments"
 msgstr "Leere Aufgaben anzeigen"
 
-#: apps/TMOrganizer/nodemanager.py:290 apps/TMOrganizer/tmogui.py:2013
+#: apps/TMOrganizer/nodemanager.py:290 apps/TMOrganizer/tmogui.py:2015
 msgid "Match case"
 msgstr "Groß-/Kleinschreibung beachten"
 
@@ -1028,7 +1029,7 @@ msgstr "Groß-/Kleinschreibung beachten"
 msgid "Use regular expressions"
 msgstr "Reguläre Ausdrücke verwenden"
 
-#: apps/TMOrganizer/nodemanager.py:302 apps/TMOrganizer/tmogui.py:2019
+#: apps/TMOrganizer/nodemanager.py:302 apps/TMOrganizer/tmogui.py:2021
 msgid "Inverse"
 msgstr "Invers"
 
@@ -1186,7 +1187,7 @@ msgstr "Gesperrte Zusammenkünfte einklappen"
 msgid "Fold expired meetings, after"
 msgstr "Abgelaufene Zusammenkünfte einklappen, nach"
 
-#: apps/TMOrganizer/optdlg.py:270 apps/TMOrganizer/tmodata.py:1894
+#: apps/TMOrganizer/optdlg.py:270 apps/TMOrganizer/tmodata.py:1890
 msgid "days"
 msgstr "Tagen"
 
@@ -1785,7 +1786,7 @@ msgid "Student has no name!"
 msgstr "Der Teilnehmer hat keinen Namen!"
 
 #: apps/TMOrganizer/studenteditdlg.py:166
-#: apps/TMOrganizer/studenteditdlg.py:177 apps/TMOrganizer/tmogui.py:2573
+#: apps/TMOrganizer/studenteditdlg.py:177 apps/TMOrganizer/tmogui.py:2575
 msgid "Error"
 msgstr "Fehler"
 
@@ -2021,7 +2022,7 @@ msgstr "Konnte die vCard-Dateien nicht importieren. Folgender Fehler trat auf:"
 
 #: apps/TMOrganizer/studentmanager.py:536
 #: apps/TMOrganizer/test/import_from_tms_project.py:89
-#: apps/TMOrganizer/tmogui.py:2270 apps/TMOrganizer/tmogui.py:2313
+#: apps/TMOrganizer/tmogui.py:2272 apps/TMOrganizer/tmogui.py:2315
 msgid "Import error"
 msgstr "Import Fehler"
 
@@ -2029,7 +2030,7 @@ msgstr "Import Fehler"
 msgid "Import/update student data"
 msgstr "Teilnehmerdaten importieren/aktualisieren"
 
-#: apps/TMOrganizer/studentmanager.py:619 apps/TMOrganizer/tmogui.py:2244
+#: apps/TMOrganizer/studentmanager.py:619 apps/TMOrganizer/tmogui.py:2246
 #, python-brace-format
 msgid "add one new"
 msgid_plural "add {num} new"
@@ -2043,17 +2044,17 @@ msgid_plural "update {num} existing"
 msgstr[0] "aktualisiere 1 Bestehenden"
 msgstr[1] "aktualisiere {num} Bestehende"
 
-#: apps/TMOrganizer/studentmanager.py:625 apps/TMOrganizer/tmogui.py:2250
+#: apps/TMOrganizer/studentmanager.py:625 apps/TMOrganizer/tmogui.py:2252
 msgid "Select, which students you want to import ..."
 msgstr "Selektiere, welche Teilnehmer du importieren möchtest ..."
 
-#: apps/TMOrganizer/studentmanager.py:626 apps/TMOrganizer/tmogui.py:2251
+#: apps/TMOrganizer/studentmanager.py:626 apps/TMOrganizer/tmogui.py:2253
 msgid "Import choice"
 msgstr "Importauswahl"
 
 #: apps/TMOrganizer/studentmanager.py:659
 #: apps/TMOrganizer/test/import_from_tms_project.py:101
-#: apps/TMOrganizer/tmogui.py:2280
+#: apps/TMOrganizer/tmogui.py:2282
 #, python-brace-format
 msgid "Imported students: {add} added and {mod} updated!"
 msgstr "Importierte Teilnehmer: {add} hinzugefügt und {mod} aktualisiert!"
@@ -2141,30 +2142,32 @@ msgstr "Zähler"
 msgid "Last date"
 msgstr "Letzte am"
 
-#: apps/TMOrganizer/studyeditdlg.py:105
+#: apps/TMOrganizer/studyeditdlg.py:108
 #, python-brace-format
 msgid "Edit study for {name}"
 msgstr "Editiere Lerneinheit für {name}"
 
-#: apps/TMOrganizer/studyeditdlg.py:117
+#: apps/TMOrganizer/studyeditdlg.py:120
 msgid "Study category and mode"
 msgstr "Lerneinheit; Kategorie und Modus"
 
-#: apps/TMOrganizer/studyeditdlg.py:129
-msgid "Find next study automatically (considered open studies)"
+#: apps/TMOrganizer/studyeditdlg.py:131
+msgid ""
+"Find next study automatically.\n"
+"(Open and reserved studies will be considered)"
 msgstr ""
-"Finde die nächste Lerneinheit automatisch (berücksichtigt offene "
-"Lerneinheiten)"
+"Finde die nächste Lerneinheit automatisch.\n"
+"(Offene und vorgemerkte Lerneinheiten werden berücksichtigt)"
 
-#: apps/TMOrganizer/studyeditdlg.py:133
+#: apps/TMOrganizer/studyeditdlg.py:136
 msgid "Studies"
 msgstr "Lerneinheiten"
 
-#: apps/TMOrganizer/studyeditdlg.py:138
+#: apps/TMOrganizer/studyeditdlg.py:141
 msgid "(You can select a study automatically or manually)"
 msgstr "(Die Lerneinheit kann automatisch oder manuell selektiert werden)"
 
-#: apps/TMOrganizer/studyeditdlg.py:293
+#: apps/TMOrganizer/studyeditdlg.py:297
 #, python-brace-format
 msgid ""
 "Should the choosen study category be set as default for\n"
@@ -2173,7 +2176,7 @@ msgstr ""
 "Soll die gewählte Kategorie der Lerneinheit als Standard für\n"
 "den Aufgabentyp '{atype}' gesetzt werden?"
 
-#: apps/TMOrganizer/studyeditdlg.py:319
+#: apps/TMOrganizer/studyeditdlg.py:323
 msgid "Edit unlinked study"
 msgstr "Editiere ungebunde Lerneinheit"
 
@@ -2182,7 +2185,7 @@ msgid "Import students from old TMS-Project"
 msgstr "Importiere Teilnehmer von altem TMS-Projekt"
 
 #: apps/TMOrganizer/test/import_from_tms_project.py:88
-#: apps/TMOrganizer/tmogui.py:2311
+#: apps/TMOrganizer/tmogui.py:2313
 msgid "Import error:"
 msgstr "Importfehler:"
 
@@ -2209,40 +2212,40 @@ msgstr "weiblich"
 msgid "undefined"
 msgstr "unbestimmt"
 
-#: apps/TMOrganizer/tmodata.py:964
+#: apps/TMOrganizer/tmodata.py:960
 msgid "Main hall"
 msgstr "Hauptsaal"
 
-#: apps/TMOrganizer/tmodata.py:966
+#: apps/TMOrganizer/tmodata.py:962
 msgid "Auxiliary classroom 1"
 msgstr "Nebenraum 1"
 
-#: apps/TMOrganizer/tmodata.py:968
+#: apps/TMOrganizer/tmodata.py:964
 msgid "Auxiliary classroom 2"
 msgstr "Nebenraum 2"
 
-#: apps/TMOrganizer/tmodata.py:998 apps/TMOrganizer/tmogui.py:1382
+#: apps/TMOrganizer/tmodata.py:994 apps/TMOrganizer/tmogui.py:1386
 msgid "No type"
 msgstr "Ohne Typ"
 
-#: apps/TMOrganizer/tmodata.py:1400 apps/TMOrganizer/tmodata.py:1408
-#: apps/TMOrganizer/tmodata.py:1442 lib/gui/hhMsgDlg.py:123
+#: apps/TMOrganizer/tmodata.py:1396 apps/TMOrganizer/tmodata.py:1404
+#: apps/TMOrganizer/tmodata.py:1438 lib/gui/hhMsgDlg.py:123
 msgid "Yes"
 msgstr "Ja"
 
-#: apps/TMOrganizer/tmodata.py:1895 apps/TMOrganizer/tmodata.py:1905
+#: apps/TMOrganizer/tmodata.py:1891 apps/TMOrganizer/tmodata.py:1901
 msgid "Overdue"
 msgstr "Überfällig"
 
-#: apps/TMOrganizer/tmodata.py:2229
+#: apps/TMOrganizer/tmodata.py:2225
 msgid "Project opening error"
 msgstr "Fehler beim Öffnen des Projekts"
 
-#: apps/TMOrganizer/tmodata.py:2273
+#: apps/TMOrganizer/tmodata.py:2269
 msgid "Project reading error"
 msgstr "Fehler beim Lesen des Projekts"
 
-#: apps/TMOrganizer/tmodata.py:2313
+#: apps/TMOrganizer/tmodata.py:2309
 msgid "Project writing error"
 msgstr "Fehler beim Schreiben des Projekts"
 
@@ -2715,247 +2718,251 @@ msgstr "Du hast Schreibberechtigungen!"
 msgid "The write permission check is still running ..."
 msgstr "Die Prüfung auf Schreibberechtigungen läuft gerade ..."
 
-#: apps/TMOrganizer/tmogui.py:74
+#: apps/TMOrganizer/tmogui.py:73
 msgid "Search in all"
 msgstr "Suche in allen"
 
-#: apps/TMOrganizer/tmogui.py:75
+#: apps/TMOrganizer/tmogui.py:74
 msgid "Search in open"
 msgstr "Suche in offenen"
 
-#: apps/TMOrganizer/tmogui.py:76
+#: apps/TMOrganizer/tmogui.py:75
 msgid "Search until end"
 msgstr "Suche bis zum Ende"
 
-#: apps/TMOrganizer/tmogui.py:112
+#: apps/TMOrganizer/tmogui.py:110
 msgid "File"
 msgstr "Datei"
 
-#: apps/TMOrganizer/tmogui.py:114 apps/TMOrganizer/tmogui.py:372
+#: apps/TMOrganizer/tmogui.py:112 apps/TMOrganizer/tmogui.py:370
 msgid "New..."
 msgstr "Neu..."
 
-#: apps/TMOrganizer/tmogui.py:119 apps/TMOrganizer/tmogui.py:378
+#: apps/TMOrganizer/tmogui.py:117 apps/TMOrganizer/tmogui.py:376
 msgid "Open..."
 msgstr "Öffnen..."
 
-#: apps/TMOrganizer/tmogui.py:129 apps/TMOrganizer/tmogui.py:384
+#: apps/TMOrganizer/tmogui.py:127 apps/TMOrganizer/tmogui.py:382
 msgid "Save"
 msgstr "Speichern"
 
-#: apps/TMOrganizer/tmogui.py:135
+#: apps/TMOrganizer/tmogui.py:133
 msgid "Save as..."
 msgstr "Speichern unter..."
 
-#: apps/TMOrganizer/tmogui.py:147 apps/TMOrganizer/tmogui.py:409
+#: apps/TMOrganizer/tmogui.py:145 apps/TMOrganizer/tmogui.py:407
 msgid "Project info..."
 msgstr "Projektinformation..."
 
-#: apps/TMOrganizer/tmogui.py:152 apps/TMOrganizer/tmogui.py:416
+#: apps/TMOrganizer/tmogui.py:150 apps/TMOrganizer/tmogui.py:414
 msgid "Project properties..."
 msgstr "Projekteigenschaften..."
 
-#: apps/TMOrganizer/tmogui.py:158
+#: apps/TMOrganizer/tmogui.py:156
 msgid "Exit"
 msgstr "Beenden"
 
-#: apps/TMOrganizer/tmogui.py:163 apps/TMOrganizer/tmogui.py:1471
+#: apps/TMOrganizer/tmogui.py:161 apps/TMOrganizer/tmogui.py:1475
 msgid "Meetings"
 msgstr "Zusammenkünfte"
 
-#: apps/TMOrganizer/tmogui.py:165
+#: apps/TMOrganizer/tmogui.py:163
 msgid "Manage models..."
 msgstr "Vorlagen verwalten..."
 
-#: apps/TMOrganizer/tmogui.py:170
+#: apps/TMOrganizer/tmogui.py:168
 msgid "Add new meetings..."
 msgstr "Neue Zusammenkünfte hinzufügen..."
 
-#: apps/TMOrganizer/tmogui.py:176
+#: apps/TMOrganizer/tmogui.py:174
 msgid "Import LM-Meetings from .epub"
 msgstr "Importiere LD-Zusammenkünfte von .epub"
 
-#: apps/TMOrganizer/tmogui.py:180
+#: apps/TMOrganizer/tmogui.py:178
 msgid "Assignments"
 msgstr "Aufgaben"
 
-#: apps/TMOrganizer/tmogui.py:182 apps/TMOrganizer/tmogui.py:189
+#: apps/TMOrganizer/tmogui.py:180 apps/TMOrganizer/tmogui.py:187
 msgid "Manage..."
 msgstr "Verwalten..."
 
-#: apps/TMOrganizer/tmogui.py:193
+#: apps/TMOrganizer/tmogui.py:191
 msgid "Absences..."
 msgstr "Abwesenheiten..."
 
-#: apps/TMOrganizer/tmogui.py:198
+#: apps/TMOrganizer/tmogui.py:196
 msgid "Import from other project..."
 msgstr "Importiere aus einem anderen Projekt..."
 
-#: apps/TMOrganizer/tmogui.py:204
+#: apps/TMOrganizer/tmogui.py:202
 msgid "View"
 msgstr "Ansicht"
 
-#: apps/TMOrganizer/tmogui.py:206
+#: apps/TMOrganizer/tmogui.py:204
 msgid "Layout 1"
 msgstr "Layout 1"
 
-#: apps/TMOrganizer/tmogui.py:211
+#: apps/TMOrganizer/tmogui.py:209
 msgid "Layout 2"
 msgstr "Layout 2"
 
-#: apps/TMOrganizer/tmogui.py:216
+#: apps/TMOrganizer/tmogui.py:214
 msgid "Layout 3"
 msgstr "Layout 3"
 
-#: apps/TMOrganizer/tmogui.py:221
+#: apps/TMOrganizer/tmogui.py:219
 msgid "Layout 4"
 msgstr "Layout 4"
 
-#: apps/TMOrganizer/tmogui.py:226
+#: apps/TMOrganizer/tmogui.py:224
 msgid "Layout 5"
 msgstr "Layout 5"
 
-#: apps/TMOrganizer/tmogui.py:231
+#: apps/TMOrganizer/tmogui.py:229
 msgid "Layout 6"
 msgstr "Layout 6"
 
-#: apps/TMOrganizer/tmogui.py:236
+#: apps/TMOrganizer/tmogui.py:234
 msgid "Layout 7"
 msgstr "Layout 7"
 
-#: apps/TMOrganizer/tmogui.py:241
+#: apps/TMOrganizer/tmogui.py:239
 msgid "Layout free configurable"
 msgstr "Layout frei konfigurierbar"
 
-#: apps/TMOrganizer/tmogui.py:248 apps/TMOrganizer/tmogui.py:430
+#: apps/TMOrganizer/tmogui.py:246 apps/TMOrganizer/tmogui.py:428
 msgid "Show details"
 msgstr "Details anzeigen"
 
-#: apps/TMOrganizer/tmogui.py:256
+#: apps/TMOrganizer/tmogui.py:254
 msgid "Show grid style"
 msgstr "Gitter anzeigen"
 
-#: apps/TMOrganizer/tmogui.py:262
+#: apps/TMOrganizer/tmogui.py:260
 msgid "Show zebra style"
 msgstr "Zebra Design"
 
-#: apps/TMOrganizer/tmogui.py:269
+#: apps/TMOrganizer/tmogui.py:267
 msgid "Extras"
 msgstr "Extras"
 
-#: apps/TMOrganizer/tmogui.py:271 apps/TMOrganizer/tmogui.py:423
+#: apps/TMOrganizer/tmogui.py:269 apps/TMOrganizer/tmogui.py:421
 msgid "Settings..."
 msgstr "Einstellungen..."
 
-#: apps/TMOrganizer/tmogui.py:277
+#: apps/TMOrganizer/tmogui.py:275
 msgid "Info"
 msgstr "Info"
 
-#: apps/TMOrganizer/tmogui.py:279 lib/gui/hhMsgDlg.py:112
+#: apps/TMOrganizer/tmogui.py:277 lib/gui/hhMsgDlg.py:112
 msgid "Help"
 msgstr "Hilfe"
 
-#: apps/TMOrganizer/tmogui.py:284
+#: apps/TMOrganizer/tmogui.py:282
 msgid "Homepage"
 msgstr "Homepage"
 
-#: apps/TMOrganizer/tmogui.py:288
+#: apps/TMOrganizer/tmogui.py:286
 msgid "Check for updates..."
 msgstr "Prüfe auf Updates..."
 
-#: apps/TMOrganizer/tmogui.py:292
+#: apps/TMOrganizer/tmogui.py:290
 msgid "User directory"
 msgstr "Benutzerverzeichnis"
 
-#: apps/TMOrganizer/tmogui.py:297
+#: apps/TMOrganizer/tmogui.py:295
 msgid "Jw.org"
 msgstr "Jw.org"
 
-#: apps/TMOrganizer/tmogui.py:302 apps/TMOrganizer/tmogui.py:2623
+#: apps/TMOrganizer/tmogui.py:300 apps/TMOrganizer/tmogui.py:2625
 msgid "About TMOrganizer"
 msgstr "Über den TMOrganizer"
 
-#: apps/TMOrganizer/tmogui.py:440
+#: apps/TMOrganizer/tmogui.py:438
 msgid "Send pending notifications..."
 msgstr "Sende anstehende Benachrichtigungen..."
 
-#: apps/TMOrganizer/tmogui.py:449
+#: apps/TMOrganizer/tmogui.py:447
 msgid "Fold/unfold tree"
 msgstr "Baum einklappen/aufklappen"
 
-#: apps/TMOrganizer/tmogui.py:455
+#: apps/TMOrganizer/tmogui.py:453
 msgid "Year:"
 msgstr "Jahr:"
 
-#: apps/TMOrganizer/tmogui.py:469
+#: apps/TMOrganizer/tmogui.py:467
 msgid "Select the current week"
 msgstr "Markiere die aktuelle Woche"
 
-#: apps/TMOrganizer/tmogui.py:476
+#: apps/TMOrganizer/tmogui.py:474
 msgid "Apply with ENTER for searching"
 msgstr "Bestätige die Suche mit ENTER"
 
-#: apps/TMOrganizer/tmogui.py:483
+#: apps/TMOrganizer/tmogui.py:481
 msgid "Search:"
 msgstr "Suche:"
 
-#: apps/TMOrganizer/tmogui.py:488
+#: apps/TMOrganizer/tmogui.py:486
 msgid "Choose search columns"
 msgstr "Suchspalten auswählen"
 
-#: apps/TMOrganizer/tmogui.py:497
+#: apps/TMOrganizer/tmogui.py:495
 msgid "Mark all matches"
 msgstr "Markiere alle Übereinstimmungen"
 
-#: apps/TMOrganizer/tmogui.py:504
+#: apps/TMOrganizer/tmogui.py:502
 msgid "Previous match"
 msgstr "Vorherige Übereinstimmung"
 
-#: apps/TMOrganizer/tmogui.py:511
+#: apps/TMOrganizer/tmogui.py:509
 msgid "Next match"
 msgstr "Nächste Übereinstimmung"
 
-#: apps/TMOrganizer/tmogui.py:525
+#: apps/TMOrganizer/tmogui.py:523
 msgid "The current user"
 msgstr "Der aktuelle Benutzer"
 
-#: apps/TMOrganizer/tmogui.py:533
+#: apps/TMOrganizer/tmogui.py:531
 msgid "Write permissions"
 msgstr "Schreibberechtigungen"
 
-#: apps/TMOrganizer/tmogui.py:548
+#: apps/TMOrganizer/tmogui.py:546
 msgid "Main toolbar"
 msgstr "Hauptwerkzeugleiste"
 
-#: apps/TMOrganizer/tmogui.py:822
+#: apps/TMOrganizer/tmogui.py:817
 msgid "Auto detect language..."
 msgstr "Sprache automatisch erkennen..."
 
-#: apps/TMOrganizer/tmogui.py:894
+#: apps/TMOrganizer/tmogui.py:889
 msgid "Backup creation error:"
 msgstr "Fehler beim Erstellen des Backups:"
 
-#: apps/TMOrganizer/tmogui.py:895
+#: apps/TMOrganizer/tmogui.py:890
 msgid "Backup error"
 msgstr "Fehler beim Sichern"
 
-#: apps/TMOrganizer/tmogui.py:902
+#: apps/TMOrganizer/tmogui.py:897
 msgid "Set user name"
 msgstr "Benutzername festlegen"
 
-#: apps/TMOrganizer/tmogui.py:919
+#: apps/TMOrganizer/tmogui.py:914
 msgid "Retry check"
 msgstr "Prüfung wiederholen"
 
-#: apps/TMOrganizer/tmogui.py:921
+#: apps/TMOrganizer/tmogui.py:915
 msgid "Release"
 msgstr "Freigeben"
 
-#: apps/TMOrganizer/tmogui.py:937
+#: apps/TMOrganizer/tmogui.py:930
+msgid "Before retrying the check, the project will be reloaded automatically."
+msgstr "Das Projekt wird vor einer erneuten Prüfung automatisch neu geladen."
+
+#: apps/TMOrganizer/tmogui.py:941
 msgid "Are you really sure to release the TMO-Project for writing?"
 msgstr "Bist du wirklich sicher das TMO-Projekt zum Schreiben freizugeben?"
 
-#: apps/TMOrganizer/tmogui.py:939
+#: apps/TMOrganizer/tmogui.py:943
 msgid ""
 "It can lead to data loss if another person had opened\n"
 "the project at the same time!"
@@ -2963,19 +2970,19 @@ msgstr ""
 "Es kann zu Datenverlusten führen, falls eine andere Person\n"
 "das Projekt zur selben Zeit geöffnet hat!"
 
-#: apps/TMOrganizer/tmogui.py:947
+#: apps/TMOrganizer/tmogui.py:951
 msgid "You had released the write permissions by hand!"
 msgstr "Die Schreibberechtigungen wurden manuell freigegeben!"
 
-#: apps/TMOrganizer/tmogui.py:1015
+#: apps/TMOrganizer/tmogui.py:1019
 msgid "Project info"
 msgstr "Projektinformation"
 
-#: apps/TMOrganizer/tmogui.py:1027
+#: apps/TMOrganizer/tmogui.py:1031
 msgid "Settings"
 msgstr "Rahmen"
 
-#: apps/TMOrganizer/tmogui.py:1047
+#: apps/TMOrganizer/tmogui.py:1051
 msgid ""
 "You have chosen a different language.\n"
 "TMOrganizer will now restart!"
@@ -2983,7 +2990,7 @@ msgstr ""
 "Du hast eine andere Sprache ausgewählt.\n"
 "Der TMOrganizer wird nun neu gestartet!"
 
-#: apps/TMOrganizer/tmogui.py:1129
+#: apps/TMOrganizer/tmogui.py:1133
 msgid ""
 "No selection in the Meeting tree.\n"
 "Please select at least one object!"
@@ -2991,159 +2998,159 @@ msgstr ""
 "Keine Selektion im Zusammenkunftsbaum.\n"
 "Bitte selektiere mindestens ein Objekt!"
 
-#: apps/TMOrganizer/tmogui.py:1222
+#: apps/TMOrganizer/tmogui.py:1226
 msgid "Start of selection reached!"
 msgstr "Start der Selektion erreicht!"
 
-#: apps/TMOrganizer/tmogui.py:1224
+#: apps/TMOrganizer/tmogui.py:1228
 msgid "End of selection reached!"
 msgstr "Ende der Selektion erreicht!"
 
-#: apps/TMOrganizer/tmogui.py:1263
+#: apps/TMOrganizer/tmogui.py:1267
 msgid "and"
 msgstr "und"
 
-#: apps/TMOrganizer/tmogui.py:1263
+#: apps/TMOrganizer/tmogui.py:1267
 msgid "or"
 msgstr "oder"
 
-#: apps/TMOrganizer/tmogui.py:1286
+#: apps/TMOrganizer/tmogui.py:1290
 msgid "Male students"
 msgstr "Männliche Teilnehmer"
 
-#: apps/TMOrganizer/tmogui.py:1288
+#: apps/TMOrganizer/tmogui.py:1292
 msgid "Female students"
 msgstr "Weibliche Teilnehmer"
 
-#: apps/TMOrganizer/tmogui.py:1315 apps/TMOrganizer/tmogui.py:1321
-#: apps/TMOrganizer/tmogui.py:1325
+#: apps/TMOrganizer/tmogui.py:1319 apps/TMOrganizer/tmogui.py:1325
+#: apps/TMOrganizer/tmogui.py:1329
 #, python-brace-format
 msgid "Assignments [{num}, {name}]"
 msgstr "Aufgaben [{num}, {name}]"
 
-#: apps/TMOrganizer/tmogui.py:1323 apps/TMOrganizer/tmogui.py:1394
+#: apps/TMOrganizer/tmogui.py:1327 apps/TMOrganizer/tmogui.py:1398
 msgid "Unspecific selection"
 msgstr "Unspezifische Selektion"
 
-#: apps/TMOrganizer/tmogui.py:1390 apps/TMOrganizer/tmogui.py:1393
+#: apps/TMOrganizer/tmogui.py:1394 apps/TMOrganizer/tmogui.py:1397
 #, python-brace-format
 msgid "Details [{title}]"
 msgstr "Details [{title}]"
 
-#: apps/TMOrganizer/tmogui.py:1476
+#: apps/TMOrganizer/tmogui.py:1480
 msgid "Assignments [Unspecific selection]"
 msgstr "Aufgaben [Unspezifische Selektion]"
 
-#: apps/TMOrganizer/tmogui.py:1481
+#: apps/TMOrganizer/tmogui.py:1485
 msgid "Details [Unspecific selection]"
 msgstr "Details [Unspezifische Selektion]"
 
-#: apps/TMOrganizer/tmogui.py:1604
+#: apps/TMOrganizer/tmogui.py:1602
 msgid "Close opened TMO-Project?"
 msgstr "Geöffnetes TMO-Projekt schließen?"
 
-#: apps/TMOrganizer/tmogui.py:1605
+#: apps/TMOrganizer/tmogui.py:1603
 msgid "Close?"
 msgstr "Schließen?"
 
-#: apps/TMOrganizer/tmogui.py:1613
+#: apps/TMOrganizer/tmogui.py:1611
 msgid "*New TMO-Project"
 msgstr "*Neues TMO-Projekt"
 
-#: apps/TMOrganizer/tmogui.py:1675
+#: apps/TMOrganizer/tmogui.py:1673
 msgid "Open TMO-Project"
 msgstr "Öffne TMO-Projekt"
 
-#: apps/TMOrganizer/tmogui.py:1698
+#: apps/TMOrganizer/tmogui.py:1696
 msgid "Save TMO-Project as"
 msgstr "TMO-Projekt speichern als"
 
-#: apps/TMOrganizer/tmogui.py:1712
+#: apps/TMOrganizer/tmogui.py:1710
 msgid "This TMO-Project exist already. Overwrite?"
 msgstr "Dieses TMO-Projekt existiert bereits. Überschreiben?"
 
-#: apps/TMOrganizer/tmogui.py:1741
+#: apps/TMOrganizer/tmogui.py:1739
 msgid "Save opened TMO-Project?"
 msgstr "Geöffnetes TMO-Projekt speichern?"
 
-#: apps/TMOrganizer/tmogui.py:1742
+#: apps/TMOrganizer/tmogui.py:1740
 msgid "Save?"
 msgstr "Speichern?"
 
-#: apps/TMOrganizer/tmogui.py:1834
+#: apps/TMOrganizer/tmogui.py:1836
 msgid "Select until end"
 msgstr "Markiere bis zum Ende"
 
-#: apps/TMOrganizer/tmogui.py:1839
+#: apps/TMOrganizer/tmogui.py:1841
 msgid "Select all open weeks"
 msgstr "Markiere alle offenen Wochen"
 
-#: apps/TMOrganizer/tmogui.py:1844
+#: apps/TMOrganizer/tmogui.py:1846
 msgid "Select all open, occupied weeks"
 msgstr "Markiere alle offenen, belegten Wochen"
 
-#: apps/TMOrganizer/tmogui.py:1929
+#: apps/TMOrganizer/tmogui.py:1931
 msgid "There is no meeting in current week!"
 msgstr "Für die aktuelle Woche existiert noch keine Zusammenkunft!"
 
-#: apps/TMOrganizer/tmogui.py:1930
+#: apps/TMOrganizer/tmogui.py:1932
 msgid "Note"
 msgstr "Hinweis"
 
-#: apps/TMOrganizer/tmogui.py:2195
+#: apps/TMOrganizer/tmogui.py:2197
 #, python-brace-format
 msgid "[{num} match, {mode}]"
 msgid_plural "[{num} matches, {mode}]"
 msgstr[0] "[{num} Übereinstimmung, {mode}]"
 msgstr[1] "[{num} Übereinstimmungen, {mode}]"
 
-#: apps/TMOrganizer/tmogui.py:2197
+#: apps/TMOrganizer/tmogui.py:2199
 msgid "in all"
 msgstr "in allen"
 
-#: apps/TMOrganizer/tmogui.py:2197
+#: apps/TMOrganizer/tmogui.py:2199
 msgid "in open"
 msgstr "in offenen"
 
-#: apps/TMOrganizer/tmogui.py:2197
+#: apps/TMOrganizer/tmogui.py:2199
 msgid "until end"
 msgstr "bis zum Ende"
 
-#: apps/TMOrganizer/tmogui.py:2214
+#: apps/TMOrganizer/tmogui.py:2216
 msgid "Import students from TMO-Project"
 msgstr "Importiere Teilnehmer von einem TMO-Projekt"
 
-#: apps/TMOrganizer/tmogui.py:2246
+#: apps/TMOrganizer/tmogui.py:2248
 #, python-brace-format
 msgid "overwrite one existing"
 msgid_plural "overwrite {num} existing"
 msgstr[0] "überschreibe 1 Bestehenden"
 msgstr[1] "überschreibe {num} Bestehende"
 
-#: apps/TMOrganizer/tmogui.py:2295
+#: apps/TMOrganizer/tmogui.py:2297
 msgid "Import Life and Ministry Meetings"
 msgstr "Importiere Leben-und-Dienst-Zusammenkünfte"
 
-#: apps/TMOrganizer/tmogui.py:2311
+#: apps/TMOrganizer/tmogui.py:2313
 msgid ""
 "Please contact the author of TMOrganizer in case of unsolvable problems."
 msgstr ""
 "Bitte kontaktiere den Author des TMOrganizer im Fall unlösbarer Probleme."
 
-#: apps/TMOrganizer/tmogui.py:2319
+#: apps/TMOrganizer/tmogui.py:2321
 msgid "Import meetings"
 msgstr "Importiere Zusammenkünfte"
 
-#: apps/TMOrganizer/tmogui.py:2338
+#: apps/TMOrganizer/tmogui.py:2340
 #, python-brace-format
 msgid "Imported meetings: {add} added and {mod} updated!"
 msgstr "Importierte Zusammenkünfte: {add} hinzugefügt und {mod} aktualisiert!"
 
-#: apps/TMOrganizer/tmogui.py:2341
+#: apps/TMOrganizer/tmogui.py:2343
 msgid "Meeting import report"
 msgstr "Importbericht über Zusammenkünfte"
 
-#: apps/TMOrganizer/tmogui.py:2408
+#: apps/TMOrganizer/tmogui.py:2410
 msgid ""
 "The TMO-Project is opened only in read mode.\n"
 "Subsequent modifications cannot be saved!"
@@ -3151,11 +3158,11 @@ msgstr ""
 "Das TMO-Projekt wird nur zum Lesen geöffnet. \n"
 "Anschließende Änderungen werden nicht gespeichert!"
 
-#: apps/TMOrganizer/tmogui.py:2431
+#: apps/TMOrganizer/tmogui.py:2433
 msgid "The TMO-Project has not yet been saved."
 msgstr "Das TMO-Projekt wurde noch nicht gespeichert."
 
-#: apps/TMOrganizer/tmogui.py:2438
+#: apps/TMOrganizer/tmogui.py:2440
 msgid ""
 "The checking of write permissions in cloud folders\n"
 "is disabled in the settings."
@@ -3163,7 +3170,7 @@ msgstr ""
 "Die Prüfung der Schreibberechtigungen in Cloudordnern\n"
 "ist in den Einstellungen ausgeschaltet."
 
-#: apps/TMOrganizer/tmogui.py:2446
+#: apps/TMOrganizer/tmogui.py:2448
 msgid ""
 "The checking of write permissions in cloud folders\n"
 "is not active on this TMO-Project path."
@@ -3171,7 +3178,7 @@ msgstr ""
 "Die Prüfung der Schreibberechtigungen in Cloudordnern\n"
 "ist für diesen TMO-Projekt-Pfad nicht aktiv."
 
-#: apps/TMOrganizer/tmogui.py:2456
+#: apps/TMOrganizer/tmogui.py:2458
 msgid ""
 "It seems there is no cloud access. Please check\n"
 "your internet connection."
@@ -3179,7 +3186,7 @@ msgstr ""
 "Es scheint kein Cloudzugriff möglich zu sein. Bitte prüfe\n"
 "die Internetverbindung."
 
-#: apps/TMOrganizer/tmogui.py:2469
+#: apps/TMOrganizer/tmogui.py:2471
 #, python-brace-format
 msgid ""
 "This TMO-Project is already opened by:\n"
@@ -3188,11 +3195,11 @@ msgstr ""
 "Das TMO-Projekt ist bereits geöffnet von:\n"
 "{user}"
 
-#: apps/TMOrganizer/tmogui.py:2489
+#: apps/TMOrganizer/tmogui.py:2491
 msgid "No pending notifications!"
 msgstr "Keine anstehenden Benachrichtigungen!"
 
-#: apps/TMOrganizer/tmogui.py:2513
+#: apps/TMOrganizer/tmogui.py:2515
 msgid ""
 "There is no helpfile in the current language!\n"
 "Would you open the English helpfile?"
@@ -3200,23 +3207,23 @@ msgstr ""
 "Es existiert keine Hilfe für die aktuelle Sprache!\n"
 "Möchtest du die Hilfe in Englisch öffnen?"
 
-#: apps/TMOrganizer/tmogui.py:2524
+#: apps/TMOrganizer/tmogui.py:2526
 msgid "Help is already opened!"
 msgstr "Die Hilfe ist bereits geöffnet!"
 
-#: apps/TMOrganizer/tmogui.py:2559
+#: apps/TMOrganizer/tmogui.py:2561
 msgid "Checking for updates"
 msgstr "Suche nach Aktualisierungen"
 
-#: apps/TMOrganizer/tmogui.py:2560
+#: apps/TMOrganizer/tmogui.py:2562
 msgid "Wait until update check is finished ..."
 msgstr "Warte bis der Update-Check beendet ist ..."
 
-#: apps/TMOrganizer/tmogui.py:2572
+#: apps/TMOrganizer/tmogui.py:2574
 msgid "The update check has failed!"
 msgstr "Die Updateprüfung ist fehlgeschlagen!"
 
-#: apps/TMOrganizer/tmogui.py:2587
+#: apps/TMOrganizer/tmogui.py:2589
 msgid ""
 "No new version found!\n"
 "The TMOrganizer is up to date."
@@ -3224,7 +3231,7 @@ msgstr ""
 "Es wurde keine neue Version gefunden!\n"
 "Der TMOrganizer ist aktuell."
 
-#: apps/TMOrganizer/tmogui.py:2590
+#: apps/TMOrganizer/tmogui.py:2592
 msgid ""
 "There is an update for the TMOrganizer available!\n"
 "You can download it from the homepage."
@@ -3232,15 +3239,15 @@ msgstr ""
 "Für den TMOrganizer ist ein Update verfügbar!\n"
 "Es kann von der Homepage heruntergeladen werden."
 
-#: apps/TMOrganizer/tmogui.py:2602
+#: apps/TMOrganizer/tmogui.py:2604
 msgid "Update info"
 msgstr "Update Info"
 
-#: apps/TMOrganizer/tmogui.py:2697
+#: apps/TMOrganizer/tmogui.py:2699
 msgid "TMOrganizer"
 msgstr "TMOrganizer"
 
-#: apps/TMOrganizer/tmogui.py:2710
+#: apps/TMOrganizer/tmogui.py:2712
 #, python-brace-format
 msgid "The {app} is already opened!"
 msgstr "Der {app} ist bereits geöffnet!"

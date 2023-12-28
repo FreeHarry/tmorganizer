@@ -282,7 +282,6 @@ class NameEditDialog(wx.Dialog):
 
         self.asslist.UpdateList(aagents)
         self.asslist.Select2Text(*selnames)
-        self.asslist.SetFocus()
 
     #=========================================================================#
 

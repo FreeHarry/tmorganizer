@@ -44,13 +44,14 @@ _columns = (
 #=============================================================================#
 
 class StudyData:
-    def __init__(self, study, dt, sdone=False, edone=False,
-         islock=False, number=0, student=None):
+    def __init__(self, study, dt, sdone=False, edone=False, islock=False,
+         isopen=False, number=0, student=None):
         self.study = study
         self.dt = dt
         self.sdone = sdone
         self.edone = edone
         self.islock = islock
+        self.isopen = isopen
         self.number = number
         self.student = student
 
@@ -79,7 +80,9 @@ class StudyList(baselist.BaseListSorted):
         if data.islock:
             return tmoimg.num(r"study-locked")
         elif data.student and data.study == data.student.nstudy:
-            return  tmoimg.num(r"study-next")
+            return tmoimg.num(r"study-next")
+        elif data.number and data.isopen:
+            return tmoimg.num(r"study-open")  # used for a REAL OPEN study
         else:
             return tmoimg.num(r"study")
 
@@ -89,7 +92,7 @@ class StudyList(baselist.BaseListSorted):
         if data.dt and data.dt > datetime.datetime.today():
             color = tmoglob.color_future
         elif data.number and not data.sdone:
-            color = tmoglob.color_study_undone
+            color = tmoglob.color_study_undone  # used for a UNDONE study
         else:
             color = tmoglob.color_default
         return self.GetItemAttr(item_id, color)
@@ -123,10 +126,10 @@ class StudyEditDialog(wx.Dialog):
         self.cb2.Bind(wx.EVT_COMBOBOX, self.OnComboBox2)
         self.FillComboBox2()
 
-        bmp = tmoimg.bmp(r"study-next")
+        bmp = tmoimg.bmp(r"study-auto")
         self.but_auto_study = wx.Button(self, -1, style=wx.BU_EXACTFIT)
-        self.but_auto_study.SetToolTip(
-            _("Find next study automatically (considered open studies)"))
+        self.but_auto_study.SetToolTip(_("Find next study automatically.\n"
+            "(Open and reserved studies will be considered)"))
         self.but_auto_study.SetBitmap(bmp)
         self.Bind(wx.EVT_BUTTON, self.AutoSetStudy, self.but_auto_study)
 
@@ -241,10 +244,11 @@ class StudyEditDialog(wx.Dialog):
         # collect all dates to studies from this student
         studies = tmoglob.study_ranges.get(self.studycat, set())
         lstudies = self.student.lstudies
+        meetings = tmoglob.p.meetings
 
         # get all dts to studies from student; exclude current node!
-        dts2studies = self.student.get_dts2studies(tmoglob.p.meetings, True,
-            [self.node])
+        dts2studies = self.student.get_dts2studies(meetings, True, [self.node])
+        ostudies = self.student.get_split_studies(dts2studies)[2]
 
         datalist = [] # a list of instances StudyData
         for study in tmoglob.tol_sorted(self.studies):
@@ -254,14 +258,14 @@ class StudyEditDialog(wx.Dialog):
                 continue
 
             dts = dts2studies.get(study, [])
-            islock = study in lstudies
+            islock, isopen = study in lstudies, study in ostudies
             if dts:
                 lastdtdata = max(dts)
                 dt, sdone, edone, linked_node = lastdtdata
-                data = StudyData(study, dt, sdone, edone, islock, len(dts),
-                    student=self.student)
+                data = StudyData(study, dt, sdone, edone, islock, isopen,
+                    len(dts), student=self.student)
             else:
-                data = StudyData(study, None, False, False, islock, 0,
+                data = StudyData(study, None, False, False, islock, isopen, 0,
                     student=self.student)
             datalist.append(data)
 

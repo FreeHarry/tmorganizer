@@ -16,6 +16,9 @@
 ------
 |Done|
 ------
+* Better differentation on the symbols for the various study states
+* Improved cloud check after retrying the check; do not allow editing without
+  reloading
 
 
 -------------------------------

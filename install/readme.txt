@@ -22,6 +22,7 @@ Before building installer, check the following...
   - helpfiles/changelog.html
   - web/changelog.html
   - web/download.html
+  - web/home.html
   - web/builds/latestversion
 
 

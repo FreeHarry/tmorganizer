@@ -62,7 +62,7 @@ class TreeModel(basetree.BaseTreeModel):
             elif level.data.dt > datetime.datetime.today():
                 color = tmoglob.color_future
             elif level.data.study and not level.data.sdone:
-                color = tmoglob.color_study_undone
+                color = tmoglob.color_study_undone  # used for a UNDONE study
             else:
                 color = tmoglob.color_default
             attr.SetColour(color)
@@ -99,9 +99,10 @@ class StudyTree(basetree.BaseTree):
 
     def UpdateTree(self, student=None):
         # get all dates to studies from student
-        dts2studies = {}
+        dts2studies, ostudies = {}, {}
         if student:
             dts2studies = student.get_dts2studies(tmoglob.p.meetings, True)
+            ostudies = student.get_split_studies(dts2studies)[2]
 
         # create the intermediate tree model structure
         lev0 = basetree.Level(0, container=True)
@@ -112,6 +113,8 @@ class StudyTree(basetree.BaseTree):
                 img = tmoimg.num(r"study-locked")
             elif student and study == student.nstudy:
                 img = tmoimg.num(r"study-next")
+            elif study in ostudies:
+                img = tmoimg.num(r"study-open")   # used for a REAL OPEN study
             else:
                 img = tmoimg.num(r"study")
 

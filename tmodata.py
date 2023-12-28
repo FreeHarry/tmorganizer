@@ -414,17 +414,13 @@ class Student(BaseData):
 
         return dts2studies
 
-    def get_split_studies(self, meetings, ign_nodes=None):
+    def get_split_studies(self, dts2studies):
         """
         Returns a tuple of studies split in future studies, done studies and
         open studies. The buffer filling priority is 1:future, 2:done, 3:open.
         The tuple values are dict's like {study:[dt,..], ..}
-        meetings = instance of class Meetings()
-        ign_nodes = see method self.get_dts2studies()
+        dts2studies = a dict like it is returned from self.get_dts2studies()
         """
-        # collect all dts to studies from this student
-        dts2studies = self.get_dts2studies(meetings, True, ign_nodes)
-
         # search and collect in nodes
         today = datetime.datetime.today()
         future_studies = {}
@@ -478,9 +474,9 @@ class Student(BaseData):
         if self.nstudy is not None and self.nstudy in astudies:
             return self.nstudy
 
-        # collect and set classified studies
-        fstudies, dstudies, ostudies = self.get_split_studies(meetings,
-            ign_nodes) # return 3 dicts!
+        # collect and set classified studies (as 3 dicts)
+        dts2studies = self.get_dts2studies(meetings, True, ign_nodes)
+        fstudies, dstudies, ostudies = self.get_split_studies(dts2studies)
 
         # check open studies and returns the oldest open study, that is
         # allowed, not locked, and not set alredeay in future.

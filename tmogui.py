@@ -4,10 +4,10 @@
 Name:        tmogui.py
 Author:      Hanöfner Harald
 Created:     04.11.2015
-Modified:    23.07.2017
+Modified:    30.07.2017
 Copyright:   (C) 2016-2017 by Hanöfner
 Licence:     GNU General Public License
-Version:     1.7.1
+Version:     1.7.2
 OS:          Windows
 ===============================================================================
 
@@ -17,8 +17,8 @@ Jehovahs Witnesses.
 
 """
 
-__version__ =  "1.7.1"
-__date__ = "23.07.2017"
+__version__ =  "1.7.2"
+__date__ = "30.07.2017"
 __author__ = "Hanöfner Harald"
 
 import wx
@@ -169,7 +169,7 @@ class TMOWin(wx.Frame):
         self.menu2.Append(item)
         self.Bind(wx.EVT_MENU, self.AddNewMeetings, item)
 
-        self.m2_submenu1 = self.build_m2_submenu1()
+        self.m2_submenu1 = self.BuildMenu2Submenu1()
         item = wx.MenuItem(self.menu2, -1,
             _("Import LM-Meetings from .epub"), subMenu=self.m2_submenu1)
         self.menu2.Append(item)
@@ -317,9 +317,9 @@ class TMOWin(wx.Frame):
         self.progressbar = hhProgressBar.GuiBar(wxgauge=self.g1)
 
         # set statusbar timer
-        self.timer = wx.PyTimer(self.notifyTime)
+        self.timer = wx.PyTimer(self.NotifyTime)
         self.timer.Start(1000)
-        self.notifyTime()
+        self.NotifyTime()
         self.sb.FitFields(4)  # initialize the field width for the timer
 
         # set window manager
@@ -752,7 +752,7 @@ class TMOWin(wx.Frame):
 
     #=========================================================================#
 
-    def start_threads(self):
+    def StartThreads(self):
         # Threads are only active at an opened project. They will be
         # closed/restarted at closing/opening projects.
 
@@ -784,7 +784,7 @@ class TMOWin(wx.Frame):
             self.threads[thread.name] = thread
             #print("Thread '{}' started.".format(thread.name))
 
-    def terminate_threads(self):
+    def TerminateThreads(self):
         while self.threads:
             name, thread = self.threads.popitem()
             if thread:
@@ -794,14 +794,14 @@ class TMOWin(wx.Frame):
 
     #=========================================================================#
 
-    def notifyTime(self):
+    def NotifyTime(self):
         st = tmoglob.uts(time, tmoglob.dt_form_std_long)
         self.sb.SetStatusText(st, 4)
 
-    def getCurWorkDir(self):
+    def GetCurWorkDir(self):
         return tmoglob.opt["lastDir"]
 
-    def setProgress(self, curval=0, maxval=0, reset=False):
+    def SetProgress(self, curval=0, maxval=0, reset=False):
         if maxval:
             self.progressbar.reset(maxval)
             self.g1.Show()
@@ -811,7 +811,7 @@ class TMOWin(wx.Frame):
         else:
             self.progressbar.set(curval)
 
-    def build_m2_submenu1(self):
+    def BuildMenu2Submenu1(self):
         submenu = wx.Menu()
 
         item = wx.MenuItem(submenu, -1, _("Auto detect language..."))
@@ -828,7 +828,7 @@ class TMOWin(wx.Frame):
 
         return submenu
 
-    def create_backup(self, fpath):
+    def CreateBackup(self, fpath):
         if not tmoglob.opt["backup/dirs"]:
             return
         try:
@@ -910,24 +910,33 @@ class TMOWin(wx.Frame):
 
         extra_buttons = []
         ids = [wx.NewId() for i in range(3)]
-        if not self.permissions.in_progress:
+        if not self.permissions.in_progress and not self.permissions.write:
             extra_buttons.append([ids[0], _("Retry check")])
-            if not self.permissions.write:
-                extra_buttons.append([ids[1], _("Release")])
+            extra_buttons.append([ids[1], _("Release")])
             extra_buttons.append(None)
         extra_buttons.append([ids[2], _("Close")])
 
-        msgdlg = hhMsgDlg.MsgDlg(self, self.permissions.msg,
-            _("Information"), extra_buttons=extra_buttons,
-            style=wx.CENTRE|wx.ICON_INFORMATION)
-        msgdlg.SetButtonsStyle(wx.BU_EXACTFIT)
-        msgdlg.SetMinSize((400, -1))
-        msgdlg.Fit()
-        retcode = msgdlg.ShowModal()
-        msgdlg.Destroy()
+        dlg = hhMsgDlg.MsgDlg(self, self.permissions.msg, _("Information"),
+            extra_buttons=extra_buttons, style=wx.CENTRE|wx.ICON_INFORMATION)
+        dlg.SetButtonsStyle(wx.BU_EXACTFIT)
+        dlg.SetMinSize((400, -1))
+        dlg.Fit()
+        retcode = dlg.ShowModal()
+        dlg.Destroy()
+
+        # reload the file and do retry the check
         if retcode == ids[0]:
-            self.terminate_threads()
-            self.start_threads()
+            dlg = wx.MessageDialog(self,
+                _("Before retrying the check, the project will be reloaded "
+                "automatically."),
+                _("Information"), wx.OK|wx.CANCEL|wx.ICON_INFORMATION)
+            if dlg.ShowModal() == wx.ID_CANCEL:
+                return
+            curname = tmoglob.p.fname
+            self.CloseProject(None)
+            self.OpenProjectDirect(curname)
+
+        # release the file after user query
         elif retcode == ids[1]:
             msg = _("Are you really sure to release the TMO-Project for writing?")
             msg += "\n \n"
@@ -1031,8 +1040,8 @@ class TMOWin(wx.Frame):
                 new_cloud_opt = (tmoglob.opt["general/cloudCheck"],
                     tmoglob.opt["general/cloudDirs"])
                 if new_cloud_opt != cloud_opt:
-                    self.terminate_threads()
-                    self.start_threads()
+                    self.TerminateThreads()
+                    self.StartThreads()
 
         dlg.Destroy()
 
@@ -1602,7 +1611,7 @@ class TMOWin(wx.Frame):
         self.SetTitle("%s [%s]" % (self.win_title, _("*New TMO-Project")))
         tmoglob.set_activ_project(tmodata.TMOData(None, True))
         tmoglob.p.open()
-        tmoglob.p.set_progress_func(self.setProgress)
+        tmoglob.p.set_progress_func(self.SetProgress)
 
         # load nodes in listctrl
         self.UpdateMainView()
@@ -1610,7 +1619,7 @@ class TMOWin(wx.Frame):
         self.schedulepanel.ResetCopyBuffer()
 
          # (re)starts thread
-        self.start_threads()
+        self.StartThreads()
 
     def OpenProjectDirect(self, path):
         path = tmoglob.get_abs_dir(path)
@@ -1624,18 +1633,18 @@ class TMOWin(wx.Frame):
         # open project
         self.Enable(False)
         try:
-            self.create_backup(path)  # evt. create a backup
+            self.CreateBackup(path)  # evt. create a backup
             tmoglob.set_activ_project(tmodata.TMOData(path, True))
             if not tmoglob.p.open():
                 self.FlushProject()
                 return
-            tmoglob.p.set_progress_func(self.setProgress)
-            self.setProgress(maxval=tmoglob.p.get_elem_num())
+            tmoglob.p.set_progress_func(self.SetProgress)
+            self.SetProgress(maxval=tmoglob.p.get_elem_num())
             if not tmoglob.p.read():
                 self.FlushProject()
                 return
         finally:
-            self.setProgress(reset=True)
+            self.SetProgress(reset=True)
             self.Enable(True)
 
         # reset current year here, then tree is always updated in the next
@@ -1651,7 +1660,7 @@ class TMOWin(wx.Frame):
             self.Go2FirstMeetingOfYear(today.year)
 
         # (re)starts thread
-        self.start_threads()
+        self.StartThreads()
 
         # open notes contingently
         if tmoglob.opt["general/showNotesAtOpen"]:
@@ -1660,7 +1669,7 @@ class TMOWin(wx.Frame):
 
     def OpenProject(self, event):
         # open new
-        opendir = self.getCurWorkDir()
+        opendir = self.GetCurWorkDir()
         fdlg = wx.FileDialog(self, _("Open TMO-Project"), opendir,
             wildcard=tmoglob.get_fd_wildcards(1,),
             style=wx.FD_OPEN|wx.FD_FILE_MUST_EXIST)
@@ -1675,15 +1684,15 @@ class TMOWin(wx.Frame):
             return self.SaveProjectAs(None, called_at_closing)
         elif self.is_modify and self.permissions.write:
             self.Enable(False)
-            self.setProgress(maxval=tmoglob.p.get_elem_num())
+            self.SetProgress(maxval=tmoglob.p.get_elem_num())
             if tmoglob.p.save():
                 self.SetModify(False)
-            self.setProgress(reset=True)
+            self.SetProgress(reset=True)
             self.Enable(True)
         return True
 
     def SaveProjectAs(self, event, called_at_closing=False):
-        opendir = self.getCurWorkDir()
+        opendir = self.GetCurWorkDir()
         fdlg = wx.FileDialog(self, _("Save TMO-Project as"), opendir,
             wildcard=tmoglob.get_fd_wildcards(1,),
             style=wx.FD_SAVE)
@@ -1704,21 +1713,21 @@ class TMOWin(wx.Frame):
                 return
 
         # close running threads
-        self.terminate_threads()
+        self.TerminateThreads()
 
         # save tmodata as
         tmoglob.p.unlock()
         tmoglob.p.set_fname(path)
         self.Enable(False)
-        self.setProgress(maxval=tmoglob.p.get_elem_num())
+        self.SetProgress(maxval=tmoglob.p.get_elem_num())
         if tmoglob.p.save():
             self.SetModify(False)
-        self.setProgress(reset=True)
+        self.SetProgress(reset=True)
         self.Enable(True)
 
          # (re)starts thread if application is not at closing
         if not called_at_closing:
-            self.start_threads()
+            self.StartThreads()
 
         tmoglob.opt["lastDir"] = os.path.dirname(path)
         self.SetTitle("%s [%s]" % (self.win_title, path))
@@ -1746,7 +1755,7 @@ class TMOWin(wx.Frame):
         if tmoglob.p:
             tmoglob.opt["lastFile"][1] = tmoglob.p.fname
             if tmoglob.p.fname and tmoglob.opt["backup/atClosing"]:
-                self.create_backup(tmoglob.p.fname)  # evt. make backup
+                self.CreateBackup(tmoglob.p.fname)  # evt. make backup
 
             # restore the pane before save perspective
             centerpane = self.mgr.GetPane(self.schedulepanel)
@@ -1765,7 +1774,7 @@ class TMOWin(wx.Frame):
 
     def FlushProject(self):
         # close running threads
-        self.terminate_threads()
+        self.TerminateThreads()
 
         # reset global selection buffer
         self.ResetGlobalSelectionBuffer()
@@ -2203,7 +2212,7 @@ class TMOWin(wx.Frame):
         if not tmoglob.p:
             return
 
-        opendir = self.getCurWorkDir()
+        opendir = self.GetCurWorkDir()
         fdlg = wx.FileDialog(self, _("Import students from TMO-Project"),
             opendir, wildcard=tmoglob.get_fd_wildcards(1,),
             style=wx.FD_OPEN|wx.FD_FILE_MUST_EXIST)
@@ -2212,7 +2221,7 @@ class TMOWin(wx.Frame):
 
         importpath = fdlg.GetPath()
         if tmoglob.p.fname:
-            self.create_backup(tmoglob.p.fname)  # evt. create a backup
+            self.CreateBackup(tmoglob.p.fname)  # evt. create a backup
 
         # importing students
         try:
@@ -2754,8 +2763,8 @@ class BaseApp(wx.App):
             tmoglob.remove_path(tmoglob.templdir, "default")
             tmoglob.remove_path(tmoglob.configdir, "language")
 
-        # reset options for version < 1.7.1
-        if [0] < curversion < [1, 7, 1]:
+        # reset options for version < 1.7.2
+        if [0] < curversion < [1, 7, 2]:
             opt.reset(default, "dimensions", "perspective")
 
         # update the version string
