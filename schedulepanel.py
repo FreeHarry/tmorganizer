@@ -208,8 +208,15 @@ class SchedulePanel(wx.Panel):
             return
 
         def do_swap(mode):
-            self.scheduletree.SwapNodes(*(nodes+[mode]))
+            if not self.scheduletree.SwapNodes(*(nodes+[mode])):
+                return
+            # reset quick access buffers
+            tmoglob.p.meetings.reset_all()
+
+            # set modify state, update allocationlist and refresh tree items
             self.scheduletree.RefreshTreeSelection()
+            self.parent.UpdateMainView(tree=False)
+            self.parent.SetModify(True)
 
         item = wx.MenuItem(popupmenu, -1, _("Students and assistants"))
         popupmenu.Append(item)

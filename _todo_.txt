@@ -11,15 +11,17 @@
 * Allow ignoring specific groups at calculating next allocation time
 * SpinCtrl error at clicking arrows. It send no event sometimes.
 * Sortable groups and types
-
+* Exclude hidden templates in Choice-Dialog
+* Make Blocker searchable in global search
 
 ------
 |Done|
 ------
-* Better differentation on the symbols for the various study states
-* Improved cloud check after retrying the check; do not allow editing without
-  reloading
-
+* Bugfix: Swapping assignments over context menu now works properly
+* Bugfix: Correct daylight calculation in specific circumstances
+* Bugfix: Brackets within the title are ignored
+* Don't lock saving at checking write permissions. Better show the 
+  permission-check-message.
 
 -------------------------------
 |Potential for future releases|

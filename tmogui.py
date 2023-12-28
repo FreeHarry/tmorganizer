@@ -4,10 +4,10 @@
 Name:        tmogui.py
 Author:      Hanöfner Harald
 Created:     04.11.2015
-Modified:    30.07.2017
+Modified:    19.11.2017
 Copyright:   (C) 2016-2017 by Hanöfner
 Licence:     GNU General Public License
-Version:     1.7.2
+Version:     1.7.3
 OS:          Windows
 ===============================================================================
 
@@ -17,8 +17,8 @@ Jehovahs Witnesses.
 
 """
 
-__version__ =  "1.7.2"
-__date__ = "30.07.2017"
+__version__ =  "1.7.3"
+__date__ = "19.11.2017"
 __author__ = "Hanöfner Harald"
 
 import wx
@@ -950,6 +950,9 @@ class TMOWin(wx.Frame):
                 self.permissions.update(True,
                     _("You had released the write permissions by hand!"))
                 self.SetModify(self.is_modify)
+                return True  # if write permissions are relased by hand
+
+        return self.permissions.write  # return the state
 
     def ShowInfoWin(self, event):
         categories = tmoglob.p.properties["categories"]
@@ -1497,9 +1500,9 @@ class TMOWin(wx.Frame):
     def SetModify(self, state=True):
         self.is_modify = state
         for item in self.tbar_items["save"]:
-            self.tb1.EnableTool(item, state and self.permissions.write)
+            self.tb1.EnableTool(item, state)
         for item in self.menu_items["save"]:
-            item.Enable(state and self.permissions.write)
+            item.Enable(state)
         self.UpdateToolbar()
 
     #=========================================================================#
@@ -1682,7 +1685,12 @@ class TMOWin(wx.Frame):
     def SaveProject(self, event, called_at_closing=False):
         if not tmoglob.p.fname:
             return self.SaveProjectAs(None, called_at_closing)
-        elif self.is_modify and self.permissions.write:
+        elif not self.permissions.write:
+            if not self.CheckPermissions(None):
+                return False
+
+        # check permissions again (could be updated in above clause)
+        if self.is_modify and self.permissions.write:
             self.Enable(False)
             self.SetProgress(maxval=tmoglob.p.get_elem_num())
             if tmoglob.p.save():
@@ -1734,7 +1742,7 @@ class TMOWin(wx.Frame):
         return True
 
     def SaveProjectAtClosing(self):
-        if tmoglob.p and self.is_modify and self.permissions.write:
+        if tmoglob.p and self.is_modify:
             msgdlg = wx.MessageDialog(self,
                 _("Save opened TMO-Project?"),
                 _("Save?"), wx.YES_NO|wx.CANCEL|wx.ICON_INFORMATION)

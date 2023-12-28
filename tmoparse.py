@@ -140,10 +140,10 @@ class TPM_LMM_en:
         # treenode-data-regex EXTRACTORS
         self.dt = "^(?P<month>%s) +(?P<fday>[0-9]{1,2})(, *[0-9]{4})* *[–-].*" % monthstr
         self.title = [
-            "(?P<title>.+?)(: *\(.*?[0-9]+ +min.*?\)|\(.*?[0-9]+ +min.*?\): *|:$)",
+            "(?P<title>.+?)(: *\(.*?[0-9]+ +min.*?\)|\([^\(]*?[0-9]+ +min.*?\): *|:$)",
             "(?P<title>.+?): +"]
         self.scheme = [
-            "(: *\(.*?[0-9]+ +min.*?\)|\(.*?[0-9]+ +min.*?\): *)(?P<scheme>.+)",
+            "(: *\(.*?[0-9]+ +min.*?\)|\([^\(]*?[0-9]+ +min.*?\): *)(?P<scheme>.+)",
             ": +(?P<scheme>.+)"]
         self.length = "(?P<length>\([0-9]+ +min[^\)]*\))"
 
@@ -184,10 +184,10 @@ class TPM_LMM_de:
         # treenode-data-regex EXTRACTORS
         self.dt = "^(?P<fday>[0-9]{1,2})\.( *[–-] *[0-9]{1,2}\.)? +?(?P<month>%s).*" % monthstr
         self.title = [
-            "(?P<title>.+?)(: *\(.*?[0-9]+ +Min.*?\)|\(.*?[0-9]+ +Min.*?\): *|:$)",
+            "(?P<title>.+?)(: *\(.*?[0-9]+ +Min.*?\)|\([^\(]*?[0-9]+ +Min.*?\): *|:$)",
             "(?P<title>.+?): +"]
         self.scheme = [
-            "(: *\(.*?[0-9]+ +Min.*?\)|\(.*?[0-9]+ +Min.*?\): *)(?P<scheme>.+)",
+            "(: *\(.*?[0-9]+ +Min.*?\)|\([^\(]*?[0-9]+ +Min.*?\): *)(?P<scheme>.+)",
             ": +(?P<scheme>.+)"]
         self.length = "(?P<length>\([^\)]*?[0-9]+ +Min[^\)]*\))"
 
@@ -228,10 +228,10 @@ class TPM_LMM_pt:
         # treenode-data-regex EXTRACTORS
         self.dt = "^(?P<fday>[0-9]{1,2})( *(-|a|de) *[0-9]{1,2})? *?(de +)?(?P<month>%s).*" % monthstr
         self.title = [
-            "(?P<title>.+?)(: *\(.*?[0-9]+ +min.*?\)|\(.*?[0-9]+ +min.*?\): *|:$)",
+            "(?P<title>.+?)(: *\(.*?[0-9]+ +min.*?\)|\([^\(]*?[0-9]+ +min.*?\): *|:$)",
             "(?P<title>.+?): +"]
         self.scheme = [
-            "(: *\(.*?[0-9]+ +min.*?\)|\(.*?[0-9]+ +min.*?\): *)(?P<scheme>.+)",
+            "(: *\(.*?[0-9]+ +min.*?\)|\([^\(]*?[0-9]+ +min.*?\): *)(?P<scheme>.+)",
             ": +(?P<scheme>.+)"]
         self.length = "(?P<length>\([^\)]*?[0-9]+ +min[^\)]*\))"
 
@@ -272,10 +272,10 @@ class TPM_LMM_tr:
         # treenode-data-regex EXTRACTORS
         self.dt = "^(?P<fday>[0-9]{1,2})( *[–-] *[0-9]{1,2})? +?(?P<month>%s).*" % monthstr
         self.title = [
-            "(?P<title>.+?)(: *\(.*?[0-9]+[. ]+dk.*?\)|\(.*?[0-9]+[. ]+dk.*?\): *|:$)",
+            "(?P<title>.+?)(: *\(.*?[0-9]+[. ]+dk.*?\)|\([^\(]*?[0-9]+[. ]+dk.*?\): *|:$)",
             "(?P<title>.+?): +"]
         self.scheme = [
-            "(: *\(.*?[0-9]+[. ]+dk.*?\)|\(.*?[0-9]+[. ]+dk.*?\): *)(?P<scheme>.+)",
+            "(: *\(.*?[0-9]+[. ]+dk.*?\)|\([^\(]*?[0-9]+[. ]+dk.*?\): *)(?P<scheme>.+)",
             ": +(?P<scheme>.+)"]
         self.length = "(?P<length>\([^\)]*?[0-9]+[. ]+dk[^\)]*\))"
 
@@ -1117,12 +1117,12 @@ class EpubImporter:
 if __name__ == "__main__":
     debug("", truncate=True)
     # TEST
-    #path = os.path.expanduser(r"test\meeting books")
-    path = os.path.expanduser(r"~\Downloads\meeting workbooks")
+    path = os.path.expanduser(r"test\meeting workbooks")
+    # path = os.path.expanduser(r"~\Downloads\meeting workbooks")
 
     epubfiles = []
-    #epubfiles += glob.glob(path + r"\en\*.epub")
-    #epubfiles += glob.glob(path + r"\de\*.epub")
+    # epubfiles += glob.glob(path + r"\en\*2018*.epub")
+    # epubfiles += glob.glob(path + r"\de\*2018*.epub")
     #epubfiles += glob.glob(path + r"\tk\*.epub")
     #epubfiles += glob.glob(path + r"\pt_BR\*.epub")
     #epubfiles += glob.glob(path + r"\pt\*.epub")

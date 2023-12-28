@@ -241,8 +241,8 @@ default_opt = dict([
     ("display/scopeExtn", 90),
 
     # print options
-    ("print/userTempDir", r".\templates"),
-    ("print/convCmd", r".\xml2pdf.cmd"),
+    ("print/userTempDir", "." + os.sep + "templates"),
+    ("print/convCmd", "." + os.sep + "xml2pdf.cmd"),
     ("print/ignColors", False),
     ("print/openSaveDlg", False),
     ("print/showStatus", True),
@@ -280,7 +280,7 @@ default_opt = dict([
     ("email/mailToCc", False),
 
     # backup options
-    ("backup/dirs", [r".\backup"]),
+    ("backup/dirs", ["." + os.sep + "backup"]),
     ("backup/maxnum", 20),
     ("backup/atClosing", 20),
 

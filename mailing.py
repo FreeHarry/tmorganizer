@@ -285,12 +285,12 @@ class EmailNotification(Email):
         # build ics keywords
         dtform = "%Y%m%dT%H%M%SZ"
         utcnow = datetime.datetime.utcnow()
-        offset = utcnow - datetime.datetime.now()
+        utcstart = combi.n.get_exact_dt().astimezone(tz=datetime.timezone.utc)
 
         dtinit = tmoglob.uts(combi.n.get_dt(), dtform)
-        dtstart = tmoglob.uts(combi.n.get_exact_dt() + offset, dtform)
+        dtstart = tmoglob.uts(utcstart, dtform)
         dlength = datetime.timedelta(minutes=combi.n.length[0])
-        dtend = tmoglob.uts(combi.n.get_exact_dt() + offset + dlength, dtform)
+        dtend = tmoglob.uts(utcstart + dlength, dtform)
         dtstamp = tmoglob.uts(utcnow, dtform)
         dtmodified = dtstamp
 
