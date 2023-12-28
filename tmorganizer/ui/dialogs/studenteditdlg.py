@@ -1,14 +1,14 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 Shows a dialog for editing and creating student objects.
 """
 
 import wx
-import wx.lib.scrolledpanel as scrollPanel
+from wx.lib import scrolledpanel as scrollPanel
 
 from tmorganizer import conf, imglib
 from tmorganizer.core import units
@@ -21,7 +21,7 @@ ID_UNCHANGED = 2
 
 _lastpage = [0]
 
-#=============================================================================#
+# ============================================================================ #
 
 
 def get_prio_string(prio_id):
@@ -30,7 +30,7 @@ def get_prio_string(prio_id):
     elif not prio_id:
         label = "[ " + _("Standard") + " ]"
     else:
-        label = "[{:+d}%]".format(prio_id*10)
+        label = "[{:+d}%]".format(prio_id * 10)
     return label
 
 
@@ -48,8 +48,8 @@ def build_combined_student(students):
         ("mode", conf.JOKER),
         ("aprio", -310),
         ("amsg", conf.JOKER),
-        ("comment", conf.JOKER)
-        ):
+        ("comment", conf.JOKER),
+    ):
         cur_value = getattr(students[0], attr)
         setattr(combined_student, attr, cur_value)
         for student in students[1:]:
@@ -78,14 +78,19 @@ def build_combined_student_groups(students):
     return groups
 
 
-#=============================================================================#
+# ============================================================================ #
 
 
 class StudentEditDialog(wx.Dialog):
-    def __init__(self, parent, students, title=_("Edit student"),
-                 duplicate=False, style=wx.DEFAULT_DIALOG_STYLE):
-        super().__init__(parent, -1, title,
-                         (-1, -1), (-1, -1), style=style)
+    def __init__(
+        self,
+        parent,
+        students,
+        title=_("Edit student"),
+        duplicate=False,
+        style=wx.DEFAULT_DIALOG_STYLE,
+    ):
+        super().__init__(parent, -1, title, (-1, -1), (-1, -1), style=style)
         self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
 
         # Variables
@@ -95,7 +100,7 @@ class StudentEditDialog(wx.Dialog):
 
         # Set title
         self.title_base = title
-        self.ResetTitle(ubase.joinname(self.students[0].name))
+        self.reset_title(ubase.joinname(self.students[0].name))
 
         # Build a combined student; it reset with defaults if necessary
         self.student = build_combined_student(students)
@@ -123,57 +128,68 @@ class StudentEditDialog(wx.Dialog):
         self.nb.AddPage(self.win3, _("Allocation"))
 
         self.b1 = wx.Button(self, wx.ID_OK, _("Ok"))
-        self.Bind(wx.EVT_BUTTON, self.OnOk, self.b1)
+        self.Bind(wx.EVT_BUTTON, self.commit, self.b1)
         self.b2 = wx.Button(self, wx.ID_CANCEL, _("Cancel"))
-        self.Bind(wx.EVT_BUTTON, self.OnClose, self.b2)
+        self.Bind(wx.EVT_BUTTON, self.close_window, self.b2)
 
         # Hide name fields, if there are multiple students
         if len(self.students) > 1:
-            self.win1.EnableNameFields(False)
+            self.win1.enable_name_fields(False)
 
-        # Sizer
-        self.Box2000 = wx.BoxSizer(wx.HORIZONTAL)
-        self.Box2000.Add(self.b1, 1, wx.EXPAND | wx.ALL, 5)
-        self.Box2000.Add(self.b2, 1, wx.EXPAND | wx.ALL, 5)
+        # Sizing
+        sizer = wx.BoxSizer(wx.HORIZONTAL)
+        sizer.Add(self.b1, 1, wx.EXPAND | wx.ALL, 5)
+        sizer.Add(self.b2, 1, wx.EXPAND | wx.ALL, 5)
 
-        self.BoxAll = wx.BoxSizer(wx.VERTICAL)
-        self.BoxAll.Add(self.nb, 1, wx.EXPAND | wx.ALL, 3)
-        self.BoxAll.Add(self.Box2000, 0, wx.ALIGN_RIGHT | wx.ALL, 3)
+        sizer2 = wx.BoxSizer(wx.VERTICAL)
+        sizer2.Add(self.nb, 1, wx.EXPAND | wx.ALL, 3)
+        sizer2.Add(sizer, 0, wx.ALIGN_RIGHT | wx.ALL, 3)
 
         self.nb.SetSelection(_lastpage[0])
         self.SetAutoLayout(True)
-        self.SetSizer(self.BoxAll)
+        self.SetSizerAndFit(sizer2)
         self.Layout()
-        self.Fit()
+
         self.CenterOnParent()
 
-    #==========#
+    # ========== #
 
-    def ResetTitle(self, name=""):
+    def reset_title(self, name=""):
         if len(self.students) > 1:
             title = ngettext(
-                "Edit student", "Edit {num} students",
-                len(self.students)).format(num=len(self.students))
+                "Edit student", "Edit {num} students", len(self.students)
+            ).format(num=len(self.students))
         elif not name.strip():
             title = self.title_base
         else:
             title = "{} - {}".format(self.title_base, name)
         self.SetTitle(title)
 
-    def ResetStudents(self):
+    def reset_students(self):
         # Get values from pages
-        name, afname, male, female, phone_no, mailto, comment = self.win1.GetValues()
+        (
+            name,
+            afname,
+            male,
+            female,
+            phone_no,
+            mailto,
+            comment,
+        ) = self.win1.get_values()
         name = tuple([ubase.validname(n) for n in name])
-        groups = self.win2.GetValues()
-        mode, aprio, amsg = self.win3.GetValues()
+        groups = self.win2.get_values()
+        mode, aprio, amsg = self.win3.get_values()
 
         is_changed = ID_UNCHANGED
         if len(self.students) == 1:
             # Check completeness
             if not name[0]:
-                msgdlg = wx.MessageDialog(self,
-                                          _("Student has no name!"),
-                                          _("Error"), wx.OK | wx.ICON_ERROR)
+                msgdlg = wx.MessageDialog(
+                    self,
+                    _("Student has no name!"),
+                    _("Error"),
+                    wx.OK | wx.ICON_ERROR,
+                )
                 msgdlg.ShowModal()
                 return ID_CANCEL
 
@@ -182,9 +198,12 @@ class StudentEditDialog(wx.Dialog):
             temp_student = units.Student(name)  # temporary student
             if self.duplicate or temp_student != self.student:
                 if conf.p.students.has(temp_student):
-                    msgdlg = wx.MessageDialog(self,
-                                              _("Student exists already!"),
-                                              _("Error"), wx.OK | wx.ICON_ERROR)
+                    msgdlg = wx.MessageDialog(
+                        self,
+                        _("Student exists already!"),
+                        _("Error"),
+                        wx.OK | wx.ICON_ERROR,
+                    )
                     msgdlg.ShowModal()
                     return ID_CANCEL
 
@@ -212,17 +231,18 @@ class StudentEditDialog(wx.Dialog):
                 if oldname[0] and self.student.name != oldname:
                     msgdlg = wx.MessageDialog(
                         self,
-                        _("Student name would changed.\n"
-                          "Synchronize affected assignments?"),
+                        _(
+                            "Student name would changed.\n"
+                            "Synchronize affected assignments?"
+                        ),
                         _("Synchronize?"),
-                        wx.YES_NO | wx.ICON_INFORMATION)
+                        wx.YES_NO | wx.ICON_INFORMATION,
+                    )
                     if msgdlg.ShowModal() == wx.ID_YES:
                         # Update nodes
-                        conf.p.meetings.change_name(
-                            oldname, self.student.name)
+                        conf.p.meetings.change_name(oldname, self.student.name)
                         # Update meeting models
-                        conf.p.mmodels.change_name(
-                            oldname, self.student.name)
+                        conf.p.mmodels.change_name(oldname, self.student.name)
 
         else:
             # Set new attributes; only the changed ones
@@ -267,22 +287,23 @@ class StudentEditDialog(wx.Dialog):
 
         return is_changed
 
-    def OnOk(self, event):
-        value = self.ResetStudents()
+    def commit(self, evt):
+        value = self.reset_students()
         if value == ID_CANCEL:
             return
         elif value == ID_UNCHANGED:
-            event.SetId(wx.ID_CANCEL)
-        self.OnClose(event)
+            evt.SetId(wx.ID_CANCEL)
+        self.close_window(evt)
 
-    def OnClose(self, event):
+    def close_window(self, evt):
         _lastpage[0] = self.nb.GetSelection()
         if self.parent:
-            self.EndModal(event.GetId())
+            self.EndModal(evt.GetId())
         else:
             self.Destroy()
 
-#=============================================================================#
+
+# ============================================================================ #
 
 
 class Student(wx.Panel):
@@ -297,30 +318,33 @@ class Student(wx.Panel):
         stbox1 = wx.StaticBox(self)
 
         self.st1 = wx.StaticText(self, -1, _("Name:"))
-        self.tc1 = wx.TextCtrl(self, -1, self.student.name[0], size=(-1, -1),
-                               style=wx.TE_RICH2)
-        self.tc1.Bind(wx.EVT_TEXT, self.OnName)
+        self.tc1 = wx.TextCtrl(
+            self, -1, self.student.name[0], size=(-1, -1), style=wx.TE_RICH2
+        )
+        self.tc1.Bind(wx.EVT_TEXT, self.change_name)
 
         self.st2 = wx.StaticText(self, -1, _("Firstname:"))
-        self.tc2 = wx.TextCtrl(self, -1, self.student.name[1], size=(-1, -1),
-                               style=wx.TE_RICH2)
-        self.tc2.Bind(wx.EVT_TEXT, self.OnName)
+        self.tc2 = wx.TextCtrl(
+            self, -1, self.student.name[1], size=(-1, -1), style=wx.TE_RICH2
+        )
+        self.tc2.Bind(wx.EVT_TEXT, self.change_name)
 
         self.st3 = wx.StaticText(self, -1, _("Abbr.:"))
-        self.tc3 = wx.TextCtrl(self, -1, self.student.afname, size=(80, -1),
-                               style=wx.TE_RICH2)
-        self.tc3.Bind(wx.EVT_TEXT, self.OnAbbrvFristname)
-        self.OnAbbrvFristname()
+        self.tc3 = wx.TextCtrl(
+            self, -1, self.student.afname, size=(80, -1), style=wx.TE_RICH2
+        )
+        self.tc3.Bind(wx.EVT_TEXT, self.abbrv_fristname)
+        self.abbrv_fristname()
         if self.student.afname == conf.JOKER:
             self.tc3.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
 
         bmp = imglib.bmp(r"abbreviate")
-        self.but_gen_af = wx.Button(self, -1, style=wx.BU_EXACTFIT)
-        self.but_gen_af.SetToolTip(
-            _("Auto-generate abbreviated firstname"))
-        self.but_gen_af.SetBitmap(bmp)
-        self.Bind(wx.EVT_BUTTON, self.OnGenFirstnameAbbreviation,
-                  self.but_gen_af)
+        self.btn_gen_af = wx.Button(self, -1, style=wx.BU_EXACTFIT)
+        self.btn_gen_af.SetToolTip(_("Auto-generate abbreviated firstname"))
+        self.btn_gen_af.SetBitmap(bmp)
+        self.Bind(
+            wx.EVT_BUTTON, self.gen_firstname_abbreviation, self.btn_gen_af
+        )
 
         stbox2 = wx.StaticBox(self, -1, "")
         style = wx.CHK_3STATE
@@ -328,79 +352,85 @@ class Student(wx.Panel):
             style = style | wx.CHK_ALLOW_3RD_STATE_FOR_USER
         self.cb1 = wx.CheckBox(self, -1, _("Male"), style=style)
         self.cb1.Set3StateValue(self.student.male)
-        self.Bind(wx.EVT_CHECKBOX, self.OnCheckBox, self.cb1)
+        self.Bind(wx.EVT_CHECKBOX, self.check_box, self.cb1)
 
         style = wx.CHK_3STATE
         if self.student.female == wx.CHK_UNDETERMINED:
             style = style | wx.CHK_ALLOW_3RD_STATE_FOR_USER
         self.cb2 = wx.CheckBox(self, -1, _("Female"), style=style)
         self.cb2.Set3StateValue(self.student.female)
-        self.Bind(wx.EVT_CHECKBOX, self.OnCheckBox, self.cb2)
+        self.Bind(wx.EVT_CHECKBOX, self.check_box, self.cb2)
 
         self.st4 = wx.StaticText(self, -1, _("Phone no.:"))
-        self.tc4 = wx.TextCtrl(self, -1, self.student.phone_no, size=(-1, -1),
-                               style=wx.TE_RICH2)
+        self.tc4 = wx.TextCtrl(
+            self, -1, self.student.phone_no, size=(-1, -1), style=wx.TE_RICH2
+        )
         if self.student.phone_no == conf.JOKER:
             self.tc4.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
 
         self.st5 = wx.StaticText(self, -1, _("E-Mail:"))
-        self.tc5 = wx.TextCtrl(self, -1, self.student.mailto, size=(-1, -1),
-                               style=wx.TE_RICH2)
+        self.tc5 = wx.TextCtrl(
+            self, -1, self.student.mailto, size=(-1, -1), style=wx.TE_RICH2
+        )
         if self.student.mailto == conf.JOKER:
             self.tc5.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
 
         self.st6 = wx.StaticText(self, -1, _("Comment:"))
         self.tc6 = wx.TextCtrl(
-            self, -1, self.student.comment, size=(400, 80),
-            style=wx.TE_MULTILINE | wx.TE_RICH2)
+            self,
+            -1,
+            self.student.comment,
+            size=(400, 80),
+            style=wx.TE_MULTILINE | wx.TE_RICH2,
+        )
         if self.student.comment == conf.JOKER:
             self.tc6.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
 
-        # Sizer
-        self.Box20 = wx.StaticBoxSizer(stbox2, wx.HORIZONTAL)
-        self.Box20.Add(self.cb1, 0, wx.EXPAND | wx.RIGHT, 15)
-        self.Box20.Add(self.cb2, 0, wx.EXPAND | wx.LEFT, 0)
+        # Sizing
+        sizer = wx.StaticBoxSizer(stbox2, wx.HORIZONTAL)
+        sizer.Add(self.cb1, 0, wx.EXPAND | wx.RIGHT, 15)
+        sizer.Add(self.cb2, 0, wx.EXPAND | wx.LEFT, 0)
 
-        self.Box10 = wx.BoxSizer(wx.HORIZONTAL)
-        self.Box10.Add(self.tc2, 1, wx.EXPAND | wx.RIGHT, 5)
-        self.Box10.Add(self.st3, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 2)
-        self.Box10.Add(self.tc3, 0, wx.EXPAND | wx.RIGHT, 2)
-        self.Box10.Add(self.but_gen_af, 0, wx.EXPAND | wx.RIGHT, 0)
+        sizer2 = wx.BoxSizer(wx.HORIZONTAL)
+        sizer2.Add(self.tc2, 1, wx.EXPAND | wx.RIGHT, 5)
+        sizer2.Add(self.st3, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 2)
+        sizer2.Add(self.tc3, 0, wx.EXPAND | wx.RIGHT, 2)
+        sizer2.Add(self.btn_gen_af, 0, wx.EXPAND | wx.RIGHT, 0)
 
-        self.Box100 = wx.FlexGridSizer(cols=2, vgap=2, hgap=2)
-        self.Box100.Add(self.st1, 1, wx.ALIGN_CENTER_VERTICAL)
-        self.Box100.Add(self.tc1, 1, wx.EXPAND)
-        self.Box100.Add(self.st2, 1, wx.ALIGN_CENTER_VERTICAL)
-        self.Box100.Add(self.Box10, 1, wx.EXPAND)
-        self.Box100.Add(wx.Size(-1, -1), 1, wx.ALIGN_CENTER_VERTICAL)
-        self.Box100.Add(self.Box20, 0, wx.ALIGN_LEFT)
-        self.Box100.Add(wx.StaticLine(self), 1, wx.EXPAND | wx.ALL, 4)
-        self.Box100.Add(wx.Size(-1, -1), 1, wx.EXPAND | wx.ALL, 4)
-        self.Box100.Add(self.st4, 1, wx.ALIGN_CENTER_VERTICAL)
-        self.Box100.Add(self.tc4, 1, wx.EXPAND)
-        self.Box100.Add(self.st5, 1, wx.ALIGN_CENTER_VERTICAL)
-        self.Box100.Add(self.tc5, 1, wx.EXPAND)
+        sizer3 = wx.FlexGridSizer(cols=2, vgap=2, hgap=2)
+        sizer3.Add(self.st1, 1, wx.ALIGN_CENTER_VERTICAL)
+        sizer3.Add(self.tc1, 1, wx.EXPAND)
+        sizer3.Add(self.st2, 1, wx.ALIGN_CENTER_VERTICAL)
+        sizer3.Add(sizer2, 1, wx.EXPAND)
+        sizer3.Add(wx.Size(-1, -1), 1, wx.ALIGN_CENTER_VERTICAL)
+        sizer3.Add(sizer, 0, wx.ALIGN_LEFT)
+        sizer3.Add(wx.StaticLine(self), 1, wx.EXPAND | wx.ALL, 4)
+        sizer3.Add(wx.Size(-1, -1), 1, wx.EXPAND | wx.ALL, 4)
+        sizer3.Add(self.st4, 1, wx.ALIGN_CENTER_VERTICAL)
+        sizer3.Add(self.tc4, 1, wx.EXPAND)
+        sizer3.Add(self.st5, 1, wx.ALIGN_CENTER_VERTICAL)
+        sizer3.Add(self.tc5, 1, wx.EXPAND)
 
-        self.Box100.AddGrowableCol(1, 0)
+        sizer3.AddGrowableCol(1, 0)
 
-        self.Box200 = wx.BoxSizer(wx.VERTICAL)
-        self.Box200.Add(self.st6, 0, wx.EXPAND | wx.BOTTOM, 2)
-        self.Box200.Add(self.tc6, 1, wx.EXPAND | wx.BOTTOM, 2)
+        sizer4 = wx.BoxSizer(wx.VERTICAL)
+        sizer4.Add(self.st6, 0, wx.EXPAND | wx.BOTTOM, 2)
+        sizer4.Add(self.tc6, 1, wx.EXPAND | wx.BOTTOM, 2)
 
-        self.BoxAll = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
-        self.BoxAll.Add(self.Box100, 0, wx.EXPAND | wx.ALL, 2)
-        self.BoxAll.Add(self.Box200, 1, wx.EXPAND | wx.ALL, 2)
+        sizer5 = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
+        sizer5.Add(sizer3, 0, wx.EXPAND | wx.ALL, 2)
+        sizer5.Add(sizer4, 1, wx.EXPAND | wx.ALL, 2)
 
-        self.SetSizer(self.BoxAll)
+        self.SetSizer(sizer5)
 
-    #==========#
+    # ========== #
 
-    def EnableNameFields(self, state=True):
-        for ctrl in [self.tc1, self.tc2, self.but_gen_af]:
+    def enable_name_fields(self, state=True):
+        for ctrl in [self.tc1, self.tc2, self.btn_gen_af]:
             ctrl.Enable(state)
 
-    def OnCheckBox(self, event):
-        cb = event.GetEventObject()
+    def check_box(self, evt):
+        cb = evt.GetEventObject()
         cb_inv = self.cb1 if cb == self.cb2 else self.cb2
 
         state = cb.Get3StateValue()
@@ -412,14 +442,14 @@ class Student(wx.Panel):
         elif state:
             cb_inv.Set3StateValue(False)
 
-        event.Skip()
+        evt.Skip()
 
-    def OnName(self, event):
+    def change_name(self, evt):
         name = ubase.joinname((self.tc1.GetValue(), self.tc2.GetValue()))
-        self.parent.GetParent().ResetTitle(name)
-        event.Skip()
+        self.parent.GetParent().reset_title(name)
+        evt.Skip()
 
-    def OnAbbrvFristname(self, event=None):
+    def abbrv_fristname(self, evt=None):
         familyname = self.tc1.GetValue().strip()
         exclude = conf.p.students.get_abbreviations(self.student, familyname)
 
@@ -429,16 +459,16 @@ class Student(wx.Panel):
         else:
             self.tc3.SetForegroundColour(self.tc2.GetForegroundColour())
 
-        event and event.Skip()
+        evt and evt.Skip()
 
-    def OnGenFirstnameAbbreviation(self, event):
+    def gen_firstname_abbreviation(self, evt):
         familyname = self.tc1.GetValue().strip()
         firstname = self.tc2.GetValue().strip()
         exclude = conf.p.students.get_abbreviations(self.student, familyname)
         abbrevname = ubase.abbrevname(firstname, exclude)
         self.tc3.SetValue(abbrevname)
 
-    def GetValues(self):
+    def get_values(self):
         name = (self.tc1.GetValue().strip(), self.tc2.GetValue().strip())
         afname = self.tc3.GetValue().strip()
         male = int(self.cb1.Get3StateValue())
@@ -463,28 +493,30 @@ class StudentGroups(wx.Panel):
         self.spanel = scrollPanel.ScrolledPanel(self, -1)
 
         self.st1 = wx.StaticText(
-            self, -1, _("(Note: The selection should not be contradictory!)"))
+            self, -1, _("(Note: The selection should not be contradictory!)")
+        )
 
         # Box for controls
-        self.box1 = wx.BoxSizer(wx.VERTICAL)
+        sizer2 = wx.BoxSizer(wx.VERTICAL)
         self.ctrls = []
+        self.sizer2 = sizer2
 
         # Add fields to scrolled panel
-        self.spanel.SetSizer(self.box1)
+        self.spanel.SetSizer(sizer2)
         self.spanel.SetAutoLayout(1)
         self.spanel.SetupScrolling()
 
-        self.BoxAll = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
-        self.BoxAll.Add(self.spanel, 1, wx.EXPAND | wx.ALL, 2)
-        self.BoxAll.Add(wx.StaticLine(self), 0, wx.EXPAND | wx.ALL, 2)
-        self.BoxAll.Add(self.st1, 0, wx.EXPAND | wx.ALL, 2)
+        sizer2 = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
+        sizer2.Add(self.spanel, 1, wx.EXPAND | wx.ALL, 2)
+        sizer2.Add(wx.StaticLine(self), 0, wx.EXPAND | wx.ALL, 2)
+        sizer2.Add(self.st1, 0, wx.EXPAND | wx.ALL, 2)
 
-        self.SetSizer(self.BoxAll)
-        self.SetGroups()
+        self.SetSizer(sizer2)
+        self.set_groups()
 
-    #==========#
+    # ========== #
 
-    def AddGroup(self, group, upd_layout=False):
+    def add_group(self, group, upd_layout=False):
         global_state = conf.p.properties.get("categories").sgroups[group]
         state = self.groups[group]
         if isinstance(group, int):
@@ -496,20 +528,24 @@ class StudentGroups(wx.Panel):
         cb.Set3StateValue(state)
         if not global_state:
             cb.SetForegroundColour("GREY")
-        self.box1.Add(cb)
+        self.sizer2.Add(cb)
         self.ctrls.append(cb)
         if upd_layout:
             self.Layout()
         self.spanel.SetFocus()
 
-    def SetGroups(self):
+    def set_groups(self):
         for n, group in enumerate(self.groups):
             if n == len(conf.STUDENT_GROUPS):
-                self.box1.Add(wx.StaticLine(self.spanel, size=(150, -1)), 0,
-                              wx.LEFT | wx.TOP | wx.BOTTOM, 5)
-            self.AddGroup(group)
+                self.sizer2.Add(
+                    wx.StaticLine(self.spanel, size=(150, -1)),
+                    0,
+                    wx.LEFT | wx.TOP | wx.BOTTOM,
+                    5,
+                )
+            self.add_group(group)
 
-    def GetGroups(self):
+    def get_groups(self):
         groups = {}
         std_groups = conf.STUDENT_GROUPS
         for group, cb in enumerate(self.ctrls):
@@ -522,8 +558,8 @@ class StudentGroups(wx.Panel):
             groups[group] = state
         return groups
 
-    def GetValues(self):
-        return self.GetGroups()
+    def get_values(self):
+        return self.get_groups()
 
 
 class StudentAllocation(wx.Panel):
@@ -541,56 +577,68 @@ class StudentAllocation(wx.Panel):
         stbox1 = wx.StaticBox(self)
 
         self.st1 = wx.StaticText(self, -1, _("Student mode:"))
-        self.cb1 = wx.ComboBox(self, -1, "", style=wx.CB_READONLY)
-        self.BuildStudentModeList()
+        self.cmb1 = wx.ComboBox(self, -1, "", style=wx.CB_READONLY)
+        self.build_student_mode_list()
 
         self.st2 = wx.StaticText(self, -1, _("Priority:"))
-        self.slider = wx.Slider(self, -1, self.student.aprio/10,
-                                -31, 30, style=wx.SL_HORIZONTAL)
-        self.slider.Bind(wx.EVT_SCROLL, self.ChangePriority)
+        self.slider = wx.Slider(
+            self, -1, self.student.aprio / 10, -31, 30, style=wx.SL_HORIZONTAL
+        )
+        self.slider.Bind(wx.EVT_SCROLL, self.change_priority)
         self.scroll_label = wx.StaticText(
-            self, -1, get_prio_string(0), size=(-1, -1),
-            style=wx.ALIGN_RIGHT | wx.ST_NO_AUTORESIZE)
-        self.scroll_label.Bind(wx.EVT_LEFT_DCLICK, self.OnSliderLeftDouble)
+            self,
+            -1,
+            get_prio_string(0),
+            size=(-1, -1),
+            style=wx.ALIGN_RIGHT | wx.ST_NO_AUTORESIZE,
+        )
+        self.scroll_label.Bind(wx.EVT_LEFT_DCLICK, self.slider_left_double)
 
         self.st4 = wx.StaticText(self, -1, _("Allocation note:"))
         self.tc1 = wx.TextCtrl(
-            self, -1, self.student.amsg, size=(-1, 80),
-            style=wx.TE_MULTILINE | wx.TE_RICH2)
+            self,
+            -1,
+            self.student.amsg,
+            size=(-1, 80),
+            style=wx.TE_MULTILINE | wx.TE_RICH2,
+        )
         if self.student.amsg == conf.JOKER:
             self.tc1.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
 
-        wx.CallAfter(self.ChangePriority, None)  # set default state
+        wx.CallAfter(self.change_priority, None)  # set default state
 
-        # Sizer
-        self.Box50 = wx.BoxSizer(wx.HORIZONTAL)
-        self.Box50.Add(self.cb1, 0, wx.EXPAND | wx.RIGHT, 0)
-        self.Box50.Add(wx.StaticLine(self, style=wx.LI_VERTICAL), 0,
-                       wx.EXPAND | wx.RIGHT | wx.LEFT, 10)
-        self.Box50.Add(self.st2, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 2)
-        self.Box50.Add(self.slider, 1, wx.EXPAND | wx.RIGHT, 2)
-        self.Box50.Add(self.scroll_label, 0,
-                       wx.ALIGN_CENTER_VERTICAL | wx.ALL, 0)
+        # Sizing
+        sizer = wx.BoxSizer(wx.HORIZONTAL)
+        sizer.Add(self.cmb1, 0, wx.EXPAND | wx.RIGHT, 0)
+        sizer.Add(
+            wx.StaticLine(self, style=wx.LI_VERTICAL),
+            0,
+            wx.EXPAND | wx.RIGHT | wx.LEFT,
+            10,
+        )
+        sizer.Add(self.st2, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 2)
+        sizer.Add(self.slider, 1, wx.EXPAND | wx.RIGHT, 2)
+        sizer.Add(self.scroll_label, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 0)
 
-        self.Box100 = wx.FlexGridSizer(cols=2, vgap=2, hgap=2)
-        self.Box100.Add(self.st1, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 5)
-        self.Box100.Add(self.Box50, 1, wx.EXPAND)
-        self.Box100.AddGrowableCol(1, 0)
+        sizer2 = wx.FlexGridSizer(cols=2, vgap=2, hgap=2)
+        sizer2.Add(self.st1, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 5)
+        sizer2.Add(sizer, 1, wx.EXPAND)
+        sizer2.AddGrowableCol(1, 0)
 
-        self.Box200 = wx.BoxSizer(wx.VERTICAL)
-        self.Box200.Add(self.st4, 0, wx.EXPAND | wx.BOTTOM, 2)
-        self.Box200.Add(self.tc1, 1, wx.EXPAND | wx.BOTTOM, 2)
+        sizer3 = wx.BoxSizer(wx.VERTICAL)
+        sizer3.Add(self.st4, 0, wx.EXPAND | wx.BOTTOM, 2)
+        sizer3.Add(self.tc1, 1, wx.EXPAND | wx.BOTTOM, 2)
 
-        self.BoxAll = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
-        self.BoxAll.Add(self.Box100, 0, wx.EXPAND | wx.ALL, 2)
-        self.BoxAll.Add(wx.StaticLine(self), 0, wx.EXPAND | wx.ALL, 2)
-        self.BoxAll.Add(self.Box200, 1, wx.EXPAND | wx.ALL, 2)
+        sizer4 = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
+        sizer4.Add(sizer2, 0, wx.EXPAND | wx.ALL, 2)
+        sizer4.Add(wx.StaticLine(self), 0, wx.EXPAND | wx.ALL, 2)
+        sizer4.Add(sizer3, 1, wx.EXPAND | wx.ALL, 2)
 
-        self.SetSizer(self.BoxAll)
+        self.SetSizer(sizer4)
 
-    #==========#
+    # ========== #
 
-    def BuildStudentModeList(self):
+    def build_student_mode_list(self):
         # Build student mode buffer
         defaults = conf.STUDENT_MODES
         self.modes = [k for k in sorted(defaults)]
@@ -602,20 +650,20 @@ class StudentAllocation(wx.Panel):
         items = [defaults.get(m, m) or "" for m in self.modes]
 
         # Set combobox items
-        self.cb1.Freeze()
-        self.cb1.SetItems(items)
-        self.cb1.Select(sel)
-        self.cb1.Thaw()
+        self.cmb1.Freeze()
+        self.cmb1.SetItems(items)
+        self.cmb1.Select(sel)
+        self.cmb1.Thaw()
 
-    def ChangePriority(self, event):
+    def change_priority(self, evt):
         self.scroll_label.SetLabel(get_prio_string(self.slider.GetValue()))
 
-    def OnSliderLeftDouble(self, event):
+    def slider_left_double(self, evt):
         self.slider.SetValue(0)
-        self.ChangePriority(None)
+        self.change_priority(None)
 
-    def GetValues(self):
-        mode = self.modes[self.cb1.GetSelection()]
+    def get_values(self):
+        mode = self.modes[self.cmb1.GetSelection()]
         aprio = self.slider.GetValue() * 10
         amsg = self.tc1.GetValue().rstrip()
         return mode, aprio, amsg

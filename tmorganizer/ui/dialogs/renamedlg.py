@@ -1,7 +1,7 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 Shows a rename dialog for various types of data.
@@ -11,10 +11,19 @@ import wx
 
 
 class NameDialog(wx.Dialog):
-    def __init__(self, parent, title, value="", msg="", checkbox="",
-                 pos=(-1, -1), size=(-1, -1)):
-        super().__init__(parent, -1, title, pos, size,
-                         style=wx.DEFAULT_DIALOG_STYLE)
+    def __init__(
+        self,
+        parent,
+        title,
+        value="",
+        msg="",
+        checkbox="",
+        pos=(-1, -1),
+        size=(-1, -1),
+    ):
+        super().__init__(
+            parent, -1, title, pos, size, style=wx.DEFAULT_DIALOG_STYLE
+        )
         self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
 
         self.parent = parent
@@ -24,73 +33,71 @@ class NameDialog(wx.Dialog):
         stbox1 = wx.StaticBox(self, -1, "")
 
         self.st1 = wx.StaticText(self, -1, _("Name:"))
-        self.tc1 = wx.TextCtrl(self, -1, value, size=(250, -1),
-                               style=wx.TE_RICH2)
+        self.tc1 = wx.TextCtrl(
+            self, -1, value, size=(250, -1), style=wx.TE_RICH2
+        )
         self.cb1 = wx.CheckBox(self, -1, checkbox)
         self.cb1.Show(bool(checkbox))
-        self.st2 = wx.StaticText(self, -1, msg,
-                                 style=wx.ALIGN_CENTRE_HORIZONTAL)
+        self.st2 = wx.StaticText(
+            self, -1, msg, style=wx.ALIGN_CENTRE_HORIZONTAL
+        )
 
         # Events
-        self.Bind(wx.EVT_CLOSE, self.OnClose)
+        self.Bind(wx.EVT_CLOSE, self.close_window)
         self.b1 = wx.Button(self, wx.ID_OK, _("Ok"))
-        self.Bind(wx.EVT_BUTTON, self.OnOk, self.b1)
+        self.Bind(wx.EVT_BUTTON, self.commit, self.b1)
         self.b2 = wx.Button(self, wx.ID_CANCEL, _("Cancel"))
-        self.Bind(wx.EVT_BUTTON, self.OnClose, self.b2)
+        self.Bind(wx.EVT_BUTTON, self.close_window, self.b2)
 
-        # Sizer
-        self.Box50 = wx.FlexGridSizer(cols=2, vgap=2, hgap=2)
-        self.Box50.Add(self.st1, 0, wx.ALIGN_CENTER_VERTICAL)
-        self.Box50.Add(self.tc1, 1, wx.EXPAND)
-        self.Box50.Add(wx.Size(-1, -1), 0, wx.EXPAND)
-        self.Box50.Add(self.cb1, 0, wx.ALIGN_CENTER_VERTICAL)
+        # Sizing
+        sizer = wx.FlexGridSizer(cols=2, vgap=2, hgap=2)
+        sizer.Add(self.st1, 0, wx.ALIGN_CENTER_VERTICAL)
+        sizer.Add(self.tc1, 1, wx.EXPAND)
+        sizer.Add(wx.Size(-1, -1), 0, wx.EXPAND)
+        sizer.Add(self.cb1, 0, wx.ALIGN_CENTER_VERTICAL)
 
-        self.Box100 = wx.StaticBoxSizer(stbox1, wx.HORIZONTAL)
-        self.Box100.Add(self.Box50, 0, wx.EXPAND | wx.ALL, 2)
+        sizer2 = wx.StaticBoxSizer(stbox1, wx.HORIZONTAL)
+        sizer2.Add(sizer, 0, wx.EXPAND | wx.ALL, 2)
 
-        self.Box200 = wx.BoxSizer(wx.VERTICAL)
-        self.Box200.Add(self.st2, 0, wx.EXPAND | wx.LEFT | wx.RIGHT, 2)
-        self.Box200.Add(wx.StaticLine(self), 0, wx.EXPAND | wx.ALL, 2)
-        self.Box200.ShowItems(bool(msg))
+        sizer3 = wx.BoxSizer(wx.VERTICAL)
+        sizer3.Add(self.st2, 0, wx.EXPAND | wx.LEFT | wx.RIGHT, 2)
+        sizer3.Add(wx.StaticLine(self), 0, wx.EXPAND | wx.ALL, 2)
+        sizer3.ShowItems(bool(msg))
 
-        self.Box500 = wx.BoxSizer(wx.HORIZONTAL)
-        self.Box500.Add(self.b1, 1, wx.EXPAND | wx.ALL, 5)
-        self.Box500.Add(self.b2, 1, wx.EXPAND | wx.ALL, 5)
+        sizer4 = wx.BoxSizer(wx.HORIZONTAL)
+        sizer4.Add(self.b1, 1, wx.EXPAND | wx.ALL, 5)
+        sizer4.Add(self.b2, 1, wx.EXPAND | wx.ALL, 5)
 
-        self.BoxAll = wx.BoxSizer(wx.VERTICAL)
-        self.BoxAll.Add(self.Box100, 1, wx.EXPAND |
-                        wx.LEFT | wx.RIGHT | wx.TOP, 2)
-        self.BoxAll.Add(self.Box200, 0, wx.EXPAND |
-                        wx.LEFT | wx.RIGHT | wx.ALL, 2)
-        self.BoxAll.Add(self.Box500, 0, wx.ALIGN_RIGHT | wx.ALL, 2)
+        sizer5 = wx.BoxSizer(wx.VERTICAL)
+        sizer5.Add(sizer2, 1, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.TOP, 2)
+        sizer5.Add(sizer3, 0, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.ALL, 2)
+        sizer5.Add(sizer4, 0, wx.ALIGN_RIGHT | wx.ALL, 2)
 
         self.SetAutoLayout(True)
-        self.SetSizer(self.BoxAll)
+        self.SetSizerAndFit(sizer5)
         self.Layout()
 
-        self.Fit()
         self.CenterOnParent()
-        self.SetMinSize(self.GetBestSize())
 
-    #==========#
+    # ========== #
 
-    def SetAllowEmptyValue(self, state=True):
+    def set_allow_empty_value(self, state=True):
         self.allow_empty_value = state
 
-    def GetValue(self):
+    def get_value(self):
         return self.tc1.GetValue().strip()
 
-    def GetCheckBox1Value(self):
+    def get_check_box1_value(self):
         return self.cb1.GetValue()
 
-    def OnOk(self, event):
-        newname = self.GetValue()
+    def commit(self, evt):
+        newname = self.get_value()
         if not self.allow_empty_value and not newname:
             return
-        self.OnClose(event)
+        self.close_window(evt)
 
-    def OnClose(self, event):
+    def close_window(self, evt):
         if self.parent:
-            self.EndModal(event.GetId())
+            self.EndModal(evt.GetId())
         else:
             self.Destroy()

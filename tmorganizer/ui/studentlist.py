@@ -1,7 +1,7 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 Builds a specific listctrl for showing student objects.
@@ -12,68 +12,99 @@ import wx
 from tmorganizer import imglib
 from tmorganizer.ui import baselist
 
-
 COLUMNS = (
-    baselist.Column(_("Name"), 150, wx.LIST_FORMAT_LEFT,
-                    getter=lambda d: d.get_name_str(),
-                    sorter=lambda d: d.get_name_str(),
-                    ),
-    baselist.Column(_("Abbr. firstname"), 50, wx.LIST_FORMAT_CENTRE,
-                    getter=lambda d: d.afname,
-                    sorter=lambda d: d.afname,
-                    ),
-    baselist.Column(_("Mode"), 60, wx.LIST_FORMAT_CENTRE,
-                    getter=lambda d: d.get_mode_str(),
-                    sorter=lambda d: d.get_mode_str(),
-                    ),
-    baselist.Column(_("Group"), 150, wx.LIST_FORMAT_CENTRE,
-                    getter=lambda d: d.get_groups_str(),
-                    sorter=lambda d: d.get_groups_str(),
-                    ),
-    baselist.Column(_("Priority"), 100, wx.LIST_FORMAT_CENTRE,
-                    getter=lambda d: d.get_aprio_str(),
-                    sorter=lambda d: d.aprio,
-                    ),
-    baselist.Column(_("Phone no."), 100, wx.LIST_FORMAT_CENTRE,
-                    getter=lambda d: d.phone_no,
-                    sorter=lambda d: d.phone_no,
-                    ),
-    baselist.Column(_("E-Mail"), 100, wx.LIST_FORMAT_CENTRE,
-                    getter=lambda d: d.mailto,
-                    sorter=lambda d: d.mailto,
-                    ),
-    baselist.Column(_("Gender"), 80, wx.LIST_FORMAT_CENTRE,
-                    getter=lambda d: d.get_gender_str(),
-                    sorter=lambda d: d.get_gender_str(),
-                    ),
-    baselist.Column(_("Allocation note"), 150, wx.LIST_FORMAT_LEFT,
-                    getter=lambda d: d.amsg,
-                    sorter=lambda d: d.amsg,
-                    image=imglib.pos("alloc-hint"),
-                    ),
-    baselist.Column(_("Comment"), 100, wx.LIST_FORMAT_LEFT,
-                    getter=lambda d: d.comment,
-                    sorter=lambda d: d.comment,
-                    image=imglib.pos("comment"),
-                    ),
+    baselist.Column(
+        _("Name"),
+        150,
+        wx.LIST_FORMAT_LEFT,
+        getter=lambda d: d.get_name_str(),
+        sorter=lambda d: d.get_name_str(),
+    ),
+    baselist.Column(
+        _("Abbr. firstname"),
+        50,
+        wx.LIST_FORMAT_CENTRE,
+        getter=lambda d: d.afname,
+        sorter=lambda d: d.afname,
+    ),
+    baselist.Column(
+        _("Mode"),
+        60,
+        wx.LIST_FORMAT_CENTRE,
+        getter=lambda d: d.get_mode_str(),
+        sorter=lambda d: d.get_mode_str(),
+    ),
+    baselist.Column(
+        _("Group"),
+        150,
+        wx.LIST_FORMAT_CENTRE,
+        getter=lambda d: d.get_groups_str(),
+        sorter=lambda d: d.get_groups_str(),
+    ),
+    baselist.Column(
+        _("Priority"),
+        100,
+        wx.LIST_FORMAT_CENTRE,
+        getter=lambda d: d.get_aprio_str(),
+        sorter=lambda d: d.aprio,
+    ),
+    baselist.Column(
+        _("Phone no."),
+        100,
+        wx.LIST_FORMAT_CENTRE,
+        getter=lambda d: d.phone_no,
+        sorter=lambda d: d.phone_no,
+    ),
+    baselist.Column(
+        _("E-Mail"),
+        100,
+        wx.LIST_FORMAT_CENTRE,
+        getter=lambda d: d.mailto,
+        sorter=lambda d: d.mailto,
+    ),
+    baselist.Column(
+        _("Gender"),
+        80,
+        wx.LIST_FORMAT_CENTRE,
+        getter=lambda d: d.get_gender_str(),
+        sorter=lambda d: d.get_gender_str(),
+    ),
+    baselist.Column(
+        _("Allocation note"),
+        150,
+        wx.LIST_FORMAT_LEFT,
+        getter=lambda d: d.amsg,
+        sorter=lambda d: d.amsg,
+        image=imglib.pos("alloc-hint"),
+    ),
+    baselist.Column(
+        _("Comment"),
+        100,
+        wx.LIST_FORMAT_LEFT,
+        getter=lambda d: d.comment,
+        sorter=lambda d: d.comment,
+        image=imglib.pos("comment"),
+    ),
 )
 
-#=============================================================================#
+# ============================================================================ #
 
 
 class StudentList(baselist.BaseList):
     def __init__(self, parent, columns=COLUMNS):
         super().__init__(parent, columns)
 
-        self.SetSortState(0, reverse=False)
+        self.set_sort_state(0, reverse=False)
 
-    #==========#
+    # ========== #
 
     def OnGetItemImage(self, item_id):
-        data = self.GetDataFromIndex(item_id)
+        """Overwrites original wx-method"""
+        data = self.get_data_from_index(item_id)
         return data.get_gui_img()
 
     def OnGetItemAttr(self, item_id):
-        data = self.GetDataFromIndex(item_id)
+        """Overwrites original wx-method"""
+        data = self.get_data_from_index(item_id)
         color = data.get_fgcolor()
-        return self.GetItemAttr(item_id, fgcolor=color)
+        return self.get_item_attr(item_id, fgcolor=color)

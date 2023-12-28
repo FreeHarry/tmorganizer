@@ -1,21 +1,20 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2004-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 Contains tests to the designated module.
 """
 
+import glob
 import os
 import unittest
-import glob
 
 from tmorganizer.parsing import epubparser, epubsimplifier
 
 
 class BaseTests(unittest.TestCase):
-
     def test_epub_parsing(self):
         # epubparser.DEBUG = True
         # epubparser.debug("", truncate=True)
@@ -33,10 +32,10 @@ class BaseTests(unittest.TestCase):
 
                     # Check the parsing of the epub file and output it
                     print(epubparser.EpubImporter(fname))
-                    print("="*79)
+                    print("=" * 79)
 
 
-#=============================================================================#
+# ============================================================================ #
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()

@@ -5,7 +5,7 @@
 
 #define MyAppName "TMOrganizer"
 #define MyAppExeName "tmorganizer.exe"
-#define MyAppVersion "2.3.0"
+#define MyAppVersion "2.4.0"
 #define MyAppPublisher "Harald Hanöfner"
 #define MyAppSourceDir "build"
 #define MyAppOutputDir "build"

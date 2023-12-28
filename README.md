@@ -54,6 +54,7 @@ some details. In case of obscurities ask/mail the author.
   - Translation files (locale, schemes, messages.xml)
   - Help files (.chm)
   - Inno-Setup install script (.iss)
+  - web/sitemap.xml
 - Is the version string correct?
   - web/home.html
   - web/history.html

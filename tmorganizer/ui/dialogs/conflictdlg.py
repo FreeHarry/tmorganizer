@@ -1,7 +1,7 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 Shows an conflict warning dialog.
@@ -12,35 +12,48 @@ import datetime
 import wx
 
 from tmorganizer import conf, imglib
-from tmorganizer.utils import ubase
 from tmorganizer.ui import baselist
-
+from tmorganizer.utils import ubase
 
 COLUMNS = (
-    baselist.Column(_("Date"), 150, wx.LIST_FORMAT_LEFT,
-                    getter=lambda d: d.n.get_exact_dt_str(conf.DT_FORM_NODE),
-                    sorter=[lambda d:d.n.get_exact_dt(
-                    ), lambda d:d.get_name2typ()],
-                    ),
-    baselist.Column(_("Title"), 50, wx.LIST_FORMAT_LEFT,
-                    getter=lambda d: d.n.get_trimmed_title(t_mode=2),
-                    sorter=lambda d: d.n.title,
-                    ),
-    baselist.Column(_("Type"), 50, wx.LIST_FORMAT_CENTRE,
-                    getter=lambda d: d.n.get_type_str(),
-                    sorter=lambda d: d.n.get_type_str(),
-                    ),
-    baselist.Column(_("Name"), 120, wx.LIST_FORMAT_LEFT,
-                    getter=lambda d: d.get_name2typ(),
-                    sorter=lambda d: d.name,
-                    ),
-    baselist.Column(_("Warning/Note"), 200, wx.LIST_FORMAT_LEFT,
-                    getter=lambda d: d.get_conflict_msg(),
-                    sorter=lambda d: d.ctyp,
-                    ),
+    baselist.Column(
+        _("Date"),
+        150,
+        wx.LIST_FORMAT_LEFT,
+        getter=lambda d: d.n.get_exact_dt_str(conf.DT_FORM_NODE),
+        sorter=[lambda d: d.n.get_exact_dt(), lambda d: d.get_name2typ()],
+    ),
+    baselist.Column(
+        _("Title"),
+        50,
+        wx.LIST_FORMAT_LEFT,
+        getter=lambda d: d.n.get_trimmed_title(t_mode=2),
+        sorter=lambda d: d.n.title,
+    ),
+    baselist.Column(
+        _("Type"),
+        50,
+        wx.LIST_FORMAT_CENTRE,
+        getter=lambda d: d.n.get_type_str(),
+        sorter=lambda d: d.n.get_type_str(),
+    ),
+    baselist.Column(
+        _("Name"),
+        120,
+        wx.LIST_FORMAT_LEFT,
+        getter=lambda d: d.get_name2typ(),
+        sorter=lambda d: d.name,
+    ),
+    baselist.Column(
+        _("Warning/Note"),
+        200,
+        wx.LIST_FORMAT_LEFT,
+        getter=lambda d: d.get_conflict_msg(),
+        sorter=lambda d: d.ctyp,
+    ),
 )
 
-#=============================================================================#
+# ============================================================================ #
 
 
 class ConflictData:
@@ -68,45 +81,50 @@ class ConflictData:
             if date1 == date2:
                 msg += " ({})".format(date1)
             else:
-                msg += " ({} {} {})".format(date1, conf.SYM_ARROW_RIGHT,
-                                            date2)
+                msg += " ({} {} {})".format(date1, conf.SYM_ARROW_RIGHT, date2)
             return conf.CONFLICT_TYPES[self.ctyp].format(msg=msg)
         elif self.ctyp == 4:
-            return conf.CONFLICT_TYPES[self.ctyp].format(
-                msg=self.student.amsg)
+            return conf.CONFLICT_TYPES[self.ctyp].format(msg=self.student.amsg)
         return ""
 
 
 class ConflictList(baselist.BaseList):
     def __init__(self, parent):
-        super().__init__(parent, COLUMNS,
-                         size=(400, 250), style=wx.LC_SINGLE_SEL)
+        super().__init__(
+            parent, COLUMNS, size=(400, 250), style=wx.LC_SINGLE_SEL
+        )
 
-        self.SetAutoResizeColumns(4)
-        self.SetSortState(0, reverse=False)
+        self.set_auto_resize_columns(4)
+        self.set_sort_state(0, reverse=False)
 
-    #==========#
+    # ========== #
 
     def OnGetItemImage(self, item_id):
-        data = self.GetDataFromIndex(item_id)
+        """Overwrites original wx-method"""
+        data = self.get_data_from_index(item_id)
         mnemonic = ""
         if data.is_assistant:
             mnemonic += "-link"
 
         if data.ctyp == 1:
-            return imglib.pos(r"warn-period"+mnemonic)
+            return imglib.pos(r"warn-period" + mnemonic)
         elif data.ctyp == 2:
-            return imglib.pos(r"warn-family"+mnemonic)
+            return imglib.pos(r"warn-family" + mnemonic)
         elif data.ctyp == 3:
-            return imglib.pos(r"warn-absence"+mnemonic)
+            return imglib.pos(r"warn-absence" + mnemonic)
         elif data.ctyp == 4:
-            return imglib.pos(r"alloc-hint"+mnemonic)
+            return imglib.pos(r"alloc-hint" + mnemonic)
 
 
 class ConflictDialog(wx.Dialog):
     def __init__(self, parent, title, conflicts):
-        super().__init__(parent, -1, size=(-1, -1), pos=(-1, -1),
-                         style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
+        super().__init__(
+            parent,
+            -1,
+            size=(-1, -1),
+            pos=(-1, -1),
+            style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
+        )
         self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
 
         self.SetTitle(title)
@@ -120,64 +138,63 @@ class ConflictDialog(wx.Dialog):
         bmp = imglib.bmp(r"state-warning")
         self.sb1 = wx.StaticBitmap(self, -1, bmp)
         self.st1 = wx.StaticText(
-            self, -1,  _("Check the list of possible conflicts!"))
+            self, -1, _("Check the list of possible conflicts!")
+        )
 
         # Ok and cancel buttons
-        self.buttonOk = wx.Button(self, wx.ID_OK, _("Allocate"))
-        self.buttonClose = wx.Button(self, wx.ID_CANCEL, _("Cancel"))
+        self.btn_ok = wx.Button(self, wx.ID_OK, _("Allocate"))
+        self.btn_close = wx.Button(self, wx.ID_CANCEL, _("Cancel"))
 
         # Another events
-        self.Bind(wx.EVT_CLOSE, self.OnClose)
-        self.Bind(wx.EVT_BUTTON, self.OnOk, self.buttonOk)
-        self.Bind(wx.EVT_BUTTON, self.OnClose, self.buttonClose)
+        self.Bind(wx.EVT_CLOSE, self.close_window)
+        self.Bind(wx.EVT_BUTTON, self.commit, self.btn_ok)
+        self.Bind(wx.EVT_BUTTON, self.close_window, self.btn_close)
 
-        # Sizer
-        self.Box10 = wx.BoxSizer(wx.HORIZONTAL)
-        self.Box10.Add(self.sb1, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 2)
-        self.Box10.Add(self.st1, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 0)
+        # Sizing
+        sizer = wx.BoxSizer(wx.HORIZONTAL)
+        sizer.Add(self.sb1, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 2)
+        sizer.Add(self.st1, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 0)
 
-        self.Box100 = wx.BoxSizer(wx.HORIZONTAL)
-        self.Box100.Add(self.Box10, 0, wx.EXPAND | wx.RIGHT, 20)
-        self.Box100.Add(wx.Size(), 1, wx.EXPAND | wx.RIGHT, 0)
-        self.Box100.Add(self.buttonOk, 0, wx.EXPAND | wx.RIGHT, 5)
-        self.Box100.Add(self.buttonClose, 0, wx.EXPAND | wx.RIGHT, 0)
+        sizer2 = wx.BoxSizer(wx.HORIZONTAL)
+        sizer2.Add(sizer, 0, wx.EXPAND | wx.RIGHT, 20)
+        sizer2.Add(wx.Size(), 1, wx.EXPAND | wx.RIGHT, 0)
+        sizer2.Add(self.btn_ok, 0, wx.EXPAND | wx.RIGHT, 5)
+        sizer2.Add(self.btn_close, 0, wx.EXPAND | wx.RIGHT, 0)
 
-        self.BoxAll = wx.BoxSizer(wx.VERTICAL)
-        self.BoxAll.Add(self.conflictlist, 1, wx.EXPAND | wx.ALL, 2)
-        self.BoxAll.Add(self.Box100, 0, wx.EXPAND | wx.ALL, 2)
+        sizer3 = wx.BoxSizer(wx.VERTICAL)
+        sizer3.Add(self.conflictlist, 1, wx.EXPAND | wx.ALL, 2)
+        sizer3.Add(sizer2, 0, wx.EXPAND | wx.ALL, 2)
 
         self.SetAutoLayout(True)
-        self.SetSizer(self.BoxAll)
+        self.SetSizerAndFit(sizer3)
         self.Layout()
-
-        self.Fit()
-        self.SetMinSize(self.GetBestSize())
 
         # Set last dimension
         conf.opt["dimensions"].load_dim(self)
 
         # Update list ans set objects
-        self.conflictlist.UpdateList(conflicts)
+        self.conflictlist.update_list(conflicts)
 
-    #==========#
+    # ========== #
 
-    def OnOk(self, event):
-        self.OnClose(event, wx.ID_OK)
+    def commit(self, evt):
+        self.close_window(evt, wx.ID_OK)
 
-    def OnClose(self, event, returnid=None):
+    def close_window(self, evt, returnid=None):
         # Save last pos, size and col widhts
         conf.opt["dimensions"].save_dim(self)
 
         # Close
         if self.parent:
-            self.EndModal(returnid or event.GetId())
+            self.EndModal(returnid or evt.GetId())
         else:
             self.Destroy()
 
-#=============================================================================#
+
+# ============================================================================ #
 
 
-def FindConflicts(parent, *newnodes, **kwargs):
+def find_conflicts(parent, *newnodes, **kwargs):
     """Returns True if there are conflicts and otherwise False."""
     ign_amsg = kwargs.get("ign_amsg")
     if len(newnodes) > 2:
@@ -191,8 +208,9 @@ def FindConflicts(parent, *newnodes, **kwargs):
 
         # Check, if only new assigned names should used
         if not conf.opt["warning/forAssigned"]:
-            oldnode = conf.p.meetings.get_node(newnode.get_dt(),
-                                               newnode.get_index())
+            oldnode = conf.p.meetings.get_node(
+                newnode.get_dt(), newnode.get_index()
+            )
             if oldnode:
                 names = {}
                 if newnode.name != oldnode.name:

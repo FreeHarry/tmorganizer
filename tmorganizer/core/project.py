@@ -1,7 +1,7 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 Stores the project depended objects for usage in this package. A project itself
@@ -65,39 +65,45 @@ Project database version history:
 1.8.0
 - Try to correct the right type for all existing assignments.
 - Correct wrong meeting model attribute 'mtyp'.
+
+1.9.0
+- Use newest pickle protocol (protocol 5; introduced with python 3.8).
 """
 
-import os
-import glob
-import zipfile
-import pickle
-import logging
-import time
 import datetime
-import io
 import fnmatch
+import glob
+import io
+import logging
+import os
+import pickle
+import time
+import zipfile
 from collections import namedtuple
 
 import wx
-if os.name == "nt":
-    import win32file
 
 from tmorganizer import PKG_INFO, conf
-from tmorganizer.core import units, sets
+from tmorganizer.core import sets, units
 from tmorganizer.parsing import epubparser
 from tmorganizer.utils import ubase
+
+if os.name == "nt":
+    import win32file
 
 
 logger = logging.getLogger(__name__)
 
-DATA_VERSION = (1, 8, 0)
+DATA_VERSION = (1, 9, 0)
+PICKLE_PROTOCOL = 5
 _Revision = namedtuple("Revision", ["date", "appid", "user"])
 
-#=============================================================================#
+# ============================================================================ #
 
 
 class ProjectDatabaseError(Exception):
     """Represents an project database error"""
+
     pass
 
 
@@ -162,11 +168,22 @@ class Project:
         studytables = len(self.properties["studies"])
         mmodels = len(self.mmodels.models)
         mblocker = len(self.mblocker.blockers)
-        msg = ("{} {} meetings, {} students, {} sgroups, {} atypes, "
-               "{} asstypes, {} study tables, {} mmodels, {} mblocker"
-               ", in {:.3f} sec").format(
-               mode, meetings, students, sgroups, atypes, asstypes,
-               studytables, mmodels, mblocker, duration)
+        msg = (
+            "{} {} meetings, {} students, {} sgroups, {} atypes, "
+            "{} asstypes, {} study tables, {} mmodels, {} mblocker"
+            ", in {:.3f} sec"
+        ).format(
+            mode,
+            meetings,
+            students,
+            sgroups,
+            atypes,
+            asstypes,
+            studytables,
+            mmodels,
+            mblocker,
+            duration,
+        )
         return msg
 
     def __verify_version_updates(self, data, typ=None):
@@ -230,8 +247,10 @@ class Project:
                 if 10 in data.groups:
                     data.groups.discard(10)
                     data.groups.add(_("Prayer"))
-                data.absences = dict(((d[0].date(), d[0].date()), c)
-                     for d, c in data.absences.items())
+                data.absences = dict(
+                    ((d[0].date(), d[0].date()), c)
+                    for d, c in data.absences.items()
+                )
             elif isinstance(data, units.MNode) or typ == "mmodels":
                 # Structure changes because of new study settings, adding
                 # of new name attributes and changes on some other points.
@@ -251,7 +270,9 @@ class Project:
 
                 switch_date = datetime.datetime(2019, 1, 7)
                 for subdata in data:
-                    subdata.assistants = dict((a, 1) for a in subdata.assistants)
+                    subdata.assistants = dict(
+                        (a, 1) for a in subdata.assistants
+                    )
                     if subdata.typ == 13:
                         subdata.typ = 0
                     if subdata.get_mtyp() == 1:
@@ -288,7 +309,7 @@ class Project:
 
         return data
 
-    #==========#
+    # ========== #
 
     def open(self):
         """
@@ -321,7 +342,7 @@ class Project:
         """
         Load data from file; return True if it was successful. If the object
         is not already opened, open it first.
-        funcs = load functions; if is None all become loading
+        funcs = load functions; ifNone all become loading
                 You can give one or more of the self.read_* functions.
         """
         # Check if object is in open state
@@ -360,7 +381,7 @@ class Project:
     def save(self, fname=None):
         """
         Save all data to file; return True if it was successful.
-        fname = the filename path; if is None, already set fname will be taken
+        fname = the filename path; ifNone, already set fname will be taken
         """
         try:
             tstart = time.perf_counter()
@@ -403,7 +424,7 @@ class Project:
         self.__reset_initdata()
         self.__reset_data()
 
-    #==========#
+    # ========== #
 
     def list_access_files(self):
         """
@@ -469,7 +490,7 @@ class Project:
                 with open(self.access_file, mode, encoding="utf-8") as f:
                     f.truncate(0)
                     f.write(self.get_new_revision(True))
-                if os.name == 'nt':
+                if os.name == "nt":
                     win32file.SetFileAttributesW(self.access_file, 2)
                 return True
             except Exception as err:
@@ -494,11 +515,15 @@ class Project:
         if not self.fname:
             return
         for path, info in self.get_access_info(exclude_self).items():
-            if appid_pattern and fnmatch.fnmatch(info.appid, appid_pattern) or \
-                    user_pattern and fnmatch.fnmatch(info.user, user_pattern):
+            if (
+                appid_pattern
+                and fnmatch.fnmatch(info.appid, appid_pattern)
+                or user_pattern
+                and fnmatch.fnmatch(info.user, user_pattern)
+            ):
                 ubase.remove_path(path)
 
-    #==========#
+    # ========== #
 
     def read_object(self, zfile_obj, typ):
         """
@@ -512,7 +537,8 @@ class Project:
         while True:
             try:
                 verified_pobj = self.__verify_version_updates(
-                    restricted_load(pobj_stream), typ)
+                    restricted_load(pobj_stream), typ
+                )
                 subdata.set(verified_pobj)
                 self.progress_func(1)
             except EOFError:
@@ -550,14 +576,16 @@ class Project:
             raise ProjectDatabaseError(
                 "The database version seems to be "
                 "outdated or corrupted.\nIn important cases, please contact "
-                "the author of {app} for support!".format(app=PKG_INFO["title"]))
+                "the author of {app} for support!".format(app=PKG_INFO["title"])
+            )
 
         # Check if opened database can be read with this application version
         if self.version > DATA_VERSION:
             raise ProjectDatabaseError(
                 "Database version is newer than "
                 "application version.\nPlease update to the latest "
-                "{app} version!".format(app=PKG_INFO["title"]))
+                "{app} version!".format(app=PKG_INFO["title"])
+            )
 
         # Second read the database revision info
         try:
@@ -573,7 +601,8 @@ class Project:
             try:
                 pobj = zfile_obj.read(typ)
                 verified_pobj = self.__verify_version_updates(
-                    restricted_loads(pobj), typ)
+                    restricted_loads(pobj), typ
+                )
                 setattr(self, typ, verified_pobj)
 
                 # Do immediately updating new keys in dictionary parts of
@@ -594,7 +623,7 @@ class Project:
         pobj_stream = io.BytesIO()
         subdata = getattr(self, typ)
         for obj in subdata:
-            pickle.dump(obj, pobj_stream, 4)
+            pickle.dump(obj, pobj_stream, PICKLE_PROTOCOL)
             self.progress_func(1)
 
         zfile_obj.writestr(typ, pobj_stream.getvalue())
@@ -637,7 +666,7 @@ class Project:
         Write attributes to zipfile.
         zfile_obj = the open zipfile.ZipFile instance
         """
-        pobj = pickle.dumps(self.attributes, 4)
+        pobj = pickle.dumps(self.attributes, PICKLE_PROTOCOL)
         zfile_obj.writestr("attributes", pobj)
 
     def write_properties(self, zfile_obj):
@@ -645,7 +674,7 @@ class Project:
         Write properties to zipfile.
         zfile_obj = the open zipfile.ZipFile instance
         """
-        pobj = pickle.dumps(self.properties, 4)
+        pobj = pickle.dumps(self.properties, PICKLE_PROTOCOL)
         zfile_obj.writestr("properties", pobj)
 
     def write_mmodels(self, zfile_obj):
@@ -653,7 +682,7 @@ class Project:
         Write mmodels to zipfile.
         zfile_obj = the open zipfile.ZipFile instance
         """
-        pobj = pickle.dumps(self.mmodels, 4)
+        pobj = pickle.dumps(self.mmodels, PICKLE_PROTOCOL)
         zfile_obj.writestr("mmodels", pobj)
 
     def write_mblocker(self, zfile_obj):
@@ -661,10 +690,10 @@ class Project:
         Write mblocker to zipfile.
         zfile_obj = the open zipfile.ZipFile instance
         """
-        pobj = pickle.dumps(self.mblocker, 4)
+        pobj = pickle.dumps(self.mblocker, PICKLE_PROTOCOL)
         zfile_obj.writestr("mblocker", pobj)
 
-    #==========#
+    # ========== #
 
     def set_progress_func(self, func):
         """
@@ -686,7 +715,8 @@ class Project:
         uuid = ubase.get_uuid().hex
         fdir, fbase = os.path.split(self.fname)
         self.access_file = os.path.join(
-            fdir, self.access_file_templ.format(fbase, uuid))
+            fdir, self.access_file_templ.format(fbase, uuid)
+        )
 
     def set_students(self, students):
         """Set students"""
@@ -772,24 +802,26 @@ class Project:
             return dict(unique_attr)
         return unique_attr
 
-#=============================================================================#
 
+# ============================================================================ #
 
 # A set of allowed objects in the form of module names or of tuples
 # as (module, class/function name). Be very careful with what you allow
 # to be unpickled!!!
-SAVE_OBJECTS = set([
-    '__main__',
-    'tmodata',  # <= deprecated from db version 1.7.0; remove it in future release!
-    'tmorganizer.core.units',
-    'tmorganizer.core.sets',
-    'tmorganizer.core.project',
-    ('__builtin__', 'object'),
-    ('__builtin__', 'set'),
-    ('copy_reg', '_reconstructor'),
-    ('datetime', 'datetime'),
-    ('datetime', 'date'),
-])
+SAVE_OBJECTS = set(
+    [
+        "__main__",
+        "tmodata",  # <= deprecated from db version 1.7.0; remove it in future release!
+        "tmorganizer.core.units",
+        "tmorganizer.core.sets",
+        "tmorganizer.core.project",
+        ("__builtin__", "object"),
+        ("__builtin__", "set"),
+        ("copy_reg", "_reconstructor"),
+        ("datetime", "datetime"),
+        ("datetime", "date"),
+    ]
+)
 
 
 class RestrictedUnpickler(pickle.Unpickler):
@@ -806,17 +838,18 @@ class RestrictedUnpickler(pickle.Unpickler):
             # db version 1.7.0. It will be removed in one of the succeeding
             # versions.
             # =>
-            if module == 'tmodata':
-                if name == 'MModels':
-                    module, name = 'tmorganizer.core.sets', 'MeetingModels'
-                elif name == 'Categories':
-                    module = 'tmorganizer.core.project'
-                elif name in ('Student', 'JNode', 'FNode', 'MNode'):
-                    module = 'tmorganizer.core.units'
+            if module == "tmodata":
+                if name == "MModels":
+                    module, name = "tmorganizer.core.sets", "MeetingModels"
+                elif name == "Categories":
+                    module = "tmorganizer.core.project"
+                elif name in ("Student", "JNode", "FNode", "MNode"):
+                    module = "tmorganizer.core.units"
             # <= end of temporary code piece
             return super().find_class(module, name)
         raise pickle.UnpicklingError(  # forbid all other
-            "global '{}.{}' is forbidden".format(module, name))
+            "global '{}.{}' is forbidden".format(module, name)
+        )
 
 
 def restricted_load(stream):
@@ -828,7 +861,8 @@ def restricted_loads(s):
     """Like pickle.loads, but restricted to specific objects"""
     return RestrictedUnpickler(io.BytesIO(s)).load()
 
-#=============================================================================#
+
+# ============================================================================ #
 
 
 class Categories:
@@ -838,17 +872,18 @@ class Categories:
         """
         self.__setstate__({})  # initialize defaults
 
-    #==========#
+    # ========== #
 
     def __setstate__(self, state):
         """
         Update category buffers with defaults upon unpickling/initializing and
         ensure to have the necassary buffers available.
         """
-        for attr, typ, default in (("sgroups", {}, conf.STUDENT_GROUPS),
-                              ("atypes", {}, conf.ASSIGNMENT_TYPES),
-                              ("asstypes", {}, conf.ASSISTANT_TYPES),
-                              ):
+        for attr, typ, default in (
+            ("sgroups", {}, conf.STUDENT_GROUPS),
+            ("atypes", {}, conf.ASSIGNMENT_TYPES),
+            ("asstypes", {}, conf.ASSISTANT_TYPES),
+        ):
             # Ensure the buffer exist
             if attr not in state:
                 state[attr] = typ
@@ -870,7 +905,7 @@ class Categories:
 
         self.__dict__.update(state)
 
-    #==========#
+    # ========== #
 
     def get_active_sgroups(self):
         """Return the current active student groups"""
@@ -893,7 +928,7 @@ class Studies(dict):
         super().__init__(*args, **kwargs)
         self.__setstate__(self)  # initialize defaults
 
-    #==========#
+    # ========== #
 
     def __setstate__(self, state):
         """Update study sources with defaults upon unpickling"""

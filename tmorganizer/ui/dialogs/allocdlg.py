@@ -1,7 +1,7 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 Shows the allocation dialog that is shown during drag-and-drop operation.
@@ -16,24 +16,29 @@ import ablib.ui.scrollmsgdialog
 
 from tmorganizer import conf, imglib
 from tmorganizer.core import units
+from tmorganizer.ui.dialogs import conflictdlg, nameeditdlg, studyeditdlg
 from tmorganizer.utils import ubase
-from tmorganizer.ui.dialogs import nameeditdlg, studyeditdlg, conflictdlg
 
-#=============================================================================#
+# ============================================================================ #
 
 # Multi-Allocate mode button ID's
-ID_NEXT = wx.NewId()
-ID_PREVIOUS = wx.NewId()
-ID_OK_NEXT = wx.NewId()
-ID_OK_PREVIOUS = wx.NewId()
-ID_AUTO = wx.NewId()
+ID_NEXT = wx.NewIdRef()
+ID_PREVIOUS = wx.NewIdRef()
+ID_OK_NEXT = wx.NewIdRef()
+ID_OK_PREVIOUS = wx.NewIdRef()
+ID_AUTO = wx.NewIdRef()
 
 
 class AllocDialog(wx.Dialog):
     def __init__(self, parent, multimode=False):
         super().__init__(
-            parent, -1, "", (-1, -1), (-1, -1),
-            style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
+            parent,
+            -1,
+            "",
+            (-1, -1),
+            (-1, -1),
+            style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
+        )
         self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
 
         # Title will be set/update later
@@ -48,47 +53,61 @@ class AllocDialog(wx.Dialog):
 
         #
         stbox1 = wx.StaticBox(self, -1, _("Assignment"))
-        self.st1 = wx.StaticText(self, -1, "", size=(-1, 32),
-                                 style=wx.ALIGN_LEFT | wx.ST_ELLIPSIZE_MIDDLE)
+        self.st1 = wx.StaticText(
+            self,
+            -1,
+            "",
+            size=(-1, 32),
+            style=wx.ALIGN_LEFT | wx.ST_ELLIPSIZE_MIDDLE,
+        )
         self.st1.SetForegroundColour(conf.FG_COLOR_TITLE)
 
         stbox2 = wx.StaticBox(self, -1, _("Type and mode"))
-        self.cb1 = BitmapComboBox(self, -1, "", size=(150, -1),
-                                  style=wx.CB_READONLY)
-        self.cb1.Bind(wx.EVT_COMBOBOX, self.OnComboBox1)
+        self.cmb1 = BitmapComboBox(
+            self, -1, "", size=(150, -1), style=wx.CB_READONLY
+        )
+        self.cmb1.Bind(wx.EVT_COMBOBOX, self.combo_box1)
 
-        self.cb2 = BitmapComboBox(self, -1, "", size=(150, -1),
-                                  style=wx.CB_READONLY)
-        self.cb2.Bind(wx.EVT_COMBOBOX, self.OnComboBox2)
+        self.cmb2 = BitmapComboBox(
+            self, -1, "", size=(150, -1), style=wx.CB_READONLY
+        )
+        self.cmb2.Bind(wx.EVT_COMBOBOX, self.combo_box2)
 
         self.st2 = wx.StaticText(self, -1, "")
         self.st2.SetFont(self.st2.GetFont().Bold())
-        self.st2.SetToolTip(_("Number of common assignments of current "
-                              "student and assistants"))
+        self.st2.SetToolTip(
+            _(
+                "Number of common assignments of current "
+                "student and assistants"
+            )
+        )
 
         bmp = imglib.bmp(r"group-edit")
-        self.but_names = wx.Button(self, -1, style=wx.BU_EXACTFIT)
-        self.but_names.SetToolTip(_("Edit names"))
-        self.but_names.SetBitmap(bmp)
-        self.Bind(wx.EVT_BUTTON, self.EditNames, self.but_names)
+        self.btn_names = wx.Button(self, -1, style=wx.BU_EXACTFIT)
+        self.btn_names.SetToolTip(_("Edit names"))
+        self.btn_names.SetBitmap(bmp)
+        self.Bind(wx.EVT_BUTTON, self.edit_names, self.btn_names)
 
         stbox3 = wx.StaticBox(self, -1, _("Study"))
-        self.tc1 = wx.TextCtrl(
-            self, -1, "", style=wx.TE_RICH2 | wx.TE_READONLY)
+        self.tc1 = wx.TextCtrl(self, -1, "", style=wx.TE_RICH2 | wx.TE_READONLY)
 
         bmp = imglib.bmp(r"study-edit")
-        self.but_study = wx.Button(self, -1, style=wx.BU_EXACTFIT)
-        self.but_study.SetToolTip(_("Edit study"))
-        self.but_study.SetBitmap(bmp)
-        self.Bind(wx.EVT_BUTTON, self.EditStudy, self.but_study)
+        self.btn_study = wx.Button(self, -1, style=wx.BU_EXACTFIT)
+        self.btn_study.SetToolTip(_("Edit study"))
+        self.btn_study.SetBitmap(bmp)
+        self.Bind(wx.EVT_BUTTON, self.edit_study, self.btn_study)
 
         stbox4 = wx.StaticBox(self, -1, _("Allocation note"))
-        self.tc2 = wx.TextCtrl(self, -1, "", size=(-1, 60),
-                               style=wx.TE_MULTILINE | wx.TE_RICH2)
+        self.tc2 = wx.TextCtrl(
+            self, -1, "", size=(-1, 60), style=wx.TE_MULTILINE | wx.TE_RICH2
+        )
         self.tc2.SetForegroundColour(conf.FG_COLOR_IMPORTANT)
         self.tc2.SetToolTip(
-            _("This field is not only for information. You "
-              "can also modify the note for the next allocation if you want."))
+            _(
+                "This field is not only for information. You "
+                "can also modify the note for the next allocation if you want."
+            )
+        )
 
         # Action buttons and events
         if self.multimode:
@@ -96,152 +115,164 @@ class AllocDialog(wx.Dialog):
             self.tb1.SetToolBitmapSize((16, 16))
 
             bmp = imglib.bmp(r"state-information")
-            item = self.tb1.AddTool(-1, "", bmp,
+            item = self.tb1.AddTool(
+                -1,
+                "",
+                bmp,
                 _("Show information and control options"),
-                kind=wx.ITEM_DROPDOWN)
-            self.Bind(wx.EVT_TOOL, self.ShowMultiAllocateInfo, item)
-            self.Bind(wx.EVT_TOOL_DROPDOWN, self.OnControlMenu, item)
+                kind=wx.ITEM_DROPDOWN,
+            )
+            self.Bind(wx.EVT_TOOL, self.show_multi_allocate_info, item)
+            self.Bind(wx.EVT_TOOL_DROPDOWN, self.control_menu, item)
 
             self.tb1.AddSeparator()
 
             bmp = imglib.bmp(r"prev-job")
             item = self.tb1.AddTool(
-                ID_PREVIOUS, "", bmp, _("Go to previous assignment"))
-            self.Bind(wx.EVT_TOOL, self.OnOk, item)
+                ID_PREVIOUS, "", bmp, _("Go to previous assignment")
+            )
+            self.Bind(wx.EVT_TOOL, self.commit, item)
 
             bmp = imglib.bmp(r"add-and-prev-job")
             item = self.tb1.AddTool(
-                ID_OK_PREVIOUS, "", bmp,
-                _("Allocate and go to previous assignment"))
-            self.Bind(wx.EVT_TOOL, self.OnOk, item)
+                ID_OK_PREVIOUS,
+                "",
+                bmp,
+                _("Allocate and go to previous assignment"),
+            )
+            self.Bind(wx.EVT_TOOL, self.commit, item)
 
             self.tb1.AddSeparator()
 
             bmp = imglib.bmp(r"automatic")
             item = self.tb1.AddTool(
-                ID_AUTO, "", bmp, _("Automatic mode - allocate all at once"))
-            self.Bind(wx.EVT_TOOL, self.OnOk, item)
+                ID_AUTO, "", bmp, _("Automatic mode - allocate all at once")
+            )
+            self.Bind(wx.EVT_TOOL, self.commit, item)
 
             self.tb1.AddSeparator()
 
             bmp = imglib.bmp(r"add-and-next-job")
             item = self.tb1.AddTool(
-                ID_OK_NEXT, "", bmp, _("Allocate and go to next assignment"))
-            self.Bind(wx.EVT_TOOL, self.OnOk, item)
+                ID_OK_NEXT, "", bmp, _("Allocate and go to next assignment")
+            )
+            self.Bind(wx.EVT_TOOL, self.commit, item)
 
             bmp = imglib.bmp(r"next-job")
             item = self.tb1.AddTool(
-                ID_NEXT, "", bmp, _("Go to next assignment"))
-            self.Bind(wx.EVT_TOOL, self.OnOk, item)
+                ID_NEXT, "", bmp, _("Go to next assignment")
+            )
+            self.Bind(wx.EVT_TOOL, self.commit, item)
 
             self.tb1.Realize()
         else:
             self.b_ok = wx.Button(self, wx.ID_OK, _("Ok"))
-            self.Bind(wx.EVT_BUTTON, self.OnOk, self.b_ok)
+            self.Bind(wx.EVT_BUTTON, self.commit, self.b_ok)
 
-        self.Bind(wx.EVT_CLOSE, self.OnClose)
+        self.Bind(wx.EVT_CLOSE, self.close_window)
         self.b_cancel = wx.Button(self, wx.ID_CANCEL, _("Cancel"))
-        self.Bind(wx.EVT_BUTTON, self.OnClose, self.b_cancel)
+        self.Bind(wx.EVT_BUTTON, self.close_window, self.b_cancel)
 
-        # Sizer
-        self.Box50 = wx.StaticBoxSizer(stbox1, wx.HORIZONTAL)
-        self.Box50.Add(self.st1, 1, wx.EXPAND | wx.RIGHT, 2)
+        # Sizing
+        sizer = wx.StaticBoxSizer(stbox1, wx.HORIZONTAL)
+        sizer.Add(self.st1, 1, wx.EXPAND | wx.RIGHT, 2)
 
-        self.Box100 = wx.StaticBoxSizer(stbox2, wx.HORIZONTAL)
-        self.Box100.Add(self.cb1, 1, wx.EXPAND | wx.RIGHT, 2)
-        self.Box100.Add(self.cb2, 1, wx.EXPAND | wx.RIGHT, 7)
-        self.Box100.Add(self.st2, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 2)
-        self.Box100.Add(self.but_names, 0,
-                        wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 0)
+        sizer2 = wx.StaticBoxSizer(stbox2, wx.HORIZONTAL)
+        sizer2.Add(self.cmb1, 1, wx.EXPAND | wx.RIGHT, 2)
+        sizer2.Add(self.cmb2, 1, wx.EXPAND | wx.RIGHT, 7)
+        sizer2.Add(self.st2, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 2)
+        sizer2.Add(self.btn_names, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 0)
 
-        self.Box200 = wx.StaticBoxSizer(stbox3, wx.HORIZONTAL)
-        self.Box200.Add(self.tc1, 1, wx.EXPAND | wx.RIGHT, 2)
-        self.Box200.Add(self.but_study, 0,
-                        wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 0)
+        sizer3 = wx.StaticBoxSizer(stbox3, wx.HORIZONTAL)
+        sizer3.Add(self.tc1, 1, wx.EXPAND | wx.RIGHT, 2)
+        sizer3.Add(self.btn_study, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 0)
 
-        self.Box300 = wx.StaticBoxSizer(stbox4, wx.VERTICAL)
-        self.Box300.Add(self.tc2, 1, wx.EXPAND | wx.ALL, 0)
+        sizer4 = wx.StaticBoxSizer(stbox4, wx.VERTICAL)
+        sizer4.Add(self.tc2, 1, wx.EXPAND | wx.ALL, 0)
 
-
-        self.Box400 = wx.BoxSizer(wx.HORIZONTAL)
+        sizer5 = wx.BoxSizer(wx.HORIZONTAL)
         if self.multimode:
-            self.Box400.Add(self.tb1, 1, wx.EXPAND | wx.ALL, 5)
+            sizer5.Add(self.tb1, 1, wx.EXPAND | wx.ALL, 5)
         else:
-            self.Box400.Add(self.b_ok, 0, wx.ALIGN_RIGHT | wx.ALL, 5)
-        self.Box400.Add(self.b_cancel, 0, wx.ALIGN_RIGHT | wx.ALL, 5)
+            sizer5.Add(self.b_ok, 0, wx.ALL, 5)
+        sizer5.Add(self.b_cancel, 0, wx.ALL, 5)
 
-        self.BoxAll = wx.BoxSizer(wx.VERTICAL)
-        self.BoxAll.Add(self.Box50, 0, wx.EXPAND | wx.ALL, 2)
-        self.BoxAll.Add(self.Box100, 0, wx.EXPAND | wx.ALL, 2)
-        self.BoxAll.Add(self.Box200, 0, wx.EXPAND | wx.ALL, 2)
-        self.BoxAll.Add(self.Box300, 1, wx.EXPAND | wx.ALL, 2)
+        sizer6 = wx.BoxSizer(wx.VERTICAL)
+        sizer6.Add(sizer, 0, wx.EXPAND | wx.ALL, 2)
+        sizer6.Add(sizer2, 0, wx.EXPAND | wx.ALL, 2)
+        sizer6.Add(sizer3, 0, wx.EXPAND | wx.ALL, 2)
+        sizer6.Add(sizer4, 1, wx.EXPAND | wx.ALL, 2)
         if self.multimode:
-            self.BoxAll.Add(self.Box400, 0, wx.EXPAND | wx.ALL, 2)
+            sizer6.Add(sizer5, 0, wx.EXPAND | wx.ALL, 2)
         else:
-            self.BoxAll.Add(self.Box400, 0, wx.ALIGN_RIGHT | wx.ALL, 2)
+            sizer6.Add(sizer5, 0, wx.ALIGN_RIGHT | wx.ALL, 2)
 
-        self.EnableWorkMode(False)
+        self.sizer2 = sizer2
+        self.sizer3 = sizer3
+        self.sizer4 = sizer4
+
+        self.enable_work_mode(False)
         self.SetAutoLayout(True)
-        self.SetSizer(self.BoxAll)
+        self.SetSizerAndFit(sizer6)
         self.Layout()
-
-        self.Fit()
-        self.SetMinSize(self.GetBestSize())
 
         # Set last dimension
         conf.opt["dimensions"].load_dim(self)
 
-    #==========#
+    # ========== #
 
-    def OnComboBox1(self, event=None):
-        sel = self.cb1.GetSelection()
+    def combo_box1(self, evt=None):
+        sel = self.cmb1.GetSelection()
         self.node.typ = self.atypes[sel]
         name = self.node.name
         if not max(name) or not self.is_drag2jnode:
             self.tc1.Enable(False)
-            self.but_study.Enable(False)
+            self.btn_study.Enable(False)
         else:
             self.tc1.Enable(True)
-            self.but_study.Enable(True)
+            self.btn_study.Enable(True)
 
             # Try to find/update next study
-            if event:
-                self.UpdateGui()
+            if evt:
+                self.update_gui()
 
-        event and event.Skip()
+        evt and evt.Skip()
 
-    def OnComboBox2(self, event=None):
-        sel = self.cb2.GetSelection()
+    def combo_box2(self, evt=None):
+        sel = self.cmb2.GetSelection()
 
         # Correct names
         self.node.name = self.amodes[sel][1]
         self.node.assistants = self.amodes[sel][2]
 
         # Update the gui
-        self.UpdateGui()
+        self.update_gui()
 
-        event and event.Skip()
+        evt and evt.Skip()
 
-    def OnControlMenu(self, event):
+    def control_menu(self, evt):
         popupmenu = wx.Menu()
 
         def switch_mode(mode):
             conf.opt["adlg/warnMode"] = mode
 
-        item = wx.MenuItem(popupmenu, -1, _("Ignore warnings"),
-                           kind=wx.ITEM_CHECK)
+        item = wx.MenuItem(
+            popupmenu, -1, _("Ignore warnings"), kind=wx.ITEM_CHECK
+        )
         popupmenu.Append(item)
         self.Bind(wx.EVT_MENU, ablib.etc.ffunc(switch_mode, 0), item)
         item.Check(conf.opt["adlg/warnMode"] == 0)
 
-        item = wx.MenuItem(popupmenu, -1, _("Respect warnings"),
-                           kind=wx.ITEM_CHECK)
+        item = wx.MenuItem(
+            popupmenu, -1, _("Respect warnings"), kind=wx.ITEM_CHECK
+        )
         popupmenu.Append(item)
         self.Bind(wx.EVT_MENU, ablib.etc.ffunc(switch_mode, 1), item)
         item.Check(conf.opt["adlg/warnMode"] == 1)
 
-        item = wx.MenuItem(popupmenu, -1, _("Show warnings (Manual mode)"),
-                           kind=wx.ITEM_CHECK)
+        item = wx.MenuItem(
+            popupmenu, -1, _("Show warnings (Manual mode)"), kind=wx.ITEM_CHECK
+        )
         popupmenu.Append(item)
         self.Bind(wx.EVT_MENU, ablib.etc.ffunc(switch_mode, 2), item)
         item.Check(conf.opt["adlg/warnMode"] == 2)
@@ -251,19 +282,21 @@ class AllocDialog(wx.Dialog):
         popupmenu.Destroy()
         self.Update()
 
-    def EnableWorkMode(self, state=True):
+    def enable_work_mode(self, state=True):
         if self.multimode and not state:
             self.SetTitle(_("Multi-Allocate"))
-            msg = _("Multi-Allocate mode is active.\n"
-                    "You can control it with the buttons below.")
+            msg = _(
+                "Multi-Allocate mode is active.\n"
+                "You can control it with the buttons below."
+            )
             self.st1.SetLabel(msg)
 
-        if bool(state) != bool(self.cb1.IsEnabled()):
-            for sizer in (self.Box100, self.Box200, self.Box300):
+        if bool(state) != bool(self.cmb1.IsEnabled()):
+            for sizer in (self.sizer2, self.sizer3, self.sizer4):
                 for item in sizer.GetChildren():
                     item.GetWindow().Enable(state)
 
-    def InitWorkMode(self, dragallocator=None, dropallocator=None):
+    def init_work_mode(self, dragallocator=None, dropallocator=None):
         # Initialize/set/update all settings and input fields for working.
         if dragallocator is not None:
             self.student = dragallocator.s
@@ -272,7 +305,7 @@ class AllocDialog(wx.Dialog):
         if self.orgnode is None or self.student is None:
             return
 
-        self.EnableWorkMode(True)
+        self.enable_work_mode(True)
 
         # Build the working node
         self.node = copy.deepcopy(self.orgnode)
@@ -281,24 +314,27 @@ class AllocDialog(wx.Dialog):
         # Build the atype and amode lists
         self.atypes = []
         self.amodes = []
-        self.BuildATypeList()
-        self.BuildAModeList()
+        self.build_atype_list()
+        self.build_amode_list()
 
         # Initialize start settings
-        self.OnComboBox2()  # first do that, because of name correcting!
-        self.OnComboBox1()
+        self.combo_box2()  # first do that, because of name correcting!
+        self.combo_box1()
 
-    def ShowMultiAllocateInfo(self, event):
+    def show_multi_allocate_info(self, evt):
         title = _("Information")
         dlg = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
-            self, title,
-            conf.MULTI_ALLOCATE_INFO_TEMPLATE, msgmode="WEBVIEW",
-            size=(400, 350))
-        dlg.SetFont(ubase.get_font())
+            self,
+            title,
+            conf.MULTI_ALLOCATE_INFO_TEMPLATE,
+            msgmode="WEBVIEW",
+            size=(400, 350),
+        )
+        dlg.set_font(ubase.get_font())
         dlg.CenterOnParent()
         dlg.ShowModal()
 
-    def EditNames(self, event):
+    def edit_names(self, evt):
         # Show name edit dialog
         dlg = nameeditdlg.NameEditDialog(self, self.node)
         if dlg.ShowModal() == wx.ID_OK:
@@ -306,10 +342,11 @@ class AllocDialog(wx.Dialog):
             old_sname = self.student.name
             old_nname = self.node.name
             old_assistants = self.node.assistants
-            new_name = dlg.GetName()
-            new_assistants = dlg.GetAssistants()
-            if new_name != old_nname or \
-                list(new_assistants.items()) != list(old_assistants.items()):
+            new_name = dlg.get_name()
+            new_assistants = dlg.get_assistants()
+            if new_name != old_nname or list(new_assistants.items()) != list(
+                old_assistants.items()
+            ):
 
                 # Write [modified] allocation note back, in the case the
                 # student changed
@@ -337,37 +374,37 @@ class AllocDialog(wx.Dialog):
                 self.node.assistants = new_assistants
 
                 # Reset amode buffer and update gui
-                self.BuildAModeList()
-                self.OnComboBox2()  # first do that, because of name correcting!
-                self.OnComboBox1()
-                self.UpdateGui()
+                self.build_amode_list()
+                self.combo_box2()  # first do that, because of name correcting!
+                self.combo_box1()
+                self.update_gui()
 
         dlg.Destroy()
 
-    def EditStudy(self, event):
+    def edit_study(self, evt):
         # Get student to current working node name
         student = units.get_student2node(self.node.name)
 
         # Show study edit dialog
         dlg = studyeditdlg.StudyEditDialog(self, student, self.node)
         if dlg.ShowModal() == wx.ID_OK:
-            self.node.set_study_id(dlg.GetSelectedStudyId())
+            self.node.set_study_id(dlg.get_selected_study_id())
 
             # Update study in gui
-            self.UpdateStudyStr()
+            self.update_study_str()
 
         dlg.Destroy()
 
-    #==========#
+    # ========== #
 
-    def UpdateGui(self):
-        self.UpdateTitle()
-        self.UpdateNames()
-        self.UpdateCommonAssignmentCounter()
-        self.UpdateStudyStr()
-        self.UpdateAllocMsg()
+    def update_gui(self):
+        self.update_title()
+        self.update_names()
+        self.update_common_assignment_counter()
+        self.update_study_str()
+        self.update_alloc_msg()
 
-    def UpdateTitle(self):
+    def update_title(self):
         name = self.student.get_name_str()
         if self.multimode:
             msg = _("Multi-Allocate - {name}")
@@ -375,7 +412,7 @@ class AllocDialog(wx.Dialog):
             msg = _("Allocate - {name}")
         self.SetTitle(msg.format(name=name))
 
-    def UpdateNames(self):
+    def update_names(self):
         title = self.node.get_trimmed_title(1)
         name = self.node.get_name_str() or _("No name")
         assistants = self.node.get_assistants_str_full()
@@ -384,14 +421,16 @@ class AllocDialog(wx.Dialog):
             msg += " + " + assistants
         self.st1.SetLabel(msg)
 
-    def UpdateCommonAssignmentCounter(self):
+    def update_common_assignment_counter(self):
         # Check common assignments; exclude original node!
         common_alloc = 0
         for assistant in self.node.assistants:
             nodes = conf.p.meetings.get_nodes2common_allocations(
-                self.node.name, assistant, True)
-            common_alloc = max([common_alloc,
-                                len(nodes)-int(self.node in nodes)])
+                self.node.name, assistant, True
+            )
+            common_alloc = max(
+                [common_alloc, len(nodes) - int(self.node in nodes)]
+            )
 
         # Update label
         if common_alloc:
@@ -400,19 +439,19 @@ class AllocDialog(wx.Dialog):
             self.st2.SetForegroundColour(wx.NullColour)
         self.st2.SetLabel(str(common_alloc))
 
-    def UpdateStudyStr(self):
+    def update_study_str(self):
         if self.is_drag2jnode:
             studystr = self.node.get_study_str(mode=2)
         else:
             studystr = ""
         self.tc1.SetValue(studystr)
 
-    def UpdateAllocMsg(self):
+    def update_alloc_msg(self):
         self.tc2.SetValue(self.student.amsg)
 
-    #==========#
+    # ========== #
 
-    def BuildATypeList(self):
+    def build_atype_list(self):
         # Build atype buffer
         curtyp = self.node.typ
         defaults = conf.ASSIGNMENT_TYPES
@@ -427,9 +466,9 @@ class AllocDialog(wx.Dialog):
 
         # Set combobox items
         bmp = imglib.bmp(r"atype")
-        ubase.SetComboBoxItems(self.cb1, items, sel, bmp)
+        ubase.set_combo_box_items(self.cmb1, items, sel, bmp)
 
-    def BuildAModeList(self):
+    def build_amode_list(self):
         sname = self.student.name
         nname = self.node.name
 
@@ -441,27 +480,27 @@ class AllocDialog(wx.Dialog):
         items = list(self.node.assistants.items())
         if sname in self.node.assistants:
             n = list(self.node.assistants).index(sname)
-            items = items[:n] + [(nname, items[n][1])] + items[n+1:]
-        self.amodes.append([
-                _("Student"),
-                sname,
-                dict(items),
-            ])
+            items = items[:n] + [(nname, items[n][1])] + items[n + 1 :]
+        self.amodes.append(
+            [_("Student"), sname, dict(items),]
+        )
 
         # Add assistants to the buffer
         items = [i for i in self.node.assistants.items() if sname != i[0]]
-        for n in range(len(items)+1):
+        for n in range(len(items) + 1):
             name = nname
             if sname == nname:
                 try:
                     name = items[n][0]
                 except IndexError:
                     name = ("", "")
-            self.amodes.append([
-                _("{num}. Assistant").format(num=n+1),
-                name,
-                dict(items[:n] + [(sname, 1)] + items[n+1:])
-            ])
+            self.amodes.append(
+                [
+                    _("{num}. Assistant").format(num=n + 1),
+                    name,
+                    dict(items[:n] + [(sname, 1)] + items[n + 1 :]),
+                ]
+            )
 
         # Replace existing reader or add it at the end of the buffer
         replaced = False
@@ -480,16 +519,12 @@ class AllocDialog(wx.Dialog):
             if sname == nname:
                 name = ("", "")
             items2.append((sname, 2))
-        self.amodes.append([
-            _("Reader"),
-            name,
-            dict(items2)
-        ])
+        self.amodes.append([_("Reader"), name, dict(items2)])
 
         # Prepare for combobox filling
         items = [m[0] for m in self.amodes]
         bitmaps = [imglib.bmp(r"student")]
-        bitmaps += [imglib.bmp(r"assistant")] * (len(items)-1)
+        bitmaps += [imglib.bmp(r"assistant")] * (len(items) - 1)
 
         # Find proper selection
         sel = 0
@@ -500,55 +535,59 @@ class AllocDialog(wx.Dialog):
                 if max(nname):
                     sel = len(items) - 2
 
-        ubase.SetComboBoxItems(self.cb2, items, sel, bitmaps)
+        ubase.set_combo_box_items(self.cmb2, items, sel, bitmaps)
 
-    #==========#
+    # ========== #
 
-    def GetNode(self):
+    def get_node(self):
         return self.node
 
-    def IsUnchanged(self):
+    def is_unchanged(self):
         if self.orgnode is None:
             return False
         attr_names = ["typ", "name", "assistants", "study", "study_src"]
         cmp_buf = self.orgnode.get_cmp_buffer(
-            attr_names, respect_dict_order=True)
+            attr_names, respect_dict_order=True
+        )
         cmp_buf_updated = self.node.get_cmp_buffer(
-            attr_names, respect_dict_order=True)
+            attr_names, respect_dict_order=True
+        )
         return cmp_buf == cmp_buf_updated
 
-    def OnOk(self, event):
-        idn = event.GetId()
+    def commit(self, evt):
+        idn = evt.GetId()
 
         # Write [modified] allocation note back; always
         if self.student is not None:
             self.student.amsg = self.tc2.GetValue().strip()
 
         # Check if nothing would changed and reset event ids
-        if self.IsUnchanged():
+        if self.is_unchanged():
             if self.multimode:
                 if idn == ID_OK_NEXT:
-                    event.SetId(ID_NEXT)
+                    evt.SetId(ID_NEXT)
                 elif idn == ID_OK_PREVIOUS:
-                    event.SetId(ID_PREVIOUS)
+                    evt.SetId(ID_PREVIOUS)
             else:
-                event.SetId(wx.ID_CANCEL)
-            idn = event.GetId()
+                evt.SetId(wx.ID_CANCEL)
+            idn = evt.GetId()
 
         # Check and show conflict warnings
         if self.orgnode is not None:
             if not self.multimode or conf.opt["adlg/warnMode"] == 2:
                 if idn not in (wx.ID_CANCEL, ID_NEXT, ID_PREVIOUS, ID_AUTO):
-                    if conflictdlg.FindConflicts(
-                            self.parent, self.node,
-                            ign_amsg=conf.opt["warning/ignAllocMsgForNew"]):
+                    if conflictdlg.find_conflicts(
+                        self.parent,
+                        self.node,
+                        ign_amsg=conf.opt["warning/ignAllocMsgForNew"],
+                    ):
                         return
 
-        self.OnClose(event)
+        self.close_window(evt)
 
-    def OnClose(self, event):
+    def close_window(self, evt):
         conf.opt["dimensions"].save_dim(self)  # save dimension
         if self.parent:
-            self.EndModal(event.GetId())
+            self.EndModal(evt.GetId())
         else:
             self.Destroy()

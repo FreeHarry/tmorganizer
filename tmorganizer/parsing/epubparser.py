@@ -1,24 +1,24 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 Contains the epub parser for parsing and importing meeting workbooks from
 epub-files on jw.org.
 """
 
-import re
-import os
-import time
 import calendar
-import logging
-import urllib.parse
-import zipfile
-import posixpath
-import html.parser
 import html.entities
+import html.parser
+import logging
+import os
+import posixpath
+import re
+import time
+import urllib.parse
 import xml.etree.ElementTree
+import zipfile
 
 from tmorganizer import conf
 from tmorganizer.core import units
@@ -49,7 +49,7 @@ LANGUAGE_SYNONYMS_FILENAME = {  # not implemented yet
     "_tk_": "tr",
 }
 
-#=============================================================================#
+# ============================================================================ #
 # Debug logging; should be off in default application mode!
 
 
@@ -67,10 +67,10 @@ def debug(msg, truncate=False):
         if not msg:
             return
         f.write(msg)
-        f.write("\n{}\n".format("="*120))
+        f.write("\n{}\n".format("=" * 120))
 
 
-#=============================================================================#
+# ============================================================================ #
 # Further help functions
 
 
@@ -95,11 +95,12 @@ def get_weeks2month(year, month):
     return weeks
 
 
-#=============================================================================#
+# ============================================================================ #
 
 
 class EpubPageParserStop(Exception):
     """Represents an epub page parser stop"""
+
     pass
 
 
@@ -132,9 +133,23 @@ class EpubPageParser(html.parser.HTMLParser):
         self._tagbody = None  # True if inside body tag, else False
 
         self._hidetags = ["head", "script", "style", "title"]
-        self._blockleveltags = ["p", "br", "div", "h1", "h2", "h3", "h4", "h5",
-                                "h6", "ul", "ol", "li", "table", "hr",
-                                "blockquote"]
+        self._blockleveltags = [
+            "p",
+            "br",
+            "div",
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "ul",
+            "ol",
+            "li",
+            "table",
+            "hr",
+            "blockquote",
+        ]
 
     def is_stopp(self):
         """Returns True if the parser shall stop"""
@@ -146,8 +161,9 @@ class EpubPageParser(html.parser.HTMLParser):
 
     def is_hide(self):
         """Returns True if the current level is hide"""
-        return not self._tagbody or \
-            (self._taghide is not None and self._taglevel >= self._taghide)
+        return not self._tagbody or (
+            self._taghide is not None and self._taglevel >= self._taghide
+        )
 
     def handle_starttag(self, tag, attrs):
         """Overridden method. See python base class for more details"""
@@ -186,7 +202,7 @@ class EpubPageParser(html.parser.HTMLParser):
             self._tagbody = None
 
         if self.is_stopp():
-            raise(EpubPageParserStop)
+            raise (EpubPageParserStop)
 
         self._taglevel -= 1
         if self._tagpath:
@@ -218,11 +234,12 @@ class EpubPageParser(html.parser.HTMLParser):
         return re.sub(r"\s*\n+\s*", "\n", "".join(self._buf), flags=re.I)
 
 
-#=============================================================================#
+# ============================================================================ #
 
 
 class EpubImporterError(Exception):
     """Represents an epub importer error"""
+
     pass
 
 
@@ -241,8 +258,10 @@ class EpubImporter:
 
     def __repr__(self):
         """Returns a snapshot of the imported epub file"""
-        snapshot = ["[{}]\n{}".format(obj.dt.date(), obj.get_snapshot(True))
-                    for obj in self.get_meetings()]
+        snapshot = [
+            "[{}]\n{}".format(obj.dt.date(), obj.get_snapshot(True))
+            for obj in self.get_meetings()
+        ]
         return "\n".join(snapshot)
 
     def __read_zarchive(self, name, zarchive):
@@ -260,7 +279,8 @@ class EpubImporter:
         """Returns the given page as text string depend to its encoding"""
         find_xml_encoding = models.mbase.get_compiled_pattern(
             b'\<\? *xml +version.+?encoding *= *"(?P<enc>.+?)".*?\?\>',
-            re.I | re.S)
+            re.I | re.S,
+        )
 
         match = find_xml_encoding.search(page[:256])  # search fist 256 bytes
 
@@ -272,11 +292,14 @@ class EpubImporter:
     def __get_text2page(self, xhtml):
         """Returns the extracted text to the given xhtml code"""
         # Stop at id='section4' and ignore extra stuff below
-        stopper = (lambda p, t, a: dict(a).get("id") == "section4")
+        stopper = lambda p, t, a: dict(a).get("id") == "section4"
 
         # Mark first-order <li> elements with a bullet
-        marker = (lambda p, t, a: models.mbase.BULLET
-                  if t == "li" and p._tagpath.count("li") == 1 else None)
+        marker = (
+            lambda p, t, a: models.mbase.BULLET
+            if t == "li" and p._tagpath.count("li") == 1
+            else None
+        )
 
         parser = EpubPageParser(stopper, marker)
         try:
@@ -305,8 +328,10 @@ class EpubImporter:
         containerfile = None
         for elem in tree.iter():
             tag = self.__strip_ns(elem.tag)
-            if tag == "rootfile" and elem.get("media-type") == \
-                    "application/oebps-package+xml":
+            if (
+                tag == "rootfile"
+                and elem.get("media-type") == "application/oebps-package+xml"
+            ):
                 containerfile = elem.get("full-path")
                 containerdir = posixpath.dirname(containerfile)
                 break
@@ -329,12 +354,15 @@ class EpubImporter:
             elif tag == "manifest":
                 for celem in elem.iter():
                     ctag = self.__strip_ns(celem.tag)
-                    if ctag == "item" and celem.get("media-type") == \
-                        "application/xhtml+xml" and \
-                            celem.get("properties") == "nav":
+                    if (
+                        ctag == "item"
+                        and celem.get("media-type") == "application/xhtml+xml"
+                        and celem.get("properties") == "nav"
+                    ):
                         navfile = posixpath.join(
                             containerdir,
-                            urllib.parse.unquote(celem.get("href")))
+                            urllib.parse.unquote(celem.get("href")),
+                        )
                         break
                 break
         debug("[NAVIGATION FILE]\n{}".format(navfile))
@@ -361,10 +389,11 @@ class EpubImporter:
                         value = correct_whitespaces(str(subtext), True)
                         pagefile = urllib.parse.unquote(celem.get("href"))
                         page = self.__read_zarchive(
-                            posixpath.join(containerdir, pagefile),
-                            zarchive)
-                        pages.append((value, self.__get_page_str(page),
-                                      pagefile))
+                            posixpath.join(containerdir, pagefile), zarchive
+                        )
+                        pages.append(
+                            (value, self.__get_page_str(page), pagefile)
+                        )
                 break
 
         return metadata, pages
@@ -398,7 +427,8 @@ class EpubImporter:
             if s in fbase and l != lang:
                 logger.warning(
                     "Language '{}' in epub file is different to language '{}' "
-                    "in file name. File name language is used.".format(lang, l))
+                    "in file name. File name language is used.".format(lang, l)
+                )
                 lang = l
                 break
 
@@ -420,7 +450,9 @@ class EpubImporter:
         if treemodel_cls is None:
             raise treeparser.TreeParserError(
                 "No tree model found for language <{}> in file '{}'".format(
-                lang, fbase))
+                    lang, fbase
+                )
+            )
         treemodel = treemodel_cls()
 
         # Define a second treemodel in English. It will be used for
@@ -466,30 +498,38 @@ class EpubImporter:
                 if not year_metadata and not year_publication:
                     raise EpubImporterError(
                         "Could not find a year specification in "
-                        "file '{}'!".format(fbase))
+                        "file '{}'!".format(fbase)
+                    )
 
                 # Extract and parse; prefer the year of the publication
                 year = year_publication or year_metadata
                 text = self.__get_text2page(page)
                 lines = text.splitlines()
                 debug("[PAGE TEXT]\n{}".format(text.strip()))
+
+                # Do parsing
                 for meeting in parser.parse(lines, year, study_src):
                     if not isinstance(meeting, units.MNode):
-                        raise EpubImporterError("Root object must be an "
-                                                "instance of MNode")
+                        raise EpubImporterError(
+                            "Root object must be an instance of MNode"
+                        )
                     meetings.append(meeting)
 
         # Additional checks
         if not meetings:
-            raise EpubImporterError("File '{}' could not be verified!".format(
-                fbase))
+            raise EpubImporterError(
+                "File '{}' could not be verified!".format(fbase)
+            )
 
         weeks = get_weeks2month(meetings[0].dt.year, meetings[0].dt.month)
         if len(meetings) != len(weeks):
             # This is not really an error, because in the months of the memorial
             # the weeks in the working book can be less.
-            logger.warning("Incorrect number of weeks in file '{}': "
-                           "Only {} of {} weeks could be verified!".format(
-                           fbase, len(meetings), len(weeks)))
+            logger.warning(
+                "Incorrect number of weeks in file '{}': "
+                "Only {} of {} weeks could be verified!".format(
+                    fbase, len(meetings), len(weeks)
+                )
+            )
 
         return meetings

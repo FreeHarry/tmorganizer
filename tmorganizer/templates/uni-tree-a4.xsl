@@ -12,7 +12,7 @@
     xmlns:str="http://exslt.org/strings"
     xmlns:dates="http://exslt.org/dates-and-times"
     xmlns:xalan="http://xml.apache.org/xalan"
-    xmlns:javastr="xalan:java/java.lang.String">
+    xmlns:java="xalan:java" exclude-result-prefixes="java">
 
   <xsl:import href="extensions.xsl"/>
   <xsl:import href="uni-styles.xsl"/>

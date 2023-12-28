@@ -10,10 +10,9 @@
     xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     xmlns:fo="http://www.w3.org/1999/XSL/Format"
     xmlns:exsl="http://exslt.org/common"
-    xmlns:str="http://exslt.org/strings"
     xmlns:dates="http://exslt.org/dates-and-times"
     xmlns:xalan="http://xml.apache.org/xalan"
-    xmlns:javastr="xalan:java/java.lang.String">
+    xmlns:java="xalan:java" exclude-result-prefixes="java">
 
   <!-- Get language from given parameter and load message translation file -->
   <!-- Using example: "$msg/id" -->

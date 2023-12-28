@@ -1,7 +1,7 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 Contains a tree parser that will analyzing a given text according to a given
@@ -9,13 +9,23 @@ tree model and building a corresponding tree.
 """
 
 import datetime
+import logging
 
 from tmorganizer.core import units
 from tmorganizer.parsing import models
 
+logger = logging.getLogger(__name__)
+
+# The available node match states when comparing the tree model against the
+# given data lines.
+NODE_FIRSTLINE_MATCH = 0
+NODE_SUBLINE_MATCH = 1
+NODE_MISS_MATCH = 2
+
 
 class TreeParserError(Exception):
     """Represents an tree parser error"""
+
     pass
 
 
@@ -50,7 +60,8 @@ class TreeParserNode:
         typ = self.typ.__name__ if self.typ is not None else None
         regex = self.regex.pattern if self.regex is not None else None
         s = "TreeParserNode(typ={}, pos={}, pattern={!r})".format(
-            typ, self.pos, regex)
+            typ, self.pos, regex
+        )
         return s
 
     def iter_childnodes(self):
@@ -100,7 +111,7 @@ class TreeParserNode:
             try:
                 node = self
                 while True:
-                    node = self.parent.children[node.pos+1]
+                    node = self.parent.children[node.pos + 1]
                     if optionals or not node.optional:
                         return node
             except IndexError:
@@ -142,7 +153,7 @@ class TreeParserNode:
         """Returns True if the given node have the same pattern"""
         attr1 = (self.regex.pattern, self.regex.flags)
         attr2 = (node.regex.pattern, node.regex.flags)
-        return (attr1 == attr2)
+        return attr1 == attr2
 
     def is_match(self, text):
         """Returns True if the given text match this node"""
@@ -166,7 +177,7 @@ class TreeParser:
         self.__gen_tree(self.__tree, self.treemodel.tree)
 
     def __gen_tree(self, parent, tree, curlevel=0):
-        """Generate the initial tree dependent on the treemodel"""
+        """Generate the initial tree dependent on the tree model"""
         for index, data in enumerate(tree):
             if len(data) == 4:
                 level, typ, copies, pattern = data
@@ -185,26 +196,32 @@ class TreeParser:
             # Error, if index is 0 and object level > curlevel
             elif not index and level > curlevel:
                 raise TreeParserError(
-                    "Illegal initial level: {}!".format(level))
+                    "Illegal initial level: {}!".format(level)
+                )
 
             # Build tree recursive
             elif level == curlevel:
                 for copy in range(copies[1]):
                     node = TreeParserNode(
-                        typ, models.mbase.get_compiled_pattern(pattern),
-                        copy >= copies[0], greedy)
+                        typ,
+                        models.mbase.get_compiled_pattern(pattern),
+                        copy >= copies[0],
+                        greedy,
+                    )
                     parent.add_child(node)
 
                     # Jump to deeper level
-                    rest = tree[index+1:]
+                    rest = tree[index + 1 :]
                     if rest:
                         nextlevel = rest[0][0]
-                        if nextlevel > curlevel+1:
+                        if nextlevel > curlevel + 1:
                             raise TreeParserError(
                                 "Illegal level jump from {} to {}!".format(
-                                    curlevel, nextlevel))
+                                    curlevel, nextlevel
+                                )
+                            )
                         elif nextlevel > curlevel:
-                            self.__gen_tree(node, rest, curlevel+1)
+                            self.__gen_tree(node, rest, curlevel + 1)
 
             # Break and return, if object level lower than current level
             elif level < curlevel:
@@ -216,9 +233,10 @@ class TreeParser:
 
     def __walk_node(self, node, lines, greedy_mode=True):
         """
-        Walk to the given TreeParserNode and try matching the given lines.
-        This method is a generator function yielding a tuple
-        like (node, line, ismatch).
+        Walk to the given TreeParserNode and try matching the given lines. This
+        method is a generator function yielding a tuple like (node, line,
+        match_state).
+
         greedy_mode = True or False; set the greedy mode for a walk.
                       If 'greedy' is allowed and a node is greedy, the optional
                       nodes are used (if matching) as long as the remaining
@@ -237,21 +255,24 @@ class TreeParser:
 
                 # Match greedy; consider the entire remaining tree
                 if greedy_mode and node.greedy:
-                    if node.is_match(line):
-                        postnode = node.leftnode(optionals=False)
-                        if postnode:
-                            try:
-                                # Check greediness to remaining tree
-                                for data in self.__walk_node(
-                                        postnode, lines[lineno+1:], False):
-                                    pass
-                            except TreeParserError:
-                                precedingnode = None  # set to None!
-                                node = postnode
-                                break
+                    if not node.is_match(line):
+                        continue
+
+                    postnode = node.leftnode(optionals=False)
+                    if not postnode:
                         break
 
-                # Match optional; consider until the next none-optional left node
+                    # Check greediness to remaining tree
+                    for *pre_items, node_state in self.__walk_node(
+                        postnode, lines[lineno + 1 :], False
+                    ):
+                        if node_state == NODE_MISS_MATCH:
+                            precedingnode = None  # set to None!
+                            node = postnode
+                    break
+
+                # Match optional; consider until the next none-optional left
+                # node
                 elif node.optional:
                     postnode = node.leftnode(optionals=False)
                     if postnode and postnode.is_match(line):
@@ -267,8 +288,11 @@ class TreeParser:
             # Node wasn't match in remain lines
             else:
                 if not node.optional:
-                    raise TreeParserError("Tree model doesn't match! It "
-                                          "stops at node: {}".format(node))
+                    # Stop walking. The tree model doesn't match/fit completely.
+                    # We will reject also all trailing/subsequent lines because
+                    # it is not possible to find the proper end of this object.
+                    yield node, line, NODE_MISS_MATCH
+                    break
 
                 # Choose next unequal (regarding the pattern) left node
                 leftnode = node.leftnode()
@@ -279,24 +303,24 @@ class TreeParser:
 
             # Do final steps for this node position
             if precedingnode:
-                # Yield trailing lines to the preceding node
+                # Yield trailing/subsequent lines to the preceding node.
                 for trailingline in lines[:lineno]:
-                    yield precedingnode, trailingline, False
+                    yield precedingnode, trailingline, NODE_SUBLINE_MATCH
 
                 # Yield current line to the new matching node
-                yield node, line, True
+                yield node, line, NODE_FIRSTLINE_MATCH
 
                 # Prepare for the next iteration
                 precedingnode = node
-                lines = lines[lineno+1:]
+                lines = lines[lineno + 1 :]
                 node = node.nextnode()
             else:
                 precedingnode = node
 
-        # Yield trailing lines to the preceding node
+        # Yield trailing/subsequent lines to the preceding node.
         if precedingnode and lines:
             for trailingline in lines:
-                yield precedingnode, trailingline, False
+                yield precedingnode, trailingline, NODE_SUBLINE_MATCH
 
     def __extract_dt(self, text, year):
         """
@@ -313,7 +337,7 @@ class TreeParser:
         if monthname:
             for i, m in enumerate(self.treemodel.months):
                 if models.mbase.re_search(m, monthname):
-                    month = i+1
+                    month = i + 1
                     break
         if month is None:
             raise TreeParserError("Couldn't detect month!")
@@ -403,20 +427,30 @@ class TreeParser:
                 obj.scheme += sep
             obj.scheme += text
 
-    #==========#
+    # ========== #
 
-    def parse(self, lines, year, study_src):
+    def parse(self, lines, year, study_src, allow_uncomplete=False):
         """
-        Parse the given lines with the initial treemodel. Date definitions
+        Parse the given lines with the initial tree model. Date definitions
         inside will be set relative to the given year. Returns a list of the
         parsed root objects.
         """
         self.__reset()
+        topnodes = []
 
         # Do parsing
         node = self.__tree.nextnode()
-        for node, line, ismatch in self.__walk_node(node, lines):
-            if ismatch:
+        for node, line, node_state in self.__walk_node(node, lines):
+            if node_state == NODE_MISS_MATCH:
+                # Node parsing stopped; the tree model doesn't match completely
+                logger.warning(
+                    "Tree model doesn't match completely! It "
+                    "stops at {}".format(node)
+                )
+                if allow_uncomplete:
+                    break
+                return topnodes
+            elif node_state == NODE_FIRSTLINE_MATCH:
                 # Create new object according to the current tree model
                 # position and fill it with data
                 if node.typ == units.MNode:
@@ -424,12 +458,14 @@ class TreeParser:
                         dt=self.__extract_dt(line, year),
                         title=self.__extract_title(line),
                         scheme=self.__extract_scheme(line),
-                        length=self.__extract_length(line, "length"))
+                        length=self.__extract_length(line, "length"),
+                    )
                 else:
                     linked_obj = node.typ(
                         title=self.__extract_title(line),
                         scheme=self.__extract_scheme(line),
-                        length=self.__extract_length(line, "length"))
+                        length=self.__extract_length(line, "length"),
+                    )
                     if node.typ == units.JNode:
                         study = int(self.__extract_study(line, "num") or 0)
                         if study and study_src:
@@ -443,12 +479,12 @@ class TreeParser:
                     if parentobj:
                         parentobj.add_child(linked_obj)
 
-            # If node has already a linked object, add preceding lines to scheme
+            # If node has already a linked object, we will add the
+            # trailing/subsequent lines to scheme.
             elif node.linked_obj is not None:
                 self.__extend_scheme(node.linked_obj, line)
 
         # Return the topmost object (`units.Node`) from the linked objects
-        topnodes = []
         for node in self.__tree.iter_childnodes():
             if node.linked_obj is not None:
                 # Determine and fix the assignment type to the top node

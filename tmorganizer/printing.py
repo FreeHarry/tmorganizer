@@ -1,18 +1,18 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 Implement the printing service.
 """
 
-import re
-import os
 import atexit
-import tempfile
-import subprocess
 import codecs
+import os
+import re
+import subprocess
+import tempfile
 
 import wx
 
@@ -20,9 +20,8 @@ import ablib.ui.console
 
 from tmorganizer import conf
 from tmorganizer.core import units
-from tmorganizer.utils import ubase
 from tmorganizer.ui.dialogs import printdlg
-
+from tmorganizer.utils import ubase
 
 # Some definitions
 XMLNS = "http://4hy.de/tmorganizer/printing"
@@ -36,22 +35,23 @@ XMLHEAD = """
 # Map definition for clearing color attributes in xsl data
 XSL_SEARCHER = {
     "enc": re.compile(
-        b'<\? *xml.+?encoding *= *"(?P<enc>.+?)".*\?>', re.I | re.S),  # search in bytes!
-    "sep": re.compile(
-        ' *[\r\n]+ *', re.I | re.S),
+        b'<\? *xml.+?encoding *= *"(?P<enc>.+?)".*\?>', re.I | re.S
+    ),  # search in bytes!
+    "sep": re.compile(" *[\r\n]+ *", re.I | re.S),
     "tag": re.compile(
-        '<xsl:attribute.+?</xsl:attribute>|<fo:.+?>', re.I | re.S),
-    "color": re.compile(
-        '[a-z-]*color *= *".+?" *', re.I | re.S),
-    "color_attr": re.compile(
-        'name *= *"[a-z-]*color"', re.I | re.S),
+        "<xsl:attribute.+?</xsl:attribute>|<fo:.+?>", re.I | re.S
+    ),
+    "color": re.compile('[a-z-]*color *= *".+?" *', re.I | re.S),
+    "color_attr": re.compile('name *= *"[a-z-]*color"', re.I | re.S),
     "border": re.compile(
-        'border(-bottom|-left|-right|-top)? *= *".+?" *', re.I | re.S),
+        'border(-bottom|-left|-right|-top)? *= *".+?" *', re.I | re.S
+    ),
     "border_attr": re.compile(
-        'name *= *"border(-bottom|-left|-right|-top)?"', re.I | re.S),
+        'name *= *"border(-bottom|-left|-right|-top)?"', re.I | re.S
+    ),
 }
 
-#=============================================================================#
+# ============================================================================ #
 
 # Cache for created temporary files or dirs which should be removed at exit
 _temporary_paths = []
@@ -65,11 +65,12 @@ def _remove_temp():
 
 atexit.register(_remove_temp)
 
-#=============================================================================#
+# ============================================================================ #
 
 
 def clear_colors(xsldata):
     """Clears all fg-, bg- and border-colors from given xsldata"""
+
     def _sub(matchobj):
         value = matchobj.group()
         if value.lower().startswith("<xsl:attribute"):
@@ -77,13 +78,17 @@ def clear_colors(xsldata):
             if XSL_SEARCHER["color_attr"].search(onelinevalue):
                 value = "<!-- {} -->".format(value)
             elif XSL_SEARCHER["border_attr"].search(onelinevalue):
-                value += ('<xsl:attribute name="border-color">'
-                          'black</xsl:attribute>')
+                value += (
+                    '<xsl:attribute name="border-color">'
+                    "black</xsl:attribute>"
+                )
         else:
             value = XSL_SEARCHER["color"].sub("", value)
-            value = XSL_SEARCHER["border"].sub('\g<0> border-color="black" ',
-                                               value, 1)
+            value = XSL_SEARCHER["border"].sub(
+                '\g<0> border-color="black" ', value, 1
+            )
         return value
+
     return XSL_SEARCHER["tag"].sub(_sub, xsldata)
 
 
@@ -98,7 +103,8 @@ def find_xml_encoding(fname):
             return match.group("enc").decode()
     return None  # use platform dependent encoding
 
-#=============================================================================#
+
+# ============================================================================ #
 
 
 class XMLBase:
@@ -115,7 +121,7 @@ class XMLBase:
             sl.append('{}="{}"'.format(a, ubase.escape_html(value)))
         return " " + " ".join(sl)
 
-    #==========#
+    # ========== #
 
     def add(self, tag, text=None, attr={}):
         # Build xml line
@@ -138,8 +144,9 @@ class XMLBase:
             self.level -= 1
 
         # Add to data buffer
-        self.data.append("{}{}\n".format(
-            (self.level * self.indent) * " ", line))
+        self.data.append(
+            "{}{}\n".format((self.level * self.indent) * " ", line)
+        )
 
         # Extend level
         if tag and not closing_tag and text is None:
@@ -152,7 +159,8 @@ class XMLBase:
         return self.data
 
 
-#=============================================================================#
+# ============================================================================ #
+
 
 class PrintError(Exception):
     pass
@@ -168,20 +176,25 @@ class PrintBase:
         self.save_pdf2path = conf.opt["print/openSaveDlg"]
         self.ign_fgbgcolors = conf.opt["print/ignColors"]
 
-    #==========#
+    # ========== #
 
     def _err_message(self, err):
-        msgdlg = wx.MessageDialog(self.parent, str(err),
-                                  _("Print error"), wx.OK | wx.ICON_ERROR)
+        msgdlg = wx.MessageDialog(
+            self.parent, str(err), _("Print error"), wx.OK | wx.ICON_ERROR
+        )
         msgdlg.ShowModal()
 
     def _print_xsl2pdf(self, templatepath, template_name, xmltext):
         # Print/save xml
         if not templatepath:
-            fdlg = wx.FileDialog(self.parent, _("Save xml-file"),
-                                 "", template_name,
-                                 wildcard="XML file (*.xml)|*.xml",
-                                 style=wx.FD_SAVE)
+            fdlg = wx.FileDialog(
+                self.parent,
+                _("Save xml-file"),
+                "",
+                template_name,
+                wildcard="XML file (*.xml)|*.xml",
+                style=wx.FD_SAVE,
+            )
             if fdlg.ShowModal() != wx.ID_OK:
                 return
 
@@ -204,13 +217,17 @@ class PrintBase:
 
         # Detect the converter
         for searchpath in [conf.CONFIGDIR_USER, conf.CONFIGDIR]:
-            converter = ubase.get_abs_dir(conf.opt["print/convCmd"],
-                                          cwd=searchpath)
+            converter = ubase.get_abs_dir(
+                conf.opt["print/convCmd"], cwd=searchpath
+            )
             if os.path.exists(converter):
                 break
         else:
-            raise PrintError("Converter '{}' does not exist!".format(
-                conf.opt["print/convCmd"]))
+            raise PrintError(
+                "Converter '{}' does not exist!".format(
+                    conf.opt["print/convCmd"]
+                )
+            )
 
         # Clean output path buffer
         for templ in list(conf.opt["print/outputPaths"].keys()):
@@ -231,18 +248,22 @@ class PrintBase:
             pdfpath += ".pdf"
 
         if self.save_pdf2path:
-            fdlg = wx.FileDialog(self.parent, _("Save pdf-file"),
-                                 *os.path.split(pdfpath),
-                                 wildcard=ubase.get_fd_wildcards(5),
-                                 style=wx.FD_SAVE)
+            fdlg = wx.FileDialog(
+                self.parent,
+                _("Save pdf-file"),
+                *os.path.split(pdfpath),
+                wildcard=ubase.get_fd_wildcards(5),
+                style=wx.FD_SAVE,
+            )
             if fdlg.ShowModal() != wx.ID_OK:
                 return
             pdfpath = fdlg.GetPath()
 
         pdfdir = os.path.dirname(pdfpath)
         if not os.path.exists(pdfdir):
-            raise PrintError("Pdf output dir '{}' does not exist!".format(
-                pdfdir))
+            raise PrintError(
+                "Pdf output dir '{}' does not exist!".format(pdfdir)
+            )
         elif os.path.exists(pdfpath):
             ubase.remove_path(pdfpath, silent=False)
 
@@ -258,27 +279,32 @@ class PrintBase:
 
         # Pipe output in text control
         if conf.opt["print/showStatus"]:
-            p = subprocess.Popen(args, stdout=subprocess.PIPE,
-                                 stderr=subprocess.STDOUT, shell=True,
-                                 universal_newlines=True,
-                                 creationflags=subprocess.CREATE_NEW_CONSOLE)
+            proc = subprocess.Popen(
+                args,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                text=True,
+                encoding="utf-8",
+                errors="backslashreplace",
+            )
 
             dlg = printdlg.ConsoleDialog(self.parent, _("Printing status..."))
-            dlg.console.AcceptMouseInput(False)
+            dlg.console.accept_mouse_input(False)
             if conf.opt["print/autoCloseStatus"]:
-                dlg.FitWindow2Text(max(map(len, args)) + 13)
+                dlg.fit_window_to_text(max(map(len, args)) + 13)
             dlg.Show()
             dlg.Update()
             self.parent.Update()
 
             textout = ablib.ui.console.RedirectTextOut(dlg.console)
 
-            def echo(s): return textout.write(s+"\n")
+            def echo(s):
+                return textout.write(s + "\n")
 
             # Print header
-            echo("="*41)
+            echo("=" * 41)
             echo("Call converter with following options ...")
-            echo("="*41)
+            echo("=" * 41)
             echo("")
             echo("Converter: '{}'".format(converter))
             echo("Template : '{}'".format(templatepath))
@@ -286,34 +312,36 @@ class PrintBase:
             echo("Pdf file : '{}'".format(pdfpath))
             echo("Language : '{}'".format(printlang))
             echo("")
-            echo("="*17)
+            echo("=" * 17)
             echo("Run converter ...")
-            echo("="*17)
+            echo("=" * 17)
             echo("")
 
             # Print status messages
             while True:
-                line = p.stdout.readline()
+                line = proc.stdout.readline()
                 if not line:
                     break
                 echo(line.rstrip())
                 wx.GetApp().Yield(onlyIfNeeded=False)
 
-            dlg.console.AcceptMouseInput(True)
+            dlg.console.accept_mouse_input(True)
             if conf.opt["print/autoCloseStatus"]:
+
                 def _close():
                     try:
                         if not dlg:
                             return
                         elif self.parent.FindFocus() != dlg.console:
-                            dlg.OnClose(None)
+                            dlg.close_window(None)
                         else:
                             wx.CallLater(500, _close)
                     except Exception:
                         pass
+
                 wx.CallLater(500, _close)
         else:
-            p = subprocess.Popen(args)
+            proc = subprocess.Popen(args)
 
 
 class PrintTemplate(PrintBase):
@@ -377,8 +405,10 @@ class PrintTemplate(PrintBase):
             attr = node.get_unique_attr()
 
             # Check if selected and in assignment types
-            selected = int((selprio == 0 or node in selnodes) and
-                           (not atypes or node.typ in atypes))
+            selected = int(
+                (selprio == 0 or node in selnodes)
+                and (not atypes or node.typ in atypes)
+            )
 
             xml.add(r"node", attr={"selected": str(selected), "typ": objtyp})
             for key, value in attr:
@@ -394,7 +424,7 @@ class PrintTemplate(PrintBase):
 
             if node.children:
                 for child in node.children:
-                    walk_node(child, level+1)
+                    walk_node(child, level + 1)
 
             xml.add(r"/node")
 
@@ -407,11 +437,12 @@ class PrintTemplate(PrintBase):
 
         return "".join(xml.get_data())
 
-    #==========#
+    # ========== #
 
     def print_it(self, template="", whole_weeks=False, xml_output=False):
-        usertempdir = ubase.get_abs_dir(conf.opt["print/userTempDir"],
-                                        cwd=conf.CONFIGDIR_USER)
+        usertempdir = ubase.get_abs_dir(
+            conf.opt["print/userTempDir"], cwd=conf.CONFIGDIR_USER
+        )
         selprio = 0
         atypes = set()
 
@@ -421,7 +452,7 @@ class PrintTemplate(PrintBase):
             if dlg.ShowModal() != wx.ID_OK:
                 return
 
-            mindt, maxdt = dlg.GetMinMaxDate()
+            mindt, maxdt = dlg.get_min_max_date()
             dlg.Destroy()
 
             # Get time bounded data
@@ -445,18 +476,18 @@ class PrintTemplate(PrintBase):
                 templates.append((path, os.path.splitext(templ)[0], False))
 
             # Open choice dialog
-            dlg = printdlg.ChoiceTemplateDialog(self.parent,
-                                                _("Choose printing template"),
-                                                templates)
+            dlg = printdlg.ChoiceTemplateDialog(
+                self.parent, _("Choose printing template"), templates
+            )
             if dlg.ShowModal() != wx.ID_OK:
                 return
 
-            self.save_pdf2path = dlg.IsSavePdf2Path()  # update mode
-            self.ign_fgbgcolors = dlg.IsIgnoreFgBgColors()  # update mode
+            self.save_pdf2path = dlg.is_save_pdf_to_path()  # update mode
+            self.ign_fgbgcolors = dlg.is_ignore_fg_bg_colors()  # update mode
 
-            template = dlg.GetTemplatePath()
-            selprio = dlg.GetSelectionPrio()
-            atypes = set(dlg.GetATypes())
+            template = dlg.get_template_path()
+            selprio = dlg.get_selection_prio()
+            atypes = set(dlg.get_atypes())
             dlg.Destroy()
 
         # Check the template path
@@ -524,7 +555,7 @@ class PrintStudents(PrintBase):
         xml.add(r"/tmodata")
         return "".join(xml.get_data())
 
-    #==========#
+    # ========== #
 
     def print_it(self, template=r"stu-list.xsl"):
         templatepath = os.path.join(conf.TEMPLDIR, template)

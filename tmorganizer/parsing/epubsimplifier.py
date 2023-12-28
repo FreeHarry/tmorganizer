@@ -1,15 +1,15 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 A simplifier for epub flies. It can be used for reducing the file size of epub
 files during squeezing/eliminating unnecessary stuff.
 """
 
-import io
 import fnmatch
+import io
 import zipfile
 
 

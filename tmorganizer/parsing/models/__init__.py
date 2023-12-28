@@ -1,7 +1,7 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 This sub package contains the model definitions for the various languages.
@@ -20,4 +20,4 @@ Remarks:
 """
 
 # Load all sub modules in the namespace
-from . import mbase, en, de, pt, tr
+from . import mbase, en, de, pt, tr  # isort:skip

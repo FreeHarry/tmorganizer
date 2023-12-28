@@ -12,7 +12,7 @@
     xmlns:str="http://exslt.org/strings"
     xmlns:dates="http://exslt.org/dates-and-times"
     xmlns:xalan="http://xml.apache.org/xalan"
-    xmlns:javastr="xalan:java/java.lang.String">
+    xmlns:java="xalan:java" exclude-result-prefixes="java">
 
   <xsl:import href="extensions.xsl"/>
   <xsl:import href="lmm-styles.xsl"/>
@@ -203,7 +203,7 @@
                         <xsl:choose>
                           <xsl:when test="starts-with(tmo:n_index, '3')">
                             <fo:inline><xsl:value-of select="tmo:n_title"/></fo:inline>
-                            <fo:inline font-size="70%" baseline-shift="20%"><xsl:value-of select="concat(' [', number(substring(tmo:n_index, 3, 1))+1, ']')"/></fo:inline>
+                            <fo:inline font-size="70%" baseline-shift="20%"><xsl:value-of select="concat(' [', $msg/Number, ' ', number(substring(tmo:n_index, 3, 1))+1, ' ', $msg/Of, ' ', count(../child::*[@typ='JNode']), ']')"/></fo:inline>
                           </xsl:when>
                           <xsl:otherwise>
                             <xsl:value-of select="tmo:n_title"/>
@@ -307,11 +307,11 @@
 
     <!-- Form date string -->
     <xsl:variable name="outdt" select="$msg/DateFormat"/>
-    <xsl:variable name="outdt" select="javastr:replaceAll(string($outdt), '\$B', string($wday))"/>
-    <xsl:variable name="outdt" select="javastr:replaceAll(string($outdt), '\$D', string($day))"/>
-    <xsl:variable name="outdt" select="javastr:replaceAll(string($outdt), '\$M', string($month))"/>
-    <xsl:variable name="outdt" select="javastr:replaceAll(string($outdt), '\$Y', string($year))"/>
-    <xsl:value-of select="$outdt"/>
+    <xsl:variable name="outdt1" select="java:replaceAll(string($outdt), '\$B', string($wday))"/>
+    <xsl:variable name="outdt2" select="java:replaceAll(string($outdt1), '\$D', string($day))"/>
+    <xsl:variable name="outdt3" select="java:replaceAll(string($outdt2), '\$M', string($month))"/>
+    <xsl:variable name="outdt4" select="java:replaceAll(string($outdt3), '\$Y', string($year))"/>
+    <xsl:value-of select="$outdt4"/>
 
   </xsl:template>
 

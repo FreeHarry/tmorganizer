@@ -1,7 +1,7 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 Implement a search control field.
@@ -18,15 +18,16 @@ class SearchCtrl(wx.SearchCtrl):
         self.ShowCancelButton(False)
         self.SetDescriptiveText(_("Filter"))
 
-        self.Bind(wx.EVT_TEXT, self.OnSearchText)
-        self.Bind(wx.EVT_CHILD_FOCUS, self.OnSearchText)
+        self.Bind(wx.EVT_TEXT, self.search_text)
+        self.Bind(wx.EVT_CHILD_FOCUS, self.search_text)
 
-    def OnSearchText(self, event=None):
+    def ChangeValue(self, value):
+        """Overwrites original wx-method"""
+        super().ChangeValue(value)
+        self.search_text()
+
+    def search_text(self, evt=None):
         state = bool(self.GetValue())
         if state != self.IsCancelButtonVisible():
             wx.CallAfter(self.ShowCancelButton, state)
-        event and event.Skip()
-
-    def ChangeValue(self, value):
-        super().ChangeValue(value)
-        self.OnSearchText()
+        evt and evt.Skip()

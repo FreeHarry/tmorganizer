@@ -1,32 +1,32 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 Implement the mailing service for student notifications.
 """
 
-import re
-import os
 import datetime
-import smtplib
-import traceback
-import textwrap
-import logging
 import hashlib
-from email.utils import formataddr
-from email.mime.text import MIMEText
+import logging
+import os
+import re
+import smtplib
+import textwrap
+import traceback
 from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
+from email.utils import formataddr
 
 import wx
 
 import ablib.ui.scrollmsgdialog
+import ablib.ui.repldialog
 
 from tmorganizer import PKG_INFO, conf, i18n
-from tmorganizer.utils import ubase, admin, replagent
 from tmorganizer.ui.dialogs import maildlg
-
+from tmorganizer.utils import admin, replagent, ubase
 
 # Template definitions
 HTML_WRAPPER = """
@@ -42,7 +42,7 @@ HTML_WRAPPER = """
 
 ICS_TEMPLATE = """
 BEGIN:VCALENDAR
-PRODID:-//{brand}//NONSGML {label}//EN
+PRODID:-//{brand}//NONSGML {name}//EN
 VERSION:2.0
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
@@ -65,13 +65,15 @@ TRIGGER:-P3D
 END:VALARM
 END:VEVENT
 END:VCALENDAR
-""".format(**PKG_INFO)
+""".format(
+    **PKG_INFO
+)
 
 # Logging options
 LOG_WIDTH = 111
 LOG_INDENT = 31
 
-#=============================================================================#
+# ============================================================================ #
 # Email notification logging
 
 
@@ -112,16 +114,22 @@ def log(logfunc, msg):
     """logs a message wraped"""
     msglines = []
     for line in msg.splitlines():
-        msglines.extend(textwrap.wrap(line, width=LOG_WIDTH,
-                                      initial_indent=' '*LOG_INDENT,
-                                      subsequent_indent=' '*LOG_INDENT))
+        msglines.extend(
+            textwrap.wrap(
+                line,
+                width=LOG_WIDTH,
+                initial_indent=" " * LOG_INDENT,
+                subsequent_indent=" " * LOG_INDENT,
+            )
+        )
     logfunc("\n".join(msglines)[LOG_INDENT:])
 
 
 # Create the logger. This logger is isolated and will not propagate to its
 # parent. Only writes to the message dialog and the specific logfile.
-logfrm = logging.Formatter("%(asctime)s [%(levelname)-8s] %(message)s",
-                           "%Y-%m-%d %H:%M:%S")
+logfrm = logging.Formatter(
+    "%(asctime)s [%(levelname)-8s] %(message)s", "%Y-%m-%d %H:%M:%S"
+)
 
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
@@ -132,7 +140,7 @@ sh = logging.StreamHandler(msg_stream)
 sh.setFormatter(logfrm)
 logger.addHandler(sh)
 
-#=============================================================================#
+# ============================================================================ #
 
 _password = [""]
 _globalcomment = [""]
@@ -150,9 +158,12 @@ class Email:
         self.server = smtplib.SMTP_SSL(host=self.host)
         self.server.connect(self.host, self.port)
         self.server.login(user, password)
-        log(logger.info,
+        log(
+            logger.info,
             "Login to host '{0}' at port '{1:d}' as user '{2} ({3})'".format(
-                self.host, self.port, user, self.username))
+                self.host, self.port, user, self.username
+            ),
+        )
 
     def quit(self):
         try:
@@ -164,52 +175,63 @@ class Email:
     def send(self, fromaddr, toaddr, ccaddr, subject, msg_part, ics_part=None):
         toaddr_list = ubase.splitname(toaddr, ",")
         outer = MIMEMultipart("mixed")
-        outer['Subject'] = subject.strip()
-        outer['From'] = formataddr((self.username, fromaddr))
-        outer['To'] = ", ".join(toaddr_list)
+        outer["Subject"] = subject.strip()
+        outer["From"] = formataddr((self.username, fromaddr))
+        outer["To"] = ", ".join(toaddr_list)
         if ccaddr:
             ccaddr_list = ubase.splitname(ccaddr, ",")
-            outer['cc'] = ", ".join(ccaddr_list)
+            outer["cc"] = ", ".join(ccaddr_list)
             toaddr_list.extend(ccaddr_list)  # add cc adresses to recipients
 
         # Add attachments
         outer.attach(msg_part)
         if ics_part is not None:
-            ics_part.add_header('Content-Disposition', 'attachment',
-                                filename=_("Calendar entry") + ".ics")
+            ics_part.add_header(
+                "Content-Disposition",
+                "attachment",
+                filename=_("Calendar entry") + ".ics",
+            )
             outer.attach(ics_part)
 
         try:
             self.server.sendmail(fromaddr, toaddr_list, outer.as_string())
-            log(logger.info,
+            log(
+                logger.info,
                 "Mail from '{0}' to '{1}' has been completely sent".format(
-                    fromaddr, ", ".join(toaddr_list)))
+                    fromaddr, ", ".join(toaddr_list)
+                ),
+            )
         except Exception:
             err = traceback.format_exc(0).split("\n", 1)[1]
-            log(logger.error, err.rstrip() +
-                " -> check the e-mail addresses: '{0}', '{1}'".format(
-                fromaddr, ", ".join(toaddr_list)))
+            log(
+                logger.error,
+                err.rstrip()
+                + " -> check the e-mail addresses: '{0}', '{1}'".format(
+                    fromaddr, ", ".join(toaddr_list)
+                ),
+            )
 
 
 class EmailNotification(Email):
 
-    _find_options = re.compile(
-        "(.*)\$([0-9]*)\:?([0-9]*)\??([0-9]*)$"
-    )
+    _find_options = re.compile("(.*)\$([0-9]*)\:?([0-9]*)\??([0-9]*)$")
 
     def __init__(self, parent):
-        super().__init__(conf.opt["email/smtpHost"],
-                         conf.opt["email/smtpPort"],
-                         conf.opt["email/userName"])
+        super().__init__(
+            conf.opt["email/smtpHost"],
+            conf.opt["email/smtpPort"],
+            conf.opt["email/userName"],
+        )
 
         self.parent = parent
         self.replacer = replagent.Replacer()
         self.html_replacer = replagent.Replacer(0, escape_var_chars=True)
 
-    #==========#
+    # ========== #
 
-    def form_text(self, msg, wrap=False, return_html=False, linesep="\n",
-                  mapping={}):
+    def form_text(
+        self, msg, wrap=False, return_html=False, linesep="\n", mapping={}
+    ):
         """
         Rules for line wrap and indentation ...
 
@@ -279,7 +301,7 @@ class EmailNotification(Email):
             # Check ignore state; ignore mode is only active, if the initial
             # line has existing variables and all of it are empty
             if ignore and used_vars and not any(used_vars.values()):
-                ignore_lines = ignore-1
+                ignore_lines = ignore - 1
                 continue
 
             # Check wrapping mode and add lines
@@ -290,11 +312,12 @@ class EmailNotification(Email):
                         tidylines.append(fline)  # add empty line always
                         continue
                     elif n:
-                        fline = ' '*indent + fline  # set indent from line 1
+                        fline = " " * indent + fline  # set indent from line 1
 
                     # Do wrapping
-                    wlines = textwrap.wrap(fline, width=width,
-                                           subsequent_indent=' '*indent)
+                    wlines = textwrap.wrap(
+                        fline, width=width, subsequent_indent=" " * indent
+                    )
                     tidylines.extend(wlines)
             else:
                 tidylines.extend(flines)
@@ -303,9 +326,11 @@ class EmailNotification(Email):
         if return_html:
             font = ubase.get_font()  # as default font in html
             code = ["    <span>{}</span><br>".format(l) for l in tidylines]
-            text = HTML_WRAPPER.format(facename=font.GetFaceName(),
-                                       size=font.GetPointSize(),
-                                       code="\n".join(code))
+            text = HTML_WRAPPER.format(
+                facename=font.GetFaceName(),
+                size=font.GetPointSize(),
+                code="\n".join(code),
+            )
         else:
             text = linesep.join(tidylines)
 
@@ -330,7 +355,7 @@ class EmailNotification(Email):
         dtstamp = ubase.uts(utcnow, dtform)
         dtmodified = dtstamp
 
-        uid = "{}@{}".format(str(dtinit+mapping["n_index"]), PKG_INFO["label"])
+        uid = "{}@{}".format(str(dtinit + mapping["n_index"]), PKG_INFO["name"])
         uid = hashlib.md5(uid.encode("utf-8")).hexdigest()
 
         sender = self.username
@@ -339,12 +364,15 @@ class EmailNotification(Email):
             sender = "{} ({})".format(curuser, sender)
         location = mapping["p_congregation"]
         form = _("{mtyp}: {title} ({typ}) [!]")
-        summary = form.format(mtyp=mapping["n_mtyp_str"],
-                              title=mapping["n_title"],
-                              typ=mapping["n_typ_str"])
+        summary = form.format(
+            mtyp=mapping["n_mtyp_str"],
+            title=mapping["n_title"],
+            typ=mapping["n_typ_str"],
+        )
 
-        description = self.form_text(conf.NOTIFY_ICS_DESC, True,
-                                     mapping=mapping)
+        description = self.form_text(
+            conf.NOTIFY_ICS_DESC, True, mapping=mapping
+        )
         formed_description = ""
         for line in description.splitlines():
             if formed_description:
@@ -378,17 +406,21 @@ class EmailNotification(Email):
             _password[0] = pwdfile.get_pwd()
 
         # User query for combi selection, password and mail comment
-        dlg = maildlg.MailDialog(self.parent,
-                                 _("E-mail notification"),
-                                 combis, _password[0], _globalcomment[0],
-                                 auto_select=check_notify_state)
+        dlg = maildlg.MailDialog(
+            self.parent,
+            _("E-mail notification"),
+            combis,
+            _password[0],
+            _globalcomment[0],
+            auto_select=check_notify_state,
+        )
         if dlg.ShowModal() != wx.ID_OK:
             return
 
-        _password[0] = dlg.GetPassword()
-        _globalcomment[0] = dlg.GetGlobalComment()
-        selcombis = dlg.GetSelectionData()
-        is_mail_cc = dlg.IsMailCc()
+        _password[0] = dlg.get_password()
+        _globalcomment[0] = dlg.get_global_comment()
+        selcombis = dlg.get_selection_data()
+        is_mail_cc = dlg.is_mail_cc()
         dlg.Destroy()
         if not selcombis:
             return
@@ -396,8 +428,9 @@ class EmailNotification(Email):
         # Show message view
         msgtitle = _("Wait for sending e-mail notifications ...")
         msgview = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
-            self.parent, msgtitle, "", size=(850, 500))
-        msgview.SetFont(ubase.get_mono_font())
+            self.parent, msgtitle, "", size=(850, 500)
+        )
+        msgview.set_font(ubase.get_mono_font())
         msgview.CenterOnParent()
         msgview.Disable()
         msgview.Show()
@@ -405,20 +438,21 @@ class EmailNotification(Email):
         # Initialize logging
         mailed_names = []
         msg_stream.truncate()
-        msg_stream.write(("*"*LOG_WIDTH) + "\n")
+        msg_stream.write(("*" * LOG_WIDTH) + "\n")
         log(logger.info, "Start e-mail notification")
 
         # Update message view
-        msgview.AppendMessage(msg_stream.read_and_flush())
+        msgview.append_message(msg_stream.read_and_flush())
         wx.GetApp().Yield(onlyIfNeeded=False)
         try:
             # Login to server
             self.login(conf.opt["email/address"], _password[0])
 
             # Send notifications to students, by combi information
+            notify_again = wx.ID_YES
             for combi in selcombis:
                 # Update message view
-                msgview.AppendMessage(msg_stream.read_and_flush())
+                msgview.append_message(msg_stream.read_and_flush())
                 wx.GetApp().Yield(onlyIfNeeded=False)
 
                 # Check data for notification
@@ -428,37 +462,63 @@ class EmailNotification(Email):
                 mailto = combi.s.mailto
                 mailto_cc = ""
                 if is_mail_cc:
-                    mailto_cc = ", ".join(s.mailto for s in
-                                          combi.n.get_assistant_students()
-                                          if s.mailto)
+                    mailto_cc = ", ".join(
+                        s.mailto
+                        for s in combi.n.get_assistant_students()
+                        if s.mailto
+                    )
                 if blocked:
-                    log(logger.error, "Mailing failed: meeting at '{}' "
+                    log(
+                        logger.error,
+                        "Mailing failed: meeting at '{}' "
                         "is blocked ({})".format(
-                            dtstr, combi.n.get_blocker_comment()))
+                            dtstr, combi.n.get_blocker_comment()
+                        ),
+                    )
                     continue
                 elif not mailto:
-                    log(logger.error, "Mail to '{}' failed: no existing email "
-                        "address".format(name))
+                    log(
+                        logger.error,
+                        "Mail to '{}' failed: no existing email "
+                        "address".format(name),
+                    )
                     continue
                 elif combi.n.is_dt_in_past():
-                    log(logger.warning, "The date '{}' is in the past".format(
-                        dtstr))
+                    log(
+                        logger.warning,
+                        "The date '{}' is in the past".format(dtstr),
+                    )
                     continue
                 elif combi.n.is_notified():
-                    jump = True
-                    if check_notify_state or not combi.n.is_notified_in_period(
-                            conf.opt["email/period"]):
-                        msgdlg = wx.MessageDialog(
-                            msgview,
-                            _("{student} is is already notified!\n"
-                              "Notify again?").format(student=name),
-                            _("Notify again?"), wx.YES_NO | wx.ICON_INFORMATION)
-                        if msgdlg.ShowModal() == wx.ID_YES:
-                            jump = False
-                    if jump:
-                        log(logger.warning,
+                    if notify_again in (wx.ID_NOTOALL, wx.ID_YESTOALL):
+                        pass
+                    elif (
+                        check_notify_state
+                        or not combi.n.is_notified_in_period(
+                            conf.opt["email/period"]
+                        )
+                    ):
+                        msgdlg = ablib.ui.repldialog.ReplDialog(
+                            self.parent,
+                            _("Notify again?"),
+                            msg=_(
+                                "{student} is is already notified!\n"
+                                "Notify again?"
+                            ).format(student=name),
+                        )
+                        msgdlg.CenterOnScreen()
+                        notify_again = msgdlg.ShowModal()
+                        msgdlg.Destroy()
+
+                    if notify_again in (wx.ID_NO, wx.ID_NOTOALL, wx.ID_CANCEL):
+                        log(
+                            logger.warning,
                             "Mail to '{0} ({1})' is already sent".format(
-                                mailto, name))
+                                mailto, name
+                            ),
+                        )
+                        if notify_again != wx.ID_NOTOALL:
+                            notify_again = wx.ID_YES
                         continue
 
                 # Build the mapping holds unique attributes in a dict, for
@@ -469,43 +529,66 @@ class EmailNotification(Email):
                 mapping.update(globalcomment=_globalcomment[0])
 
                 # Form and build subject
-                subject = self.form_text(i18n.get_notify_subject(),
-                                         mapping=mapping)
+                subject = self.form_text(
+                    i18n.get_notify_subject(), mapping=mapping
+                )
 
                 # Form and build html-message
                 msg = self.form_html(i18n.get_notify_msg(), mapping=mapping)
                 msg_part = MIMEText(msg, _subtype="html", _charset="utf-8")
-                log(logger.info, "Building notification to '{0}', for "
+                log(
+                    logger.info,
+                    "Building notification to '{0}', for "
                     "assignment '{1}' in room '{2:d}' at {3}, is "
-                    "finished".format(name, combi.n.get_trimmed_title(),
-                                      combi.n.get_room(), dtstr))
+                    "finished".format(
+                        name,
+                        combi.n.get_trimmed_title(),
+                        combi.n.get_room(),
+                        dtstr,
+                    ),
+                )
 
                 # Form and build ics-attachment
                 ics_part = None
                 if conf.opt["email/attachIcs"]:
-                    ics = self.form_ics(combi, conf.opt["email/address"],
-                                        mapping=mapping)
+                    ics = self.form_ics(
+                        combi, conf.opt["email/address"], mapping=mapping
+                    )
                     ics_part = MIMEText(
-                        ics, _subtype="calendar;method=REQUEST",
-                        _charset="utf-8")
+                        ics,
+                        _subtype="calendar;method=REQUEST",
+                        _charset="utf-8",
+                    )
                     log(logger.info, "Adding iCalendar (.ics) information")
 
                 # Send message to server
-                self.send(conf.opt["email/address"], mailto, mailto_cc,
-                          subject, msg_part, ics_part)
+                self.send(
+                    conf.opt["email/address"],
+                    mailto,
+                    mailto_cc,
+                    subject,
+                    msg_part,
+                    ics_part,
+                )
 
                 # Set combi state
                 combi.n.notified.append(datetime.datetime.today())
                 mailed_names.append(name)
 
             # Quit server session
-            log(logger.info, "The notification was sent to: {}".format(
-                ", ".join(mailed_names) or "---"))
+            log(
+                logger.info,
+                "The notification was sent to: {}".format(
+                    ", ".join(mailed_names) or "---"
+                ),
+            )
 
         except Exception as err:
             err = traceback.format_exc(0).split("\n", 1)[1]
-            log(logger.critical, err.rstrip() +
-                " -> check your mailing configuration")
+            log(
+                logger.critical,
+                err.rstrip() + " -> check your mailing configuration",
+            )
 
         finally:
             if self.server is not None:
@@ -513,7 +596,7 @@ class EmailNotification(Email):
                 self.server = None
 
         # Update message view
-        msgview.AppendMessage(msg_stream.read_and_flush())
+        msgview.append_message(msg_stream.read_and_flush())
         msgview.SetTitle(_("E-mail notification report"))
         msgview.Hide()
         msgview.Enable()
@@ -527,10 +610,12 @@ class EmailNotification(Email):
     def write_logfile(self):
         # Build header
         header = ""
-        if not os.path.exists(conf.EMAIL_LOGFILE) or not \
-                os.path.getsize(conf.EMAIL_LOGFILE):
+        if not os.path.exists(conf.EMAIL_LOGFILE) or not os.path.getsize(
+            conf.EMAIL_LOGFILE
+        ):
             title = "* {app} e-mail notification report *".format(
-                app=PKG_INFO["title"])
+                app=PKG_INFO["title"]
+            )
             sep = "*" * len(title)
             header = "{}\n{}\n{}\n\n".format(sep, title, sep)
 
@@ -543,5 +628,8 @@ class EmailNotification(Email):
                 f.write(logmsg)
         except Exception:
             err = traceback.format_exc(0).split("\n", 1)[1]
-            log(logger.critical, err.rstrip() +
-                " -> can't write logfile '{}'".format(conf.EMAIL_LOGFILE))
+            log(
+                logger.critical,
+                err.rstrip()
+                + " -> can't write logfile '{}'".format(conf.EMAIL_LOGFILE),
+            )

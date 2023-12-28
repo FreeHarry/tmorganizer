@@ -1,7 +1,7 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 Build the schedule panel that is containing in the mainview. It list the whole
@@ -13,14 +13,19 @@ import wx
 import ablib.etc
 import ablib.ui.msgdialog
 
-from tmorganizer import conf, printing, mailing
+from tmorganizer import conf, mailing, printing
 from tmorganizer.core import units
 from tmorganizer.ui import scheduletree
 from tmorganizer.ui.dialogs import (
-    nodeeditdlg, blockereditdlg, renamedlg, pastedlg, addmeetingdlg)
+    addmeetingdlg,
+    blockereditdlg,
+    nodeeditdlg,
+    pastedlg,
+    renamedlg,
+)
 from tmorganizer.ui.manager import studentmanager
 
-#=============================================================================#
+# ============================================================================ #
 
 
 class SchedulePanel(wx.Panel):
@@ -33,185 +38,193 @@ class SchedulePanel(wx.Panel):
         self.copybuf = None
 
         self.scheduletree = scheduletree.ScheduleTree(self, self.parent)
-        self.scheduletree.Bind(wx.dataview.EVT_DATAVIEW_ITEM_ACTIVATED,
-                               self.EditNodes)
-        self.scheduletree.Bind(wx.dataview.EVT_DATAVIEW_SELECTION_CHANGED,
-                               self.OnSelChanged)
-        self.scheduletree.Bind(wx.dataview.EVT_DATAVIEW_ITEM_CONTEXT_MENU,
-                               self.PopupTree)
+        self.scheduletree.Bind(
+            wx.dataview.EVT_DATAVIEW_ITEM_ACTIVATED, self.edit_nodes
+        )
+        self.scheduletree.Bind(
+            wx.dataview.EVT_DATAVIEW_SELECTION_CHANGED, self.sel_changed
+        )
+        self.scheduletree.Bind(
+            wx.dataview.EVT_DATAVIEW_ITEM_CONTEXT_MENU, self.popup_tree
+        )
 
-        self.Bind(wx.EVT_CHAR_HOOK, self.OnKey)
+        self.Bind(wx.EVT_CHAR_HOOK, self.key_stroke)
 
-        self.BoxAll = wx.BoxSizer(wx.VERTICAL)
-        self.BoxAll.Add(self.scheduletree, 1, wx.EXPAND | wx.ALL, 0)
+        sizer = wx.BoxSizer(wx.VERTICAL)
+        sizer.Add(self.scheduletree, 1, wx.EXPAND | wx.ALL, 0)
 
-        self.SetSizer(self.BoxAll)
+        self.SetSizer(sizer)
 
-    #==========#
+    # ========== #
 
-    def OnKey(self, event):
-        key = event.GetKeyCode()
-        if event.ControlDown():
+    def key_stroke(self, evt):
+        key = evt.GetKeyCode()
+        if evt.ControlDown():
             if key == ord("C"):
-                self.CopyNodes(None)
+                self.copy_nodes(None)
             elif key == ord("D"):
-                self.DuplicateNodes(None)
+                self.duplicate_nodes(None)
             elif key == ord("I"):
-                self.PasteNewNodes(None)
+                self.paste_new_nodes(None)
             elif key == ord("V"):
-                self.PasteNodes(None)
+                self.paste_nodes(None)
             elif key == ord("X"):
-                self.CutNodes(None)
+                self.cut_nodes(None)
         elif key == wx.WXK_DELETE:
-            self.DeleteNodes(None)
+            self.delete_nodes(None)
         elif key == wx.WXK_F2:
-            self.EditNodes(None)
-        event.Skip()
+            self.edit_nodes(None)
+        evt.Skip()
 
-    #==========#
+    # ========== #
 
-    def PopupTree(self, event):
+    def popup_tree(self, evt):
         win = self.scheduletree
         win.SetFocus()
 
-        treeitem = event.GetItem()
+        treeitem = evt.GetItem()
         if not treeitem:
             return
 
         studentlist_selcount = self.parent.allocationlist.GetSelectedItemCount()
         selcount = win.GetSelectedItemsCount()
-        level = win.ItemToLevel(treeitem)
+        level = win.item_to_level(treeitem)
 
         popupmenu = wx.Menu()
 
         item = wx.MenuItem(popupmenu, -1, _("Edit") + "\tF2")
         popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, self.EditNodes, item)
+        self.Bind(wx.EVT_MENU, self.edit_nodes, item)
 
         item = wx.MenuItem(popupmenu, -1, _("Swap"))
         popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, self.SwapNodes, item)
+        self.Bind(wx.EVT_MENU, self.swap_nodes, item)
         item.Enable(selcount == 2)
 
         popupmenu.AppendSeparator()
         item = wx.MenuItem(popupmenu, -1, _("Block"))
         popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, self.BlockNode, item)
-        item.Enable(level.pos == 1 and selcount == 1
-                    and not level.data.is_blocked())
+        self.Bind(wx.EVT_MENU, self.block_node, item)
+        item.Enable(
+            level.pos == 1 and selcount == 1 and not level.data.is_blocked()
+        )
 
         item = wx.MenuItem(popupmenu, -1, _("Add new meetings"))
         popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, self.AddNewMeetings, item)
+        self.Bind(wx.EVT_MENU, self.add_new_meetings, item)
         item.Enable(level.pos == 1)
 
         item = wx.MenuItem(popupmenu, -1, _("Save as meeting model"))
         popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, self.SaveAsMeetingModel, item)
+        self.Bind(wx.EVT_MENU, self.save_as_meeting_model, item)
         item.Enable(level.pos == 1 and selcount == 1)
 
-        item = wx.MenuItem(popupmenu, -1,
-                           _("Duplicate for new room") + "\tCtrl+D")
+        item = wx.MenuItem(
+            popupmenu, -1, _("Duplicate for new room") + "\tCtrl+D"
+        )
         popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, self.DuplicateNodes, item)
+        self.Bind(wx.EVT_MENU, self.duplicate_nodes, item)
         item.Enable(level.pos > 1)
 
         popupmenu.AppendSeparator()
         item = wx.MenuItem(popupmenu, -1, _("Paste new nodes") + "\tCtrl+I")
         popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, self.PasteNewNodes, item)
+        self.Bind(wx.EVT_MENU, self.paste_new_nodes, item)
         item.Enable(selcount == 1)
 
         popupmenu.AppendSeparator()
         item = wx.MenuItem(popupmenu, -1, _("Cut") + "\tCtrl+X")
         popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, self.CutNodes, item)
+        self.Bind(wx.EVT_MENU, self.cut_nodes, item)
         item.Enable(level.pos > 1)
 
         item = wx.MenuItem(popupmenu, -1, _("Copy") + "\tCtrl+C")
         popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, self.CopyNodes, item)
+        self.Bind(wx.EVT_MENU, self.copy_nodes, item)
         item.Enable(level.pos > 1)
 
         item = wx.MenuItem(popupmenu, -1, _("Paste") + "\tCtrl+V")
         popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, self.PasteNodes, item)
+        self.Bind(wx.EVT_MENU, self.paste_nodes, item)
         item.Enable(selcount == 1 and bool(self.copybuf))
 
         popupmenu.AppendSeparator()
         item = wx.MenuItem(popupmenu, -1, _("Clear/Delete") + "\tDel")
         popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, self.DeleteNodes, item)
+        self.Bind(wx.EVT_MENU, self.delete_nodes, item)
 
         popupmenu.AppendSeparator()
         item = wx.MenuItem(popupmenu, -1, _("Name in Student manager"))
         popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, self.ShowNamesInStudentManager, item)
+        self.Bind(wx.EVT_MENU, self.show_names_in_student_manager, item)
 
-        item = wx.MenuItem(popupmenu, -1,
-                           _("Assistant in Student manager"))
+        item = wx.MenuItem(popupmenu, -1, _("Assistant in Student manager"))
         popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, self.ShowAssInStudentManager, item)
+        self.Bind(wx.EVT_MENU, self.show_ass_in_student_manager, item)
 
         popupmenu.AppendSeparator()
         item = wx.MenuItem(popupmenu, -1, _("Send e-mail notification"))
         popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, self.SendEmailNotification, item)
+        self.Bind(wx.EVT_MENU, self.send_email_notification, item)
 
         popupmenu.AppendSeparator()
         submenu2 = wx.Menu()
-        self.PrintSubmenu(submenu2)
+        self.print_submenu(submenu2)
         item = wx.MenuItem(popupmenu, -1, _("Print"), subMenu=submenu2)
         popupmenu.Append(item)
         item.Enable(bool(selcount))
 
         self.PopupMenu(popupmenu)
         popupmenu.Destroy()
-        event.Skip()
+        evt.Skip()
 
-    def PrintSubmenu(self, popupmenu):
-        item = wx.MenuItem(popupmenu, -1,
-                           _("Print...") + "\tCtrl+P")
+    def print_submenu(self, popupmenu):
+        item = wx.MenuItem(popupmenu, -1, _("Print...") + "\tCtrl+P")
         popupmenu.Append(item)
-        self.parent.Bind(wx.EVT_MENU, self.ChoosePrintTemplate, item)
+        self.parent.Bind(wx.EVT_MENU, self.choose_print_template, item)
 
         item = wx.MenuItem(popupmenu, -1, _("Print range..."))
         popupmenu.Append(item)
-        self.parent.Bind(wx.EVT_MENU, self.PrintRange, item)
+        self.parent.Bind(wx.EVT_MENU, self.print_range, item)
 
         popupmenu.AppendSeparator()
-        item = wx.MenuItem(popupmenu, -1,  _("Save as XML file..."))
+        item = wx.MenuItem(popupmenu, -1, _("Save as XML file..."))
         popupmenu.Append(item)
-        self.parent.Bind(wx.EVT_MENU, self.SaveAsXMLFile, item)
+        self.parent.Bind(wx.EVT_MENU, self.save_as_xml_file, item)
 
-    #==========#
+    # ========== #
 
-    def OnSelChanged(self, event):
-        if not self.scheduletree.IsFrozen() and \
-                not self.scheduletree.IsDragging():
+    def sel_changed(self, evt):
+        if (
+            not self.scheduletree.IsFrozen()
+            and not self.scheduletree.is_dragging()
+        ):
+
             def _reset():
-                sel = self.scheduletree.GetSelectedLevelsData()
+                sel = self.scheduletree.get_selected_levels_data()
                 lastsel = self.parent.globsel.get("tree")
                 if sel != lastsel:
                     # Currently this explicit refresh call is necessary,
                     # because of the last-row-remains-unrefreshed bug
                     self.scheduletree.Refresh()
                     self.parent.globsel = {"tree": sel}
-                    self.parent.UpdateMainView(tree=False, alist=False)
+                    self.parent.update_main_view(tree=False, alist=False)
+
             wx.CallAfter(_reset)
-        event.Skip()
+        evt.Skip()
 
-    def UpdateTree(self, year):
-        self.scheduletree.UpdateTree(
-            conf.p.meetings.get2year(year, conf.opt["display/scopeExtn"]))
-        self.UpdateStatusbarInfo2Item()
+    def update_tree(self, year):
+        self.scheduletree.update_tree(
+            conf.p.meetings.get2year(year, conf.opt["display/scopeExtn"])
+        )
+        self.update_statusbar_info_to_item()
 
-    def UpdateStatusbarInfo2Item(self):
+    def update_statusbar_info_to_item(self):
         sel = self.scheduletree.GetSelections()
         path = ""
         ridstr = _("None")
         if len(sel) == 1:
-            level = self.scheduletree.ItemToLevel(sel[0])
+            level = self.scheduletree.item_to_level(sel[0])
             node = level.data
 
             # Find selection path
@@ -228,14 +241,14 @@ class SchedulePanel(wx.Panel):
 
         self.parent.sb.SetStatusText(path, 0)
         self.parent.sb.SetStatusText(_("Id: {}").format(ridstr), 1)
-        self.parent.sb.FitFields(1, maxsize=250)
+        self.parent.sb.fit_fields(1, maxsize=250)
 
-    def ResetCopyBuffer(self):
+    def reset_copy_buffer(self):
         self.copybuf = None
 
-    #==========#
+    # ========== #
 
-    def GetPasteReference(self, node, pmode, show_err_msg=False):
+    def get_paste_reference(self, node, pmode, show_err_msg=False):
         reference = (None, None)
         if isinstance(node.parent, units.JNode):
             pass  # forbid paste into a jnode!
@@ -247,20 +260,21 @@ class SchedulePanel(wx.Panel):
                 reference = node, len(node.children)
         elif pmode == 2:  # after
             if node.parent:
-                reference = node.parent, node.pos+1
+                reference = node.parent, node.pos + 1
 
         if show_err_msg and reference[0] == None:
             msg = _("Choosen paste mode not allowed on this position!")
-            msgdlg = wx.MessageDialog(self, msg, _("Information"),
-                                      wx.OK | wx.ICON_INFORMATION)
+            msgdlg = wx.MessageDialog(
+                self, msg, _("Information"), wx.OK | wx.ICON_INFORMATION
+            )
             msgdlg.ShowModal()
 
         return reference
 
-    #==========#
+    # ========== #
 
-    def EditNodes(self, event):
-        nodes = self.scheduletree.GetSelectedLevelsData()
+    def edit_nodes(self, evt):
+        nodes = self.scheduletree.get_selected_levels_data()
         if not nodes:
             return
 
@@ -268,26 +282,26 @@ class SchedulePanel(wx.Panel):
         if dlg.ShowModal() == wx.ID_OK:
             # !nodes are updated inside dialog!
             conf.p.meetings.update_core_buffers()
-            self.parent.UpdateMainView(tree_only_refresh=True)
-            self.parent.SetModify(True)
-            self.ResetCopyBuffer()
+            self.parent.update_main_view(tree_only_refresh=True)
+            self.parent.set_modify(True)
+            self.reset_copy_buffer()
         dlg.Destroy()
 
-    def SwapNodes(self, event):
-        nodes = self.scheduletree.GetSelectedLevelsData()
-        if len(nodes) != 2 or not self.scheduletree.SwapNodes(*nodes):
+    def swap_nodes(self, evt):
+        nodes = self.scheduletree.get_selected_levels_data()
+        if len(nodes) != 2 or not self.scheduletree.swap_nodes(*nodes):
             return
 
         # Reset quick access buffers
         conf.p.meetings.update_core_buffers()
 
         # Set modify state, update allocationlist and refresh tree items
-        self.scheduletree.RefreshTreeSelection()
-        self.parent.UpdateMainView(tree=False)
-        self.parent.SetModify(True)
+        self.scheduletree.refresh_tree_selection()
+        self.parent.update_main_view(tree=False)
+        self.parent.set_modify(True)
 
-    def BlockNode(self, event):
-        nodes = self.scheduletree.GetSelectedLevelsData()
+    def block_node(self, evt):
+        nodes = self.scheduletree.get_selected_levels_data()
         if not nodes:
             return
 
@@ -301,12 +315,13 @@ class SchedulePanel(wx.Panel):
         end = start
 
         dlg = blockereditdlg.BlockerEditDialog(
-            self, _("Block meeting"), mtyp=mtyp, start=start, end=end)
-        dlg.DisableMtypAndDatesEdit()
+            self, _("Block meeting"), mtyp=mtyp, start=start, end=end
+        )
+        dlg.disable_mtyp_and_dates_edit()
         if dlg.ShowModal() != wx.ID_OK:
             return
 
-        comment = dlg.GetComment()
+        comment = dlg.get_comment()
         dlg.Destroy()
 
         # Update blockers
@@ -324,11 +339,16 @@ class SchedulePanel(wx.Panel):
                 break
         if occupied:
             # Show info message
-            msg = _("The meeting has already allocated names.\n"
-                    "Clear names at blocking?")
+            msg = _(
+                "The meeting has already allocated names.\n"
+                "Clear names at blocking?"
+            )
             msgdlg = wx.MessageDialog(
-                self, msg, _("Clear names?"),
-                wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION)
+                self,
+                msg,
+                _("Clear names?"),
+                wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION,
+            )
             if msgdlg.ShowModal() == wx.ID_YES:
                 node.clear()
                 for subnode in node.iter_all():
@@ -336,21 +356,23 @@ class SchedulePanel(wx.Panel):
                 conf.p.meetings.update_core_buffers()
 
         # Update meeting tree
-        self.parent.UpdateMainView()
-        self.scheduletree.Select2Data(nodes)
-        self.parent.SetModify(True)
+        self.parent.update_main_view()
+        self.scheduletree.select_to_data(nodes)
+        self.parent.set_modify(True)
 
-    def AddNewMeetings(self, event):
+    def add_new_meetings(self, evt):
         # Determine low and high date, if there is data
-        cursel = sorted(self.scheduletree.GetSelectedLevelsData(),
-                        key=lambda o: o.get_dt())
+        cursel = sorted(
+            self.scheduletree.get_selected_levels_data(),
+            key=lambda o: o.get_dt(),
+        )
         dlow = dhigh = None
         if cursel:
             dlow, dhigh = cursel[0].get_dt(), cursel[-1].get_dt()
 
         dlg = addmeetingdlg.AddMeetingDialog(self, dlow, dhigh)
         if dlg.ShowModal() == wx.ID_OK:
-            meetings = dlg.GetNewMeetings()
+            meetings = dlg.get_new_meetings()
 
             # Set new meetings
             new_meetings = []
@@ -364,29 +386,34 @@ class SchedulePanel(wx.Panel):
 
             # Update views
             if new_meetings:
-                self.parent.UpdateMainView()
-                self.scheduletree.Select2Data(new_meetings)
-                self.parent.SetModify(True)
+                self.parent.update_main_view()
+                self.scheduletree.select_to_data(new_meetings)
+                self.parent.set_modify(True)
 
             # Show result message
             msg = ngettext(
                 "One new meeting added!",
                 "{num} new meetings added!",
-                len(new_meetings)).format(num=len(new_meetings))
+                len(new_meetings),
+            ).format(num=len(new_meetings))
             if exist_meetings:
                 msg += "\n" + ngettext(
                     "One meeting is ignored, because it exist already!",
                     "{num} meetings are ignored, because they exist already!",
-                    len(exist_meetings)).format(num=len(exist_meetings))
-            msgdlg = wx.MessageDialog(self, msg,
-                                      _("Meeting adding report"),
-                                      wx.OK | wx.ICON_INFORMATION)
+                    len(exist_meetings),
+                ).format(num=len(exist_meetings))
+            msgdlg = wx.MessageDialog(
+                self,
+                msg,
+                _("Meeting adding report"),
+                wx.OK | wx.ICON_INFORMATION,
+            )
             msgdlg.ShowModal()
 
         dlg.Destroy()
 
-    def SaveAsMeetingModel(self, event):
-        node = self.scheduletree.GetSelectedLevelData()
+    def save_as_meeting_model(self, evt):
+        node = self.scheduletree.get_selected_level_data()
         if not node:
             return
 
@@ -395,19 +422,26 @@ class SchedulePanel(wx.Panel):
             curmtyp = _("New model")
 
         dlg = renamedlg.NameDialog(
-            self, _("Add meeting model"),
-            curmtyp, checkbox=_("Without student dependent attributes"))
+            self,
+            _("Add meeting model"),
+            curmtyp,
+            checkbox=_("Without student dependent attributes"),
+        )
         if dlg.ShowModal() == wx.ID_OK:
-            mtyp = dlg.GetValue()
-            clearnames = dlg.GetCheckBox1Value()
+            mtyp = dlg.get_value()
+            clearnames = dlg.get_check_box1_value()
 
             # Name conflict message
             if mtyp in conf.p.mmodels.models:
-                msg = _("The model '{typ}' exist already.\n"
-                        "Overwrite?").format(typ=mtyp)
+                msg = _(
+                    "The model '{typ}' exist already.\n" "Overwrite?"
+                ).format(typ=mtyp)
                 msgdlg = wx.MessageDialog(
-                    self, msg, _("Overwrite?"),
-                    wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION)
+                    self,
+                    msg,
+                    _("Overwrite?"),
+                    wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION,
+                )
                 if msgdlg.ShowModal() != wx.ID_YES:
                     return
 
@@ -424,29 +458,30 @@ class SchedulePanel(wx.Panel):
 
             # Connect and update
             conf.p.mmodels.models[mtyp] = newmnode
-            self.parent.SetModify(True)
+            self.parent.set_modify(True)
 
         dlg.Destroy()
 
-    def PasteNewNodes(self, event):
-        node = self.scheduletree.GetSelectedLevelData()
+    def paste_new_nodes(self, evt):
+        node = self.scheduletree.get_selected_level_data()
         if not node:
             return
 
         # Open paste dialog
-        pos = self.scheduletree.GetSelectedItemRect(True).GetPosition()
-        dlg = pastedlg.PasteDialog(self, _("Paste new nodes"), _("Paste:"),
-                                   True, pos+(200, 50))
+        pos = self.scheduletree.get_selected_item_rect(True).GetPosition()
+        dlg = pastedlg.PasteDialog(
+            self, _("Paste new nodes"), _("Paste:"), True, pos + (200, 50)
+        )
         if dlg.ShowModal() != wx.ID_OK:
             dlg.Destroy()
             return
         dlg.Destroy()
 
-        amount = dlg.GetAmount()
-        inodetype = dlg.GetNTyp()
-        pmode = dlg.GetPMode()
-        nodetitle = dlg.GetTitle()
-        parentnode, ppos = self.GetPasteReference(node, pmode, True)
+        amount = dlg.get_amount()
+        inodetype = dlg.get_ntyp()
+        pmode = dlg.get_pmode()
+        nodetitle = dlg.get_title()
+        parentnode, ppos = self.get_paste_reference(node, pmode, True)
         if parentnode is None:
             return
 
@@ -454,17 +489,17 @@ class SchedulePanel(wx.Panel):
         newnodes = []
         for i in range(amount):
             newnode = inodetype(title=nodetitle)
-            parentnode.add_child(newnode, ppos+i)
+            parentnode.add_child(newnode, ppos + i)
             newnodes.append(newnode)
 
         # Update
         conf.p.meetings.update_core_buffers()
-        self.parent.UpdateMainView(alist=False)
-        self.scheduletree.Select2Data(newnodes)
-        self.parent.SetModify(True)
+        self.parent.update_main_view(alist=False)
+        self.scheduletree.select_to_data(newnodes)
+        self.parent.set_modify(True)
 
-    def DuplicateNodes(self, event):
-        nodes = self.scheduletree.GetSelectedLevelsData()
+    def duplicate_nodes(self, evt):
+        nodes = self.scheduletree.get_selected_levels_data()
         if not nodes:
             return
 
@@ -482,9 +517,9 @@ class SchedulePanel(wx.Panel):
         # Update only if necessary
         if duplicates:
             conf.p.meetings.update_core_buffers()
-            self.parent.UpdateMainView()
-            self.scheduletree.Select2Data(duplicates)
-            self.parent.SetModify(True)
+            self.parent.update_main_view()
+            self.scheduletree.select_to_data(duplicates)
+            self.parent.set_modify(True)
 
         # Show info message
         if illegal:
@@ -492,32 +527,36 @@ class SchedulePanel(wx.Panel):
             msg += "\n" + ngettext(
                 "One selected node is ignored!",
                 "{num} selected nodes are ignored!",
-                len(illegal)).format(num=len(illegal))
-            msgdlg = wx.MessageDialog(self, msg, _("Information"),
-                                      wx.OK | wx.ICON_INFORMATION)
+                len(illegal),
+            ).format(num=len(illegal))
+            msgdlg = wx.MessageDialog(
+                self, msg, _("Information"), wx.OK | wx.ICON_INFORMATION
+            )
             msgdlg.ShowModal()
 
-    def DeleteNodes(self, event):
-        nodes = self.scheduletree.GetSelectedLevelsData()
+    def delete_nodes(self, evt):
+        nodes = self.scheduletree.get_selected_levels_data()
         if not nodes:
             return
 
         # Show info message
         msg = ngettext(
-            "Clear the object?",
-            "Clear {num} objects?",
-            len(nodes)).format(num=len(nodes))
+            "Clear the object?", "Clear {num} objects?", len(nodes)
+        ).format(num=len(nodes))
         msg += "\n" + _("It resets all student dependent attributes.")
         cbox = _("Delete completely")
         msgdlg = ablib.ui.msgdialog.MsgDlg(
-            self.parent, msg, _("Clear/Delete?"),
+            self.parent,
+            msg,
+            _("Clear/Delete?"),
             checks=[(cbox, 0)],
-            style=wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION)
+            style=wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION,
+        )
         msgdlg.SetMinSize((350, -1))
         msgdlg.Fit()
         msgdlg.CenterOnParent()
         if msgdlg.ShowModal() == wx.ID_YES:
-            delete_all = msgdlg.GetCheckBoxState(0)
+            delete_all = msgdlg.get_check_box_state(0)
 
             # Delete objects completely
             if delete_all:
@@ -525,15 +564,19 @@ class SchedulePanel(wx.Panel):
                 msg = ngettext(
                     "Delete the object completely?",
                     "Delete {num} objects completely?",
-                    len(nodes)).format(num=len(nodes))
+                    len(nodes),
+                ).format(num=len(nodes))
                 msgdlg2 = wx.MessageDialog(
-                    self, msg, _("Delete completely?"),
-                    wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION)
+                    self,
+                    msg,
+                    _("Delete completely?"),
+                    wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION,
+                )
                 if msgdlg2.ShowModal() != wx.ID_YES:
                     return
 
                 # Do deleting; topnodes!
-                topnodes = self.scheduletree.GetSelectedTopLevelsData()
+                topnodes = self.scheduletree.get_selected_top_levels_data()
                 for node in topnodes:
                     if isinstance(node, units.MNode):
                         conf.p.meetings.delete(node)
@@ -541,8 +584,8 @@ class SchedulePanel(wx.Panel):
                         node.parent.delete_child(node)
                 # Update
                 conf.p.meetings.update_core_buffers()
-                self.parent.UpdateMainView()
-                self.ResetCopyBuffer()
+                self.parent.update_main_view()
+                self.reset_copy_buffer()
 
             # Clear only
             else:
@@ -551,52 +594,56 @@ class SchedulePanel(wx.Panel):
                     node.clear()
                 # Update
                 conf.p.meetings.update_core_buffers()
-                self.parent.UpdateMainView(tree_only_refresh=True)
+                self.parent.update_main_view(tree_only_refresh=True)
 
-            self.parent.SetModify(True)
+            self.parent.set_modify(True)
 
-    def CopyNodes(self, event, do_copy=True):
-        topnodes = self.scheduletree.GetSelectedTopLevelsData()
+    def copy_nodes(self, evt, do_copy=True):
+        topnodes = self.scheduletree.get_selected_top_levels_data()
         if not topnodes:
             return
 
         # Show warning
         for node in topnodes:
             if isinstance(node, units.MNode):
-                msg = _("The selection contains Meeting nodes.\n"
-                        "Copy and cut is not possible!")
-                msgdlg = wx.MessageDialog(self, msg, _("Information"),
-                                          wx.OK | wx.ICON_INFORMATION)
+                msg = _(
+                    "The selection contains Meeting nodes.\n"
+                    "Copy and cut is not possible!"
+                )
+                msgdlg = wx.MessageDialog(
+                    self, msg, _("Information"), wx.OK | wx.ICON_INFORMATION
+                )
                 msgdlg.ShowModal()
                 return
 
         # Set copy/cut buffer
         self.copybuf = (topnodes, do_copy)
 
-    def CutNodes(self, event):
-        self.CopyNodes(None, False)
+    def cut_nodes(self, evt):
+        self.copy_nodes(None, False)
 
-    def PasteNodes(self, event):
-        node = self.scheduletree.GetSelectedLevelData()
+    def paste_nodes(self, evt):
+        node = self.scheduletree.get_selected_level_data()
         if not self.copybuf or not node:
             return
 
         pastenodes, do_copy = self.copybuf
 
         # Open paste dialog
-        pos = self.scheduletree.GetSelectedItemRect(True).GetPosition()
+        pos = self.scheduletree.get_selected_item_rect(True).GetPosition()
         msg = ngettext(
-            "Paste node:",
-            "Paste {num} nodes:",
-            len(pastenodes)).format(num=len(pastenodes))
-        dlg = pastedlg.PasteDialog(self, _("Paste"), msg, False, pos+(200, 50))
+            "Paste node:", "Paste {num} nodes:", len(pastenodes)
+        ).format(num=len(pastenodes))
+        dlg = pastedlg.PasteDialog(
+            self, _("Paste"), msg, False, pos + (200, 50)
+        )
         if dlg.ShowModal() != wx.ID_OK:
             dlg.Destroy()
             return
         dlg.Destroy()
 
-        pmode = dlg.GetPMode()
-        parentnode, ppos = self.GetPasteReference(node, pmode, True)
+        pmode = dlg.get_pmode()
+        parentnode, ppos = self.get_paste_reference(node, pmode, True)
         if parentnode is None:
             return
 
@@ -609,8 +656,9 @@ class SchedulePanel(wx.Panel):
             while checknode:
                 if checknode in pastenodes:
                     msg = _("Illegal operation: Destination inside source!")
-                    msgdlg = wx.MessageDialog(self, msg, _("Information"),
-                                              wx.OK | wx.ICON_INFORMATION)
+                    msgdlg = wx.MessageDialog(
+                        self, msg, _("Information"), wx.OK | wx.ICON_INFORMATION
+                    )
                     msgdlg.ShowModal()
                     return
                 checknode = checknode.parent
@@ -622,28 +670,28 @@ class SchedulePanel(wx.Panel):
                     if pastenode.pos < ppos:
                         ppos -= 1  # correct pos at cutting, if parents equal
                 pastenode.parent.delete_child(pastenode)
-            parentnode.add_child(pastenode, ppos+i)
+            parentnode.add_child(pastenode, ppos + i)
 
         # Clear copy buffer after cutting
         if not do_copy:
-            self.ResetCopyBuffer()
+            self.reset_copy_buffer()
 
         # Update
         conf.p.meetings.update_core_buffers()
-        self.parent.UpdateMainView()
-        self.scheduletree.Select2Data(pastenodes)
-        self.parent.SetModify(True)
+        self.parent.update_main_view()
+        self.scheduletree.select_to_data(pastenodes)
+        self.parent.set_modify(True)
 
-    def SendEmailNotification(self, event):
-        nodes = self.scheduletree.GetSelectedLevelsData()
+    def send_email_notification(self, evt):
+        nodes = self.scheduletree.get_selected_levels_data()
         server = mailing.EmailNotification(self.parent)
         if server.arrange_and_send(nodes, True):
-            self.scheduletree.RefreshTreeSelection()
-            self.parent.SetModify(True)
+            self.scheduletree.refresh_tree_selection()
+            self.parent.set_modify(True)
 
-    def ShowNamesInStudentManager(self, event):
+    def show_names_in_student_manager(self, evt):
         names = []
-        for node in self.scheduletree.GetSelectedLevelsData():
+        for node in self.scheduletree.get_selected_levels_data():
             if node.has_name():
                 names.append(node.get_name_str())
 
@@ -652,13 +700,13 @@ class SchedulePanel(wx.Panel):
             dlg.ShowModal()
 
             if dlg.is_modify:
-                self.parent.UpdateMainView(tree_only_refresh=True)
-                self.parent.SetModify()
+                self.parent.update_main_view(tree_only_refresh=True)
+                self.parent.set_modify()
             dlg.Destroy()
 
-    def ShowAssInStudentManager(self, event):
+    def show_ass_in_student_manager(self, evt):
         names = []
-        for node in self.scheduletree.GetSelectedLevelsData():
+        for node in self.scheduletree.get_selected_levels_data():
             if node.assistants:
                 names.extend(node.get_assistants_str_list())
 
@@ -667,26 +715,26 @@ class SchedulePanel(wx.Panel):
             dlg.ShowModal()
 
             if dlg.is_modify:
-                self.parent.UpdateMainView(tree_only_refresh=True)
-                self.parent.SetModify()
+                self.parent.update_main_view(tree_only_refresh=True)
+                self.parent.set_modify()
             dlg.Destroy()
 
-    #==========#
+    # ========== #
 
-    def ChoosePrintTemplate(self, event):
-        nodes = self.scheduletree.GetSelectedLevelsData()
+    def choose_print_template(self, evt):
+        nodes = self.scheduletree.get_selected_levels_data()
         title = _("Print")
         prtmp = printing.PrintTemplate(self, title, nodes)
         prtmp.print_it()
 
-    def PrintRange(self, event):
-        nodes = self.scheduletree.GetSelectedLevelsData()
+    def print_range(self, evt):
+        nodes = self.scheduletree.get_selected_levels_data()
         title = _("Print range")
         prtmp = printing.PrintTemplate(self, title, nodes)
         prtmp.print_it(whole_weeks=True)
 
-    def SaveAsXMLFile(self, event):
-        nodes = self.scheduletree.GetSelectedLevelsData()
+    def save_as_xml_file(self, evt):
+        nodes = self.scheduletree.get_selected_levels_data()
         title = _("Save as XML file")
         prtmp = printing.PrintTemplate(self, title, nodes)
         prtmp.print_it(xml_output=True)

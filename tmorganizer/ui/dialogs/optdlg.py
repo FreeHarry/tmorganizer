@@ -1,7 +1,7 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 Shows an options dialog.
@@ -10,18 +10,18 @@ Shows an options dialog.
 import os
 
 import wx
-import wx.lib.intctrl as intctrl
+from wx.lib import intctrl as intctrl
 
-import ablib.ui.scrollmsgdialog
 import ablib.ui.pwddialog
+import ablib.ui.scrollmsgdialog
 
 from tmorganizer import conf, i18n, mailing
-from tmorganizer.utils import admin, ubase
 from tmorganizer.ui.dialogs import mailformatdlg
+from tmorganizer.utils import admin, ubase
 
 _lastpage = [0]
 
-#=============================================================================#
+# ============================================================================ #
 
 
 class OptionDlg(wx.Dialog):
@@ -53,46 +53,46 @@ class OptionDlg(wx.Dialog):
         self.nb.AddPage(self.win6, _("Backup"))
 
         self.b1 = wx.Button(self, wx.ID_OK, _("Ok"))
-        self.Bind(wx.EVT_BUTTON, self.OnOk, self.b1)
+        self.Bind(wx.EVT_BUTTON, self.commit, self.b1)
         self.b2 = wx.Button(self, wx.ID_CANCEL, _("Cancel"))
-        self.Bind(wx.EVT_BUTTON, self.OnClose, self.b2)
+        self.Bind(wx.EVT_BUTTON, self.close_window, self.b2)
 
-        self.Bind(wx.EVT_CLOSE, self.OnClose)
+        self.Bind(wx.EVT_CLOSE, self.close_window)
 
-        # Sizer
-        self.Box2000 = wx.BoxSizer(wx.HORIZONTAL)
-        self.Box2000.Add(self.b1, 0, wx.EXPAND | wx.ALL, 5)
-        self.Box2000.Add(self.b2, 0, wx.EXPAND | wx.ALL, 5)
+        # Sizing
+        sizer = wx.BoxSizer(wx.HORIZONTAL)
+        sizer.Add(self.b1, 0, wx.EXPAND | wx.ALL, 5)
+        sizer.Add(self.b2, 0, wx.EXPAND | wx.ALL, 5)
 
-        self.BoxAll = wx.BoxSizer(wx.VERTICAL)
-        self.BoxAll.Add(self.nb, 0, wx.EXPAND | wx.ALL, 2)
-        self.BoxAll.Add(self.Box2000, 0, wx.ALIGN_RIGHT | wx.ALL, 2)
+        sizer2 = wx.BoxSizer(wx.VERTICAL)
+        sizer2.Add(self.nb, 0, wx.EXPAND | wx.ALL, 2)
+        sizer2.Add(sizer, 0, wx.ALIGN_RIGHT | wx.ALL, 2)
 
         self.nb.SetSelection(_lastpage[0])
         self.SetAutoLayout(True)
-        self.SetSizer(self.BoxAll)
+        self.SetSizerAndFit(sizer2)
         self.Layout()
 
-        self.Fit()
         self.CenterOnParent()
 
-    def OnOk(self, event):
-        self.win1.ResetVars()
-        self.win2.ResetVars()
-        self.win3.ResetVars()
-        self.win4.ResetVars()
-        self.win5.ResetVars()
-        self.win6.ResetVars()
-        self.OnClose(event)
+    def commit(self, evt):
+        self.win1.reset_vars()
+        self.win2.reset_vars()
+        self.win3.reset_vars()
+        self.win4.reset_vars()
+        self.win5.reset_vars()
+        self.win6.reset_vars()
+        self.close_window(evt)
 
-    def OnClose(self, event):
+    def close_window(self, evt):
         _lastpage[0] = self.nb.GetSelection()
         if self.parent:
-            self.EndModal(event.GetId())
+            self.EndModal(evt.GetId())
         else:
             self.Destroy()
 
-#=============================================================================#
+
+# ============================================================================ #
 
 
 class General(wx.Panel):
@@ -102,93 +102,108 @@ class General(wx.Panel):
         # Widgets
         stbox1 = wx.StaticBox(self)
 
-        self.cb1 = wx.CheckBox(self, -1,
-                               _("Check automatically for updates"))
+        self.cb1 = wx.CheckBox(self, -1, _("Check automatically for updates"))
         self.cb1.SetValue(conf.opt["general/autoUpdCheck"])
 
-        self.cb2 = wx.CheckBox(self, -1,
-                               _("Open last project at application start"))
+        self.cb2 = wx.CheckBox(
+            self, -1, _("Open last project at application start")
+        )
         self.cb2.SetValue(conf.opt["general/openLastFile"])
 
-        self.cb3 = wx.CheckBox(self, -1,
-                               _("Go to current week at opening a project"))
+        self.cb3 = wx.CheckBox(
+            self, -1, _("Go to current week at opening a project")
+        )
         self.cb3.SetValue(conf.opt["general/go2curWeekAtOpen"])
 
-        self.cb4 = wx.CheckBox(self, -1,
-                               _("Enable advanced scrolling"))
+        self.cb4 = wx.CheckBox(self, -1, _("Enable advanced scrolling"))
         self.cb4.SetValue(conf.opt["general/advScroll"])
 
-        stbox2 = wx.StaticBox(self, -1,
-                              _("Check write permissions in cloud folders"))
+        stbox2 = wx.StaticBox(
+            self, -1, _("Check write permissions in cloud folders")
+        )
 
         self.cb10 = wx.CheckBox(self, -1, "")
         self.cb10.SetValue(conf.opt["general/cloudCheck"])
-        self.Bind(wx.EVT_CHECKBOX, self.OnCheckBox10, self.cb10)
+        self.Bind(wx.EVT_CHECKBOX, self.check_box10, self.cb10)
         self.st0 = wx.StaticText(self, -1, _("Filter:"))
-        self.tc1 = wx.TextCtrl(self, -1, conf.opt["general/cloudDirs"],
-                               style=wx.TE_RICH2)
-        self.OnCheckBox10()  # initialize!
+        self.tc1 = wx.TextCtrl(
+            self, -1, conf.opt["general/cloudDirs"], style=wx.TE_RICH2
+        )
+        self.check_box10()  # initialize!
 
         stbox3 = wx.StaticBox(self, -1, _("Localization/Language"))
 
         self.st1 = wx.StaticText(self, -1, _("User interface:"))
-        self.cbox1 = wx.ComboBox(self, -1, "", size=(-1, -1),
-                                 choices=i18n.get_installed_lang_names(),
-                                 style=wx.CB_READONLY | wx.CB_SORT)
-        self.cbox1.SetStringSelection(i18n.get_lang_name(conf.transl.language))
+        self.cmb1 = wx.ComboBox(
+            self,
+            -1,
+            "",
+            size=(-1, -1),
+            choices=i18n.get_installed_lang_names(),
+            style=wx.CB_READONLY | wx.CB_SORT,
+        )
+        self.cmb1.SetStringSelection(i18n.get_lang_name(conf.transl.language))
 
         self.st2 = wx.StaticText(self, -1, _("Print templates:"))
-        self.cbox2 = wx.ComboBox(self, -1, "", size=(-1, -1),
-                                 choices=i18n.get_install_printlang_names(),
-                                 style=wx.CB_READONLY | wx.CB_SORT)
-        self.cbox2.SetStringSelection(
-            i18n.get_lang_name(conf.opt["print/language"]))
+        self.cmb2 = wx.ComboBox(
+            self,
+            -1,
+            "",
+            size=(-1, -1),
+            choices=i18n.get_install_printlang_names(),
+            style=wx.CB_READONLY | wx.CB_SORT,
+        )
+        self.cmb2.SetStringSelection(
+            i18n.get_lang_name(conf.opt["print/language"])
+        )
 
-        # Sizer
-        self.Box5 = wx.BoxSizer(wx.HORIZONTAL)
-        self.Box5.Add(self.cb10, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 0)
-        self.Box5.Add(wx.StaticLine(self, style=wx.LI_VERTICAL), 0,
-                      wx.EXPAND | wx.ALL, 5)
-        self.Box5.Add(self.st0, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 5)
-        self.Box5.Add(self.tc1, 1, wx.EXPAND | wx.ALL, 0)
+        # Sizing
+        sizer = wx.BoxSizer(wx.HORIZONTAL)
+        sizer.Add(self.cb10, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 0)
+        sizer.Add(
+            wx.StaticLine(self, style=wx.LI_VERTICAL), 0, wx.EXPAND | wx.ALL, 5
+        )
+        sizer.Add(self.st0, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 5)
+        sizer.Add(self.tc1, 1, wx.EXPAND | wx.ALL, 0)
 
-        self.Box10 = wx.StaticBoxSizer(stbox2, wx.VERTICAL)
-        self.Box10.Add(self.Box5, 0, wx.EXPAND | wx.BOTTOM, 5)
+        sizer2 = wx.StaticBoxSizer(stbox2, wx.VERTICAL)
+        sizer2.Add(sizer, 0, wx.EXPAND | wx.BOTTOM, 5)
 
-        self.Box20 = wx.GridBagSizer(2, 2)
-        self.Box20.Add(self.st1, (0, 0),
-                       flag=wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, border=3)
-        self.Box20.Add(self.cbox1, (0, 1), flag=wx.EXPAND)
-        self.Box20.Add(self.st2, (1, 0),
-                       flag=wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, border=3)
-        self.Box20.Add(self.cbox2, (1, 1), flag=wx.EXPAND)
+        sizer3 = wx.GridBagSizer(2, 2)
+        sizer3.Add(
+            self.st1, (0, 0), flag=wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, border=3
+        )
+        sizer3.Add(self.cmb1, (0, 1), flag=wx.EXPAND)
+        sizer3.Add(
+            self.st2, (1, 0), flag=wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, border=3
+        )
+        sizer3.Add(self.cmb2, (1, 1), flag=wx.EXPAND)
 
-        self.Box20.AddGrowableCol(1, 0)
+        sizer3.AddGrowableCol(1, 0)
 
-        self.Box30 = wx.StaticBoxSizer(stbox3, wx.HORIZONTAL)
-        self.Box30.Add(self.Box20, 1, wx.EXPAND | wx.BOTTOM, 5)
+        sizer4 = wx.StaticBoxSizer(stbox3, wx.HORIZONTAL)
+        sizer4.Add(sizer3, 1, wx.EXPAND | wx.BOTTOM, 5)
 
-        self.Box50 = wx.BoxSizer(wx.VERTICAL)
-        self.Box50.Add(self.cb1, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
-        self.Box50.Add(self.cb2, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
-        self.Box50.Add(self.cb3, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
-        self.Box50.Add(self.cb4, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
-        self.Box50.Add(wx.Size(-1, -1), 1, wx.EXPAND | wx.ALL, 2)
-        self.Box50.Add(self.Box10, 0, wx.EXPAND | wx.ALL, 2)
-        self.Box50.Add(wx.StaticLine(stbox1), 0,
-                       wx.EXPAND | wx.TOP | wx.BOTTOM, 10)
-        self.Box50.Add(self.Box30, 0, wx.EXPAND | wx.ALL, 2)
+        sizer5 = wx.BoxSizer(wx.VERTICAL)
+        sizer5.Add(self.cb1, 0, wx.ALL, 2)
+        sizer5.Add(self.cb2, 0, wx.ALL, 2)
+        sizer5.Add(self.cb3, 0, wx.ALL, 2)
+        sizer5.Add(self.cb4, 0, wx.ALL, 2)
+        sizer5.Add(wx.Size(-1, -1), 1, wx.EXPAND | wx.ALL, 2)
+        sizer5.Add(sizer2, 0, wx.EXPAND | wx.ALL, 2)
+        sizer5.Add(wx.StaticLine(stbox1), 0, wx.EXPAND | wx.TOP | wx.BOTTOM, 10)
+        sizer5.Add(sizer4, 0, wx.EXPAND | wx.ALL, 2)
 
-        self.BoxAll = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
-        self.BoxAll.Add(self.Box50, 1, wx.EXPAND | wx.ALL, 5)
+        sizer6 = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
+        sizer6.Add(sizer5, 1, wx.EXPAND | wx.ALL, 5)
 
-        self.SetSizer(self.BoxAll)
+        self.SetSizer(sizer6)
 
-    def OnCheckBox10(self, event=None):
+    def check_box10(self, evt=None):
         state = self.cb10.GetValue()
         self.tc1.Enable(state)
         self.st0.Enable(state)
-        if event and state:
+        if evt and state:
             msg = _(
                 "This function will minimize file modification conflicts if working in\n"
                 "cloud-synchronized folders. It prevents multiple users from editing\n"
@@ -196,26 +211,28 @@ class General(wx.Panel):
                 "Ensure the following conditions in order to work properly with it:\n"
                 "- Internet connection is available.\n"
                 "- Cloud synchronization is active.\n"
-                "- The folder is registered in this input box.")
-            msgdlg = wx.MessageDialog(self, msg, _("Information"),
-                                      wx.OK | wx.ICON_INFORMATION)
+                "- The folder is registered in this input box."
+            )
+            msgdlg = wx.MessageDialog(
+                self, msg, _("Information"), wx.OK | wx.ICON_INFORMATION
+            )
             msgdlg.ShowModal()
             msgdlg.Destroy()
 
-        event and event.Skip()
+        evt and evt.Skip()
 
-    def ResetLanguage(self):
+    def reset_language(self):
         # Set gui language
-        lang = i18n.LANGS[self.cbox1.GetSelection()]
+        lang = i18n.LANGS[self.cmb1.GetSelection()]
         if conf.transl.language != lang:
             conf.transl.set_language(lang, write_to_file=True)
 
         # Set print language
-        printlang = i18n.LANGS_PRINTING[self.cbox2.GetSelection()]
+        printlang = i18n.LANGS_PRINTING[self.cmb2.GetSelection()]
         conf.opt["print/language"] = printlang
 
-    def ResetVars(self):
-        self.ResetLanguage()
+    def reset_vars(self):
+        self.reset_language()
         conf.opt["general/autoUpdCheck"] = self.cb1.GetValue()
         conf.opt["general/openLastFile"] = self.cb2.GetValue()
         conf.opt["general/go2curWeekAtOpen"] = self.cb3.GetValue()
@@ -231,81 +248,81 @@ class Display(wx.Panel):
         # Widgets
         stbox1 = wx.StaticBox(self)
 
-        self.cb1 = wx.CheckBox(self, -1,
-                               _("Hide the title of meeting nodes"))
+        self.cb1 = wx.CheckBox(self, -1, _("Hide the title of meeting nodes"))
         self.cb1.SetValue(conf.opt["display/hideMtgTitle"])
 
         self.cb2 = wx.CheckBox(
-            self, -1,
-            _("Show the exact time of assignments in the title of all nodes"))
+            self,
+            -1,
+            _("Show the exact time of assignments in the title of all nodes"),
+        )
         self.cb2.SetValue(conf.opt["display/show_exact_time"])
 
         self.cb3 = wx.CheckBox(
-            self, -1,
-            _("Show details at student or assignment drag and drop"))
+            self, -1, _("Show details at student or assignment drag and drop")
+        )
         self.cb3.SetValue(conf.opt["display/detailsAtDnd"])
 
-        self.cb10 = wx.CheckBox(self, -1,
-                               _("Fold blocked meetings"))
+        self.cb10 = wx.CheckBox(self, -1, _("Fold blocked meetings"))
         self.cb10.SetValue(conf.opt["display/foldBlckMtg"])
 
-        self.cb11 = wx.CheckBox(self, -1,
-                               _("Fold expired meetings, after"))
+        self.cb11 = wx.CheckBox(self, -1, _("Fold expired meetings, after"))
         self.cb11.SetValue(conf.opt["display/foldExpiredMtg"][0])
-        self.Bind(wx.EVT_CHECKBOX, self.OnCheckBox5, self.cb11)
+        self.Bind(wx.EVT_CHECKBOX, self.check_box5, self.cb11)
 
         self.sc1 = wx.SpinCtrl(
-            self, -1, str(conf.opt["display/foldExpiredMtg"][1]))
+            self, -1, str(conf.opt["display/foldExpiredMtg"][1])
+        )
         self.sc1.SetRange(0, 999)
-        self.sc1.SetMinSize(self.sc1.GetSizeFromTextSize(
-                            self.sc1.GetTextExtent('0' * 3)))
+        self.sc1.SetMinSize(
+            self.sc1.GetSizeFromTextSize(self.sc1.GetTextExtent("0" * 3))
+        )
         self.sc1.Enable(conf.opt["display/foldExpiredMtg"][0])
         self.st1 = wx.StaticText(self, -1, _("days"))
 
         self.st2 = wx.StaticText(self, -1, _("Scope extension:"))
         self.sc2 = wx.SpinCtrl(self, -1, str(conf.opt["display/scopeExtn"]))
         self.sc2.SetRange(0, 99999)
-        self.sc2.SetMinSize(self.sc2.GetSizeFromTextSize(
-                            self.sc2.GetTextExtent('0' * 5)))
+        self.sc2.SetMinSize(
+            self.sc2.GetSizeFromTextSize(self.sc2.GetTextExtent("0" * 5))
+        )
         self.st3 = wx.StaticText(
-            self, -1,
-            _("days, before and after the activated year"))
+            self, -1, _("days, before and after the activated year")
+        )
 
-        # Sizer
-        self.Box10 = wx.BoxSizer(wx.HORIZONTAL)
-        self.Box10.Add(self.cb11, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 0)
-        self.Box10.Add(self.sc1, 0, wx.EXPAND | wx.RIGHT, 3)
-        self.Box10.Add(self.st1, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 0)
+        # Sizing
+        sizer = wx.BoxSizer(wx.HORIZONTAL)
+        sizer.Add(self.cb11, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 0)
+        sizer.Add(self.sc1, 0, wx.EXPAND | wx.RIGHT, 3)
+        sizer.Add(self.st1, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 0)
 
-        self.Box20 = wx.BoxSizer(wx.HORIZONTAL)
-        self.Box20.Add(self.st2, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 3)
-        self.Box20.Add(self.sc2, 0, wx.EXPAND | wx.RIGHT, 3)
-        self.Box20.Add(self.st3, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 0)
+        sizer2 = wx.BoxSizer(wx.HORIZONTAL)
+        sizer2.Add(self.st2, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 3)
+        sizer2.Add(self.sc2, 0, wx.EXPAND | wx.RIGHT, 3)
+        sizer2.Add(self.st3, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 0)
 
-        self.Box50 = wx.BoxSizer(wx.VERTICAL)
-        self.Box50.Add(self.cb1, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
-        self.Box50.Add(self.cb2, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
-        self.Box50.Add(self.cb3, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
-        self.Box50.Add(wx.StaticLine(stbox1), 0,
-                       wx.EXPAND | wx.TOP | wx.BOTTOM, 5)
-        self.Box50.Add(self.cb10, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
-        self.Box50.Add(self.Box10, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
-        self.Box50.Add(wx.Size(-1, -1), 1, wx.EXPAND | wx.ALL, 2)
-        self.Box50.Add(wx.StaticLine(stbox1), 0,
-                       wx.EXPAND | wx.TOP | wx.BOTTOM, 5)
-        self.Box50.Add(self.Box20, 0, wx.EXPAND | wx.ALL, 2)
+        sizer3 = wx.BoxSizer(wx.VERTICAL)
+        sizer3.Add(self.cb1, 0, wx.ALL, 2)
+        sizer3.Add(self.cb2, 0, wx.ALL, 2)
+        sizer3.Add(self.cb3, 0, wx.ALL, 2)
+        sizer3.Add(wx.StaticLine(stbox1), 0, wx.EXPAND | wx.TOP | wx.BOTTOM, 5)
+        sizer3.Add(self.cb10, 0, wx.ALL, 2)
+        sizer3.Add(sizer, 0, wx.ALL, 2)
+        sizer3.Add(wx.Size(-1, -1), 1, wx.EXPAND | wx.ALL, 2)
+        sizer3.Add(wx.StaticLine(stbox1), 0, wx.EXPAND | wx.TOP | wx.BOTTOM, 5)
+        sizer3.Add(sizer2, 0, wx.EXPAND | wx.ALL, 2)
 
-        self.BoxAll = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
-        self.BoxAll.Add(self.Box50, 1, wx.EXPAND | wx.ALL, 5)
+        sizer4 = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
+        sizer4.Add(sizer3, 1, wx.EXPAND | wx.ALL, 5)
 
-        self.SetSizer(self.BoxAll)
+        self.SetSizer(sizer4)
 
-    def OnCheckBox5(self, event):
+    def check_box5(self, evt):
         state = self.cb11.GetValue()
         self.sc1.Enable(state)
-        event.Skip()
+        evt.Skip()
 
-    def ResetVars(self):
+    def reset_vars(self):
         conf.opt["display/hideMtgTitle"] = self.cb1.GetValue()
         conf.opt["display/show_exact_time"] = self.cb2.GetValue()
         conf.opt["display/detailsAtDnd"] = self.cb3.GetValue()
@@ -323,63 +340,69 @@ class Printing(wx.Panel):
         stbox1 = wx.StaticBox(self)
 
         self.st0 = wx.StaticText(self, -1, _("User templates:"))
-        self.tc1 = wx.TextCtrl(self, -1, conf.opt["print/userTempDir"],
-                               style=wx.TE_RICH2)
+        self.tc1 = wx.TextCtrl(
+            self, -1, conf.opt["print/userTempDir"], style=wx.TE_RICH2
+        )
 
         self.st1 = wx.StaticText(self, -1, _("Converter:"))
-        self.tc2 = wx.TextCtrl(self, -1, conf.opt["print/convCmd"],
-                               style=wx.TE_RICH2)
+        self.tc2 = wx.TextCtrl(
+            self, -1, conf.opt["print/convCmd"], style=wx.TE_RICH2
+        )
 
-        self.cb1 = wx.CheckBox(self, -1,
-                               _("Ignore foreground and background colors"))
+        self.cb1 = wx.CheckBox(
+            self, -1, _("Ignore foreground and background colors")
+        )
         self.cb1.SetValue(conf.opt["print/ignColors"])
 
-        self.cb2 = wx.CheckBox(self, -1,
-                               _("Open 'Save as' dialog before printing"))
+        self.cb2 = wx.CheckBox(
+            self, -1, _("Open 'Save as' dialog before printing")
+        )
         self.cb2.SetValue(conf.opt["print/openSaveDlg"])
 
         self.cb3 = wx.CheckBox(self, -1, _("Show status while printing"))
         self.cb3.SetValue(conf.opt["print/showStatus"])
-        self.Bind(wx.EVT_CHECKBOX, self.OnCheckBox3, self.cb3)
+        self.Bind(wx.EVT_CHECKBOX, self.check_box3, self.cb3)
 
         self.cb4 = wx.CheckBox(
-            self, -1,  _("Close automatically, if the window loose the focus"))
+            self,
+            -1,
+            _("Close status automatically if the window loose the focus"),
+        )
         self.cb4.SetValue(conf.opt["print/autoCloseStatus"])
         self.cb4.Enable(conf.opt["print/showStatus"])
 
-        # Sizer
-        self.Box20 = wx.GridBagSizer(2, 2)
-        self.Box20.Add(self.st0, (0, 0),
-                       flag=wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, border=2)
-        self.Box20.Add(self.tc1, (0, 1), flag=wx.EXPAND)
-        self.Box20.Add(self.st1, (1, 0),
-                       flag=wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, border=2)
-        self.Box20.Add(self.tc2, (1, 1), flag=wx.EXPAND)
+        # Sizing
+        sizer = wx.GridBagSizer(2, 2)
+        sizer.Add(
+            self.st0, (0, 0), flag=wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, border=2
+        )
+        sizer.Add(self.tc1, (0, 1), flag=wx.EXPAND)
+        sizer.Add(
+            self.st1, (1, 0), flag=wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, border=2
+        )
+        sizer.Add(self.tc2, (1, 1), flag=wx.EXPAND)
 
-        self.Box20.AddGrowableCol(1, 0)
+        sizer.AddGrowableCol(1, 0)
 
-        self.Box50 = wx.BoxSizer(wx.VERTICAL)
-        self.Box50.Add(self.Box20, 0, wx.EXPAND | wx.ALL, 2)
-        self.Box50.Add(wx.StaticLine(stbox1), 0,
-                       wx.EXPAND | wx.TOP | wx.BOTTOM, 10)
-        self.Box50.Add(self.cb1, 0, wx.EXPAND | wx.ALL, 2)
-        self.Box50.Add(self.cb2, 0, wx.EXPAND | wx.ALL, 2)
-        self.Box50.Add(self.cb3, 0, wx.EXPAND | wx.ALL, 2)
-        b = wx.BoxSizer(wx.VERTICAL)
-        b.Add(self.cb4, 0, wx.EXPAND | wx.LEFT, 18)
-        self.Box50.Add(b, 0, wx.EXPAND | wx.ALL, 2)
+        sizer2 = wx.BoxSizer(wx.VERTICAL)
+        sizer2.Add(sizer, 0, wx.EXPAND | wx.ALL, 2)
+        sizer2.Add(wx.StaticLine(stbox1), 0, wx.EXPAND | wx.TOP | wx.BOTTOM, 10)
+        sizer2.Add(self.cb1, 0, wx.EXPAND | wx.ALL, 2)
+        sizer2.Add(self.cb2, 0, wx.EXPAND | wx.ALL, 2)
+        sizer2.Add(self.cb3, 0, wx.EXPAND | wx.ALL, 2)
+        sizer2.Add(self.cb4, 0, wx.EXPAND | wx.ALL, 2)
 
-        self.BoxAll = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
-        self.BoxAll.Add(self.Box50, 1, wx.EXPAND | wx.ALL, 5)
+        sizer3 = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
+        sizer3.Add(sizer2, 1, wx.EXPAND | wx.ALL, 5)
 
-        self.SetSizer(self.BoxAll)
+        self.SetSizer(sizer3)
 
-    def OnCheckBox3(self, event):
+    def check_box3(self, evt):
         state = self.cb3.GetValue()
         self.cb4.Enable(state)
-        event.Skip()
+        evt.Skip()
 
-    def ResetVars(self):
+    def reset_vars(self):
         conf.opt["print/userTempDir"] = self.tc1.GetValue()
         conf.opt["print/convCmd"] = self.tc2.GetValue()
         conf.opt["print/ignColors"] = self.cb1.GetValue()
@@ -395,96 +418,97 @@ class Warnings(wx.Panel):
         # Widgets
         stbox1 = wx.StaticBox(self)
 
-        self.st0 = wx.StaticText(self, -1,
-                                 _("Warnings when allocating:"))
+        self.st0 = wx.StaticText(self, -1, _("Warnings when allocating:"))
 
         self.cb1 = wx.CheckBox(
-            self, -1, _("Name exist as student within the warning period"))
+            self, -1, _("Name exist as student within the warning period")
+        )
         self.cb1.SetValue(conf.opt["warning/stdntInPeriod"])
 
         self.cb2 = wx.CheckBox(
-            self, -1, _(r"Name exist as assistant within the warning period"))
+            self, -1, _(r"Name exist as assistant within the warning period")
+        )
         self.cb2.SetValue(conf.opt["warning/assistInPeriod"])
 
-        self.cb3 = wx.CheckBox(self, -1,
-                               _("Family name exist as student at same day"))
+        self.cb3 = wx.CheckBox(
+            self, -1, _("Family name exist as student at same day")
+        )
         self.cb3.SetValue(conf.opt["warning/familyNameToStdnt"])
 
-        self.cb4 = wx.CheckBox(self, -1,
-                               _("Family name exist as assistant at same day"))
+        self.cb4 = wx.CheckBox(
+            self, -1, _("Family name exist as assistant at same day")
+        )
         self.cb4.SetValue(conf.opt["warning/familyNameToAssist"])
 
-        self.cb5 = wx.CheckBox(self, -1,
-                               _(r"Allocation note for student"))
+        self.cb5 = wx.CheckBox(self, -1, _(r"Allocation note for student"))
         self.cb5.SetValue(conf.opt["warning/stdntAllocMsg"])
 
-        self.cb6 = wx.CheckBox(self, -1,
-                               _(r"Allocation note for assistant"))
+        self.cb6 = wx.CheckBox(self, -1, _(r"Allocation note for assistant"))
         self.cb6.SetValue(conf.opt["warning/assistAllocMsg"])
 
-        self.cb10 = wx.CheckBox(
-            self, -1, _(r"When swapping assignments"))
+        self.cb10 = wx.CheckBox(self, -1, _(r"When swapping assignments"))
         self.cb10.SetValue(conf.opt["warning/atSwapping"])
 
-        self.cb11 = wx.CheckBox(
-            self, -1, _(r"For already allocated names"))
+        self.cb11 = wx.CheckBox(self, -1, _(r"For already allocated names"))
         self.cb11.SetValue(conf.opt["warning/forAssigned"])
 
-        self.cb12 = wx.CheckBox(
-            self, -1, _(r"In the Assignment-Edit-Dialog"))
+        self.cb12 = wx.CheckBox(self, -1, _(r"In the Assignment-Edit-Dialog"))
         self.cb12.SetValue(conf.opt["warning/atNodeDlg"])
 
         self.cb20 = wx.CheckBox(
-            self, -1, _(r"Ignore allocation notes at new-allocating"))
+            self, -1, _(r"Ignore allocation notes at new-allocating")
+        )
         self.cb20.SetValue(conf.opt["warning/ignAllocMsgForNew"])
 
         self.st1 = wx.StaticText(self, -1, _("Warning period:"))
         self.sc1 = wx.SpinCtrl(self, -1, str(conf.opt["warning/period"]))
         self.sc1.SetRange(0, 1000)
-        self.sc1.SetMinSize(self.sc1.GetSizeFromTextSize(
-                            self.sc1.GetTextExtent('0' * 4)))
-        self.st2 = wx.StaticText(self, -1,
-                                 _("days, before and after allocation"))
+        self.sc1.SetMinSize(
+            self.sc1.GetSizeFromTextSize(self.sc1.GetTextExtent("0" * 4))
+        )
+        self.st2 = wx.StaticText(
+            self, -1, _("days, before and after allocation")
+        )
 
-        # Sizer
-        self.Box5 = wx.BoxSizer(wx.VERTICAL)
-        self.Box5.Add(self.st0, 0, wx.LEFT | wx.LEFT | wx.TOP, 2)
-        self.Box5.Add(wx.StaticLine(
-            stbox1, size=(self.st0.GetSize().width, -1)), 0,
-            wx.LEFT | wx.TOP | wx.BOTTOM, 2)
+        # Sizing
+        sizer = wx.BoxSizer(wx.VERTICAL)
+        sizer.Add(self.st0, 0, wx.LEFT | wx.LEFT | wx.TOP, 2)
+        sizer.Add(
+            wx.StaticLine(stbox1, size=(self.st0.GetSize().width, -1)),
+            0,
+            wx.LEFT | wx.TOP | wx.BOTTOM,
+            2,
+        )
 
-        self.Box10 = wx.BoxSizer(wx.HORIZONTAL)
-        self.Box10.Add(self.st1, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 0)
-        self.Box10.Add(self.sc1, 0, wx.EXPAND | wx.LEFT, 5)
-        self.Box10.Add(self.st2, 0, wx.ALIGN_CENTER_VERTICAL | wx.LEFT, 5)
+        sizer2 = wx.BoxSizer(wx.HORIZONTAL)
+        sizer2.Add(self.st1, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 0)
+        sizer2.Add(self.sc1, 0, wx.EXPAND | wx.LEFT, 5)
+        sizer2.Add(self.st2, 0, wx.ALIGN_CENTER_VERTICAL | wx.LEFT, 5)
 
-        self.Box50 = wx.BoxSizer(wx.VERTICAL)
-        self.Box50.Add(self.Box5, 0, wx.EXPAND | wx.BOTTOM, 5)
-        self.Box50.Add(self.cb1, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
-        self.Box50.Add(self.cb2, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
-        self.Box50.Add(self.cb3, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
-        self.Box50.Add(self.cb4, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
-        self.Box50.Add(self.cb5, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
-        self.Box50.Add(self.cb6, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
-        self.Box50.Add(wx.StaticLine(stbox1), 0,
-                       wx.EXPAND | wx.TOP | wx.BOTTOM, 5)
-        self.Box50.Add(self.cb10, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
-        self.Box50.Add(self.cb11, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
-        self.Box50.Add(self.cb12, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
-        self.Box50.Add(wx.StaticLine(stbox1), 0,
-                       wx.EXPAND | wx.TOP | wx.BOTTOM, 5)
-        self.Box50.Add(self.cb20, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
-        self.Box50.Add(wx.Size(-1, -1), 1, wx.EXPAND | wx.ALL, 2)
-        self.Box50.Add(wx.StaticLine(stbox1), 0,
-                       wx.EXPAND | wx.TOP | wx.BOTTOM, 5)
-        self.Box50.Add(self.Box10, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
+        sizer3 = wx.BoxSizer(wx.VERTICAL)
+        sizer3.Add(sizer, 0, wx.EXPAND | wx.BOTTOM, 5)
+        sizer3.Add(self.cb1, 0, wx.ALL, 2)
+        sizer3.Add(self.cb2, 0, wx.ALL, 2)
+        sizer3.Add(self.cb3, 0, wx.ALL, 2)
+        sizer3.Add(self.cb4, 0, wx.ALL, 2)
+        sizer3.Add(self.cb5, 0, wx.ALL, 2)
+        sizer3.Add(self.cb6, 0, wx.ALL, 2)
+        sizer3.Add(wx.StaticLine(stbox1), 0, wx.EXPAND | wx.TOP | wx.BOTTOM, 5)
+        sizer3.Add(self.cb10, 0, wx.ALL, 2)
+        sizer3.Add(self.cb11, 0, wx.ALL, 2)
+        sizer3.Add(self.cb12, 0, wx.ALL, 2)
+        sizer3.Add(wx.StaticLine(stbox1), 0, wx.EXPAND | wx.TOP | wx.BOTTOM, 5)
+        sizer3.Add(self.cb20, 0, wx.ALL, 2)
+        sizer3.Add(wx.Size(-1, -1), 1, wx.EXPAND | wx.ALL, 2)
+        sizer3.Add(wx.StaticLine(stbox1), 0, wx.EXPAND | wx.TOP | wx.BOTTOM, 5)
+        sizer3.Add(sizer2, 0, wx.ALL, 2)
 
-        self.BoxAll = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
-        self.BoxAll.Add(self.Box50, 1, wx.EXPAND | wx.ALL, 5)
+        sizer4 = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
+        sizer4.Add(sizer3, 1, wx.EXPAND | wx.ALL, 5)
 
-        self.SetSizer(self.BoxAll)
+        self.SetSizer(sizer4)
 
-    def ResetVars(self):
+    def reset_vars(self):
         conf.opt["warning/stdntInPeriod"] = self.cb1.GetValue()
         conf.opt["warning/assistInPeriod"] = self.cb2.GetValue()
         conf.opt["warning/familyNameToStdnt"] = self.cb3.GetValue()
@@ -508,120 +532,149 @@ class Email(wx.Panel):
         stbox2 = wx.StaticBox(self, -1, _("My e-mail account"))
 
         self.st1 = wx.StaticText(self, -1, _("Your name:"))
-        self.tc1 = wx.TextCtrl(self, -1, conf.opt["email/userName"],
-                               size=(300, -1), style=wx.TE_RICH2)
+        self.tc1 = wx.TextCtrl(
+            self,
+            -1,
+            conf.opt["email/userName"],
+            size=(300, -1),
+            style=wx.TE_RICH2,
+        )
 
         self.st2 = wx.StaticText(self, -1, _("E-Mail address:"))
-        self.tc2 = wx.TextCtrl(self, -1, conf.opt["email/address"],
-                               size=(-1, -1), style=wx.TE_RICH2)
+        self.tc2 = wx.TextCtrl(
+            self,
+            -1,
+            conf.opt["email/address"],
+            size=(-1, -1),
+            style=wx.TE_RICH2,
+        )
 
         self.st3 = wx.StaticText(self, -1, _("SMTP-server:"))
-        self.tc3 = wx.TextCtrl(self, -1, conf.opt["email/smtpHost"],
-                               size=(-1, -1), style=wx.TE_RICH2)
+        self.tc3 = wx.TextCtrl(
+            self,
+            -1,
+            conf.opt["email/smtpHost"],
+            size=(-1, -1),
+            style=wx.TE_RICH2,
+        )
         self.tc3.SetToolTip(_("The Outgoing SMTP-server"))
 
         self.st4 = wx.StaticText(self, -1, _("Port:"))
         self.tc4 = intctrl.IntCtrl(
-            self, -1, conf.opt["email/smtpPort"], size=(30, -1),
-            style=wx.TE_RICH2 | wx.TE_CENTRE)
+            self,
+            -1,
+            conf.opt["email/smtpPort"],
+            size=(30, -1),
+            style=wx.TE_RICH2 | wx.TE_CENTRE,
+        )
         self.tc4.SetMin(0)
         self.tc4.SetMax(999)
         self.tc4.SetLimited(True)
 
         pwdfile = admin.PwdFile(conf.opt["email/pwdFile"])
         self.st5 = wx.StaticText(self, -1, _("Password:"))
-        self.pwdField = ablib.ui.pwddialog.PwdField(self, pwdfile.get_pwd())
-        self.pwdField.pwdView1.SetToolTip(_("The password (stored encrypted "
-                                            "in the local user directory)"))
+        self.pwd_field = ablib.ui.pwddialog.PwdField(self, pwdfile.get_pwd())
+        self.pwd_field.pwd_view1.SetToolTip(
+            _("The password (stored encrypted " "in the local user directory)")
+        )
 
-        self.st6 = wx.StaticText(self, -1,
-                                 _("Check period for pending notifications:"))
+        self.st6 = wx.StaticText(
+            self, -1, _("Check period for pending notifications:")
+        )
         self.st7 = wx.StaticText(self, -1, _("Maximal"))
         self.sc1 = wx.SpinCtrl(self, -1, str(conf.opt["email/period"]))
         self.sc1.SetRange(1, 365)
-        self.sc1.SetMinSize(self.sc1.GetSizeFromTextSize(
-                            self.sc1.GetTextExtent('0' * 3)))
+        self.sc1.SetMinSize(
+            self.sc1.GetSizeFromTextSize(self.sc1.GetTextExtent("0" * 3))
+        )
         self.st8 = wx.StaticText(self, -1, _("days, before assignment"))
 
         self.cb1 = wx.CheckBox(
-            self, -1, _("Signalize pending notifications in the toolbar"))
+            self, -1, _("Signalize pending notifications in the toolbar")
+        )
         self.cb1.SetValue(conf.opt["email/signalize"])
 
-        self.cb2 = wx.CheckBox(self, -1,
-                               _("Attach an iCalendar (.ics) information"))
+        self.cb2 = wx.CheckBox(
+            self, -1, _("Attach an iCalendar (.ics) information")
+        )
         self.cb2.SetValue(conf.opt["email/attachIcs"])
 
         self.b1 = wx.Button(self, -1, _("Edit message"))
-        self.Bind(wx.EVT_BUTTON, self.EditEmailFormat, self.b1)
+        self.Bind(wx.EVT_BUTTON, self.edit_email_format, self.b1)
 
         self.b2 = wx.Button(self, -1, _("Show report"))
-        self.Bind(wx.EVT_BUTTON, self.OpenLogfile, self.b2)
+        self.Bind(wx.EVT_BUTTON, self.open_logfile, self.b2)
 
-        # Sizer
-        self.Box10 = wx.BoxSizer(wx.HORIZONTAL)
-        self.Box10.Add(self.tc3, 1, wx.EXPAND | wx.RIGHT, 7)
-        self.Box10.Add(self.st4, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 2)
-        self.Box10.Add(self.tc4, 0, wx.EXPAND | wx.RIGHT, 0)
+        # Sizing
+        sizer = wx.BoxSizer(wx.HORIZONTAL)
+        sizer.Add(self.tc3, 1, wx.EXPAND | wx.RIGHT, 7)
+        sizer.Add(self.st4, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 2)
+        sizer.Add(self.tc4, 0, wx.EXPAND | wx.RIGHT, 0)
 
-        self.Box15 = wx.BoxSizer(wx.HORIZONTAL)
-        self.Box15.Add(self.st7, 0, wx.ALIGN_CENTER_VERTICAL | wx.LEFT, 20)
-        self.Box15.Add(self.sc1, 0, wx.EXPAND | wx.LEFT, 5)
-        self.Box15.Add(self.st8, 0, wx.ALIGN_CENTER_VERTICAL | wx.LEFT, 5)
+        sizer2 = wx.BoxSizer(wx.HORIZONTAL)
+        sizer2.Add(self.st7, 0, wx.ALIGN_CENTER_VERTICAL | wx.LEFT, 20)
+        sizer2.Add(self.sc1, 0, wx.EXPAND | wx.LEFT, 5)
+        sizer2.Add(self.st8, 0, wx.ALIGN_CENTER_VERTICAL | wx.LEFT, 5)
 
-        self.Box16 = wx.BoxSizer(wx.HORIZONTAL)
-        self.Box16.Add(self.pwdField, 1, wx.EXPAND | wx.LEFT, 0)
+        sizer3 = wx.BoxSizer(wx.HORIZONTAL)
+        sizer3.Add(self.pwd_field, 1, wx.EXPAND | wx.LEFT, 0)
 
-        self.Box17 = wx.BoxSizer(wx.HORIZONTAL)
-        self.Box17.Add(self.b1, 0, wx.EXPAND | wx.ALL, 0)
-        self.Box17.Add(self.b2, 0, wx.EXPAND | wx.LEFT, 10)
+        sizer4 = wx.BoxSizer(wx.HORIZONTAL)
+        sizer4.Add(self.b1, 0, wx.EXPAND | wx.ALL, 0)
+        sizer4.Add(self.b2, 0, wx.EXPAND | wx.LEFT, 10)
 
-        self.Box20 = wx.GridBagSizer(2, 2)
-        self.Box20.Add(self.st1, (0, 0),
-                       flag=wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, border=3)
-        self.Box20.Add(self.tc1, (0, 1), flag=wx.EXPAND)
-        self.Box20.Add(self.st2, (1, 0),
-                       flag=wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, border=3)
-        self.Box20.Add(self.tc2, (1, 1), flag=wx.EXPAND)
-        self.Box20.Add(self.st3, (2, 0),
-                       flag=wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, border=3)
-        self.Box20.Add(self.Box10, (2, 1), flag=wx.EXPAND)
-        self.Box20.Add(self.st5, (3, 0),
-                       flag=wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, border=3)
-        self.Box20.Add(self.Box16, (3, 1), flag=wx.EXPAND)
+        sizer5 = wx.GridBagSizer(2, 2)
+        sizer5.Add(
+            self.st1, (0, 0), flag=wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, border=3
+        )
+        sizer5.Add(self.tc1, (0, 1), flag=wx.EXPAND)
+        sizer5.Add(
+            self.st2, (1, 0), flag=wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, border=3
+        )
+        sizer5.Add(self.tc2, (1, 1), flag=wx.EXPAND)
+        sizer5.Add(
+            self.st3, (2, 0), flag=wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, border=3
+        )
+        sizer5.Add(sizer, (2, 1), flag=wx.EXPAND)
+        sizer5.Add(
+            self.st5, (3, 0), flag=wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, border=3
+        )
+        sizer5.Add(sizer3, (3, 1), flag=wx.EXPAND)
 
-        self.Box20.AddGrowableCol(1, 0)
+        sizer5.AddGrowableCol(1, 0)
 
-        self.Box30 = wx.StaticBoxSizer(stbox2, wx.VERTICAL)
-        self.Box30.Add(self.Box20, 0, wx.EXPAND | wx.ALL, 0)
+        sizer6 = wx.StaticBoxSizer(stbox2, wx.VERTICAL)
+        sizer6.Add(sizer5, 0, wx.EXPAND | wx.ALL, 0)
 
-        self.Box50 = wx.BoxSizer(wx.VERTICAL)
-        self.Box50.Add(self.Box30, 0, wx.EXPAND | wx.ALL, 2)
-        self.Box50.Add(wx.StaticLine(stbox1), 0,
-                       wx.EXPAND | wx.TOP | wx.BOTTOM, 10)
-        self.Box50.Add(self.st6, 0, wx.EXPAND | wx.ALL, 2)
-        self.Box50.Add(self.Box15, 0, wx.EXPAND | wx.ALL, 2)
-        self.Box50.Add(self.cb1, 0, wx.EXPAND | wx.ALL, 2)
-        self.Box50.Add(self.cb2, 0, wx.EXPAND | wx.ALL, 2)
-        self.Box50.Add(wx.StaticLine(stbox1), 0,
-                       wx.EXPAND | wx.TOP | wx.BOTTOM, 10)
-        self.Box50.Add(self.Box17, 0, wx.ALIGN_LEFT | wx.ALL, 2)
+        sizer7 = wx.BoxSizer(wx.VERTICAL)
+        sizer7.Add(sizer6, 0, wx.EXPAND | wx.ALL, 2)
+        sizer7.Add(wx.StaticLine(stbox1), 0, wx.EXPAND | wx.TOP | wx.BOTTOM, 10)
+        sizer7.Add(self.st6, 0, wx.EXPAND | wx.ALL, 2)
+        sizer7.Add(sizer2, 0, wx.EXPAND | wx.ALL, 2)
+        sizer7.Add(self.cb1, 0, wx.EXPAND | wx.ALL, 2)
+        sizer7.Add(self.cb2, 0, wx.EXPAND | wx.ALL, 2)
+        sizer7.Add(wx.StaticLine(stbox1), 0, wx.EXPAND | wx.TOP | wx.BOTTOM, 10)
+        sizer7.Add(sizer4, 0, wx.ALIGN_LEFT | wx.ALL, 2)
 
-        self.BoxAll = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
-        self.BoxAll.Add(self.Box50, 1, wx.EXPAND | wx.ALL, 5)
+        sizer8 = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
+        sizer8.Add(sizer7, 1, wx.EXPAND | wx.ALL, 5)
 
-        self.SetSizer(self.BoxAll)
+        self.SetSizer(sizer8)
 
-    def EditEmailFormat(self, event):
+    def edit_email_format(self, evt):
         dlg = mailformatdlg.MailFormatDialog(
-            self, _("Edit e-mail notification format"),
-            i18n.get_notify_subject(), i18n.get_notify_msg())
+            self,
+            _("Edit e-mail notification format"),
+            i18n.get_notify_subject(),
+            i18n.get_notify_msg(),
+        )
         if dlg.ShowModal() != wx.ID_OK:
             return
 
-        i18n.set_notify_subject(dlg.GetSubject())
-        i18n.set_notify_msg(dlg.GetHtmlMessage())
+        i18n.set_notify_subject(dlg.get_subject())
+        i18n.set_notify_msg(dlg.get_html_message())
 
-    def OpenLogfile(self, event):
+    def open_logfile(self, evt):
         logmsg = ""
         if os.path.exists(conf.EMAIL_LOGFILE):
             try:
@@ -631,11 +684,12 @@ class Email(wx.Panel):
                 pass
 
         dlg = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
-            self, _("E-mail notification report"), logmsg, size=(850, 500))
-        dlg.SetFont(ubase.get_mono_font())
+            self, _("E-mail notification report"), logmsg, size=(850, 500)
+        )
+        dlg.set_font(ubase.get_mono_font())
         dlg.ShowModal()
 
-    def ResetVars(self):
+    def reset_vars(self):
         conf.opt["email/userName"] = self.tc1.GetValue()
         conf.opt["email/address"] = self.tc2.GetValue().strip()
         conf.opt["email/smtpHost"] = self.tc3.GetValue().strip()
@@ -647,7 +701,7 @@ class Email(wx.Panel):
         # Change password if necessary
         pwdfile = admin.PwdFile(conf.opt["email/pwdFile"])
         pwd_old = pwdfile.get_pwd()
-        pwd_new = self.pwdField.GetPassword()
+        pwd_new = self.pwd_field.get_password()
         if pwd_old != pwd_new:
             conf.opt["email/pwdFile"] = pwdfile.set_pwd(pwd_new)
             mailing._password[0] = pwd_new
@@ -662,48 +716,57 @@ class Backup(wx.Panel):
 
         stbox2 = wx.StaticBox(self, -1, _("Backup directories"))
         self.tc1 = wx.TextCtrl(
-            self, -1, "\n".join(conf.opt["backup/dirs"]),
-            size=(-1, 60), style=wx.TE_MULTILINE | wx.TE_RICH2)
+            self,
+            -1,
+            "\n".join(conf.opt["backup/dirs"]),
+            size=(-1, 60),
+            style=wx.TE_MULTILINE | wx.TE_RICH2,
+        )
 
         self.st1 = wx.StaticText(
-            self, -1,
-            _("Info: Each line represents "
-              "a new backup directory. If you set no directories, no backup "
-              "will be created. Relative paths are possible; they refer to "
-              "the user folder."))
+            self,
+            -1,
+            _(
+                "Info: Each line represents "
+                "a new backup directory. If you set no directories, no backup "
+                "will be created. Relative paths are possible; they refer to "
+                "the user folder."
+            ),
+        )
         self.st1.Wrap(400)
 
         self.st2 = wx.StaticText(self, -1, _("Maximum backups per file:"))
         self.sc1 = wx.SpinCtrl(self, -1, str(conf.opt["backup/maxnum"]))
         self.sc1.SetRange(0, 100)
-        self.sc1.SetMinSize(self.sc1.GetSizeFromTextSize(
-                            self.sc1.GetTextExtent('0' * 3)))
+        self.sc1.SetMinSize(
+            self.sc1.GetSizeFromTextSize(self.sc1.GetTextExtent("0" * 3))
+        )
 
         self.cb1 = wx.CheckBox(self, -1, _("Create backup also at closing"))
         self.cb1.SetValue(conf.opt["backup/atClosing"])
 
-        # Sizer
-        self.Box10 = wx.StaticBoxSizer(stbox2, wx.VERTICAL)
-        self.Box10.Add(self.tc1, 0, wx.EXPAND | wx.BOTTOM, 5)
-        self.Box10.Add(self.st1, 0, wx.EXPAND | wx.ALL, 0)
+        # Sizing
+        sizer = wx.StaticBoxSizer(stbox2, wx.VERTICAL)
+        sizer.Add(self.tc1, 0, wx.EXPAND | wx.BOTTOM, 5)
+        sizer.Add(self.st1, 0, wx.EXPAND | wx.ALL, 0)
 
-        self.Box20 = wx.GridBagSizer(2, 2)
-        self.Box20.Add(self.st2, (0, 0), flag=wx.ALIGN_CENTER_VERTICAL)
-        self.Box20.Add(self.sc1, (0, 1), flag=wx.LEFT, border=3)
-        self.Box20.Add(self.cb1, (1, 0), (1, 2), flag=wx.TOP, border=5)
+        sizer2 = wx.GridBagSizer(2, 2)
+        sizer2.Add(self.st2, (0, 0), flag=wx.ALIGN_CENTER_VERTICAL)
+        sizer2.Add(self.sc1, (0, 1), flag=wx.LEFT, border=3)
+        sizer2.Add(self.cb1, (1, 0), (1, 2), flag=wx.TOP, border=5)
 
-        self.Box50 = wx.BoxSizer(wx.VERTICAL)
-        self.Box50.Add(self.Box10, 0, wx.EXPAND | wx.ALL, 2)
-        self.Box50.Add(wx.StaticLine(stbox1), 0,
-                       wx.EXPAND | wx.TOP | wx.BOTTOM, 10)
-        self.Box50.Add(self.Box20, 0, wx.EXPAND | wx.ALL, 2)
+        sizer3 = wx.BoxSizer(wx.VERTICAL)
+        sizer3.Add(sizer, 0, wx.EXPAND | wx.ALL, 2)
+        sizer3.Add(wx.StaticLine(stbox1), 0, wx.EXPAND | wx.TOP | wx.BOTTOM, 10)
+        sizer3.Add(sizer2, 0, wx.EXPAND | wx.ALL, 2)
 
-        self.BoxAll = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
-        self.BoxAll.Add(self.Box50, 1, wx.EXPAND | wx.ALL, 5)
+        sizer4 = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
+        sizer4.Add(sizer3, 1, wx.EXPAND | wx.ALL, 5)
 
-        self.SetSizer(self.BoxAll)
+        self.SetSizer(sizer4)
 
-    def ResetVars(self):
-        conf.opt["backup/dirs"] = [s.strip() for s in
-                                   self.tc1.GetValue().strip().split("\n")]
+    def reset_vars(self):
+        conf.opt["backup/dirs"] = [
+            s.strip() for s in self.tc1.GetValue().strip().split("\n")
+        ]
         conf.opt["backup/maxnum"] = int(self.sc1.GetValue())

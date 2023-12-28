@@ -1,0 +1,1040 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN">
+<HTML>
+<HEAD>
+<meta name="GENERATOR" content="Microsoft&reg; HTML Help Workshop 4.1">
+<!-- Sitemap 1.0 -->
+</HEAD><BODY>
+<OBJECT type="text/site properties">
+        <param name="Window Styles" value="0x801227">
+        <param name="ImageType" value="Folder">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="TMOrganizer 2.4 Dokumentation">
+    <param name="Local" value="index.html">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Einführung">
+    <param name="Local" value="pages/intro.html">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Datenschutz und Umgang mit Daten">
+    <param name="Local" value="pages/intro.html#privacy-law-and-data-handling">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Highlights">
+    <param name="Local" value="pages/intro.html#highlights">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Wie arbeitet der TMOrganizer?">
+    <param name="Local" value="pages/intro.html#how-does-the-tmorganizer-work">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Wie beginnt und bearbeitet man ein TMO-Projekt?">
+    <param name="Local" value="pages/intro.html#how-do-i-create-and-edit-a-tmo-project">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Webseite">
+    <param name="Local" value="pages/intro.html#website">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Systemanforderungen">
+    <param name="Local" value="pages/intro.html#system-requirements">
+</OBJECT>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Elemente">
+    <param name="Local" value="pages/elements/index.html">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Hauptansicht">
+    <param name="Local" value="pages/elements/mainview.html">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Zusammenkunftsbaum">
+    <param name="Local" value="pages/elements/mainview.html#meeting-tree">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Symbolik und Farben">
+    <param name="Local" value="pages/elements/mainview.html#symbolism-and-colors">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Symbole">
+    <param name="Local" value="pages/elements/mainview.html#symbols">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Farben">
+    <param name="Local" value="pages/elements/mainview.html#colors">
+</OBJECT>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Statusbar">
+    <param name="Local" value="pages/elements/mainview.html#statusbar">
+</OBJECT>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Teilnehmerliste">
+    <param name="Local" value="pages/elements/mainview.html#student-list">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Erweiterte Filter">
+    <param name="Local" value="pages/elements/mainview.html#advanced-filter">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Filtern von Teilnehmergruppen">
+    <param name="Local" value="pages/elements/mainview.html#filter-student-groups">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Filtern von Aufgaben- und Assistenttypen">
+    <param name="Local" value="pages/elements/mainview.html#filter-assignment-and-assistant-types">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Selektionsmodus">
+    <param name="Local" value="pages/elements/mainview.html#selection-mode">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Logische Operatoren">
+    <param name="Local" value="pages/elements/mainview.html#logical-operators">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Weitere Optionen">
+    <param name="Local" value="pages/elements/mainview.html#additional-options">
+</OBJECT>
+</UL>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Aufgabenliste">
+    <param name="Local" value="pages/elements/mainview.html#assignment-list">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Symbolik und Farben">
+    <param name="Local" value="pages/elements/mainview.html#id2">
+</OBJECT>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Detailansicht">
+    <param name="Local" value="pages/elements/mainview.html#details-view">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Zuweisung der Aufgaben">
+    <param name="Local" value="pages/elements/mainview.html#setting-assignments">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Möglichkeiten des Zuweisens">
+    <param name="Local" value="pages/elements/mainview.html#ways-to-allocate">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="1. Zuweisen per Drag-and-Drop">
+    <param name="Local" value="pages/elements/mainview.html#allocating-per-drag-and-drop">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="2. Multi-Zuweisen">
+    <param name="Local" value="pages/elements/mainview.html#multi-allocate">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="3. Zuweisen oder Ändern mit dem Aufgaben-Edit-Dialog">
+    <param name="Local" value="pages/elements/mainview.html#allocating-or-modifying-with-the-assignment-edit-dialog">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="4. Teilnehmer in Aufgaben tauschen">
+    <param name="Local" value="pages/elements/mainview.html#swap-students-in-assignments">
+</OBJECT>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Wie funktioniert der Zuweisungsprozess?">
+    <param name="Local" value="pages/elements/mainview.html#how-works-the-allocation-process">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Typ">
+    <param name="Local" value="pages/elements/mainview.html#type">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Modus">
+    <param name="Local" value="pages/elements/mainview.html#mode">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Zähler">
+    <param name="Local" value="pages/elements/mainview.html#counter">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Teilnehmer und Assistenten">
+    <param name="Local" value="pages/elements/mainview.html#student-and-assistants">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Lerneinheit">
+    <param name="Local" value="pages/elements/mainview.html#study">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Zuweisungshinweis">
+    <param name="Local" value="pages/elements/mainview.html#allocation-note">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Warnungen">
+    <param name="Local" value="pages/elements/mainview.html#warnings">
+</OBJECT>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Warnliste">
+    <param name="Local" value="pages/elements/mainview.html#warning-list">
+</OBJECT>
+</UL>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Menübar">
+    <param name="Local" value="pages/elements/menubar.html">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Datei">
+    <param name="Local" value="pages/elements/menubar.html#file">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Neu">
+    <param name="Local" value="pages/elements/menubar.html#new">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Öffnen">
+    <param name="Local" value="pages/elements/menubar.html#open">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Schließen">
+    <param name="Local" value="pages/elements/menubar.html#close">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Speichern">
+    <param name="Local" value="pages/elements/menubar.html#save">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Speichern unter">
+    <param name="Local" value="pages/elements/menubar.html#save-as">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Drucken">
+    <param name="Local" value="pages/elements/menubar.html#print">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Projektinformation">
+    <param name="Local" value="pages/elements/menubar.html#project-info">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Projekteigenschaften">
+    <param name="Local" value="pages/elements/menubar.html#project-properties">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Allgemein">
+    <param name="Local" value="pages/elements/menubar.html#general">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Kategorien">
+    <param name="Local" value="pages/elements/menubar.html#categories">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Teilnehmergruppen">
+    <param name="Local" value="pages/elements/menubar.html#student-groups">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Aufgabentypen">
+    <param name="Local" value="pages/elements/menubar.html#assignment-types">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Assistenttypen">
+    <param name="Local" value="pages/elements/menubar.html#assistant-types">
+</OBJECT>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Lerneinheiten">
+    <param name="Local" value="pages/elements/menubar.html#studies">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Notizen">
+    <param name="Local" value="pages/elements/menubar.html#notes">
+</OBJECT>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Beenden">
+    <param name="Local" value="pages/elements/menubar.html#exit">
+</OBJECT>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Zusammenkünfte">
+    <param name="Local" value="pages/elements/menubar.html#meetings">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Vorlagen">
+    <param name="Local" value="pages/elements/menubar.html#models">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Blocker">
+    <param name="Local" value="pages/elements/menubar.html#blockers">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Neue Zusammenkünfte hinzufügen">
+    <param name="Local" value="pages/elements/menubar.html#add-new-meetings">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Importiere LD-Zusammenkünfte von .epub">
+    <param name="Local" value="pages/elements/menubar.html#import-lm-meetings-from-epub">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Sprache automatisch erkennen">
+    <param name="Local" value="pages/elements/menubar.html#auto-detect-language">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Sprachen">
+    <param name="Local" value="pages/elements/menubar.html#languages">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Importprozess">
+    <param name="Local" value="pages/elements/menubar.html#import-process">
+</OBJECT>
+</UL>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Aufgaben">
+    <param name="Local" value="pages/elements/menubar.html#assignments">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Verwalten">
+    <param name="Local" value="pages/elements/menubar.html#manage">
+</OBJECT>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Teilnehmer">
+    <param name="Local" value="pages/elements/menubar.html#students">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Verwalten">
+    <param name="Local" value="pages/elements/menubar.html#id2">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Abwesenheiten">
+    <param name="Local" value="pages/elements/menubar.html#absences">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Importiere aus einem anderen Projekt">
+    <param name="Local" value="pages/elements/menubar.html#import-from-other-project">
+</OBJECT>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Ansicht">
+    <param name="Local" value="pages/elements/menubar.html#view">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Layout 1-7">
+    <param name="Local" value="pages/elements/menubar.html#layout-1-7">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Layout frei konfigurierbar">
+    <param name="Local" value="pages/elements/menubar.html#layout-free-configurable">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Details anzeigen">
+    <param name="Local" value="pages/elements/menubar.html#show-details">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Gitter anzeigen">
+    <param name="Local" value="pages/elements/menubar.html#show-grid-style">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Zebra Design">
+    <param name="Local" value="pages/elements/menubar.html#show-zebra-style">
+</OBJECT>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Extras">
+    <param name="Local" value="pages/elements/menubar.html#extras">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Einstellungen">
+    <param name="Local" value="pages/elements/menubar.html#settings">
+</OBJECT>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Info">
+    <param name="Local" value="pages/elements/menubar.html#info">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Hilfe">
+    <param name="Local" value="pages/elements/menubar.html#help">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Changelog">
+    <param name="Local" value="pages/elements/menubar.html#changelog">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Benutzerverzeichnis">
+    <param name="Local" value="pages/elements/menubar.html#user-directory">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Homepage">
+    <param name="Local" value="pages/elements/menubar.html#homepage">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Prüfe auf Updates">
+    <param name="Local" value="pages/elements/menubar.html#check-for-updates">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Jw.org">
+    <param name="Local" value="pages/elements/menubar.html#id4">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Über den TMOrganizer">
+    <param name="Local" value="pages/elements/menubar.html#about-tmorganizer">
+</OBJECT>
+</UL>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Toolbar">
+    <param name="Local" value="pages/elements/toolbar.html">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Neu">
+    <param name="Local" value="pages/elements/toolbar.html#new">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Öffnen">
+    <param name="Local" value="pages/elements/toolbar.html#open">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Speichern">
+    <param name="Local" value="pages/elements/toolbar.html#save">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Schließen">
+    <param name="Local" value="pages/elements/toolbar.html#close">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Drucken">
+    <param name="Local" value="pages/elements/toolbar.html#print">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Projektinformation">
+    <param name="Local" value="pages/elements/toolbar.html#project-info">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Projekteigenschaften">
+    <param name="Local" value="pages/elements/toolbar.html#project-properties">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Einstellungen">
+    <param name="Local" value="pages/elements/toolbar.html#settings">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Details anzeigen">
+    <param name="Local" value="pages/elements/toolbar.html#show-details">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Sende anstehende Benachrichtigungen">
+    <param name="Local" value="pages/elements/toolbar.html#send-pending-notifications">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Baum einklappen/aufklappen">
+    <param name="Local" value="pages/elements/toolbar.html#fold-unfold-tree">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Aktuelles Jahr">
+    <param name="Local" value="pages/elements/toolbar.html#current-year">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Markiere die aktuelle Woche">
+    <param name="Local" value="pages/elements/toolbar.html#select-the-current-week">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Suchen">
+    <param name="Local" value="pages/elements/toolbar.html#search">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Wie wird gesucht?">
+    <param name="Local" value="pages/elements/toolbar.html#how-works-searching">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Suchoptionen">
+    <param name="Local" value="pages/elements/toolbar.html#search-options">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Übereinstimmungen anspringen">
+    <param name="Local" value="pages/elements/toolbar.html#jump-to-matches">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Markiere alle Übereinstimmungen">
+    <param name="Local" value="pages/elements/toolbar.html#mark-all-matches">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Vorherige Übereinstimmung">
+    <param name="Local" value="pages/elements/toolbar.html#previous-match">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Nächste Übereinstimmung">
+    <param name="Local" value="pages/elements/toolbar.html#next-match">
+</OBJECT>
+</UL>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Aktueller Benutzer">
+    <param name="Local" value="pages/elements/toolbar.html#current-user">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Schreibberechtigungen">
+    <param name="Local" value="pages/elements/toolbar.html#write-permissions">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Symbolik">
+    <param name="Local" value="pages/elements/toolbar.html#symbols">
+</OBJECT>
+</UL>
+</UL>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Verwaltung">
+    <param name="Local" value="pages/administration/index.html">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Aufgabenverwaltung">
+    <param name="Local" value="pages/administration/assignments.html">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Aufgabenliste">
+    <param name="Local" value="pages/administration/assignments.html#assignment-list">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Symbolik und Farben">
+    <param name="Local" value="pages/administration/assignments.html#symbolism-and-colors">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Symbole">
+    <param name="Local" value="pages/administration/assignments.html#symbols">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Farben">
+    <param name="Local" value="pages/administration/assignments.html#colors">
+</OBJECT>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Aufgaben-Edit-Dialog">
+    <param name="Local" value="pages/administration/assignments.html#assignment-edit-dialog">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Filterfunktionalität">
+    <param name="Local" value="pages/administration/assignments.html#filter-engine">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Standard">
+    <param name="Local" value="pages/administration/assignments.html#default">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Filtermenü">
+    <param name="Local" value="pages/administration/assignments.html#filter-menu">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Reguläre Ausdrücke">
+    <param name="Local" value="pages/administration/assignments.html#regular-expressions">
+</OBJECT>
+</UL>
+</UL>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Teilnehmerverwaltung">
+    <param name="Local" value="pages/administration/students.html">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Teilnehmerliste">
+    <param name="Local" value="pages/administration/students.html#student-list">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Filter">
+    <param name="Local" value="pages/administration/students.html#filter">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Kontextmenü">
+    <param name="Local" value="pages/administration/students.html#context-menu">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Symbolik und Farben">
+    <param name="Local" value="pages/administration/students.html#symbolism-and-colors">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Symbole">
+    <param name="Local" value="pages/administration/students.html#symbols">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Farben">
+    <param name="Local" value="pages/administration/students.html#colors">
+</OBJECT>
+</UL>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Details">
+    <param name="Local" value="pages/administration/students.html#details">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Import">
+    <param name="Local" value="pages/administration/students.html#import">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Zuweisen">
+    <param name="Local" value="pages/administration/students.html#allocate">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Ersetzen">
+    <param name="Local" value="pages/administration/students.html#replace">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Kombinieren">
+    <param name="Local" value="pages/administration/students.html#combine">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Ignorieren">
+    <param name="Local" value="pages/administration/students.html#ignore">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Felder ergänzen oder modifizieren">
+    <param name="Local" value="pages/administration/students.html#field-modification">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Was passiert beim Import?">
+    <param name="Local" value="pages/administration/students.html#what-happens-at-importing">
+</OBJECT>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Editieren von Teilnehmern">
+    <param name="Local" value="pages/administration/students.html#edit-students">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Teilnehmer">
+    <param name="Local" value="pages/administration/students.html#student">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Telefonnummer und E-Mail">
+    <param name="Local" value="pages/administration/students.html#phone-number-and-email">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Abkürzung des Vornamens">
+    <param name="Local" value="pages/administration/students.html#abbreviation-of-the-first-name">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Kommentar">
+    <param name="Local" value="pages/administration/students.html#comment">
+</OBJECT>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Gruppen">
+    <param name="Local" value="pages/administration/students.html#groups">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Zuweisung">
+    <param name="Local" value="pages/administration/students.html#allocation">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Teilnehmermodus">
+    <param name="Local" value="pages/administration/students.html#student-mode">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Zuweisungshinweis">
+    <param name="Local" value="pages/administration/students.html#allocation-note">
+</OBJECT>
+</UL>
+</UL>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Abwesenheitsverwaltung">
+    <param name="Local" value="pages/administration/absences.html">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Vorgehensweise">
+    <param name="Local" value="pages/administration/absences.html#procedure">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Symbolik und Farben">
+    <param name="Local" value="pages/administration/absences.html#symbolism-and-colors">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Symbole">
+    <param name="Local" value="pages/administration/absences.html#symbols">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Farben">
+    <param name="Local" value="pages/administration/absences.html#colors">
+</OBJECT>
+</UL>
+</UL>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Blockerverwaltung">
+    <param name="Local" value="pages/administration/blockers.html">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Vorgehensweise">
+    <param name="Local" value="pages/administration/blockers.html#procedure">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Symbolik und Farben">
+    <param name="Local" value="pages/administration/blockers.html#symbolism-and-colors">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Symbole">
+    <param name="Local" value="pages/administration/blockers.html#symbols">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Farben">
+    <param name="Local" value="pages/administration/blockers.html#colors">
+</OBJECT>
+</UL>
+</UL>
+</UL>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Konfiguration">
+    <param name="Local" value="pages/configuration/index.html">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Einstellungen">
+    <param name="Local" value="pages/configuration/settings.html">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Allgemein">
+    <param name="Local" value="pages/configuration/settings.html#general">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Automatisch auf Updates prüfen">
+    <param name="Local" value="pages/configuration/settings.html#check-automatically-for-updates">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Öffne das zuletzt geöffnete Projekt beim nächsten Programmstart">
+    <param name="Local" value="pages/configuration/settings.html#open-last-project-at-application-start">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Gehe beim Öffnen eines Projekts zur aktuellen Woche">
+    <param name="Local" value="pages/configuration/settings.html#go-to-current-week-at-opening-a-project">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Aktiviere erweitertes Scrolling">
+    <param name="Local" value="pages/configuration/settings.html#enable-advanced-scrolling">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Schreibberechtigungen in Cloudordnern prüfen">
+    <param name="Local" value="pages/configuration/settings.html#check-write-permissions-in-cloud-folders">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Filter">
+    <param name="Local" value="pages/configuration/settings.html#filter">
+</OBJECT>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Lokalisierung/Sprache">
+    <param name="Local" value="pages/configuration/settings.html#localization-language">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Benutzeroberfläche">
+    <param name="Local" value="pages/configuration/settings.html#user-interface">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Druckvorlagen">
+    <param name="Local" value="pages/configuration/settings.html#print-templates">
+</OBJECT>
+</UL>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Darstellung">
+    <param name="Local" value="pages/configuration/settings.html#display">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Titel von Zusammenkunftsknoten verbergen">
+    <param name="Local" value="pages/configuration/settings.html#hide-the-title-of-meeting-nodes">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Die exakte Zeit der Aufgabe im Titel aller Knoten anzeigen">
+    <param name="Local" value="pages/configuration/settings.html#show-the-exact-time-of-assignments-in-the-title-of-all-nodes">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Zeige Details bei Drag-and-Drop von Teilnehmern oder Aufgaben">
+    <param name="Local" value="pages/configuration/settings.html#show-details-at-student-or-assignment-drag-and-drop">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Gesperrte Zusammenkünfte einklappen">
+    <param name="Local" value="pages/configuration/settings.html#fold-blocked-meetings">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Abgelaufene Zusammenkünfte einklappen, nach […] Tagen">
+    <param name="Local" value="pages/configuration/settings.html#fold-expired-meetings-after-days">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Bereichserweiterung: […] Tage, vor und nach dem aktivierten Jahr">
+    <param name="Local" value="pages/configuration/settings.html#scope-extension-days-before-and-after-the-activated-year">
+</OBJECT>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Drucken">
+    <param name="Local" value="pages/configuration/settings.html#printing">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Benutzervorlagen">
+    <param name="Local" value="pages/configuration/settings.html#user-templates">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Converter">
+    <param name="Local" value="pages/configuration/settings.html#converter">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Ignoriere Vorder- und Hintergrundfarben">
+    <param name="Local" value="pages/configuration/settings.html#ignore-foreground-and-background-colors">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Öffne den ‚Speichern unter‘ Dialog vor dem Drucken">
+    <param name="Local" value="pages/configuration/settings.html#open-save-as-dialog-before-printing">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Zeige eine Statusanzeige während des Druckens">
+    <param name="Local" value="pages/configuration/settings.html#show-status-while-printing">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Statusanzeige automatisch schließen wenn sie keinen Fokus mehr hat">
+    <param name="Local" value="pages/configuration/settings.html#close-status-automatically-if-the-window-loose-the-focus">
+</OBJECT>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Warnungen">
+    <param name="Local" value="pages/configuration/settings.html#warnings">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Name existiert als Teilnehmer innerhalb des Warnzeitraums">
+    <param name="Local" value="pages/configuration/settings.html#name-exist-as-student-within-the-warning-period">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Name existiert als Assistent innerhalb des Warnzeitraums">
+    <param name="Local" value="pages/configuration/settings.html#name-exist-as-assistant-within-the-warning-period">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Familienname existiert als Teilnehmer am selben Tag">
+    <param name="Local" value="pages/configuration/settings.html#family-name-exist-as-student-at-same-day">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Familienname existiert als Assistent am selben Tag">
+    <param name="Local" value="pages/configuration/settings.html#family-name-exist-as-assistant-at-same-day">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Zuweisungshinweis beim Teilnehmer">
+    <param name="Local" value="pages/configuration/settings.html#allocation-note-for-student">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Zuweisungshinweis beim Assistent">
+    <param name="Local" value="pages/configuration/settings.html#allocation-note-for-assistant">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Beim Tauschen von Aufgaben">
+    <param name="Local" value="pages/configuration/settings.html#when-swapping-assignments">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Für bereits zugewiesene Namen">
+    <param name="Local" value="pages/configuration/settings.html#for-already-allocated-names">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Im Aufgaben-Edit-Dialog">
+    <param name="Local" value="pages/configuration/settings.html#in-the-assignment-edit-dialog">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Ignoriere Zuweisungshinweise beim Neu-Zuweisen">
+    <param name="Local" value="pages/configuration/settings.html#ignore-allocation-notes-at-new-allocating">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Warnzeitraum: […] Tage, vor und nach der Zuweisung">
+    <param name="Local" value="pages/configuration/settings.html#warning-period-days-before-and-after-allocation">
+</OBJECT>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Email">
+    <param name="Local" value="pages/configuration/settings.html#email">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Mein E-Mail Konto">
+    <param name="Local" value="pages/configuration/settings.html#my-e-mail-account">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Prüfzeitraum für anstehende Benachrichtigungen">
+    <param name="Local" value="pages/configuration/settings.html#check-period-for-pending-notifications">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Signalisiere anstehende Benachrichtigungen in der Toolbar">
+    <param name="Local" value="pages/configuration/settings.html#signalize-pending-notifications-in-the-toolbar">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Eine iCalendar (.ics) Information anhängen">
+    <param name="Local" value="pages/configuration/settings.html#attach-an-icalendar-ics-information">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Nachricht bearbeiten">
+    <param name="Local" value="pages/configuration/settings.html#edit-message">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Variablen">
+    <param name="Local" value="pages/configuration/settings.html#variables">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Vorschau">
+    <param name="Local" value="pages/configuration/settings.html#preview">
+</OBJECT>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Report anzeigen">
+    <param name="Local" value="pages/configuration/settings.html#show-report">
+</OBJECT>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Backup">
+    <param name="Local" value="pages/configuration/settings.html#backup">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Backupverzeichnisse">
+    <param name="Local" value="pages/configuration/settings.html#backup-directories">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Maximale Anzahl Backups/Datei">
+    <param name="Local" value="pages/configuration/settings.html#maximum-backups-per-file">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Backup auch beim Schließen">
+    <param name="Local" value="pages/configuration/settings.html#create-backup-also-at-closing">
+</OBJECT>
+</UL>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Drucken und Druckvorlagen">
+    <param name="Local" value="pages/configuration/printing.html">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Ein XSL-FO-Stylesheet als Vorlage verwenden">
+    <param name="Local" value="pages/configuration/printing.html#using-a-xsl-fo-stylesheet-as-template">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Arbeitsweise">
+    <param name="Local" value="pages/configuration/printing.html#way-of-working">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Standardvorlagen und Benutzervorlagen">
+    <param name="Local" value="pages/configuration/printing.html#default-templates-and-user-templates">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Aktuell verfügbare Standardvorlagen">
+    <param name="Local" value="pages/configuration/printing.html#available-default-templates">
+</OBJECT>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Verwendung von Variablen in den XSL-FO-Stylesheets">
+    <param name="Local" value="pages/configuration/printing.html#using-of-variables-in-the-xsl-fo-stylesheets">
+</OBJECT>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Variablen">
+    <param name="Local" value="pages/configuration/printing.html#variables">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Projekt-spezifische Variablen">
+    <param name="Local" value="pages/configuration/printing.html#project-specific-variables">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Teilnehmer-spezifische Variablen">
+    <param name="Local" value="pages/configuration/printing.html#student-specific-variables">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Variablen für Zusammenkunfts-, Ordner- und Aufgabenknoten">
+    <param name="Local" value="pages/configuration/printing.html#variables-for-meeting-nodes-folder-nodes-and-assignment-nodes">
+</OBJECT>
+</UL>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="E-Mail-Benachrichtigung">
+    <param name="Local" value="pages/configuration/mailing.html">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Funktionsweise">
+    <param name="Local" value="pages/configuration/mailing.html#functionality">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Benachrichtigungsdialog">
+    <param name="Local" value="pages/configuration/mailing.html#notification-dialog">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Signalisierung anstehender Benachrichtigungen">
+    <param name="Local" value="pages/configuration/mailing.html#signaling-of-pending-notifications">
+</OBJECT>
+</UL>
+</UL>
+</UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Anmerkungen">
+    <param name="Local" value="pages/annotations.html">
+</OBJECT>
+<UL>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Wildcards">
+    <param name="Local" value="pages/annotations.html#wildcards">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Reguläre Ausdrücke">
+    <param name="Local" value="pages/annotations.html#regular-expressions">
+</OBJECT>
+<LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="Tastenkombinationen">
+    <param name="Local" value="pages/annotations.html#keyboard-shortcuts">
+</OBJECT>
+</UL>
+</UL></BODY></HTML>

@@ -1,7 +1,7 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 Shows a dialog for managing meeting templates.
@@ -13,47 +13,57 @@ import ablib.ui.scrollmsgdialog
 
 from tmorganizer import conf, imglib
 from tmorganizer.core import units
-from tmorganizer.utils import ubase
 from tmorganizer.ui import baselist
 from tmorganizer.ui.dialogs import renamedlg
+from tmorganizer.utils import ubase
 
 COLUMNS = (
-    baselist.Column(_("Type"), 100, wx.LIST_FORMAT_LEFT,
-                    getter=lambda d: d[0],
-                    ),
-    baselist.Column(_("Title"), 200, wx.LIST_FORMAT_LEFT,
-                    getter=lambda d: d[1].title,
-                    ),
-    baselist.Column(_("Subnodes"), 50, wx.LIST_FORMAT_CENTRE,
-                    getter=lambda d: str(len(list(d[1]))),
-                    ),
-    baselist.Column(_("Comment"), 100, wx.LIST_FORMAT_CENTRE,
-                    getter=lambda d: d[1].comment,
-                    ),
+    baselist.Column(
+        _("Type"), 100, wx.LIST_FORMAT_LEFT, getter=lambda d: d[0],
+    ),
+    baselist.Column(
+        _("Title"), 200, wx.LIST_FORMAT_LEFT, getter=lambda d: d[1].title,
+    ),
+    baselist.Column(
+        _("Subnodes"),
+        50,
+        wx.LIST_FORMAT_CENTRE,
+        getter=lambda d: str(len(list(d[1]))),
+    ),
+    baselist.Column(
+        _("Comment"), 100, wx.LIST_FORMAT_CENTRE, getter=lambda d: d[1].comment,
+    ),
 )
 
-#=============================================================================#
+# ============================================================================ #
 
 
 class MModelList(baselist.BaseList):
     def __init__(self, parent):
         super().__init__(parent, COLUMNS, size=(500, 250))
 
-        self.SetAutoResizeColumns(0)
+        self.set_auto_resize_columns(0)
 
-    #==========#
+    # ========== #
 
     def OnGetItemImage(self, item_id):
+        """Overwrites original wx-method"""
         return imglib.pos(r"mnode")
 
 
-#=============================================================================#
+# ============================================================================ #
+
 
 class MModelManager(wx.Dialog):
     def __init__(self, parent):
-        super().__init__(parent, -1, _("Meeting model manager"),
-                         (-1, -1), (-1, -1),
-                         style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
+        super().__init__(
+            parent,
+            -1,
+            _("Meeting model manager"),
+            (-1, -1),
+            (-1, -1),
+            style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
+        )
         self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
 
         self.parent = parent
@@ -61,7 +71,7 @@ class MModelManager(wx.Dialog):
 
         # Create widgets
         self.modellist = MModelList(self)
-        self.modellist.Bind(wx.EVT_LIST_ITEM_ACTIVATED, self.RenameItem)
+        self.modellist.Bind(wx.EVT_LIST_ITEM_ACTIVATED, self.rename_item)
 
         # Buttons
 
@@ -70,116 +80,120 @@ class MModelManager(wx.Dialog):
 
         bmp = imglib.bmp(r"add")
         item = self.tb1.AddTool(-1, "", bmp, _("Add new meeting model"))
-        self.Bind(wx.EVT_TOOL, self.AddItem, item)
+        self.Bind(wx.EVT_TOOL, self.add_item, item)
 
         bmp = imglib.bmp(r"rename")
         item = self.tb1.AddTool(-1, "", bmp, _("Rename meeting model"))
-        self.Bind(wx.EVT_TOOL, self.RenameItem, item)
+        self.Bind(wx.EVT_TOOL, self.rename_item, item)
 
         bmp = imglib.bmp(r"edit")
         item = self.tb1.AddTool(-1, "", bmp, _("Edit meeting model"))
-        self.Bind(wx.EVT_TOOL, self.ShowInfo, item)
+        self.Bind(wx.EVT_TOOL, self.show_info, item)
 
         self.tb1.AddSeparator()
 
         bmp = imglib.bmp(r"delete")
         item = self.tb1.AddTool(-1, "", bmp, _("Delete meeting models"))
-        self.Bind(wx.EVT_TOOL, self.DeleteItems, item)
+        self.Bind(wx.EVT_TOOL, self.delete_items, item)
 
         self.tb1.Realize()
 
         # Close button
-        self.butclose = wx.Button(self, wx.ID_CANCEL, _("Close"))
+        self.btn_close = wx.Button(self, wx.ID_CANCEL, _("Close"))
 
         # Another events
-        self.Bind(wx.EVT_CLOSE, self.OnClose)
-        self.Bind(wx.EVT_BUTTON, self.OnClose, self.butclose)
-        self.Bind(wx.EVT_CHAR_HOOK, self.OnKey)
+        self.Bind(wx.EVT_CLOSE, self.close_window)
+        self.Bind(wx.EVT_BUTTON, self.close_window, self.btn_close)
+        self.Bind(wx.EVT_CHAR_HOOK, self.key_stroke)
 
-        # Sizer
-        self.Box100 = wx.BoxSizer(wx.VERTICAL)
-        self.Box100.Add(self.modellist, 1, wx.EXPAND | wx.ALL, 0)
+        # Sizing
+        sizer = wx.BoxSizer(wx.VERTICAL)
+        sizer.Add(self.modellist, 1, wx.EXPAND | wx.ALL, 0)
 
-        self.Box200 = wx.BoxSizer(wx.HORIZONTAL)
-        self.Box200.Add(self.tb1, 0, wx.EXPAND | wx.RIGHT, 20)
-        self.Box200.Add(wx.Size(40, -1), 1, wx.EXPAND | wx.RIGHT, 0)
-        self.Box200.Add(self.butclose, 0, wx.LEFT | wx.RIGHT, 0)
+        sizer2 = wx.BoxSizer(wx.HORIZONTAL)
+        sizer2.Add(self.tb1, 0, wx.EXPAND | wx.RIGHT, 20)
+        sizer2.Add(wx.Size(40, -1), 1, wx.EXPAND | wx.RIGHT, 0)
+        sizer2.Add(self.btn_close, 0, wx.LEFT | wx.RIGHT, 0)
 
-        self.BoxAll = wx.BoxSizer(wx.VERTICAL)
-        self.BoxAll.Add(self.Box100, 1, wx.EXPAND | wx.ALL, 2)
-        self.BoxAll.Add(self.Box200, 0, wx.EXPAND | wx.ALL, 2)
+        sizer3 = wx.BoxSizer(wx.VERTICAL)
+        sizer3.Add(sizer, 1, wx.EXPAND | wx.ALL, 2)
+        sizer3.Add(sizer2, 0, wx.EXPAND | wx.ALL, 2)
 
         self.SetAutoLayout(True)
-        self.SetSizer(self.BoxAll)
+        self.SetSizerAndFit(sizer3)
         self.Layout()
-
-        self.Fit()
-        self.SetMinSize(self.GetBestSize())
 
         # Set last dimension
         conf.opt["dimensions"].load_dim(self)
 
         # Update list
-        wx.CallAfter(self.UpdateList)
+        wx.CallAfter(self.update_list)
 
-    #==========#
+    # ========== #
 
-    def OnKey(self, event):
-        key = event.GetKeyCode()
+    def key_stroke(self, evt):
+        key = evt.GetKeyCode()
         if key == wx.WXK_DELETE:
-            self.DeleteItems(None)
+            self.delete_items(None)
         elif key == wx.WXK_F2:
-            self.RenameItem(None)
+            self.rename_item(None)
         elif key == wx.WXK_F5:
-            self.UpdateList()
-        event.Skip()
+            self.update_list()
+        evt.Skip()
 
-    def ShowInfo(self, event):
+    def show_info(self, evt):
         title = _("Information")
         dlg = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
-            self, title, conf.MMANANGER_INFO_TEMPLATE,
-            msgmode="WEBVIEW", size=(350, 300))
-        dlg.SetFont(ubase.get_font())
+            self,
+            title,
+            conf.MMANANGER_INFO_TEMPLATE,
+            msgmode="WEBVIEW",
+            size=(350, 300),
+        )
+        dlg.set_font(ubase.get_font())
         dlg.CenterOnParent()
         dlg.ShowModal()
 
-    def UpdateList(self):
+    def update_list(self):
         data = sorted(conf.p.mmodels.models.items())
-        self.modellist.UpdateList(data)
+        self.modellist.update_list(data)
         self.modellist.SetFocus()
 
-    def IsNameExisting(self, typ):
+    def is_name_existing(self, typ):
         if typ not in conf.p.mmodels.models:
             return False
         msgdlg = wx.MessageDialog(
-            self, _("The item exist already!"),
-            _("Error"), wx.OK | wx.ICON_ERROR)
+            self,
+            _("The item exist already!"),
+            _("Error"),
+            wx.OK | wx.ICON_ERROR,
+        )
         msgdlg.ShowModal()
         return True
 
-    #==========#
+    # ========== #
 
-    def AddItem(self, event):
+    def add_item(self, evt):
         title = _("Add model")
 
         # Show dialog
         dlg = renamedlg.NameDialog(self, title, _("New, empty model"))
         if dlg.ShowModal() == wx.ID_OK:
-            newmtyp = dlg.GetValue()
+            newmtyp = dlg.get_value()
 
             mmodels = conf.p.mmodels.models
-            if not self.IsNameExisting(newmtyp):
+            if not self.is_name_existing(newmtyp):
                 newmmodel = units.MNode()
                 newmmodel.mtyp = newmtyp
                 mmodels[newmtyp] = newmmodel
 
-                self.modellist.AppendVirtualItem((newmtyp, newmmodel))
+                self.modellist.append_virtual_item((newmtyp, newmmodel))
                 self.is_modify = True  # mark modification
 
         dlg.Destroy()
 
-    def RenameItem(self, event):
-        sel = self.modellist.GetSelectionsDataTuple()
+    def rename_item(self, evt):
+        sel = self.modellist.get_selections_data_tuple()
         if not sel:
             return
 
@@ -190,14 +204,14 @@ class MModelManager(wx.Dialog):
         # Show dialog
         dlg = renamedlg.NameDialog(self, title, oldmtyp)
         if dlg.ShowModal() == wx.ID_OK:
-            newmtyp = dlg.GetValue()
+            newmtyp = dlg.get_value()
 
             mmodels = conf.p.mmodels.models
-            if newmtyp != oldmtyp and not self.IsNameExisting(newmtyp):
+            if newmtyp != oldmtyp and not self.is_name_existing(newmtyp):
                 mmodels[newmtyp] = mmodels.pop(oldmtyp)
                 mmodels[newmtyp].mtyp = newmtyp
                 data = (newmtyp, mmodels[newmtyp])
-                self.modellist.SetDataToIndex(item_id, data)
+                self.modellist.set_data_to_index(item_id, data)
                 self.modellist.RefreshItem(item_id)
 
                 # Update types in all real meetings
@@ -212,25 +226,28 @@ class MModelManager(wx.Dialog):
                         newblock_id = (newmtyp, start, end)
                         if newblock_id in conf.p.mblocker.blockers:
                             continue
-                        conf.p.mblocker.blockers[newblock_id] = \
-                            conf.p.mblocker.blockers.pop(block_id)
+                        conf.p.mblocker.blockers[
+                            newblock_id
+                        ] = conf.p.mblocker.blockers.pop(block_id)
                 conf.p.mblocker.update_core_buffers()
 
                 self.is_modify = True  # mark modification
 
-    def DeleteItems(self, event):
-        sel = self.modellist.GetSelectionsDataTuple()
+    def delete_items(self, evt):
+        sel = self.modellist.get_selections_data_tuple()
         if not sel:
             return
 
         # Show info message
         msg = ngettext(
-            "Delete the model?",
-            "Delete {num} models?",
-            len(sel)).format(num=len(sel))
+            "Delete the model?", "Delete {num} models?", len(sel)
+        ).format(num=len(sel))
         msgdlg = wx.MessageDialog(
-            self, msg, _("Delete?"),
-            wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION)
+            self,
+            msg,
+            _("Delete?"),
+            wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION,
+        )
         if msgdlg.ShowModal() == wx.ID_YES:
             # Do deleting
             self.modellist.Freeze()
@@ -238,7 +255,7 @@ class MModelManager(wx.Dialog):
             while sel:
                 item_id, data = sel.pop(-1)
                 mtyp, mnode = data
-                self.modellist.DeleteVirtualItem(item_id)
+                self.modellist.delete_virtual_item(item_id)
                 itemnames.add(mtyp)
                 conf.p.mmodels.models.pop(mtyp)
             self.modellist.Thaw()
@@ -261,9 +278,9 @@ class MModelManager(wx.Dialog):
 
             self.is_modify = True  # mark modification
 
-    def OnClose(self, event, returnid=None):
+    def close_window(self, evt, returnid=None):
         conf.opt["dimensions"].save_dim(self)  # save dimension
         if self.parent:
-            self.EndModal(returnid or event.GetId())
+            self.EndModal(returnid or evt.GetId())
         else:
             self.Destroy()

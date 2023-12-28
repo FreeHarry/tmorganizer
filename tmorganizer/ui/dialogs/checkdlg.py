@@ -1,7 +1,7 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 Contains an checklistbox panel, dialog and popup window.
@@ -23,7 +23,7 @@ class CheckPanel(wx.Panel):
 
         # Create widgets
         self.lcb1 = wx.CheckListBox(self, -1, choices=choices)
-        self.lcb1.Bind(wx.EVT_LEFT_UP, self.OnCheckListBox)
+        self.lcb1.Bind(wx.EVT_LEFT_UP, self.list_box_left_up)
         self.lcb1.SetFocus()
 
         sizer = wx.BoxSizer(wx.VERTICAL)
@@ -31,62 +31,47 @@ class CheckPanel(wx.Panel):
 
         self.SetSizer(sizer)
 
-    def OnCheckListBox(self, event):
-        # Work with wx.evt_left_up and event.hittest() because default
-        # check/uncheck doesn't work with a wx.PopupTransientWindow.
-        if event.ControlDown():
-            self.CheckAllItems(False)
+    def list_box_left_up(self, evt):
+        if evt.ControlDown():
+            self.check_all_items(False)
+        evt.Skip()
 
-        pos = event.GetPosition()
-        item = self.lcb1.HitTest(pos)
-        state = self.lcb1.IsChecked(item)
-        if isinstance(self.parent, wx.PopupTransientWindow):
-            # Invert the state if window is wx.PopupTransientWindow because it
-            # catches mouse events and prevent the default checking behavior.
-            state = state ^ 1
-
-        if self.add_multi_item and self.lcb1.GetCount() > 1:
-            if item == 0:
-                self.CheckAllItems(state)
-            else:
-                self.lcb1.Check(item, state)
-                multi_item_state = (len(self.lcb1.GetCheckedItems()) ==
-                                    self.lcb1.GetCount() - int(state))
-                self.lcb1.Check(0, multi_item_state)
-        else:
-            self.lcb1.Check(item, state)
-        event.Skip()
-
-    def CheckAllItems(self, state=True):
+    def check_all_items(self, state=True):
         for i in range(self.lcb1.GetCount()):
             self.lcb1.Check(i, state)
 
-    #==========#
+    # ========== #
 
-    def SetSelection(self, items):
+    def set_selection(self, items):
         if self.add_multi_item:
-            self.lcb1.SetCheckedItems([i+1 for i in items])
-            state = (len(self.lcb1.GetCheckedItems()) ==
-                     self.lcb1.GetCount() - 1)
+            self.lcb1.SetCheckedItems([i + 1 for i in items])
+            state = len(self.lcb1.GetCheckedItems()) == self.lcb1.GetCount() - 1
             self.lcb1.Check(0, state)
         else:
             self.lcb1.SetCheckedItems(items)
 
-    def GetSelection(self):
+    def get_selection(self):
         items = list(self.lcb1.GetCheckedItems())
         if self.add_multi_item:
             if self.lcb1.IsChecked(0):
                 items.pop(0)
-            return [i-1 for i in items]
+            return [i - 1 for i in items]
         else:
             return items
 
 
 class CheckDialog(wx.Dialog):
-    def __init__(self, parent, title, choices=[], add_multi_item=False,
-                 size=(250, 250)):
-        super().__init__(parent, -1, title, pos=(-1, -1), size=size,
-                         style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
+    def __init__(
+        self, parent, title, choices=[], add_multi_item=False, size=(250, 250)
+    ):
+        super().__init__(
+            parent,
+            -1,
+            title,
+            pos=(-1, -1),
+            size=size,
+            style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
+        )
         self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
 
         self.parent = parent
@@ -95,57 +80,54 @@ class CheckDialog(wx.Dialog):
         self.check_panel = CheckPanel(self, choices, add_multi_item)
 
         # Ok and cancel buttons
-        self.buttonOk = wx.Button(self, wx.ID_OK, _("Ok"))
-        self.buttonClose = wx.Button(self, wx.ID_CANCEL, _("Cancel"))
+        self.btn_ok = wx.Button(self, wx.ID_OK, _("Ok"))
+        self.btn_close = wx.Button(self, wx.ID_CANCEL, _("Cancel"))
 
         # Another events
-        self.Bind(wx.EVT_CLOSE, self.OnClose)
-        self.Bind(wx.EVT_BUTTON, self.OnOk, self.buttonOk)
-        self.Bind(wx.EVT_BUTTON, self.OnClose, self.buttonClose)
+        self.Bind(wx.EVT_CLOSE, self.close_window)
+        self.Bind(wx.EVT_BUTTON, self.commit, self.btn_ok)
+        self.Bind(wx.EVT_BUTTON, self.close_window, self.btn_close)
 
-        # Sizer
-        boxsizer = wx.BoxSizer(wx.VERTICAL)
-        boxsizer.Add(self.check_panel, 1, wx.EXPAND | wx.ALL, 5)
-
-        btnsizer = wx.BoxSizer(wx.HORIZONTAL)
-        btnsizer.Add(self.buttonOk, 0, wx.ALIGN_RIGHT | wx.ALL, 5)
-        btnsizer.Add(self.buttonClose, 0, wx.ALIGN_RIGHT | wx.ALL, 5)
-
+        # Sizing
         sizer = wx.BoxSizer(wx.VERTICAL)
-        sizer.Add(boxsizer, 1, wx.EXPAND | wx.ALL, 0)
-        sizer.Add(btnsizer, 0, wx.ALIGN_RIGHT | wx.ALL, 0)
+        sizer.Add(self.check_panel, 1, wx.EXPAND | wx.ALL, 5)
+
+        sizer2 = wx.BoxSizer(wx.HORIZONTAL)
+        sizer2.Add(self.btn_ok, 0, wx.ALL, 5)
+        sizer2.Add(self.btn_close, 0, wx.ALL, 5)
+
+        sizer3 = wx.BoxSizer(wx.VERTICAL)
+        sizer3.Add(sizer, 1, wx.EXPAND | wx.ALL, 0)
+        sizer3.Add(sizer2, 0, wx.ALIGN_RIGHT | wx.ALL, 0)
 
         self.SetAutoLayout(True)
-        self.SetSizer(sizer)
+        self.SetSizerAndFit(sizer3)
         self.Layout()
-
-        self.Fit()
-        self.SetMinSize(self.GetBestSize())
 
         # Set last dimension
         conf.opt["dimensions"].load_dim(self)
 
-    def OnOk(self, event):
-        self.OnClose(event, wx.ID_OK)
+    def commit(self, evt):
+        self.close_window(evt, wx.ID_OK)
 
-    def OnClose(self, event, returnid=None):
+    def close_window(self, evt, returnid=None):
         # Save last pos, size
         conf.opt["dimensions"].save_dim(self)
         if self.parent:
-            self.EndModal(returnid or event.GetId())
+            self.EndModal(returnid or evt.GetId())
         else:
             self.Destroy()
 
-    def SetSelection(self, items):
-        self.check_panel.SetSelection(items)
+    def set_selection(self, items):
+        self.check_panel.set_selection(items)
 
-    def GetSelection(self):
-        return self.check_panel.GetSelection()
+    def get_selection(self):
+        return self.check_panel.get_selection()
 
 
 class CheckPopup(wx.PopupTransientWindow):
     def __init__(self, parent, choices=[], endfunc=None, add_multi_item=False):
-        super().__init__(parent, flags=wx.SIMPLE_BORDER)
+        super().__init__(parent, flags=wx.NO_BORDER | wx.PU_CONTAINS_CONTROLS)
 
         self.parent = parent
 
@@ -157,35 +139,36 @@ class CheckPopup(wx.PopupTransientWindow):
         self.check_panel = CheckPanel(self, choices, add_multi_item)
 
         # Another events
-        self.Bind(wx.EVT_KEY_UP, self.OnKey)
+        self.Bind(wx.EVT_KEY_UP, self.key_stroke)
 
-        # Sizer
-        boxsizer = wx.BoxSizer(wx.VERTICAL)
-        boxsizer.Add(self.check_panel, 1, wx.EXPAND | wx.ALL, 0)
-
+        # Sizing
         sizer = wx.BoxSizer(wx.VERTICAL)
-        sizer.Add(boxsizer, 0, wx.EXPAND | wx.ALL, 1)
+        sizer.Add(self.check_panel, 1, wx.EXPAND | wx.ALL, 0)
+
+        sizer2 = wx.BoxSizer(wx.VERTICAL)
+        sizer2.Add(sizer, 0, wx.EXPAND | wx.ALL, 1)
 
         self.SetAutoLayout(True)
-        self.SetSizer(sizer)
+        self.SetSizerAndFit(sizer2)
         self.Layout()
-        self.Fit()
 
-    #==========#
+    # ========== #
 
-    def OnKey(self, event):
+    def OnDismiss(self):
+        """Overwrites original wx-method from wx.PopupTransientWindow"""
+        if self.endfunc:
+            self.endfunc(self.check_panel.get_selection())
+
+    # ========== #
+
+    def key_stroke(self, evt):
         # Do updating after releasing ctrl-key
-        key = event.GetKeyCode()
+        key = evt.GetKeyCode()
         if key == wx.WXK_RETURN:
             self.Dismiss()
         elif key == wx.WXK_ESCAPE:
             self.Dismiss()
-        event.Skip()
+        evt.Skip()
 
-    def OnDismiss(self):
-        # Virtual method from wx.popuptransientwindow
-        if self.endfunc:
-            self.endfunc(self.check_panel.GetSelection())
-
-    def SetSelection(self, items):
-        self.check_panel.SetSelection(items)
+    def set_selection(self, items):
+        self.check_panel.set_selection(items)

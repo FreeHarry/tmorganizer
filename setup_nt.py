@@ -1,7 +1,7 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 The setup_nt module for this project. It uses cx_freeze for building the
@@ -14,7 +14,7 @@ https://cx-freeze.readthedocs.io/en/latest/index.html
 import os
 import subprocess
 
-from cx_Freeze import setup, Executable
+from cx_Freeze import Executable, setup
 
 import ablib
 import ablib.pkginfo
@@ -24,11 +24,10 @@ from tmorganizer import PKG_INFO
 HERE = os.path.abspath(os.path.dirname(__file__))
 FOP_DIR = os.path.expandvars(os.path.join("%ProgramFiles(x86)%", "fop"))
 INNO_SETUP_EXE = os.path.expandvars(
-    os.path.join("%ProgramFiles(x86)%", "Inno Setup 6", "iscc.exe"))
+    os.path.join("%ProgramFiles(x86)%", "Inno Setup 6", "iscc.exe")
+)
 PKG_DATA_MAP = {
-    "": [
-        "include CHANGELOG.md LICENSE.txt",
-    ],
+    "": ["include CHANGELOG.md LICENSE.txt",],
     PKG_INFO["name"]: [
         "recursive-include config *",
         "recursive-include doc *",
@@ -36,13 +35,10 @@ PKG_DATA_MAP = {
         "recursive-include resources *",
         "recursive-include templates *",
     ],
-    (FOP_DIR, "fop"): [
-        "global-include *",
-        "prune examples",
-    ]
+    (FOP_DIR, "fop"): ["global-include *", "prune examples",],
 }
 
-#=============================================================================#
+# ============================================================================ #
 
 # Build setup
 setup_args = {
@@ -68,9 +64,10 @@ setup_args = {
     },
     "executables": [
         Executable(
-            script=os.path.join(PKG_INFO["name"], "launcher.py"),
+            script=os.path.join(PKG_INFO["name"], "__main__.py"),
             initScript="Console",
-            base='Win32GUI',
+            base="Win32GUI",
+            # base="Console",
             targetName="{}.exe".format(PKG_INFO["name"]),
             icon=os.path.join(PKG_INFO["name"], "resources", "app.ico"),
             copyright="{copyright}".format(**PKG_INFO),

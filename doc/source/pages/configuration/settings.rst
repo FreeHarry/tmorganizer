@@ -221,8 +221,8 @@ when testing new Print templates, because you can retrace errors much easier.
 
 If this option is off, the printing process runs in silent mode.
 
-Close automatically, if the window loose the focus
---------------------------------------------------
+Close status automatically if the window loose the focus
+--------------------------------------------------------
 
 Closes the status display automatically if the window loose its focus.
 

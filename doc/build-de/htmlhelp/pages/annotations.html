@@ -1,0 +1,283 @@
+
+
+<!doctype html>
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=cp1252" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta content="IE=edge" http-equiv="X-UA-Compatible" />
+
+    <title>Anmerkungen</title>
+    <link rel="stylesheet" href="../_static/bizstyle.css" type="text/css" />
+    <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/bizstyle-custom.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/colors.css" />
+    <link rel="index" title="Stichwortverzeichnis" href="../genindex.html" />
+    <link rel="prev" title="E-Mail-Benachrichtigung" href="configuration/mailing.html" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <!--[if lt IE 9]>
+    <script src="_static/css3-mediaqueries.js"></script>
+    <![endif]-->
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="Stichwortverzeichnis"
+             accesskey="I">Index</a></li>
+        <li class="right" >
+          <a href="configuration/mailing.html" title="E-Mail-Benachrichtigung"
+             accesskey="P">zurück</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">TMOrganizer 2.4 Dokumentation</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Anmerkungen</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+          <div class="body" role="main">
+            
+  <div class="section" id="annotations">
+<h1>Anmerkungen</h1>
+<p>Diese Seite enthält einige zusätzliche Erklärungen und Spezifikationen zu diesem Handbuch.</p>
+<div class="section" id="wildcards">
+<span id="id1"></span><h2>Wildcards</h2>
+<p>Wildcards sind Platzhalter. Sie repräsentieren eines oder mehrere Zeichen und vereinfachen z.B. Suchanfragen. Die Tabelle unten zeigt die Unix shell-style wildcards, die im TMOrganizer unterstützt werden.</p>
+<table border="1" class="docutils align-default">
+<colgroup>
+<col width="26%" />
+<col width="74%" />
+</colgroup>
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Wildcard</th>
+<th class="head">Beschreibung</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td><code class="docutils literal notranslate"><span class="pre">*</span></code></td>
+<td>Steht für alles.</td>
+</tr>
+<tr class="row-odd"><td><code class="docutils literal notranslate"><span class="pre">?</span></code></td>
+<td>Steht für ein einzelnes Zeichen.</td>
+</tr>
+<tr class="row-even"><td><code class="docutils literal notranslate"><span class="pre">[seq]</span></code></td>
+<td>Steht für jedes Zeichen innerhalb seq.</td>
+</tr>
+<tr class="row-odd"><td><code class="docutils literal notranslate"><span class="pre">[!seq]</span></code></td>
+<td>Steht für jedes Zeichen außerhalb seq.</td>
+</tr>
+</tbody>
+</table>
+<p>Der TMOrganizer unterstützt zusätzlich den Gebrauch von multiplen Wildcard-Mustern hintereinander. Sie lassen sich durch einen senkrechten Strich <code class="docutils literal notranslate"><span class="pre">|</span></code> separieren, wobei dann jedes Muster isoliert betrachtet wird (z.B. <code class="docutils literal notranslate"><span class="pre">Muster-1|Muster-2</span></code>).</p>
+</div>
+<div class="section" id="regular-expressions">
+<span id="regex"></span><h2>Reguläre Ausdrücke</h2>
+<p>Reguläre Ausdrücke eröffnen eine mächtige Form der Suche. Der TMOrganizer nutzt die Syntax der Programmiersprache <code class="docutils literal notranslate"><span class="pre">Python</span></code>. Innerhalb eines regulären Ausdrucks gibt es bestimmte Metazeichen mit einer speziellen Bedeutung (z.B. <code class="docutils literal notranslate"><span class="pre">|</span> <span class="pre">?</span> <span class="pre">+</span> <span class="pre">-</span> <span class="pre">*</span> <span class="pre">^</span> <span class="pre">\</span> <span class="pre">$</span></code>). Die Metaqualität kann aufgehoben werden indem man einen Backslash (<code class="docutils literal notranslate"><span class="pre">\</span></code>) davor stellt. Alle anderen Zeichen stehen für sich selbst.</p>
+<p>Die folgende Tabelle zeigte eine kurze Übersicht über die wichtigsten Metazeichen innerhalb eines regulären Ausdrucks und deren Bedeutung.</p>
+<table border="1" class="colwidths-auto docutils align-default">
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Metazeichen</th>
+<th class="head">Beschreibung</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td><code class="docutils literal notranslate"><span class="pre">^</span></code></td>
+<td>Steht für den Start von Zeile oder Text.</td>
+</tr>
+<tr class="row-odd"><td><code class="docutils literal notranslate"><span class="pre">$</span></code></td>
+<td>Steht für das Ende von Zeile oder Text.</td>
+</tr>
+<tr class="row-even"><td><code class="docutils literal notranslate"><span class="pre">\</span></code></td>
+<td>Hebt die Metaqualität auf (z.B. <code class="docutils literal notranslate"><span class="pre">\*</span></code>, <code class="docutils literal notranslate"><span class="pre">\?</span></code>) oder signalisiert eine spezielle Sequenz.</td>
+</tr>
+<tr class="row-odd"><td><code class="docutils literal notranslate"><span class="pre">.</span></code></td>
+<td>Steht normalerweise für jedes Zeichen außer dem Zeilenendezeichen. Innerhalb <code class="docutils literal notranslate"><span class="pre">[]</span></code> steht es für sich selbst.</td>
+</tr>
+<tr class="row-even"><td><code class="docutils literal notranslate"><span class="pre">?</span></code></td>
+<td>Steht für das vorangehende Element 0 oder 1 mal.</td>
+</tr>
+<tr class="row-odd"><td><code class="docutils literal notranslate"><span class="pre">+</span></code></td>
+<td>Steht für das vorangehende Element 1 oder x mal.</td>
+</tr>
+<tr class="row-even"><td><code class="docutils literal notranslate"><span class="pre">*</span></code></td>
+<td>Steht für das vorangehende Element 0 oder x mal.</td>
+</tr>
+<tr class="row-odd"><td><code class="docutils literal notranslate"><span class="pre">|</span></code></td>
+<td>Trennt alternative Möglichkeiten (z.B. <code class="docutils literal notranslate"><span class="pre">ABC|abc</span></code>).</td>
+</tr>
+<tr class="row-even"><td><code class="docutils literal notranslate"><span class="pre">{M,N}</span></code></td>
+<td>Kennzeichnet das Minimum <code class="docutils literal notranslate"><span class="pre">M</span></code> und das Maximum <code class="docutils literal notranslate"><span class="pre">N</span></code> an Wiederholungen. <code class="docutils literal notranslate"><span class="pre">M</span></code> kann 0 sein und <code class="docutils literal notranslate"><span class="pre">N</span></code> kann weggelassen werden.</td>
+</tr>
+<tr class="row-odd"><td><code class="docutils literal notranslate"><span class="pre">[…]</span></code></td>
+<td>Kennzeichnet ein Set an Zeichen.</td>
+</tr>
+<tr class="row-even"><td><code class="docutils literal notranslate"><span class="pre">[^…]</span></code></td>
+<td>Steht für jedes Zeichen außer für diejenigen innerhalb des Sets.</td>
+</tr>
+<tr class="row-odd"><td><code class="docutils literal notranslate"><span class="pre">\d</span></code></td>
+<td>Steht für eine Ziffer. Entspricht normalerweise <code class="docutils literal notranslate"><span class="pre">[0-9]</span></code>.</td>
+</tr>
+<tr class="row-even"><td><code class="docutils literal notranslate"><span class="pre">\D</span></code></td>
+<td>Steht für eine Nicht-Ziffer. Entspricht normalerweise <code class="docutils literal notranslate"><span class="pre">[^0-9]</span></code>.</td>
+</tr>
+<tr class="row-odd"><td><code class="docutils literal notranslate"><span class="pre">\s</span></code></td>
+<td>Steht für ein Zwischenraumzeichen (z.B. Leerzeichen, …).</td>
+</tr>
+<tr class="row-even"><td><code class="docutils literal notranslate"><span class="pre">\S</span></code></td>
+<td>Steht für alles was kein Zwischenraumzeichen ist.</td>
+</tr>
+<tr class="row-odd"><td><code class="docutils literal notranslate"><span class="pre">\w</span></code></td>
+<td>Steht für ein alpha-numerisches Zeichen, <code class="docutils literal notranslate"><span class="pre">_</span></code> eingeschlossen. Entspricht normalerweise <code class="docutils literal notranslate"><span class="pre">[A-Za-z0-9_]</span></code>.</td>
+</tr>
+<tr class="row-even"><td><code class="docutils literal notranslate"><span class="pre">\W</span></code></td>
+<td>Steht für alles was kein alpha-numerisches Zeichen ist, <code class="docutils literal notranslate"><span class="pre">_</span></code> ausgeschlossen. Entspricht normalerweise <code class="docutils literal notranslate"><span class="pre">[^A-Za-z0-9_]</span></code>.</td>
+</tr>
+<tr class="row-odd"><td><code class="docutils literal notranslate"><span class="pre">(</span> <span class="pre">)</span></code></td>
+<td>Gruppiert eine Reihe von Elementen zu einem kombinierten Element.</td>
+</tr>
+</tbody>
+</table>
+<p>Für weitere Details und Information siehe auch <a class="reference external" href="https://docs.python.org/3/library/re.html#regular-expression-syntax" target="_blank">Python Regular Expression Syntax</a>.</p>
+</div>
+<div class="section" id="keyboard-shortcuts">
+<span id="shortcuts"></span><h2>Tastenkombinationen</h2>
+<table border="1" class="colwidths-auto docutils align-default">
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Tastenkürzel</th>
+<th class="head">Beschreibung</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td><span class="steel">Menübar</span></td>
+<td>&#160;</td>
+</tr>
+<tr class="row-odd"><td>CTRL+N</td>
+<td>Öffnet ein neues Projekt.</td>
+</tr>
+<tr class="row-even"><td>CTRL+O</td>
+<td>Zeigt einen Dialog zum Öffnen eines vorhandenen Projekts.</td>
+</tr>
+<tr class="row-odd"><td>CTRL+W</td>
+<td>Schließt das aktuelle Projekt.</td>
+</tr>
+<tr class="row-even"><td>CTRL+S</td>
+<td>Speichert das aktuelle Projekt.</td>
+</tr>
+<tr class="row-odd"><td>CTRL+E</td>
+<td>Öffnet die Projekteigenschaften.</td>
+</tr>
+<tr class="row-even"><td>CTRL+P</td>
+<td>Öffnet den Druck-Auswahl-Dialog.</td>
+</tr>
+<tr class="row-odd"><td>F1</td>
+<td>Öffnet die Hilfe.</td>
+</tr>
+<tr class="row-even"><td><span class="steel">Verwaltungsfenster</span></td>
+<td>&#160;</td>
+</tr>
+<tr class="row-odd"><td>CTRL+Q</td>
+<td>Ermittelt und setzt die optimale Spaltenbreite der Liste.</td>
+</tr>
+<tr class="row-even"><td>CTRL+A</td>
+<td>Markiert alle Objekte der Liste (nur wenn multiple Selektion erlaubt).</td>
+</tr>
+<tr class="row-odd"><td>CTRL+SHIFT+A</td>
+<td>Demarkiert alle Objekte der Liste.</td>
+</tr>
+<tr class="row-even"><td>ENTF</td>
+<td>Löschen oder Freigeben der markierten Objekte.</td>
+</tr>
+<tr class="row-odd"><td>F2</td>
+<td>Öffnet den Dialog zum Editieren.</td>
+</tr>
+<tr class="row-even"><td>F5</td>
+<td>Liste neu laden/aktualisieren.</td>
+</tr>
+<tr class="row-odd"><td>F7</td>
+<td>Setzt den Eingabe-Fokus in die Suchzeile.</td>
+</tr>
+<tr class="row-even"><td><span class="steel">Hauptansicht</span></td>
+<td>&#160;</td>
+</tr>
+<tr class="row-odd"><td>CTRL+Q</td>
+<td>Ermittelt und setzt die optimale Spaltenbreite der Liste.</td>
+</tr>
+<tr class="row-even"><td>CTRL+A</td>
+<td>Markiert alle Objekte des Baumes.</td>
+</tr>
+<tr class="row-odd"><td>CTRL+SHIFT+A</td>
+<td>Demarkiert alle Objekte des Baumes.</td>
+</tr>
+<tr class="row-even"><td>CTRL+D</td>
+<td>Dupliziert Objekte für einen neuen Raum.</td>
+</tr>
+<tr class="row-odd"><td>CTRL+I</td>
+<td>Neue Knoten hinzufügen.</td>
+</tr>
+<tr class="row-even"><td>CTRL+C</td>
+<td>Markierte Objekte kopieren.</td>
+</tr>
+<tr class="row-odd"><td>CTRL+X</td>
+<td>Markierte Objekte ausschneiden.</td>
+</tr>
+<tr class="row-even"><td>CTRL+V</td>
+<td>Markierte Objekte einfügen.</td>
+</tr>
+<tr class="row-odd"><td>ENTF</td>
+<td>Löschen oder Freigeben der markierten Objekte.</td>
+</tr>
+<tr class="row-even"><td>F3</td>
+<td>Springt zur nächsten Übereinstimmung der Suche.</td>
+</tr>
+<tr class="row-odd"><td>SHIFT+F3</td>
+<td>Springt zur vorherigen Übereinstimmung der Suche.</td>
+</tr>
+<tr class="row-even"><td>F2</td>
+<td>Öffnet den Dialog zum Editieren.</td>
+</tr>
+<tr class="row-odd"><td>F7</td>
+<td>Setzt den Eingabe-Fokus in das Suchfenster.</td>
+</tr>
+<tr class="row-even"><td>F9</td>
+<td>Maximieren/Wiederherstellen des Zusammenkunftsbaums der Hauptansicht.</td>
+</tr>
+<tr class="row-odd"><td><span class="steel">Sonstige</span></td>
+<td>&#160;</td>
+</tr>
+<tr class="row-even"><td>F1</td>
+<td>Öffnet die Hilfe.</td>
+</tr>
+<tr class="row-odd"><td>ESC</td>
+<td>Schließt geöffnete Dialoge.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+
+            <div class="clearer"></div>
+          </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="Stichwortverzeichnis"
+             >Index</a></li>
+        <li class="right" >
+          <a href="configuration/mailing.html" title="E-Mail-Benachrichtigung"
+             >zurück</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">TMOrganizer 2.4 Dokumentation</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Anmerkungen</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2016-2020 Harald Hanöfner.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 3.2.1.
+    </div>
+  </body>
+</html>

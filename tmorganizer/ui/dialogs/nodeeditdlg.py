@@ -1,7 +1,7 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 Shows a dialog that allows editing of as many as you like Node objects.
@@ -10,13 +10,13 @@ Shows a dialog that allows editing of as many as you like Node objects.
 import datetime
 
 import wx
-from wx.lib import masked
 from wx.adv import BitmapComboBox, DatePickerCtrl
+from wx.lib import masked
 
 from tmorganizer import conf, imglib
 from tmorganizer.core import units
+from tmorganizer.ui.dialogs import conflictdlg, nameeditdlg, studyeditdlg
 from tmorganizer.utils import ubase
-from tmorganizer.ui.dialogs import nameeditdlg, studyeditdlg, conflictdlg
 
 # Button return values
 ID_CANCEL = 0
@@ -25,7 +25,8 @@ ID_UNCHANGED = 2
 
 _lastpage = [0]
 
-#=============================================================================#
+# ============================================================================ #
+
 
 def build_combined_node(nodes):
     # Make a copy of the first node
@@ -46,7 +47,7 @@ def build_combined_node(nodes):
         ("comment", conf.JOKER),
         ("length", (0, conf.JOKER)),
         ("gap", -1),
-        ):
+    ):
         if hasattr(nodes[0], attr):
             cur_value = getattr(nodes[0], attr)
             setattr(combined_node, attr, cur_value)
@@ -100,14 +101,19 @@ def build_combined_node(nodes):
     return combined_node
 
 
-#=============================================================================#
+# ============================================================================ #
 
 
 class NodeEditDialog(wx.Dialog):
     def __init__(self, parent, nodes):
         super().__init__(
-            parent, -1, "", (-1, -1), (-1, -1),
-            style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
+            parent,
+            -1,
+            "",
+            (-1, -1),
+            (-1, -1),
+            style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
+        )
         self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
 
         # Build the node type checker
@@ -117,20 +123,25 @@ class NodeEditDialog(wx.Dialog):
 
         # Set title
         if self.is_mnode:
-            self.SetTitle(ngettext(
-                "Edit meeting", "Edit {num} meetings",
-                len(nodes)).format(num=len(nodes)))
+            self.SetTitle(
+                ngettext(
+                    "Edit meeting", "Edit {num} meetings", len(nodes)
+                ).format(num=len(nodes))
+            )
         elif self.is_fnode:
-            self.SetTitle(ngettext(
-                "Edit folder", "Edit {num} folder",
-                len(nodes)).format(num=len(nodes)))
+            self.SetTitle(
+                ngettext("Edit folder", "Edit {num} folder", len(nodes)).format(
+                    num=len(nodes)
+                )
+            )
         elif self.is_jnode:
-            self.SetTitle(ngettext(
-                "Edit assignment", "Edit {num} assignments",
-                len(nodes)).format(num=len(nodes)))
+            self.SetTitle(
+                ngettext(
+                    "Edit assignment", "Edit {num} assignments", len(nodes)
+                ).format(num=len(nodes))
+            )
         else:
-            self.SetTitle(_("Edit {num} nodes").format(
-                num=len(nodes)))
+            self.SetTitle(_("Edit {num} nodes").format(num=len(nodes)))
 
         # Variables
         self.parent = parent
@@ -146,8 +157,14 @@ class NodeEditDialog(wx.Dialog):
         # Widgets
         self.nb = wx.Notebook(self, -1, style=wx.NB_MULTILINE)
 
-        self.win1 = Description(self.nb, self.node, self.nodes,
-                                self.is_mnode, self.is_fnode, self.is_jnode)
+        self.win1 = Description(
+            self.nb,
+            self.node,
+            self.nodes,
+            self.is_mnode,
+            self.is_fnode,
+            self.is_jnode,
+        )
         self.nb.AddPage(self.win1, _("Description"))
 
         self.win2 = Participants(self.nb, self.node)
@@ -157,37 +174,34 @@ class NodeEditDialog(wx.Dialog):
         self.nb.AddPage(self.win3, _("Comment"))
 
         self.b1 = wx.Button(self, wx.ID_OK, _("Ok"))
-        self.Bind(wx.EVT_BUTTON, self.OnOk, self.b1)
+        self.Bind(wx.EVT_BUTTON, self.commit, self.b1)
         self.b2 = wx.Button(self, wx.ID_CANCEL, _("Cancel"))
-        self.Bind(wx.EVT_BUTTON, self.OnClose, self.b2)
+        self.Bind(wx.EVT_BUTTON, self.close_window, self.b2)
 
-        # Sizer
-        self.Box2000 = wx.BoxSizer(wx.HORIZONTAL)
-        self.Box2000.Add(self.b1, 1, wx.EXPAND | wx.ALL, 5)
-        self.Box2000.Add(self.b2, 1, wx.EXPAND | wx.ALL, 5)
+        # Sizing
+        sizer = wx.BoxSizer(wx.HORIZONTAL)
+        sizer.Add(self.b1, 1, wx.EXPAND | wx.ALL, 5)
+        sizer.Add(self.b2, 1, wx.EXPAND | wx.ALL, 5)
 
-        self.BoxAll = wx.BoxSizer(wx.VERTICAL)
-        self.BoxAll.Add(self.nb, 1, wx.EXPAND | wx.ALL, 3)
-        self.BoxAll.Add(self.Box2000, 0, wx.ALIGN_RIGHT | wx.ALL, 3)
+        sizer2 = wx.BoxSizer(wx.VERTICAL)
+        sizer2.Add(self.nb, 1, wx.EXPAND | wx.ALL, 3)
+        sizer2.Add(sizer, 0, wx.ALIGN_RIGHT | wx.ALL, 3)
 
         self.nb.SetSelection(_lastpage[0])
         self.SetAutoLayout(True)
-        self.SetSizer(self.BoxAll)
+        self.SetSizerAndFit(sizer2)
         self.Layout()
-
-        self.Fit()
-        self.SetMinSize(self.GetBestSize())
 
         # Set last dimension
         conf.opt["dimensions"].load_dim(self)
 
-    #==========#
+    # ========== #
 
-    def ResetNode(self):
+    def reset_node(self):
         # Update the working node to all modifications
-        self.win1.ResetNode()
-        self.win2.ResetNode()
-        self.win3.ResetNode()
+        self.win1.reset_node()
+        self.win2.reset_node()
+        self.win3.reset_node()
 
         # Ensure orgnode is also a joker if name was swaped into a joker.
         # Otherwise joker would be set as name, what is wrong.
@@ -196,13 +210,26 @@ class NodeEditDialog(wx.Dialog):
 
         # Build compare buffers
         is_multi_edit = len(self.nodes) > 1
-        attr_names = ["dt", "mtyp", "title", "typ", "name", "assistants",
-                      "scheme", "study", "study_src", "comment", "length",
-                      "gap"]
+        attr_names = [
+            "dt",
+            "mtyp",
+            "title",
+            "typ",
+            "name",
+            "assistants",
+            "scheme",
+            "study",
+            "study_src",
+            "comment",
+            "length",
+            "gap",
+        ]
         cmp_buf = self.orgnode.get_cmp_buffer(
-            attr_names, respect_dict_order=True)
+            attr_names, respect_dict_order=True
+        )
         cmp_buf_updated = self.node.get_cmp_buffer(
-            attr_names, respect_dict_order=True)
+            attr_names, respect_dict_order=True
+        )
 
         # Update all given nodes
         if cmp_buf != cmp_buf_updated:
@@ -213,24 +240,28 @@ class NodeEditDialog(wx.Dialog):
                     dt = self.node.get_dt()
                     if is_multi_edit:
                         # In multi mode only the time can changed
-                        dt = node.get_dt().replace(hour=dt.hour,
-                                                   minute=dt.minute)
+                        dt = node.get_dt().replace(
+                            hour=dt.hour, minute=dt.minute
+                        )
                     existnode = conf.p.meetings.get(dt)
                     if existnode in (None, node) and dt not in newdts:
                         newdts.append(dt)
                         continue
                     msgdlg = wx.MessageDialog(
                         self,
-                        _("Date or time modification not possible.\nThere is "
-                          "already another meeting!"),
+                        _(
+                            "Date or time modification not possible.\nThere is "
+                            "already another meeting!"
+                        ),
                         _("Date modification forbidden"),
-                        wx.OK | wx.ICON_ERROR)
+                        wx.OK | wx.ICON_ERROR,
+                    )
                     msgdlg.ShowModal()
                     return ID_CANCEL
 
             # Check and show warnings in an dialog if there are one
             if conf.opt["warning/atNodeDlg"] and len(self.nodes) == 1:
-                if conflictdlg.FindConflicts(self.parent, self.node):
+                if conflictdlg.find_conflicts(self.parent, self.node):
                     return ID_CANCEL
 
             # Do update
@@ -243,10 +274,11 @@ class NodeEditDialog(wx.Dialog):
 
                         # Consider the dict order when comparing
                         if isinstance(value, dict):
-                            equal = (list(value.items()) ==
-                                     list(newvalue.items()))
+                            equal = list(value.items()) == list(
+                                newvalue.items()
+                            )
                         else:
-                            equal = (newvalue == value)
+                            equal = newvalue == value
 
                         # Set modified values
                         if not equal:
@@ -277,19 +309,19 @@ class NodeEditDialog(wx.Dialog):
             return ID_UPDATE
         return ID_UNCHANGED
 
-    def OnOk(self, event):
-        value = self.ResetNode()
+    def commit(self, evt):
+        value = self.reset_node()
         if value == ID_CANCEL:
             return
         elif value == ID_UNCHANGED:
-            event.SetId(wx.ID_CANCEL)
-        self.OnClose(event)
+            evt.SetId(wx.ID_CANCEL)
+        self.close_window(evt)
 
-    def OnClose(self, event):
+    def close_window(self, evt):
         _lastpage[0] = self.nb.GetSelection()
         conf.opt["dimensions"].save_dim(self)  # save dimension
         if self.parent:
-            self.EndModal(event.GetId())
+            self.EndModal(evt.GetId())
         else:
             self.Destroy()
 
@@ -323,66 +355,80 @@ class Description(wx.Panel):
         stbox1 = wx.StaticBox(self, -1, _("Date and Meeting type"))
         stbox1.SetForegroundColour(conf.FG_COLOR_TITLE)
         self.st1 = wx.StaticText(self, -1, "")
-        self.st1.SetMinSize((max(self.st1.GetTextExtent(d)[0]
-                                 for d in conf.DAYABBR), -1))
+        self.st1.SetMinSize(
+            (max(self.st1.GetTextExtent(d)[0] for d in conf.DAYABBR), -1)
+        )
         self.st1.Show(len(self.nodes) == 1)
-        self.dpc1 = DatePickerCtrl(self, -1, self.node.get_wx_dt(),
-                                   style=wx.adv.DP_DROPDOWN)
+        self.dpc1 = DatePickerCtrl(
+            self, -1, self.node.get_wx_dt(), style=wx.adv.DP_DROPDOWN
+        )
         self.dpc1.Show(len(self.nodes) == 1)
-        self.dpc1.Bind(wx.adv.EVT_DATE_CHANGED, self.OnDateChanged)
+        self.dpc1.Bind(wx.adv.EVT_DATE_CHANGED, self.date_changed)
 
-        self.tc1 = wx.TextCtrl(self, -1, conf.JOKER,
-                               style=wx.TE_RICH2 | wx.TE_READONLY)
+        self.tc1 = wx.TextCtrl(
+            self, -1, conf.JOKER, style=wx.TE_RICH2 | wx.TE_READONLY
+        )
         self.tc1.Show(len(self.nodes) > 1)
         if len(self.nodes) > 1:
             self.tc1.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
 
         self.spinb1 = wx.SpinButton(
-            self, -1, size=(-1, self.dpc1.GetSize().height),
-            style=wx.SP_VERTICAL)
+            self,
+            -1,
+            size=(-1, self.dpc1.GetSize().height),
+            style=wx.SP_VERTICAL,
+        )
 
         self.timectrl = masked.TimeCtrl(
-            self, -1, fmt24hr=True, spinButton=self.spinb1,
-            displaySeconds=False)
+            self, -1, fmt24hr=True, spinButton=self.spinb1, displaySeconds=False
+        )
         self.timectrl.SetValue(ubase.uts(common_time, conf.TIME_FORM_HM))
         self.timectrl.SetFont(wx.NORMAL_FONT)
-        self.OnDateChanged(None)
+        self.date_changed(None)
 
-        self.cb1 = BitmapComboBox(self, -1, "", style=wx.CB_READONLY)
-        self.BuildMTypeList()
+        self.cmb1 = BitmapComboBox(self, -1, "", style=wx.CB_READONLY)
+        self.build_mtype_list()
 
         #
         stbox2 = wx.StaticBox(self, -1, _("Type, Title and Length"))
         stbox2.SetForegroundColour(conf.FG_COLOR_TITLE)
-        self.cb2 = BitmapComboBox(self, -1, "", style=wx.CB_READONLY)
+        self.cmb2 = BitmapComboBox(self, -1, "", style=wx.CB_READONLY)
 
-        self.tc2 = wx.TextCtrl(self, -1, self.node.title, size=(280, -1),
-                               style=wx.TE_MULTILINE | wx.TE_RICH2)
+        self.tc2 = wx.TextCtrl(
+            self,
+            -1,
+            self.node.title,
+            size=(280, -1),
+            style=wx.TE_MULTILINE | wx.TE_RICH2,
+        )
         if self.node.title == conf.JOKER:
             self.tc2.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
 
         bmp = imglib.bmp(r"stopwatch")
         length = self.node.length[1] or str(self.node.length[0])
         self.sb1 = wx.StaticBitmap(self, -1, bmp)
-        self.tc3 = wx.TextCtrl(self, -1, length, size=(100, -1),
-                               style=wx.TE_RIGHT)
+        self.tc3 = wx.TextCtrl(
+            self, -1, length, size=(100, -1), style=wx.TE_RIGHT
+        )
         self.tc3.SetToolTip(_("Length (in minutes)"))
-        self.tc3.Bind(wx.EVT_KEY_DOWN, self.OnKeyOwnSpinCtrl)
+        self.tc3.Bind(wx.EVT_KEY_DOWN, self.key_own_spin_ctrl)
         self.spinb2 = wx.SpinButton(
-            self, -1, size=(-1, self.tc3.GetSize().height),
-            style=wx.SP_VERTICAL)
-        self.spinb2.Bind(wx.EVT_SPIN_UP, self.OnSpinButton2Up)
-        self.spinb2.Bind(wx.EVT_SPIN_DOWN, self.OnSpinButton2Down)
+            self, -1, size=(-1, self.tc3.GetSize().height), style=wx.SP_VERTICAL
+        )
+        self.spinb2.Bind(wx.EVT_SPIN_UP, self.spin_button2_up)
+        self.spinb2.Bind(wx.EVT_SPIN_DOWN, self.spin_button2_down)
         if length == conf.JOKER:
             self.tc3.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
 
         self.st_gap = wx.StaticText(self, -1, _("Extra:"))
         self.sc1 = wx.SpinCtrl(self, -1, str(self.node.gap))
         self.sc1.SetToolTip(
-            _("Extra distance to the next assignment (in minutes)"))
+            _("Extra distance to the next assignment (in minutes)")
+        )
         self.sc1.SetRange(self.node.gap == -1 and -1 or 0, 60)
-        self.sc1.SetMinSize(self.sc1.GetSizeFromTextSize(
-                            self.sc1.GetTextExtent('0' * 2)))
+        self.sc1.SetMinSize(
+            self.sc1.GetSizeFromTextSize(self.sc1.GetTextExtent("0" * 2))
+        )
         if self.node.gap == -1:
             self.sc1.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
 
@@ -390,99 +436,102 @@ class Description(wx.Panel):
         stbox3 = wx.StaticBox(self, -1, _("Scheme"))
         stbox3.SetForegroundColour(conf.FG_COLOR_TITLE)
         self.tc4 = wx.TextCtrl(
-            self, -1, self.node.scheme, size=(-1, 100),
-            style=wx.TE_MULTILINE | wx.TE_RICH2)
+            self,
+            -1,
+            self.node.scheme,
+            size=(-1, 100),
+            style=wx.TE_MULTILINE | wx.TE_RICH2,
+        )
         if self.node.scheme == conf.JOKER:
             self.tc4.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
 
         #
         stbox4 = wx.StaticBox(self, -1, _("Study"))
         stbox4.SetForegroundColour(conf.FG_COLOR_TITLE)
-        self.BuildATypeList()
-        self.tc5 = wx.TextCtrl(
-            self, -1, "", style=wx.TE_RICH2 | wx.TE_READONLY)
+        self.build_atype_list()
+        self.tc5 = wx.TextCtrl(self, -1, "", style=wx.TE_RICH2 | wx.TE_READONLY)
 
         bmp = imglib.bmp(r"study-edit")
-        self.but_study = wx.Button(self, -1, style=wx.BU_EXACTFIT)
-        self.but_study.SetToolTip(_("Edit study"))
-        self.but_study.SetBitmap(bmp)
-        self.Bind(wx.EVT_BUTTON, self.EditStudy, self.but_study)
-        self.but_study.Enable(self.is_jnode)
+        self.btn_study = wx.Button(self, -1, style=wx.BU_EXACTFIT)
+        self.btn_study.SetToolTip(_("Edit study"))
+        self.btn_study.SetBitmap(bmp)
+        self.Bind(wx.EVT_BUTTON, self.edit_study, self.btn_study)
+        self.btn_study.Enable(self.is_jnode)
         if self.is_jnode:
             self.tc5.SetValue(self.node.get_study_str(mode=2))
             if conf.JOKER in (self.node.study_src, self.node.study):
                 self.tc5.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
 
-        # Sizer
-        self.Box10 = wx.StaticBoxSizer(stbox1, wx.HORIZONTAL)
-        self.Box10.Add(self.st1, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 5)
-        self.Box10.Add(self.dpc1, 0, wx.EXPAND | wx.RIGHT, 0)
-        self.Box10.Add(self.tc1, 0, wx.EXPAND | wx.RIGHT, 2)
-        self.Box10.Add(self.timectrl, 0, wx.EXPAND | wx.RIGHT, 0)
-        self.Box10.Add(self.spinb1, 0, wx.EXPAND | wx.RIGHT, 0)
-        self.Box10.Add(self.cb1, 1, wx.EXPAND | wx.RIGHT, 2)
+        # Sizing
+        sizer = wx.StaticBoxSizer(stbox1, wx.HORIZONTAL)
+        sizer.Add(self.st1, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 5)
+        sizer.Add(self.dpc1, 0, wx.EXPAND | wx.RIGHT, 0)
+        sizer.Add(self.tc1, 0, wx.EXPAND | wx.RIGHT, 2)
+        sizer.Add(self.timectrl, 0, wx.EXPAND | wx.RIGHT, 0)
+        sizer.Add(self.spinb1, 0, wx.EXPAND | wx.RIGHT, 0)
+        sizer.Add(self.cmb1, 1, wx.EXPAND | wx.RIGHT, 2)
         if not self.is_mnode:
-            for win in [self.dpc1, self.timectrl, self.spinb1, self.cb1]:
+            for win in [self.dpc1, self.timectrl, self.spinb1, self.cmb1]:
                 win.Enable(False)
 
-        self.Box20 = wx.BoxSizer(wx.HORIZONTAL)
-        self.Box20.Add(self.sb1, 0, wx.EXPAND | wx.ALL, 0)
-        self.Box20.Add(self.tc3, 0, wx.EXPAND | wx.LEFT, 2)
-        self.Box20.Add(self.spinb2, 0, wx.EXPAND | wx.LEFT, 1)
+        sizer2 = wx.BoxSizer(wx.HORIZONTAL)
+        sizer2.Add(self.sb1, 0, wx.EXPAND | wx.ALL, 0)
+        sizer2.Add(self.tc3, 0, wx.EXPAND | wx.LEFT, 2)
+        sizer2.Add(self.spinb2, 0, wx.EXPAND | wx.LEFT, 1)
 
-        self.Box21 = wx.BoxSizer(wx.HORIZONTAL)
-        self.Box21.Add(self.st_gap, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 5)
-        self.Box21.Add(self.sc1, 0, wx.EXPAND | wx.ALL, 0)
+        sizer3 = wx.BoxSizer(wx.HORIZONTAL)
+        sizer3.Add(self.st_gap, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 5)
+        sizer3.Add(self.sc1, 0, wx.EXPAND | wx.ALL, 0)
 
-        self.Box22 = wx.BoxSizer(wx.VERTICAL)
-        self.Box22.Add(self.Box20, 0, wx.EXPAND | wx.BOTTOM, 2)
-        self.Box22.Add(self.Box21, 0, wx.ALIGN_RIGHT | wx.ALL, 0)
+        sizer4 = wx.BoxSizer(wx.VERTICAL)
+        sizer4.Add(sizer2, 0, wx.EXPAND | wx.BOTTOM, 2)
+        sizer4.Add(sizer3, 0, wx.ALIGN_RIGHT | wx.ALL, 0)
 
-        self.Box23 = wx.BoxSizer(wx.HORIZONTAL)
-        self.Box23.Add(self.tc2, 1, wx.EXPAND | wx.RIGHT, 5)
-        self.Box23.Add(self.Box22, 0, wx.EXPAND | wx.RIGHT, 0)
+        sizer5 = wx.BoxSizer(wx.HORIZONTAL)
+        sizer5.Add(self.tc2, 1, wx.EXPAND | wx.RIGHT, 5)
+        sizer5.Add(sizer4, 0, wx.EXPAND | wx.RIGHT, 0)
 
-        self.Box25 = wx.StaticBoxSizer(stbox2, wx.VERTICAL)
-        self.Box25.Add(self.cb2, 0, wx.EXPAND | wx.BOTTOM, 2)
-        self.Box25.Add(self.Box23, 0, wx.EXPAND | wx.RIGHT, 0)
+        sizer6 = wx.StaticBoxSizer(stbox2, wx.VERTICAL)
+        sizer6.Add(self.cmb2, 0, wx.EXPAND | wx.BOTTOM, 2)
+        sizer6.Add(sizer5, 0, wx.EXPAND | wx.RIGHT, 0)
 
-        self.Box30 = wx.StaticBoxSizer(stbox3, wx.VERTICAL)
-        self.Box30.Add(self.tc4, 1, wx.EXPAND | wx.ALL, 0)
+        sizer7 = wx.StaticBoxSizer(stbox3, wx.VERTICAL)
+        sizer7.Add(self.tc4, 1, wx.EXPAND | wx.ALL, 0)
 
-        self.Box40 = wx.StaticBoxSizer(stbox4, wx.HORIZONTAL)
-        self.Box40.Add(self.tc5, 1, wx.EXPAND | wx.ALL, 0)
-        self.Box40.Add(self.but_study, 0, wx.EXPAND | wx.ALL, 0)
+        sizer8 = wx.StaticBoxSizer(stbox4, wx.HORIZONTAL)
+        sizer8.Add(self.tc5, 1, wx.EXPAND | wx.ALL, 0)
+        sizer8.Add(self.btn_study, 0, wx.EXPAND | wx.ALL, 0)
 
-        self.BoxAll = wx.BoxSizer(wx.VERTICAL)
-        self.BoxAll.Add(self.Box10, 0, wx.EXPAND | wx.ALL, 5)
-        self.BoxAll.Add(self.Box25, 0, wx.EXPAND | wx.ALL, 5)
-        self.BoxAll.Add(self.Box30, 1, wx.EXPAND | wx.ALL, 5)
-        self.BoxAll.Add(self.Box40, 0, wx.EXPAND | wx.ALL, 5)
+        sizer9 = wx.BoxSizer(wx.VERTICAL)
+        sizer9.Add(sizer, 0, wx.EXPAND | wx.ALL, 5)
+        sizer9.Add(sizer6, 0, wx.EXPAND | wx.ALL, 5)
+        sizer9.Add(sizer7, 1, wx.EXPAND | wx.ALL, 5)
+        sizer9.Add(sizer8, 0, wx.EXPAND | wx.ALL, 5)
 
-        self.SetSizer(self.BoxAll)
+        self.SetSizer(sizer9)
 
-    def OnKeyOwnSpinCtrl(self, event):
-        key = event.GetKeyCode()
+    def key_own_spin_ctrl(self, evt):
+        key = evt.GetKeyCode()
         if key in (wx.WXK_UP, wx.WXK_NUMPAD_UP):
-            self.OnSpinButton2Up(event)
+            self.spin_button2_up(evt)
         elif key in (wx.WXK_DOWN, wx.WXK_NUMPAD_DOWN):
-            self.OnSpinButton2Down(event)
+            self.spin_button2_down(evt)
         else:
-            event.Skip()
+            evt.Skip()
 
-    def OnDateChanged(self, event):
-        self.st1.SetLabel(ubase.uts(self.GetFullDt(), "%a"))
-        event and event.Skip()
+    def date_changed(self, evt):
+        self.st1.SetLabel(ubase.uts(self.get_full_dt(), "%a"))
+        evt and evt.Skip()
 
-    def OnSpinButton2Down(self, event):
-        self.ChangeLength(-1)
-        event.Skip()
+    def spin_button2_down(self, evt):
+        self.change_length(-1)
+        evt.Skip()
 
-    def OnSpinButton2Up(self, event):
-        self.ChangeLength(1)
-        event.Skip()
+    def spin_button2_up(self, evt):
+        self.change_length(1)
+        evt.Skip()
 
-    def ChangeLength(self, inc):
+    def change_length(self, inc):
         lstring = self.tc3.GetValue().strip() or (inc < 0 and "1" or "0")
         try:
             minutes = int(lstring)
@@ -502,9 +551,9 @@ class Description(wx.Panel):
                     self.tc3.SetValue(newlstring)
                     self.tc3.SetInsertionPoint(ins_point)
 
-    def EditStudy(self, event):
+    def edit_study(self, evt):
         # Update the node.typ from temporary working node
-        self.node.typ = self.atypes[self.cb2.GetSelection()]
+        self.node.typ = self.atypes[self.cmb2.GetSelection()]
 
         # Get student to current node name
         student = units.get_student2node(self.node.name)
@@ -512,12 +561,12 @@ class Description(wx.Panel):
         # Show study edit dialog
         dlg = studyeditdlg.StudyEditDialog(self, student, self.node)
         if dlg.ShowModal() == wx.ID_OK:
-            self.node.set_study_id(dlg.GetSelectedStudyId())
+            self.node.set_study_id(dlg.get_selected_study_id())
             self.tc5.SetValue(self.node.get_study_str(mode=2))
 
         dlg.Destroy()
 
-    def BuildMTypeList(self):
+    def build_mtype_list(self):
         curtyp = self.node.get_mtyp()
         defaults = conf.MEETING_TYPES
         self.mtypes = [0] + [k for k in sorted(defaults)]
@@ -531,9 +580,9 @@ class Description(wx.Panel):
 
         # Set combobox items
         bmp = imglib.bmp(r"mnode")
-        ubase.SetComboBoxItems(self.cb1, items, sel, bmp)
+        ubase.set_combo_box_items(self.cmb1, items, sel, bmp)
 
-    def BuildATypeList(self):
+    def build_atype_list(self):
         # Build atype buffer
         curtyp = self.node.typ
         defaults = conf.ASSIGNMENT_TYPES
@@ -548,28 +597,28 @@ class Description(wx.Panel):
 
         # Set combobox items
         bmp = imglib.bmp(r"atype")
-        ubase.SetComboBoxItems(self.cb2, items, sel, bmp)
+        ubase.set_combo_box_items(self.cmb2, items, sel, bmp)
 
-    def GetHMTuple(self):
+    def get_hm_tuple(self):
         return [int(v) for v in self.timectrl.GetValue().split(":")]
 
-    def GetFullDt(self, dt=None):
+    def get_full_dt(self, dt=None):
         if dt is None:
             dt = ubase.conv_wxdt2pydt(self.dpc1.GetValue())
-        h, m = self.GetHMTuple()
+        h, m = self.get_hm_tuple()
         return dt.replace(hour=h, minute=m)
 
-    def ResetNode(self):
+    def reset_node(self):
         # Update the working node.
         # Attributes study, study_src are already set during updating.
         self.node.title = self.tc2.GetValue().strip()
-        self.node.typ = self.atypes[self.cb2.GetSelection()]
+        self.node.typ = self.atypes[self.cmb2.GetSelection()]
         self.node.scheme = self.tc4.GetValue().rstrip()
         self.node.reset_length(self.tc3.GetValue().strip())
         self.node.gap = int(self.sc1.GetValue())
         if self.is_mnode:
-            self.node.dt = self.GetFullDt()
-            self.node.mtyp = self.mtypes[self.cb1.GetSelection()]
+            self.node.dt = self.get_full_dt()
+            self.node.mtyp = self.mtypes[self.cmb1.GetSelection()]
 
 
 class Participants(wx.Panel):
@@ -582,12 +631,12 @@ class Participants(wx.Panel):
 
         self.namepanel = nameeditdlg.NameEditPanel(self, self.node)
 
-        self.BoxAll = wx.BoxSizer(wx.VERTICAL)
-        self.BoxAll.Add(self.namepanel, 1, wx.EXPAND | wx.ALL, 5)
+        sizer = wx.BoxSizer(wx.VERTICAL)
+        sizer.Add(self.namepanel, 1, wx.EXPAND | wx.ALL, 5)
 
-        self.SetSizer(self.BoxAll)
+        self.SetSizer(sizer)
 
-    def ResetNode(self):
+    def reset_node(self):
         # Update the working node.
         # All attributes are already set during updating.
         # But remove empty assistant ...
@@ -605,19 +654,23 @@ class Comment(wx.Panel):
         stbox1 = wx.StaticBox(self)
 
         self.tc1 = wx.TextCtrl(
-            self, -1, self.node.comment, size=(-1, 60),
-            style=wx.TE_MULTILINE | wx.TE_RICH2)
+            self,
+            -1,
+            self.node.comment,
+            size=(-1, 60),
+            style=wx.TE_MULTILINE | wx.TE_RICH2,
+        )
         if self.node.comment == conf.JOKER:
             self.tc1.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
 
-        self.Box100 = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
-        self.Box100.Add(self.tc1, 1, wx.EXPAND | wx.ALL, 0)
+        sizer = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
+        sizer.Add(self.tc1, 1, wx.EXPAND | wx.ALL, 0)
 
-        self.BoxAll = wx.BoxSizer(wx.VERTICAL)
-        self.BoxAll.Add(self.Box100, 1, wx.EXPAND | wx.ALL, 5)
+        sizer2 = wx.BoxSizer(wx.VERTICAL)
+        sizer2.Add(sizer, 1, wx.EXPAND | wx.ALL, 5)
 
-        self.SetSizer(self.BoxAll)
+        self.SetSizer(sizer2)
 
-    def ResetNode(self):
+    def reset_node(self):
         # Update the working node.
         self.node.comment = self.tc1.GetValue().rstrip()

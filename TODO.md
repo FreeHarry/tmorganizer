@@ -2,8 +2,7 @@
 If you have any suggestions or comments, feel free to contact me per mail.
 
 ## Roadmap
-- Move to python 3.8 and change to pickle format 5. Raise an error message if an
-  old TMOrganizer version will load such a file (increase the database version).
+-
 
 ## Potential features or ideas
 - Add a reminder function for important, upcoming events.

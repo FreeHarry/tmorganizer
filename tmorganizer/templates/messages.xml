@@ -80,6 +80,12 @@
     <tmsg lang="pt_PT">Designações</tmsg>
     <tmsg lang="tr">Görevler</tmsg>
   </Assignments>
+  <Number>
+    <tmsg lang="en">No.</tmsg>
+    <tmsg lang="de">Nr.</tmsg>
+    <tmsg lang="pt_PT">No.</tmsg>
+    <tmsg lang="tr">No.</tmsg>
+  </Number>
   <CounselPoint>
     <tmsg lang="en">Study point</tmsg>
     <tmsg lang="de">Lektion</tmsg>

@@ -1,7 +1,7 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 Stores the base objects/units for usage in this package.
@@ -18,7 +18,7 @@ from tmorganizer import conf, imglib
 from tmorganizer.core import agents
 from tmorganizer.utils import ubase
 
-#=============================================================================#
+# ============================================================================ #
 
 
 def get_student2node(node_or_name, students=None):
@@ -64,7 +64,7 @@ def get_study_str(study_src, study, mode=0, studies=None):
 
     study_strings = studies.get(study_src, [])
     try:
-        study_str = study_strings[study-1]
+        study_str = study_strings[study - 1]
     except (IndexError, TypeError):
         study_str = ""
 
@@ -108,20 +108,22 @@ def week_of_month(dt, full=True):
     return week
 
 
-#=============================================================================#
+# ============================================================================ #
 
 
 class NoProjectError(Exception):
     """Represents an no project error"""
+
     pass
 
-#=============================================================================#
+
+# ============================================================================ #
 
 
 class Base(ablib.etc.Comparable):
     """
     This class holds basic methods for higher level data classes in
-    this modul. It is only usable with higher classes and not alone!
+    this module. It is not intended to use it directly.
     """
 
     def __str__(self):
@@ -139,13 +141,13 @@ class Base(ablib.etc.Comparable):
     def __getstate__(self):
         return self.__dict__
 
-    #==========#
+    # ========== #
 
     def _cmpkey(self):
         """Comparable key; used in ablib.etc.Comparable"""
         return self.get_id()
 
-    #==========#
+    # ========== #
 
     def get_id(self):
         """Return the id for this object; it is overwriteable"""
@@ -155,11 +157,12 @@ class Base(ablib.etc.Comparable):
         """Returns a deep copy of the object"""
         return copy.deepcopy(self)
 
-    def get_cmp_buffer(self, attr_names=[], exclude=False,
-                       respect_dict_order=False):
+    def get_cmp_buffer(
+        self, attr_names=[], exclude=False, respect_dict_order=False
+    ):
         """
         Returns a compare buffer (list) object of attribute values
-        attr_names = if is not empty, only the given names will be considered
+        attr_names = ifnot empty, only the given names will be considered
         exclude = if True, the given attributes are exluded; else they are
                   included.
         respect_dict_order = if True the order of dict is also respected
@@ -179,7 +182,7 @@ class Base(ablib.etc.Comparable):
                 buf.append(value)
         return buf
 
-    #==========#
+    # ========== #
 
     def get_name_str(self):
         """
@@ -195,7 +198,7 @@ class Base(ablib.etc.Comparable):
         """
         return (self.name[0].lower(), self.name[1].lower())
 
-    #==========#
+    # ========== #
 
     def is_empty(self):
         """Checks whether object is empty; it is overwriteable"""
@@ -212,13 +215,14 @@ class Base(ablib.etc.Comparable):
         """Return True if object has a name and False if not"""
         return self.name[0] or self.name[1]
 
-    #==========#
+    # ========== #
 
     def match_name(self, pattern):
         """Match the given pattern to the fullname (with fnmatch)"""
         return fnmatch.fnmatch(self.get_name_str(), pattern)
 
-#=============================================================================#
+
+# ============================================================================ #
 
 
 class Student(Base):
@@ -257,7 +261,7 @@ class Student(Base):
         # Student absences like {(start_date, end_date): comment,..}
         self.absences = {}
 
-    #==========#
+    # ========== #
 
     def get_unique_attr(self, as_dict=False):
         """
@@ -404,11 +408,12 @@ class Student(Base):
             if date1 == date2:
                 dates.append(date1)
             else:
-                dates.append("{} {} {}".format(date1, conf.SYM_ARROW_RIGHT,
-                                               date2))
+                dates.append(
+                    "{} {} {}".format(date1, conf.SYM_ARROW_RIGHT, date2)
+                )
         return ", ".join(dates)
 
-    #==========#
+    # ========== #
 
     def is_empty(self):
         """
@@ -440,12 +445,14 @@ class Student(Base):
         """Returns True if student is undefined"""
         return not self.female and not self.male
 
-#=============================================================================#
+
+# ============================================================================ #
 
 
 class Node(Base):
-    def __init__(self, title="", name=("", ""), scheme="", comment="",
-                 length=""):
+    def __init__(
+        self, title="", name=("", ""), scheme="", comment="", length=""
+    ):
         """
         This class holds basic methods for higher level node classes in
         this modul. It inherits from class Base and is only usable with
@@ -478,7 +485,7 @@ class Node(Base):
         """Initialize iteration on the object itself"""
         return self.iter_all()
 
-    #==========#
+    # ========== #
 
     def iter_all(self):
         """Iterate through all children and sub children from this object"""
@@ -494,7 +501,7 @@ class Node(Base):
         index = the start index; is normally an empty tuple
         """
         for child in self.children:
-            updindex = index+(child.pos,)
+            updindex = index + (child.pos,)
             yield updindex, child
             for subindex, subchild in child.iter_all2(updindex):
                 yield subindex, subchild
@@ -504,7 +511,7 @@ class Node(Base):
         for child in self.children:
             yield child
 
-    #==========#
+    # ========== #
 
     def clear(self):
         """Clear all student dependent attributes"""
@@ -539,7 +546,7 @@ class Node(Base):
     def reset_children_pos(self, start=0):
         """Reset the child position attribute for all children"""
         for pos, child in enumerate(self.children[start:]):
-            child.pos = start+pos
+            child.pos = start + pos
 
     def remove_assistant(self, assistant):
         """Removes the given assistant from the assistants and return it"""
@@ -583,7 +590,7 @@ class Node(Base):
             minutes = ubase.get_minutes2str(str_or_int)
             self.length = (minutes, str_or_int)
 
-    #==========#
+    # ========== #
 
     def get_unique_attr(self, as_dict=False):
         """
@@ -682,7 +689,7 @@ class Node(Base):
             return (self.get_mtyp(),)
 
         pos = self.pos
-        maxpos = len(self.parent.children)-1
+        maxpos = len(self.parent.children) - 1
         idstr = "{}:{}".format(pos, maxpos)
 
         return self.parent.get_relation_id() + (idstr,)
@@ -697,7 +704,7 @@ class Node(Base):
     def get_room(self):
         """Get the room (duplicate) as a number"""
         if isinstance(self.parent, JNode):
-            return self.pos+2
+            return self.pos + 2
         return 1
 
     def get_room_str(self):
@@ -784,7 +791,7 @@ class Node(Base):
                     break
                 elif node.parent and isinstance(node.parent, JNode):
                     continue  # ignore 'classroom nodes'
-                minutes += (node.length[0] + node.gap)
+                minutes += node.length[0] + node.gap
         return top.get_dt() + datetime.timedelta(minutes=minutes)
 
     def get_wx_dt(self, to_fwd=False):
@@ -838,7 +845,7 @@ class Node(Base):
         if self.length[0]:
             minute_str += str(self.length[0])
         if self.gap:
-            minute_str += ("+" + str(self.gap))
+            minute_str += "+" + str(self.gap)
         if minute_str:
             minute_str += " min"
         return minute_str
@@ -869,7 +876,7 @@ class Node(Base):
         if assistants:
             if fullname:
                 fullname += " "
-            fullname += ("& " + assistants)
+            fullname += "& " + assistants
 
         return fullname
 
@@ -892,13 +899,11 @@ class Node(Base):
             if dt_mode == 1:
                 title.append(self.get_dt_str(conf.DT_FORM_MEETING))
             elif t_mode == 1:
-                title.append(ubase.uts(self.get_exact_dt(),
-                                       conf.TIME_FORM_HM))
+                title.append(ubase.uts(self.get_exact_dt(), conf.TIME_FORM_HM))
             title.append(self.get_mtyp_str())
 
         elif t_mode == 1:
-            title.append(ubase.uts(self.get_exact_dt(),
-                                   conf.TIME_FORM_HM))
+            title.append(ubase.uts(self.get_exact_dt(), conf.TIME_FORM_HM))
 
         if self.title and not hide_title:
             if is_mnode and title:
@@ -933,8 +938,9 @@ class Node(Base):
         """Returns the assistant trimmed names separated with semicolons"""
         if not self.assistants:
             return ""
-        return "; ".join(a.get_name_str_trimmed()
-                         for a in self.get_assistant_students())
+        return "; ".join(
+            a.get_name_str_trimmed() for a in self.get_assistant_students()
+        )
 
     def get_assistants_str_list(self):
         """Returns a list of assistant names"""
@@ -944,19 +950,26 @@ class Node(Base):
 
     def get_snapshot(self, extended=False):
         """Returns a pretty printed snapshot of the object itself"""
+
         def shorten(s, maxlen=40):
             return ablib.ospath.trimname(s, maxlen, side="C").replace("\n", " ")
 
         def iter_object(parent, level=1):
-            indent = (level*2) * " "
-            lines = ["{}{} {}".format(indent, conf.SYM_BULLET,
-                                      shorten(parent.title, 70))]
+            indent = (level * 2) * " "
+            lines = [
+                "{}{} {}".format(
+                    indent, conf.SYM_BULLET, shorten(parent.title, 70)
+                )
+            ]
             if extended:
-                lines.append("{}  SCHEME: '{}'   LENGTH: '{}'".format(
-                    indent, shorten(parent.scheme), parent.length[1]))
+                lines.append(
+                    "{}  SCHEME: '{}'   LENGTH: '{}'".format(
+                        indent, shorten(parent.scheme), parent.length[1]
+                    )
+                )
             if parent.children:
                 for child in parent.children:
-                    lines.extend(iter_object(child, level=level+1))
+                    lines.extend(iter_object(child, level=level + 1))
             return lines
 
         return "\n".join(iter_object(self))
@@ -974,16 +987,16 @@ class Node(Base):
             mnemonic += "-link"
 
         if isinstance(self, MNode):
-            return imglib.pos(r"mnode"+mnemonic)
+            return imglib.pos(r"mnode" + mnemonic)
         elif isinstance(self, FNode):
-            return imglib.pos(r"node"+mnemonic)
+            return imglib.pos(r"node" + mnemonic)
         elif self.children:
-            return imglib.pos(r"jnode-std"+mnemonic)
+            return imglib.pos(r"jnode-std" + mnemonic)
         elif isinstance(self.parent, JNode):
             if self.pos == 0:
-                return imglib.pos(r"jnode-room2"+mnemonic)
-            return imglib.pos(r"jnode-room3"+mnemonic)
-        return imglib.pos(r"jnode-std"+mnemonic)
+                return imglib.pos(r"jnode-room2" + mnemonic)
+            return imglib.pos(r"jnode-room3" + mnemonic)
+        return imglib.pos(r"jnode-std" + mnemonic)
 
     def get_fgcolor(self):
         """Returns the gui foreground color, depended on the node state"""
@@ -997,7 +1010,7 @@ class Node(Base):
         #     return conf.FG_COLOR_NODATA
         return conf.FG_COLOR_DEFAULT
 
-    #==========#
+    # ========== #
 
     def get_as_combi(self, deepcopy=False, students=None):
         """
@@ -1024,7 +1037,7 @@ class Node(Base):
             return []
         return [get_student2node(a, students) for a in self.assistants]
 
-    #==========#
+    # ========== #
 
     def is_empty(self):
         """
@@ -1035,7 +1048,7 @@ class Node(Base):
 
     def is_blocked(self):
         """Return True if the object is blocked"""
-        return (get_blocker(self) is not None)
+        return get_blocker(self) is not None
 
     def is_equal_structure(self, node, ign_duplicates=False):
         """
@@ -1043,7 +1056,10 @@ class Node(Base):
         given node.
         ign_duplicates = if True, ignore duplicates for checking
         """
-        def checker(n): return n.get_room() == 1 if ign_duplicates else True
+
+        def checker(n):
+            return n.get_room() == 1 if ign_duplicates else True
+
         nodes1 = [n for n in self.iter_all() if checker(n)]
         nodes2 = [n for n in node.iter_all() if checker(n)]
         for n1, n2 in zip(nodes1, nodes2):
@@ -1059,7 +1075,7 @@ class Node(Base):
         dt = self.get_dt()
         if tolerance:
             dt += datetime.timedelta(tolerance)
-        return (dt > datetime.datetime.today())
+        return dt > datetime.datetime.today()
 
     def is_dt_in_past(self, tolerance=None):
         """
@@ -1069,7 +1085,7 @@ class Node(Base):
         dt = self.get_dt()
         if tolerance:
             dt -= datetime.timedelta(tolerance)
-        return (dt < datetime.datetime.today())
+        return dt < datetime.datetime.today()
 
     def is_notified(self):
         """Returns True if node's notifications are mailed"""
@@ -1106,7 +1122,8 @@ class Node(Base):
             return "; ".join(str(dt.isoformat()) for dt in self.notified)
         return ""
 
-#=============================================================================#
+
+# ============================================================================ #
 
 
 class FNode(Node):
@@ -1118,7 +1135,8 @@ class FNode(Node):
         """
         super().__init__(*args, **kwargs)
 
-#=============================================================================#
+
+# ============================================================================ #
 
 
 class JNode(Node):
@@ -1133,7 +1151,7 @@ class JNode(Node):
         self.study_src = ""  # study source; string
         self.study = 0  # study number; int
 
-    #==========#
+    # ========== #
 
     def build_duplicate(self):
         """
@@ -1161,7 +1179,7 @@ class JNode(Node):
         self.study_src, self.study = study_id
 
 
-#=============================================================================#
+# ============================================================================ #
 
 
 class MNode(Node):
@@ -1177,7 +1195,7 @@ class MNode(Node):
         self.dt = dt or conf.MIN_OUT_DATE
         self.mtyp = 0  # 0 means unspecific; see conf.MEETING_TYPES
 
-    #==========#
+    # ========== #
 
     def get_id(self):
         """

@@ -1,7 +1,7 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 This is the models base for LMM (live-and-ministry-meeting) tree-parser-models.
@@ -19,7 +19,7 @@ BULLET = conf.SYM_BULLET
 # This buffer caches the already compiled regular expression.
 _compiled_pattern = {}
 
-#=============================================================================#
+# ============================================================================ #
 # Regular expression functions
 
 
@@ -47,7 +47,7 @@ def re_search(pattern, string, flags=re.I):
         return get_compiled_pattern(pattern, flags).search(string)
 
 
-#=============================================================================#
+# ============================================================================ #
 
 
 class TPM_LMM_Base:
@@ -83,7 +83,7 @@ class TPM_LMM_Base:
                 node.typ = 6
             # Epilog
             elif nindex == (5,):
-                maxpos = len(node.parent.children)-1
+                maxpos = len(node.parent.children) - 1
                 if maxpos == 5:
                     # Only temporary when switching from project database
                     # version 1.7 to 1.8. It handles moved assignments at

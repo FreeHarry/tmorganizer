@@ -5,8 +5,17 @@
 
   <!-- GLOBAL -->
   <url>
+    <loc>https://www.tmorganizer.4hy.de</loc>
+    <lastmod>2020-09-16T20:00:00+00:00</lastmod>
+    <xhtml:link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://www.tmorganizer.4hy.de/home.html"
+    />
+  </url>
+  <url>
     <loc>https://www.tmorganizer.4hy.de/home.html</loc>
-    <lastmod>2020-04-06T20:00:00+00:00</lastmod>
+    <lastmod>2020-09-16T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="x-default"
@@ -16,8 +25,22 @@
 
   <!-- GERMAN -->
   <url>
+    <loc>https://www.tmorganizer.4hy.de/de</loc>
+    <lastmod>2020-09-16T20:00:00+00:00</lastmod>
+    <xhtml:link
+      rel="alternate"
+      hreflang="en"
+      href="https://www.tmorganizer.4hy.de/en/home.html"
+    />
+    <xhtml:link
+      rel="alternate"
+      hreflang="de"
+      href="https://www.tmorganizer.4hy.de/de/home.html"
+    />
+  </url>
+  <url>
     <loc>https://www.tmorganizer.4hy.de/de/home.html</loc>
-    <lastmod>2020-04-06T20:00:00+00:00</lastmod>
+    <lastmod>2020-09-16T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="en"
@@ -31,7 +54,7 @@
   </url>
   <url>
     <loc>https://www.tmorganizer.4hy.de/de/screenshots.html</loc>
-    <lastmod>2020-04-06T20:00:00+00:00</lastmod>
+    <lastmod>2020-09-16T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="en"
@@ -45,7 +68,7 @@
   </url>
   <url>
     <loc>https://www.tmorganizer.4hy.de/de/features.html</loc>
-    <lastmod>2020-04-06T20:00:00+00:00</lastmod>
+    <lastmod>2020-09-16T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="en"
@@ -59,7 +82,7 @@
   </url>
   <url>
     <loc>https://www.tmorganizer.4hy.de/de/history.html</loc>
-    <lastmod>2020-04-06T20:00:00+00:00</lastmod>
+    <lastmod>2020-09-16T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="en"
@@ -73,7 +96,7 @@
   </url>
   <url>
     <loc>https://www.tmorganizer.4hy.de/de/download.html</loc>
-    <lastmod>2020-04-06T20:00:00+00:00</lastmod>
+    <lastmod>2020-09-16T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="en"
@@ -87,7 +110,7 @@
   </url>
   <url>
     <loc>https://www.tmorganizer.4hy.de/de/about.html</loc>
-    <lastmod>2020-04-06T20:00:00+00:00</lastmod>
+    <lastmod>2020-09-16T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="en"
@@ -102,8 +125,22 @@
 
   <!-- ENGLISH -->
   <url>
+    <loc>https://www.tmorganizer.4hy.de/en</loc>
+    <lastmod>2020-09-16T20:00:00+00:00</lastmod>
+    <xhtml:link
+      rel="alternate"
+      hreflang="en"
+      href="https://www.tmorganizer.4hy.de/en/home.html"
+    />
+    <xhtml:link
+      rel="alternate"
+      hreflang="de"
+      href="https://www.tmorganizer.4hy.de/de/home.html"
+    />
+  </url>
+  <url>
     <loc>https://www.tmorganizer.4hy.de/en/home.html</loc>
-    <lastmod>2020-04-06T20:00:00+00:00</lastmod>
+    <lastmod>2020-09-16T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="en"
@@ -117,7 +154,7 @@
   </url>
   <url>
     <loc>https://www.tmorganizer.4hy.de/en/screenshots.html</loc>
-    <lastmod>2020-04-06T20:00:00+00:00</lastmod>
+    <lastmod>2020-09-16T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="en"
@@ -131,7 +168,7 @@
   </url>
   <url>
     <loc>https://www.tmorganizer.4hy.de/en/features.html</loc>
-    <lastmod>2020-04-06T20:00:00+00:00</lastmod>
+    <lastmod>2020-09-16T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="en"
@@ -145,7 +182,7 @@
   </url>
   <url>
     <loc>https://www.tmorganizer.4hy.de/en/history.html</loc>
-    <lastmod>2020-04-06T20:00:00+00:00</lastmod>
+    <lastmod>2020-09-16T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="en"
@@ -159,7 +196,7 @@
   </url>
   <url>
     <loc>https://www.tmorganizer.4hy.de/en/download.html</loc>
-    <lastmod>2020-04-06T20:00:00+00:00</lastmod>
+    <lastmod>2020-09-16T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="en"
@@ -173,7 +210,7 @@
   </url>
   <url>
     <loc>https://www.tmorganizer.4hy.de/en/about.html</loc>
-    <lastmod>2020-04-06T20:00:00+00:00</lastmod>
+    <lastmod>2020-09-16T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="en"

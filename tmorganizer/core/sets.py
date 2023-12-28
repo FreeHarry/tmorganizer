@@ -1,7 +1,7 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 Stores the data sets objects for usage in this package.
@@ -9,10 +9,9 @@ Stores the data sets objects for usage in this package.
 
 import datetime
 
-from tmorganizer import conf
 from tmorganizer.core import units
 
-#=============================================================================#
+# ============================================================================ #
 
 
 def get_min_max_dt2year(year, scope_extension=0):
@@ -28,7 +27,7 @@ def get_min_max_dt2year(year, scope_extension=0):
     return min_date, max_date
 
 
-#=============================================================================#
+# ============================================================================ #
 
 
 class Students:
@@ -48,7 +47,7 @@ class Students:
     def __len__(self):
         return len(self.students)
 
-    #==========#
+    # ========== #
 
     def has(self, student_or_name):
         """Checks the existence of student or student name"""
@@ -100,18 +99,18 @@ class Students:
             for student in students:
                 self.set(student)
 
-    def filter(self, filter=lambda x: True):
+    def find(self, filter_func=lambda x: True):
         """
         Return a new instance of Students that hold filterd students.
-        filter = filter function that takes a student as argument
+        filter_func = filter function that takes a student as argument
         """
         filter_students = Students()
         for student in self:
-            if filter(student):
+            if filter_func(student):
                 filter_students.set(student)
         return filter_students
 
-    #==========#
+    # ========== #
 
     def get_all(self):
         """Returns all students"""
@@ -145,7 +144,7 @@ class Students:
         """Returns all undefined student name strings"""
         return [s.get_name_str() for s in sorted(self) if s.is_undefined()]
 
-    #==========#
+    # ========== #
 
     def get_abbreviations(self, student, familyname=None, incl_student=False):
         """
@@ -158,11 +157,16 @@ class Students:
         """
         if familyname is None:
             familyname = student.name[0]
-        return [s.afname for s in self
-                if s.afname and (incl_student or s != student) and
-                s.name[0] == familyname]
+        return [
+            s.afname
+            for s in self
+            if s.afname
+            and (incl_student or s != student)
+            and s.name[0] == familyname
+        ]
 
-#=============================================================================#
+
+# ============================================================================ #
 
 
 class Meetings:
@@ -189,7 +193,7 @@ class Meetings:
     def __len__(self):
         return len(self.meetings)
 
-    #==========#
+    # ========== #
 
     def has(self, meeting_or_dt):
         """
@@ -320,7 +324,8 @@ class Meetings:
                 for minute in range(min(minutes, 59)):
                     newm = m.get_deepcopy()
                     newm.dt = newm.dt + datetime.timedelta(
-                        days=year*365, minutes=minute)
+                        days=year * 365, minutes=minute
+                    )
                     testmeetings.append(newm)
         self.meetings = dict((m.get_id(), m) for m in testmeetings)
 
@@ -401,8 +406,9 @@ class Meetings:
         scope_extension = number of days that extend the both scope directions
         """
         mind, maxd = get_min_max_dt2year(int(year), scope_extension)
-        return sorted([m for m in self.meetings.values()
-                       if mind <= m.dt <= maxd])
+        return sorted(
+            [m for m in self.meetings.values() if mind <= m.dt <= maxd]
+        )
 
     def get2years(self):
         """Returns a dict like {year:meetings, ..}"""
@@ -451,8 +457,9 @@ class Meetings:
         """
         nodes = []
         for meeting in self.sorted():
-            if (not max_dt or meeting.dt <= max_dt) and \
-                    (not min_dt or meeting.dt >= min_dt):
+            if (not max_dt or meeting.dt <= max_dt) and (
+                not min_dt or meeting.dt >= min_dt
+            ):
                 nodes.append(meeting)
                 if not only_meetings:
                     for node in meeting:
@@ -468,11 +475,13 @@ class Meetings:
         and_reverse = if True, returns also common allocations, if name1 and
                       name2 would be reversed
         """
-        nodes = [n for n in self.get_nodes2name(name1)
-                 if name2 in n.assistants]
+        nodes = [n for n in self.get_nodes2name(name1) if name2 in n.assistants]
         if and_reverse:
-            nodes.extend(n for n in self.get_nodes2assistant(name1)
-                         if name2 == n.name and n not in nodes)
+            nodes.extend(
+                n
+                for n in self.get_nodes2assistant(name1)
+                if name2 == n.name and n not in nodes
+            )
             return sorted(nodes, key=lambda n: n.get_dt())  # sort new!
         return nodes
 
@@ -506,29 +515,12 @@ class Meetings:
         del checker
         return nodes2studies
 
-    def search_nodes(self, dic, cmp_func=(lambda val, pat: val == pat)):
-        """
-        Search nodes to specified search pattern dictionary, and returns the
-        founded nodes.
-        dic = search pattern dict like {attr_name:pattern, ...}
-        cmp_func = the compare function; it takes the value and the pattern
-        """
-        nodes = []
-        for node in self.sorted(True):
-            for attr_name in dic:
-                value = getattr(node, attr_name, None)
-                if not cmp_func(value, dic[attr_name]):
-                    break
-            else:
-                nodes.append(node)
-        return nodes
-
-    def filter_nodes(self, filter=lambda x: True):
+    def find_nodes(self, filter_func=lambda x: True):
         """
         Return a list of filtered nodes.
-        filter = filter function that takes a node as argument
+        filter_func = filter function that takes a node as argument
         """
-        return [node for node in self.sorted(True) if filter(node)]
+        return [node for node in self.sorted(True) if filter_func(node)]
 
     def swap(self, node1, node2, attributes=["name"]):
         """
@@ -554,12 +546,13 @@ class Meetings:
         for node in self.sorted(True):
             if node.name == oldname:
                 node.name = newname
-            for i, assistant in enumerate(node.assistants):
+            for i, assistant in enumerate(list(node.assistants)):
                 if assistant == oldname and oldname != newname:
                     node.assistants[newname] = node.assistants.pop(oldname)
         self.__core_buf_upd_queue.update((1, 2))
 
-#=============================================================================#
+
+# ============================================================================ #
 
 
 class MeetingModels:
@@ -571,7 +564,7 @@ class MeetingModels:
         """Initialize iteration on the object itself"""
         return self.iter_all()
 
-    #==========#
+    # ========== #
 
     def iter_all(self):
         """Iter through all meetings and its subnode"""
@@ -595,7 +588,7 @@ class MeetingModels:
         for node in self.iter_all():
             if node.name == oldname:
                 node.name = newname
-            for i, assistant in enumerate(node.assistants):
+            for i, assistant in enumerate(list(node.assistants)):
                 if assistant == oldname and oldname != newname:
                     node.assistants[newname] = node.assistants.pop(oldname)
 
@@ -611,7 +604,7 @@ class MeetingBlocker:
         # blocked dates.
         self._flat_blockers = {}
 
-    #==========#
+    # ========== #
 
     def __setstate__(self, state):
         """Update the core buffers after unpickling"""
@@ -624,7 +617,7 @@ class MeetingBlocker:
         del state["_flat_blockers"]
         return state
 
-    #==========#
+    # ========== #
 
     def update_core_buffers(self):
         """

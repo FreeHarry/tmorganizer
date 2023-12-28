@@ -1,7 +1,7 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 Contains operations for drag-n-drop support.
@@ -11,7 +11,6 @@ import wx
 
 from tmorganizer import conf, imglib
 
-
 myEVT_DRAG_OVER = wx.NewEventType()
 EVT_DRAG_OVER = wx.PyEventBinder(myEVT_DRAG_OVER, 1)
 myEVT_DROP = wx.NewEventType()
@@ -19,8 +18,15 @@ EVT_DROP = wx.PyEventBinder(myEVT_DROP, 1)
 
 
 class DragAndDropEvent(wx.PyCommandEvent):
-    def __init__(self, evttyp, evtid, item=None, point=None,
-                 from_outside=False, is_ctrl_down=False):
+    def __init__(
+        self,
+        evttyp,
+        evtid,
+        item=None,
+        point=None,
+        from_outside=False,
+        is_ctrl_down=False,
+    ):
         super().__init__(evttyp, evtid)
         self.notify = wx.NotifyEvent(evttyp, evtid)
 
@@ -29,29 +35,23 @@ class DragAndDropEvent(wx.PyCommandEvent):
         self.from_outside = from_outside
         self.is_ctrl_down = is_ctrl_down
 
-    def GetNotifyEvent(self):
-        return self.notify
-
-    def IsAllowed(self):
+    def is_allowed(self):
         return self.notify.IsAllowed()
 
-    def Veto(self):
-        self.notify.Veto()
-
-    def Allow(self):
+    def allow(self):
         self.notify.Allow()
 
-    def GetItem(self):
+    def veto(self):
+        self.notify.Veto()
+
+    def get_notify_event(self):
+        return self.notify
+
+    def get_item(self):
         return self.item
 
-    def GetPoint(self):
+    def get_point(self):
         return self.point
-
-    def IsFromOutside(self):
-        return self.from_outside
-
-    def IsCtrlDown(self):
-        return self.is_ctrl_down
 
 
 class TreeDropSource(wx.DropSource):
@@ -78,47 +78,63 @@ class TreeDropTarget(wx.DropTarget):
         self.SetDataObject(self.dataobj)
 
     def OnDragOver(self, x, y, defResult):
+        """Overwrites original wx-method"""
         self.is_ctrl_down = defResult != wx.DragMove
 
         point = wx.Point(x, y)
         if self.is_outside:
             item, flags = self.parent.HitTest(point)  # from list
         else:
-            hitpoint = wx.Point(x, y-self.parent.GetHeaderHeight())
+            hitpoint = wx.Point(x, y)
             item, col = self.parent.HitTest(hitpoint)  # from tree
 
         # Make the drag-over operation catchable with an event
-        event = DragAndDropEvent(myEVT_DRAG_OVER, self.parent.GetId(),
-                                 item, point, self.is_outside,
-                                 self.is_ctrl_down)
-        event.SetEventObject(self.parent)
-        event_handler = self.parent.GetEventHandler().ProcessEvent(event)
-
-        if event_handler and event.IsAllowed():
+        evt = DragAndDropEvent(
+            myEVT_DRAG_OVER,
+            self.parent.GetId(),
+            item,
+            point,
+            self.is_outside,
+            self.is_ctrl_down,
+        )
+        evt.SetEventObject(self.parent)
+        event_handler = self.parent.GetEventHandler().ProcessEvent(evt)
+        if event_handler and evt.is_allowed():
             return defResult
         return wx.DragNone
 
     def OnDrop(self, x, y):
+        """Overwrites original wx-method"""
+        if self.is_outside:
+            return False
         point = wx.Point(x, y)
-        hitpoint = wx.Point(x, y-self.parent.GetHeaderHeight())
+        hitpoint = wx.Point(x, y)
         item, col = self.parent.HitTest(hitpoint)
 
         # Make the drop operation catchable with an event
-        event = DragAndDropEvent(myEVT_DROP, self.parent.GetId(),
-                                 item, point, False, self.is_ctrl_down)
-        event.SetEventObject(self.parent)
-        event_handler = self.parent.GetEventHandler().ProcessEvent(event)
+        evt = DragAndDropEvent(
+            myEVT_DROP,
+            self.parent.GetId(),
+            item,
+            point,
+            False,
+            self.is_ctrl_down,
+        )
+        evt.SetEventObject(self.parent)
+        event_handler = self.parent.GetEventHandler().ProcessEvent(evt)
 
-        if event_handler and event.IsAllowed():
+        if event_handler and evt.is_allowed():
             return True
         return False
 
     def OnData(self, x, y, defResult):
+        """Overwrites original wx-method"""
         # This method is not in use for the implemented dnd-support in this
-        # modul, but it is necessary to define for a correct functionality
+        # module, but it is necessary to define for a correct functionality.
         return defResult
 
-#=============================================================================#
+
+# ============================================================================ #
 
 
 class DragImage(wx.DragImage):
@@ -144,20 +160,22 @@ class DragImage(wx.DragImage):
 
         super().__init__(self.bitmap)  # , wx.Cursor(wx.CURSOR_HAND))
 
-    #==========#
+    # ========== #
     # necessary, because of a flicker bug at top-left screen corner
 
     def Move(self, *args, **kwargs):
+        """Overwrites original wx-method"""
         self.move_calls += 1
         if self.move_calls > 5:
             self.Show()  # make an automatical, delayed SHOW
         super().Move(*args, **kwargs)
 
     def Hide(self):
+        """Overwrites original wx-method"""
         self.move_calls = 0
         super().Hide()
 
-    #==========#
+    # ========== #
 
     def create_bmp(self):
         student = self.data.s
@@ -215,11 +233,14 @@ class DragImage(wx.DragImage):
         if details and allocmsg:
             allocmsg_multi = self.build_multiline(memdc, allocmsg, textw)
             text2w, text2h = memdc.GetFullMultiLineTextExtent(allocmsg_multi)[
-                :2]
+                :2
+            ]
 
         bmpw, bmph = bmp.GetSize()
-        w, h = wx.Size(max(textw, text2w)+bmpw+3*space,
-                       max(texth+text2h, bmph)+2*space)
+        w, h = wx.Size(
+            max(textw, text2w) + bmpw + 3 * space,
+            max(texth + text2h, bmph) + 2 * space,
+        )
 
         dragbitmap = wx.Bitmap(w, h)
         memdc.SelectObject(dragbitmap)
@@ -232,12 +253,16 @@ class DragImage(wx.DragImage):
         memdc.Clear()
 
         memdc.DrawBitmap(bmp, space, space, True)
-        memdc.DrawLabel(text, wx.Rect(bmpw+2*space, space, textw, texth))
-        memdc.DrawLines([(0, 0), (w-1, 0), (w-1, h-1), (0, h-1), (0, 0)])
+        memdc.DrawLabel(text, wx.Rect(bmpw + 2 * space, space, textw, texth))
+        memdc.DrawLines(
+            [(0, 0), (w - 1, 0), (w - 1, h - 1), (0, h - 1), (0, 0)]
+        )
         if details and allocmsg:
             memdc.SetTextForeground(self.fgcolor_msg)
-            memdc.DrawLabel(allocmsg_multi, wx.Rect(bmpw+2*space, space+texth,
-                                                    text2w, text2h))
+            memdc.DrawLabel(
+                allocmsg_multi,
+                wx.Rect(bmpw + 2 * space, space + texth, text2w, text2h),
+            )
         memdc.SelectObject(wx.NullBitmap)
 
         # Set alpha
@@ -246,14 +271,16 @@ class DragImage(wx.DragImage):
             img.InitAlpha()
         for y in range(img.GetHeight()):
             for x in range(img.GetWidth()):
-                pix = wx.Colour(img.GetRed(x, y), img.GetGreen(x, y),
-                                img.GetBlue(x, y))
+                pix = wx.Colour(
+                    img.GetRed(x, y), img.GetGreen(x, y), img.GetBlue(x, y)
+                )
                 img.SetAlpha(x, y, self.alpha)
 
         return img.ConvertToBitmap()
 
-    def build_multiline(self, memdc, text, width=350, maxlines=5,
-                        word_seps=" -;.-~:"):
+    def build_multiline(
+        self, memdc, text, width=350, maxlines=5, word_seps=" -;.-~:"
+    ):
         th, descent = memdc.GetFullTextExtent("W")[1:3]  # font height
         y = -(descent // 2)  # text start drawing pos
         height = th * (maxlines or 1)  # maximal string height (-1 means all)

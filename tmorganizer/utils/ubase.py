@@ -1,42 +1,42 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 Stores common base utilities for this package.
 """
 
+import datetime
+import fnmatch
+import getpass
+import glob
+import logging
 import os
 import re
-import glob
-import socket
-import logging
 import shutil
-import fnmatch
+import socket
 import time
-import datetime
-import getpass
 import uuid
 
 import wx
 
 import ablib.cfgfile
-import ablib.pkginfo
 import ablib.ospath
+import ablib.pkginfo
 
 from tmorganizer import PKG_INFO, conf
 
-
 logger = logging.getLogger(__name__)
 
-#=============================================================================#
+# ============================================================================ #
 # Options handling
+
 
 def load_options(fname, default, version):
     opt = ablib.cfgfile.CfgFile(fname, PKG_INFO["title"])
     opt.load(default, sort=True)
-    #opt.reset(default, "dimensions", "perspective")
+    # opt.reset(default, "dimensions", "perspective")
 
     # Set the application Id if it not already exists
     if not opt["appId"]:
@@ -68,9 +68,13 @@ def load_options(fname, default, version):
                 "general/showNotesAtOpen": "props/showNotesAtOpen",
             }
             opt.rename(old2new_names)
-            opt.reset(default, "dimensions", "email/notifyMsg",
-                      "alist/sgroupsSel", "alist/atypesSel",
-                      "print/lastAtypes", "print/lastSelAtypes")
+            opt.reset(
+                default,
+                "dimensions",
+                "email/notifyMsg",
+                "alist/sgroupsSel",
+                "alist/atypesSel",
+            )
             opt["lastFile"] = opt["lastFile"][1]
 
     # Tidy orphaned options; do it if all modifications/adaptions done
@@ -78,7 +82,8 @@ def load_options(fname, default, version):
     opt["version"] = str(curversion)
     return opt
 
-#=============================================================================#
+
+# ============================================================================ #
 # Identities
 
 
@@ -104,11 +109,12 @@ def get_pc_user():
     except Exception:
         return ""
 
-#=============================================================================#
+
+# ============================================================================ #
 # Markup operations
 
 
-_escape_map = {ord('&'): '&amp;', ord('<'): '&lt;', ord('>'): '&gt;'}
+_escape_map = {ord("&"): "&amp;", ord("<"): "&lt;", ord(">"): "&gt;"}
 
 
 def escape_html(s, additional_map={}):
@@ -122,7 +128,8 @@ def escape_html(s, additional_map={}):
         mapping.update(additional_map)
     return s.translate(mapping)
 
-#=============================================================================#
+
+# ============================================================================ #
 # Web operations
 
 
@@ -182,7 +189,8 @@ def get_web_url_lang_domain(page=""):
         return "{}/{}/{}".format(conf.WEB_URL, domain, page)
     return "{}/{}".format(conf.WEB_URL, domain)
 
-#=============================================================================#
+
+# ============================================================================ #
 # Path operations
 
 
@@ -195,46 +203,54 @@ def get_abs_dir(path, cwd=None):
     """
     if cwd is None:
         cwd = conf.APPDIR
-    if os.name == 'nt':
-        joinpath = os.path.join(os.path.expandvars(cwd.rstrip("\/")),
-                                os.path.expandvars(path.lstrip("\/")))
+    if os.name == "nt":
+        joinpath = os.path.join(
+            os.path.expandvars(cwd.rstrip("\/")),
+            os.path.expandvars(path.lstrip("\/")),
+        )
     else:
-        joinpath = os.path.join(os.path.expandvars(cwd.rstrip("/")),
-                                os.path.expandvars(path))
+        joinpath = os.path.join(
+            os.path.expandvars(cwd.rstrip("/")), os.path.expandvars(path)
+        )
     return os.path.normpath(joinpath)
 
 
 def get_user_config_dir():
     """Return the user config directory"""
-    path = ablib.ospath.user_config_dir(PKG_INFO["label"])
+    path = ablib.ospath.user_config_dir(
+        PKG_INFO["name"], PKG_INFO["brand"], True
+    )
     curversion = ablib.pkginfo.Version(PKG_INFO["version"])
     if curversion.is_pre:
         path += "-beta"
     return path
 
 
-def get_files2dir(dir, sublevel=0, filter=None):
+def get_files2dir(path, sublevel=0, pattern=None):
     """
     Return a list of files in given directory (special environment
     variables are accepted in dirname)
-    dir = the directory name
+    path = the directory path
     sublevel = the sub levels for researching
-    filter = regular expression as file filter or None
+    pattern = regular expression as file filter or None
     """
-    absdir = get_abs_dir(dir)
+    absdir = get_abs_dir(path)
     if os.path.exists(absdir):
         files = []
         for name in os.listdir(absdir):
-            path = os.path.join(absdir, name)
-            if sublevel > 0 and os.path.isdir(path):
-                for sname in get_files2dir(path, sublevel-1, filter):
+            subpath = os.path.join(absdir, name)
+            if sublevel > 0 and os.path.isdir(subpath):
+                for sname in get_files2dir(subpath, sublevel - 1, pattern):
                     files.append(os.path.join(name, sname))
-            elif os.path.isfile(path):
-                if filter is None or re.match(filter, name, re.I | re.A):
+            elif os.path.isfile(subpath):
+                if pattern is None or re.match(pattern, name, re.I | re.A):
                     files.append(name)
 
-        return sublevel and files or sorted(
-            files, key=lambda x: os.path.splitext(x.lower())[::-1])
+        return (
+            sublevel
+            and files
+            or sorted(files, key=lambda x: os.path.splitext(x.lower())[::-1])
+        )
     else:
         return []
 
@@ -265,7 +281,8 @@ def remove_path(path, pattern=None, silent=True):
             else:
                 os.remove(path)
 
-#=============================================================================#
+
+# ============================================================================ #
 # Clipboard operations
 
 
@@ -297,7 +314,8 @@ def set_clipbrd_text(text):
     finally:
         clipboard.Close()
 
-#=============================================================================#
+
+# ============================================================================ #
 # String operations
 
 
@@ -317,9 +335,9 @@ def get_enhanced_findstr(findstr, tolerant=True):
     """
     l = findstr.split("|")
     if tolerant:
-        return '|'.join(fnmatch.translate(get_tolerant_findstr(s)) for s in l)
+        return "|".join(fnmatch.translate(get_tolerant_findstr(s)) for s in l)
     else:
-        return '|'.join(fnmatch.translate(s) for s in l)
+        return "|".join(fnmatch.translate(s) for s in l)
 
 
 def get_minutes2str(minutes_str):
@@ -333,7 +351,8 @@ def get_minutes2str(minutes_str):
     else:
         return int(result[-1])  # return the last founded number
 
-#=============================================================================#
+
+# ============================================================================ #
 # Name manipulations
 
 
@@ -341,9 +360,9 @@ def validname(name, split=False, lowercase=False):
     """
     Returns the given name as valid name, replacing multiple spaces with
     single one and removing leading and trailing spaces.
-    split = if is True, split the name at the first space in two components
+    split = ifTrue, split the name at the first space in two components
             and returns it
-    lowercase = if is True, make the name lowercase
+    lowercase = ifTrue, make the name lowercase
     """
     name = re.sub(" +", " ", name.strip())
     if lowercase:
@@ -396,22 +415,22 @@ def abbrevname(name, exclude=set(), cutter=".", min_length=1):
     # e.g [1,1,1], [2,1,1], [1,2,1], [1,1,2], [2,2,1], [2,2,2], [3,1,1] ...
     def _gen_levels(start, end, levellength):
         level = [start] * levellength
-        pos = lastpos = maxpos = levellength-1
+        pos = lastpos = maxpos = levellength - 1
         while start < end:
             if lastpos == maxpos:
                 pos = lastpos = 0
                 level[pos] = start
                 start += 1
             elif pos > maxpos:
-                level[-1] = start-1
-                level[lastpos+1] = level[lastpos] = start
-                lastpos, pos = lastpos+1, lastpos+2
+                level[-1] = start - 1
+                level[lastpos + 1] = level[lastpos] = start
+                lastpos, pos = lastpos + 1, lastpos + 2
                 if lastpos == maxpos:
                     continue
             else:
                 level[pos] = start
                 if pos > lastpos:
-                    level[pos-1] = start-1
+                    level[pos - 1] = start - 1
                 pos += 1
             yield level
 
@@ -419,7 +438,9 @@ def abbrevname(name, exclude=set(), cutter=".", min_length=1):
     words = [w for w in name.split(" ") if w.rstrip()]
 
     # Iterate over the generated levels
-    for level in _gen_levels(min_length, len(max(words, key=len))+1, len(words)):
+    for level in _gen_levels(
+        min_length, len(max(words, key=len)) + 1, len(words)
+    ):
         awords = []  # save abbreviated words temporary
 
         # Iterate over the words and current level char positions
@@ -439,7 +460,8 @@ def abbrevname(name, exclude=set(), cutter=".", min_length=1):
 
     return name
 
-#=============================================================================#
+
+# ============================================================================ #
 # Date and time operations
 
 
@@ -469,7 +491,7 @@ def conv_pydt2wxdt(pydt):
     """
     tt = pydt.timetuple()  # time.struct_time
     wxdt = wx.DateTime()
-    wxdt.Set(tt[2], tt[1]-1, tt[0], *tt[3:6])
+    wxdt.Set(tt[2], tt[1] - 1, tt[0], *tt[3:6])
     return wxdt
 
 
@@ -486,8 +508,17 @@ def conv_wxdt2pydt(wxdt, hour=None, minute=None, second=None):
         second = wxdt.GetSecond()
 
     # Build a time.struct_time tuple
-    tt = (wxdt.GetYear(), wxdt.GetMonth()+1, wxdt.GetDay(), hour, minute,
-          second, wxdt.GetWeekDay()-1, wxdt.GetDayOfYear(), -1)
+    tt = (
+        wxdt.GetYear(),
+        wxdt.GetMonth() + 1,
+        wxdt.GetDay(),
+        hour,
+        minute,
+        second,
+        wxdt.GetWeekDay() - 1,
+        wxdt.GetDayOfYear(),
+        -1,
+    )
     pydt = datetime.datetime.fromtimestamp(time.mktime(tt))
     return pydt
 
@@ -497,8 +528,9 @@ def conv_dt(dt_or_date, hour=0, minute=0, second=0):
     Converts the given datetime.date or datetime.datetime object into a
     datetime.datetime object according the given values.
     """
-    return datetime.datetime(dt_or_date.year, dt_or_date.month, dt_or_date.day,
-                             hour, minute, second)
+    return datetime.datetime(
+        dt_or_date.year, dt_or_date.month, dt_or_date.day, hour, minute, second
+    )
 
 
 def add_month2dt(dt_or_date, months, day=None):
@@ -515,7 +547,8 @@ def add_month2dt(dt_or_date, months, day=None):
         day = dt_or_date.day
     return dt_or_date.replace(year, month, day)
 
-#=============================================================================#
+
+# ============================================================================ #
 # Object checker and manipulators
 
 
@@ -578,9 +611,12 @@ def tol_sorted(items, reverse=False):
     index of it is used for sorting.
     Numbers are always prioritized before strings.
     """
+
     def _sort(x):
         if isinstance(x, (int, float)):
-            return [x, ]
+            return [
+                x,
+            ]
         elif isinstance(x, (tuple, list)):
             if x:
                 return _sort(x[0])
@@ -610,7 +646,8 @@ def get_neighbor_value(l, v, higher=True):
         return up
     return down
 
-#=============================================================================#
+
+# ============================================================================ #
 # Mixed other operations
 
 
@@ -665,30 +702,30 @@ def update_history(items, item, length=30, pos=0, normcase=False):
     del items[length:]
 
 
-def SetComboBoxItems(cbox, items, sel=None, bmp=None):
+def set_combo_box_items(cmb, items, sel=None, bmp=None):
     """
     Initialize and fill a combobox according the given parameter.
-    cbox = the combobox widget
+    cmb = the combobox widget
     items = a list of strings
     sel = the selection (int or string)
     bmp = the bitmap (a single bitmap or a list of bitmaps with the same
           length as items)
     """
-    cbox.Freeze()
+    cmb.Freeze()
     if sel is None:
-        sel = cbox.GetSelection()
-    cbox.Clear()
+        sel = cmb.GetSelection()
+    cmb.Clear()
     if bmp:
         if isinstance(bmp, list):
             for item, b in zip(items, bmp):
-                cbox.Append(item, b)
+                cmb.Append(item, b)
         else:
             for item in items:
-                cbox.Append(item, bmp)
+                cmb.Append(item, bmp)
     else:
-        cbox.SetItems(items)
+        cmb.SetItems(items)
     if isinstance(sel, int):
-        cbox.Select(sel)
+        cmb.Select(sel)
     else:
-        cbox.SetStringSelection(sel)
-    cbox.Thaw()
+        cmb.SetStringSelection(sel)
+    cmb.Thaw()

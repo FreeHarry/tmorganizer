@@ -1,34 +1,34 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 Stores global environment options, settings, variables and constants.
 """
 
+import calendar
+import datetime
 import os
 import re
 import sys
-import datetime
-import calendar
-import logging
 
 import wx
 import wx.dataview
 import wx.html
-import wx.lib.scrolledpanel as scrollPanel
+from wx.lib import scrolledpanel as scrollPanel
 from wx.lib.embeddedimage import PyEmbeddedImage
 
+import ablib.logkit
 import ablib.ui.dim
 
 from tmorganizer import PKG_INFO, i18n
 from tmorganizer.utils import ubase
 
-#=============================================================================#
+# ============================================================================ #
 
 # Default paths
-APPDIR = os.path.dirname(PKG_INFO["initfile"])
+APPDIR = PKG_INFO["initdir"]
 CONFIGDIR = os.path.join(APPDIR, "config")
 CONFIGDIR_USER = ubase.get_user_config_dir()
 CONFIGFILE = os.path.join(CONFIGDIR_USER, "options.cfg")
@@ -36,8 +36,8 @@ TEMPLDIR = os.path.join(APPDIR, "templates")
 TEMPLDIR_USER = os.path.join(CONFIGDIR_USER, "templates")
 
 EMAIL_LOGFILE = os.path.join(CONFIGDIR_USER, "email-notification.log")
-LICENSEFILE = os.path.join(PKG_INFO["basepath"], "LICENSE.txt")
-CHANGELOGFILE = os.path.join(PKG_INFO["basepath"], "CHANGELOG.md")
+LICENSEFILE = os.path.join(PKG_INFO["pkgdir"], "LICENSE.txt")
+CHANGELOGFILE = os.path.join(PKG_INFO["pkgdir"], "CHANGELOG.md")
 APPICON = os.path.join(APPDIR, "resources", "app.ico")
 UPDICON = os.path.join(APPDIR, "resources", "update.ico")
 
@@ -47,16 +47,7 @@ for path in [CONFIGDIR_USER, TEMPLDIR_USER]:
         os.makedirs(path)
 
 # Create logging base configuration
-# If sys.stdout doesn't exist, the python logging mechanism use sys.stderr by
-# default. In this case we will increase the level to ERROR.
-loghdl = []
-logfrm = logging.Formatter(
-    "[%(asctime)s | %(filename)s:%(lineno)d | %(levelname)-8s] %(message)s",
-    "%Y-%m-%d %H:%M:%S")
-loghdl.append(logging.StreamHandler(stream=sys.stdout))
-for h in loghdl: h.setFormatter(logfrm)
-loglevel = logging.DEBUG if sys.stdout else logging.ERROR
-logging.basicConfig(level=loglevel, handlers=loghdl)
+ablib.logkit.init_logging(sys.stdout)
 
 # Language, locale and translation settings
 LOCALEDIR = os.path.join(APPDIR, "locale")
@@ -64,14 +55,15 @@ LANGFILE = os.path.join(CONFIGDIR_USER, "language")
 transl = i18n.Translation(LANGFILE, LOCALEDIR, PKG_INFO["name"])
 transl.init_translation()
 
-#=============================================================================#
+# ============================================================================ #
 
 # Load message schemes (in current initialized language if possible)
 NOTIFY_MSG_HTML = i18n.get_msg_scheme(r"notification.html")
 NOTIFY_ICS_DESC = i18n.get_msg_scheme(r"notification_ics_desc.txt")
 DETAILS_N_TEMPLATE = i18n.get_msg_scheme(r"details_node.html")
 DETAILS_N_TEMPLATE_WITH_BLOCKER = i18n.get_msg_scheme(
-    r"details_node_with_blocker.html")
+    r"details_node_with_blocker.html"
+)
 DETAILS_S_TEMPLATE = i18n.get_msg_scheme(r"details_student.html")
 DETAILS_S_TEMPLATE_2 = i18n.get_msg_scheme(r"details_student2.html")
 PROJECT_INFO_TEMPLATE = i18n.get_msg_scheme(r"project_info.html")
@@ -81,124 +73,115 @@ ABOUT_INFO_TEMPLATE = i18n.get_msg_scheme(r"about_info.html")
 UPDATE_INFO_TEMPLATE = i18n.get_msg_scheme(r"update_info.html")
 
 # Default options
-OPT_DEFAULT = dict([
-    # Global app
-    ("version", None),
-    ("user", None),
-    ("appId", None),
-    ("dimensions", {}),
-    ("perspective", [3, ""]),
-    ("lastUpdCheck", 0),
-    ("newUpdAvailable", False),
-    ("lastDir", "data"),
-    ("lastFile", None),
+OPT_DEFAULT = dict(
+    [
+        # Global app
+        ("version", None),
+        ("user", None),
+        ("appId", None),
+        ("dimensions", {}),
+        ("perspective", [3, ""]),
+        ("lastUpdCheck", 0),
+        ("newUpdAvailable", False),
+        ("lastDir", "data"),
+        ("lastFile", None),
+        # Global view
+        ("view/showGrid", True),
+        ("view/showZebra", True),
+        ("view/showDetails", True),
+        # Properties
+        ("props/showNotesAtOpen", True),
+        ("props/activeStudySrc", "th"),
+        # General
+        ("general/autoUpdCheck", True),
+        ("general/go2curWeekAtOpen", False),
+        ("general/openLastFile", True),
+        ("general/advScroll", False),
+        ("general/cloudCheck", False),
+        ("general/cloudDirs", "*Dropbox*|*Google Drive*|*OneDrive*"),
+        # Display
+        ("display/hideMtgTitle", False),
+        ("display/show_exact_time", True),
+        ("display/detailsAtDnd", True),
+        ("display/foldBlckMtg", False),
+        ("display/foldExpiredMtg", [False, 0]),
+        ("display/scopeExtn", 90),
+        # Printing
+        ("print/language", "en"),
+        ("print/userTempDir", os.path.join(".", "templates")),
+        ("print/convCmd", os.path.join(".", "xml2pdf.cmd")),
+        ("print/ignColors", False),
+        ("print/openSaveDlg", False),
+        ("print/showStatus", True),
+        ("print/autoCloseStatus", True),
+        ("print/selHistory", {}),  # {template: {prio: [[atype, ..], ..]}}
+        ("print/outputPaths", {}),  # {lowercase templ_path: pdf path, ..}
+        # Allocation warnings
+        ("warning/stdntInPeriod", True),
+        ("warning/assistInPeriod", True),
+        ("warning/familyNameToStdnt", True),
+        ("warning/familyNameToAssist", True),
+        ("warning/stdntAllocMsg", True),
+        ("warning/assistAllocMsg", True),
+        ("warning/atSwapping", False),
+        ("warning/forAssigned", False),
+        ("warning/atNodeDlg", False),
+        ("warning/ignAllocMsgForNew", False),
+        ("warning/period", 60),  # period in days
+        # Mailing
+        ("email/userName", ""),
+        ("email/address", ""),
+        ("email/smtpHost", ""),
+        ("email/smtpPort", 465),
+        ("email/pwdFile", ""),
+        ("email/period", 8),
+        ("email/signalize", False),
+        ("email/attachIcs", True),
+        ("email/notifySubj", {}),
+        ("email/notifyMsg", {}),
+        ("email/mailToCc", False),
+        # Backup
+        ("backup/dirs", [os.path.join(".", "backup")]),
+        ("backup/maxnum", 20),
+        ("backup/atClosing", 20),
+        # Schedule tree
+        ("tree/swapNodeAttr", [3, 4]),
+        (
+            "tree/searchOpt",
+            {
+                "mode": 0,  # see conf.MW_SEARCH_MODES
+                "matchcase": False,
+                "inverse": False,
+            },
+        ),
+        # Node list
+        (
+            "nlist/searchOpt",
+            {
+                "mode": 0,  # see nodemanager.FILTER_MODES
+                "re": False,
+                "matchcase": False,
+                "inverse": False,
+                "showempty": True,
+            },
+        ),
+        # Allocation list
+        ("alist/sgroupsSel", {}),  # (values: 0=ignore, 1=include, 2=exclude)
+        ("alist/atypesSel", {}),  # (values: 0=ignore, 1=include, 2=exclude)
+        ("alist/asstypesSel", {}),  # (values: 0=ignore, 1=include, 2=exclude)
+        ("alist/sgroupsLogicOp", 0),  # (values: 0=or, 1=and)
+        ("alist/gender", 0),  # (values: 0=all, 1=males, 2=females)
+        ("alist/studentMode", 0),  # (values: 0=actives, 1=passives)
+        # Allocation dialog
+        ("adlg/warnMode", 2),  # (values: 0=None, 1=passive, 2=active)
+        # Student list
+        ("slist/showAllStudents", True),
+        # Blocker manager
+        ("blist/showExpired", True),
+    ]
+)
 
-    # Global view
-    ("view/showGrid", True),
-    ("view/showZebra", True),
-    ("view/showDetails", True),
-
-    # Properties
-    ("props/showNotesAtOpen", True),
-    ("props/activeStudySrc", "th"),
-
-    # General
-    ("general/autoUpdCheck", True),
-    ("general/go2curWeekAtOpen", False),
-    ("general/openLastFile", True),
-    ("general/advScroll", False),
-    ("general/cloudCheck", False),
-    ("general/cloudDirs", "*Dropbox*|*Google Drive*|*OneDrive*"),
-
-    # Display
-    ("display/hideMtgTitle", False),
-    ("display/show_exact_time", True),
-    ("display/detailsAtDnd", True),
-    ("display/foldBlckMtg", False),
-    ("display/foldExpiredMtg", [False, 0]),
-    ("display/scopeExtn", 90),
-
-    # Printing
-    ("print/language", "en"),
-    ("print/userTempDir", os.path.join(".", "templates")),
-    ("print/convCmd", os.path.join(".", "xml2pdf.cmd")),
-    ("print/ignColors", False),
-    ("print/openSaveDlg", False),
-    ("print/showStatus", True),
-    ("print/autoCloseStatus", True),
-    ("print/lastAtypes", []),
-    ("print/lastSelAtypes", 0),
-    ("print/lastSelPrio", 0),
-    ("print/lastSelPrio2Template", {}),
-    ("print/outputPaths", {}),  # {lowercase templ_path: pdf path, ..}
-
-    # Allocation warnings
-    ("warning/stdntInPeriod", True),
-    ("warning/assistInPeriod", True),
-    ("warning/familyNameToStdnt", True),
-    ("warning/familyNameToAssist", True),
-    ("warning/stdntAllocMsg", True),
-    ("warning/assistAllocMsg", True),
-    ("warning/atSwapping", False),
-    ("warning/forAssigned", False),
-    ("warning/atNodeDlg", False),
-    ("warning/ignAllocMsgForNew", False),
-    ("warning/period", 60),  # period in days
-
-    # Mailing
-    ("email/userName", ""),
-    ("email/address", ""),
-    ("email/smtpHost", ""),
-    ("email/smtpPort", 465),
-    ("email/pwdFile", ""),
-    ("email/period", 8),
-    ("email/signalize", False),
-    ("email/attachIcs", True),
-    ("email/notifySubj", {}),
-    ("email/notifyMsg", {}),
-    ("email/mailToCc", False),
-
-    # Backup
-    ("backup/dirs", [os.path.join(".", "backup")]),
-    ("backup/maxnum", 20),
-    ("backup/atClosing", 20),
-
-    # Schedule tree
-    ("tree/swapNodeAttr", [3, 4]),
-    ("tree/searchOpt", {
-        "mode": 0,  # see conf.MW_SEARCH_MODES
-        "matchcase": False,
-        "inverse": False,
-    }),
-
-    # Node list
-    ("nlist/searchOpt", {
-        "mode": 0,  # see nodemanager.FILTER_MODES
-        "re": False,
-        "matchcase": False,
-        "inverse": False,
-        "showempty": True,
-    }),
-
-    # Allocation list
-    ("alist/sgroupsSel", {}),  # (values: 0=ignore, 1=include, 2=exclude)
-    ("alist/atypesSel", {}),   # (values: 0=ignore, 1=include, 2=exclude)
-    ("alist/asstypesSel", {}),   # (values: 0=ignore, 1=include, 2=exclude)
-    ("alist/sgroupsLogicOp", 0),  # (values: 0=or, 1=and)
-    ("alist/gender", 0),  # (values: 0=all, 1=males, 2=females)
-    ("alist/studentMode", 0),  # (values: 0=actives, 1=passives)
-
-    # Allocation dialog
-    ("adlg/warnMode", 2),  # (values: 0=None, 1=passive, 2=active)
-
-    # Student list
-    ("slist/showAllStudents", True),
-
-    # Blocker manager
-    ("blist/showExpired", True),
-])
-
-#=============================================================================#
+# ============================================================================ #
 
 # Set current options
 opt = ubase.load_options(CONFIGFILE, OPT_DEFAULT, PKG_INFO["version"])
@@ -212,7 +195,8 @@ def set_activ_project(project):
     global p
     p = project
 
-#=============================================================================#
+
+# ============================================================================ #
 
 # Web access paths
 WEB_URL = "https://www.tmorganizer.4hy.de"
@@ -220,8 +204,13 @@ WEB_VERSION_CHECK_URL = "https://www.tmorganizer.4hy.de/builds/latestversion"
 
 # Wxpython specific
 MAX_COL_WIDTH = 500
-EXT_SCROLLING_WINS = (wx.ListCtrl, wx.CheckListBox, wx.dataview.DataViewCtrl,
-                      wx.html.HtmlWindow, scrollPanel.ScrolledPanel)
+EXT_SCROLLING_WINS = (
+    wx.ListCtrl,
+    wx.CheckListBox,
+    wx.dataview.DataViewCtrl,
+    wx.html.HtmlWindow,
+    scrollPanel.ScrolledPanel,
+)
 
 # Wildcard settings for file choosers
 WILDCARDS = (
@@ -239,8 +228,14 @@ STD_TEMPLATES = [  # related to the path => TEMPLDIR
     (r"uni-tree-a4.xsl", _("UNI Tree A4")),
     (r"uni-list-a4.xsl", _("UNI List A4")),
     (r"lmm-assignment-a6.xsl", _("LMM Assignment sheet A6")),
-    (r"lmm-assignment-extended-a6.xsl", _("LMM Assignment sheet A6 (extended)")),
-    (r"lmm-assignment-s89-fill-a6.xsl", _("LMM Assignment sheet A6 (S-89 fill out)")),
+    (
+        r"lmm-assignment-extended-a6.xsl",
+        _("LMM Assignment sheet A6 (extended)"),
+    ),
+    (
+        r"lmm-assignment-s89-fill-a6.xsl",
+        _("LMM Assignment sheet A6 (S-89 fill out)"),
+    ),
     (r"lmm-agenda-a4.xsl", _("LMM Agenda A4")),
     (r"lmm-program-a4.xsl", _("LMM Program A4")),
 ]
@@ -252,7 +247,7 @@ MW_SEARCH_MODES = {
     2: _("Search until end"),
 }
 
-#=============================================================================#
+# ============================================================================ #
 
 # Default date formats and ranges
 DATE_FORM_STD = "%x"
@@ -306,7 +301,7 @@ JOKER = SYM_ELLIPSIS
 # Some global used regular expressions
 FIND_MINUTES = re.compile("[0-9]+")
 
-#=============================================================================#
+# ============================================================================ #
 
 # Global typ definitions (student groups, assignment types, ..)
 # DONT'T DELETE OR CHANGE POSITIONS OF THIS TYPES; THEY ARE COMPLEX INTEGRATED
@@ -369,14 +364,8 @@ ASSISTANT_TYPES = {
 
 # Standard study sources
 STUDY_SOURCES = {
-    "th": (
-        list(range(1, 20+1)),
-        _("Teaching (th) - 2018")
-        ),
-    "be": (
-        list(range(1, 53+1)),
-        _("Ministry School (be) - 2002")
-        ),
+    "th": (list(range(1, 20 + 1)), _("Teaching (th) - 2018")),
+    "be": (list(range(1, 53 + 1)), _("Ministry School (be) - 2002")),
 }
 STUDY_SOURCES_LIST = list(STUDY_SOURCES.keys())
 
@@ -391,10 +380,11 @@ SWAP_NODE_ATTRIBUTES = [
     (_("Comment"), ["comment"]),
 ]
 
-#=============================================================================#
+# ============================================================================ #
 
 ARROW_DN_IMG = PyEmbeddedImage(
-    b'AAABAAEABwQAAAEAIACoAAAAFgAAACgAAAAHAAAACAAAAAEAIAAAAAAAAAAAAAAAAAAAAAAA'
-    b'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AAAA/wAA'
-    b'AP8AAAAAAAAAAAAAAAAAAAD/AAAA/wAAAP8AAAD/AAAA/wAAAAAAAAD/AAAA/wAAAP8AAAD/'
-    b'AAAA/wAAAP8AAAD/7uCsQcbgrEGC4KxBAOCsQQ==')
+    b"AAABAAEABwQAAAEAIACoAAAAFgAAACgAAAAHAAAACAAAAAEAIAAAAAAAAAAAAAAAAAAAAAAA"
+    b"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AAAA/wAA"
+    b"AP8AAAAAAAAAAAAAAAAAAAD/AAAA/wAAAP8AAAD/AAAA/wAAAAAAAAD/AAAA/wAAAP8AAAD/"
+    b"AAAA/wAAAP8AAAD/7uCsQcbgrEGC4KxBAOCsQQ=="
+)

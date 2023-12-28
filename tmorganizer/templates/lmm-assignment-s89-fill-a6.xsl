@@ -12,7 +12,7 @@
     xmlns:str="http://exslt.org/strings"
     xmlns:dates="http://exslt.org/dates-and-times"
     xmlns:xalan="http://xml.apache.org/xalan"
-    xmlns:javastr="xalan:java/java.lang.String">
+    xmlns:java="xalan:java" exclude-result-prefixes="java">
 
   <xsl:import href="extensions.xsl"/>
   <xsl:import href="lmm-styles.xsl"/>
@@ -199,11 +199,11 @@
 
     <!-- Form date string -->
     <xsl:variable name="outdt" select="$msg/DateFormat"/>
-    <xsl:variable name="outdt" select="javastr:replaceAll(string($outdt), '\$B', string($wday))"/>
-    <xsl:variable name="outdt" select="javastr:replaceAll(string($outdt), '\$D', string($day))"/>
-    <xsl:variable name="outdt" select="javastr:replaceAll(string($outdt), '\$M', string($month))"/>
-    <xsl:variable name="outdt" select="javastr:replaceAll(string($outdt), '\$Y', string($year))"/>
-    <xsl:value-of select="$outdt"/>
+    <xsl:variable name="outdt1" select="java:replaceAll(string($outdt), '\$B', string($wday))"/>
+    <xsl:variable name="outdt2" select="java:replaceAll(string($outdt1), '\$D', string($day))"/>
+    <xsl:variable name="outdt3" select="java:replaceAll(string($outdt2), '\$M', string($month))"/>
+    <xsl:variable name="outdt4" select="java:replaceAll(string($outdt3), '\$Y', string($year))"/>
+    <xsl:value-of select="$outdt4"/>v
 
   </xsl:template>
 

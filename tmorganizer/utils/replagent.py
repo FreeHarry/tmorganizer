@@ -1,7 +1,7 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 A replace engine for variables.
@@ -13,25 +13,21 @@ import ablib.etc
 
 from tmorganizer.utils import ubase
 
-
 DEFAULT_REPLACE_LEVELS = [
-    re.compile(
-        "< *body[^>]*>.+?< */ *body *>", re.S
-    ),
-    re.compile(
-        ">[^<]+<", re.S
-    ),
-    re.compile(
-        "(?P<esc>\$?)"
-        "(?P<id>\$)"
-        "(?P<var>[a-zA-Z0-9_]+)"
-    )
+    re.compile("< *body[^>]*>.+?< */ *body *>", re.S),
+    re.compile(">[^<]+<", re.S),
+    re.compile("(?P<esc>\$?)" "(?P<id>\$)" "(?P<var>[a-zA-Z0-9_]+)"),
 ]
 
 
 class Replacer:
-    def __init__(self, initial_level=-1, replace_levels=DEFAULT_REPLACE_LEVELS,
-                 escape_var_chars=False, additional_esc_seq={ord("\n"): "<br>"}):
+    def __init__(
+        self,
+        initial_level=-1,
+        replace_levels=DEFAULT_REPLACE_LEVELS,
+        escape_var_chars=False,
+        additional_esc_seq={ord("\n"): "<br>"},
+    ):
         """
         Represent a recursive variable replacer. It is used for replacing
         variables in text or html format.
@@ -55,7 +51,7 @@ class Replacer:
 
         self.mapping = {}
 
-        self.__max_level = len(replace_levels)-1
+        self.__max_level = len(replace_levels) - 1
         self.__used_vars = {}
 
     def __replacer(self, matchobj, level):
@@ -83,7 +79,8 @@ class Replacer:
             if value:
                 level += 1
                 value = self.replace_levels[level].sub(
-                    ablib.etc.rfunc(self.__replacer, level), value)
+                    ablib.etc.rfunc(self.__replacer, level), value
+                )
 
         return value
 
@@ -102,5 +99,6 @@ class Replacer:
         """
         self.__used_vars = {}  # clear before new replacing
         newtext = self.replace_levels[self.level].sub(
-            ablib.etc.rfunc(self.__replacer, self.level), text)
+            ablib.etc.rfunc(self.__replacer, self.level), text
+        )
         return newtext, self.__used_vars

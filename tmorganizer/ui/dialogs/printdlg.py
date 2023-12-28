@@ -1,7 +1,7 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 Contains some print-specific dialogs.
@@ -13,334 +13,487 @@ import wx
 from wx.adv import BitmapComboBox, DatePickerCtrl
 
 import ablib.ui.console
+import ablib.ui.msgdialog
 
 from tmorganizer import conf, imglib
-from tmorganizer.utils import ubase
 from tmorganizer.ui import baselist
 from tmorganizer.ui.dialogs import checkdlg
-
+from tmorganizer.utils import ubase
 
 COLUMNS = (
-    baselist.Column(_("Templates"), 200, wx.LIST_FORMAT_LEFT,
-                    getter=lambda d: d[1],
-                    ),
-    baselist.Column(_("Output path"), 100, wx.LIST_FORMAT_LEFT,
-                    getter=lambda d: conf.opt["print/outputPaths"].get(
-                        d[0].lower(), ""),
-                    ),
+    baselist.Column(
+        _("Templates"), 200, wx.LIST_FORMAT_LEFT, getter=lambda d: d[1],
+    ),
+    baselist.Column(
+        _("Output path"),
+        100,
+        wx.LIST_FORMAT_LEFT,
+        getter=lambda d: conf.opt["print/outputPaths"].get(d[0].lower(), ""),
+    ),
 )
 
-#=============================================================================#
+# ============================================================================ #
+
+
+class SelectionHistory:
+    def __init__(self, history={}):
+        self.history = history  # {template: {prio: [[atype, ..], ..]}}
+        self.default_prio = 1
+        self.clean()
+
+    def clean(self):
+        """
+        Clean obsolete assignment types from the history according the registerd
+        types in categories.
+        """
+        categories = conf.p.properties["categories"]
+        active_atypes = set(categories.get_active_atypes())
+        for template, prios in list(self.history.items()):
+            if not template or not os.path.exists(template):
+                self.history.pop(template, None)
+                continue
+            for prio, atypes in prios.items():
+                clean_atypes = []
+                for data in atypes:
+                    if set(data).issubset(active_atypes):
+                        clean_atypes.append(data)
+                prios[prio] = clean_atypes
+
+    def clear(self, template=None, prio=None):
+        if template is None and prio is None:
+            self.history.clear()
+        elif prio is None:
+            self.history.pop(template, None)
+        elif template is not None and prio is not None:
+            prio_level = self.history.get(template)
+            if prio_level:
+                atypes_level = prio_level.get(prio)
+                if atypes_level:
+                    atypes_level.clear()
+
+    def add(self, template, prio, atypes):
+        """Set a history item and update the history order"""
+        prio_level = self.history.setdefault(template, {})
+        atypes_level = prio_level.pop(prio, [[]])
+        ubase.update_history(atypes_level, atypes.copy(), 10)
+        prio_level[prio] = atypes_level
+
+    def atypes(self, template, prio):
+        """
+        Returns a list of all atypes in history. Firstly the atypes from the
+        focused `template` and `prio` are collected and secondly all remain
+        atypes from the whole history.
+        """
+        prio_level = self.history.setdefault(template, {})
+        atypes_level = prio_level.setdefault(prio, [[]])
+
+        atypes = []
+        atypes.extend(atypes_level)
+        for prios in self.history.values():
+            for subprio, subatypes in prios.items():
+                for data in subatypes:
+                    if data not in atypes:
+                        atypes.append(data)
+
+        return atypes
+
+    def last_prio(self, template):
+        prio_level = self.history.get(template)
+        if prio_level:
+            return list(prio_level.keys())[-1]
+        return self.default_prio
+
+    def last_atypes(self, template, prio):
+        prio_level = self.history.get(template)
+        if prio_level:
+            atypes_level = prio_level.get(prio)
+            if atypes_level:
+                return atypes_level[0]
+        return []
+
+
+# ============================================================================ #
 
 
 class TemplateListCtrl(baselist.BaseList):
     def __init__(self, parent):
         super().__init__(parent, COLUMNS, style=wx.LC_SINGLE_SEL)
 
-        self.SetAutoResizeColumns(0)
+        self.set_auto_resize_columns(0)
         self.std_color = wx.Colour(conf.FG_COLOR_STD)
 
-    #==========#
+    # ========== #
 
     def OnGetItemImage(self, item_id):
+        """Overwrites original wx-method"""
         return imglib.pos(r"stylesheet")
 
     def OnGetItemAttr(self, item_id):
-        data = self.GetDataFromIndex(item_id)
+        """Overwrites original wx-method"""
+        data = self.get_data_from_index(item_id)
         if data[2]:
-            return self.GetItemAttr(item_id, fgcolor=self.std_color)
+            return self.get_item_attr(item_id, fgcolor=self.std_color)
         else:
-            return self.GetItemAttr(item_id, fgcolor=conf.FG_COLOR_DEFAULT)
+            return self.get_item_attr(item_id, fgcolor=conf.FG_COLOR_DEFAULT)
 
-#=============================================================================#
+
+# ============================================================================ #
 
 
 class ChoiceTemplateDialog(wx.Dialog):
     def __init__(self, parent, title, templates):
-        super().__init__(parent, -1, title, (-1, -1), (400, 380),
-                         style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
+        super().__init__(
+            parent,
+            -1,
+            title,
+            (-1, -1),
+            (400, 380),
+            style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
+        )
         self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
 
         self.parent = parent
         self.templates = templates  # list like [(path, name, isstd), ..]
+        self.sel_history = SelectionHistory(conf.opt["print/selHistory"])
 
         # Create widgets
         self.printlist = TemplateListCtrl(self)
-        self.Bind(wx.EVT_LIST_ITEM_ACTIVATED, self.OnSetOutputPath,
-                  self.printlist)
-        self.printlist.Bind(wx.EVT_LIST_ITEM_RIGHT_CLICK, self.OnListItemPopup)
-        self.printlist.Bind(wx.EVT_LIST_ITEM_SELECTED, self.OnListItemSelection)
+        self.Bind(
+            wx.EVT_LIST_ITEM_ACTIVATED, self.set_output_path, self.printlist
+        )
+        self.printlist.Bind(wx.EVT_LIST_ITEM_RIGHT_CLICK, self.list_item_popup)
+        self.printlist.Bind(wx.EVT_LIST_ITEM_SELECTED, self.list_item_selection)
+        self.printlist.Bind(wx.EVT_LIST_CACHE_HINT, self.cache_changed)
 
         # Typ row
-        self.cb1 = BitmapComboBox(self, -1, "", size=(150, -1),
-                                  style=wx.CB_READONLY)
-        self.cb1.Append(_("Meetings"), imglib.bmp(r"tree-sel"))
-        self.cb1.Append(_("Single nodes"), imglib.bmp(r"list-sel"))
-        self.cb1.SetSelection(conf.opt["print/lastSelPrio"])
-        self.cb1.SetToolTip(_("Selection priority"))
+        self.cmb1 = BitmapComboBox(
+            self, -1, "", size=(150, -1), style=wx.CB_READONLY
+        )
+        self.cmb1.Append(_("Meetings"), imglib.bmp(r"tree-sel"))
+        self.cmb1.Append(_("Single nodes"), imglib.bmp(r"list-sel"))
+        self.cmb1.SetSelection(self.sel_history.default_prio)
+        self.cmb1.SetToolTip(_("Selection priority"))
+        self.cmb1.Bind(wx.EVT_COMBOBOX, self.combo_box1)
 
-        self.cb2 = BitmapComboBox(self, -1, _("All"), size=(150, -1),
-                                  style=wx.CB_READONLY)
-        self.BuildATypeList(conf.opt["print/lastSelAtypes"])
-        self.cb2.SetToolTip(_("Assignment type priority"))
-        self.cb2.Bind(wx.EVT_COMBOBOX, self.OnComboBox1)
+        self.cmb2 = BitmapComboBox(
+            self, -1, _("All"), size=(150, -1), style=wx.CB_READONLY
+        )
+        self.cmb2.Append("", imglib.bmp(r"tree-sel"))
+        self.cmb2.SetSelection(0)
+        self.cmb2.SetToolTip(_("Assignment type priority"))
+        self.cmb2.Bind(wx.EVT_COMBOBOX, self.combo_box2)
 
         bmp = imglib.bmp(r"sel-types")
-        self.but1 = wx.Button(self, -1, style=wx.BU_EXACTFIT)
-        self.but1.SetToolTip(_("Narrow down the printed assignment types"))
-        self.but1.SetBitmap(bmp)
-        self.Bind(wx.EVT_BUTTON, self.OnSelectATypes, self.but1)
+        self.btn1 = wx.Button(self, -1, style=wx.BU_EXACTFIT)
+        self.btn1.SetToolTip(_("Narrow down the printed assignment types"))
+        self.btn1.SetBitmap(bmp)
+        self.Bind(wx.EVT_BUTTON, self.select_atypes, self.btn1)
+
+        bmp = imglib.bmp(r"clear")
+        self.btn2 = wx.Button(self, -1, style=wx.BU_EXACTFIT)
+        self.btn2.SetToolTip(_("Clear the selection history"))
+        self.btn2.SetBitmap(bmp)
+        self.Bind(wx.EVT_BUTTON, self.clear_selection_history, self.btn2)
 
         # Cb (options)
-        self.checkb1 = wx.CheckBox(self, -1,
-                                   _("Ignore foreground and background colors"))
-        self.checkb1.SetValue(conf.opt["print/ignColors"])
+        self.cb1 = wx.CheckBox(
+            self, -1, _("Ignore foreground and background colors")
+        )
+        self.cb1.SetValue(conf.opt["print/ignColors"])
 
-        self.checkb2 = wx.CheckBox(self, -1,
-                                   _("Open 'Save as' dialog before printing"))
-        self.checkb2.SetValue(conf.opt["print/openSaveDlg"])
+        self.cb2 = wx.CheckBox(
+            self, -1, _("Open 'Save as' dialog before printing")
+        )
+        self.cb2.SetValue(conf.opt["print/openSaveDlg"])
 
         bmp = imglib.bmp(r"options-close")
-        self.butOpt = wx.Button(self, -1, style=wx.BU_EXACTFIT)
-        self.butOpt.SetToolTip(_("Show/hide extra options"))
-        self.butOpt.SetBitmap(bmp)
-        self.Bind(wx.EVT_BUTTON, self.OnShowOptions, self.butOpt)
+        self.btn_opt = wx.Button(self, -1, style=wx.BU_EXACTFIT)
+        self.btn_opt.SetToolTip(_("Show/hide extra options"))
+        self.btn_opt.SetBitmap(bmp)
+        self.Bind(wx.EVT_BUTTON, self.show_options, self.btn_opt)
 
         # Ok and cancel buttons
-        self.buttonOk = wx.Button(self, wx.ID_OK, _("Print"))
-        self.buttonClose = wx.Button(self, wx.ID_CANCEL, _("Cancel"))
+        self.btn_ok = wx.Button(self, wx.ID_OK, _("Print"))
+        self.btn_close = wx.Button(self, wx.ID_CANCEL, _("Cancel"))
 
         # Another events
-        self.Bind(wx.EVT_CLOSE, self.OnClose)
-        self.Bind(wx.EVT_BUTTON, self.OnOk, self.buttonOk)
-        self.Bind(wx.EVT_BUTTON, self.OnClose, self.buttonClose)
+        self.Bind(wx.EVT_CLOSE, self.close_window)
+        self.Bind(wx.EVT_BUTTON, self.commit, self.btn_ok)
+        self.Bind(wx.EVT_BUTTON, self.close_window, self.btn_close)
 
-        # Sizer
-        self.Box30 = wx.BoxSizer(wx.HORIZONTAL)
-        self.Box30.Add(self.cb1, 0, wx.EXPAND | wx.TOP | wx.RIGHT, 2)
-        self.Box30.Add(self.cb2, 1, wx.EXPAND | wx.TOP | wx.RIGHT, 2)
-        self.Box30.Add(self.but1, 0, wx.ALIGN_CENTER_VERTICAL | wx.TOP, 2)
+        # Sizing
+        sizer = wx.BoxSizer(wx.HORIZONTAL)
+        sizer.Add(self.cmb1, 0, wx.EXPAND | wx.TOP | wx.RIGHT, 2)
+        sizer.Add(self.cmb2, 1, wx.EXPAND | wx.TOP | wx.RIGHT, 2)
+        sizer.Add(self.btn1, 0, wx.ALIGN_CENTER_VERTICAL | wx.TOP, 2)
+        sizer.Add(self.btn2, 0, wx.ALIGN_CENTER_VERTICAL | wx.TOP, 2)
 
-        self.Box50 = wx.BoxSizer(wx.VERTICAL)
-        self.Box50.Add(wx.StaticLine(self), 0, wx.EXPAND | wx.ALL, 2)
-        self.Box50.Add(self.checkb1, 0, wx.EXPAND | wx.ALL, 2)
-        self.Box50.Add(self.checkb2, 0, wx.EXPAND | wx.ALL, 2)
-        self.Box50.ShowItems(False)
+        sizer2 = wx.BoxSizer(wx.VERTICAL)
+        sizer2.Add(wx.StaticLine(self), 0, wx.EXPAND | wx.ALL, 2)
+        sizer2.Add(self.cb1, 0, wx.EXPAND | wx.ALL, 2)
+        sizer2.Add(self.cb2, 0, wx.EXPAND | wx.ALL, 2)
+        sizer2.ShowItems(False)
 
-        self.Box100 = wx.BoxSizer(wx.VERTICAL)
-        self.Box100.Add(self.printlist, 1, wx.EXPAND |
-                        wx.LEFT | wx.RIGHT | wx.TOP, 3)
-        self.Box100.Add(self.Box30, 0, wx.EXPAND |
-                        wx.LEFT | wx.RIGHT | wx.BOTTOM, 3)
-        self.Box100.Add(self.Box50, 0, wx.EXPAND | wx.LEFT | wx.RIGHT, 3)
+        sizer3 = wx.BoxSizer(wx.VERTICAL)
+        sizer3.Add(
+            self.printlist, 1, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.TOP, 3
+        )
+        sizer3.Add(sizer, 0, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.BOTTOM, 3)
+        sizer3.Add(sizer2, 0, wx.EXPAND | wx.LEFT | wx.RIGHT, 3)
 
-        self.Box200 = wx.BoxSizer(wx.HORIZONTAL)
-        self.Box200.Add(self.butOpt, 0, wx.LEFT | wx.ALL, 5)
-        self.Box200.Add(wx.Size(40, -1), 1, wx.EXPAND | wx.ALL, 5)
-        self.Box200.Add(self.buttonOk, 0, wx.LEFT | wx.ALL, 5)
-        self.Box200.Add(self.buttonClose, 0, wx.LEFT | wx.ALL, 5)
+        sizer4 = wx.BoxSizer(wx.HORIZONTAL)
+        sizer4.Add(self.btn_opt, 0, wx.LEFT | wx.ALL, 5)
+        sizer4.Add(wx.Size(40, -1), 1, wx.EXPAND | wx.ALL, 5)
+        sizer4.Add(self.btn_ok, 0, wx.LEFT | wx.ALL, 5)
+        sizer4.Add(self.btn_close, 0, wx.LEFT | wx.ALL, 5)
 
-        self.BoxAll = wx.BoxSizer(wx.VERTICAL)
-        self.BoxAll.Add(self.Box100, 1, wx.EXPAND | wx.ALL, 2)
-        self.BoxAll.Add(wx.StaticLine(self), 0, wx.EXPAND | wx.ALL, 2)
-        self.BoxAll.Add(self.Box200, 0, wx.EXPAND | wx.ALL, 2)
+        sizer5 = wx.BoxSizer(wx.VERTICAL)
+        sizer5.Add(sizer3, 1, wx.EXPAND | wx.ALL, 2)
+        sizer5.Add(wx.StaticLine(self), 0, wx.EXPAND | wx.ALL, 2)
+        sizer5.Add(sizer4, 0, wx.EXPAND | wx.ALL, 2)
+
+        self.sizer2 = sizer2
 
         self.SetAutoLayout(True)
-        self.SetSizer(self.BoxAll)
+        self.SetSizerAndFit(sizer5)
         self.Layout()
-
-        self.Fit()
-        self.SetMinSize(self.GetBestSize())
 
         # Set last dimension
         conf.opt["dimensions"].load_dim(self)
 
         # Update list
-        wx.CallAfter(self.UpdateList)
+        wx.CallAfter(self.update_list)
 
-    #==========#
+    # ========== #
 
-    def OnListItemPopup(self, event):
+    def cache_changed(self, evt):
+        selcount = self.printlist.GetSelectedItemCount()
+        selstate = bool(selcount)
+        if selstate != self.cmb1.IsEnabled():
+            for obj in [self.cmb1, self.cmb2, self.btn1]:
+                obj.Enable(selstate)
+        evt.Skip()
+
+    def list_item_popup(self, evt):
         popupmenu = wx.Menu()
 
         item = wx.MenuItem(popupmenu, -1, _("Edit output path"))
         popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, self.OnSetOutputPath, item)
+        self.Bind(wx.EVT_MENU, self.set_output_path, item)
 
         self.printlist.PopupMenu(popupmenu)
         popupmenu.Destroy()
         self.Update()
-        event.Skip()
+        evt.Skip()
 
-    def OnListItemSelection(self, event):
+    def list_item_selection(self, evt):
+        template = self.get_template_path()
+        last_prio = self.sel_history.last_prio(template)
+        last_atypes = self.sel_history.last_atypes(template, last_prio)
+
+        self.sel_history.add(template, last_prio, last_atypes)
+        self.cmb1.SetSelection(last_prio)
+        self.build_atype_list()
+
+        evt.Skip()
+
+    def combo_box1(self, evt):
+        template = self.get_template_path()
+        cur_prio = evt.GetSelection()
+        last_atypes = self.sel_history.last_atypes(template, cur_prio)
+
+        self.sel_history.add(template, cur_prio, last_atypes)
+        self.build_atype_list()
+
+        evt.Skip()
+
+    def combo_box2(self, evt):
+        template = self.get_template_path()
+        last_prio = self.sel_history.last_prio(template)
+        atypes = self.sel_history.atypes(template, last_prio)
+        cur_atypes = atypes[evt.GetSelection()]
+
+        self.sel_history.add(template, last_prio, cur_atypes)
+        self.build_atype_list()
+
+        evt.Skip()
+
+    def select_atypes(self, evt):
+        template = self.get_template_path()
+        last_prio = self.sel_history.last_prio(template)
+        last_atypes = self.sel_history.last_atypes(template, last_prio)
+
+        self.sel_history.add(template, last_prio, last_atypes)
+
+        btn = evt.GetEventObject()
+
+        # Find current active assignment types
+        categories = conf.p.properties["categories"]
+        active_atypes = list(categories.get_active_atypes())
+        active_atypes_str = [
+            conf.ASSIGNMENT_TYPES.get(t, t) for t in active_atypes
+        ]
+
+        # Find current combobox selection
+        cursel = [i for i, t in enumerate(active_atypes) if t in last_atypes]
+
+        # Define execution function after closing the popup window
+        def _endfunc(sel):
+            if sel != cursel:
+                atypes = [active_atypes[i] for i in sel]
+                self.sel_history.add(template, last_prio, atypes)
+                self.build_atype_list()
+
+        # Show the popup right below or above the button
+        pos, size = btn.ClientToScreen((0, 0)), btn.GetSize()
+        win = checkdlg.CheckPopup(self, active_atypes_str, endfunc=_endfunc)
+        win.set_selection(cursel)
+        win.Position(pos, (0, size.height))
+        win.Popup()
+
+    def clear_selection_history(self, evt):
+        template = self.get_template_path()
+        last_prio = self.sel_history.last_prio(template)
+        ids = [wx.NewIdRef() for i in range(2)]
+        extra_buttons = []
+        if template:
+            extra_buttons.append((ids[0], _("From current selection")))
+        extra_buttons.append((ids[1], _("Complete")))
+
+        msgdlg = ablib.ui.msgdialog.MsgDlg(
+            self,
+            _("Clear the selection history?"),
+            _("Clear?"),
+            extra_buttons=extra_buttons,
+            style=wx.CENTRE | wx.CANCEL | wx.ICON_INFORMATION,
+        )
+        msgdlg.set_buttons_style(wx.BU_EXACTFIT)
+        msgdlg.SetMinSize((400, -1))
+        msgdlg.Fit()
+        retcode = msgdlg.ShowModal()
+        msgdlg.Destroy()
+
+        if retcode not in ids:
+            return
+
+        clear_complete = retcode == ids[1]
+        if clear_complete:
+            self.sel_history.clear()
+        else:
+            self.sel_history.clear(template, last_prio)
+        self.cmb1.SetSelection(self.sel_history.default_prio)
+        self.printlist.select_all(False)
+        self.build_atype_list()
+
+    def set_output_path(self, evt):
         item_id = self.printlist.GetFirstSelected()
-        templpath, name, isstd = self.printlist.GetDataFromIndex(item_id)
-        selprio = conf.opt["print/lastSelPrio2Template"].get(templpath)
-        if selprio is not None:
-            self.cb1.SetSelection(selprio)
-        event.Skip()
-
-    def OnComboBox1(self, event):
-        if 2 < self.cb2.GetCount() == self.cb2.GetSelection()+1:
-            msgdlg = wx.MessageDialog(
-                self, _("Clear history list?"), _("Clear?"),
-                wx.YES_NO | wx.YES_DEFAULT | wx.ICON_INFORMATION)
-            if msgdlg.ShowModal() != wx.ID_YES:
-                self.cb2.SetSelection(conf.opt["print/lastSelAtypes"])
-                return
-            conf.opt["print/lastAtypes"].clear()  # clear current atypes!
-            self.BuildATypeList()
-        conf.opt["print/lastSelAtypes"] = self.cb2.GetSelection()
-        event.Skip()
-
-    def OnSetOutputPath(self, event):
-        item_id = self.printlist.GetFirstSelected()
-        templpath, name, isstd = self.printlist.GetDataFromIndex(item_id)
+        templpath, name, isstd = self.printlist.get_data_from_index(item_id)
         key = templpath.lower()
         path = conf.opt["print/outputPaths"].get(key)
         if not path:
             path = os.path.join(os.path.expanduser("~"), name + ".pdf")
 
-        dlg = FilePickerDialog(self, _("Edit output path"), path,
-                               ubase.get_fd_wildcards(5))
+        dlg = FilePickerDialog(
+            self, _("Edit output path"), path, ubase.get_fd_wildcards(5)
+        )
         if dlg.ShowModal() == wx.ID_OK:
-            newpath = dlg.GetPath()
+            newpath = dlg.get_path()
             if not newpath:
                 conf.opt["print/outputPaths"].pop(key, None)
             conf.opt["print/outputPaths"][key] = newpath
             self.printlist.Refresh()
         dlg.Destroy()
 
-    def OnShowOptions(self, event):
-        state = self.checkb1.IsShown() ^ 1
+    def show_options(self, evt):
+        state = self.cb1.IsShown() ^ 1
         if state:
-            self.butOpt.SetBitmap(imglib.bmp(r"options-open"))
+            self.btn_opt.SetBitmap(imglib.bmp(r"options-open"))
         else:
-            self.butOpt.SetBitmap(imglib.bmp(r"options-close"))
-        self.Box50.ShowItems(state)
+            self.btn_opt.SetBitmap(imglib.bmp(r"options-close"))
+        self.sizer2.ShowItems(state)
         self.Layout()
         self.Refresh()
-        event.Skip()
+        evt.Skip()
         self.printlist.SetFocus()
 
-    def OnSelectATypes(self, event):
-        button = event.GetEventObject()
+    # ========== #
 
-        # Find current active assignment types
-        categories = conf.p.properties["categories"]
-        active_atypes = list(categories.get_active_atypes())
-        active_atypes_str = [conf.ASSIGNMENT_TYPES.get(t, t)
-                             for t in active_atypes]
+    def update_list(self):
+        self.printlist.update_list(self.templates)
 
-        # Find current cbox selection
-        curatypes = self.GetATypes()
-        cursel = [i for i, t in enumerate(active_atypes) if t in curatypes]
-
-        # Define execution function after closing the popup window
-        def _endfunc(sel):
-            if sel != cursel:
-                atypes = [active_atypes[i] for i in sel]
-                if atypes:
-                    ubase.update_history(conf.opt["print/lastAtypes"],
-                                         atypes, 10)
-                self.BuildATypeList(int(bool(atypes)))
-
-        # Show the popup right below or above the button
-        pos, size = button.ClientToScreen((0, 0)), button.GetSize()
-        win = checkdlg.CheckPopup(self, active_atypes_str, endfunc=_endfunc)
-        win.SetSelection(cursel)
-        win.Position(pos, (0, size.height))
-        win.Popup()
-
-    #==========#
-
-    def UpdateList(self):
-        # Purge last-sel-2-prio-buffer
-        templpaths = [data[0] for data in self.templates]
-        for templpath in list(conf.opt["print/lastSelPrio2Template"]):
-            if templpath not in templpaths:
-                conf.opt["print/lastSelPrio2Template"].pop(templpath, None)
-
-        # Do update
-        self.printlist.UpdateList(self.templates)
-
-    def BuildATypeList(self, sel=0):
-        # Clean print assignment types
-        categories = conf.p.properties["categories"]
-        active_atypes = set(categories.get_active_atypes())
-        clean_atypes = []
-        for atypes in conf.opt["print/lastAtypes"]:
-            if atypes:
-                atypes_set = set(atypes)
-                if atypes_set == atypes_set.intersection(active_atypes):
-                    clean_atypes.append(atypes)
-        conf.opt["print/lastAtypes"] = clean_atypes
+    def build_atype_list(self):
+        template = self.get_template_path()
+        last_prio = self.sel_history.last_prio(template)
+        last_atypes = self.sel_history.last_atypes(template, last_prio)
+        atypes = self.sel_history.atypes(template, last_prio)
+        sel = atypes.index(last_atypes)
 
         # Build combo list items
-        items = [""]  # <= always at start!
-        for atypes in clean_atypes:
-            items.append(", ".join(conf.ASSIGNMENT_TYPES.get(t, t)
-                                   for t in atypes))
+        items = []
+        for atypes in atypes:
+            items.append(
+                ", ".join(conf.ASSIGNMENT_TYPES.get(t, t) for t in atypes)
+            )
 
         # Update combobox items
-        self.cb2.Freeze()
-        self.cb2.Clear()
+        self.cmb2.Freeze()
+        self.cmb2.Clear()
         for item in items:
-            self.cb2.Append(item, imglib.bmp(r"atype"))
-        if clean_atypes:
-            self.cb2.Append(_("Clear list ..."), imglib.bmp(r"clear"))
-        self.cb2.Select(sel)
-        self.cb2.Thaw()
+            self.cmb2.Append(item, imglib.bmp(r"atype"))
+        self.cmb2.Select(sel)
+        self.cmb2.Thaw()
         self.printlist.SetFocus()
 
-    #==========#
+    # ========== #
 
-    def GetTemplatePath(self):
+    def get_template_path(self):
         item_id = self.printlist.GetFirstSelected()
         if item_id >= 0:
-            return self.printlist.GetDataFromIndex(item_id)[0]
+            return self.printlist.get_data_from_index(item_id)[0]
         return ""
 
-    def GetSelectionPrio(self):
-        return self.cb1.GetSelection()
+    def get_selection_prio(self):
+        template = self.get_template_path()
+        return self.sel_history.last_prio(template)
 
-    def GetATypes(self):
-        sel = self.cb2.GetSelection()
-        return sel and conf.opt["print/lastAtypes"][sel-1] or []
+    def get_atypes(self):
+        template = self.get_template_path()
+        last_prio = self.sel_history.last_prio(template)
+        return self.sel_history.last_atypes(template, last_prio)
 
-    def IsIgnoreFgBgColors(self):
-        return bool(self.checkb1.GetValue())
+    def is_ignore_fg_bg_colors(self):
+        return bool(self.cb1.GetValue())
 
-    def IsSavePdf2Path(self):
-        return bool(self.checkb2.GetValue())
+    def is_save_pdf_to_path(self):
+        return bool(self.cb2.GetValue())
 
-    def OnOk(self, event):
-        templpath = self.GetTemplatePath()
+    def commit(self, evt):
+        templpath = self.get_template_path()
         if templpath:
-            selprio = self.GetSelectionPrio()
-            conf.opt["print/lastSelPrio2Template"][templpath] = selprio
-            self.OnClose(event, wx.ID_OK)
+            self.close_window(evt, wx.ID_OK)
         else:
-            dlg = wx.MessageDialog(
-                self, _("You must select a template!"),
-                _("Information"), wx.OK | wx.ICON_INFORMATION)
-            dlg.ShowModal()
+            msgdlg = wx.MessageDialog(
+                self,
+                _("You must select a template!"),
+                _("Information"),
+                wx.OK | wx.ICON_INFORMATION,
+            )
+            msgdlg.ShowModal()
 
-    def OnClose(self, event, returnid=None):
+    def close_window(self, evt, returnid=None):
         conf.opt["dimensions"].save_dim(self)  # save dimension
-        conf.opt["print/lastSelPrio"] = self.cb1.GetSelection()  # save last
-        conf.opt["print/lastSelAtypes"] = self.cb2.GetSelection()  # save last
 
         if self.parent:
-            self.EndModal(returnid or event.GetId())
+            self.EndModal(returnid or evt.GetId())
         else:
             self.Destroy()
 
 
 class ChoiceDatesDialog(wx.Dialog):
     def __init__(self, parent, printdata=[]):
-        super().__init__(parent, -1, title=_("Print range"),
-                         style=wx.DEFAULT_DIALOG_STYLE)
+        super().__init__(
+            parent, -1, title=_("Print range"), style=wx.DEFAULT_DIALOG_STYLE
+        )
         self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
 
         self.parent = parent
@@ -368,92 +521,98 @@ class ChoiceDatesDialog(wx.Dialog):
             self.dpc2.SetValue(wxdthigh)
 
         # Ok and cancel buttons
-        self.buttonOk = wx.Button(self, wx.ID_OK, _("Ok"))
-        self.buttonClose = wx.Button(self, wx.ID_CANCEL, _("Cancel"))
+        self.btn_ok = wx.Button(self, wx.ID_OK, _("Ok"))
+        self.btn_close = wx.Button(self, wx.ID_CANCEL, _("Cancel"))
 
         # Another events
-        self.Bind(wx.EVT_CLOSE, self.OnClose)
-        self.Bind(wx.EVT_BUTTON, self.OnOk, self.buttonOk)
-        self.Bind(wx.EVT_BUTTON, self.OnClose, self.buttonClose)
+        self.Bind(wx.EVT_CLOSE, self.close_window)
+        self.Bind(wx.EVT_BUTTON, self.commit, self.btn_ok)
+        self.Bind(wx.EVT_BUTTON, self.close_window, self.btn_close)
 
-        # Sizer
-        self.Box50 = wx.BoxSizer(wx.HORIZONTAL)
-        self.Box50.Add(self.dpc1, 0, wx.EXPAND | wx.RIGHT, 10)
-        self.Box50.Add(self.st1, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 10)
-        self.Box50.Add(self.dpc2, 0, wx.EXPAND | wx.RIGHT, 0)
+        # Sizing
+        sizer = wx.BoxSizer(wx.HORIZONTAL)
+        sizer.Add(self.dpc1, 0, wx.EXPAND | wx.RIGHT, 10)
+        sizer.Add(self.st1, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 10)
+        sizer.Add(self.dpc2, 0, wx.EXPAND | wx.RIGHT, 0)
 
-        self.Box100 = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
-        self.Box100.Add(self.Box50, 0, wx.EXPAND | wx.ALL, 3)
+        sizer2 = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
+        sizer2.Add(sizer, 0, wx.EXPAND | wx.ALL, 3)
 
-        self.Box200 = wx.BoxSizer(wx.HORIZONTAL)
-        self.Box200.Add(self.buttonOk, 1, wx.EXPAND | wx.ALL, 3)
-        self.Box200.Add(self.buttonClose, 1, wx.EXPAND | wx.ALL, 3)
+        sizer3 = wx.BoxSizer(wx.HORIZONTAL)
+        sizer3.Add(self.btn_ok, 1, wx.EXPAND | wx.ALL, 3)
+        sizer3.Add(self.btn_close, 1, wx.EXPAND | wx.ALL, 3)
 
-        self.BoxAll = wx.BoxSizer(wx.VERTICAL)
-        self.BoxAll.Add(self.Box100, 1, wx.EXPAND | wx.ALL, 2)
-        self.BoxAll.Add(wx.StaticLine(self), 0, wx.EXPAND | wx.ALL, 2)
-        self.BoxAll.Add(self.Box200, 0, wx.ALIGN_RIGHT | wx.ALL, 2)
+        sizer4 = wx.BoxSizer(wx.VERTICAL)
+        sizer4.Add(sizer2, 1, wx.EXPAND | wx.ALL, 2)
+        sizer4.Add(wx.StaticLine(self), 0, wx.EXPAND | wx.ALL, 2)
+        sizer4.Add(sizer3, 0, wx.ALIGN_RIGHT | wx.ALL, 2)
 
         self.SetAutoLayout(True)
-        self.SetSizer(self.BoxAll)
+        self.SetSizerAndFit(sizer4)
         self.Layout()
 
-        self.Fit()
         self.CenterOnParent()
 
-    #==========#
+    # ========== #
 
-    def GetMinMaxDate(self):
+    def get_min_max_date(self):
         wxdt1 = self.dpc1.GetValue()
         date1 = ubase.conv_wxdt2pydt(wxdt1)
         wxdt2 = self.dpc2.GetValue()
         date2 = ubase.conv_wxdt2pydt(wxdt2, 23, 59, 59)
         return date1, date2
 
-    def OnOk(self, event):
-        self.OnClose(event, wx.ID_OK)
+    def commit(self, evt):
+        self.close_window(evt, wx.ID_OK)
 
-    def OnClose(self, event, returnid=None):
+    def close_window(self, evt, returnid=None):
         if self.parent:
-            self.EndModal(returnid or event.GetId())
+            self.EndModal(returnid or evt.GetId())
         else:
             self.Destroy()
 
 
 class ConsoleDialog(wx.Dialog):
     def __init__(self, parent, title):
-        super().__init__(parent, -1, title, (-1, -1), (500, 300),
-                         style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
+        super().__init__(
+            parent,
+            -1,
+            title,
+            (-1, -1),
+            (500, 300),
+            style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
+        )
         self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
 
         self.parent = parent
 
-        self.Bind(wx.EVT_CLOSE, self.OnClose)
-        self.Bind(wx.EVT_CHAR_HOOK, self.OnKeyAll)
+        self.Bind(wx.EVT_CLOSE, self.close_window)
+        self.Bind(wx.EVT_CHAR_HOOK, self.keystroke_all)
 
         self.console = ablib.ui.console.Console(self, "")
 
-        self.BoxAll = wx.BoxSizer(wx.HORIZONTAL)
-        self.BoxAll.Add(self.console, 1, wx.EXPAND | wx.ALL, 5)
+        sizer = wx.BoxSizer(wx.HORIZONTAL)
+        sizer.Add(self.console, 1, wx.EXPAND | wx.ALL, 5)
 
+        self.SetEscapeId(wx.ID_NONE)
         self.SetAutoLayout(True)
-        self.SetSizer(self.BoxAll)
+        self.SetSizer(sizer)
         self.Layout()
 
         # Set last dimension
         conf.opt["dimensions"].load_dim(self)
 
-    #==========#
+    # ========== #
 
-    def OnKeyAll(self, event):
-        key = event.GetKeyCode()
+    def keystroke_all(self, evt):
+        key = evt.GetKeyCode()
         if key == wx.WXK_ESCAPE:
-            self.OnClose(None)
-        event.Skip()
+            self.close_window(None)
+        evt.Skip()
 
-    def FitWindow2Text(self, charlength):
+    def fit_window_to_text(self, charlength):
         diff = self.GetSize().width - self.console.GetSize().width
-        width = self.console.GetTextExtent("W"*charlength)[0]
+        width = self.console.GetTextExtent("W" * charlength)[0]
         w = min(width + diff + 15, 1000)
         h = int(w * 0.6)
         optsize = wx.Size(w, h)
@@ -461,17 +620,19 @@ class ConsoleDialog(wx.Dialog):
             self.SetSize(optsize)
         self.CenterOnParent()
 
-    def OnClose(self, event):
+    def close_window(self, evt):
         # Save dimension
         conf.opt["dimensions"].save_dim(self)
         self.Destroy()
 
 
 class FilePickerDialog(wx.Dialog):
-    def __init__(self, parent, title, path="",
-                 wildcards=ubase.get_fd_wildcards(0)):
-        super().__init__(parent, -1, title,
-                         style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
+    def __init__(
+        self, parent, title, path="", wildcards=ubase.get_fd_wildcards(0)
+    ):
+        super().__init__(
+            parent, -1, title, style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER
+        )
         self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
 
         self.parent = parent
@@ -482,51 +643,54 @@ class FilePickerDialog(wx.Dialog):
 
         self.st1 = wx.StaticText(self, -1, _("Path:"))
         self.fbrowse1 = wx.FilePickerCtrl(
-            self, -1, self.path, wildcard=wildcards, size=(350, -1),
-            style=wx.FLP_USE_TEXTCTRL | wx.FLP_OPEN | wx.FLP_SMALL)
+            self,
+            -1,
+            self.path,
+            wildcard=wildcards,
+            size=(350, -1),
+            style=wx.FLP_USE_TEXTCTRL | wx.FLP_OPEN | wx.FLP_SMALL,
+        )
         self.fbrowse1.GetTextCtrl().SetToolTip(
-            _("If empty, a temporary path is used"))
+            _("If empty, a temporary path is used")
+        )
 
         # Events
-        self.Bind(wx.EVT_CLOSE, self.OnClose)
+        self.Bind(wx.EVT_CLOSE, self.close_window)
         self.b1 = wx.Button(self, wx.ID_OK, _("Ok"))
-        self.Bind(wx.EVT_BUTTON, self.OnOk, self.b1)
+        self.Bind(wx.EVT_BUTTON, self.commit, self.b1)
         self.b2 = wx.Button(self, wx.ID_CANCEL, _("Cancel"))
-        self.Bind(wx.EVT_BUTTON, self.OnClose, self.b2)
+        self.Bind(wx.EVT_BUTTON, self.close_window, self.b2)
 
-        # Sizer
-        self.Box100 = wx.StaticBoxSizer(stbox1, wx.HORIZONTAL)
-        self.Box100.Add(self.st1, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 2)
-        self.Box100.Add(self.fbrowse1, 1, wx.EXPAND)
+        # Sizing
+        sizer = wx.StaticBoxSizer(stbox1, wx.HORIZONTAL)
+        sizer.Add(self.st1, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 2)
+        sizer.Add(self.fbrowse1, 1, wx.EXPAND)
 
-        self.Box500 = wx.BoxSizer(wx.HORIZONTAL)
-        self.Box500.Add(self.b1, 1, wx.EXPAND | wx.ALL, 5)
-        self.Box500.Add(self.b2, 1, wx.EXPAND | wx.ALL, 5)
+        sizer2 = wx.BoxSizer(wx.HORIZONTAL)
+        sizer2.Add(self.b1, 1, wx.EXPAND | wx.ALL, 5)
+        sizer2.Add(self.b2, 1, wx.EXPAND | wx.ALL, 5)
 
-        self.BoxAll = wx.BoxSizer(wx.VERTICAL)
-        self.BoxAll.Add(self.Box100, 0, wx.EXPAND |
-                        wx.LEFT | wx.RIGHT | wx.TOP, 2)
-        self.BoxAll.Add(self.Box500, 0, wx.ALIGN_RIGHT | wx.ALL, 2)
+        sizer3 = wx.BoxSizer(wx.VERTICAL)
+        sizer3.Add(sizer, 0, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.TOP, 2)
+        sizer3.Add(sizer2, 0, wx.ALIGN_RIGHT | wx.ALL, 2)
 
         self.SetAutoLayout(True)
-        self.SetSizer(self.BoxAll)
+        self.SetSizerAndFit(sizer3)
         self.Layout()
-        self.Fit()
 
         w, h = self.GetBestSize()
-        self.SetMinSize((w, h))
         self.SetMaxSize((-1, h))
 
-    #==========#
+    # ========== #
 
-    def GetPath(self):
+    def get_path(self):
         return self.fbrowse1.GetPath().strip()
 
-    def OnOk(self, event):
-        self.OnClose(event)
+    def commit(self, evt):
+        self.close_window(evt)
 
-    def OnClose(self, event):
+    def close_window(self, evt):
         if self.parent:
-            self.EndModal(event.GetId())
+            self.EndModal(evt.GetId())
         else:
             self.Destroy()

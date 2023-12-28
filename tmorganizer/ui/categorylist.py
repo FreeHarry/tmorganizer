@@ -1,7 +1,7 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 Builds the category list that shows the categories definied in project
@@ -11,18 +11,19 @@ properties.
 import wx
 
 from tmorganizer import conf, imglib
-from tmorganizer.utils import ubase
 from tmorganizer.ui import baselist
-from tmorganizer.ui.baselist import EVT_LIST_ITEM_STATE_IMG_CHANGED
-
+from tmorganizer.ui.baselist import (  # We also import this for implicit use.
+    EVT_LIST_ITEM_STATE_IMG_CHANGED,
+)
+from tmorganizer.utils import ubase
 
 COLUMNS = (
-    baselist.Column("*", -1, wx.LIST_FORMAT_LEFT,
-                    getter=lambda d: d.value_str(),
-                    ),
+    baselist.Column(
+        "*", -1, wx.LIST_FORMAT_LEFT, getter=lambda d: d.value_str(),
+    ),
 )
 
-#=============================================================================#
+# ============================================================================ #
 
 
 class CategoryData:
@@ -40,7 +41,7 @@ class CategoryData:
         self.value = value
 
     def is_std(self):
-        return (isinstance(self.value, int) and self.value > 0)
+        return isinstance(self.value, int) and self.value > 0
 
     def value_str(self):
         if self.typ != 1:
@@ -65,16 +66,16 @@ class CategoryData:
 
 class CategoryList(baselist.BaseList):
     def __init__(self, parent, size=wx.DefaultSize):
-        super().__init__(parent, COLUMNS,
-                         size=size, style=wx.LC_NO_HEADER)
+        super().__init__(parent, COLUMNS, size=size, style=wx.LC_NO_HEADER)
 
-        self.SetAutoResizeColumns(0)
+        self.set_auto_resize_columns(0)
         self.font_bold = ubase.get_font().Bold()
 
-    #==========#
+    # ========== #
 
     def OnGetItemImage(self, item_id):
-        data = self.GetDataFromIndex(item_id)
+        """Overwrites original wx-method"""
+        data = self.get_data_from_index(item_id)
         if data.typ == 0:
             if data.category == 0:
                 return imglib.pos("group")
@@ -83,12 +84,13 @@ class CategoryList(baselist.BaseList):
             else:
                 return imglib.pos("asstype")
         elif data.typ == 2:
-            return imglib.pos("blank")
+            return imglib.pos("separator")
         else:
             return super().OnGetItemImage(item_id)
 
     def OnGetItemAttr(self, item_id):
-        data = self.GetDataFromIndex(item_id)
+        """Overwrites original wx-method"""
+        data = self.get_data_from_index(item_id)
         if data.typ == 0:
             fgcolor = None
             font = self.font_bold
@@ -101,4 +103,4 @@ class CategoryList(baselist.BaseList):
         else:
             fgcolor = None
             font = None
-        return self.GetItemAttr(item_id, fgcolor=fgcolor, font=font)
+        return self.get_item_attr(item_id, fgcolor=fgcolor, font=font)

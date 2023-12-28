@@ -1,7 +1,7 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 Stores the agent objects for usage in this package.
@@ -13,9 +13,9 @@ from tmorganizer import conf
 from tmorganizer.core import units
 from tmorganizer.utils import ubase
 
-
-#=============================================================================#
+# ============================================================================ #
 # Misc helper functions
+
 
 def get_allocator(data):
     if isinstance(data, Allocator):
@@ -26,7 +26,8 @@ def get_allocator(data):
         student = units.get_student2node(data)
         return Allocator(student, data)
 
-#=============================================================================#
+
+# ============================================================================ #
 
 
 class Allocator:
@@ -47,7 +48,7 @@ class Allocator:
         self.estimated_next_alloc = conf.MIN_DATE
         self.last_common_alloc = conf.MIN_OUT_DATE
 
-    #==========#
+    # ========== #
 
     def detect_estimated_next_alloc(self, student_num):
         """
@@ -55,10 +56,11 @@ class Allocator:
         student_num = number of students for calculation the next allocation
         """
         prio = self.s.get_prio_abs()
-        add_a = datetime.timedelta(7*student_num)  # calc one assignm. per week
+        # calc one assignm. per week
+        add_a = datetime.timedelta(7 * student_num)
         if prio != 100:
             # Simple algorithm for priority calculation
-            add_a = add_a * ((100+7*student_num) / (prio+7*student_num))
+            add_a = add_a * ((100 + 7 * student_num) / (prio + 7 * student_num))
         self.estimated_next_alloc = self.last_alloc + add_a
 
     def detect_common_alloc(self, name, meetings):
@@ -74,7 +76,7 @@ class Allocator:
         if nodes:
             self.last_common_alloc = nodes[-1].get_dt()  # the last one
 
-    #==========#
+    # ========== #
 
     def get_dist2next_alloc(self):
         """
@@ -110,7 +112,8 @@ class Allocator:
             return ubase.uts(self.last_common_alloc, conf.DATE_FORM_STD)
         return ""
 
-#=============================================================================#
+
+# ============================================================================ #
 
 
 class Combi:

@@ -1,19 +1,18 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 Some threading classes for asynchronous processes.
 """
 
-import threading
-import urllib.request
-
 # Import encoding now, to avoid implicit import later.
 # Implicit import within threads may cause LookupError when standard library
 # is in a ZIP, such as in Embedded Python.
 import encodings.idna
+import threading
+import urllib.request
 
 from tmorganizer import conf
 
@@ -64,8 +63,9 @@ class UpdaterThread(MonitorThread):
         for i in range(5):
             try:
                 f = urllib.request.urlopen(conf.WEB_VERSION_CHECK_URL)
-                version, *info = (f.read().strip()
-                                  ).decode("utf-8").split(":", 1)
+                version, *info = (
+                    (f.read().strip()).decode("utf-8").split(":", 1)
+                )
                 self.upd_version = version
                 if info:
                     self.upd_info = info[0]

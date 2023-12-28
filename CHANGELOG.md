@@ -2,6 +2,33 @@
 All notable changes to TMOrganizer will be documented in this file.
 
 ---
+## [2.4] - 2020-09-16
+
+### Added
+- Report the version info of the TMOrganizer in the Project info window.
+- Implement 'Yes to All' and 'No to All' confirmation buttons for already
+  notified students in Email-Notifications.
+
+### Changed
+- The Print dialog will now remember all last selection combinations in an
+  internal selection history.
+- Improved identification of the numbering for conversation assignments on 'LMM
+  Assignment sheets'.
+- Extensive code refactoring.
+- More consistent internal method and variable naming.
+- Improve internal module and package documentation.
+- Update project database to version 1.9.0.
+
+### Fixed
+- LM-Meeting import fails because of breaking tree model matching when parsing
+  epub files. Miss-matching weeks now are rejected silently without an error.
+- Saving a project isn't possible if cloud checking is enabled and if the path
+  filter does not match the project path.
+- Wrong position of the indicator 'Conductor/Reader' (e.g. in Ministry weeks)
+  when printing via the Default Print templates.
+- Other minor bugfixes and improvements.
+
+---
 ## [2.3] - 2020-04-06
 
 ### Changed
@@ -12,7 +39,7 @@ All notable changes to TMOrganizer will be documented in this file.
 
 ### Fixed
 - Failing language detection when importing epub files if the internal language
-  in the epub file is wrong.
+  identifier in the epub file is wrong.
 - LM-Meeting import fails because of a inadequate determination/recognition of
   single weeks in epub files.
 
@@ -82,6 +109,7 @@ All notable changes to TMOrganizer will be documented in this file.
   will cancel the installing process.
 - The installer removes created registry entries properly during uninstall.
 - Some gui enhancements.
+- Update project database to version 1.8.0.
 
 ### Removed
 - Checkbox 'Student absences' on the tab 'Warnings' of application settings.
@@ -132,7 +160,7 @@ to be imported again.
 - Various gui enhancements.
 - Extensive code refactoring and improving.
 - Starting from this version only 64-bit is supported.
-- Update to database version 1.7.0.
+- Update project database to version 1.7.0.
 
 ### Removed
 - Side panel with Studies from Student manager.
@@ -188,7 +216,7 @@ to be imported again.
 ### Changed
 - In the Student manager it is now possible to reserve a specific study 
   explicit for the next allocation
-- Update to database version 1.6.0
+- Update project database to version 1.6.0
 
 ### Fixed
 - Minor bugfixes
@@ -233,7 +261,7 @@ to be imported again.
   subdirectory instead to emulate the whole path into the backup root
 - An info to the last revision is saved into the TMO-Project
 - Improved fault tolerance and precision within the Epub-Parser
-- Update to database version 1.5.0
+- Update project database to version 1.5.0
 
 ### Fixed
 - Minor bugfixes and optimizations
@@ -257,7 +285,7 @@ to be imported again.
 - Improved display of the study; also for two class rooms (Default Print
   template 'LMM Agenda A4')
 - Better structured option file format
-- Update to database version 1.4.0. 
+- Update project database to version 1.4.0. 
 - More exact differentiation between title and scheme within the Epub-Parser
 
 ### Deprecated
@@ -321,8 +349,7 @@ Happy to announce this release ...
 - Enhancements in the project information
 - Default print template 'LMM Agenda A4': Font styling for 'Scheme' more 
   readable
-- Internal database version is now 1.3.0. It is not downward compatible to 
-  older versions of the TMOrganizer.
+- Update project database to version 1.3.0.
 - Upgrade to Python 3 and wxPython 4
 
 ### Fixed

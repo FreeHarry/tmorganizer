@@ -1,0 +1,98 @@
+/*
+Author and Copyright © 2019-2020 Harald Hanöfner
+MIT License
+
+Some overwrites to bizstyle.css_t of Sphinx.
+*/
+
+body {
+  background-image: none;
+  margin: 5px 5px 5px 5px;
+  border-right: initial;
+  border-left: initial;
+}
+
+div.document,
+div.related,
+div.footer {
+  -moz-box-shadow: initial;
+  -webkit-box-shadow: initial;
+}
+
+/* Initialize a margin for all list elements that have more than one child. */
+
+li > *:not(:only-child) {
+  margin-top: 5px !important;
+  margin-bottom: 5px !important;
+}
+
+/* Adapt header properties */
+
+h1 {
+  font-size: 2em;
+}
+
+h2 {
+  background-color: #EEF3F7;
+  border-bottom-width: 2px;
+}
+
+h4 {
+  color: #8B4513;
+}
+
+h5 {
+  color: #336699;
+}
+
+/* Adapt various other properties like colors, fonts, etc. */
+
+table tr:nth-child(2n) {
+  background-color: #FDFDFD;
+}
+
+th,
+dl.field-list > dt {
+    color: #595959;
+    background-color: #dce6ef;
+}
+
+dl.field-list > dd {
+    background-color: #f7f7f7;
+}
+
+div.highlight{
+    background-color: #F7F7F7;
+    margin-right: 0px;
+    margin-left: 0px;
+}
+
+/* Adapt default margin only for screens */
+
+@media only screen {
+  body {
+    margin: 5px 5px 5px 5px;
+  }
+}
+
+/* Adapt definition list properties specialized only for IE8 to IE11 */
+
+@media screen\0 {
+  dl.field-list {
+    display: flex;
+    flex-flow: row wrap;
+  }
+}
+
+@media screen\0 {
+  dl.field-list>dt {
+    flex-basis: 15%;
+  }
+}
+
+@media screen\0 {
+  dl.field-list>dd {
+    flex-basis: 75%;
+    flex-grow: 1;
+  }
+}

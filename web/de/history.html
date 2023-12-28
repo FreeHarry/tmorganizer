@@ -25,20 +25,47 @@
             <a class="active" href="#">Deutsch</a>
           </div>
         </li>
-        <li><a  href="home.html">Startseite</a> </li>
-        <li><a  href="screenshots.html">Screenshots</a> </li>
-        <li><a  href="features.html">Features</a> </li>
-        <li class="active"><a  href="history.html">Historie</a> </li>
-        <li><a  href="download.html">Download</a> </li>
-        <li><a  href="about.html">Über...</a> </li>
+        <li><a href="home.html">Startseite</a> </li>
+        <li><a href="screenshots.html">Screenshots</a> </li>
+        <li><a href="features.html">Features</a> </li>
+        <li class="active"><a href="history.html">Historie</a> </li>
+        <li><a href="download.html">Download</a> </li>
+        <li><a href="about.html">Über...</a> </li>
       </ul>
     </header>
     <section>
       <p>Die folgende Auflistung zeigt die Änderungshistorie des TMOrganizer. Es
-        werden nur die letzten Releases und deren Schwerpunkte dargestellt. Für
-        einen vollständigen und detaillierten Report siehe die Changelog im
-        TMOrganizer.</p>
+      werden nur die letzten Releases und deren Schwerpunkte dargestellt. Für
+      einen vollständigen und detaillierten Report siehe die Changelog im
+      TMOrganizer.</p>
       <hr>
+      <h2>[2.4] - 2020-09-16<br>
+      </h2>
+	    <ul>
+        <li>Ausgabe der Versionsinfo des TMOrganizer im Projektinfofenster.</li>
+        <li>Implementierung zusätzlicher Bestätigungs-Buttons 'Ja für alle' und
+        'Nein für alle' für bereits benachrichtigte Teilnehmer beim Senden von
+        E-Mail-Benachrichtigungen.</li>
+        <li>Der Druckdialog speichert nun alle letzten Auswahlkombinationen in
+        einer internen Selektionshistorie.</li>
+        <li>Verbesserte Identifikation der Nummerierung von Dialog-Aufgaben auf
+        den 'LDZ Aufgabenzetteln'.</li>
+        <li>Behoben ...</li>
+          <ul>
+            <li>Abbruch des Imports von LD-Zusammenkünften im Falle der
+            Nicht-Übereinstimmung des Tree-Models beim Einlesen von
+            Epub-Dateien. Fehlerhafte Wochen werden nun ohne Fehler
+            verworfen.</li>
+            <li>Ist die Cloud-Prüfung eingeschaltet und passt der Pfadfilter
+            nicht auf den aktuellen Projektpfad, kann das Projekt nicht mehr
+            abgespeichert werden.</li>
+            <li>Falsche Position des Indikators 'Leiter/Leser' (e.g. bei
+            Dienstwochen) während des Druckens über die
+            Standarddruckvorlagen.</li>
+          </ul>
+        <li>Projektdatenbank aktualisiert auf Version 1.9.0.</li>
+        <li>Weitere kleine Bugfixes und Optimierungen.</li>
+      </ul>
       <h2>[2.3] - 2020-04-06<br>
       </h2>
 	    <ul>
@@ -48,8 +75,9 @@
         <li>Programmhilfe aktualisiert und optimiert.</li>
         <li>Behoben ...</li>
           <ul>
-            <li>Fehlerhafte Spracherkennung beim Importieren von Epub-Dateien,
-            wenn die interne Sprache in der Epub-Datei inkorrekt ist.</li>
+            <li>Fehlerhafte Bestimmung der Sprache beim Importieren von
+            Epub-Dateien, wenn die interne Sprachkennung in der Epub-Datei
+            inkorrekt ist.</li>
             <li>Abbruch des LD-Zusammenkunft-Imports in Folge einer inadäquaten
             Bestimmung/Erkennung der einzelnen Wochen in Epub-Dateien.</li>
           </ul>          
@@ -64,8 +92,8 @@
       <h2>[2.2] - 2019-07-31<br>
       </h2>
 	    <ul>
-        <li>Neue Checkbox 'Beim Tauschen von Aufgaben' im Tab 'Warnungen'
-          der Programmeinstellungen.</li>
+        <li>Neue Checkbox 'Beim Tauschen von Aufgaben' im Tab 'Warnungen' der
+        Programmeinstellungen.</li>
         <li>Drucken von 'LDZ Aufgabenzettel': Alle Aufgabentitel im Bereich 'Uns
         im Dienst verbessern' werden zusammen mit der Positions-Id der Aufgabe
         gedruckt.</li>
@@ -107,7 +135,8 @@
         <li>Implementierung einer neuen Automatik zum Zuweisen der Aufgabentypen
         während des Imports von Leben-Und-Dienst-Zusammenkünften aus
         Epub-Dateien. Dies basiert auf der Sprache der Epub-Datei, der
-        Aufgabenposition innerhalb der Knotenstruktur und des Aufgabeninhalts.<br>
+        Aufgabenposition innerhalb der Knotenstruktur und des
+        Aufgabeninhalts.<br>
         Beim ersten Öffnen eines Projekts mit dieser Version werden die Typen
         aller existierender Aufgaben entsprechend der Automatik neu bestimmt und
         aktualisiert.</li>      
@@ -128,38 +157,42 @@
         <li>Der Installer prüft nun ob die Systemarchitektur 64-bit ist. Falls
         dem nicht so ist, wird die Installation abgebrochen.</li>
         <li>Bei der Deinstallation werden erstellte Registry-Einträge korrekt
-        entfernt.</li>
+        entfernt.</li>        
+        <li>Projektdatenbank aktualisiert auf Version 1.8.0.</li>
         <li>Einige Gui-Verbesserungen.</li>
-        <li>Bugfixes und Optimierungen.</li>          
+        <li>Bugfixes und Optimierungen.</li>         
 	    </ul>      
 	    <h2>[2.0] - 2018-12-12<br>
       </h2>
 	    <ul>
         <li>Dieses Release unterstützt die Änderungen in der
-          Leben-Und-Dienst-Zusammenkunft für 2019. Bitte beachte, dass alle
-          bereits schon importierten Zusammenkünfte für 2019, nochmals importiert
-          werden müssen!</li>
+        Leben-Und-Dienst-Zusammenkunft für 2019. Bitte beachte, dass alle
+        bereits schon importierten Zusammenkünfte für 2019, nochmals importiert
+        werden müssen!</li>
         <li>Neuer Tab 'Lerneinheiten' im Dialog Projekteigenschaften.</li>
         <li>Neue Kategorie zur Unterscheidung unterschiedlicher Typen von
-          Assistenten. Aktuell sind die Typen 'Standard' und 'Leser' als Vorgabe
-          implementiert.</li>
+        Assistenten. Aktuell sind die Typen 'Standard' und 'Leser' als Vorgabe
+        implementiert.</li>
         <li>Neue Verwaltung für geblockte Zusammenkünfte. Dies erlaubt unter
-          anderem das Blockieren von Zusammenkünften, die noch nicht im
-          Zusammenkunftsbaum existieren.</li>
+        anderem das Blockieren von Zusammenkünften, die noch nicht im
+        Zusammenkunftsbaum existieren.</li>
         <li>Zusätzliche Infoansicht in der Teilnehmerverwaltung.</li>
         <li>Verbessertes Multi-Zuweisen. Es ist nun möglich zwischen den
-          Warn-Modi 'Warnungen ignorieren/beachten/anzeigen' zu wechseln.</li>
+        Warn-Modi 'Warnungen ignorieren/beachten/anzeigen' zu wechseln.</li>
         <li>Die zuletzt gewählte Selektionspriorität im Druckdialog ('Einzelne
-          Knoten' oder 'Zusammenkünfte') bleibt für jede gewählte Vorlage
-          gespeichert.</li>
+        Knoten' oder 'Zusammenkünfte') bleibt für jede gewählte Vorlage
+        gespeichert.</li>
         <li>Zusätzliche Druckvorlage für Aufgabenzettel mit Schema.</li>
         <li>Neugestaltung des Aufgaben-Edit-Dialog für verbessertes Handling und
-          Zugriff.</li>
-        <li>Neugestaltung des Tabs 'Kategorien' im Dialog Projekteigenschaften.</li>
-        <li>Neugestaltung des Dialogs für erweiterte Filter in der Zuweisungsliste.</li>
-        <li>Verbesserte Kontrolle bei der Auswahl von Assistenten im Zuweisungsdialog.</li>
+        Zugriff.</li>
+        <li>Neugestaltung des Tabs 'Kategorien' im Dialog
+        Projekteigenschaften.</li>
+        <li>Neugestaltung des Dialogs für erweiterte Filter in der
+        Zuweisungsliste.</li>
+        <li>Verbesserte Kontrolle bei der Auswahl von Assistenten im
+        Zuweisungsdialog.</li>
         <li>Erweiteres Handling in der Abwesenheitsverwaltung. Die Teilnehmer
-          bereits angelegter Abwesenheiten können editiert werden.</li>
+        bereits angelegter Abwesenheiten können editiert werden.</li>
         <li>Schnell-Zuweisen umbenannt in Multi-Zuweisen.</li>
         <li>Anpassung der Druckvorlagen an die LDZ-Änderungen.</li>
         <li>Entfernt ...</li>
@@ -168,9 +201,10 @@
           <li>Automatische Zuweisung von Lerneinheiten.</li>
           <li>Automatische Zuweisung von Aufgabentypen.</li>
           <li>Definition von Nachrichten als einfacher Text für
-            Email-Benachrichtigungen.</li>
+          Email-Benachrichtigungen.</li>
         </ul>
         <li>Ab dieser Version wird nur noch 64-bit unterstützt.</li>
+        <li>Projektdatenbank aktualisiert auf Version 1.7.0.</li>
         <li>Diverse Gui-Verbesserungen.</li>
         <li>Bugfixes und Optimierungen.</li>             
 	    </ul>  
@@ -178,11 +212,11 @@
 	    </h2>
 	    <ul>
 	      <li>Der Druckdialog wurde um die Zeile 'Filter' erweitert. Damit lässt
-	        sich nun zusätzlich eingrenzen, ob mit der gewählten Vorlage komplette
-	        Zusammenkünfte oder nur einzelne Konten (entsprechend Selektion)
-	        gedruckt werden sollen.</li>
+	      sich nun zusätzlich eingrenzen, ob mit der gewählten Vorlage komplette
+	      Zusammenkünfte oder nur einzelne Konten (entsprechend Selektion)
+	      gedruckt werden sollen.</li>
 	      <li>Optimierungen an den Druckvorlagen und eine neue Druckvorlage 'UNI
-	        Liste A4'</li>
+	      Liste A4'</li>
 	      <li>Standarddruckvorlagen nun auch in Türkisch verwendbar</li>
 	      <li>Bugfixes und kleinere Verbesserungen</li>
 	    </ul>
@@ -194,74 +228,79 @@
       <h2>[1.7.2] - 2017-07-30<br>
       </h2>
       <ul>
-        <li>Vor einer erneuten Prüfung auf Schreibberechtigungen wird das Projekt
-          automatisch neu geladen</li>
-        <li>Bessere Unterscheidung zwischen den Status-Symbolen beim
-          Auswählen von Lerneinheiten (Normal, Gesperrt, Offen, Vorgemerkt) </li>
+        <li>Vor einer erneuten Prüfung auf Schreibberechtigungen wird das
+        Projekt automatisch neu geladen</li>
+        <li>Bessere Unterscheidung zwischen den Status-Symbolen beim Auswählen
+        von Lerneinheiten (Normal, Gesperrt, Offen, Vorgemerkt) </li>
         <li>Bugfixes</li>
       </ul>
       <h2>[1.7.1] - 2017-07-23<br>
       </h2>
       <ul>
-        <li>In der Teilnehmerverwaltung besteht nun die Möglichkeit explizit eine
-          bestimmte Lerneinheit für die nächste Zuweisung vorzumerken</li>
+        <li>In der Teilnehmerverwaltung besteht nun die Möglichkeit explizit
+        eine bestimmte Lerneinheit für die nächste Zuweisung vorzumerken</li>
+        <li>Projektdatenbank aktualisiert auf Version 1.6.0.</li>
         <li>Bugfixes</li>
       </ul>
       <h2>[1.7.0] - 2017-07-17<br>
       </h2>
       <ul>
         <li>Neue Funktion zur Prüfung der Schreibberechtigungen, falls in einem
-          Cloudordner gearbeitet wird</li>
+        Cloudordner gearbeitet wird</li>
         <ul>
           <li>Die Prüfung kann in den Einstellungen eingeschaltet werden. Sie
-            verhindert das gleichzeitige Editieren derselben Datei durch
-            verschiedene Benutzer und minimiert somit das Risiko von
-            Datenverlusten erheblich. Für weitere Infos siehe die Programmhilfe.</li>
+          verhindert das gleichzeitige Editieren derselben Datei durch
+          verschiedene Benutzer und minimiert somit das Risiko von
+          Datenverlusten erheblich. Für weitere Infos siehe die
+          Programmhilfe.</li>
           <li>Die aktuellen Schreibberechtigungen können über einen neuen Button
-            in der Toolbar abgefragt werden</li>
+          in der Toolbar abgefragt werden</li>
         </ul>
         <li>Es ist nun möglich einen projekt-unabhängigen Benutzernamen zu
-          vergeben. Er wird auf den Ausdrucken, bei der E-Mail-Benachrichtigung
-          und der Prüfung der Schreibberechtigungen verwendet. Die Funktion ist
-          über die Toolbar erreichbar.</li>
+        vergeben. Er wird auf den Ausdrucken, bei der E-Mail-Benachrichtigung
+        und der Prüfung der Schreibberechtigungen verwendet. Die Funktion ist
+        über die Toolbar erreichbar.</li>
         <li>Neuer Menüeintrag 'Info/Benutzerverzeichnis'. In diesem Verzeichnis
-          (und nicht mehr direkt im Anwendungsverzeichnis) werden ab sofort alle
-          benutzer-spezifischen Dateien abgespeichert. Dies betrifft z.B. die
-          Programmeinstellungen und selbst erstellte Druckvorlagen.</li>
+        (und nicht mehr direkt im Anwendungsverzeichnis) werden ab sofort alle
+        benutzer-spezifischen Dateien abgespeichert. Dies betrifft z.B. die
+        Programmeinstellungen und selbst erstellte Druckvorlagen.</li>
         <li>Erweiterte Unterscheidung des Teilnehmermodus in der
-          Teilnehmerverwaltung: Aktiv, Passiv, Archiviert</li>
-        <li>Passive Teilnehmer können in der Teilnehmerliste der Hauptansicht ein-
-          oder ausgeblendet werden</li>
+        Teilnehmerverwaltung: Aktiv, Passiv, Archiviert</li>
+        <li>Passive Teilnehmer können in der Teilnehmerliste der Hauptansicht
+        ein- oder ausgeblendet werden</li>
         <li>Über die neue Operation 'Tauschen' im Kontextmenü des
-          Zusammenkunftsbaums lassen sich die Teilnehmer von zwei selektierten
-          Aufgaben gegeneinander austauschen. Das Tauschen per Drag-and-Drop wird
-          nach wie vor unterstützt.</li>
+        Zusammenkunftsbaums lassen sich die Teilnehmer von zwei selektierten
+        Aufgaben gegeneinander austauschen. Das Tauschen per Drag-and-Drop wird
+        nach wie vor unterstützt.</li>
         <li>Die Option 'Berücksichtige Zuweisungen als Assistent' in der
-          Teilnehmerliste der Hauptansicht wurde in die erweiterten Filter- und
-          Steuerungsoptionen verschoben</li>
+        Teilnehmerliste der Hauptansicht wurde in die erweiterten Filter- und
+        Steuerungsoptionen verschoben</li>
         <li>Im Druckdialog lässt sich für jede Druckvorlage optional ein fester
-          Ausgabepfad festlegen (rechter Mausklick auf die Vorlage)</li>
+        Ausgabepfad festlegen (rechter Mausklick auf die Vorlage)</li>
         <li>Erweiterungen in den Einstellungen</li>
         <ul>
           <li>Neue Option: 'Allgemein/Schreibberechtigungen in Cloudordnern
-            prüfen'</li>
+          prüfen'</li>
           <li>Geänderte Option: 'Drucken/Benutzervorlagen'; relative Pfadangaben
-            beziehen sich nun auf das Benutzerverzeichnis</li>
-          <li>Geänderte Option: 'Drucken/Konverter'; relative Pfadangaben beziehen
-            sich auf das Benutzerverzeichnis und das Anwendungsverzeichnis</li>
+          beziehen sich nun auf das Benutzerverzeichnis</li>
+          <li>Geänderte Option: 'Drucken/Konverter'; relative Pfadangaben
+          beziehen sich auf das Benutzerverzeichnis und das
+          Anwendungsverzeichnis</li>
         </ul>
         <li>Die Backupautomatik (falls aktiviert) generiert nur noch einen
-          einzigen Unterordner mit dem Namen des Pfades, anstelle den Pfad
-          komplett nachzubilden</li>
-        <li>Eine Info zur letzten Revision wir nun im TMO-Projekt gespeichert</li>
+        einzigen Unterordner mit dem Namen des Pfades, anstelle den Pfad
+        komplett nachzubilden</li>
+        <li>Eine Info zur letzten Revision wir nun im TMO-Projekt
+        gespeichert</li>
         <li>Verbesserungen von Fehlertoleranz und Exaktheit im Epub-Parser</li>
+        <li>Projektdatenbank aktualisiert auf Version 1.5.0.</li>
         <li>Bugfixes und kleinere Optimierungen</li>
       </ul>
       <h2>Weitere Releases ...<br>
       </h2>
       <ul>
         <li>Für einen vollständigen und detaillierten Report siehe die Changelog
-          im TMOrganizer.</li>
+        im TMOrganizer.</li>
       </ul>
     </section>
     <footer>

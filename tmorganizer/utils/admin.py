@@ -1,16 +1,16 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 Adminstration for permission messages and file-based password storing.
 """
 
+import base64
+import hashlib
 import os
 import tempfile
-import hashlib
-import base64
 
 from tmorganizer.utils import ubase
 
@@ -24,7 +24,7 @@ class PwdFile:
                automatically at setting a new password inside.
         """
         user, pc = ubase.get_pc_user(), os.environ.get("COMPUTERNAME", "NoName")
-        self.salt = hashlib.sha256((user+pc).encode("utf-8")).hexdigest()
+        self.salt = hashlib.sha256((user + pc).encode("utf-8")).hexdigest()
         if isinstance(name, str):
             self.name = name  # this will be removed in a future release!
         else:
@@ -40,7 +40,7 @@ class PwdFile:
     def __decrypt_string(self, byt):
         """Decrypt the given bytes and return it as string"""
         dec_b = base64.b64decode(b"".fromhex(byt[32:-32].decode())[::-1])
-        return dec_b.decode("utf-8")[:-len(self.salt)]
+        return dec_b.decode("utf-8")[: -len(self.salt)]
 
     def get_pwd(self):
         """Returns the password from the file"""

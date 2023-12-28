@@ -1,7 +1,7 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 Builds the details panel that is shown on the mainview.
@@ -9,12 +9,11 @@ Builds the details panel that is shown on the mainview.
 
 import wx
 import wx.html
-import wx.html2 as webview
+from wx import html2 as webview
 
 from tmorganizer.utils import ubase
 
-
-#=============================================================================#
+# ============================================================================ #
 
 
 class DetailsPanel(wx.Panel):
@@ -30,27 +29,28 @@ class DetailsPanel(wx.Panel):
         else:
             self.webview = wx.html.HtmlWindow(self)
             font = ubase.get_font()
-            self.webview.SetStandardFonts(font.GetPointSize(),
-                                          font.GetFaceName())
+            self.webview.SetStandardFonts(
+                font.GetPointSize(), font.GetFaceName()
+            )
             self.webview.SetBorders(5)
-            self.webview.Bind(wx.EVT_KEY_DOWN, self.OnKey)
+            self.webview.Bind(wx.EVT_KEY_DOWN, self.key_stroke)
 
-        self.BoxAll = wx.BoxSizer(wx.VERTICAL)
-        self.BoxAll.Add(self.webview, 1, wx.EXPAND | wx.ALL, 0)
+        sizer = wx.BoxSizer(wx.VERTICAL)
+        sizer.Add(self.webview, 1, wx.EXPAND | wx.ALL, 0)
 
-        self.SetSizer(self.BoxAll)
+        self.SetSizer(sizer)
 
-    #==========#
+    # ========== #
 
-    def OnKey(self, event):
-        key = event.GetKeyCode()
-        if event.ControlDown():
+    def key_stroke(self, evt):
+        key = evt.GetKeyCode()
+        if evt.ControlDown():
             if key == ord("C"):
                 text = self.webview.SelectionToText()
                 ubase.set_clipbrd_text(text)
-        event.Skip()
+        evt.Skip()
 
-    def SetPage(self, html):
+    def set_page(self, html):
         if self.use_native_os_view:
             self.webview.SetPage(html, "")
         else:

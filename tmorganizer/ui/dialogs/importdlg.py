@@ -1,7 +1,7 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 Shows the dialog for importing meetings from epub-files.
@@ -14,26 +14,28 @@ from wx.lib import masked
 
 from tmorganizer import conf, imglib
 from tmorganizer.core import units
-from tmorganizer.utils import ubase
 from tmorganizer.ui import baselist
-
+from tmorganizer.utils import ubase
 
 COLUMNS = (
-    baselist.Column(_("Title"), 80, wx.LIST_FORMAT_LEFT,
-                    getter=lambda d: d.meeting.title,
-                    ),
-    baselist.Column(_("Date"), 130, wx.LIST_FORMAT_CENTRE,
-                    getter=lambda d: d.get_dt_str(),
-                    ),
-    baselist.Column(_("Language"), 50, wx.LIST_FORMAT_CENTRE,
-                    getter=lambda d: d.lang,
-                    ),
-    baselist.Column(_("State"), 120, wx.LIST_FORMAT_CENTRE,
-                    getter=lambda d: d.get_state_str(),
-                    ),
+    baselist.Column(
+        _("Title"), 80, wx.LIST_FORMAT_LEFT, getter=lambda d: d.meeting.title,
+    ),
+    baselist.Column(
+        _("Date"), 130, wx.LIST_FORMAT_CENTRE, getter=lambda d: d.get_dt_str(),
+    ),
+    baselist.Column(
+        _("Language"), 50, wx.LIST_FORMAT_CENTRE, getter=lambda d: d.lang,
+    ),
+    baselist.Column(
+        _("State"),
+        120,
+        wx.LIST_FORMAT_CENTRE,
+        getter=lambda d: d.get_state_str(),
+    ),
 )
 
-#=============================================================================#
+# ============================================================================ #
 
 
 class ImportData:
@@ -45,8 +47,9 @@ class ImportData:
         existmeeting = conf.p.meetings.get(self.meeting.get_dt())
         if not existmeeting:
             return 0
-        elif existmeeting.get_mtyp() == self.meeting.get_mtyp() and \
-                existmeeting.is_equal_structure(self.meeting, True):
+        elif existmeeting.get_mtyp() == self.meeting.get_mtyp() and existmeeting.is_equal_structure(
+            self.meeting, True
+        ):
             return 1
         return 2
 
@@ -67,26 +70,34 @@ class ImportList(baselist.BaseList):
     def __init__(self, parent):
         super().__init__(parent, COLUMNS, size=(430, 200))
 
-        self.SetAutoResizeColumns(0)
+        self.set_auto_resize_columns(0)
 
     def OnGetItemImage(self, item_id):
+        """Overwrites original wx-method"""
         return imglib.pos(r"date")
 
     def OnGetItemAttr(self, item_id):
-        data = self.GetDataFromIndex(item_id)
+        """Overwrites original wx-method"""
+        data = self.get_data_from_index(item_id)
         state = data.get_state()
         if state == 2:
             color = conf.FG_COLOR_INVALID
         else:
             color = conf.FG_COLOR_DEFAULT
 
-        return self.GetItemAttr(item_id, fgcolor=color)
+        return self.get_item_attr(item_id, fgcolor=color)
 
 
 class ImportDialog(wx.Dialog):
     def __init__(self, parent, title, epubdata, mtyp):
-        super().__init__(parent, -1, title, (-1, -1), (300, 300),
-                         style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
+        super().__init__(
+            parent,
+            -1,
+            title,
+            (-1, -1),
+            (300, 300),
+            style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
+        )
         self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
 
         self.parent = parent
@@ -96,93 +107,113 @@ class ImportDialog(wx.Dialog):
         self.sel_is_active = True
 
         tvalues = conf.p.attributes["cur_mimp_tvalues"].get(
-            mtyp, (0, "19:00", 5, 1))
+            mtyp, (0, "19:00", 5, 1)
+        )
 
         # Create widgets
         stbox1 = wx.StaticBox(self)
         self.importlist = ImportList(self)
-        self.importlist.Bind(wx.EVT_LIST_CACHE_HINT, self.OnCacheChanged)
+        self.importlist.Bind(wx.EVT_LIST_CACHE_HINT, self.cache_changed)
 
-        self.cb1 = wx.ComboBox(self, -1, "", size=(-1, -1),
-                               choices=conf.DAYNAMES, style=wx.CB_READONLY)
-        self.cb1.SetSelection(tvalues[0])
-        self.cb1.SetToolTip(
-            _("The weekday (changes only affects the selected items)"))
+        self.cmb1 = wx.ComboBox(
+            self,
+            -1,
+            "",
+            size=(-1, -1),
+            choices=conf.DAYNAMES,
+            style=wx.CB_READONLY,
+        )
+        self.cmb1.SetSelection(tvalues[0])
+        self.cmb1.SetToolTip(
+            _("The weekday (changes only affects the selected items)")
+        )
         self.spinb = wx.SpinButton(
-            self, -1, size=(-1, self.cb1.GetSize().height),
-            style=wx.SP_VERTICAL)
+            self,
+            -1,
+            size=(-1, self.cmb1.GetSize().height),
+            style=wx.SP_VERTICAL,
+        )
         self.timectrl = masked.TimeCtrl(
-            self, -1, fmt24hr=True, spinButton=self.spinb,
-            displaySeconds=False)
+            self, -1, fmt24hr=True, spinButton=self.spinb, displaySeconds=False
+        )
         self.timectrl.SetValue(tvalues[1])
         self.timectrl.SetFont(wx.NORMAL_FONT)
         self.timectrl.SetToolTip(
-            _("The time (changes only affects the selected items)"))
+            _("The time (changes only affects the selected items)")
+        )
 
-        self.st1 = wx.StaticText(self, -1,
-                                 _("Song/Prayer:"))
+        self.st1 = wx.StaticText(self, -1, _("Song/Prayer:"))
         items = [str(n) for n in range(0, 60)]
-        self.cb2 = wx.ComboBox(self, -1, str(tvalues[2]), choices=items,
-                               size=(-1, -1), style=wx.CB_READONLY)
-        self.cb2.SetToolTip(_("Default length for Song/Prayer"))
+        self.cmb2 = wx.ComboBox(
+            self,
+            -1,
+            str(tvalues[2]),
+            choices=items,
+            size=(-1, -1),
+            style=wx.CB_READONLY,
+        )
+        self.cmb2.SetToolTip(_("Default length for Song/Prayer"))
         self.st2 = wx.StaticText(self, -1, _("min"))
         self.st3 = wx.StaticText(self, -1, _("Counsel:"))
         items = [str(n) for n in range(0, 60)]
-        self.cb3 = wx.ComboBox(self, -1, str(tvalues[3]), choices=items,
-                               size=(-1, -1), style=wx.CB_READONLY)
-        self.cb3.SetToolTip(_("Default length for the Counsel"))
+        self.cmb3 = wx.ComboBox(
+            self,
+            -1,
+            str(tvalues[3]),
+            choices=items,
+            size=(-1, -1),
+            style=wx.CB_READONLY,
+        )
+        self.cmb3.SetToolTip(_("Default length for the Counsel"))
         self.st4 = wx.StaticText(self, -1, _("min"))
 
         self.st5 = wx.StaticText(self, -1, "")
 
-        self.timectrl.Bind(masked.EVT_TIMEUPDATE, self.OnTimeChange)
-        self.cb1.Bind(wx.EVT_COMBOBOX, self.OnTimeChange)
+        self.timectrl.Bind(masked.EVT_TIMEUPDATE, self.time_change)
+        self.cmb1.Bind(wx.EVT_COMBOBOX, self.time_change)
 
         # Ok and cancel buttons
-        self.buttonOk = wx.Button(self, wx.ID_OK, _("Import"))
-        self.buttonClose = wx.Button(self, wx.ID_CANCEL, _("Cancel"))
+        self.btn_ok = wx.Button(self, wx.ID_OK, _("Import"))
+        self.btn_close = wx.Button(self, wx.ID_CANCEL, _("Cancel"))
 
         # Another events
-        self.Bind(wx.EVT_CLOSE, self.OnClose)
-        self.Bind(wx.EVT_BUTTON, self.OnOk, self.buttonOk)
-        self.Bind(wx.EVT_BUTTON, self.OnClose, self.buttonClose)
+        self.Bind(wx.EVT_CLOSE, self.close_window)
+        self.Bind(wx.EVT_BUTTON, self.commit, self.btn_ok)
+        self.Bind(wx.EVT_BUTTON, self.close_window, self.btn_close)
 
-        # Sizer
-        self.Box30 = wx.BoxSizer(wx.VERTICAL)
-        self.Box30.Add(self.importlist, 1, wx.EXPAND | wx.ALL, 0)
+        # Sizing
+        sizer = wx.BoxSizer(wx.VERTICAL)
+        sizer.Add(self.importlist, 1, wx.EXPAND | wx.ALL, 0)
 
-        self.Box50 = wx.BoxSizer(wx.HORIZONTAL)
-        self.Box50.Add(self.cb1, 0, wx.EXPAND | wx.RIGHT, 2)
-        self.Box50.Add(self.timectrl, 0, wx.EXPAND | wx.RIGHT, 0)
-        self.Box50.Add(self.spinb, 0, wx.EXPAND | wx.RIGHT, 10)
-        self.Box50.Add(wx.Size(-1, -1), 1, wx.EXPAND | wx.ALL, 30)
-        self.Box50.Add(self.st1, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 3)
-        self.Box50.Add(self.cb2, 0, wx.EXPAND | wx.RIGHT, 3)
-        self.Box50.Add(self.st2, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 15)
-        self.Box50.Add(self.st3, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 3)
-        self.Box50.Add(self.cb3, 0, wx.EXPAND | wx.RIGHT, 3)
-        self.Box50.Add(self.st4, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 0)
+        sizer2 = wx.BoxSizer(wx.HORIZONTAL)
+        sizer2.Add(self.cmb1, 0, wx.EXPAND | wx.RIGHT, 2)
+        sizer2.Add(self.timectrl, 0, wx.EXPAND | wx.RIGHT, 0)
+        sizer2.Add(self.spinb, 0, wx.EXPAND | wx.RIGHT, 10)
+        sizer2.Add(wx.Size(-1, -1), 1, wx.EXPAND | wx.ALL, 30)
+        sizer2.Add(self.st1, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 3)
+        sizer2.Add(self.cmb2, 0, wx.EXPAND | wx.RIGHT, 3)
+        sizer2.Add(self.st2, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 15)
+        sizer2.Add(self.st3, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 3)
+        sizer2.Add(self.cmb3, 0, wx.EXPAND | wx.RIGHT, 3)
+        sizer2.Add(self.st4, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 0)
 
-        self.Box100 = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
-        self.Box100.Add(self.Box30, 1, wx.EXPAND | wx.ALL, 2)
-        self.Box100.Add(self.Box50, 0, wx.EXPAND | wx.ALL, 2)
+        sizer3 = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
+        sizer3.Add(sizer, 1, wx.EXPAND | wx.ALL, 2)
+        sizer3.Add(sizer2, 0, wx.EXPAND | wx.ALL, 2)
 
-        self.Box200 = wx.BoxSizer(wx.HORIZONTAL)
-        self.Box200.Add(self.st5, 1, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 15)
-        self.Box200.Add(self.buttonOk, 0, wx.EXPAND | wx.ALL, 5)
-        self.Box200.Add(self.buttonClose, 0, wx.EXPAND | wx.ALL, 5)
+        sizer4 = wx.BoxSizer(wx.HORIZONTAL)
+        sizer4.Add(self.st5, 1, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 15)
+        sizer4.Add(self.btn_ok, 0, wx.EXPAND | wx.ALL, 5)
+        sizer4.Add(self.btn_close, 0, wx.EXPAND | wx.ALL, 5)
 
-        self.BoxAll = wx.BoxSizer(wx.VERTICAL)
-        self.BoxAll.Add(self.Box100, 1, wx.EXPAND | wx.ALL, 2)
-        self.BoxAll.Add(wx.StaticLine(self), 0, wx.EXPAND | wx.ALL, 2)
-        self.BoxAll.Add(self.Box200, 0, wx.EXPAND | wx.ALL, 2)
+        sizer5 = wx.BoxSizer(wx.VERTICAL)
+        sizer5.Add(sizer3, 1, wx.EXPAND | wx.ALL, 2)
+        sizer5.Add(wx.StaticLine(self), 0, wx.EXPAND | wx.ALL, 2)
+        sizer5.Add(sizer4, 0, wx.EXPAND | wx.ALL, 2)
 
         self.SetAutoLayout(True)
-        self.SetSizer(self.BoxAll)
+        self.SetSizerAndFit(sizer5)
         self.Layout()
-
-        self.Fit()
-        self.SetMinSize(self.GetBestSize())
 
         # Set last dimension
         conf.opt["dimensions"].load_dim(self)
@@ -193,16 +224,16 @@ class ImportDialog(wx.Dialog):
             lang = metadata.get("language", [_("Unknown")])[0]
             importdata.append(ImportData(meeting, lang))
 
-        self.UpdateMeetings(importdata)
-        wx.CallAfter(self.importlist.UpdateList, importdata)
+        self.update_meetings(importdata)
+        wx.CallAfter(self.importlist.update_list, importdata)
 
-    #==========#
+    # ========== #
 
-    def OnCacheChanged(self, event):
+    def cache_changed(self, evt):
         selcount = self.importlist.GetSelectedItemCount()
         selstate = bool(selcount)
         if selstate != self.sel_is_active:
-            for win in (self.cb1, self.timectrl, self.spinb):
+            for win in (self.cmb1, self.timectrl, self.spinb):
                 win.Enable(selstate)
             self.sel_is_active = selstate
 
@@ -210,25 +241,28 @@ class ImportDialog(wx.Dialog):
         info = ngettext(
             "{selnum} of {maxnum} object selected",
             "{selnum} of {maxnum} objects selected",
-            c).format(selnum=selcount, maxnum=c)
+            c,
+        ).format(selnum=selcount, maxnum=c)
         self.st5.SetLabel(info)
-        event.Skip()
+        evt.Skip()
 
-    def OnTimeChange(self, event):
-        importdata = self.importlist.GetSelectionsData()
+    def time_change(self, evt):
+        importdata = self.importlist.get_selections_data()
         if not importdata:
             dlg = wx.MessageDialog(
                 self,
                 _("You must select at least one meeting!"),
-                _("Information"), wx.OK | wx.ICON_INFORMATION)
+                _("Information"),
+                wx.OK | wx.ICON_INFORMATION,
+            )
             dlg.ShowModal()
             return
 
-        self.UpdateMeetings(importdata)
+        self.update_meetings(importdata)
         self.importlist.Refresh()
-        event.Skip()
+        evt.Skip()
 
-    def UpdateMeetings(self, importdata):
+    def update_meetings(self, importdata):
         # Correct meeting mtyp and dt
         for data in importdata:
             meeting = data.meeting
@@ -239,28 +273,28 @@ class ImportDialog(wx.Dialog):
             dt -= datetime.timedelta(dt.weekday())  # reset to
 
             # Update dt to current
-            wday = datetime.timedelta(self.GetWeekday())
-            h, m = self.GetHMTuple()
+            wday = datetime.timedelta(self.get_weekday())
+            h, m = self.get_hm_tuple()
             meeting.dt = dt.replace(hour=h, minute=m) + wday
 
-    def GetWeekday(self):
-        return self.cb1.GetSelection()
+    def get_weekday(self):
+        return self.cmb1.GetSelection()
 
-    def GetHMTuple(self):
+    def get_hm_tuple(self):
         return [int(v) for v in self.timectrl.GetValue().split(":")]
 
-    def GetMinutes(self):
-        return self.cb2.GetSelection()
+    def get_minutes(self):
+        return self.cmb2.GetSelection()
 
-    def GetGap(self):
-        return self.cb3.GetSelection()
+    def get_gap(self):
+        return self.cmb3.GetSelection()
 
-    def GetSelMeetings(self):
-        importdata = self.importlist.GetSelectionsData()
+    def get_sel_meetings(self):
+        importdata = self.importlist.get_selections_data()
         return [data.meeting for data in importdata]
 
-    def GetSelSepMeetings(self):
-        importdata = self.importlist.GetSelectionsData()
+    def get_sel_sep_meetings(self):
+        importdata = self.importlist.get_selections_data()
 
         new_meetings = []
         upd_meetings = []
@@ -276,25 +310,33 @@ class ImportDialog(wx.Dialog):
 
         return new_meetings, upd_meetings, unequal_meetings
 
-    def OnOk(self, event):
+    def commit(self, evt):
         selcount = self.importlist.GetSelectedItemCount()
-        new_meetings, upd_meetings, unequal_meetings = self.GetSelSepMeetings()
+        (
+            new_meetings,
+            upd_meetings,
+            unequal_meetings,
+        ) = self.get_sel_sep_meetings()
 
         # No selection info
         if not selcount:
             msg = _("You must select at least one meeting!")
             dlg = wx.MessageDialog(
-                self, msg, _("Information"), wx.OK | wx.ICON_INFORMATION)
+                self, msg, _("Information"), wx.OK | wx.ICON_INFORMATION
+            )
             dlg.ShowModal()
             return
 
         # Uneqal meeting info
         if unequal_meetings:
-            msg = _("Meetings, whose node structure is unequal to already "
-                    "existing ones, can't be updated! Please exclude it from "
-                    "the selection.")
-            dlg = wx.MessageDialog(self, msg, _("Information"),
-                                   wx.OK | wx.ICON_INFORMATION)
+            msg = _(
+                "Meetings, whose node structure is unequal to already "
+                "existing ones, can't be updated! Please exclude it from "
+                "the selection."
+            )
+            dlg = wx.MessageDialog(
+                self, msg, _("Information"), wx.OK | wx.ICON_INFORMATION
+            )
             dlg.ShowModal()
             return
 
@@ -302,38 +344,48 @@ class ImportDialog(wx.Dialog):
         msg = ngettext(
             "You have select one meeting. Import?",
             "You have select {num} meetings. Import?",
-            selcount).format(num=selcount)
-        dlg = wx.MessageDialog(self, msg, _("Start meeting import?"),
-                               wx.YES_NO | wx.ICON_INFORMATION)
+            selcount,
+        ).format(num=selcount)
+        dlg = wx.MessageDialog(
+            self,
+            msg,
+            _("Start meeting import?"),
+            wx.YES_NO | wx.ICON_INFORMATION,
+        )
         if dlg.ShowModal() != wx.ID_YES:
             return
 
         # Before closing, set default length for undefined jnodes
-        minutes = self.GetMinutes()
-        gap = self.GetGap()
-        for meeting in new_meetings+upd_meetings:
+        minutes = self.get_minutes()
+        gap = self.get_gap()
+        for meeting in new_meetings + upd_meetings:
             for subnode in meeting.iter_all():
                 if isinstance(subnode, units.JNode):
                     if not subnode.length[0]:
                         subnode.reset_length(minutes)  # default length
                     index = subnode.get_index()
-                    if index == (2, 2) or (index[0] == 3 and
-                                           len(subnode.parent.children) > 1):
+                    if index == (2, 2) or (
+                        index[0] == 3 and len(subnode.parent.children) > 1
+                    ):
                         subnode.gap = gap  # default extra gap
 
-        self.OnClose(event, wx.ID_OK)
+        self.close_window(evt, wx.ID_OK)
 
-    def OnClose(self, event, returnid=None):
+    def close_window(self, evt, returnid=None):
         # Save last pos and size
         conf.opt["dimensions"].save_dim(self)
 
         # Set last meeting import time value settings
-        tvalues = (self.GetWeekday(), self.timectrl.GetValue(),
-                   self.GetMinutes(), self.GetGap())
+        tvalues = (
+            self.get_weekday(),
+            self.timectrl.GetValue(),
+            self.get_minutes(),
+            self.get_gap(),
+        )
         conf.p.attributes["cur_mimp_tvalues"][self.mtyp] = tvalues
 
         # Close
         if self.parent:
-            self.EndModal(returnid or event.GetId())
+            self.EndModal(returnid or evt.GetId())
         else:
             self.Destroy()

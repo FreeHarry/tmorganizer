@@ -1,0 +1,412 @@
+
+
+<!doctype html>
+
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta content="IE=edge" http-equiv="X-UA-Compatible" />
+
+    <title>Hauptansicht &#8212; TMOrganizer 2.4 Dokumentation</title>
+    <link rel="stylesheet" href="../../_static/bizstyle.css" type="text/css" />
+    <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/bizstyle-custom.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/colors.css" />
+    
+    <script id="documentation_options" data-url_root="../../" src="../../_static/documentation_options.js"></script>
+    <script src="../../_static/jquery.js"></script>
+    <script src="../../_static/underscore.js"></script>
+    <script src="../../_static/doctools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../_static/translations.js"></script>
+    <script src="../../_static/bizstyle.js"></script>
+    <link rel="index" title="Stichwortverzeichnis" href="../../genindex.html" />
+    <link rel="search" title="Suche" href="../../search.html" />
+    <link rel="next" title="Menübar" href="menubar.html" />
+    <link rel="prev" title="Elemente" href="index.html" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <!--[if lt IE 9]>
+    <script src="_static/css3-mediaqueries.js"></script>
+    <![endif]-->
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="Stichwortverzeichnis"
+             accesskey="I">Index</a></li>
+        <li class="right" >
+          <a href="menubar.html" title="Menübar"
+             accesskey="N">weiter</a> |</li>
+        <li class="right" >
+          <a href="index.html" title="Elemente"
+             accesskey="P">zurück</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">TMOrganizer 2.4 Dokumentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Elemente</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Hauptansicht</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <div class="section" id="main-view">
+<h1>Hauptansicht<a class="headerlink" href="#main-view" title="Link zu dieser Überschrift">¶</a></h1>
+<p>Die Hauptansicht zeigt den Zusammenkunftsbaum, die Teilnehmerliste, die Aufgabenliste und die Detailansicht. Viele der Funktionen der <a class="reference internal" href="toolbar.html"><span class="doc">Toolbar</span></a> und der <a class="reference internal" href="menubar.html"><span class="doc">Menübar</span></a> finden ihre direkte Anwendung in der Hauptansicht. Genauer gesagt läuft in der Hauptansicht normalerweise der gesamte Zuweisungs- und Verwaltungsprozess ab.</p>
+<p>Im folgenden wird die Handhabung innerhalb der Hauptansicht beschrieben.</p>
+<div class="section" id="meeting-tree">
+<span id="id1"></span><h2>Zusammenkunftsbaum<a class="headerlink" href="#meeting-tree" title="Link zu dieser Überschrift">¶</a></h2>
+<p>Im Zusammenkunftsbaum werden alle Aufgaben des in der <a class="reference internal" href="toolbar.html"><span class="doc">Toolbar</span></a> gewählten Jahres angezeigt. Existieren noch keine Zusammenkünfte für das gewählte Jahr ist der Baum leer.</p>
+<p>Über ein Kontextmenü (klicke mit rechter Maustaste auf einen Knoten) sind diverse Operationen erreichbar. Sie werden hier nicht weiter erläutert, da sie sich durch sich selbst hinreichend erklären. Nicht alle Operationen sind bei jedem Knotentyp und/oder Mehrfachauswahl verfügbar.</p>
+<p>Möchte man die Schulaufgaben in mehr als einem Klassenraum einteilen, kann man über das Kontextmenü die entsprechenden Aufgaben duplizieren. Der TMOrganizer kann bis zur 3 Klassenräume verwalten.</p>
+<p>Lerneinheit und Übung lassen sich direkt über die in den entsprechenden Spalten liegenden Kästchen abhaken.</p>
+<p>Das Abspeichern eines kompletten Zusammenkunftsknoten als Vorlage für zukünftige Zusammenkünfte ist über den Kontextmenüpunkt <code class="docutils literal notranslate"><span class="pre">Als</span> <span class="pre">Zusammenkunftsvorlage</span> <span class="pre">speichern</span></code> möglich. Über die im <a class="reference internal" href="menubar.html#meetings"><span class="std std-ref">Manager für Zusammenkunftsvorlagen</span></a> hinterlegten Vorlagen lassen sich dann relativ praktisch zukünftige Zusammenkünfte generieren.</p>
+<p>Per Drag-and-Drop können Aufgaben zugewiesen oder untereinander ausgetauscht werden. Siehe dazu den unten stehenden Punkt: <a class="reference internal" href="#do-allocate"><span class="std std-ref">Zuweisung der Aufgaben</span></a>.</p>
+<div class="section" id="symbolism-and-colors">
+<span id="mainview-symbolism"></span><h3>Symbolik und Farben<a class="headerlink" href="#symbolism-and-colors" title="Link zu dieser Überschrift">¶</a></h3>
+<p>Die folgende Symbolik und die verwendeten Farben sind in allen Listen, die Aufgaben darstellen, die selben. Sie geben dem Benutzer eine besserer Übersicht und Transparenz.</p>
+<div class="section" id="symbols">
+<h4>Symbole<a class="headerlink" href="#symbols" title="Link zu dieser Überschrift">¶</a></h4>
+<table class="colwidths-auto docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><img alt="mnode.png" src="../../_images/mnode.png" /></p></td>
+<td><p>Zusammenkunftsknoten</p></td>
+</tr>
+<tr class="row-even"><td><p><img alt="node.png" src="../../_images/node.png" /></p></td>
+<td><p>Ordnerknoten</p></td>
+</tr>
+<tr class="row-odd"><td><p><img alt="jnode-std.png" src="../../_images/jnode-std.png" /></p></td>
+<td><p>Aufgabeknoten</p></td>
+</tr>
+<tr class="row-even"><td><p><img alt="jnode-room1.png" src="../../_images/jnode-room1.png" /></p></td>
+<td><p>Aufgabenknoten; dupliziert für weiteren Raum (drei sind maximal möglich).</p></td>
+</tr>
+<tr class="row-odd"><td><p><img alt="link-symbol.png" src="../../_images/link-symbol.png" /></p></td>
+<td><p>Verlinkung; kombiniert mit einem der oberen Symbole, um eine Zuweisung als Assistent zu kennzeichnen.</p></td>
+</tr>
+<tr class="row-even"><td><p><img alt="block-symbol.png" src="../../_images/block-symbol.png" /></p></td>
+<td><p>Blocker; kombiniert mit einem der oberen Symbole. Der aktuelle Zusammenkunftsknoten wurde in der <a class="reference internal" href="../administration/blockers.html"><span class="doc">Blockerverwaltung</span></a> gesperrt.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="colors">
+<h4>Farben<a class="headerlink" href="#colors" title="Link zu dieser Überschrift">¶</a></h4>
+<table class="colwidths-auto docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>Braun</p></td>
+<td><p>Aufgabeordner</p></td>
+</tr>
+<tr class="row-even"><td><p>Grau</p></td>
+<td><p>Die Zusammenkunft, zu welcher die Aufgabe gehört, ist gesperrt.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Blau</p></td>
+<td><p>Aufgabe liegt in der Zukunft.</p></td>
+</tr>
+<tr class="row-even"><td><p>Schwarz</p></td>
+<td><p>Aufgabe ist abgeschlossen.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="section" id="statusbar">
+<h3>Statusbar<a class="headerlink" href="#statusbar" title="Link zu dieser Überschrift">¶</a></h3>
+<p>In der Statusbar des TMOrganizer werden einige Basisinformationen zu den jeweils markierten Aufgaben im Zusammenkunftsbaum angezeigt.</p>
+<table class="colwidths-auto docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>Feld 1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Titelpfad</span></code> der aktuellen Selektion.</p></td>
+</tr>
+<tr class="row-even"><td><p>Feld 2</p></td>
+<td><p>Die <code class="docutils literal notranslate"><span class="pre">Knoten-Id</span></code> der aktuellen Selektion. Sie setzt sich zusammen aus dem Typ der Zusammenkunft (Wurzelknoten) und dem Knotenpfad des Objekts (Pfad bis zum Wurzelknoten aufsteigend). Jeder Teil des Knotenpfades entspricht der aktuellen Knotenposition innerhalb des Elternknoten.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Feld 3</p></td>
+<td><p>Zeigt das aktuelle <code class="docutils literal notranslate"><span class="pre">Datum</span> <span class="pre">und</span> <span class="pre">die</span> <span class="pre">Zeit</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="section" id="student-list">
+<h2>Teilnehmerliste<a class="headerlink" href="#student-list" title="Link zu dieser Überschrift">¶</a></h2>
+<p>In der Teilnehmerliste erscheinen alle aktuell aktiven Teilnehmer. Sie sind standardmäßig nach ihrer voraussichtlich nächsten Zuteilung sortiert (die Spalte ‚Nächste Zuteilung‘ dient dieser Sortierung). Die Zuweisung erfolgt per Drag-and-Drop von der Liste in den Zusammenkunftsbaum.</p>
+<p>Unterhalb der Liste befindet sich eine Suchfunktionalität (es gelten dieselben Regeln wie in der <a class="reference internal" href="toolbar.html#search-engine"><span class="std std-ref">Suchfunktion der Toolbar</span></a>). Hier können die angezeigten Teilnehmer durch Eingabe eines Textes eingeschränkt werden.</p>
+<p>Über ein Kontextmenü in der Liste erhält man die Möglichkeit einen Teilnehmer direkt in der <a class="reference internal" href="../administration/students.html"><span class="doc">Teilnehmerverwaltung</span></a> zu öffnen. Dort kann man einen Teilnehmer auch als aktiv oder passiv setzen.</p>
+<div class="section" id="advanced-filter">
+<h3>Erweiterte Filter<a class="headerlink" href="#advanced-filter" title="Link zu dieser Überschrift">¶</a></h3>
+<p>Die erweiterten Filter ermöglichen eine sehr spezifische Eingrenzung der Teilnehmer nach Gruppen, Geschlecht, … Außerdem lässt sich kontrollieren nach welchen Aufgaben- und Assistenttypen die nächste Zuteilung berechnet werden soll. Beides führt zu mehr Transparenz und erleichtert das Zuweisen.</p>
+<div class="section" id="filter-student-groups">
+<h4>Filtern von Teilnehmergruppen<a class="headerlink" href="#filter-student-groups" title="Link zu dieser Überschrift">¶</a></h4>
+<p>Hier kannst du die Teilnehmer in Abhängigkeit zu definierten Teilnehmergruppen filtern. Über den Selektionsmodus der Gruppen können Teilnehmer beliebig eingeschlossen, ausgeschlossen oder ignoriert werden. Gleichzeitig kann die Eingrenzung über zwei logische Operatoren <code class="docutils literal notranslate"><span class="pre">OR</span></code> and <code class="docutils literal notranslate"><span class="pre">AND</span></code> (je nach Schalterstellung) weiter beeinflusst werden. Zum Verwalten der Teilnehmergruppen siehe bitte die <a class="reference internal" href="menubar.html#properties"><span class="std std-ref">Projekteigenschaften</span></a>.</p>
+</div>
+<div class="section" id="filter-assignment-and-assistant-types">
+<h4>Filtern von Aufgaben- und Assistenttypen<a class="headerlink" href="#filter-assignment-and-assistant-types" title="Link zu dieser Überschrift">¶</a></h4>
+<p>Durch eine entsprechende Selektion kann man die nächste Zuteilung in Bezug zu einem oder mehreren bestimmten Typen steuern. Dies ermöglicht einem eine Übersicht darüber, ob ein Typ einem Teilnehmer bereits zugeteilt wurde und welcher Teilnehmer der nächste ist, der diesem zugeteilt werden sollte. Zum Verwalten der Typen siehe die <a class="reference internal" href="menubar.html#properties"><span class="std std-ref">Projekteigenschaften</span></a>.</p>
+</div>
+<div class="section" id="selection-mode">
+<h4>Selektionsmodus<a class="headerlink" href="#selection-mode" title="Link zu dieser Überschrift">¶</a></h4>
+<table class="colwidths-auto docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><img alt="box-include.png" src="../../_images/box-include.png" /></p></td>
+<td><p>Die Gruppe oder der Typ wird eingeschlossen.</p></td>
+</tr>
+<tr class="row-even"><td><p><img alt="box-exclude.png" src="../../_images/box-exclude.png" /></p></td>
+<td><p>Die Gruppe oder der Typ wird ausgeschlossen.</p></td>
+</tr>
+<tr class="row-odd"><td><p><img alt="box-empty.png" src="../../_images/box-empty.png" /></p></td>
+<td><p>Die Gruppe oder der Typ wird ignoriert.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Drückt man gleichzeitig die Taste <code class="docutils literal notranslate"><span class="pre">CTRL</span></code> während man auf eine Box klickt wird der Modus sofort zurückgesetzt.</p>
+</div>
+<div class="section" id="logical-operators">
+<h4>Logische Operatoren<a class="headerlink" href="#logical-operators" title="Link zu dieser Überschrift">¶</a></h4>
+<table class="colwidths-auto docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><img alt="logical-or.png" src="../../_images/logical-or.png" /></p></td>
+<td><p>Die selektierten Teilnehmergruppen werden mit logischem <code class="docutils literal notranslate"><span class="pre">OR</span></code> kombiniert.</p></td>
+</tr>
+<tr class="row-even"><td><p><img alt="logical-and.png" src="../../_images/logical-and.png" /></p></td>
+<td><p>Die selektierten Teilnehmergruppen werden mit logischem <code class="docutils literal notranslate"><span class="pre">AND</span></code> kombiniert.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="additional-options">
+<h4>Weitere Optionen<a class="headerlink" href="#additional-options" title="Link zu dieser Überschrift">¶</a></h4>
+<table class="colwidths-auto docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><img alt="group.png" src="../../_images/group.png" /></p></td>
+<td><p>Filtert das Geschlecht der Teilnehmer (Alle|Männlich|Weiblich).</p></td>
+</tr>
+<tr class="row-even"><td><p><img alt="show-hidden.png" src="../../_images/show-hidden.png" /></p></td>
+<td><p>Ein- oder Ausblenden passiver Teilnehmer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><img alt="clear.png" src="../../_images/clear.png" /></p></td>
+<td><p>Setzt alle gesetzten Filter zurück.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="section" id="assignment-list">
+<h2>Aufgabenliste<a class="headerlink" href="#assignment-list" title="Link zu dieser Überschrift">¶</a></h2>
+<p>Die zugehörige Liste zeigt alle Aufgaben des aktuell markierten Namens in der Teilnehmerliste oder dem Zusammenkunftsbaum (je nachdem welche Ansicht gerade aktiv ist). Sie gestattet eine schnelle Übersicht welches die zuletzt zugeteilten Aufgaben des Teilnehmers waren und ist eine Hilfe bei der Bestimmung der nächsten Zuteilung.</p>
+<p>In der Liste werden auch diejenigen Aufgaben angezeigt, in der der markierte Teilnehmer als Assistent mitgewirkt hat. Solche Aufgaben sind dann mit einem Link-Symbol im Icon der Liste gekennzeichnet.</p>
+<div class="section" id="id2">
+<h3>Symbolik und Farben<a class="headerlink" href="#id2" title="Link zu dieser Überschrift">¶</a></h3>
+<p>Siehe die entsprechende Beschreibung <a class="reference internal" href="#mainview-symbolism"><span class="std std-ref">Symbolik und Farben</span></a> weiter oben.</p>
+</div>
+</div>
+<div class="section" id="details-view">
+<h2>Detailansicht<a class="headerlink" href="#details-view" title="Link zu dieser Überschrift">¶</a></h2>
+<p>Die Detailansicht bietet eine Übersicht über die aktuell markierten Objekte in der Teilnehmerliste, der Aufgabenliste oder dem Zusammenkunftsbaum (je nachdem welche Ansicht gerade aktiv ist). Dadurch hat man ein detailliere Info zu dem markierten Objekt, welches beim Zuweisen sehr hilfreich sein kann.</p>
+</div>
+<div class="section" id="setting-assignments">
+<span id="do-allocate"></span><h2>Zuweisung der Aufgaben<a class="headerlink" href="#setting-assignments" title="Link zu dieser Überschrift">¶</a></h2>
+<p>Es gibt vier Möglichkeiten um Teilnehmer zuzuweisen oder auszutauschen.</p>
+<div class="section" id="ways-to-allocate">
+<h3>Möglichkeiten des Zuweisens<a class="headerlink" href="#ways-to-allocate" title="Link zu dieser Überschrift">¶</a></h3>
+<div class="section" id="allocating-per-drag-and-drop">
+<h4>1. Zuweisen per Drag-and-Drop<a class="headerlink" href="#allocating-per-drag-and-drop" title="Link zu dieser Überschrift">¶</a></h4>
+<p>Man kann ganz einfach per Drag-and-Drop die Teilnehmer von der Teilnehmerliste in den Zusammenkunftsbaum auf die gewünschte Aufgabe ziehen. Dabei öffnet sich der Zuweisungsdialog, womit sich gewisse Optionen zu Aufgabe, Teilnehmer und Zuweisung definieren lassen.</p>
+<p>Die Drag-and-Drop-Funktionalität unterstützt ebenfalls den Teilnehmertausch. Dabei zieht man eine Aufgabe im Zusammenkunftsbaum einfach auf eine andere. Diese beiden werden dann gegeneinander ausgetauscht. Währenddessen lässt sich Auswählen welche Daten getauscht werden sollen.</p>
+</div>
+<div class="section" id="multi-allocate">
+<h4>2. Multi-Zuweisen<a class="headerlink" href="#multi-allocate" title="Link zu dieser Überschrift">¶</a></h4>
+<p>Diese Funktion ist über das Kontextmenü der Teilnehmerliste erreichbar. Damit kann eine Auswahl an Teilnehmern einer Auswahl an Aufgaben manuell oder vollautomatisch zugewiesen werden. Es öffnet sich ein Zuweisungsdialog - ähnlich wie beim Zuweisen per Drag-and-Drop.</p>
+<p>Zum Multi-Zuweisen sind folgende Schritte notwendig:</p>
+<ol class="arabic simple">
+<li><p>Markiere die gewünschten Aufgaben im Zusammenkunftsbaum.</p></li>
+<li><p>Setzte einen Filter und/oder eine Selektion in der Teilnehmerliste, um die Teilnehmer für die Zuweisung zu definieren.</p></li>
+<li><p>Starte das <code class="docutils literal notranslate"><span class="pre">Multi-Zuweisen</span></code>. Dazu öffnet sich ein Dialog. Über das Menü neben dem Info-Button läßt sich der Warnmodus einstellen.</p></li>
+<li><p>Führe das Zuweisen mit den Pfeiltasten aus oder starte die Automatik. Teilnehmer für Teilnehmer wird nun den markierten Aufgaben zugewiesen. Abwesende Teilnehmer werden übersprungen.</p></li>
+</ol>
+<p>Über die Pfeiltasten des Dialog kann man durch die Selektion im Zusammenkunftsbaum navigieren und/oder die Teilnehmer der Reihe nach auf die ausgewählten Aufgaben übertragen. <a class="reference internal" href="../administration/absences.html"><span class="doc">Teilnehmerabwesenheiten</span></a> werden immer beachtet. Warnungen werden je nach eingestellten Warnmodus berücksichtigt (erreichbar über das Menü neben dem Info-Button).</p>
+<p>Der Automatikmodus macht genau dasselbe als würde man manuell durch die Objekte gehen. Er ermöglicht es alle Aufgaben mit einem Klick zu befüllen.</p>
+</div>
+<div class="section" id="allocating-or-modifying-with-the-assignment-edit-dialog">
+<span id="assign-edit-dlg"></span><h4>3. Zuweisen oder Ändern mit dem Aufgaben-Edit-Dialog<a class="headerlink" href="#allocating-or-modifying-with-the-assignment-edit-dialog" title="Link zu dieser Überschrift">¶</a></h4>
+<p>Im Aufgaben-Edit-Dialog können Aufgaben direkt bearbeitet werden. Er lässt sich mit Doppelklick auf das Objekt oder über das Kontextmenü öffnen. Dabei ist es möglich mehrere Aufgaben gleichzeitig zu editieren. Ungleiche Einträge werden durch <code class="docutils literal notranslate"><span class="pre">...</span></code> und eine unterschiedliche Hintergrundfarbe ersichtlich.</p>
+<p>Aus den Felder <code class="docutils literal notranslate"><span class="pre">Länge</span></code> und <code class="docutils literal notranslate"><span class="pre">Extra</span></code> ergibt sich die Gesamtlänge der Aufgabe. Sie wird zur Berechnung des exakten Aufgabenzeitpunkts verwendet. Im Feld <code class="docutils literal notranslate"><span class="pre">Länge</span></code> kann man die Längenangabe (in Minuten) auch innerhalb zusätzlichen Text einschließen. Enthält der Text keine Längenangabe wird mit Länge <code class="docutils literal notranslate"><span class="pre">0</span></code> gerechnet.</p>
+</div>
+<div class="section" id="swap-students-in-assignments">
+<h4>4. Teilnehmer in Aufgaben tauschen<a class="headerlink" href="#swap-students-in-assignments" title="Link zu dieser Überschrift">¶</a></h4>
+<p>Selektiere (mit gedrückter Taste <code class="docutils literal notranslate"><span class="pre">CTRL</span></code>) zuerst die zwei Aufgaben, bei denen die Teilnehmer gegeneinander ausgetauscht werden sollen. Führe dann die Operation <code class="docutils literal notranslate"><span class="pre">Tauschen</span></code> im Kontextmenü des Zusammenkunftsbaums aus (klicke mit rechter Maustaste auf einen der selektierten Knoten).</p>
+<p>Teilnehmer können aber auch per Drag-and-Drop getauscht werden. Siehe bitte unter <a class="reference internal" href="#do-allocate"><span class="std std-ref">Punkt 1</span></a>.</p>
+</div>
+</div>
+<div class="section" id="how-works-the-allocation-process">
+<span id="alloc-process"></span><h3>Wie funktioniert der Zuweisungsprozess?<a class="headerlink" href="#how-works-the-allocation-process" title="Link zu dieser Überschrift">¶</a></h3>
+<p>Anbei noch einige Erklärungen was während des Zuweisens und Bearbeitens eingestellt werden kann und wie der Vorgang abläuft.</p>
+<div class="section" id="type">
+<h4>Typ<a class="headerlink" href="#type" title="Link zu dieser Überschrift">¶</a></h4>
+<p>Es ist sehr empfehlenswert jeder Aufgabe den korrekten Typ zuzuweisen. Der Typ kann in der Suche, der Teilnehmerliste und beim Drucken nützlich sein, z.B. zum Filtern von Aufgaben.</p>
+</div>
+<div class="section" id="mode">
+<h4>Modus<a class="headerlink" href="#mode" title="Link zu dieser Überschrift">¶</a></h4>
+<p>Erlaubt die Zuweisung als Teilnehmer, Assistent oder weiterer Assistent. Nur im Zuweisungsdialog verfügbar.</p>
+</div>
+<div class="section" id="counter">
+<h4>Zähler<a class="headerlink" href="#counter" title="Link zu dieser Überschrift">¶</a></h4>
+<p>Ein Zähler rechts neben der Modusauswahl zeigt an, wie oft der aktuelle Teilnehmer und die Assistenten schon eine gemeinsame Zuweisung hatten. Nur im Zuweisungsdialog verfügbar.</p>
+</div>
+<div class="section" id="student-and-assistants">
+<h4>Teilnehmer und Assistenten<a class="headerlink" href="#student-and-assistants" title="Link zu dieser Überschrift">¶</a></h4>
+<p>Teilnehmer und Assistenten lassen sich über den untergeordneten Edit-Dialog nochmal spezifisch ändern. Dieser Dialog bietet zusätzliche Informationen zur Zuweisung des Teilnehmers und der Assistenten.</p>
+</div>
+<div class="section" id="study">
+<h4>Lerneinheit<a class="headerlink" href="#study" title="Link zu dieser Überschrift">¶</a></h4>
+<p>Über den untergeordneten Edit-Dialog kann bei Bedarf die Lerneinheit getauscht werden.</p>
+</div>
+<div class="section" id="allocation-note">
+<h4>Zuweisungshinweis<a class="headerlink" href="#allocation-note" title="Link zu dieser Überschrift">¶</a></h4>
+<p>Dieses Feld zeigt den Zuweisungshinweis des Teilnehmers. Er kann hier auch für die nächste Zuweisung verändert oder entfernt werden. Nur im Zuweisungsdialog verfügbar.</p>
+</div>
+<div class="section" id="warnings">
+<h4>Warnungen<a class="headerlink" href="#warnings" title="Link zu dieser Überschrift">¶</a></h4>
+<p>Warnungen während des Zuweisens werden in der <a class="reference internal" href="#warn-list"><span class="std std-ref">Warnliste</span></a> angezeigt (siehe unten).</p>
+</div>
+</div>
+<div class="section" id="warning-list">
+<span id="warn-list"></span><h3>Warnliste<a class="headerlink" href="#warning-list" title="Link zu dieser Überschrift">¶</a></h3>
+<p>Die Warnliste zeigt Warnungen während des Zuweisens. Dies bietet eine gewisse Kontrolle über potentielle Konflikte beim Zuteilen der Teilnehmer. In den <a class="reference internal" href="../configuration/settings.html#warnings"><span class="std std-ref">Einstellungen</span></a> lässt sich festlegen welche Art von Warnungen zu berücksichtigen sind.</p>
+<p>Die Warnliste verfügt über eine gewisse Differenzierung der Warnungen. Hier die Symbolik:</p>
+<table class="colwidths-auto docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><img alt="warn-period.png" src="../../_images/warn-period.png" /></p></td>
+<td><p>Name existiert innerhalb des Warnzeitraums.</p></td>
+</tr>
+<tr class="row-even"><td><p><img alt="warn-family.png" src="../../_images/warn-family.png" /></p></td>
+<td><p>Familienname existiert bereits am selben Tag.</p></td>
+</tr>
+<tr class="row-odd"><td><p><img alt="warn-absence.png" src="../../_images/warn-absence.png" /></p></td>
+<td><p>Teilnehmer ist abwesend.</p></td>
+</tr>
+<tr class="row-even"><td><p><img alt="alloc-hint.png" src="../../_images/alloc-hint.png" /></p></td>
+<td><p>Zuweisungshinweis des Teilnehmers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><img alt="link-symbol.png" src="../../_images/link-symbol.png" /></p></td>
+<td><p>Verlinkung; kombiniert mit einem der oberen Symbole, um eine Zuweisung als Assistent zu kennzeichnen.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+  <h3><a href="../../index.html">Inhaltsverzeichnis</a></h3>
+  <ul>
+<li><a class="reference internal" href="#">Hauptansicht</a><ul>
+<li><a class="reference internal" href="#meeting-tree">Zusammenkunftsbaum</a><ul>
+<li><a class="reference internal" href="#symbolism-and-colors">Symbolik und Farben</a><ul>
+<li><a class="reference internal" href="#symbols">Symbole</a></li>
+<li><a class="reference internal" href="#colors">Farben</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#statusbar">Statusbar</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#student-list">Teilnehmerliste</a><ul>
+<li><a class="reference internal" href="#advanced-filter">Erweiterte Filter</a><ul>
+<li><a class="reference internal" href="#filter-student-groups">Filtern von Teilnehmergruppen</a></li>
+<li><a class="reference internal" href="#filter-assignment-and-assistant-types">Filtern von Aufgaben- und Assistenttypen</a></li>
+<li><a class="reference internal" href="#selection-mode">Selektionsmodus</a></li>
+<li><a class="reference internal" href="#logical-operators">Logische Operatoren</a></li>
+<li><a class="reference internal" href="#additional-options">Weitere Optionen</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#assignment-list">Aufgabenliste</a><ul>
+<li><a class="reference internal" href="#id2">Symbolik und Farben</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#details-view">Detailansicht</a></li>
+<li><a class="reference internal" href="#setting-assignments">Zuweisung der Aufgaben</a><ul>
+<li><a class="reference internal" href="#ways-to-allocate">Möglichkeiten des Zuweisens</a><ul>
+<li><a class="reference internal" href="#allocating-per-drag-and-drop">1. Zuweisen per Drag-and-Drop</a></li>
+<li><a class="reference internal" href="#multi-allocate">2. Multi-Zuweisen</a></li>
+<li><a class="reference internal" href="#allocating-or-modifying-with-the-assignment-edit-dialog">3. Zuweisen oder Ändern mit dem Aufgaben-Edit-Dialog</a></li>
+<li><a class="reference internal" href="#swap-students-in-assignments">4. Teilnehmer in Aufgaben tauschen</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#how-works-the-allocation-process">Wie funktioniert der Zuweisungsprozess?</a><ul>
+<li><a class="reference internal" href="#type">Typ</a></li>
+<li><a class="reference internal" href="#mode">Modus</a></li>
+<li><a class="reference internal" href="#counter">Zähler</a></li>
+<li><a class="reference internal" href="#student-and-assistants">Teilnehmer und Assistenten</a></li>
+<li><a class="reference internal" href="#study">Lerneinheit</a></li>
+<li><a class="reference internal" href="#allocation-note">Zuweisungshinweis</a></li>
+<li><a class="reference internal" href="#warnings">Warnungen</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#warning-list">Warnliste</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  <h4>Vorheriges Thema</h4>
+  <p class="topless"><a href="index.html"
+                        title="vorheriges Kapitel">Elemente</a></p>
+  <h4>Nächstes Thema</h4>
+  <p class="topless"><a href="menubar.html"
+                        title="nächstes Kapitel">Menübar</a></p>
+  <div role="note" aria-label="source link">
+    <h3>Diese Seite</h3>
+    <ul class="this-page-menu">
+      <li><a href="../../_sources/pages/elements/mainview.rst.txt"
+            rel="nofollow">Quellcode anzeigen</a></li>
+    </ul>
+   </div>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Schnellsuche</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" />
+      <input type="submit" value="Los" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="Stichwortverzeichnis"
+             >Index</a></li>
+        <li class="right" >
+          <a href="menubar.html" title="Menübar"
+             >weiter</a> |</li>
+        <li class="right" >
+          <a href="index.html" title="Elemente"
+             >zurück</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">TMOrganizer 2.4 Dokumentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >Elemente</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Hauptansicht</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2016-2020 Harald Hanöfner.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 3.2.1.
+    </div>
+  </body>
+</html>

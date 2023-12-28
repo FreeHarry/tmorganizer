@@ -1,0 +1,434 @@
+
+
+<!doctype html>
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=cp1252" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta content="IE=edge" http-equiv="X-UA-Compatible" />
+
+    <title>Drucken und Druckvorlagen</title>
+    <link rel="stylesheet" href="../../_static/bizstyle.css" type="text/css" />
+    <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/bizstyle-custom.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/colors.css" />
+    <link rel="index" title="Stichwortverzeichnis" href="../../genindex.html" />
+    <link rel="next" title="E-Mail-Benachrichtigung" href="mailing.html" />
+    <link rel="prev" title="Einstellungen" href="settings.html" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <!--[if lt IE 9]>
+    <script src="_static/css3-mediaqueries.js"></script>
+    <![endif]-->
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="Stichwortverzeichnis"
+             accesskey="I">Index</a></li>
+        <li class="right" >
+          <a href="mailing.html" title="E-Mail-Benachrichtigung"
+             accesskey="N">weiter</a> |</li>
+        <li class="right" >
+          <a href="settings.html" title="Einstellungen"
+             accesskey="P">zurück</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">TMOrganizer 2.4 Dokumentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Konfiguration</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Drucken und Druckvorlagen</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+          <div class="body" role="main">
+            
+  <div class="section" id="printing-and-print-templates">
+<h1>Drucken und Druckvorlagen</h1>
+<p>Der TMOrganizer bietet zum Drucken das Potential von <a class="reference external" href="https://en.wikipedia.org/wiki/XSL_Formatting_Objects" target="_blank">XSL-FO</a> (Extensible Stylesheet Language – Formatting Objects). XSL-FO ist eine <a class="reference external" href="https://en.wikipedia.org/wiki/XML" target="_blank">XML</a>-Anwendung, die beschreibt, wie Text, Bilder, Linien und andere grafische Elemente auf einer Seite angeordnet werden.</p>
+<p>Zur Beschreibung der XSL-FO-Stylesheet-Sprache existiert bereits genügend und fundierte Anleitung in Internet und Büchern. Im Folgenden soll somit nicht die Programmierung, also Erstellung der Stylesheets selbst erörtert werden. An dieser Stelle wird nur kurz erklärt, wie der TMOrganizer die Stylesheets einsetzt, um dann eine anspruchsvolle und umfangreiche Druckfunktion durch XSL-FO anzubieten. Sie geben demjenigen, der bereits ausreichende Kenntnisse zu XSL-FO besitzt (oder sich diese erarbeiten will), Informationen zum Einsatz und zur Erstellung von XSL-FO-Stylesheets als Druckvorlagen.</p>
+<p>Alle anderen Benutzer können - ohne sich hier zu vertiefen - auf die <a class="reference internal" href="#default-templ"><span class="std std-ref">Standarddruckvorlagen</span></a> im TMOrganizer zurückgreifen.</p>
+<div class="section" id="using-a-xsl-fo-stylesheet-as-template">
+<span id="using-xslfo"></span><h2>Ein XSL-FO-Stylesheet als Vorlage verwenden</h2>
+<div class="section" id="way-of-working">
+<h3>Arbeitsweise</h3>
+<p>Der TMOrganizer erstellt anhand der vom Benutzer selektierten Objekte, temporär in das Temp-Verzeichnis des Betriebssystems, eine <a class="reference external" href="https://en.wikipedia.org/wiki/XML" target="_blank">XML-Datei</a>. Diese enthält alle Daten der Objekte im XML-Format. Danach wird diese XML-Datei an den externen Konverter FOP übergeben. <a class="reference external" href="https://xmlgraphics.apache.org/fop/" target="_blank">FOP</a> (Formatting Objects Processor) ist eine <a class="reference external" href="https://java.com/" target="_blank">Java</a>-Anwendung der Apache Software Foundation, die aus den XSL-FO-Stylesheets verschiedene Ausgabeformate erstellt. Das Programm ist Open Source und unterliegt der <a class="reference external" href="https://xmlgraphics.apache.org/fop/license.html" target="_blank">Apache License, Version 2.0</a>. Der FOP-Konverter befindet sich im Untervereichnis <code class="docutils literal notranslate"><span class="pre">.\fop</span></code> des Anwendungsverzeichnisses des TMOrganizer. Für dessen Funktionstüchtigkeit muss Java auf dem Computer installiert sein.</p>
+<p>Mit Hilfe des FOP-Konverters werden nun die übergebenen XML-Daten entsprechend der <a class="reference external" href="https://en.wikipedia.org/wiki/XSL_Formatting_Objects" target="_blank">XSL-FO-Stylesheets</a> zu einem <a class="reference external" href="https://en.wikipedia.org/wiki/Portable_Document_Format" target="_blank">PDF-Dokument</a> formatiert. Das PDF-Dokument wird danach geöffnet und kann dann ausgedruckt werden (ein PDF-Reader muss installiert und der Dateityp .pdf registriert sein). Beim Ausdrucken ist zu empfehlen, zusätzliche Rand- oder Skalierungsoptionen zur Seitenanpassung auszuschalten - falls in der Druckanwendung möglich. Dadurch wird eine korrekte Realisierung der Randeinstellungen aus den XSL-FO-Stylesheets gewährleistet.</p>
+<p>Selbst entworfene XSL-FO-Stylesheets müssen im Ordner für Benutzervorlagen (siehe die <a class="reference internal" href="settings.html#template-root"><span class="std std-ref">Einstellungen</span></a>) erstellt werden. Danach stehen sie im <a class="reference internal" href="../elements/menubar.html#print-dlg"><span class="std std-ref">Druckdialog</span></a> des TMOrganizer zur Auswahl bereit.</p>
+<p>Tip: Die XML-Datei kann über den Druckdialog auch direkt auf einem gewünschten Pfad abgespeichert werden. Des weiteren ist es auch möglich das PDF-Dokument auf einem selbst gewählten Pfad abzuspeichern. Siehe dazu in den <a class="reference internal" href="settings.html"><span class="doc">Einstellungen</span></a> unter dem Reiter <code class="docutils literal notranslate"><span class="pre">Drucken</span></code>.</p>
+</div>
+<div class="section" id="default-templates-and-user-templates">
+<span id="default-templ"></span><h3>Standardvorlagen und Benutzervorlagen</h3>
+<p>Der TMOrganizer enthält standardmäßig einige Standardvorlagen. Es ist aber auch möglich benutzer-spezifische Druckvorlagen zu erstellen und zu verwenden (siehe in den <a class="reference internal" href="settings.html#template-root"><span class="std std-ref">Einstellungen</span></a>). Die Trennung der Druckvorlagen in Standard- und Benutzer-bezogene Vorlagen ermöglicht eine exakte Trennung und es wird vermieden, dass eigene Druckvorlagen bei einem Update überschrieben werden.</p>
+<p>Wird eine zusätzliche Vorlage als Standardvorlage gewünscht, schreibt bitte eine entsprechende EMail an mich als Autor. Vielleicht kann ich da was machen, falls mir der Vorschlag sinnvoll erscheint.</p>
+<div class="section" id="available-default-templates">
+<h4>Aktuell verfügbare Standardvorlagen</h4>
+<table border="1" class="colwidths-auto docutils align-default">
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Name</th>
+<th class="head">Beschreibung und Verwendung</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td>UNI Baum A4</td>
+<td>Druckt eine baumähnliche Übersicht (mit Schema) über alle markierten Knoten. Diese Vorlage ist universal für alle möglichen Typen von Zusammenkünften einsetzbar.</td>
+</tr>
+<tr class="row-odd"><td>UNI List A4</td>
+<td>Wie oben, aber ohne spezielle Einrückungen - also als fortlaufende Liste.</td>
+</tr>
+<tr class="row-even"><td>LDZ Aufgabenzettel A6</td>
+<td>Druckt die LDZ-Aufgabenzettel.</td>
+</tr>
+<tr class="row-odd"><td>LDZ Aufgabenzettel A6 (erweitert)</td>
+<td>Druckt die LDZ-Aufgabenzettel mit Lerneinheit und Schema.</td>
+</tr>
+<tr class="row-even"><td>LDZ Aufgabenzettel A6 (S-89 ausfüllen)</td>
+<td>Druckt die LDZ-Aufgabenzettel entsprechend des Original-Formulars <code class="docutils literal notranslate"><span class="pre">S-89</span></code>. Es werden nur die notwendigen Felder ausgefüllt. Dafür ist es wichtig sicherzustellen, dass die korrekten Aufgabentypen gesetzt sind.</td>
+</tr>
+<tr class="row-odd"><td>LDZ Agenda A4</td>
+<td>Druckt jeweils eine Agenda für die markierten Knoten (mit Schema). Der Vorsitzende wird automatisch beim ersten Gebet eingetragen, falls dort der Name fehlt.</td>
+</tr>
+<tr class="row-even"><td>LDZ Programm A4 Dr</td>
+<td>Druckt ein Programm für die markierten Knoten. Der Vorsitzende wird automatisch beim ersten Gebet eingetragen, falls dort der Name fehlt.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="section" id="using-of-variables-in-the-xsl-fo-stylesheets">
+<h3>Verwendung von Variablen in den XSL-FO-Stylesheets</h3>
+<p>Variablen können entsprechend der vom TMOrganizer ausgegebenen XML-Struktur eingesetzt werden. Dazu sind notwendigerweise gewisse XSL-FO-Kenntnisse erforderlich. Nachfolgend eine Kurzübersicht über die XML-Struktur.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;tmodata</span> <span class="na">xmlns=</span><span class="s">&quot;http://4hy.de/tmorganizer/printing&quot;</span><span class="nt">&gt;</span>
+  <span class="nt">&lt;project&gt;</span>
+    <span class="c">&lt;!-- Project-specific output --&gt;</span>
+    <span class="c">&lt;!-- ... --&gt;</span>
+  <span class="nt">&lt;/project&gt;</span>
+  <span class="nt">&lt;students&gt;</span>
+    <span class="c">&lt;!-- Student-specific output --&gt;</span>
+    <span class="c">&lt;!-- ... --&gt;</span>
+    <span class="nt">&lt;student&gt;</span>
+      <span class="c">&lt;!-- Single students --&gt;</span>
+      <span class="c">&lt;!-- ... --&gt;</span>
+    <span class="nt">&lt;/student&gt;</span>
+  <span class="nt">&lt;/students&gt;</span>
+  <span class="nt">&lt;meetings&gt;</span>
+    <span class="c">&lt;!-- Meeting-specific output --&gt;</span>
+    <span class="c">&lt;!-- ... --&gt;</span>
+    <span class="nt">&lt;node</span> <span class="na">selected=</span><span class="s">&quot;1&quot;</span> <span class="na">typ=</span><span class="s">&quot;MNode&quot;</span><span class="nt">&gt;</span>
+      <span class="c">&lt;!-- Assignment-And-Folder-specific output --&gt;</span>
+      <span class="c">&lt;!-- Attribute &#39;typ&#39;: MNode (Meeting), FNode (Folder) or JNode (Job) --&gt;</span>
+      <span class="c">&lt;!-- Attribute &#39;selected&#39;: 1 if selected at printing, else 0 --&gt;</span>
+      <span class="c">&lt;!-- Here are many nested levels possible ... --&gt;</span>
+      <span class="c">&lt;!-- ... --&gt;</span>
+    <span class="nt">&lt;/node&gt;</span>
+  <span class="nt">&lt;/meetings&gt;</span>
+<span class="nt">&lt;/tmodata&gt;</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="section" id="variables">
+<span id="print-vars"></span><h2>Variablen</h2>
+<p>Nachfolgend sind die im TMOrganizer verfügbaren Variablen aufgelistet. Die Variablen sind entsprechend der oben geschilderten XML-Struktur in den <a class="reference external" href="https://en.wikipedia.org/wiki/XSL_Formatting_Objects" target="_blank">XSL-FO-Stylesheets</a> einzusetzen. Die Variablen können auch innerhalb der Definition der <a class="reference internal" href="mailing.html"><span class="doc">E-Mail-Benachrichtigung</span></a> verwendet werden.</p>
+<div class="section" id="project-specific-variables">
+<h3>Projekt-spezifische Variablen</h3>
+<table border="1" class="colwidths-auto docutils align-default">
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Name</th>
+<th class="head">Beschreibung und Verwendung</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td>p_version</td>
+<td>Version des TMOrganizer.</td>
+</tr>
+<tr class="row-odd"><td>p_db_version</td>
+<td>Version der internen Datenbank.</td>
+</tr>
+<tr class="row-even"><td>p_appid</td>
+<td>Eindeutige UUID der aktuellen TMOrganizer Installation.</td>
+</tr>
+<tr class="row-odd"><td>p_lang</td>
+<td>Aktuell aktive GUI-Sprache des TMOrganizer.</td>
+</tr>
+<tr class="row-even"><td>p_lang_templates</td>
+<td>Aktuell aktive Sprache für die Druckvorlagen.</td>
+</tr>
+<tr class="row-odd"><td>p_cdt_iso</td>
+<td>Ausgabedatum des Drucks im ISO 8601-Format (YYYY-MM-DDTHH:MM:SS).</td>
+</tr>
+<tr class="row-even"><td>p_cdt_str</td>
+<td>Ausgabedatum des Drucks (Wochentag + Datum + Zeit); Format ist sprachabhängig.</td>
+</tr>
+<tr class="row-odd"><td>p_cdate_str</td>
+<td>Ausgabedatum des Drucks (YYYY-MM-DD); Format ist sprachabhängig.</td>
+</tr>
+<tr class="row-even"><td>p_ctime_str</td>
+<td>Ausgabezeit des Drucks (HH:MM:SS); Format ist sprachabhängig.</td>
+</tr>
+<tr class="row-odd"><td>p_congregation</td>
+<td>Der Name der Versammlung.</td>
+</tr>
+<tr class="row-even"><td>p_description</td>
+<td>Projektbeschreibung</td>
+</tr>
+<tr class="row-odd"><td>p_notes</td>
+<td>Weitere Notizen zum Projekt.</td>
+</tr>
+<tr class="row-even"><td>p_cuser</td>
+<td>Aktueller Benutzer, wie in der Toolbar angezeigt, bzw. vom Benutzer vergeben.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="student-specific-variables">
+<h3>Teilnehmer-spezifische Variablen</h3>
+<table border="1" class="colwidths-auto docutils align-default">
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Name</th>
+<th class="head">Beschreibung und Verwendung</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td>s_name</td>
+<td>Vollständiger Name</td>
+</tr>
+<tr class="row-odd"><td>s_name_trimmed</td>
+<td>Vollständiger Name, aber mit abgekürztem Vornamen.</td>
+</tr>
+<tr class="row-even"><td>s_familyname</td>
+<td>Nachname</td>
+</tr>
+<tr class="row-odd"><td>s_firstname</td>
+<td>Vorname</td>
+</tr>
+<tr class="row-even"><td>s_firstname_abbr</td>
+<td>Abgekürzter Vorname.</td>
+</tr>
+<tr class="row-odd"><td>s_phone_no</td>
+<td>Telefonnummer</td>
+</tr>
+<tr class="row-even"><td>s_mailto</td>
+<td>E-Mail Adresse</td>
+</tr>
+<tr class="row-odd"><td>s_mode</td>
+<td>Teilnehmermodus (1|2|3).</td>
+</tr>
+<tr class="row-even"><td>s_mode_str</td>
+<td>Teilnehmermodus als Text (Aktiv|Passiv|Archiviert).</td>
+</tr>
+<tr class="row-odd"><td>s_groups</td>
+<td>Teilnehmergruppen (Standardgruppen hier als aufsteigende Nummer).</td>
+</tr>
+<tr class="row-even"><td>s_groups_str</td>
+<td>Teilnehmergruppen (alles als Text).</td>
+</tr>
+<tr class="row-odd"><td>s_aprio</td>
+<td>Zuweisungspriorität (Standard|%).</td>
+</tr>
+<tr class="row-even"><td>s_amsg</td>
+<td>Aktueller Zuweisungshinweis.</td>
+</tr>
+<tr class="row-odd"><td>s_comment</td>
+<td>Zusätzlicher Kommentar</td>
+</tr>
+<tr class="row-even"><td>s_absences</td>
+<td>Abwesenheiten des Teilnehmers</td>
+</tr>
+<tr class="row-odd"><td>s_male</td>
+<td>1 falls der Teilnehmer männlich ist, ansonsten 0.</td>
+</tr>
+<tr class="row-even"><td>s_female</td>
+<td>1 falls der Teilnehmer weiblich ist, ansonsten 0.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="variables-for-meeting-nodes-folder-nodes-and-assignment-nodes">
+<h3>Variablen für Zusammenkunfts-, Ordner- und Aufgabenknoten</h3>
+<table border="1" class="colwidths-auto docutils align-default">
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Name</th>
+<th class="head">Beschreibung und Verwendung</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td>n_mdt_iso</td>
+<td>Zusammenkunftsdatum im ISO 8601-Format (YYYY-MM-DDTHH:MM:SS).</td>
+</tr>
+<tr class="row-odd"><td>n_mdt_str</td>
+<td>Zusammenkunftsdatum (Wochentag + Datum + Zeit); Format ist sprachabhängig.</td>
+</tr>
+<tr class="row-even"><td>n_mdate_str</td>
+<td>Zusammenkunftsdatum (YYYY-MM-DD); Format ist sprachabhängig.</td>
+</tr>
+<tr class="row-odd"><td>n_mtime_str</td>
+<td>Zusammenkunftszeit (HH:MM:SS); Format ist sprachabhängig.</td>
+</tr>
+<tr class="row-even"><td>n_mweekday</td>
+<td>Wochentag der Zusammenkunft.</td>
+</tr>
+<tr class="row-odd"><td>n_mshortweekday</td>
+<td>Wochentag der Zusammenkunft; Abkürzung.</td>
+</tr>
+<tr class="row-even"><td>n_mweekdaynum</td>
+<td>Wochentag der Zusammenkunft; Nummer (0=Montag, …, 6=Sonntag).</td>
+</tr>
+<tr class="row-odd"><td>n_mweek_of_month</td>
+<td>Monatswoche der Zusammenkunft; Nummer (1-5).</td>
+</tr>
+<tr class="row-even"><td>n_mtyp</td>
+<td>Typ der Zusammenkunft (Standardtyp hier als aufsteigende Nummer).</td>
+</tr>
+<tr class="row-odd"><td>n_mtyp_str</td>
+<td>Typ der Zusammenkunft (alles als Text).</td>
+</tr>
+<tr class="row-even"><td>n_mblocker</td>
+<td>1 falls die Zusammenkunft geblockt ist, ansonsten 0.</td>
+</tr>
+<tr class="row-odd"><td>n_mblocker_comment</td>
+<td>Kommentar zum Zusammenkunftsblocker.</td>
+</tr>
+<tr class="row-even"><td>---</td>
+<td>&#160;</td>
+</tr>
+<tr class="row-odd"><td>n_dt_iso</td>
+<td>Exaktes Datum des aktuellen Knoten im ISO 8601-Format (YYYY-MM-DDTHH:MM:SS).</td>
+</tr>
+<tr class="row-even"><td>n_dt_str</td>
+<td>Exaktes Datum des aktuellen Knoten (Wochentag + Datum + Zeit); Format ist sprachabhängig.</td>
+</tr>
+<tr class="row-odd"><td>n_date_str</td>
+<td>Exaktes Datum des aktuellen Knoten (YYYY-MM-DD); Format ist sprachabhängig.</td>
+</tr>
+<tr class="row-even"><td>n_time_str</td>
+<td>Exakte Zeit des aktuellen Knoten (HH:MM:SS); Format ist sprachabhängig.</td>
+</tr>
+<tr class="row-odd"><td>n_weekday</td>
+<td>Exakter Wochentag des aktuellen Knoten.</td>
+</tr>
+<tr class="row-even"><td>n_shortweekday</td>
+<td>Exakter Wochentag des aktuellen Knoten; Abkürzung.</td>
+</tr>
+<tr class="row-odd"><td>n_weekdaynum</td>
+<td>Exakter Wochentag des aktuellen Knoten; Nummer (0=Montag, …, 6=Sonntag).</td>
+</tr>
+<tr class="row-even"><td>n_week_of_month</td>
+<td>Monatswoche des aktuellen Knoten; Nummer (1-5).</td>
+</tr>
+<tr class="row-odd"><td>n_length</td>
+<td>Länge/Dauer der Aufgabe (in Minuten).</td>
+</tr>
+<tr class="row-even"><td>n_length_str</td>
+<td>Länge/Dauer der Aufgabe (alles als Text, wie vom Anwender eingegeben).</td>
+</tr>
+<tr class="row-odd"><td>n_gap</td>
+<td>Zusätzlicher Abstand/Puffer zur nächsten Aufgabe (in Minuten).</td>
+</tr>
+<tr class="row-even"><td>n_index</td>
+<td>Index der Aufgabe innerhalb des Zusammenkunftsknoten.</td>
+</tr>
+<tr class="row-odd"><td>n_pos</td>
+<td>Position der Aufgabe innerhalb des Parent-Knoten.</td>
+</tr>
+<tr class="row-even"><td>n_room</td>
+<td>Klassenraum (1|2|3).</td>
+</tr>
+<tr class="row-odd"><td>n_room_str</td>
+<td>Klassenraum als Text (Hauptsaal|Nebenraum 1|Nebenraum 2).</td>
+</tr>
+<tr class="row-even"><td>n_typ</td>
+<td>Aufgabentyp (Standardtyp hier als aufsteigende Nummer).</td>
+</tr>
+<tr class="row-odd"><td>n_typ_str</td>
+<td>Aufgabentyp (alles als Text).</td>
+</tr>
+<tr class="row-even"><td>n_title</td>
+<td>Titel der Aufgabe</td>
+</tr>
+<tr class="row-odd"><td>n_title_trimmed</td>
+<td>Titel der Aufgabe, so wie im Zusammenkunftsbaum angezeigt.</td>
+</tr>
+<tr class="row-even"><td>n_name</td>
+<td>Vollständiger Name des Teilnehmers in der Aufgabe.</td>
+</tr>
+<tr class="row-odd"><td>n_name_trimmed</td>
+<td>Vollständiger Name des Teilnehmers in der Aufgabe, aber mit abgekürztem Vornamen.</td>
+</tr>
+<tr class="row-even"><td>n_familyname</td>
+<td>Nachname des Teilnehmers in der Aufgabe.</td>
+</tr>
+<tr class="row-odd"><td>n_firstname</td>
+<td>Vorname des Teilnehmers in der Aufgabe.</td>
+</tr>
+<tr class="row-even"><td>n_firstname_abbr</td>
+<td>Abgekürzter Vorname des Teilnehmers in der Aufgabe.</td>
+</tr>
+<tr class="row-odd"><td>n_assistants</td>
+<td>Assistenten der Aufgabe; mehrere getrennt durch ein Semikolon.</td>
+</tr>
+<tr class="row-even"><td>n_assistants_full</td>
+<td>Assistenten der Aufgabe (mit Typangabe) ; mehrere getrennt durch ein Semikolon.</td>
+</tr>
+<tr class="row-odd"><td>n_assistants_trimmed</td>
+<td>Assistenten der Aufgabe (mit abgekürztem Vornamen); mehrere getrennt durch ein Semikolon.</td>
+</tr>
+<tr class="row-even"><td>n_scheme</td>
+<td>Schema der Aufgabe</td>
+</tr>
+<tr class="row-odd"><td>n_comment</td>
+<td>Kommentar zur Aufgabe</td>
+</tr>
+<tr class="row-even"><td>n_notified</td>
+<td>Benachrichtigungsdatum (Wochentag + Datum + Zeit); mehrere getrennt durch ein Semikolon.</td>
+</tr>
+<tr class="row-odd"><td>n_notified_iso</td>
+<td>Benachrichtigungsdatum im ISO 8601-Format (YYYY-MM-DDTHH:MM:SS); mehrere getrennt durch ein Semikolon.</td>
+</tr>
+<tr class="row-even"><td>n_study</td>
+<td>Lerneinheit als Nummer.</td>
+</tr>
+<tr class="row-odd"><td>n_study_str</td>
+<td>Lerneinheit als Text.</td>
+</tr>
+<tr class="row-even"><td>n_study_src</td>
+<td>Die Quelle der Lerneinheit.</td>
+</tr>
+<tr class="row-odd"><td>n_study_id</td>
+<td>Die Kombination aus Quelle und Nummer der Lerneinheit.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+
+            <div class="clearer"></div>
+          </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="Stichwortverzeichnis"
+             >Index</a></li>
+        <li class="right" >
+          <a href="mailing.html" title="E-Mail-Benachrichtigung"
+             >weiter</a> |</li>
+        <li class="right" >
+          <a href="settings.html" title="Einstellungen"
+             >zurück</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">TMOrganizer 2.4 Dokumentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >Konfiguration</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Drucken und Druckvorlagen</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2016-2020 Harald Hanöfner.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 3.2.1.
+    </div>
+  </body>
+</html>

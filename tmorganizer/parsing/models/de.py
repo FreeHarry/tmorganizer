@@ -1,14 +1,14 @@
-#=============================================================================#
+# ============================================================================ #
 # Author and Copyright © 2016-2020 Harald Hanöfner
 # MIT License
-#=============================================================================#
+# ============================================================================ #
 
 """
 Contains the language specific LMM-model for GERMAN.
 """
 
 from tmorganizer.core import units
-from tmorganizer.parsing.models.mbase import TPM_LMM_Base, BULLET, re_search
+from tmorganizer.parsing.models.mbase import BULLET, TPM_LMM_Base, re_search
 
 
 class TPM_LMM(TPM_LMM_Base):
@@ -17,16 +17,30 @@ class TPM_LMM(TPM_LMM_Base):
     def __init__(self):
         # Define language specific months; the list must be exakt 12 items
         # long! These strings are also treated as regular expressions.
-        self.months = ["Januar", "Februar", "März", "April", "Mai", "Juni",
-                       "Juli", "August", "September", "Oktober", "November",
-                       "Dezember"]
+        self.months = [
+            "Januar",
+            "Februar",
+            "März",
+            "April",
+            "Mai",
+            "Juni",
+            "Juli",
+            "August",
+            "September",
+            "Oktober",
+            "November",
+            "Dezember",
+        ]
         monthstr = "|".join(self.months)
 
         # Common pattern for page name, datetime and main heading
-        common = [s.format(MONTHS=monthstr) for s in [
-            "^(?P<firstweekday>[0-9]{{1,2}})\. *[–-] *[0-9]{{1,2}}\. *(?P<month>{MONTHS}).*",
-            "^(?P<firstweekday>[0-9]{{1,2}}).*?(?P<month>{MONTHS}).*?[0-9]{{1,2}}.*?({MONTHS}).*",
-        ]]
+        common = [
+            s.format(MONTHS=monthstr)
+            for s in [
+                "^(?P<firstweekday>[0-9]{{1,2}})\. *[–-] *[0-9]{{1,2}}\. *(?P<month>{MONTHS}).*",
+                "^(?P<firstweekday>[0-9]{{1,2}}).*?(?P<month>{MONTHS}).*?[0-9]{{1,2}}.*?({MONTHS}).*",
+            ]
+        ]
 
         # Epub-page initial-regex searchers
         self.name = common.copy()
@@ -38,11 +52,11 @@ class TPM_LMM(TPM_LMM_Base):
         self.dt = common.copy()
         self.title = [
             "(?P<title>.+?)(: *\(.*?[0-9]+ +Min.*?\)|\([^\(]*?[0-9]+ +Min.*?\): *|:$)",
-            "(?P<title>.+?): +"
+            "(?P<title>.+?): +",
         ]
         self.scheme = [
             "(: *\(.*?[0-9]+ +Min.*?\)|\([^\(]*?[0-9]+ +Min.*?\): *)(?P<scheme>.+)",
-            ": +(?P<scheme>.+)"
+            ": +(?P<scheme>.+)",
         ]
         self.length = "\((?P<length>[^\)]*?[0-9]+ +Min[^\)]*)\)"
         self.study = "\( *(th) *Lektion *(?P<num>\d{1,2}) *\)"
@@ -50,18 +64,18 @@ class TPM_LMM(TPM_LMM_Base):
         # Proper tree model representation with treenode-title-regex searchers
         # format: [(level, typ, copies, parsing_regex, is_greedy), ..]
         self.tree = [
-            (0, units.MNode, 1,
-                common.copy()),
-            (1, units.JNode, 2,
-                "^"+BULLET),
-            (1, units.FNode, 3,
+            (0, units.MNode, 1, common.copy()),
+            (1, units.JNode, 2, "^" + BULLET),
+            (
+                1,
+                units.FNode,
+                3,
                 "^(SCHÄTZE AUS GOTTES WORT|"
                 "UNS IM DIENST VERBESSERN|"
-                "UNSER LEBEN ALS CHRIST)$"),
-            (2, units.JNode, (1, 5),
-                "^"+BULLET, True),
-            (1, units.JNode, 2,
-                "^"+BULLET),
+                "UNSER LEBEN ALS CHRIST)$",
+            ),
+            (2, units.JNode, (1, 5), "^" + BULLET, True),
+            (1, units.JNode, 2, "^" + BULLET),
         ]
 
     def determine_atype(self, topnode):
