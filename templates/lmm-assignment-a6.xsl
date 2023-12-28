@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- *********************************************************************** -->
 <!-- XSL template for TMOrganizer -->
-<!-- Usage: Live and Ministry Meeting printouts -->
+<!-- Usage: Live and Ministry Meeting printout -->
 <!-- Author: Hanöfner Harald -->
 <!-- *********************************************************************** -->
 
@@ -23,7 +23,7 @@
   <xsl:variable name="messages" select="document('messages.xml')/messages"/>
 
   <!-- load study names -->
-  <!-- Using example: "$studies/study[$studynumber]" -->  
+  <!-- Using example: "$studies/study[$studynumber]" -->
   <xsl:variable name="studies" select="$messages/StudyNames/tmsg[@lang=$lang]"/>
 
   <xsl:template match="/">
@@ -102,7 +102,7 @@
         <fo:flow flow-name="xsl-region-body">
 
           <!-- check nodes and raise an error message if there are none -->
-          <xsl:variable name="nodes" select="//tmo:node[@selected='1' and tmo:n_name!='' and tmo:n_mblock='']"/>
+          <xsl:variable name="nodes" select="/tmo:tmodata/tmo:meetings/tmo:node[tmo:n_mtyp='1']/.//tmo:node[@selected='1' and tmo:n_name!='']"/>
           <xsl:if test="count($nodes)=0">
             <fo:block xsl:use-attribute-sets="h1" color="red" text-align="center">
               <xsl:value-of select="$messages/NoValidData/tmsg[@lang=$lang]"/>
@@ -245,9 +245,9 @@
                       </fo:block>
                       <fo:block>
                         <xsl:if test="tmo:n_study!='0'">
-                          <fo:inline>                          
+                          <fo:inline>
                             <xsl:variable name="studynumber" select="number(tmo:n_study)"/>
-                            <xsl:value-of select="tmo:n_study"/>&#160;-&#160;<xsl:value-of select="$studies/study[$studynumber]"/>                            
+                            <xsl:value-of select="tmo:n_study"/>&#160;-&#160;<xsl:value-of select="$studies/study[$studynumber]"/>
                           </fo:inline>
                         </xsl:if>
                         <xsl:if test="tmo:n_study='0'">

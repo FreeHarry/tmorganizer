@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- *********************************************************************** -->
 <!-- XSL template for TMOrganizer -->
-<!-- Usage: Styling for Student manager printouts -->
+<!-- Usage: Styling for Student manager printout -->
 <!-- Author: Hanöfner Harald -->
 <!-- *********************************************************************** -->
 

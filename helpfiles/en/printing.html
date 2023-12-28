@@ -38,16 +38,15 @@
     <p>The TMOrganizer creates, based on the selected objects from the user, a
       temporary <a target="_blank" href="https://en.wikipedia.org/wiki/XML">XML-file</a>
       within the system temp-directory. This contains all the data in the
-      XML-format. After it, this file is given to the external converter <a target="_blank"
-
+      XML-format. After it, this file is given to the external converter <a target="_blank"
         href="https://xmlgraphics.apache.org/fop/">FOP</a> (Formatting Objects
       Processor). That is a <a target="_blank" href="https://java.com/">Java</a>
       application and a part of the Apache Software Foundation, that can
       generate various output formats based on XSL-FO-Stylesheets. The package
       is Open Source and Licensed under the&nbsp;<a target="_blank" href="https://xmlgraphics.apache.org/fop/license.html">Apache
         License, Version 2.0</a>. The FOP converter is located in the subfolder
-      <span style="color: red;">.\fop</span>, referring to the application directory
-      of the TMOrganizer. For running it, Java have to be installed.</p>
+      <span style="color: red;">.\fop</span>, referring to the application
+      directory of the TMOrganizer. For running it, Java have to be installed.</p>
     <p>With the FOP converter all given XML-data now will be
       formed&nbsp;according to the <a target="_blank" href="https://en.wikipedia.org/wiki/XSL_Formatting_Objects">XSL-FO-Stylesheets</a>
       into a <a target="_blank" href="https://en.wikipedia.org/wiki/Portable_Document_Format">PDF-document</a>.
@@ -73,7 +72,7 @@
       templates at updating the TMOrganizer. </p>
     <p>If you need or want to integrate an additional Default template, please
       let me, the author, know. Perhaps I will add it if your proposal makes
-      sense and would work out well within TMOrganizer. </p>
+      sense and would work out well within TMOrganizer.</p>
     <h4>Available Default templates</h4>
     <table>
       <thead>
@@ -85,28 +84,29 @@
       <tbody>
         <tr>
           <td><span style="color: #006600;">UNI Tree A4</span></td>
-          <td>Prints a tree-like summary (with scheme) to the selected nodes; it
-            prints always the whole meetings. This template can be used
-            universal for all types of meetings.</td>
+          <td>Prints a tree-like summary (with scheme) to the selected nodes.
+            This template can be used universal for all types of meetings.</td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">UNI List A4</span></td>
+          <td>Same as above, but without indents - just a continuous list.</td>
         </tr>
         <tr>
           <td><span style="color: #006600;">LMM Assignment sheet A6</span></td>
-          <td>Prints the LMM-Assignment sheets; it prints only the selected
-            nodes</td>
+          <td>Prints the LMM-Assignment sheets.</td>
         </tr>
         <tr>
           <td><span style="color: #006600;"><span style="color: #006600;">LMM</span>
               Agenda A4</span> </td>
-          <td>Prints an agenda to the selected nodes (with scheme); it prints
-            always the whole LMM-Meetings. The chairman is set automatically for
-            the first prayer, if no name is assigned there.</td>
+          <td>Prints an agenda to the selected nodes (with scheme). The chairman
+            is set automatically for the first prayer, if no name is assigned
+            there.</td>
         </tr>
         <tr>
           <td><span style="color: #006600;"><span style="color: #006600;">LMM</span>
               Program A4</span></td>
-          <td>Prints a program to the selected nodes; it prints always the whole
-            LMM-Meetings. The chairman is set automatically for the first
-            prayer, if no name is assigned there.</td>
+          <td>Prints a program to the selected nodes. The chairman is set
+            automatically for the first prayer, if no name is assigned there.</td>
         </tr>
       </tbody>
     </table>
@@ -124,21 +124,16 @@
             &nbsp;&nbsp;&nbsp; &lt;!-- ... --&gt;</span><br>
           &nbsp; &lt;/project&gt;<br>
           &nbsp; &lt;students&gt;<br>
-          &nbsp;&nbsp;&nbsp; <span style="color: rgb(191, 143, 47);">&lt;!-- </span></code></span><span
-
+          &nbsp;&nbsp;&nbsp; <span style="color: rgb(191, 143, 47);">&lt;!-- </span></code></span><span
         style="color: rgb(0, 102, 0);"><code><span style="color: rgb(191, 143, 47);">Student-specific
-            output</span></code></span><span style="color: rgb(0, 102, 0);"><code><span
-
+            output</span></code></span><span style="color: rgb(0, 102, 0);"><code><span
             style="color: rgb(191, 143, 47);"> --&gt;<br>
             &nbsp;&nbsp;&nbsp; &lt;!-- ... --&gt;</span><br>
           &nbsp;&nbsp;&nbsp; &lt;student&gt;<br>
           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span style="color: rgb(191, 143, 47);">&lt;!--
-            </span></code></span><span style="color: rgb(0, 102, 0);"><code><span
-
-            style="color: rgb(191, 143, 47);"><span style="color: rgb(0, 102, 0);"><code><span
-
-                  style="color: rgb(191, 143, 47);"><span style="color: rgb(0, 102, 0);"><code><span
-
+            </span></code></span><span style="color: rgb(0, 102, 0);"><code><span
+            style="color: rgb(191, 143, 47);"><span style="color: rgb(0, 102, 0);"><code><span
+                  style="color: rgb(191, 143, 47);"><span style="color: rgb(0, 102, 0);"><code><span
                         style="color: rgb(191, 143, 47);">Single students</span></code></span></span></code></span>
             --&gt;<br>
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;!-- ... --&gt;</span><br>
@@ -146,21 +141,16 @@
           &nbsp; &lt;/students&gt;<br>
           &nbsp; &lt;meetings&gt;<br>
           &nbsp;&nbsp;&nbsp; <span style="color: rgb(191, 143, 47);">&lt;!--
-            Meeting</span></code></span><span style="color: rgb(0, 102, 0);"><code><span
-
-            style="color: rgb(191, 143, 47);"><span style="color: rgb(0, 102, 0);"><code><span
-
+            Meeting</span></code></span><span style="color: rgb(0, 102, 0);"><code><span
+            style="color: rgb(191, 143, 47);"><span style="color: rgb(0, 102, 0);"><code><span
                   style="color: rgb(191, 143, 47);">-specific output</span></code></span>
             --&gt;<br>
             &nbsp;&nbsp;&nbsp; &lt;!-- ... --&gt;</span><br>
           &nbsp;&nbsp;&nbsp; &lt;node selected="1" typ="MNode"&gt;<br>
           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span style="color: rgb(191, 143, 47);">&lt;!--
-            Assignment-And-Folder</span></code></span><span style="color: rgb(0, 102, 0);"><code><span
-
-            style="color: rgb(191, 143, 47);"><span style="color: rgb(0, 102, 0);"><code><span
-
-                  style="color: rgb(191, 143, 47);"><span style="color: rgb(0, 102, 0);"><code><span
-
+            Assignment-And-Folder</span></code></span><span style="color: rgb(0, 102, 0);"><code><span
+            style="color: rgb(191, 143, 47);"><span style="color: rgb(0, 102, 0);"><code><span
+                  style="color: rgb(191, 143, 47);"><span style="color: rgb(0, 102, 0);"><code><span
                         style="color: rgb(191, 143, 47);">-specific output</span></code></span></span></code></span>
             --&gt;<br>
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;!-- Attribute 'typ': MNode
@@ -177,8 +167,7 @@
     <h2><a id="variables" name="variables"></a>Variables<br>
     </h2>
     <p>In the following you will find all variables listed, that are available
-      in the TMOrganizer. You have to use the variables in the <a target="_blank"
-
+      in the TMOrganizer. You have to use the variables in the <a target="_blank"
         href="https://en.wikipedia.org/wiki/XSL_Formatting_Objects">XSL-FO-Stylesheets</a>
       according to the conditions of the XML-structure above. The variables are
       also applicable within the definition of the <a href="mailing.html">E-Mail

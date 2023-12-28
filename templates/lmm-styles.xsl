@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- *********************************************************************** -->
 <!-- XSL template for TMOrganizer -->
-<!-- Usage: Styling for Live and Ministry Meeting printouts -->
+<!-- Usage: Styling for Live and Ministry Meeting printout -->
 <!-- Author: Hanöfner Harald -->
 <!-- *********************************************************************** -->
 

@@ -4,7 +4,7 @@
 Name:        printing.py
 Author:      Hanöfner Harald
 Created:     04.11.2015
-Modified:    08.12.2016
+Modified:    03.12.2017
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License
 Version:     1.0.0
@@ -320,7 +320,7 @@ class PrintTemplate(PrintBase):
         # data = a [unsorted] list of Node objects
         super().__init__(parent, title, data)
 
-    def _get_xmltext(self, template_head, atypes=set()):
+    def _get_xmltext(self, template_head, selprio=0, atypes=set()):
         # separate between whole topnodes and selected nodes
         topnodes = set()  # meeting nodes
         selnodes = set()  # selected nodes
@@ -372,10 +372,10 @@ class PrintTemplate(PrintBase):
             attr = node.get_unique_attr()
 
             # check if selected and in assignment types
-            selected = str(int(node in selnodes and
-                (not atypes or node.typ in atypes)))
+            selected = int((selprio == 0 or node in selnodes) and
+                (not atypes or node.typ in atypes))
 
-            xml.add(r"node", attr={"selected":selected, "typ":objtyp})
+            xml.add(r"node", attr={"selected":str(selected), "typ":objtyp})
             for key, value in attr:
                 if isinstance(value, list):
                     # create subelements if a list of tuples is given
@@ -407,6 +407,7 @@ class PrintTemplate(PrintBase):
     def print_it(self, template="", whole_weeks=False, xml_output=False):
         usertempdir = tmoglob.get_abs_dir(tmoglob.opt["print/userTempDir"],
             cwd=tmoglob.configdir_user)
+        selprio = 0
         atypes = set()
 
         # check existing of printing template
@@ -449,6 +450,7 @@ class PrintTemplate(PrintBase):
             self.ign_fgbgcolors = dlg.IsIgnoreFgBgColors()  # update mode
 
             template = dlg.GetTemplatePath()
+            selprio = dlg.GetSelectionPrio()
             atypes = set(dlg.GetATypes())
             dlg.Destroy()
 
@@ -467,7 +469,7 @@ class PrintTemplate(PrintBase):
         # print template
         try:
             # form xml text according to the given print data
-            xmltext = self._get_xmltext(XMLHEAD, atypes)
+            xmltext = self._get_xmltext(XMLHEAD, selprio, atypes)
             # do print
             self._print_xsl2pdf(templatepath, templatename, xmltext)
         except Exception as err:
@@ -593,7 +595,7 @@ _columns = (
     # label, width, alignment, getter, [sorter]
     baselist.Column(_("Templates"), 200, 0,
         lambda a:a[1]),
-    baselist.Column(_("Output path"), 50, 0,
+    baselist.Column(_("Output path"), 100, 0,
         lambda a:tmoglob.opt["print/outputPaths"].get(a[0].lower(), "")),
     )
 
@@ -619,7 +621,6 @@ class TemplateListCtrl(baselist.BaseList):
             return self.GetItemAttr(item_id, tmoglob.color_default)
 
 
-last_template_choice = [0]
 class ChoiceTemplateDialog(wx.Dialog):
     def __init__(self, parent, title, templates):
         super().__init__(parent, -1, title, (-1, -1), (400, 380),
@@ -631,21 +632,28 @@ class ChoiceTemplateDialog(wx.Dialog):
 
         # create widgets
         self.printlist = TemplateListCtrl(self)
-        self.Bind(wx.EVT_LIST_ITEM_ACTIVATED, self.OnOk, self.printlist)
+        self.Bind(wx.EVT_LIST_ITEM_ACTIVATED, self.OnSetOutputPath,
+            self.printlist)
         self.printlist.Bind(wx.EVT_LIST_ITEM_RIGHT_CLICK, self.PopupPrintlist)
 
         # typ row
-        self.st2 = wx.StaticText(self, -1, _("Type:"))
-        self.cb1 = BitmapComboBox(self, -1, "", size=(250, -1),
+        self.st2 = wx.StaticText(self, -1, _("Filter:"))
+        self.cb1 = BitmapComboBox(self, -1, "", size=(150, -1),
             style=wx.CB_READONLY)
-        self.BuildATypeList(last_template_choice[0])
-        self.cb1.Bind(wx.EVT_COMBOBOX, self.OnComboBox1)
+        self.cb1.Append(_("Meetings"), tmoimg.bmp(r"tree-sel"))
+        self.cb1.Append(_("Single nodes"), tmoimg.bmp(r"list-sel"))
+        self.cb1.SetSelection(tmoglob.opt["print/lastSelPrio"])
+        self.cb1.SetToolTip(_("Selection priority"))
+
+        self.cb2 = BitmapComboBox(self, -1, _("All"), size=(150, -1),
+            style=wx.CB_READONLY)
+        self.BuildATypeList(tmoglob.opt["print/lastSelAtypes"])
+        self.cb2.SetToolTip(_("Assignment type priority"))
+        self.cb2.Bind(wx.EVT_COMBOBOX, self.OnComboBox1)
 
         bmp = tmoimg.bmp(r"sel-categories")
         self.but1 = wx.Button(self, -1, style=wx.BU_EXACTFIT)
-        self.but1.SetToolTip(
-            _("Narrow down the printing assignment types (the result is also "
-            "dependent to the choosen template)"))
+        self.but1.SetToolTip(_("Narrow down the printed assignment types"))
         self.but1.SetBitmap(bmp)
         self.Bind(wx.EVT_BUTTON, self.OnSelectATypes, self.but1)
 
@@ -676,7 +684,8 @@ class ChoiceTemplateDialog(wx.Dialog):
         # sizer
         self.Box30 = wx.BoxSizer(wx.HORIZONTAL)
         self.Box30.Add(self.st2, 0, wx.ALIGN_CENTER_VERTICAL|wx.TOP|wx.RIGHT, 5)
-        self.Box30.Add(self.cb1, 1, wx.EXPAND|wx.TOP|wx.RIGHT, 2)
+        self.Box30.Add(self.cb1, 0, wx.EXPAND|wx.TOP|wx.RIGHT, 2)
+        self.Box30.Add(self.cb2, 1, wx.EXPAND|wx.TOP|wx.RIGHT, 2)
         self.Box30.Add(self.but1, 0, wx.ALIGN_CENTER_VERTICAL|wx.TOP, 2)
 
         self.Box50 = wx.BoxSizer(wx.VERTICAL)
@@ -729,10 +738,15 @@ class ChoiceTemplateDialog(wx.Dialog):
         event.Skip()
 
     def OnComboBox1(self, event):
-        if 2 < self.cb1.GetCount() == self.cb1.GetSelection()+1:
-            tmoglob.opt["print/lastAtypes"].clear()
-            last_template_choice[0] = 0
+        if 2 < self.cb2.GetCount() == self.cb2.GetSelection()+1:
+            msgdlg = wx.MessageDialog(self, _("Clear history?"),
+              _("Clear?"), wx.YES_NO|wx.YES_DEFAULT|wx.ICON_INFORMATION)
+            if msgdlg.ShowModal() != wx.ID_YES:
+                self.cb2.SetSelection(tmoglob.opt["print/lastSelAtypes"])
+                return
+            tmoglob.opt["print/lastAtypes"].clear()  # clear current atypes!
             self.BuildATypeList()
+        tmoglob.opt["print/lastSelAtypes"] = self.cb2.GetSelection()
         event.Skip()
 
     def OnSetOutputPath(self, event):
@@ -814,14 +828,14 @@ class ChoiceTemplateDialog(wx.Dialog):
                 for t in atypes))
 
         # update combobox items
-        self.cb1.Freeze()
-        self.cb1.Clear()
+        self.cb2.Freeze()
+        self.cb2.Clear()
         for item in items:
-            self.cb1.Append(item, tmoimg.bmp(r"atype"))
+            self.cb2.Append(item, tmoimg.bmp(r"atype"))
         if clean_atypes:
-            self.cb1.Append(_("[Clear this history]"), tmoimg.bmp(r"clear"))
-        self.cb1.Select(sel)
-        self.cb1.Thaw()
+            self.cb2.Append(_("Clear this history!"), tmoimg.bmp(r"clear"))
+        self.cb2.Select(sel)
+        self.cb2.Thaw()
         self.printlist.SetFocus()
 
     def GetTemplatePath(self):
@@ -830,8 +844,11 @@ class ChoiceTemplateDialog(wx.Dialog):
             return self.printlist.GetDataFromIndex(item_id)[0]
         return ""
 
+    def GetSelectionPrio(self):
+        return self.cb1.GetSelection()
+
     def GetATypes(self):
-        sel = self.cb1.GetSelection()
+        sel = self.cb2.GetSelection()
         return sel and tmoglob.opt["print/lastAtypes"][sel-1] or []
 
     def IsIgnoreFgBgColors(self):
@@ -851,7 +868,9 @@ class ChoiceTemplateDialog(wx.Dialog):
 
     def OnClose(self, event, returnid=None):
         tmoglob.opt["dimensions"].save_dim(self)  # save dimension
-        last_template_choice[0] = self.cb1.GetSelection()  # save last choice
+        tmoglob.opt["print/lastSelPrio"] = self.cb1.GetSelection() # save last
+        tmoglob.opt["print/lastSelAtypes"] = self.cb2.GetSelection() # save last
+
         if self.parent:
             self.EndModal(returnid or event.GetId())
         else:

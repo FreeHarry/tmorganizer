@@ -176,7 +176,7 @@ if not os.path.exists(templdir_user):
 
 # registered languages (gui and printtemplates)
 langs = ["en", "de"]
-langs_pt = ["en", "de", "pt_PT"]
+langs_pt = ["en", "de", "pt_PT", "tr"]
 
 # language, locale and translation settings
 lang, lang_pt = get_lang()
@@ -248,6 +248,8 @@ default_opt = dict([
     ("print/showStatus", True),
     ("print/autoCloseStatus", True),
     ("print/lastAtypes", []),
+    ("print/lastSelPrio", 0),
+    ("print/lastSelAtypes", 0),
     ("print/outputPaths", {}),  # {lowercase templ_path: pdf path, ..}
 
     # allocation warnings
@@ -336,6 +338,7 @@ wildcards = (
 
 std_templates = [  # related to the path => templdir
     (r"uni-tree-a4.xsl", _("UNI Tree A4")),
+    (r"uni-list-a4.xsl", _("UNI List A4")),
     (r"lmm-assignment-a6.xsl", _("LMM Assignment sheet A6")),
     (r"lmm-agenda-a4.xsl", _("LMM Agenda A4")),
     (r"lmm-program-a4.xsl", _("LMM Program A4")),

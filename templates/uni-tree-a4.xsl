@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- *********************************************************************** -->
 <!-- XSL template for TMOrganizer -->
-<!-- Usage: Universal Meeting printouts -->
+<!-- Usage: Universal Meeting-Tree printout -->
 <!-- Author: Hanöfner Harald -->
 <!-- *********************************************************************** -->
 
@@ -14,52 +14,13 @@
     xmlns:xalan="http://xml.apache.org/xalan"
     xmlns:javastr="xalan:java/java.lang.String">
 
+  <xsl:import href="uni-styles.xsl"/>
   <xsl:output method="xml" indent="yes"/>
 
   <!-- get language from given parameter and load messages file -->
   <!-- Using example: "$messages/Name/tmsg[@lang=$lang]" -->
   <xsl:param name="lang" />
   <xsl:variable name="messages" select="document('messages.xml')/messages"/>
-
-  <!--body styles-->
-  <xsl:attribute-set name="body">
-    <xsl:attribute name="color">black</xsl:attribute>
-    <xsl:attribute name="font-style">normal</xsl:attribute>
-    <xsl:attribute name="font-variant">normal</xsl:attribute>
-    <xsl:attribute name="font-weight">normal</xsl:attribute>
-    <xsl:attribute name="font-size">11pt</xsl:attribute>
-    <xsl:attribute name="line-height">normal</xsl:attribute>
-    <xsl:attribute name="font-family">Calibri</xsl:attribute>
-  </xsl:attribute-set>
-
-  <!--header styles-->
-  <xsl:attribute-set name="h1" use-attribute-sets="body">
-    <xsl:attribute name="font-weight">bold</xsl:attribute>
-    <xsl:attribute name="font-size">18pt</xsl:attribute>
-    <xsl:attribute name="font-family">Cambria</xsl:attribute>
-  </xsl:attribute-set>
-
-  <xsl:attribute-set name="h2" use-attribute-sets="body">
-    <xsl:attribute name="font-weight">bold</xsl:attribute>
-    <xsl:attribute name="font-size">11pt</xsl:attribute>
-    <xsl:attribute name="text-transform">uppercase</xsl:attribute>
-  </xsl:attribute-set>
-
-  <!--table styles-->
-  <xsl:attribute-set name="table">
-    <xsl:attribute name="table-layout">fixed</xsl:attribute>
-    <xsl:attribute name="width">100%</xsl:attribute>
-    <xsl:attribute name="border-collapse">collapse</xsl:attribute>
-  </xsl:attribute-set>
-
-  <!--table data styles-->
-  <xsl:attribute-set name="td">
-    <xsl:attribute name="padding">1pt</xsl:attribute>
-    <xsl:attribute name="padding-left">2pt</xsl:attribute>
-    <xsl:attribute name="padding-right">2pt</xsl:attribute>
-    <xsl:attribute name="display-align">center</xsl:attribute>
-    <xsl:attribute name="border">0.0pt solid black</xsl:attribute>
-  </xsl:attribute-set>
 
   <xsl:template match="/">
     <fo:root>
@@ -171,133 +132,141 @@
     </xsl:if>
 
     <!-- time, title, names -->
-    <fo:table-row>
+    <xsl:if test="@selected='1' or @typ='MNode'">
+      <fo:table-row>
 
-      <!-- add specific cells for MNode -->
-      <xsl:if test="@typ='MNode'">
-        <fo:table-cell xsl:use-attribute-sets="td" number-columns-spanned="2" display-align="before">
-          <fo:block>
-            <fo:list-block provisional-distance-between-starts="9pt" end-indent="9pt">
-              <xsl:attribute name="start-indent">0pt</xsl:attribute>
-              <fo:list-item>
-                <fo:list-item-label>
-                  <fo:block>
-                    <fo:inline font-family="FreeMono">&#x25A0;</fo:inline>
-                  </fo:block>
-                </fo:list-item-label>
-                <fo:list-item-body start-indent="body-start()">
-                  <fo:block xsl:use-attribute-sets="h2">
-                    <fo:inline xsl:use-attribute-sets="h2">
-                      <xsl:value-of select="tmo:n_title_trimmed"/>
-                    </fo:inline>
-                    <xsl:if test="tmo:n_title!=''">
-                      <fo:inline xsl:use-attribute-sets="h2">
-                        (<xsl:value-of select="tmo:n_title"/>)
-                      </fo:inline>
-                    </xsl:if>
-                    <xsl:if test="tmo:n_length_str!=''">
-                      <fo:inline xsl:use-attribute-sets="h2">
-                        (<xsl:value-of select="tmo:n_length_str"/>)
-                      </fo:inline>
-                    </xsl:if>
-                    <xsl:if test="tmo:n_room!='1'">
-                      <fo:inline font-weight="bold" font-size="8pt" color="#575A5D">
-                        (<xsl:value-of select="$messages/Room/tmsg[@lang=$lang]"/>&#160;<xsl:value-of select="tmo:n_room"/>)
-                      </fo:inline>
-                    </xsl:if>
-                  </fo:block>
-                  <xsl:if test="tmo:n_scheme!=''">
-                    <fo:block font-size="8pt" line-height="80%" font-weight="bold" linefeed-treatment="preserve">
-                      <fo:inline>
-                        <xsl:value-of select="tmo:n_scheme"/>
-                      </fo:inline>
+        <!-- add specific cells for MNode -->
+        <xsl:if test="@typ='MNode'">
+          <fo:table-cell xsl:use-attribute-sets="td" number-columns-spanned="2" display-align="before">
+            <fo:block>
+              <fo:list-block provisional-distance-between-starts="9pt" end-indent="9pt">
+                <xsl:attribute name="start-indent">0pt</xsl:attribute>
+                <fo:list-item>
+                  <fo:list-item-label>
+                    <fo:block>
+                      <fo:inline font-family="FreeMono">&#x25A0;</fo:inline>
                     </fo:block>
+                  </fo:list-item-label>
+                  <fo:list-item-body start-indent="body-start()">
+                    <fo:block xsl:use-attribute-sets="h2">
+                      <fo:inline xsl:use-attribute-sets="h2">
+                        <xsl:value-of select="tmo:n_title_trimmed"/>
+                      </fo:inline>
+                      <xsl:if test="@selected='1' and tmo:n_length_str!=''">
+                        <fo:inline xsl:use-attribute-sets="h2">
+                          (<xsl:value-of select="tmo:n_length_str"/>)
+                        </fo:inline>
+                      </xsl:if>
+                      <xsl:if test="@selected='1' and tmo:n_room!='1'">
+                        <fo:inline font-weight="bold" font-size="8pt" color="#575A5D">
+                          (<xsl:value-of select="$messages/Room/tmsg[@lang=$lang]"/>&#160;<xsl:value-of select="tmo:n_room"/>)
+                        </fo:inline>
+                      </xsl:if>
+                    </fo:block>
+                    <xsl:if test="@selected='1' and tmo:n_scheme!=''">
+                      <fo:block font-size="8pt" color="#303030" line-height="80%" font-weight="bold" linefeed-treatment="preserve">
+                        <fo:inline>
+                          <xsl:value-of select="tmo:n_scheme"/>
+                        </fo:inline>
+                      </fo:block>
+                    </xsl:if>
+                    <xsl:if test="tmo:n_mblock!=''">
+                      <fo:block font-size="9pt" color="red" font-weight="bold" linefeed-treatment="preserve">
+                        <fo:inline>
+                          <xsl:value-of select="tmo:n_mblock"/>
+                        </fo:inline>
+                      </fo:block>
+                    </xsl:if>
+                   </fo:list-item-body>
+                </fo:list-item>
+              </fo:list-block>
+            </fo:block>
+          </fo:table-cell>
+        </xsl:if>
+
+        <!-- add specific cells for JNode and FNode -->
+        <xsl:if test="@selected='1'">
+          <xsl:if test="@typ='JNode' or @typ='FNode'">
+            <xsl:variable name="level" select="count(ancestor::tmo:node)-1"/>
+
+            <fo:table-cell xsl:use-attribute-sets="td" display-align="before">
+              <fo:block color="#575A5D" font-weight="bold" font-size="9pt" padding-top="1pt">
+                <xsl:value-of select="substring(tmo:n_time_str,1,5)"/>
+              </fo:block>
+            </fo:table-cell>
+
+            <fo:table-cell xsl:use-attribute-sets="td" display-align="before">
+              <fo:block>
+                <fo:list-block provisional-distance-between-starts="7pt" end-indent="7pt">
+                  <xsl:attribute name="start-indent"><xsl:value-of select="$level * 5"/>pt</xsl:attribute>
+                  <fo:list-item>
+                    <xsl:if test="@typ='FNode'">
+                      <xsl:attribute name="padding-top">0.5pt</xsl:attribute>
+                      <xsl:attribute name="font-weight">bold</xsl:attribute>
+                      <xsl:attribute name="font-size">10</xsl:attribute>
+                    </xsl:if>
+                    <fo:list-item-label>
+                      <fo:block>
+                        <fo:inline font-weight="normal" font-family="FreeMono">&#x2022;</fo:inline>
+                      </fo:block>
+                    </fo:list-item-label>
+                    <fo:list-item-body start-indent="body-start()">
+                      <fo:block>
+                        <fo:inline>
+                          <xsl:value-of select="tmo:n_title"/>
+                        </fo:inline>
+                        <xsl:if test="tmo:n_length_str!=''">
+                          <fo:inline font-size="9pt">
+                            (<xsl:value-of select="tmo:n_length_str"/>)
+                          </fo:inline>
+                        </xsl:if>
+                        <xsl:if test="tmo:n_room!='1'">
+                          <fo:inline font-weight="bold" font-size="8pt" color="#575A5D">
+                            (<xsl:value-of select="$messages/Room/tmsg[@lang=$lang]"/>&#160;<xsl:value-of select="tmo:n_room"/>)
+                          </fo:inline>
+                        </xsl:if>
+                      </fo:block>
+                      <xsl:if test="tmo:n_scheme!=''">
+                        <fo:block font-size="8pt" color="#303030" line-height="80%" linefeed-treatment="preserve">
+                          <fo:inline>
+                            <xsl:value-of select="tmo:n_scheme"/>
+                          </fo:inline>
+                        </fo:block>
+                      </xsl:if>
+                     </fo:list-item-body>
+                  </fo:list-item>
+                </fo:list-block>
+              </fo:block>
+            </fo:table-cell>
+          </xsl:if>
+
+          <!-- add common cell each node -->
+          <fo:table-cell xsl:use-attribute-sets="td" display-align="before">
+            <fo:block-container padding-top="1.7pt">
+              <fo:block line-height="90%">
+                <xsl:if test="@selected='1'">
+                  <!-- add study, if there is one -->
+                  <xsl:if test="tmo:n_study!='0'">
+                    <fo:inline color="#7E0024" font-size="7pt" font-weight="bold" padding="0.7pt" padding-bottom="0pt" border="1pt solid #7E0024" vertical-align="middle">
+                      <xsl:value-of select="$messages/StudyShort/tmsg[@lang=$lang]"/><xsl:value-of select="tmo:n_study"/></fo:inline>
+                      <fo:inline>&#160;</fo:inline>
                   </xsl:if>
-                 </fo:list-item-body>
-              </fo:list-item>
-            </fo:list-block>
-          </fo:block>
-        </fo:table-cell>
-      </xsl:if>
-
-      <!-- add specific cells for JNode and FNode -->
-      <xsl:if test="@typ='JNode' or @typ='FNode'">
-        <xsl:variable name="level" select="count(ancestor::tmo:node)-1"/>
-
-        <fo:table-cell xsl:use-attribute-sets="td" display-align="before">
-          <fo:block color="#575A5D" font-weight="bold" font-size="9pt" padding-top="1pt">
-            <xsl:value-of select="substring(tmo:n_time_str,1,5)"/>
-          </fo:block>
-        </fo:table-cell>
-
-        <fo:table-cell xsl:use-attribute-sets="td" display-align="before">
-          <fo:block>
-            <fo:list-block provisional-distance-between-starts="7pt" end-indent="7pt">
-              <xsl:attribute name="start-indent"><xsl:value-of select="$level * 5"/>pt</xsl:attribute>
-              <fo:list-item>
-                <xsl:if test="@typ='FNode'">
-                  <xsl:attribute name="padding-top">0.5pt</xsl:attribute>
-                  <xsl:attribute name="font-weight">bold</xsl:attribute>
-                  <xsl:attribute name="font-size">10</xsl:attribute>
+                  <!-- detect name -->
+                  <fo:inline>
+                    <xsl:value-of select="tmo:n_name_trimmed"/>
+                  </fo:inline>
+                  <xsl:if test="tmo:n_assistants_trimmed!=''">
+                    <fo:inline>&#47;<xsl:value-of select="tmo:n_assistants_trimmed"/>
+                    </fo:inline>
+                  </xsl:if>
                 </xsl:if>
-                <fo:list-item-label>
-                  <fo:block>
-                    <fo:inline font-weight="normal" font-family="FreeMono">&#x2022;</fo:inline>
-                  </fo:block>
-                </fo:list-item-label>
-                <fo:list-item-body start-indent="body-start()">
-                  <fo:block>
-                    <fo:inline>
-                      <xsl:value-of select="tmo:n_title"/>
-                    </fo:inline>
-                    <xsl:if test="tmo:n_length_str!=''">
-                      <fo:inline font-size="9pt">
-                        (<xsl:value-of select="tmo:n_length_str"/>)
-                      </fo:inline>
-                    </xsl:if>
-                    <xsl:if test="tmo:n_room!='1'">
-                      <fo:inline font-weight="bold" font-size="8pt" color="#575A5D">
-                        (<xsl:value-of select="$messages/Room/tmsg[@lang=$lang]"/>&#160;<xsl:value-of select="tmo:n_room"/>)
-                      </fo:inline>
-                    </xsl:if>
-                  </fo:block>
-                  <xsl:if test="tmo:n_scheme!=''">
-                    <fo:block font-size="8pt" line-height="80%" linefeed-treatment="preserve">
-                      <fo:inline>
-                        <xsl:value-of select="tmo:n_scheme"/>
-                      </fo:inline>
-                    </fo:block>
-                  </xsl:if>
-                 </fo:list-item-body>
-              </fo:list-item>
-            </fo:list-block>
-          </fo:block>
-        </fo:table-cell>
-      </xsl:if>
+              </fo:block>
+            </fo:block-container>
+          </fo:table-cell>
 
-      <!-- add common cell each node -->
-      <fo:table-cell xsl:use-attribute-sets="td" display-align="before">
-        <fo:block-container padding-top="1.7pt">
-          <fo:block line-height="90%">
-            <!-- add study, if there is one -->
-            <xsl:if test="tmo:n_study!='0'">
-              <fo:inline color="#7E0024" font-size="7pt" font-weight="bold" padding="0.7pt" padding-bottom="0pt" border="1pt solid #7E0024" vertical-align="middle">
-                <xsl:value-of select="$messages/StudyShort/tmsg[@lang=$lang]"/><xsl:value-of select="tmo:n_study"/></fo:inline>
-                <fo:inline>&#160;</fo:inline>
-            </xsl:if>
-            <!-- detect name -->
-            <fo:inline>
-              <xsl:value-of select="tmo:n_name_trimmed"/>
-            </fo:inline>
-            <xsl:if test="tmo:n_assistants_trimmed!=''">
-              <fo:inline>&#47;<xsl:value-of select="tmo:n_assistants_trimmed"/>
-              </fo:inline>
-            </xsl:if>
-          </fo:block>
-        </fo:block-container>
-      </fo:table-cell>
-
-    </fo:table-row>
+        </xsl:if>
+      </fo:table-row>
+    </xsl:if>
 
     <!-- an empty row as empty space distance -->
     <xsl:if test="@typ='MNode'">

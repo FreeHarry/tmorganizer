@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- *********************************************************************** -->
 <!-- XSL template for TMOrganizer -->
-<!-- Usage: Live and Ministry Meeting printouts -->
+<!-- Usage: Live and Ministry Meeting printout -->
 <!-- Author: Hanöfner Harald -->
 <!-- *********************************************************************** -->
 
@@ -111,7 +111,7 @@
         <fo:flow flow-name="xsl-region-body">
 
           <!-- check nodes and raise an error message if there are none -->
-          <xsl:variable name="mnodes" select="/tmo:tmodata/tmo:meetings/tmo:node[tmo:n_mtyp='1' and tmo:n_mblock='']"/>
+          <xsl:variable name="mnodes" select="/tmo:tmodata/tmo:meetings/tmo:node[tmo:n_mtyp='1']"/>
           <xsl:if test="count($mnodes)=0">
             <fo:block xsl:use-attribute-sets="h1" color="red" text-align="center">
               <xsl:value-of select="$messages/NoValidData/tmsg[@lang=$lang]"/>
@@ -139,38 +139,42 @@
                       </fo:block>
                     </fo:table-cell>
 
-                    <fo:table-cell xsl:use-attribute-sets="td">
-                      <fo:block font-weight="bold" font-size="8pt" color="#575A5D" text-align="right">
-                        <xsl:value-of select="$messages/Chairman/tmsg[@lang=$lang]"/>:
-                      </fo:block>
-                    </fo:table-cell>
+                    <xsl:if test="@selected='1'">
+                      <fo:table-cell xsl:use-attribute-sets="td">
+                        <fo:block font-weight="bold" font-size="8pt" color="#575A5D" text-align="right">
+                          <xsl:value-of select="$messages/Chairman/tmsg[@lang=$lang]"/>:
+                        </fo:block>
+                      </fo:table-cell>
 
-                    <fo:table-cell xsl:use-attribute-sets="td">
-                      <fo:block>
-                        <xsl:value-of select="tmo:n_name_trimmed"/>
-                      </fo:block>
-                    </fo:table-cell>
+                      <fo:table-cell xsl:use-attribute-sets="td">
+                        <fo:block>
+                          <xsl:value-of select="tmo:n_name_trimmed"/>
+                        </fo:block>
+                      </fo:table-cell>
+                    </xsl:if>
 
                   </fo:table-row>
                   <fo:table-row>
 
-                    <fo:table-cell xsl:use-attribute-sets="td">
+                    <fo:table-cell xsl:use-attribute-sets="td" font-weight="bold" color="red" linefeed-treatment="preserve">
                       <fo:block>
-                        &#160;
+                        <xsl:value-of select="tmo:n_mblock"/>
                       </fo:block>
                     </fo:table-cell>
 
-                    <fo:table-cell xsl:use-attribute-sets="td">
-                      <fo:block font-weight="bold" font-size="8pt" color="#575A5D" text-align="right">
-                        <xsl:value-of select="$messages/Counselor2/tmsg[@lang=$lang]"/>:
-                      </fo:block>
-                    </fo:table-cell>
+                    <xsl:if test="@selected='1'">
+                      <fo:table-cell xsl:use-attribute-sets="td">
+                        <fo:block font-weight="bold" font-size="8pt" color="#575A5D" text-align="right">
+                          <xsl:value-of select="$messages/Counselor2/tmsg[@lang=$lang]"/>:
+                        </fo:block>
+                      </fo:table-cell>
 
-                    <fo:table-cell xsl:use-attribute-sets="td">
-                      <fo:block>
-                        <xsl:value-of select="tmo:n_assistants_trimmed"/>
-                      </fo:block>
-                    </fo:table-cell>
+                      <fo:table-cell xsl:use-attribute-sets="td">
+                        <fo:block>
+                          <xsl:value-of select="tmo:n_assistants_trimmed"/>
+                        </fo:block>
+                      </fo:table-cell>
+                    </xsl:if>
 
                   </fo:table-row>
                 </fo:table-body>
@@ -349,127 +353,139 @@
     </xsl:if>
 
     <!-- time, title, names in room2, names in room1 -->
-    <fo:table-row>
+    <xsl:if test="@selected='1'">
+      <fo:table-row>
 
-      <fo:table-cell xsl:use-attribute-sets="td" display-align="before">
-        <fo:block color="#575A5D" font-weight="bold" font-size="9pt" padding-top="1pt">
-          <xsl:value-of select="substring(tmo:n_time_str,1,5)"/>
-        </fo:block>
-      </fo:table-cell>
+        <fo:table-cell xsl:use-attribute-sets="td" display-align="before">
+          <fo:block color="#575A5D" font-weight="bold" font-size="9pt" padding-top="1pt">
+            <xsl:value-of select="substring(tmo:n_time_str,1,5)"/>
+          </fo:block>
+        </fo:table-cell>
 
-      <fo:table-cell xsl:use-attribute-sets="td" display-align="before">
-        <fo:block>
-          <fo:list-block provisional-distance-between-starts="7pt" end-indent="7pt">
-            <fo:list-item>
-              <fo:list-item-label>
-                <fo:block>
-                  <fo:inline font-family="FreeMono">&#x2022;</fo:inline>
+        <fo:table-cell xsl:use-attribute-sets="td" display-align="before">
+          <fo:block>
+            <fo:list-block provisional-distance-between-starts="7pt" end-indent="7pt">
+              <fo:list-item>
+                <fo:list-item-label>
+                  <fo:block>
+                    <fo:inline font-family="FreeMono">&#x2022;</fo:inline>
+                  </fo:block>
+                </fo:list-item-label>
+                <fo:list-item-body start-indent="body-start()">
+                  <fo:block>
+                    <fo:inline>
+                      <xsl:value-of select="tmo:n_title"/>
+                    </fo:inline>
+                    <xsl:if test="tmo:n_length_str!=''">
+                      <fo:inline font-size="9pt">
+                        (<xsl:value-of select="tmo:n_length_str"/>)
+                      </fo:inline>
+                    </xsl:if>
+                  </fo:block>
+                  <xsl:if test="tmo:n_scheme!=''">
+                    <fo:block color="#303030" font-size="9.5pt" line-height="80%" linefeed-treatment="preserve">
+                      <fo:inline>
+                        <xsl:value-of select="tmo:n_scheme"/>
+                      </fo:inline>
+                    </fo:block>
+                  </xsl:if>
+                 </fo:list-item-body>
+              </fo:list-item>
+            </fo:list-block>
+          </fo:block>
+        </fo:table-cell>
+
+        <fo:table-cell xsl:use-attribute-sets="td" display-align="before">
+          <fo:block-container padding-top="1.7pt">
+            <xsl:choose>
+              <xsl:when test="tmo:n_index='0' or (tmo:n_index!='1' and ../@typ='MNode' and position()=last())">
+                <fo:block font-weight="bold" font-size="8pt" color="#575A5D" text-align="right">
+                  <xsl:value-of select="$messages/Prayer/tmsg[@lang=$lang]"/>:
                 </fo:block>
-              </fo:list-item-label>
-              <fo:list-item-body start-indent="body-start()">
-                <fo:block>
-                  <fo:inline>
-                    <xsl:value-of select="tmo:n_title"/>
-                  </fo:inline>
-                  <xsl:if test="tmo:n_length_str!=''">
-                    <fo:inline font-size="9pt">
-                      (<xsl:value-of select="tmo:n_length_str"/>)
+              </xsl:when>
+              <xsl:when test="../tmo:n_index='4' and position()=last() and count(../../tmo:node[*])=7">
+                <fo:block font-weight="bold" font-size="8pt" color="#575A5D" text-align="right">
+                  <xsl:value-of select="$messages/Conductor/tmsg[@lang=$lang]"/>&#47;<xsl:value-of select="$messages/Reader/tmsg[@lang=$lang]"/>:
+                </fo:block>
+              </xsl:when>
+              <xsl:otherwise>
+                <fo:block line-height="90%">
+                  <!-- add SHORT study string if study description mode is 0 -->
+                  <xsl:if test="$study_description_mode='0' and tmo:node[1]/tmo:n_study!='0'">
+                    <fo:inline color="#7E0024" font-size="7pt" font-weight="bold" padding="0.7pt" padding-bottom="0pt" border="1pt solid #7E0024" vertical-align="middle">
+                      <xsl:value-of select="$messages/StudyShort/tmsg[@lang=$lang]"/><xsl:value-of select="tmo:node[1]/tmo:n_study"/></fo:inline>
+                      <fo:inline>&#160;</fo:inline>
+                  </xsl:if>
+                  <!-- add LONG study string if study description mode is 1 -->
+                  <xsl:if test="$study_description_mode='1' and tmo:node[1]/tmo:n_study!='0'">
+                    <fo:block-container overflow="hidden" padding="0.7pt" margin-bottom="0.7pt" border="0.7pt solid #7E0024">
+                      <fo:block line-height="90%" color="#7E0024" font-size="7pt" font-weight="bold" >
+                        <xsl:variable name="studynumber" select="number(tmo:node[1]/tmo:n_study)"/>
+                        <xsl:value-of select="$messages/StudyShort/tmsg[@lang=$lang]"/><xsl:value-of select="$studynumber"/>&#160;<xsl:value-of select="$studies/study[$studynumber]"/>
+                      </fo:block>
+                    </fo:block-container>
+                  </xsl:if>
+                  <!-- detect name -->
+                  <xsl:value-of select="tmo:node[1]/tmo:n_name_trimmed"/>
+                  <xsl:if test="tmo:node[1]/tmo:n_assistants_trimmed!=''">
+                    <fo:inline>&#47;<xsl:value-of select="tmo:node[1]/tmo:n_assistants_trimmed"/>
                     </fo:inline>
                   </xsl:if>
                 </fo:block>
-                <xsl:if test="tmo:n_scheme!=''">
-                  <fo:block font-weight="bold" color="#646464" font-size="9.5pt" line-height="80%" linefeed-treatment="preserve">
-                    <fo:inline>
-                      <xsl:value-of select="tmo:n_scheme"/>
-                    </fo:inline>
+              </xsl:otherwise>
+            </xsl:choose>
+          </fo:block-container>
+        </fo:table-cell>
+
+        <fo:table-cell xsl:use-attribute-sets="td" display-align="before">
+          <fo:block-container padding-top="1.7pt">
+            <fo:block line-height="90%">
+              <!-- add SHORT study string if study description mode is 0 -->
+              <xsl:if test="$study_description_mode='0' and tmo:n_study!='0'">
+                <fo:inline color="#7E0024" font-size="7pt" font-weight="bold" padding="0.7pt" padding-bottom="0pt" border="1pt solid #7E0024" vertical-align="middle">
+                  <xsl:value-of select="$messages/StudyShort/tmsg[@lang=$lang]"/><xsl:value-of select="tmo:n_study"/></fo:inline>
+                  <fo:inline>&#160;</fo:inline>
+              </xsl:if>
+              <!-- add LONG study string if study description mode is 1 -->
+              <xsl:if test="$study_description_mode='1' and tmo:n_study!='0'">
+                <fo:block-container overflow="hidden" padding="0.7pt" margin-bottom="0.7pt" border="0.7pt solid #7E0024">
+                  <fo:block line-height="90%" color="#7E0024" font-size="7pt" font-weight="bold">
+                    <xsl:variable name="studynumber" select="number(tmo:n_study)"/>
+                    <xsl:value-of select="$messages/StudyShort/tmsg[@lang=$lang]"/><xsl:value-of select="$studynumber"/>&#160;<xsl:value-of select="$studies/study[$studynumber]"/>
                   </fo:block>
-                </xsl:if>
-               </fo:list-item-body>
-            </fo:list-item>
-          </fo:list-block>
-        </fo:block>
-      </fo:table-cell>
+                </fo:block-container>
+              </xsl:if>
+              <!-- detect name; if empty fill it with the name of the chairman -->
+              <xsl:if test="tmo:n_name_trimmed!=''">
+                <fo:inline>
+                  <xsl:value-of select="tmo:n_name_trimmed"/>
+                </fo:inline>
+              </xsl:if>
+              <xsl:if test="($fill_with_chairman_mode='1' and tmo:n_index='0' or $fill_with_chairman_mode='2') and tmo:n_name_trimmed=''">
+                <fo:inline>
+                  <xsl:value-of select="ancestor::tmo:node[@typ='MNode']/tmo:n_name_trimmed"/>
+                </fo:inline>
+              </xsl:if>
+              <xsl:if test="tmo:n_assistants_trimmed!=''">
+                <fo:inline>&#47;<xsl:value-of select="tmo:n_assistants_trimmed"/>
+                </fo:inline>
+              </xsl:if>
+            </fo:block>
+          </fo:block-container>
+        </fo:table-cell>
 
-      <fo:table-cell xsl:use-attribute-sets="td" display-align="before">
-        <fo:block-container padding-top="1.7pt">
-          <xsl:choose>
-            <xsl:when test="tmo:n_index='0' or (tmo:n_index!='1' and ../@typ='MNode' and position()=last())">
-              <fo:block font-weight="bold" font-size="8pt" color="#575A5D" text-align="right">
-                <xsl:value-of select="$messages/Prayer/tmsg[@lang=$lang]"/>:
-              </fo:block>
-            </xsl:when>
-            <xsl:when test="../tmo:n_index='4' and position()=last() and count(../../tmo:node[*])=7">
-              <fo:block font-weight="bold" font-size="8pt" color="#575A5D" text-align="right">
-                <xsl:value-of select="$messages/Conductor/tmsg[@lang=$lang]"/>&#47;<xsl:value-of select="$messages/Reader/tmsg[@lang=$lang]"/>:
-              </fo:block>
-            </xsl:when>
-            <xsl:otherwise>
-              <fo:block line-height="90%">
-                <!-- add SHORT study string if study description mode is 0 -->
-                <xsl:if test="$study_description_mode='0' and tmo:node[1]/tmo:n_study!='0'">
-                  <fo:inline color="#7E0024" font-size="7pt" font-weight="bold" padding="0.7pt" padding-bottom="0pt" border="1pt solid #7E0024" vertical-align="middle">
-                    <xsl:value-of select="$messages/StudyShort/tmsg[@lang=$lang]"/><xsl:value-of select="tmo:node[1]/tmo:n_study"/></fo:inline>
-                    <fo:inline>&#160;</fo:inline>
-                </xsl:if>
-                <!-- add LONG study string if study description mode is 1 -->
-                <xsl:if test="$study_description_mode='1' and tmo:node[1]/tmo:n_study!='0'">
-                  <fo:block-container overflow="hidden" padding="0.7pt" margin-bottom="0.7pt" border="0.7pt solid #7E0024">
-                    <fo:block line-height="90%" color="#7E0024" font-size="7pt" font-weight="bold" >
-                      <xsl:variable name="studynumber" select="number(tmo:node[1]/tmo:n_study)"/>
-                      <xsl:value-of select="$messages/StudyShort/tmsg[@lang=$lang]"/><xsl:value-of select="$studynumber"/>&#160;<xsl:value-of select="$studies/study[$studynumber]"/>
-                    </fo:block>
-                  </fo:block-container>
-                </xsl:if>
-                <!-- detect name -->
-                <xsl:value-of select="tmo:node[1]/tmo:n_name_trimmed"/>
-                <xsl:if test="tmo:node[1]/tmo:n_assistants_trimmed!=''">
-                  <fo:inline>&#47;<xsl:value-of select="tmo:node[1]/tmo:n_assistants_trimmed"/>
-                  </fo:inline>
-                </xsl:if>
-              </fo:block>
-            </xsl:otherwise>
-          </xsl:choose>
-        </fo:block-container>
-      </fo:table-cell>
+      </fo:table-row>
+    </xsl:if>
 
-      <fo:table-cell xsl:use-attribute-sets="td" display-align="before">
-        <fo:block-container padding-top="1.7pt">
-          <fo:block line-height="90%">
-            <!-- add SHORT study string if study description mode is 0 -->
-            <xsl:if test="$study_description_mode='0' and tmo:n_study!='0'">
-              <fo:inline color="#7E0024" font-size="7pt" font-weight="bold" padding="0.7pt" padding-bottom="0pt" border="1pt solid #7E0024" vertical-align="middle">
-                <xsl:value-of select="$messages/StudyShort/tmsg[@lang=$lang]"/><xsl:value-of select="tmo:n_study"/></fo:inline>
-                <fo:inline>&#160;</fo:inline>
-            </xsl:if>
-            <!-- add LONG study string if study description mode is 1 -->
-            <xsl:if test="$study_description_mode='1' and tmo:n_study!='0'">
-              <fo:block-container overflow="hidden" padding="0.7pt" margin-bottom="0.7pt" border="0.7pt solid #7E0024">
-                <fo:block line-height="90%" color="#7E0024" font-size="7pt" font-weight="bold">
-                  <xsl:variable name="studynumber" select="number(tmo:n_study)"/>
-                  <xsl:value-of select="$messages/StudyShort/tmsg[@lang=$lang]"/><xsl:value-of select="$studynumber"/>&#160;<xsl:value-of select="$studies/study[$studynumber]"/>
-                </fo:block>
-              </fo:block-container>
-            </xsl:if>
-            <!-- detect name; if empty fill it with the name of the chairman -->
-            <xsl:if test="tmo:n_name_trimmed!=''">
-              <fo:inline>
-                <xsl:value-of select="tmo:n_name_trimmed"/>
-              </fo:inline>
-            </xsl:if>
-            <xsl:if test="($fill_with_chairman_mode='1' and tmo:n_index='0' or $fill_with_chairman_mode='2') and tmo:n_name_trimmed=''">
-              <fo:inline>
-                <xsl:value-of select="ancestor::tmo:node[@typ='MNode']/tmo:n_name_trimmed"/>
-              </fo:inline>
-            </xsl:if>
-            <xsl:if test="tmo:n_assistants_trimmed!=''">
-              <fo:inline>&#47;<xsl:value-of select="tmo:n_assistants_trimmed"/>
-              </fo:inline>
-            </xsl:if>
-          </fo:block>
-        </fo:block-container>
-      </fo:table-cell>
+    <!-- an empty compensation row if the current node wasn't selected -->
+    <xsl:if test="tmo:n_index!='0'">
+      <fo:table-row>
+        <fo:table-cell xsl:use-attribute-sets="td" display-align="before" number-columns-spanned="4">
+          <fo:block></fo:block>
+        </fo:table-cell>
+      </fo:table-row>
+    </xsl:if>
 
-    </fo:table-row>
   </xsl:template>
 
   <!-- ************************** -->

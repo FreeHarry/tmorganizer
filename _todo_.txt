@@ -17,18 +17,12 @@
 ------
 |Done|
 ------
-* Bugfix: Swapping assignments over context menu now works properly
-* Bugfix: Correct daylight calculation in specific circumstances
-* Bugfix: Brackets within the title are ignored
-* Don't lock saving at checking write permissions. Better show the 
-  permission-check-message.
 
 -------------------------------
 |Potential for future releases|
 -------------------------------
 * Add user-configurable mask, that enables to set an alternative correlation 
   between the assignment-type and the node-title
-* Processing blocking comment in print templates
 * Support additional node parameters with respect to the meeting type
   + Make columns in Meeting tree and Node list configurable
   + Meeting typ selection in the Toolbar in addition to the year choice

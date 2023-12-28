@@ -4,10 +4,10 @@
 Name:        tmogui.py
 Author:      Hanöfner Harald
 Created:     04.11.2015
-Modified:    19.11.2017
+Modified:    03.12.2017
 Copyright:   (C) 2016-2017 by Hanöfner
 Licence:     GNU General Public License
-Version:     1.7.3
+Version:     1.7.4
 OS:          Windows
 ===============================================================================
 
@@ -17,8 +17,8 @@ Jehovahs Witnesses.
 
 """
 
-__version__ =  "1.7.3"
-__date__ = "19.11.2017"
+__version__ =  "1.7.4"
+__date__ = "03.12.2017"
 __author__ = "Hanöfner Harald"
 
 import wx

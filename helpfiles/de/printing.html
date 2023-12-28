@@ -16,8 +16,7 @@
       <a class="signlink" title="Table of contents" href="javascript:ToogleContent('toc')">&nbsp;Inhalt▼</a>
     </div>
     <div id="toc"> </div>
-    <p>Der TMOrganizer bietet zum Drucken das Potential von <a target="_blank"
-
+    <p>Der TMOrganizer bietet zum Drucken das Potential von <a target="_blank"
         href="http://de.wikipedia.org/wiki/Extensible_Stylesheet_Language_%E2%80%93_Formatting_Objects">XSL-FO</a>
       an (Extensible Stylesheet Language – Formatting Objects). XSL-FO ist eine
       <a target="_blank" href="http://de.wikipedia.org/wiki/Xml"> XML</a>-Anwendung,
@@ -32,8 +31,7 @@
       ausreichende Kenntnisse zu XSL-FO besitzt (oder sich diese erarbeiten
       will), Informationen zum Einsatz und zur Erstellung von XSL-FO-Stylesheets
       als Druckvorlagen.</p>
-    <p>Alle anderen Benutzer können - ohne sich hier zu vertiefen - auf die <a
-
+    <p>Alle anderen Benutzer können - ohne sich hier zu vertiefen - auf die <a
         href="#standard_templates">Standardvorlagen</a> im TMOrganizer
       zurückgreifen.</p>
     <hr>
@@ -41,20 +39,16 @@
     </h2>
     <h3><a id="workingmethod" name="workingmethod"></a>Arbeitsweise</h3>
     <p>Der TMOrganizer erstellt anhand der vom Benutzer selektierten Objekte,
-      temporär in das Temp-Verzeichnis des Betriebssystems, eine <a target="_blank"
-
+      temporär in das Temp-Verzeichnis des Betriebssystems, eine <a target="_blank"
         href="http://de.wikipedia.org/wiki/Xml">XML-Datei</a>. Diese enthält
       alle Daten der Objekte im XML-Format. Danach wird diese XML-Datei an den
       externen Konverter <a target="_blank" href="http://xmlgraphics.apache.org/fop/">FOP</a>
-      übergeben. FOP (Formatting Objects Processor) ist eine <a target="_blank"
-
+      übergeben. FOP (Formatting Objects Processor) ist eine <a target="_blank"
         href="http://java.com/">Java</a>-Anwendung der Apache Software
       Foundation, die aus den XSL-FO-Stylesheets verschiedene Ausgabeformate
-      erstellt. Das Programm ist Open Source und unterliegt der <a target="_blank"
-
+      erstellt. Das Programm ist Open Source und unterliegt der <a target="_blank"
         href="http://xmlgraphics.apache.org/fop/license.html">Apache License,
-        Version 2.0</a>. Der FOP-Konverter befindet sich im Untervereichnis <span
-
+        Version 2.0</a>. Der FOP-Konverter befindet sich im Untervereichnis <span
         style="color: red;">.\fop</span> des Anwendungsverzeichnisses des
       TMOrganizer. Für dessen Funktionstüchtigkeit muss Java auf dem Computer
       installiert sein.</p>
@@ -100,27 +94,28 @@
         <tr>
           <td><span style="color: #006600;">UNI Baum A4</span></td>
           <td>Druckt eine baumähnliche Übersicht (mit Schema) über alle
-            markierten Knoten; gedruckt werden immer die vollständigen
-            Zusammenkünfte. Diese Vorlage ist universal für alle möglichen Typen
-            von Zusammenkünften einsetzbar</td>
+            markierten Knoten. Diese Vorlage ist universal für alle möglichen
+            Typen von Zusammenkünften einsetzbar.</td>
+        </tr>
+        <tr>
+          <td><span style="color: #006600;">UNI List A4</span></td>
+          <td>Wie oben, aber ohne spezielle Einrückungen - also als fortlaufende
+            Liste.</td>
         </tr>
         <tr>
           <td><span style="color: #006600;">LDZ Aufgabenzettel A6</span></td>
-          <td>Druckt die LDZ-Aufgabenzettel; gedruckt werden nur die markierten
-            Knoten</td>
+          <td>Druckt die LDZ-Aufgabenzettel.</td>
         </tr>
         <tr>
           <td><span style="color: #006600;">LDZ Agenda A4</span> </td>
-          <td>Druckt jeweils eine Agenda für die markierten Knoten (mit Schema);
-            gedruckt werden immer die vollständigen LDZ-Zusammenkünfte. Der
-            Vorsitzende wird automatisch beim ersten Gebet eingetragen, falls
-            dort der Name fehlt.</td>
+          <td>Druckt jeweils eine Agenda für die markierten Knoten (mit Schema).
+            Der Vorsitzende wird automatisch beim ersten Gebet eingetragen,
+            falls dort der Name fehlt.</td>
         </tr>
         <tr>
           <td><span style="color: #006600;">LDZ Programm A4</span></td>
-          <td>Druckt ein Programm für die markierten Knoten; gedruckt werden
-            immer die vollständigen LDZ-Zusammenkünfte. Der Vorsitzende wird
-            automatisch beim ersten Gebet eingetragen, falls dort der Name
+          <td>Druckt ein Programm für die markierten Knoten. Der Vorsitzende
+            wird automatisch beim ersten Gebet eingetragen, falls dort der Name
             fehlt.</td>
         </tr>
       </tbody>
@@ -140,21 +135,16 @@
             &nbsp;&nbsp;&nbsp; &lt;!-- ... --&gt;</span><br>
           &nbsp; &lt;/project&gt;<br>
           &nbsp; &lt;students&gt;<br>
-          &nbsp;&nbsp;&nbsp; <span style="color: rgb(191, 143, 47);">&lt;!-- </span></code></span><span
-
-        style="color: rgb(0, 102, 0);"><code><span style="color: rgb(191, 143, 47);"><span
-
+          &nbsp;&nbsp;&nbsp; <span style="color: rgb(191, 143, 47);">&lt;!-- </span></code></span><span
+        style="color: rgb(0, 102, 0);"><code><span style="color: rgb(191, 143, 47);"><span
               style="color: rgb(0, 102, 0);"><code><span style="color: rgb(191, 143, 47);">Teilnehmer</span></code></span>-spezifische
             Ausgabe --&gt;<br>
             &nbsp;&nbsp;&nbsp; &lt;!-- ... --&gt;</span><br>
           &nbsp;&nbsp;&nbsp; &lt;student&gt;<br>
           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span style="color: rgb(191, 143, 47);">&lt;!--
-            </span></code></span><span style="color: rgb(0, 102, 0);"><code><span
-
-            style="color: rgb(191, 143, 47);"><span style="color: rgb(0, 102, 0);"><code><span
-
-                  style="color: rgb(191, 143, 47);"><span style="color: rgb(0, 102, 0);"><code><span
-
+            </span></code></span><span style="color: rgb(0, 102, 0);"><code><span
+            style="color: rgb(191, 143, 47);"><span style="color: rgb(0, 102, 0);"><code><span
+                  style="color: rgb(191, 143, 47);"><span style="color: rgb(0, 102, 0);"><code><span
                         style="color: rgb(191, 143, 47);">Einzelne Teilnehmer</span></code></span></span></code></span>
             --&gt;<br>
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;!-- ... --&gt;</span><br>
