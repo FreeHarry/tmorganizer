@@ -90,7 +90,7 @@ def get_weeks2month(year, month):
 
 
 # defining the bullet to mark the first-order <li> elements inside
-# epup-file pages
+# epub-file pages
 bullet = tmoglob.sym_bullet
 
 #=============================================================================#
@@ -189,13 +189,13 @@ class TPM_LMM_pt:
         monthstr = "|".join(self.months)
 
         # epub-page initial-regex SEARCHERS
-        self.name = "^([0-9]{1,2})( *(-|a|de) *[0-9]{1,2})? +?(de +)?(%s).*" % monthstr
+        self.name = "^([0-9]{1,2})( *(-|a|de) *[0-9]{1,2})? *?(de +)?(%s).*" % monthstr
 
         # epub-page initial-regex EXTRACTORS
         self.year = "(?P<month>%s) +de +(?P<year>[0-9]{4})$" % monthstr
 
         # treenode-data-regex EXTRACTORS
-        self.dt = "^(?P<fday>[0-9]{1,2})( *(-|a|de) *[0-9]{1,2})? +?(de +)?(?P<month>%s).*" % monthstr
+        self.dt = "^(?P<fday>[0-9]{1,2})( *(-|a|de) *[0-9]{1,2})? *?(de +)?(?P<month>%s).*" % monthstr
         self.title = "(?P<title>.+?): *\("
         self.scheme = " *\(:(?P<scheme>.+)"
         self.length = "(?P<length>\([^\)]*?[0-9]+ +min[^\)]*\))"
@@ -204,7 +204,7 @@ class TPM_LMM_pt:
         # format: [(level, typ, copies, parse regex, [greedy]), ..]
         self.tree = [
             (0, tmodata.MNode, 1,
-                "^([0-9]{1,2})( *(-|a|de) *[0-9]{1,2})? +?(de +)?(%s).*" % monthstr),
+                "^([0-9]{1,2})( *(-|a|de) *[0-9]{1,2})? *?(de +)?(%s).*" % monthstr),
             (1, tmodata.JNode, 2,
                 "^"+bullet),
             (1, tmodata.FNode, 3,
@@ -832,7 +832,7 @@ class EpubImporterError(Exception):
 class EpubImporter:
     def __init__(self, fname):
         """
-        It represents an specified Epup importer, doing following things:
+        It represents an specified Epub importer, doing following things:
             - detect a registered treemodel dependent to the epub file lang
             - search, extract and parse the relevant pages dependent to the
               treemodel conditions
@@ -1006,7 +1006,7 @@ class EpubImporter:
 
         # Define a second treemodel (is always english). It will be used for
         # year and page detecting, because of partially lacking title-/name-
-        # translations from English to the destination language in epup file.
+        # translations from English to the destination language in epub file.
         treemodel2 = None
         if lang != "en":
             treemodel2 = tp_models.get("en")()  # for second check

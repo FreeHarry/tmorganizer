@@ -20,6 +20,7 @@ import wx
 import wx.dataview
 import wx.html
 import wx.lib.scrolledpanel as scrollPanel
+import xml.etree.ElementTree
 import os
 import re
 import sys
@@ -124,11 +125,23 @@ def get_msg_scheme(name):
     with open(path, "r", encoding="utf-8") as f:
         return f.read().strip()
 
+def get_studies_from_xml():
+    """Return the studies as {num:name, ..} from messages.xml"""
+    path = os.path.join(templdir, "messages.xml")
+    etree = xml.etree.ElementTree.parse(path)
+    epath = "StudyNames/tmsg[@lang='{lang}']/study".format(lang=lang)
+    elements = etree.findall(epath)
+    if len(elements) != 53:
+        raise Exception("Wrong number of studies in messages.xml for "
+            "language <{}>".format(lang))
+    return dict((i+1, e.text) for i, e in enumerate(elements))
+
 #=============================================================================#
 
 # global fix options
 appdir = os.path.dirname(os.path.abspath(sys.argv[0]))
 configdir = os.path.join(appdir, "config")
+templdir = os.path.join(appdir, "templates\default" )
 email_logfile = os.path.join(configdir, "email-notification.log")
 max_col_width = 500
 ext_scrolling_wins = (wx.ListCtrl, wx.CheckListBox, wx.dataview.DataViewCtrl,
@@ -141,7 +154,7 @@ langs_pt = ["en", "de", "pt_PT"]
 # language, locale and translation settings
 lang, lang_pt = get_lang()
 langinfo = wx.Locale.FindLanguageInfo(lang)
-locale.setlocale(locale.LC_ALL, langinfo.GetLocaleName())
+locale.setlocale(locale.LC_ALL, langinfo.GetLocaleName())  # used for time strings
 localedir = os.path.join(appdir, "locale")
 localedomain = "TMOrganizer"
 t = gettext.translation(localedomain, localedir, [lang], fallback=True)
@@ -194,8 +207,7 @@ default_opt = dict([
     ("fold_expired_meetings", [False, 0]),
 
     # print options
-    ("print_stdtemp_dir", r".\\templates\default"),
-    ("print_usertemp_dir", r".\\templates\user"),
+    ("print_usertemp_dir", r".\templates\user"),
     ("converter_cmd", r".\config\xml2pdf.cmd"),
     ("save_pdf2path", False),
     ("show_print_status", True),
@@ -287,7 +299,7 @@ wildcards = (
     _("TMSOrganizer file") + " (*.tms)|*.tms",  # only temporary!
     )
 
-std_templates = [  # related to the path => opt["print_stdtemp_dir"]
+std_templates = [  # related to the path => templdir
     (r"uni-tree-a4.xsl", _("UNI Tree A4")),
     (r"lmm-assignment-a6.xsl", _("LMM Assignment sheet A6")),
     (r"lmm-agenda-a4.xsl", _("LMM Agenda A4")),
@@ -414,6 +426,7 @@ meeting_std_types = {
     }
 
 # standard studies
+#studies = get_studies_from_xml()
 studies = {
     1: _("Accurate reading"),
     2: _("Words clearly spoken"),

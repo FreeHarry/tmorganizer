@@ -388,7 +388,6 @@ class PrintTemplate(PrintBase):
     #=========================================================================#
 
     def print_it(self, template="", whole_weeks=False, xml_output=False):
-        stdtempdir = tmoglob.opt["print_stdtemp_dir"]
         usertempdir = tmoglob.opt["print_usertemp_dir"]
         atypes = set()
 
@@ -416,7 +415,7 @@ class PrintTemplate(PrintBase):
             # collect templates; list like [(path, name, isstd), ..]
             templates = []
             for templ, name in tmoglob.std_templates:
-                path = os.path.join(tmoglob.get_abs_dir(stdtempdir), templ)
+                path = os.path.join(tmoglob.templdir, templ)
                 templates.append((path, name, True))
             for templ in tmoglob.get_files2dir(usertempdir, 1, r".*\.(xsl)$"):
                 templates.append((templ, os.path.splitext(templ)[0], False))
@@ -507,8 +506,7 @@ class PrintCounselForm(PrintBase):
     #=========================================================================#
 
     def print_it(self, template=r"stu-counselform.xsl"):
-        stdtempdir = tmoglob.opt["print_stdtemp_dir"]
-        templatepath = os.path.join(tmoglob.get_abs_dir(stdtempdir), template)
+        templatepath = os.path.join(tmoglob.templdir, template)
         templatename = _("Counsel Form")
         try:
             # form xml text according to the given print data
@@ -560,8 +558,7 @@ class PrintStudents(PrintBase):
     #=========================================================================#
 
     def print_it(self, template=r"stu-list.xsl"):
-        stdtempdir = tmoglob.opt["print_stdtemp_dir"]
-        templatepath = os.path.join(tmoglob.get_abs_dir(stdtempdir), template)
+        templatepath = os.path.join(tmoglob.templdir, template)
         templatename = _("Students")
         try:
             # form xml text according to the given print data

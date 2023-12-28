@@ -1,39 +1,19 @@
 Todo TMOrganizer (Theocratic Meeting Organizer)
 ===============================================
 
-|Queueing todo|
+|On the stocks|
 * Detect overwritten of classes
 * check => [sys.executable, __file__] in tmogui.py
-* Add validate method in Meeting tree
 * Absent student in different color (lists and tree); if assigned
 
 
 |Done|
-* New project attribute => p_version, p_db_version
-* New node attribute => n_mweek_of_month, n_week_of_month
-* New student attribute => s_absences
-* Improvments on project info window => more information (Db-version, 
-  study-category correlations)
-* Re-build student manager view without wx.agw.aui
-* Add gender selection all/male/female to the group selection popup
-* Add a "Column selection" button to the toolbar and the managers search bar
-* Add 'Invers' option to the nodemanager and meeting tree filter
-* Add 'Quick Allocate' at meeting tree
-* Allow modifying of gender in Student-Edit-Dialog for multi-selections
-* Meeting row in Node-Edit-Dialog is hided if not meetings are edited
-* Show email adresses additional to the names in Notify-Dialog
-* Add an Absences manager (with key codes DEL, ...)
-* Add new allocation warning: "Student absences"
-* Fix updating allocation selection after updating with filter
-* Export only neccassary students at xml-output and printing
-* Print templates:
-  - Make the font size and style on the Agenda-A4 more readable
-* Control dragimage width at long groups/absences string
-* Some gui changes and improvements
+* Two small optimizations in epub parser
+* Move study names to the print templates message catalog for a better
+  separation between GUI and Print templates
 
 
-
-|Probably for future releases|
+|Potential/Todo for future releases|
 * Processing blocking comment in print templates
 * Better cloud support and change management
   + Check open file to local copy at start
@@ -56,7 +36,7 @@ Todo TMOrganizer (Theocratic Meeting Organizer)
 * Offer Tree model definition in an extern textfile
 * Filter in UserImportDialog
 * Edit meeting in meetingmanager directly
-* Assignment validating; check warnings, etc.
+* Assignment validating in Meeting tree; check warnings, etc.
 
 
 |Bug fixes|

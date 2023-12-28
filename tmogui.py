@@ -17,8 +17,8 @@ Jehovahs Witnesses.
 
 """
 
-__version__ =  "1.5.0"
-__date__ = "19.02.2017"
+__version__ =  "1.5.1"
+__date__ = "15.03.2017"
 __author__ = "Hanöfner Harald"
 
 import wx
@@ -2476,7 +2476,7 @@ class BaseApp(wx.App):
             # remove old/obsolete files
             tmoglob.remove_path(tmoglob.appdir, "license.txt")
             tmoglob.remove_path(tmoglob.configdir, "*.xsl")
-            tmoglob.remove_path(tmoglob.get_abs_dir(opt["print_stdtemp_dir"]),
+            tmoglob.remove_path(tmoglob.templdir,
                 "*Detailed*.xsl|UNI-Tree.xsl|*Larger*.xsl")
 
         # reset options for version < 1.4.0

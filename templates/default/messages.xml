@@ -246,4 +246,171 @@
   	<tmsg lang="de">$B, $D. $M $Y</tmsg>
   	<tmsg lang="pt_PT">$B, $D de $M de $Y</tmsg>
   </DateFormat>
+  <StudyNames>
+    <tmsg lang="en">
+      <study>Accurate reading</study>
+      <study>Words clearly spoken</study>
+      <study>Correct pronunciation</study>
+      <study>Fluent delivery</study>
+      <study>Appropriate pausing</study>
+      <study>Proper sense stress</study>
+      <study>Principal ideas emphasized</study>
+      <study>Suitable volume</study>
+      <study>Modulation</study>
+      <study>Enthusiasm</study>
+      <study>Warmth and feeling</study>
+      <study>Gestures and facial expressions</study>
+      <study>Visual contact</study>
+      <study>Naturalness</study>
+      <study>Good personal appearance</study>
+      <study>Poise</study>
+      <study>Use of microphone</study>
+      <study>Use of Bible in replying</study>
+      <study>Use of Bible encouraged</study>
+      <study>Scriptures effectively introduced</study>
+      <study>Scriptures read with proper emphasis</study>
+      <study>Scriptures correctly applied</study>
+      <study>Practical value made clear</study>
+      <study>Choice of words</study>
+      <study>Use of an outline</study>
+      <study>Logical development of material</study>
+      <study>Extemporaneous delivery</study>
+      <study>Conversational manner</study>
+      <study>Voice quality</study>
+      <study>Interest shown in the other person</study>
+      <study>Respect shown to others</study>
+      <study>Expressed with conviction</study>
+      <study>Tactful yet firm</study>
+      <study>Upbuilding and positive</study>
+      <study>Repetition for emphasis</study>
+      <study>Theme developed</study>
+      <study>Main points made to stand out</study>
+      <study>Interest-arousing introduction</study>
+      <study>Effective conclusion</study>
+      <study>Accuracy of statement</study>
+      <study>Understandable to others</study>
+      <study>Informative to your audience</study>
+      <study>Use of assigned material</study>
+      <study>Effective use of questions</study>
+      <study>Illustrations/examples that teach</study>
+      <study>Illustrations from familiar situations</study>
+      <study>Effective use of visual aids</study>
+      <study>Reasoning manner</study>
+      <study>Sound arguments given</study>
+      <study>Effort to reach the heart</study>
+      <study>Accurately timed, properly proportioned</study>
+      <study>Effective exhortation</study>
+      <study>Audience encouraged and strengthened</study>
+    </tmsg>
+    <tmsg lang="de">
+      <study>Korrektes Vorlesen</study>
+      <study>Wörter deutlich aussprechen</study>
+      <study>Richtige Aussprache</study>
+      <study>Flüssige Vortragsweise</study>
+      <study>Richtige Pausentechnik</study>
+      <study>Logische Betonung</study>
+      <study>Hauptgedanken hervorheben</study>
+      <study>Angemessene Lautstärke</study>
+      <study>Modulation</study>
+      <study>Begeisterung</study>
+      <study>Herzlichkeit und Gefühl</study>
+      <study>Gestik und Mimik</study>
+      <study>Blickkontakt</study>
+      <study>Natürlichkeit</study>
+      <study>Gutes Erscheinungsbild</study>
+      <study>Sicheres Auftreten</study>
+      <study>Gebrauch des Mikrofons</study>
+      <study>Anhand der Bibel antworten</study>
+      <study>Zum Gebrauch der Bibel ermuntern</study>
+      <study>Bibeltexte wirkungsvoll einführen</study>
+      <study>Bibeltexte mit richtiger Betonung vorlesen</study>
+      <study>Bibeltexte korrekt anwenden</study>
+      <study>Den praktischen Wert verdeutlichen</study>
+      <study>Wortwahl</study>
+      <study>Verwendung einer Disposition</study>
+      <study>Logische Anordnung des Stoffes</study>
+      <study>Freie Vortragsweise</study>
+      <study>Ungezwungene Redeweise</study>
+      <study>Klang der Stimme</study>
+      <study>Interesse am Gegenüber</study>
+      <study>Anderen Respekt erweisen</study>
+      <study>Überzeugung zum Ausdruck bringen</study>
+      <study>Sich taktvoll, aber entschieden äußern</study>
+      <study>Ermunternd, positiv</study>
+      <study>Nachdruck durch Wiederholung</study>
+      <study>Das Thema entwickeln</study>
+      <study>Hauptgedanken herausstellen</study>
+      <study>Interesse weckende Einleitung</study>
+      <study>Wirkungsvoller Schluss</study>
+      <study>Genauigkeit der Aussagen</study>
+      <study>Allgemein verständlich</study>
+      <study>Aufschlussreich für die Zuhörer</study>
+      <study>Verwendung des vorgegebenen Stoffes</study>
+      <study>Fragen wirkungsvoll verwenden</study>
+      <study>Lehrreiche Beispiele und Veranschaulichungen</study>
+      <study>Vertrautes zum Veranschaulichen heranziehen</study>
+      <study>Wirkungsvoller Einsatz visueller Hilfsmittel</study>
+      <study>Vernünftige Vorgehensweise</study>
+      <study>Vernünftige Argumente anführen</study>
+      <study>Sich bemühen, das Herz anzusprechen</study>
+      <study>Genaue Zeiteinhaltung, richtige Gliederung</study>
+      <study>Wirkungsvolles Ermahnen</study>
+      <study>Die Zuhörer ermuntern und stärken</study>
+    </tmsg>
+    <tmsg lang="pt_PT">
+      <study>Leitura exata</study>
+      <study>Articulação clara</study>
+      <study>Pronúncia correta</study>
+      <study>Fluência</study>
+      <study>Uso correto de pausas</study>
+      <study>Ênfase segundo o sentido</study>
+      <study>Ênfase nas ideias principais</study>
+      <study>Volume apropriado</study>
+      <study>Modulação</study>
+      <study>Entusiasmo</study>
+      <study>Cordialidade e sentimento</study>
+      <study>Gestos e expressões faciais</study>
+      <study>Contato visual</study>
+      <study>Naturalidade</study>
+      <study>Boa aparência</study>
+      <study>Equilíbrio</study>
+      <study>Uso do microfone</study>
+      <study>Uso da Bíblia ao responder a perguntas</study>
+      <study>Incentivo ao uso da Bíblia</study>
+      <study>Introdução eficaz de textos bíblicos</study>
+      <study>Leitura de textos com ênfase adequada</study>
+      <study>Aplicação correta dos textos</study>
+      <study>Esclarecer o valor prático da matéria</study>
+      <study>Escolha de palavras</study>
+      <study>Uso de esboço</study>
+      <study>Apresentação lógica da matéria</study>
+      <study>Proferimento espontâneo</study>
+      <study>Estilo conversante</study>
+      <study>Qualidade da voz</study>
+      <study>Mostrar interesse nos outros</study>
+      <study>Respeito pelos outros</study>
+      <study>Falar com convicção</study>
+      <study>Falar com tato, mas de modo firme</study>
+      <study>Ser edificante e positivo</study>
+      <study>Repetição para dar ênfase</study>
+      <study>Desenvolvimento do tema</study>
+      <study>Destacar os pontos principais</study>
+      <study>Introdução que desperta interesse</study>
+      <study>Conclusão eficaz</study>
+      <study>Exatidão das declarações</study>
+      <study>Clareza</study>
+      <study>Apresentação instrutiva</study>
+      <study>Usar a matéria designada</study>
+      <study>Uso eficaz de perguntas</study>
+      <study>Ilustrações instrutivas</study>
+      <study>Ilustrações baseadas em situações conhecidas</study>
+      <study>Uso eficaz de recursos visuais</study>
+      <study>Argumentação que estimula o raciocínio</study>
+      <study>Argumentos convincentes</study>
+      <study>Tocar o coração</study>
+      <study>Controle e boa distribuição do tempo</study>
+      <study>Exortação eficaz</study>
+      <study>Encorajar e fortalecer os ouvintes</study>
+    </tmsg>
+  </StudyNames>
 </messages>

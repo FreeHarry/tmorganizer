@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer\n"
-"POT-Creation-Date: 2017-02-19 18:27+0100\n"
+"POT-Creation-Date: 2017-03-29 09:48+0200\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Hanöfner Harald <>\n"
 "Language-Team: Hanöfner Harald <support@tmorganizer.4hy.de>\n"
@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 2.0beta3\n"
+"X-Generator: Poedit 2.0\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-Basepath: ../../../../..\n"
@@ -91,7 +91,7 @@ msgstr[1] "{num} selektierte Abwesenheiten wurden übersprungen!"
 #: apps/TMOrganizer/importdlg.py:227 apps/TMOrganizer/importdlg.py:291
 #: apps/TMOrganizer/importdlg.py:300 apps/TMOrganizer/meetingmanager.py:155
 #: apps/TMOrganizer/meetingmanager.py:682 apps/TMOrganizer/notifydlg.py:229
-#: apps/TMOrganizer/printing.py:790 apps/TMOrganizer/schedulepanel.py:275
+#: apps/TMOrganizer/printing.py:787 apps/TMOrganizer/schedulepanel.py:275
 #: apps/TMOrganizer/schedulepanel.py:332 apps/TMOrganizer/schedulepanel.py:495
 #: apps/TMOrganizer/schedulepanel.py:565 apps/TMOrganizer/schedulepanel.py:609
 #: apps/TMOrganizer/test/import_from_tms_project.py:104
@@ -132,7 +132,7 @@ msgstr[1] "{num} Abwesenheiten editieren"
 msgid "Add absences"
 msgstr "Abwesenheiten hinzufügen"
 
-#: apps/TMOrganizer/absencemanager.py:399 apps/TMOrganizer/printing.py:565
+#: apps/TMOrganizer/absencemanager.py:399 apps/TMOrganizer/printing.py:562
 #: apps/TMOrganizer/tmogui.py:187 apps/TMOrganizer/tmogui.py:1146
 #: apps/TMOrganizer/tmogui.py:1324
 msgid "Students"
@@ -150,7 +150,7 @@ msgstr "Bis:"
 #: apps/TMOrganizer/blockdlg.py:71 apps/TMOrganizer/mailformatdlg.py:137
 #: apps/TMOrganizer/meetingmanager.py:374 apps/TMOrganizer/nameeditdlg.py:138
 #: apps/TMOrganizer/nameeditdlg.py:325 apps/TMOrganizer/nodeeditdlg.py:247
-#: apps/TMOrganizer/optdlg.py:64 apps/TMOrganizer/printing.py:834
+#: apps/TMOrganizer/optdlg.py:64 apps/TMOrganizer/printing.py:831
 #: apps/TMOrganizer/propdlg.py:56 apps/TMOrganizer/renamedlg.py:50
 #: apps/TMOrganizer/studenteditdlg.py:115 apps/TMOrganizer/studyeditdlg.py:138
 #: apps/TMOrganizer/studyeditdlg.py:307
@@ -163,7 +163,7 @@ msgstr "Ok"
 #: apps/TMOrganizer/meetingmanager.py:375 apps/TMOrganizer/nameeditdlg.py:139
 #: apps/TMOrganizer/nameeditdlg.py:327 apps/TMOrganizer/nodeeditdlg.py:249
 #: apps/TMOrganizer/notifydlg.py:123 apps/TMOrganizer/optdlg.py:66
-#: apps/TMOrganizer/printing.py:650 apps/TMOrganizer/printing.py:835
+#: apps/TMOrganizer/printing.py:647 apps/TMOrganizer/printing.py:832
 #: apps/TMOrganizer/propdlg.py:58 apps/TMOrganizer/renamedlg.py:52
 #: apps/TMOrganizer/studenteditdlg.py:117 apps/TMOrganizer/studyeditdlg.py:139
 #: apps/TMOrganizer/studyeditdlg.py:308 apps/TMOrganizer/userimportdlg.py:297
@@ -569,16 +569,16 @@ msgstr "E-Mail Benachrichtigung"
 msgid "Wait for sending e-mail notifications ..."
 msgstr "Warte während des Sendens der E-Mail-Benachrichtigungen ..."
 
-#: apps/TMOrganizer/mailing.py:410
+#: apps/TMOrganizer/mailing.py:409
 #, python-brace-format
 msgid "{student} is is already notified! Notify again?"
 msgstr "{student} wurde bereits benachrichtigt! Nochmals benachrichtigen?"
 
-#: apps/TMOrganizer/mailing.py:412
+#: apps/TMOrganizer/mailing.py:411
 msgid "Notify again?"
 msgstr "Benachrichtigung erneut senden?"
 
-#: apps/TMOrganizer/mailing.py:479 apps/TMOrganizer/optdlg.py:607
+#: apps/TMOrganizer/mailing.py:478 apps/TMOrganizer/optdlg.py:607
 msgid "E-mail notification report"
 msgstr "E-Mail Benachrichtigungsreport"
 
@@ -648,7 +648,7 @@ msgid "Pattern"
 msgstr "Muster"
 
 #: apps/TMOrganizer/meetingmanager.py:324 apps/TMOrganizer/nodemanager.py:154
-#: apps/TMOrganizer/studentmanager.py:211 apps/TMOrganizer/tmoglob.py:474
+#: apps/TMOrganizer/studentmanager.py:211 apps/TMOrganizer/tmoglob.py:487
 #: apps/TMOrganizer/tmogui.py:1144 apps/TMOrganizer/tmogui.py:1875
 msgid "All"
 msgstr "Alle"
@@ -709,7 +709,7 @@ msgstr "Keine"
 msgid "Current configuration produce no dates!"
 msgstr "Die aktuelle Konfiguration erzeugt keine Zusammenkünfte!"
 
-#: apps/TMOrganizer/nameeditdlg.py:29 apps/TMOrganizer/tmoglob.py:381
+#: apps/TMOrganizer/nameeditdlg.py:29 apps/TMOrganizer/tmoglob.py:393
 msgid "Assistant"
 msgstr "Partner"
 
@@ -821,7 +821,7 @@ msgstr "Extra:"
 msgid "Extra distance to the next assignment (in minutes)"
 msgstr "Zusätzlicher Abstand zur nächsten Aufgabe (in Minuten)"
 
-#: apps/TMOrganizer/nodeeditdlg.py:176 apps/TMOrganizer/printing.py:620
+#: apps/TMOrganizer/nodeeditdlg.py:176 apps/TMOrganizer/printing.py:617
 msgid "Type:"
 msgstr "Typ:"
 
@@ -943,7 +943,7 @@ msgid "in {col}"
 msgstr "in {col}"
 
 #: apps/TMOrganizer/nodemanager.py:203 apps/TMOrganizer/nodemanager.py:243
-#: apps/TMOrganizer/nodemanager.py:570 apps/TMOrganizer/printing.py:649
+#: apps/TMOrganizer/nodemanager.py:570 apps/TMOrganizer/printing.py:646
 #: apps/TMOrganizer/schedulepanel.py:174 apps/TMOrganizer/schedulepanel.py:682
 #: apps/TMOrganizer/studentmanager.py:282
 #: apps/TMOrganizer/studentmanager.py:315 apps/TMOrganizer/tmogui.py:142
@@ -1175,11 +1175,11 @@ msgstr "Benutzervorlagen:"
 msgid "Converter command:"
 msgstr "Konverteraufruf:"
 
-#: apps/TMOrganizer/optdlg.py:297 apps/TMOrganizer/printing.py:635
+#: apps/TMOrganizer/optdlg.py:297 apps/TMOrganizer/printing.py:632
 msgid "Ignore foreground and background colors"
 msgstr "Ignoriere Vorder- und Hintergrundfarben"
 
-#: apps/TMOrganizer/optdlg.py:300 apps/TMOrganizer/printing.py:639
+#: apps/TMOrganizer/optdlg.py:300 apps/TMOrganizer/printing.py:636
 msgid "Save pdf output to specific path"
 msgstr "Speichere die PDF-Ausgabe in einem spezifischen Pfad"
 
@@ -1340,31 +1340,31 @@ msgstr "PDF-File speichern"
 msgid "Printing status..."
 msgstr "Druckstatus ..."
 
-#: apps/TMOrganizer/printing.py:398
+#: apps/TMOrganizer/printing.py:397
 msgid "Choose the printing range"
 msgstr "Wähle den Druckbereich"
 
-#: apps/TMOrganizer/printing.py:408
+#: apps/TMOrganizer/printing.py:407
 msgid "No printing data found!"
 msgstr "Keine Daten zum Drucken gefunden!"
 
-#: apps/TMOrganizer/printing.py:426
+#: apps/TMOrganizer/printing.py:425
 msgid "Choose printing template"
 msgstr "Wähle die Druckvorlage"
 
-#: apps/TMOrganizer/printing.py:442
+#: apps/TMOrganizer/printing.py:441
 msgid "Printing template doesn't exist!"
 msgstr "Druckvorlage existiert nicht!"
 
-#: apps/TMOrganizer/printing.py:512
+#: apps/TMOrganizer/printing.py:510
 msgid "Counsel Form"
 msgstr "Schulungsplan"
 
-#: apps/TMOrganizer/printing.py:579
+#: apps/TMOrganizer/printing.py:576
 msgid "Templates"
 msgstr "Vorlagen"
 
-#: apps/TMOrganizer/printing.py:628
+#: apps/TMOrganizer/printing.py:625
 msgid ""
 "Narrow down the printing assignment types (the result is also dependent to "
 "the choosen template)"
@@ -1372,19 +1372,19 @@ msgstr ""
 "Zu druckende Aufgabentypen eingrenzen (das Ergebnis ist auch von der "
 "gewählten Druckvorlage abhängig)"
 
-#: apps/TMOrganizer/printing.py:644
+#: apps/TMOrganizer/printing.py:641
 msgid "Show/hide special options"
 msgstr "Weitere Optionen ein/ausblenden"
 
-#: apps/TMOrganizer/printing.py:789
+#: apps/TMOrganizer/printing.py:786
 msgid "You must select a template!"
 msgstr "Es muss eine Vorlage selektiert werden!"
 
-#: apps/TMOrganizer/printing.py:823
+#: apps/TMOrganizer/printing.py:820
 msgid "Print from:"
 msgstr "Drucke von:"
 
-#: apps/TMOrganizer/printing.py:828
+#: apps/TMOrganizer/printing.py:825
 msgid "to:"
 msgstr "bis:"
 
@@ -2090,436 +2090,436 @@ msgstr "Fehler beim Lesen des Projekts"
 msgid "Project writing error"
 msgstr "Fehler beim Schreiben des Projekts"
 
-#: apps/TMOrganizer/tmoglob.py:103
+#: apps/TMOrganizer/tmoglob.py:104
 msgid "! Notification to your Assignment !"
 msgstr "! Benachrichtigung zu deiner Aufgabe !"
 
-#: apps/TMOrganizer/tmoglob.py:282
+#: apps/TMOrganizer/tmoglob.py:294
 msgid "All files"
 msgstr "Alle Dateien"
 
-#: apps/TMOrganizer/tmoglob.py:283
+#: apps/TMOrganizer/tmoglob.py:295
 msgid "TMOrganizer file"
 msgstr "TMOrganizer-Datei"
 
-#: apps/TMOrganizer/tmoglob.py:284
+#: apps/TMOrganizer/tmoglob.py:296
 msgid "Text file"
 msgstr "Textdatei"
 
-#: apps/TMOrganizer/tmoglob.py:285
+#: apps/TMOrganizer/tmoglob.py:297
 msgid "vCard file"
 msgstr "vCard-Datei"
 
-#: apps/TMOrganizer/tmoglob.py:286
+#: apps/TMOrganizer/tmoglob.py:298
 msgid "Epub file"
-msgstr "Epup-Datei"
+msgstr "Epub-Datei"
 
-#: apps/TMOrganizer/tmoglob.py:287
+#: apps/TMOrganizer/tmoglob.py:299
 msgid "TMSOrganizer file"
 msgstr "TMSOrganizer-Datei"
 
-#: apps/TMOrganizer/tmoglob.py:291
+#: apps/TMOrganizer/tmoglob.py:303
 msgid "UNI Tree A4"
 msgstr "UNI Baum A4"
 
-#: apps/TMOrganizer/tmoglob.py:292
+#: apps/TMOrganizer/tmoglob.py:304
 msgid "LMM Assignment sheet A6"
 msgstr "LDZ Aufgabenzettel A6"
 
-#: apps/TMOrganizer/tmoglob.py:293
+#: apps/TMOrganizer/tmoglob.py:305
 msgid "LMM Agenda A4"
 msgstr "LDZ Agenda A4"
 
-#: apps/TMOrganizer/tmoglob.py:294
+#: apps/TMOrganizer/tmoglob.py:306
 msgid "LMM Program A4"
 msgstr "LDZ Programm A4"
 
-#: apps/TMOrganizer/tmoglob.py:367
+#: apps/TMOrganizer/tmoglob.py:379
 msgid "Name within the warning period"
 msgstr "Name innerhalb des Warnzeitraums"
 
-#: apps/TMOrganizer/tmoglob.py:368
+#: apps/TMOrganizer/tmoglob.py:380
 msgid "Family name already allocated"
 msgstr "Familienname bereits zugewiesen"
 
-#: apps/TMOrganizer/tmoglob.py:375
+#: apps/TMOrganizer/tmoglob.py:387
 msgid "Elder"
 msgstr "Ältester"
 
-#: apps/TMOrganizer/tmoglob.py:376
+#: apps/TMOrganizer/tmoglob.py:388
 msgid "Ministerial servant"
 msgstr "Dienstamtgehilfe"
 
-#: apps/TMOrganizer/tmoglob.py:377
+#: apps/TMOrganizer/tmoglob.py:389
 msgid "Baptized male"
 msgstr "Bruder, getauft"
 
-#: apps/TMOrganizer/tmoglob.py:378
+#: apps/TMOrganizer/tmoglob.py:390
 msgid "Baptized female"
 msgstr "Schwester, getauft"
 
-#: apps/TMOrganizer/tmoglob.py:379
+#: apps/TMOrganizer/tmoglob.py:391
 msgid "Unbaptized male"
 msgstr "Ungetauft männlich"
 
-#: apps/TMOrganizer/tmoglob.py:380
+#: apps/TMOrganizer/tmoglob.py:392
 msgid "Unbaptized female"
 msgstr "Ungetauft weiblich"
 
-#: apps/TMOrganizer/tmoglob.py:382
+#: apps/TMOrganizer/tmoglob.py:394
 msgid "Reader"
 msgstr "Leser"
 
-#: apps/TMOrganizer/tmoglob.py:383
+#: apps/TMOrganizer/tmoglob.py:395
 msgid "Chairman"
 msgstr "Vorsitzender"
 
-#: apps/TMOrganizer/tmoglob.py:384
+#: apps/TMOrganizer/tmoglob.py:396
 msgid "Prayer"
 msgstr "Gebet"
 
-#: apps/TMOrganizer/tmoglob.py:389
+#: apps/TMOrganizer/tmoglob.py:401
 msgid "Song and Prayer"
 msgstr "Lied und Gebet"
 
-#: apps/TMOrganizer/tmoglob.py:390
+#: apps/TMOrganizer/tmoglob.py:402
 msgid "Chair"
 msgstr "Vorsitz"
 
-#: apps/TMOrganizer/tmoglob.py:391
+#: apps/TMOrganizer/tmoglob.py:403
 msgid "Talk"
 msgstr "Vortrag"
 
-#: apps/TMOrganizer/tmoglob.py:392
+#: apps/TMOrganizer/tmoglob.py:404
 msgid "Discussion"
 msgstr "Besprechung"
 
-#: apps/TMOrganizer/tmoglob.py:393
+#: apps/TMOrganizer/tmoglob.py:405
 msgid "Questions and answers"
 msgstr "Fragen und Antworten"
 
-#: apps/TMOrganizer/tmoglob.py:394 apps/TMOrganizer/tmoglob.py:477
+#: apps/TMOrganizer/tmoglob.py:406 apps/TMOrganizer/tmoglob.py:490
 msgid "Discourse"
 msgstr "Kurzvortrag"
 
-#: apps/TMOrganizer/tmoglob.py:395 apps/TMOrganizer/tmoglob.py:476
+#: apps/TMOrganizer/tmoglob.py:407 apps/TMOrganizer/tmoglob.py:489
 msgid "Demonstration"
 msgstr "Dialog"
 
-#: apps/TMOrganizer/tmoglob.py:396 apps/TMOrganizer/tmoglob.py:475
+#: apps/TMOrganizer/tmoglob.py:408 apps/TMOrganizer/tmoglob.py:488
 msgid "Reading"
 msgstr "Vorlesung"
 
-#: apps/TMOrganizer/tmoglob.py:397
+#: apps/TMOrganizer/tmoglob.py:409
 msgid "Bible Reading"
 msgstr "Bibellesung"
 
-#: apps/TMOrganizer/tmoglob.py:398
+#: apps/TMOrganizer/tmoglob.py:410
 msgid "Initial Call"
 msgstr "Erstbesuch"
 
-#: apps/TMOrganizer/tmoglob.py:399
+#: apps/TMOrganizer/tmoglob.py:411
 msgid "Return Visit"
 msgstr "Rückbesuch"
 
-#: apps/TMOrganizer/tmoglob.py:400
+#: apps/TMOrganizer/tmoglob.py:412
 msgid "Bible Study"
 msgstr "Bibelstudium"
 
-#: apps/TMOrganizer/tmoglob.py:401
+#: apps/TMOrganizer/tmoglob.py:413
 msgid "Other"
 msgstr "Andere"
 
-#: apps/TMOrganizer/tmoglob.py:406
+#: apps/TMOrganizer/tmoglob.py:418
 msgid "As student"
 msgstr "Als Teilnehmer"
 
-#: apps/TMOrganizer/tmoglob.py:407
+#: apps/TMOrganizer/tmoglob.py:419
 msgid "As assistant"
 msgstr "Als Partner"
 
-#: apps/TMOrganizer/tmoglob.py:408
+#: apps/TMOrganizer/tmoglob.py:420
 msgid "As additional assistant"
 msgstr "Als weiterer Partner"
 
-#: apps/TMOrganizer/tmoglob.py:413
+#: apps/TMOrganizer/tmoglob.py:425
 msgid "Life and Ministry Meeting"
 msgstr "Leben-und-Dienst-Zusammenkunft"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:418
+#: apps/TMOrganizer/tmoglob.py:431
 msgid "Accurate reading"
 msgstr "Korrektes Vorlesen"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:419
+#: apps/TMOrganizer/tmoglob.py:432
 msgid "Words clearly spoken"
 msgstr "Wörter deutlich aussprechen"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:420
+#: apps/TMOrganizer/tmoglob.py:433
 msgid "Correct pronunciation"
 msgstr "Richtige Aussprache"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:421
+#: apps/TMOrganizer/tmoglob.py:434
 msgid "Fluent delivery"
 msgstr "Flüssige Vortragsweise"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:422
+#: apps/TMOrganizer/tmoglob.py:435
 msgid "Appropriate pausing"
 msgstr "Richtige Pausentechnik"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:423
+#: apps/TMOrganizer/tmoglob.py:436
 msgid "Proper sense stress"
 msgstr "Logische Betonung"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:424
+#: apps/TMOrganizer/tmoglob.py:437
 msgid "Principal ideas emphasized"
 msgstr "Hauptgedanken hervorheben"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:425
+#: apps/TMOrganizer/tmoglob.py:438
 msgid "Suitable volume"
 msgstr "Angemessene Lautstärke"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:426
+#: apps/TMOrganizer/tmoglob.py:439
 msgid "Modulation"
 msgstr "Modulation"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:427
+#: apps/TMOrganizer/tmoglob.py:440
 msgid "Enthusiasm"
 msgstr "Begeisterung"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:428
+#: apps/TMOrganizer/tmoglob.py:441
 msgid "Warmth and feeling"
 msgstr "Herzlichkeit und Gefühl"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:429
+#: apps/TMOrganizer/tmoglob.py:442
 msgid "Gestures and facial expressions"
 msgstr "Gestik und Mimik"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:430
+#: apps/TMOrganizer/tmoglob.py:443
 msgid "Visual contact"
 msgstr "Blickkontakt"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:431
+#: apps/TMOrganizer/tmoglob.py:444
 msgid "Naturalness"
 msgstr "Natürlichkeit"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:432
+#: apps/TMOrganizer/tmoglob.py:445
 msgid "Good personal appearance"
 msgstr "Gutes Erscheinungsbild"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:433
+#: apps/TMOrganizer/tmoglob.py:446
 msgid "Poise"
 msgstr "Sicheres Auftreten"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:434
+#: apps/TMOrganizer/tmoglob.py:447
 msgid "Use of microphone"
 msgstr "Gebrauch des Mikrofons"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:435
+#: apps/TMOrganizer/tmoglob.py:448
 msgid "Use of Bible in replying"
 msgstr "Anhand der Bibel antworten"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:436
+#: apps/TMOrganizer/tmoglob.py:449
 msgid "Use of Bible encouraged"
 msgstr "Zum Gebrauch der Bibel ermuntern"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:437
+#: apps/TMOrganizer/tmoglob.py:450
 msgid "Scriptures effectively introduced"
 msgstr "Bibeltexte wirkungsvoll einführen"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:438
+#: apps/TMOrganizer/tmoglob.py:451
 msgid "Scriptures read with proper emphasis"
 msgstr "Bibeltexte mit richtiger Betonung vorlesen"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:439
+#: apps/TMOrganizer/tmoglob.py:452
 msgid "Scriptures correctly applied"
 msgstr "Bibeltexte korrekt anwenden"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:440
+#: apps/TMOrganizer/tmoglob.py:453
 msgid "Practical value made clear"
 msgstr "Den praktischen Wert verdeutlichen"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:441
+#: apps/TMOrganizer/tmoglob.py:454
 msgid "Choice of words"
 msgstr "Wortwahl"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:442
+#: apps/TMOrganizer/tmoglob.py:455
 msgid "Use of an outline"
 msgstr "Verwendung einer Disposition"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:443
+#: apps/TMOrganizer/tmoglob.py:456
 msgid "Logical development of material"
 msgstr "Logische Anordnung des Stoffes"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:444
+#: apps/TMOrganizer/tmoglob.py:457
 msgid "Extemporaneous delivery"
 msgstr "Freie Vortragsweise"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:445
+#: apps/TMOrganizer/tmoglob.py:458
 msgid "Conversational manner"
 msgstr "Ungezwungene Redeweise"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:446
+#: apps/TMOrganizer/tmoglob.py:459
 msgid "Voice quality"
 msgstr "Klang der Stimme"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:447
+#: apps/TMOrganizer/tmoglob.py:460
 msgid "Interest shown in the other person"
 msgstr "Interesse am Gegenüber"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:448
+#: apps/TMOrganizer/tmoglob.py:461
 msgid "Respect shown to others"
 msgstr "Anderen Respekt erweisen"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:449
+#: apps/TMOrganizer/tmoglob.py:462
 msgid "Expressed with conviction"
 msgstr "Überzeugung zum Ausdruck bringen"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:450
+#: apps/TMOrganizer/tmoglob.py:463
 msgid "Tactful yet firm"
 msgstr "Sich taktvoll, aber entschieden äußern"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:451
+#: apps/TMOrganizer/tmoglob.py:464
 msgid "Upbuilding and positive"
 msgstr "Ermunternd, positiv"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:452
+#: apps/TMOrganizer/tmoglob.py:465
 msgid "Repetition for emphasis"
 msgstr "Nachdruck durch Wiederholung"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:453
+#: apps/TMOrganizer/tmoglob.py:466
 msgid "Theme developed"
 msgstr "Das Thema entwickeln"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:454
+#: apps/TMOrganizer/tmoglob.py:467
 msgid "Main points made to stand out"
 msgstr "Hauptgedanken herausstellen"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:455
+#: apps/TMOrganizer/tmoglob.py:468
 msgid "Interest-arousing introduction"
 msgstr "Interesse weckende Einleitung"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:456
+#: apps/TMOrganizer/tmoglob.py:469
 msgid "Effective conclusion"
 msgstr "Wirkungsvoller Schluss"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:457
+#: apps/TMOrganizer/tmoglob.py:470
 msgid "Accuracy of statement"
 msgstr "Genauigkeit der Aussagen"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:458
+#: apps/TMOrganizer/tmoglob.py:471
 msgid "Understandable to others"
 msgstr "Allgemein verständlich"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:459
+#: apps/TMOrganizer/tmoglob.py:472
 msgid "Informative to your audience"
 msgstr "Aufschlussreich für die Zuhörer"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:460
+#: apps/TMOrganizer/tmoglob.py:473
 msgid "Use of assigned material"
 msgstr "Verwendung des vorgegebenen Stoffes"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:461
+#: apps/TMOrganizer/tmoglob.py:474
 msgid "Effective use of questions"
 msgstr "Fragen wirkungsvoll verwenden"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:462
+#: apps/TMOrganizer/tmoglob.py:475
 msgid "Illustrations/examples that teach"
 msgstr "Lehrreiche Beispiele und Veranschaulichungen"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:463
+#: apps/TMOrganizer/tmoglob.py:476
 msgid "Illustrations from familiar situations"
 msgstr "Vertrautes zum Veranschaulichen heranziehen"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:464
+#: apps/TMOrganizer/tmoglob.py:477
 msgid "Effective use of visual aids"
 msgstr "Wirkungsvoller Einsatz visueller Hilfsmittel"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:465
+#: apps/TMOrganizer/tmoglob.py:478
 msgid "Reasoning manner"
 msgstr "Vernünftige Vorgehensweise"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:466
+#: apps/TMOrganizer/tmoglob.py:479
 msgid "Sound arguments given"
 msgstr "Vernünftige Argumente anführen"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:467
+#: apps/TMOrganizer/tmoglob.py:480
 msgid "Effort to reach the heart"
 msgstr "Sich bemühen, das Herz anzusprechen"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:468
+#: apps/TMOrganizer/tmoglob.py:481
 msgid "Accurately timed, properly proportioned"
 msgstr "Genaue Zeiteinhaltung, richtige Gliederung"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:469
+#: apps/TMOrganizer/tmoglob.py:482
 msgid "Effective exhortation"
 msgstr "Wirkungsvolles Ermahnen"
 
 # Use the translation from the ministry school book (be)
-#: apps/TMOrganizer/tmoglob.py:470
+#: apps/TMOrganizer/tmoglob.py:483
 msgid "Audience encouraged and strengthened"
 msgstr "Die Zuhörer ermuntern und stärken"
 
-#: apps/TMOrganizer/tmoglob.py:481
+#: apps/TMOrganizer/tmoglob.py:494
 msgid "Not any"
 msgstr "Keine"
 
-#: apps/TMOrganizer/tmoglob.py:482
+#: apps/TMOrganizer/tmoglob.py:495
 msgid "Ascending"
 msgstr "Aufsteigend"
 
-#: apps/TMOrganizer/tmoglob.py:483
+#: apps/TMOrganizer/tmoglob.py:496
 msgid "Random"
 msgstr "Zufällig"
 
@@ -3039,6 +3039,3 @@ msgstr "Gehe zum Seitenanfang"
 #: lib/gui/hhScrollMsgDlg.py:148
 msgid "Go to the bottom"
 msgstr "Gehe zum Seitenende"
-
-#~ msgid "Name as Toolbar filter"
-#~ msgstr "Name als Toolbar-Filter"

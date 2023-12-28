@@ -289,7 +289,11 @@ header li a:hover {
   color: #FFFFFF;
 }
 header .dropdown:hover .dropbtn {
-  color: #999999;
+  color: #999999;  
+}
+header .dropbtn img { /* that is for the language.svg; change fill color inside the svg file */
+  vertical-align: bottom; 
+  font-size:150%;
 }
 header li.dropdown {
   display: inline-block;

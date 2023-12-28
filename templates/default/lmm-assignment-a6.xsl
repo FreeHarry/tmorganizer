@@ -22,6 +22,10 @@
   <xsl:param name="lang" />
   <xsl:variable name="messages" select="document('messages.xml')/messages"/>
 
+  <!-- load study names -->
+  <!-- Using example: "$studies/study[$studynumber]" -->  
+  <xsl:variable name="studies" select="$messages/StudyNames/tmsg[@lang=$lang]"/>
+
   <xsl:template match="/">
     <fo:root>
 
@@ -218,7 +222,7 @@
                         </fo:block>
                       </fo:table-cell>
                       <fo:table-cell xsl:use-attribute-sets="td2" display-align="before">
-                        <fo:block>
+                        <fo:block font-size="9pt">
                           <xsl:value-of select="tmo:n_comment"/>
                         </fo:block>
                       </fo:table-cell>
@@ -241,8 +245,9 @@
                       </fo:block>
                       <fo:block>
                         <xsl:if test="tmo:n_study!='0'">
-                          <fo:inline>
-                            <xsl:value-of select="tmo:n_study"/>&#160;-&#160;<xsl:value-of select="tmo:n_study_str"/>
+                          <fo:inline>                          
+                            <xsl:variable name="studynumber" select="number(tmo:n_study)"/>
+                            <xsl:value-of select="tmo:n_study"/>&#160;-&#160;<xsl:value-of select="$studies/study[$studynumber]"/>                            
                           </fo:inline>
                         </xsl:if>
                         <xsl:if test="tmo:n_study='0'">
