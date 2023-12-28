@@ -227,6 +227,7 @@ footer p {
 }
 header {
   background-color:#353535;
+  padding:0.5em;
 }
 header a {   
   color: #337D2F;

@@ -4,7 +4,7 @@
 Name:        nodeeditdlg.py
 Author:      Hanöfner Harald
 Created:     04.11.2015
-Modified:    16.05.2017
+Modified:    22.07.2017
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License
 Version:     1.0.0
@@ -207,7 +207,7 @@ class NodeEditDialog(wx.Dialog):
         self.tc7 = wx.TextCtrl(self, -1, "", style=wx.TE_RICH2|wx.TE_READONLY)
         self.tc7.Bind(wx.EVT_KEY_DOWN, self.OnKeyTextCtrl)
 
-        bmp = tmoimg.bmp(r"book-open-edit")
+        bmp = tmoimg.bmp(r"study-edit")
         self.but_study = wx.Button(self, -1, style=wx.BU_EXACTFIT)
         self.but_study.SetToolTip(_("Edit study"))
         self.but_study.SetBitmap(bmp)
@@ -579,6 +579,11 @@ class NodeEditDialog(wx.Dialog):
             if tmoglob.opt["warning/atNodeDlg"] and len(self.nodes) == 1:
                 if not conflictdlg.DoFindConflicts(self.parent, self.node):
                     return ID_CANCEL
+
+            # check the prioritized next study; it is sufficent to do that here
+            # only for single node modification
+            if len(self.nodes) == 1:
+                tmoglob.p.reset_nstudy_memory(self.orgnode, self.node)
 
             # do update
             for i, node in enumerate(self.nodes):

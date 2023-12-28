@@ -45,13 +45,14 @@ _columns = (
 
 class StudyData:
     def __init__(self, study, dt, sdone=False, edone=False,
-         islock=False, number=0):
+         islock=False, number=0, student=None):
         self.study = study
         self.dt = dt
         self.sdone = sdone
         self.edone = edone
         self.islock = islock
         self.number = number
+        self.student = student
 
     def get_dt(self):
         return self.dt
@@ -77,6 +78,8 @@ class StudyList(baselist.BaseListSorted):
         data = self.itemDataMap[data_id]
         if data.islock:
             return tmoimg.num(r"study-locked")
+        elif data.student and data.study == data.student.nstudy:
+            return  tmoimg.num(r"study-next")
         else:
             return tmoimg.num(r"study")
 
@@ -120,7 +123,7 @@ class StudyEditDialog(wx.Dialog):
         self.cb2.Bind(wx.EVT_COMBOBOX, self.OnComboBox2)
         self.FillComboBox2()
 
-        bmp = tmoimg.bmp(r"book-open-set")
+        bmp = tmoimg.bmp(r"study-next")
         self.but_auto_study = wx.Button(self, -1, style=wx.BU_EXACTFIT)
         self.but_auto_study.SetToolTip(
             _("Find next study automatically (considered open studies)"))
@@ -255,9 +258,11 @@ class StudyEditDialog(wx.Dialog):
             if dts:
                 lastdtdata = max(dts)
                 dt, sdone, edone, linked_node = lastdtdata
-                data = StudyData(study, dt, sdone, edone, islock, len(dts))
+                data = StudyData(study, dt, sdone, edone, islock, len(dts),
+                    student=self.student)
             else:
-                data = StudyData(study, None, False, False, islock, 0)
+                data = StudyData(study, None, False, False, islock, 0,
+                    student=self.student)
             datalist.append(data)
 
         selnames = self.studylist.GetSelectionsText()
@@ -281,6 +286,7 @@ class StudyEditDialog(wx.Dialog):
         atype = self.node.typ
         categories = tmoglob.p.properties["categories"]
 
+        # ask for a study category change
         new_studycat = self.GetSelectedStudyCat()
         old_studycat = categories.studycat_rel.get(atype, 0)
         if atype not in (0, tmoglob.joker) and new_studycat != old_studycat:

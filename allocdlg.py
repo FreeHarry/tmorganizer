@@ -4,7 +4,7 @@
 Name:        allocdlg.py
 Author:      Hanöfner Harald
 Created:     04.11.2015
-Modified:    08.12.2016
+Modified:    22.07.2017
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License
 Version:     1.0.0
@@ -36,6 +36,8 @@ ID_PREVIOUS = wx.NewId()
 ID_OK_NEXT = wx.NewId()
 ID_OK_PREVIOUS = wx.NewId()
 ID_AUTO = wx.NewId()
+
+temp_nstudy_memory = {}
 
 class AllocDialog(wx.Dialog):
     def __init__(self, parent, dragaagent, dropaagent, quickmode=False):
@@ -80,7 +82,7 @@ class AllocDialog(wx.Dialog):
         self.tc1 = wx.TextCtrl(self, -1, "", style=wx.TE_RICH2|wx.TE_READONLY)
         self.tc1.Bind(wx.EVT_KEY_DOWN, self.OnKeyTextCtrl)
 
-        bmp = tmoimg.bmp(r"book-open-edit")
+        bmp = tmoimg.bmp(r"study-edit")
         self.but_study = wx.Button(self, -1, style=wx.BU_EXACTFIT)
         self.but_study.SetToolTip(_("Edit study"))
         self.but_study.SetBitmap(bmp)
@@ -331,8 +333,7 @@ class AllocDialog(wx.Dialog):
             studycat, studies)
         dlg.SelectStudy(self.node.study)
         if dlg.ShowModal() == wx.ID_OK:
-            newstudy = dlg.GetSelectedStudy()
-            self.node.study = newstudy
+            self.node.study = dlg.GetSelectedStudy()
 
             studycat_change_state = dlg.GetStudyCatChangeState()
             if studycat_change_state == 1:
@@ -501,7 +502,7 @@ class AllocDialog(wx.Dialog):
     def GetNode(self):
         return self.node
 
-    def IsDifferent(self):
+    def IsUnchanged(self):
         attr_names = ["typ", "name", "assistants", "study"]
         cmp_buf = self.orgnode.get_cmp_buffer(attr_names)
         cmp_buf_updated = self.node.get_cmp_buffer(attr_names)
@@ -524,8 +525,8 @@ class AllocDialog(wx.Dialog):
         # write [modified] allocation note back; always
         self.student.amsg = self.tc2.GetValue().strip()
 
-        # check if something would changed and reset event id
-        if self.IsDifferent():
+        # check if nothing would changed and reset event ids
+        if self.IsUnchanged():
             if self.quickmode:
                 if idn == ID_OK_NEXT:
                     event.SetId(ID_NEXT)
@@ -534,11 +535,16 @@ class AllocDialog(wx.Dialog):
             else:
                 event.SetId(wx.ID_CANCEL)
 
-        # check and show warnings in an dialog if there are one
+        # check and show conflict warnings
         if event.GetId() not in (wx.ID_CANCEL, ID_NEXT, ID_PREVIOUS, ID_AUTO):
             if not conflictdlg.DoFindConflicts(self.parent, self.node,
                  ign_amsg=tmoglob.opt["warning/ignAllocMsgForNew"]):
                 return
+
+        # check the prioritized next study
+        if event.GetId() not in (wx.ID_CANCEL, ID_NEXT, ID_PREVIOUS):
+            tmoglob.p.reset_nstudy_memory(self.orgnode, self.node)
+
         self.OnClose(event)
 
     def OnClose(self, event):

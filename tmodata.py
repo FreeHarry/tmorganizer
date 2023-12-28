@@ -4,7 +4,7 @@
 Name:        tmodata.py
 Author:      Hanöfner Harald
 Created:     04.11.2015
-Modified:    08.12.2016
+Modified:    22.07.2017
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License
 Version:     1.0.0
@@ -94,6 +94,7 @@ def week_of_month(dt, full=True):
     if not week:
         week = week_of_month(firstdaydate - datetime.timedelta(1))
     return week
+
 
 #=============================================================================#
 ## Errors
@@ -245,6 +246,7 @@ class Student(BaseData):
         self.comment = ""
 
         self.lstudies = set()  # set of locked study numbers
+        self.nstudy = None  # prioritized next study
 
         # all studies to datetimes from extern (not linked to a node)
         # like {study:{dt:(sdone,edone),..}}
@@ -471,8 +473,12 @@ class Student(BaseData):
         if smode == 1:
             return 0  # it means "no study"!
 
-        # collect and set classified studies
+        # use the prioritized study if possible
         astudies = tmoglob.study_ranges[studycat] - self.lstudies
+        if self.nstudy is not None and self.nstudy in astudies:
+            return self.nstudy
+
+        # collect and set classified studies
         fstudies, dstudies, ostudies = self.get_split_studies(meetings,
             ign_nodes) # return 3 dicts!
 
@@ -579,19 +585,18 @@ class Student(BaseData):
 
     #=========================================================================#
 
-    def lock_study(self, study):
+    def lock_study(self, study, state=True):
         """
         Locking a study for assigning
         study = the study number
+        state = if True, lock the study otherwise do unlock
         """
-        self.lstudies.add(study)
-
-    def unlock_study(self, study):
-        """
-        Unlocking a study for assigning
-        study = the study number
-        """
-        self.lstudies.discard(study)
+        if state:
+            self.lstudies.add(study)
+            if study == self.nstudy:
+                self.nstudy = None  # clear prioritized study, too!
+        else:
+            self.lstudies.discard(study)
 
 class Students:
     def __init__(self, students=None):
@@ -1230,9 +1235,8 @@ class BaseNode(BaseData):
             return tmoglob.color_future
         elif not max(self.name):
             return tmoglob.color_nodata
-        elif isinstance(self, JNode):
-            if self.study and not self.sdone:
-                return tmoglob.color_study_undone
+        elif isinstance(self, JNode) and self.study and not self.sdone:
+            return tmoglob.color_study_undone
 
         return tmoglob.color_default
 
@@ -2096,8 +2100,9 @@ def restricted_loads(s):
 #        and security reasons. Separate the attribute 'relations' into the two
 #        attributes 'atype_rel' and 'studycat_rel' for a better distinction.
 # 1.5.0  Add revision info and rename student attribute 'active' to 'mode'
+# 1.6.0  Add Student().nstudy attribute
 
-_data_version = (1, 5, 0)
+_data_version = (1, 6, 0)
 _revision_tuple = namedtuple("Revision", ["date", "appid", "user"])
 
 class TMOData:
@@ -2134,6 +2139,7 @@ class TMOData:
             r"categories": Categories(),
             }
         self.mmodels = MModels()
+        self.nstudy_memory = {}  # temporary buffer; is not saved physical!
 
     def __reset_data(self):
         """Reset data to defaults"""
@@ -2189,6 +2195,10 @@ class TMOData:
                     data.mode = 1  # means mode 'active'
                 else:
                     data.mode = 2  # means mode 'passive'
+        if self.version < (1, 6, 0):
+            if isinstance(data, Student):
+                # Add new attribute 'nstudy' for prioritizing the next study
+                data.nstudy = None
 
         return data
 
@@ -2659,6 +2669,38 @@ class TMOData:
         if as_dict:
             return OrderedDict(unique_attr)
         return unique_attr
+
+    #=========================================================================#
+
+    def reset_nstudy_memory(self, old_node, upd_node):
+        """
+        Helps to reset the prioritized next study in a reasonable way. It tries
+        to restore a cleared prioritized study setting, if the study of the
+        same jnode and student is changed back and the prioritized study is
+        rejected again. The memory exist only for the lifetime of the current
+        project.
+        """
+        if not isinstance(upd_node, JNode):
+            return
+        elif old_node.name != upd_node.name:
+            student = get_student2node(old_node.name)
+            if not student.is_empty() and student.nstudy is None:
+                study = self.nstudy_memory.get(old_node.name)
+                if study is not None:
+                    student.nstudy = study  # restore in replaced student
+
+        student = get_student2node(upd_node.name)
+        if student.nstudy is None:
+            study = self.nstudy_memory.get(upd_node.name)
+            if study is not None and study != upd_node.study:
+                student.nstudy = study  # restore in new student
+        elif student.nstudy == upd_node.study > 0:
+            self.nstudy_memory[upd_node.name] = student.nstudy  # memorize
+            student.nstudy = None  # clear in new student
+
+    def clear_nstudy_memory(self, student):
+        """Clear the prioritized next study memory for the given student"""
+        self.nstudy_memory.pop(student.name, None)  # clear
 
 
 if __name__ == "__main__":

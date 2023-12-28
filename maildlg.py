@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 ===============================================================================
-Name:        notifydlg.py
+Name:        maildlg.py
 Author:      Hanöfner Harald
 Created:     04.11.2015
 Modified:    08.12.2016
@@ -77,7 +77,7 @@ class NotifyList(baselist.BaseListSorted):
         return data.n.get_gui_img()
 
 
-class NotifyDialog(wx.Dialog):
+class MailDialog(wx.Dialog):
     def __init__(self, parent, title, combis, password="", globalcomment="",
          auto_select=False):
         super().__init__(parent, -1, title, (-1, -1), (470, 400),

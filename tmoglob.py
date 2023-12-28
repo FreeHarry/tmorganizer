@@ -4,7 +4,7 @@
 Name:        tmoglob.py
 Author:      Hanöfner Harald
 Created:     04.11.2015
-Modified:    08.12.2016
+Modified:    22.07.2017
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License
 Version:     1.0.0
@@ -211,7 +211,7 @@ default_opt = dict([
     ("user", None),
     ("appId", None),
     ("dimensions", {}),
-    ("perspective", [1, ""]),
+    ("perspective", [3, ""]),
     ("lastUpdCheck", 0),
     ("newUpdAvailable", False),
     ("lastDir", "data"),

@@ -34,7 +34,7 @@ import hhScrollMsgDlg
 
 import tmoglob
 import tmodata
-import notifydlg
+import maildlg
 
 hmtl_wrapper = """
 <html>
@@ -338,7 +338,7 @@ class EmailNotification(Email):
             _password[0] = pwdfile.get_pwd()
 
         # user query for combi selection, password and mail comment
-        dlg = notifydlg.NotifyDialog(self.parent,
+        dlg = maildlg.MailDialog(self.parent,
             _("E-mail notification"),
             combis, _password[0], _globalcomment[0],
             auto_select=check_notify_state)

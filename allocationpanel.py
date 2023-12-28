@@ -67,21 +67,21 @@ class CategoriesPopup(wx.PopupTransientWindow):
         self.but_and = wx.Button(self, -1, style=wx.BU_EXACTFIT)
         self.but_and.SetToolTip(_("Toggle logical operation (Or|And)"))
         self.but_and.SetBitmap(bmp)
-        self.but_and.Bind(wx.EVT_BUTTON, self.OnToogleOpMode)
+        self.but_and.Bind(wx.EVT_BUTTON, self.OnToggleOpMode)
 
         bmp = self.GetGenderBmp(tmoglob.opt["alist/gender"])
         self.but_gender = wx.Button(self, -1, style=wx.BU_EXACTFIT)
         self.but_gender.SetToolTip(
             _("Toggle gender filter (All|Male|Female)"))
         self.but_gender.SetBitmap(bmp)
-        self.but_gender.Bind(wx.EVT_BUTTON, self.OnToogleGenderMode)
-        self.but_gender.Bind(wx.EVT_RIGHT_UP, self.OnToogleGenderMode)
+        self.but_gender.Bind(wx.EVT_BUTTON, self.OnToggleGenderMode)
+        self.but_gender.Bind(wx.EVT_RIGHT_UP, self.OnToggleGenderMode)
 
         bmp = self.GetStudentModeBmp(tmoglob.opt["alist/studentMode"])
         self.but_student_mode = wx.Button(self, -1, style=wx.BU_EXACTFIT)
         self.but_student_mode.SetToolTip(_("Show/hide passive students"))
         self.but_student_mode.SetBitmap(bmp)
-        self.but_student_mode.Bind(wx.EVT_BUTTON, self.OnToogleStudentMode)
+        self.but_student_mode.Bind(wx.EVT_BUTTON, self.OnToggleStudentMode)
 
         bmp = tmoimg.bmp(r"clear")
         self.but_reset1 = wx.Button(self, -1, style=wx.BU_EXACTFIT)
@@ -110,7 +110,7 @@ class CategoriesPopup(wx.PopupTransientWindow):
         self.but_assist_mode.SetToolTip(
             _("Allocations as assistant should be taken into account"))
         self.but_assist_mode.SetBitmap(bmp)
-        self.but_assist_mode.Bind(wx.EVT_BUTTON, self.OnToogleAssistMode)
+        self.but_assist_mode.Bind(wx.EVT_BUTTON, self.OnToggleAssistMode)
 
         bmp = tmoimg.bmp(r"clear")
         self.but_reset2 = wx.Button(self, -1, style=wx.BU_EXACTFIT)
@@ -199,7 +199,7 @@ class CategoriesPopup(wx.PopupTransientWindow):
             self.UpdateSelections()
         event.Skip()
 
-    def OnToogleOpMode(self, event):
+    def OnToggleOpMode(self, event):
         state = tmoglob.opt["alist/sgroupsLogicOp"] + 1
         if state == 2:
             state = 0
@@ -208,7 +208,7 @@ class CategoriesPopup(wx.PopupTransientWindow):
         self.but_and.SetBitmap(bmp)
         self.UpdateSelections()
 
-    def OnToogleGenderMode(self, event):
+    def OnToggleGenderMode(self, event):
         if isinstance(event, wx.MouseEvent) and event.RightUp():
             state = 0
         else:
@@ -221,7 +221,7 @@ class CategoriesPopup(wx.PopupTransientWindow):
         self.UpdateSelections()
         event.Skip()
 
-    def OnToogleStudentMode(self, event):
+    def OnToggleStudentMode(self, event):
         state = tmoglob.opt["alist/studentMode"] + 1
         if state == 2:
             state = 0
@@ -230,7 +230,7 @@ class CategoriesPopup(wx.PopupTransientWindow):
         self.but_student_mode.SetBitmap(bmp)
         self.UpdateSelections()
 
-    def OnToogleAssistMode(self, event):
+    def OnToggleAssistMode(self, event):
         state = tmoglob.opt["alist/inclAllocAsAssist"] + 1
         if state == 2:
             state = 0

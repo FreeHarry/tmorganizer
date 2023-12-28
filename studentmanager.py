@@ -4,7 +4,7 @@
 Name:        studentmanager.py
 Author:      Hanöfner Harald
 Created:     04.11.2015
-Modified:    08.12.2016
+Modified:    22.07.2017
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License
 Version:     1.0.0
@@ -94,7 +94,7 @@ class ManageStudentDialog(wx.Dialog):
         self.b5 = wx.BitmapToggleButton(self, -1, style=wx.BU_EXACTFIT)
         self.b5.SetToolTip(_("Show/Hide studies"))
         self.b5.SetBitmap(bmp)
-        self.b5.Bind(wx.EVT_TOGGLEBUTTON, self.ToogleStudies)
+        self.b5.Bind(wx.EVT_TOGGLEBUTTON, self.ToggleStudies)
 
         # set splitter window
         self.splitwin = wx.SplitterWindow(self, -1, style=wx.SP_LIVE_UPDATE|wx.SP_3D)
@@ -158,7 +158,7 @@ class ManageStudentDialog(wx.Dialog):
         tmoglob.opt["dimensions"].load_dim(self)
         tmoglob.opt["dimensions"].load_dim(self.splitwin)
 
-        # set splitwin toogle state
+        # set splitwin toggle state
         self.b5.SetValue(self.splitwin.IsSplit())
 
         # initialize search column state
@@ -357,28 +357,28 @@ class ManageStudentDialog(wx.Dialog):
 
         level = self.studytree.ItemToLevel(treeitem)
         levels = self.studytree.GetSelectedLevels()
-        has_unlinked_data = [l for l in levels if isinstance(l.data,
-            tmodata.JNode) and not l.data.has_name()]
-
-        if level.pos == 1:
-            lstudies = self.focused_student.lstudies
-            allowed_studies = set(tmoglob.studies)
-            sel_studies = set(l.data for i, l in self.studytree.IterSelection()
-                if level.pos == 1)
-            locked = lstudies.intersection(sel_studies)
+        has_unlinked_data = [l for l in levels if l.data.is_unlinked()]
+        lstudies = self.focused_student.lstudies
+        allowed_studies = set(tmoglob.studies)
+        sel_studies = set(l.data.study for i, l in
+            self.studytree.IterSelection() if l.pos == 1)
+        locked = lstudies.intersection(sel_studies)
 
         popupmenu = wx.Menu()
 
-        item = wx.MenuItem(popupmenu, -1, _("Lock"))
+        item = wx.MenuItem(popupmenu, -1, _("Locked"), kind=wx.ITEM_CHECK)
         popupmenu.Append(item)
         self.Bind(wx.EVT_MENU, self.LockStudy, item)
-        item.Enable(level.pos == 1 and
-            locked != sel_studies.intersection(allowed_studies))
+        item.Enable(bool(sel_studies))
+        item.Check(item.IsEnabled() and locked == sel_studies)
 
-        item = wx.MenuItem(popupmenu, -1, _("Unlock"))
+        popupmenu.AppendSeparator()
+        item = wx.MenuItem(popupmenu, -1, _("Reserve for next allocation"),
+            kind=wx.ITEM_CHECK)
         popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, self.UnlockStudy, item)
-        item.Enable(level.pos == 1 and bool(locked))
+        self.Bind(wx.EVT_MENU, self.PrioritizeStudy, item)
+        item.Enable(level.pos == 1 and len(sel_studies) == 1 and not bool(locked))
+        item.Check(item.IsEnabled() and self.focused_student.nstudy in sel_studies)
 
         popupmenu.AppendSeparator()
         item = wx.MenuItem(popupmenu, -1, _("Add unlinked date"))
@@ -390,7 +390,7 @@ class ManageStudentDialog(wx.Dialog):
         popupmenu.Append(item)
         self.Bind(wx.EVT_MENU, self.EditEStudyDate, item)
         item.Enable(bool(level.pos == 2 and
-            len(levels) == 1 and not level.data.has_name()))
+            len(levels) == 1 and level.data.is_unlinked()))
 
         popupmenu.AppendSeparator()
         item = wx.MenuItem(popupmenu, -1, _("Delete unlinked dates"))
@@ -482,7 +482,7 @@ class ManageStudentDialog(wx.Dialog):
             self.studytree.SetLockedStudies([])
             self.studytree.UpdateTree(None) # reset to zero input
 
-    def ToogleStudies(self, event):
+    def ToggleStudies(self, event):
         sashpos = self.splitwin.GetSashPosition()
         if self.splitwin.IsSplit():
             self.splitwin.Unsplit(self.studytree)
@@ -786,27 +786,33 @@ class ManageStudentDialog(wx.Dialog):
     #=========================================================================#
 
     def LockStudy(self, event):
+        state = event.IsChecked()
         if self.focused_student:
             levels = self.studytree.GetSelectedLevels()
             for level in levels:
                 if level.pos == 1:
-                    study = level.data
-                    self.focused_student.lock_study(study)
+                    study = level.data.study
+                    self.focused_student.lock_study(study, state)
+                    tmoglob.p.clear_nstudy_memory(self.focused_student)
                     self.is_modify = True
 
             self.studytree.SetLockedStudies(self.focused_student.lstudies)
             self.UpdateStudies()
 
-    def UnlockStudy(self, event):
+    def PrioritizeStudy(self, event):
+        state = event.IsChecked()
         if self.focused_student:
             levels = self.studytree.GetSelectedLevels()
             for level in levels:
                 if level.pos == 1:
-                    study = level.data
-                    self.focused_student.unlock_study(study)
+                    if state:
+                        study = level.data.study
+                        self.focused_student.nstudy = study
+                    else:
+                        self.focused_student.nstudy = None
+                    tmoglob.p.clear_nstudy_memory(self.focused_student)
                     self.is_modify = True
 
-            self.studytree.SetLockedStudies(self.focused_student.lstudies)
             self.UpdateStudies()
 
     def AddEStudyDate(self, event):
@@ -818,7 +824,7 @@ class ManageStudentDialog(wx.Dialog):
                 return
 
             level = levels[0]
-            study = level.data
+            study = level.data.study
             estudies = self.focused_student.estudies
 
             # open dialog
@@ -852,10 +858,10 @@ class ManageStudentDialog(wx.Dialog):
                 return
 
             level = levels[0]
-            if level.data.has_name():
+            if not level.data.is_unlinked():
                 return
 
-            study = level.parent.data
+            study = level.parent.data.study
             dt = level.data.dt
             estudies = self.focused_student.estudies
             dtdata = {dt:estudies[study][dt]}
@@ -878,8 +884,7 @@ class ManageStudentDialog(wx.Dialog):
     def DeleteEStudyDates(self, event):
         if self.focused_student:
             levels = self.studytree.GetSelectedLevels()
-            del_levels = [l for l in levels if isinstance(l.data,
-                tmodata.JNode) and not l.data.has_name()]
+            del_levels = [l for l in levels if l.data.is_unlinked()]
             if not del_levels:
                 return
 
@@ -894,7 +899,7 @@ class ManageStudentDialog(wx.Dialog):
 
             # do delete
             for level in del_levels:
-                study = level.parent.data
+                study = level.parent.data.study
                 dt = level.data.dt
                 estudies = self.focused_student.estudies
                 estudies[study].pop(dt, None)

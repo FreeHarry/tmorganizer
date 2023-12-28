@@ -40,8 +40,6 @@ def get_version_str():
 
 def build_package():
     """Builds the TMOrganizer package"""
-    version  = get_version_str()
-
     print("** Remove existing 'build' dir ...")
     os.chdir(curdir)
     if os.path.exists(builddir):
@@ -56,7 +54,8 @@ def build_package():
     print("** Run 'setup_cx.py' ...")
     os.chdir(appdir)
     ret = subprocess.run(["py.exe", os.path.join(appdir, r"setup_cx.py")])
-    print("Done!\n")
+    version  = get_version_str()  # version is written within setup script!
+    print("Done for version {}!\n".format(version))
 
     print("** Copy fop to build dir ...")
     os.chdir(curdir)

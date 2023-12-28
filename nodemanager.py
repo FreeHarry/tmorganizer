@@ -283,46 +283,46 @@ class ManageNodeDialog(wx.Dialog):
         item = wx.MenuItem(popupmenu, -1, _("Show empty assignments"),
             kind=wx.ITEM_CHECK)
         popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, self.ToogleShowEmptyNodes, item)
+        self.Bind(wx.EVT_MENU, self.ToggleShowEmptyNodes, item)
         item.Check(tmoglob.opt["nlist/searchOpt"]["showempty"])
 
         popupmenu.AppendSeparator()
         item = wx.MenuItem(popupmenu, -1, _("Match case"),
             kind=wx.ITEM_CHECK)
         popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, self.ToogleMatchCase, item)
+        self.Bind(wx.EVT_MENU, self.ToggleMatchCase, item)
         item.Check(tmoglob.opt["nlist/searchOpt"]["matchcase"])
 
         item = wx.MenuItem(popupmenu, -1, _("Use regular expressions"),
             kind=wx.ITEM_CHECK)
         popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, self.ToogleMatchRE, item)
+        self.Bind(wx.EVT_MENU, self.ToggleMatchRE, item)
         item.Check(tmoglob.opt["nlist/searchOpt"]["re"])
 
         item = wx.MenuItem(popupmenu, -1, _("Inverse"),
             kind=wx.ITEM_CHECK)
         popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, self.ToogleInverseMode, item)
+        self.Bind(wx.EVT_MENU, self.ToggleInverseMode, item)
         item.Check(tmoglob.opt["nlist/searchOpt"]["inverse"])
 
         return popupmenu
 
     #=========================================================================#
 
-    def ToogleShowEmptyNodes(self, event):
+    def ToggleShowEmptyNodes(self, event):
         tmoglob.opt["nlist/searchOpt"]["showempty"] = event.IsChecked()
         self.UpdateTitle()
         self.UpdateList()
 
-    def ToogleMatchCase(self, event):
+    def ToggleMatchCase(self, event):
         tmoglob.opt["nlist/searchOpt"]["matchcase"] = event.IsChecked()
         self.UpdateList()
 
-    def ToogleMatchRE(self, event):
+    def ToggleMatchRE(self, event):
         tmoglob.opt["nlist/searchOpt"]["re"] = event.IsChecked()
         self.UpdateList()
 
-    def ToogleInverseMode(self, event):
+    def ToggleInverseMode(self, event):
         tmoglob.opt["nlist/searchOpt"]["inverse"] = event.IsChecked()
         self.UpdateList()
 

@@ -162,8 +162,7 @@ class StudentEditDialog(wx.Dialog):
             # check completeness
             if not name[0]:
                 msgdlg = wx.MessageDialog(self,
-                    _("Student has no name. "
-                    "The name is the basic condition for saving!"),
+                    _("Student has no name!"),
                     _("Error"), wx.OK|wx.ICON_ERROR)
                 msgdlg.ShowModal()
                 return ID_CANCEL

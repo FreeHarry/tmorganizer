@@ -4,10 +4,10 @@
 Name:        tmogui.py
 Author:      Hanöfner Harald
 Created:     04.11.2015
-Modified:    17.07.2017
+Modified:    23.07.2017
 Copyright:   (C) 2016-2017 by Hanöfner
 Licence:     GNU General Public License
-Version:     1.7.0
+Version:     1.7.1
 OS:          Windows
 ===============================================================================
 
@@ -17,8 +17,8 @@ Jehovahs Witnesses.
 
 """
 
-__version__ =  "1.7.0"
-__date__ = "17.07.2017"
+__version__ =  "1.7.1"
+__date__ = "23.07.2017"
 __author__ = "Hanöfner Harald"
 
 import wx
@@ -69,13 +69,11 @@ import checkdlg
 import allocdlg
 import renamedlg
 
-
 _search_modes = {
     0:_("Search in all"),
     1:_("Search in open"),
     2:_("Search until end"),
     }
-
 
 #=============================================================================#
 
@@ -95,8 +93,8 @@ class TMOWin(wx.Frame):
 
         # menu and toolbar item buffers; offers separated access to specific
         #  item classes
-        self.menu_items = {"project":[], "save":[], "toogle":[]}
-        self.tbar_items = {"project":[], "save":[], "toogle":[], "notify":[],
+        self.menu_items = {"project":[], "save":[], "toggle":[]}
+        self.tbar_items = {"project":[], "save":[], "toggle":[], "notify":[],
             "user":[]}
 
         # set program icon
@@ -250,19 +248,19 @@ class TMOWin(wx.Frame):
         self.menu5.Append(item)
         self.Bind(wx.EVT_MENU, self.ToggleDetails, item)
         item.Check(tmoglob.opt["view/showDetails"])
-        self.menu_items["toogle"].append(item)
+        self.menu_items["toggle"].append(item)
 
         self.menu5.AppendSeparator()
         item = wx.MenuItem(self.menu5, -1, _("Show grid style"),
             kind=wx.ITEM_CHECK)
         self.menu5.Append(item)
-        self.Bind(wx.EVT_MENU, self.ToogleGridStyle, item)
+        self.Bind(wx.EVT_MENU, self.ToggleGridStyle, item)
         item.Check(tmoglob.opt["view/showGrid"])
 
         item = wx.MenuItem(self.menu5, -1, _("Show zebra style"),
             kind=wx.ITEM_CHECK)
         self.menu5.Append(item)
-        self.Bind(wx.EVT_MENU, self.ToogleZebraStyle, item)
+        self.Bind(wx.EVT_MENU, self.ToggleZebraStyle, item)
         item.Check(tmoglob.opt["view/showZebra"])
 
         self.menu6 = wx.Menu()
@@ -431,7 +429,7 @@ class TMOWin(wx.Frame):
         self.tb1.ToggleTool(idn, tmoglob.opt["view/showDetails"])
         self.Bind(wx.EVT_TOOL, self.ToggleDetails, id=idn)
         self.tbar_items["project"].append(idn)
-        self.tbar_items["toogle"].append(idn)
+        self.tbar_items["toggle"].append(idn)
 
         self.tb1.AddSeparator()
         idn = wx.NewId()
@@ -548,12 +546,13 @@ class TMOWin(wx.Frame):
             Caption(_("Main toolbar")).
             Name("ToolBar1"))
 
-        # save/create empty window layout (perspective)
-        self.perspective0 = self.mgr.SavePerspective()
+        # buffer for layout perspectives
+        self.perspectives = {}
+        self.perspectives[0] = self.mgr.SavePerspective()  # empty perspective
 
         # add further panes
         self.mgr.AddPane(self.schedulepanel,
-            aui.AuiPaneInfo().CenterPane().
+            aui.AuiPaneInfo().CenterPane().Layer(0).
             Maximize().
             CaptionVisible(True).
             CloseButton(False).
@@ -565,7 +564,7 @@ class TMOWin(wx.Frame):
             Name("SchedulePanel"))
 
         self.mgr.AddPane(self.allocationpanel,
-            aui.AuiPaneInfo().Right().
+            aui.AuiPaneInfo().Right().Layer(0).Position(0).
             CaptionVisible(True).
             CloseButton(False).
             MinSize((100, 100)).
@@ -577,7 +576,7 @@ class TMOWin(wx.Frame):
             Name("AllocationPanel"))
 
         self.mgr.AddPane(self.nodelist,
-            aui.AuiPaneInfo().Right().
+            aui.AuiPaneInfo().Right().Layer(0).Position(1).
             CaptionVisible(True).
             CloseButton(False).
             MinSize((100, 100)).
@@ -589,7 +588,7 @@ class TMOWin(wx.Frame):
             Name("NodePanel"))
 
         self.mgr.AddPane(self.detailswin,
-            aui.AuiPaneInfo().Bottom().
+            aui.AuiPaneInfo().Bottom().Layer(0).Position(2).
             CaptionVisible(True).
             CloseButton(False).
             MinSize((100, 100)).
@@ -601,49 +600,42 @@ class TMOWin(wx.Frame):
             Name("DetailsPanel"))
 
         # save/create standard layouts (perspectives)
-        self.mgr.MaximizePane(self.mgr.GetPane(self.schedulepanel))
-        self.mgr.RestorePane(self.mgr.GetPane(self.schedulepanel))
-        self.perspective1 = self.mgr.SavePerspective()
+        self.perspectives[1] = self.mgr.SavePerspective()
 
         self.mgr.GetPane(self.nodelist).Bottom()
-        self.perspective2 = self.mgr.SavePerspective()
+        self.perspectives[2] = self.mgr.SavePerspective()
 
         self.mgr.GetPane(self.allocationpanel).Left()
-        self.perspective3 = self.mgr.SavePerspective()
+        self.perspectives[3] = self.mgr.SavePerspective()
 
         self.mgr.GetPane(self.nodelist).Left()
-        self.perspective4 = self.mgr.SavePerspective()
+        self.perspectives[4] = self.mgr.SavePerspective()
 
         self.mgr.GetPane(self.allocationpanel).Bottom()
         self.mgr.GetPane(self.nodelist).Bottom()
-        self.perspective5 = self.mgr.SavePerspective()
+        self.perspectives[5] = self.mgr.SavePerspective()
 
         self.mgr.GetPane(self.allocationpanel).Right().Layer(2)
-        self.mgr.GetPane(self.detailswin).Bottom().Layer(1)
-        self.perspective6 = self.mgr.SavePerspective()
+        self.mgr.GetPane(self.detailswin).Right().Bottom().Layer(1)
+        self.perspectives[6] = self.mgr.SavePerspective()
 
         self.mgr.GetPane(self.allocationpanel).Left().Layer(2)
-        self.perspective7 = self.mgr.SavePerspective()
+        self.perspectives[7] = self.mgr.SavePerspective()
 
-        self.mgr.GetPane(self.allocationpanel).Floatable(True).Dockable(True).Left()
-        self.mgr.GetPane(self.nodelist).Floatable(True).Dockable(True).Bottom()
-        self.mgr.GetPane(self.detailswin).Floatable(True).Dockable(True).Bottom()
-        self.perspectiveFree = self.mgr.SavePerspective()
+        self.mgr.GetPane(self.allocationpanel).Floatable(True).Dockable(True)
+        self.mgr.GetPane(self.nodelist).Floatable(True).Dockable(True)
+        self.mgr.GetPane(self.detailswin).Floatable(True).Dockable(True)
+        self.perspectives["free"] = self.mgr.SavePerspective()
 
         # set empty layout (perspective) as startup default
-        self.mgr.LoadPerspective(self.perspective0, False)
+        self.mgr.LoadPerspective(self.perspectives[0], False)
 
-        # load/set last dimension and perspective
+        # load/set last dimension
         self.SetMinSize(self.GetSize())
         self.Fit()
         tmoglob.opt["dimensions"] = hhGuiDimension.Dimension(
             tmoglob.opt["dimensions"])
         tmoglob.opt["dimensions"].load_dim(self)
-        tmoglob.opt["dimensions"].load_dim(self.mgr)
-
-        # load/set current perspective
-        if not tmoglob.opt["perspective"][1]:
-            tmoglob.opt["perspective"] = [1, self.perspective1]  # layout 1
 
         self.HideMainView()  # default is hide; if no project is opened
 
@@ -683,8 +675,8 @@ class TMOWin(wx.Frame):
             self.searchc1.SetFocus()
             self.searchc1.SetInsertionPointEnd()
         elif key == wx.WXK_F9:
-            if self.schedulepanel.IsShown():
-                centerpane = self.mgr.GetPane(self.schedulepanel)
+            centerpane = self.mgr.GetPane(self.schedulepanel)
+            if centerpane.IsShown():
                 if centerpane.IsMaximized():
                     self.mgr.RestorePane(centerpane)
                 else:
@@ -1422,27 +1414,28 @@ class TMOWin(wx.Frame):
         self.mgr.Update()
 
     def ShowMainView(self):
-        self.mgr.LoadPerspective(self.perspective0, False)  # first reset to empty
-        self.mgr.LoadPerspective(tmoglob.opt["perspective"][1])
-        if not self.schedulepanel.IsShown():
-            self.ShowPerspective1(None)
+        self.mgr.LoadPerspective(self.perspectives[0], False)  # first reset to empty
+        self.mgr.LoadPerspective(tmoglob.opt["perspective"][1], False)
+        if not self.mgr.GetPane(self.schedulepanel).IsShown():
+            # load default perspective
+            active = tmoglob.opt["perspective"][0]
+            tmoglob.opt["perspective"] = [active, self.perspectives[active]]
+            self.mgr.LoadPerspective(tmoglob.opt["perspective"][1], False)
         self.mgr.GetPane(self.detailswin).Show(tmoglob.opt["view/showDetails"])
-        self.menu_items["toogle"][0].Check(tmoglob.opt["view/showDetails"])
-        self.tb1.ToggleTool(self.tbar_items["toogle"][0], tmoglob.opt["view/showDetails"])
+        self.menu_items["toggle"][0].Check(tmoglob.opt["view/showDetails"])
+        self.tb1.ToggleTool(self.tbar_items["toggle"][0], tmoglob.opt["view/showDetails"])
         self.ResetGlobalSelectionBuffer()
         self.ResetMainViewPaneIcons()
         self.ResetMenuAndToolbarStates(True)
         self.UpdateMainView()
 
     def HideMainView(self):
-        if self.schedulepanel.IsShown():
+        if self.mgr.GetPane(self.schedulepanel).IsShown():
             tmoglob.opt["perspective"][1] = self.mgr.SavePerspective()
-            self.mgr.LoadPerspective(self.perspective0)
+            self.mgr.LoadPerspective(self.perspectives[0])
         self.ResetMenuAndToolbarStates(False)
 
     def ResetMenuAndToolbarStates(self, state):
-        self.tb1.SetToolNormalBitmap(self.tbar_items["user"][1],
-            tmoimg.bmp(r"write-off"))
         for item in self.menu_items["project"]:
             item.Enable(state)
         for item in self.tbar_items["project"]:
@@ -1503,41 +1496,38 @@ class TMOWin(wx.Frame):
     #=========================================================================#
 
     def ShowPerspective1(self, event):
-        tmoglob.opt["perspective"] = [1, self.perspective1]
+        tmoglob.opt["perspective"] = [1, self.perspectives[1]]
         self.ShowMainView()
 
     def ShowPerspective2(self, event):
-        tmoglob.opt["perspective"] = [2, self.perspective2]
+        tmoglob.opt["perspective"] = [2, self.perspectives[2]]
         self.ShowMainView()
 
     def ShowPerspective3(self, event):
-        tmoglob.opt["perspective"] = [3, self.perspective3]
+        tmoglob.opt["perspective"] = [3, self.perspectives[3]]
         self.ShowMainView()
 
     def ShowPerspective4(self, event):
-        tmoglob.opt["perspective"] = [4, self.perspective4]
+        tmoglob.opt["perspective"] = [4, self.perspectives[4]]
         self.ShowMainView()
 
     def ShowPerspective5(self, event):
-        tmoglob.opt["perspective"] = [5, self.perspective5]
+        tmoglob.opt["perspective"] = [5, self.perspectives[5]]
         self.ShowMainView()
 
     def ShowPerspective6(self, event):
-        tmoglob.opt["perspective"] = [6, self.perspective6]
+        tmoglob.opt["perspective"] = [6, self.perspectives[6]]
         self.ShowMainView()
 
     def ShowPerspective7(self, event):
-        tmoglob.opt["perspective"] = [7, self.perspective7]
+        tmoglob.opt["perspective"] = [7, self.perspectives[7]]
         self.ShowMainView()
 
     def ShowPerspectiveFree(self, event):
-        tmoglob.opt["perspective"] = ["free", self.perspectiveFree]
+        tmoglob.opt["perspective"] = ["free", self.perspectives["free"]]
         self.ShowMainView()
 
     def FoldUnfoldTree(self, event):
-        if not self.schedulepanel.IsShown():
-            return
-
         self.scheduletree.Freeze()
 
         # search all folded and unfolded items
@@ -1568,9 +1558,6 @@ class TMOWin(wx.Frame):
         self.scheduletree.Thaw()
 
     def ToggleDetails(self, event):
-        if not self.schedulepanel.IsShown():
-            return
-
         state = self.mgr.GetPane(self.detailswin).IsShown()^1
         tmoglob.opt["view/showDetails"] = state
 
@@ -1579,19 +1566,19 @@ class TMOWin(wx.Frame):
             tmoglob.opt["perspective"][1] = self.mgr.SavePerspective()
 
         self.mgr.GetPane(self.detailswin).Show(state)
-        self.menu_items["toogle"][0].Check(state)
-        self.tb1.ToggleTool(self.tbar_items["toogle"][0], state)
+        self.menu_items["toggle"][0].Check(state)
+        self.tb1.ToggleTool(self.tbar_items["toggle"][0], state)
         self.ResetMenuAndToolbarStates(True)
         self.UpdateMainView(tree=False, alist=False, nlist=False)
 
-    def ToogleGridStyle(self, event):
+    def ToggleGridStyle(self, event):
         state = tmoglob.opt["view/showGrid"]^1
         tmoglob.opt["view/showGrid"] = state
         for win in [self.allocationlist, self.scheduletree, self.nodelist]:
             win.ShowGridStyle(state)
             win.Refresh()
 
-    def ToogleZebraStyle(self, event):
+    def ToggleZebraStyle(self, event):
         state = tmoglob.opt["view/showZebra"]^1
         tmoglob.opt["view/showZebra"] = state
         self.scheduletree.ShowZebraStyle(state)
@@ -1761,8 +1748,12 @@ class TMOWin(wx.Frame):
             if tmoglob.p.fname and tmoglob.opt["backup/atClosing"]:
                 self.create_backup(tmoglob.p.fname)  # evt. make backup
 
-            # save last perspective
-            tmoglob.opt["dimensions"].save_dim(self.mgr)
+            # restore the pane before save perspective
+            centerpane = self.mgr.GetPane(self.schedulepanel)
+            if centerpane.IsMaximized():
+                self.mgr.RestorePane(centerpane)
+            tmoglob.opt["perspective"][1] = self.mgr.SavePerspective()
+
             tmoglob.p.unlock()
         else:
             tmoglob.opt["lastFile"][1] = None
@@ -2605,7 +2596,7 @@ class TMOWin(wx.Frame):
         dlg = hhScrollMsgDlg.ScrolledMessageDialog(self, title, htmlmsg,
             msgmode="HTML", size=(500, 220), style=wx.DEFAULT_DIALOG_STYLE)
         dlg.SetFont(wx.SystemSettings.GetFont(wx.SYS_DEFAULT_GUI_FONT))
-        dlg.ShowGoButtons(False)
+        dlg.ShowViewPosButton(False)
         dlg.CenterOnParent()
         dlg.ShowModal()
 
@@ -2626,7 +2617,7 @@ class TMOWin(wx.Frame):
         dlg = hhScrollMsgDlg.ScrolledMessageDialog(self, title, htmlmsg,
             msgmode="HTML", size=(400, 320), style=wx.DEFAULT_DIALOG_STYLE)
         dlg.SetFont(wx.SystemSettings.GetFont(wx.SYS_DEFAULT_GUI_FONT))
-        dlg.ShowGoButtons(False)
+        dlg.ShowViewPosButton(False)
         dlg.CenterOnParent()
         dlg.ShowModal()
 
@@ -2762,6 +2753,10 @@ class BaseApp(wx.App):
             tmoglob.remove_path(tmoglob.templdir, "user")
             tmoglob.remove_path(tmoglob.templdir, "default")
             tmoglob.remove_path(tmoglob.configdir, "language")
+
+        # reset options for version < 1.7.1
+        if [0] < curversion < [1, 7, 1]:
+            opt.reset(default, "dimensions", "perspective")
 
         # update the version string
         opt["version"] = __version__
