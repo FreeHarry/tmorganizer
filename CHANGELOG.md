@@ -1,5 +1,39 @@
-# **Changelog**
+# Changelog
 All notable changes to TMOrganizer will be documented in this file.
+
+---
+## [2.2.post2] - 2019-08-03
+
+### Fixed
+- Unexceptional cancellation when sending email notifications due a bug in the
+  programming language Python 3.7 itself.
+
+---
+## [2.2] - 2019-07-31
+
+### Added
+- New checkbox 'When swapping assignments' on the tab 'Warnings' of application
+  settings.
+- Printing 'LMM Assignment sheets': All assignment titles inside the section
+  'Apply yourself to the field ministry' will be printed together with the
+  positioning-id of the assignment.
+
+### Changed
+- Show a dialog instead a menu when swapping assignments and allow the user to
+  select which assignment attributes she/he wants to exchange.
+- Some checkboxes on the tab 'Warnings' of application settings were renamed.
+
+### Removed
+- Checkbox 'Show always a selection menu after drag and drop swapping' and 'Ask
+  while swapping assignments' on the tab 'Display' of application settings.
+
+### Fixed
+- Wrong dialog page opened when auto-showing notes in the project properties at
+  application start.
+- Auto-including the study at assignment swapping without the possibility for
+  excluding it.
+- Confusing save status in the toolbar if no write permissions available.
+- Other minor bugfixes and improvements.
 
 ---
 ## [2.1.1] - 2019-02-09
@@ -35,11 +69,11 @@ All notable changes to TMOrganizer will be documented in this file.
 - Some gui enhancements.
 
 ### Removed
-- Checkbox 'Student absences' in tab 'Warnings' of application settings. Student
-  absences are now permanently blocked for allocating.
+- Checkbox 'Student absences' on the tab 'Warnings' of application settings.
+  Student absences are now permanently blocked for allocating.
 
 ### Fixed
-- Other minor bugfixes and improvements
+- Other minor bugfixes and improvements.
 
 ---
 ## [2.0] - 2018-12-12
@@ -83,8 +117,7 @@ to be imported again.
 - Various gui enhancements.
 - Extensive code refactoring and improving.
 - Starting from this version only 64-bit is supported.
-- Update to database version 1.7.0
-- Update internally to Python 3.6.7.
+- Update to database version 1.7.0.
 
 ### Removed
 - Side panel with Studies from Student manager.
@@ -99,7 +132,7 @@ to be imported again.
 
 ### Fixed
 - Fix bug 'unknown encoding: idna' while update check is running.
-- Other minor bugfixes and improvements
+- Other minor bugfixes and improvements.
 
 ---
 ## [1.7.4] - 2017-12-03

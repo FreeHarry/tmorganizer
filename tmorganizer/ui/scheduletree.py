@@ -16,7 +16,7 @@ import aclib.etc
 from tmorganizer import conf
 from tmorganizer.core import units, agents
 from tmorganizer.ui import basetree, dragging
-from tmorganizer.ui.dialogs import allocdlg, conflictdlg
+from tmorganizer.ui.dialogs import allocdlg, conflictdlg, checkdlg
 
 
 COLUMNS = [
@@ -255,15 +255,13 @@ class ScheduleTree(basetree.BaseTree):
 
         item = event.GetItem()
         point = event.GetPoint()
-        is_ctrl_down = event.IsCtrlDown()
         level = self.ItemToLevel(item)
 
         allocator = agents.get_allocator(level.data)
-        if not self.dragimage.from_outside and \
-                (conf.opt["display/popupAtDnd"] or is_ctrl_down):
-            self.OnDropPopupMenu(point, allocator, item)
-        else:
+        if self.dragimage.from_outside:
             self.ApplyDropData(allocator, item)
+        else:
+            self.OnDropPopupMenu(point, allocator, item)
 
     def OnDropPopupMenu(self, point, allocator, item):
         dragdata = self.dragimage.data
@@ -271,22 +269,12 @@ class ScheduleTree(basetree.BaseTree):
 
         popupmenu = wx.Menu()
 
-        item = wx.MenuItem(popupmenu, -1, _("Swap students and assistants"))
+        item = wx.MenuItem(popupmenu, -1, _("Swap"))
         popupmenu.Append(item)
         self.Bind(wx.EVT_MENU, aclib.etc.ffunc(
-            self.ApplyDropData, *(args+(1,))), item)
+            self.ApplyDropData, *args), item)
 
-        item = wx.MenuItem(popupmenu, -1, _("Swap students only"))
-        popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, aclib.etc.ffunc(
-            self.ApplyDropData, *(args+(2,))), item)
-
-        item = wx.MenuItem(popupmenu, -1, _("Swap assistants only"))
-        popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, aclib.etc.ffunc(
-            self.ApplyDropData, *(args+(3,))), item)
-
-        # Collect allocation agents and further menu items
+        # Collect allocation agents and build other menu items
         allocators = [agents.get_allocator(s)
                       for s in ([dragdata.n.get_student()] +
                                 dragdata.n.get_assistant_students()) if s]
@@ -298,7 +286,7 @@ class ScheduleTree(basetree.BaseTree):
                     _("Allocate '{name}' new").format(name=a.s.get_name_str()))
                 popupmenu.Append(item)
                 self.Bind(wx.EVT_MENU, aclib.etc.ffunc(
-                    self.ApplyDropData, *(args+(a,))), item)
+                    self.ApplyDropData, *(args + (a, True))), item)
 
         self.PopupMenu(popupmenu, point)
         popupmenu.Destroy()
@@ -318,50 +306,56 @@ class ScheduleTree(basetree.BaseTree):
 
         return True
 
-    def SwapNodes(self, srcnode, dstnode, dropmode=0):
+    def SwapNodes(self, srcnode, dstnode):
         # Build temp nodes for checking
         node1 = srcnode.get_deepcopy()
         node2 = dstnode.get_deepcopy()
 
-        # Preset temp node swaping and swap mode
-        if dropmode in (0, 1):
-            node1.name, node2.name = node2.name, node1.name
-            node1.assistants, node2.assistants = \
-                node2.assistants, node1.assistants
-            swapmode = ["name", "assistants", "study", "study_src", "notified"]
-        elif dropmode == 2:
-            node1.name, node2.name = node2.name, node1.name
-            swapmode = ["name", "study", "study_src", "notified"]
-        elif dropmode == 3:
-            node1.assistants, node2.assistants = \
-                node2.assistants, node1.assistants
-            swapmode = ["assistants"]
-        else:
-            raise Exception("Wrong drop mode")
+        # Set up and show swapping dialog
+        choices = [d[0] for d in conf.SWAP_NODE_ATTRIBUTES]
+        dlg = checkdlg.CheckDialog(self.parent, _("Swap assignments"), choices)
+        dlg.SetSelection(conf.opt["tree/swapNodeAttr"])
+        if dlg.ShowModal() != wx.ID_OK:
+            return
 
-        # Check and show warnings in an dialog if there are one
-        if conflictdlg.FindConflicts(
-                self.parent, node1, node2,
-                ask_before_swap=conf.opt["display/askAtSwap"]):
-            return False
+        sel = conf.opt["tree/swapNodeAttr"] = dlg.GetSelection()
+        dlg.Destroy()
+        if not sel:
+            return
+
+        swapmode = []
+        for i in sel:
+            swapmode.extend(conf.SWAP_NODE_ATTRIBUTES[i][1])
+
+        # Prepare and preset temporary nodes for correct conflict checking and
+        # do it, but only if names are involved in swapping.
+        if conf.opt["warning/atSwapping"] and ("name" in swapmode or
+                "assistants" in swapmode):
+            if "name" in swapmode:
+                node1.name, node2.name = node2.name, node1.name
+            if "assistants" in swapmode:
+                node1.assistants, node2.assistants = \
+                    node2.assistants, node1.assistants
+            if conflictdlg.FindConflicts(self.parent, node1, node2):
+                return False
 
         # Do swap with according swap mode
         conf.p.meetings.swap(srcnode, dstnode, swapmode)
 
-        # Reset notify states too, if future-dates are changed
+        # Reset notify states too if future-dates are changed
         for node in (srcnode, dstnode):
             if node.is_dt_in_future():
                 node.notified = []
 
         return True
 
-    def ApplyDropData(self, dropdata, dropitem, dropmode=0):
-        dragdata = self.dragimage.data
-        if isinstance(dropmode, agents.Allocator):
-            dragdata = dropmode
+    def ApplyDropData(self, dropdata, dropitem, dragdata=None,
+                      force_allocate=False):
+        if dragdata is None:
+            dragdata = self.dragimage.data
 
         # Set from allocation list or copy inside the schedule tree
-        if self.dragimage.from_outside or dragdata == dropmode:
+        if self.dragimage.from_outside or force_allocate:
             dlg = allocdlg.AllocDialog(self.mainwin)
             dlg.InitWorkMode(dragdata, dropdata)
             if dlg.ShowModal() != wx.ID_OK:
@@ -373,7 +367,7 @@ class ScheduleTree(basetree.BaseTree):
 
         # Swap inside the schedule tree
         else:
-            if not self.SwapNodes(dragdata.n, dropdata.n, dropmode):
+            if not self.SwapNodes(dragdata.n, dropdata.n):
                 return
             self.RefreshItem(self.dragimage.item)
 

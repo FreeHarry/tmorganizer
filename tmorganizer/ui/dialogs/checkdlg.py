@@ -86,7 +86,7 @@ class CheckDialog(wx.Dialog):
     def __init__(self, parent, title, choices=[], add_multi_item=False,
                  size=(250, 250)):
         super().__init__(parent, -1, title, pos=(-1, -1), size=size,
-                         style=wx.DEFAULT_DIALOG_STYLE)
+                         style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
         self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
 
         self.parent = parent

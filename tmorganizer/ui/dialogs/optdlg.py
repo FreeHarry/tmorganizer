@@ -245,23 +245,14 @@ class Display(wx.Panel):
             _("Show details at student or assignment drag and drop"))
         self.cb3.SetValue(conf.opt["display/detailsAtDnd"])
 
-        self.cb4 = wx.CheckBox(
-            self, -1,
-            _("Show always a selection menu after drag and drop swapping"))
-        self.cb4.SetValue(conf.opt["display/popupAtDnd"])
-
-        self.cb5 = wx.CheckBox(self, -1,
-                               _("Ask while swapping assignments"))
-        self.cb5.SetValue(conf.opt["display/askAtSwap"])
-
-        self.cb6 = wx.CheckBox(self, -1,
+        self.cb10 = wx.CheckBox(self, -1,
                                _("Fold blocked meetings"))
-        self.cb6.SetValue(conf.opt["display/foldBlckMtg"])
+        self.cb10.SetValue(conf.opt["display/foldBlckMtg"])
 
-        self.cb7 = wx.CheckBox(self, -1,
+        self.cb11 = wx.CheckBox(self, -1,
                                _("Fold expired meetings, after"))
-        self.cb7.SetValue(conf.opt["display/foldExpiredMtg"][0])
-        self.Bind(wx.EVT_CHECKBOX, self.OnCheckBox5, self.cb7)
+        self.cb11.SetValue(conf.opt["display/foldExpiredMtg"][0])
+        self.Bind(wx.EVT_CHECKBOX, self.OnCheckBox5, self.cb11)
 
         self.sc1 = wx.SpinCtrl(
             self, -1,
@@ -281,7 +272,7 @@ class Display(wx.Panel):
 
         # Sizer
         self.Box10 = wx.BoxSizer(wx.HORIZONTAL)
-        self.Box10.Add(self.cb7, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 0)
+        self.Box10.Add(self.cb11, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 0)
         self.Box10.Add(self.sc1, 0, wx.EXPAND | wx.RIGHT, 3)
         self.Box10.Add(self.st1, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 0)
 
@@ -294,11 +285,9 @@ class Display(wx.Panel):
         self.Box50.Add(self.cb1, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
         self.Box50.Add(self.cb2, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
         self.Box50.Add(self.cb3, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
-        self.Box50.Add(self.cb4, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
-        self.Box50.Add(self.cb5, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
         self.Box50.Add(wx.StaticLine(stbox1), 0,
                        wx.EXPAND | wx.TOP | wx.BOTTOM, 5)
-        self.Box50.Add(self.cb6, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
+        self.Box50.Add(self.cb10, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
         self.Box50.Add(self.Box10, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
         self.Box50.Add(wx.Size(-1, -1), 1, wx.EXPAND | wx.ALL, 2)
         self.Box50.Add(wx.StaticLine(stbox1), 0,
@@ -311,7 +300,7 @@ class Display(wx.Panel):
         self.SetSizer(self.BoxAll)
 
     def OnCheckBox5(self, event):
-        state = self.cb7.GetValue()
+        state = self.cb11.GetValue()
         self.sc1.Enable(state)
         event.Skip()
 
@@ -319,10 +308,8 @@ class Display(wx.Panel):
         conf.opt["display/hideMtgTitle"] = self.cb1.GetValue()
         conf.opt["display/show_exact_time"] = self.cb2.GetValue()
         conf.opt["display/detailsAtDnd"] = self.cb3.GetValue()
-        conf.opt["display/popupAtDnd"] = self.cb4.GetValue()
-        conf.opt["display/askAtSwap"] = self.cb5.GetValue()
-        conf.opt["display/foldBlckMtg"] = self.cb6.GetValue()
-        conf.opt["display/foldExpiredMtg"][0] = self.cb7.GetValue()
+        conf.opt["display/foldBlckMtg"] = self.cb10.GetValue()
+        conf.opt["display/foldExpiredMtg"][0] = self.cb11.GetValue()
         conf.opt["display/foldExpiredMtg"][1] = int(self.sc1.GetValue())
         conf.opt["display/scopeExtn"] = int(self.sc2.GetValue())
 
@@ -435,16 +422,20 @@ class Warnings(wx.Panel):
         self.cb6.SetValue(conf.opt["warning/assistAllocMsg"])
 
         self.cb10 = wx.CheckBox(
-            self, -1, _(r"Ignore warnings for already allocated names"))
-        self.cb10.SetValue(conf.opt["warning/ignAssigned"])
+            self, -1, _(r"When swapping assignments"))
+        self.cb10.SetValue(conf.opt["warning/atSwapping"])
 
         self.cb11 = wx.CheckBox(
-            self, -1, _(r"Ignore allocation notes at new-allocating"))
-        self.cb11.SetValue(conf.opt["warning/ignAllocMsgForNew"])
+            self, -1, _(r"For already allocated names"))
+        self.cb11.SetValue(conf.opt["warning/forAssigned"])
 
         self.cb12 = wx.CheckBox(
-            self, -1, _(r"Show warnings also at Assignment-Edit-Dialog"))
+            self, -1, _(r"In the Assignment-Edit-Dialog"))
         self.cb12.SetValue(conf.opt["warning/atNodeDlg"])
+
+        self.cb20 = wx.CheckBox(
+            self, -1, _(r"Ignore allocation notes at new-allocating"))
+        self.cb20.SetValue(conf.opt["warning/ignAllocMsgForNew"])
 
         self.st1 = wx.StaticText(self, -1, _("Warning period:"))
         self.sc1 = wx.SpinCtrl(self, -1,
@@ -478,6 +469,9 @@ class Warnings(wx.Panel):
         self.Box50.Add(self.cb10, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
         self.Box50.Add(self.cb11, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
         self.Box50.Add(self.cb12, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
+        self.Box50.Add(wx.StaticLine(stbox1), 0,
+                       wx.EXPAND | wx.TOP | wx.BOTTOM, 5)
+        self.Box50.Add(self.cb20, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
         self.Box50.Add(wx.Size(-1, -1), 1, wx.EXPAND | wx.ALL, 2)
         self.Box50.Add(wx.StaticLine(stbox1), 0,
                        wx.EXPAND | wx.TOP | wx.BOTTOM, 5)
@@ -495,9 +489,10 @@ class Warnings(wx.Panel):
         conf.opt["warning/familyNameToAssist"] = self.cb4.GetValue()
         conf.opt["warning/stdntAllocMsg"] = self.cb5.GetValue()
         conf.opt["warning/assistAllocMsg"] = self.cb6.GetValue()
-        conf.opt["warning/ignAssigned"] = self.cb10.GetValue()
-        conf.opt["warning/ignAllocMsgForNew"] = self.cb11.GetValue()
+        conf.opt["warning/atSwapping"] = self.cb10.GetValue()
+        conf.opt["warning/forAssigned"] = self.cb11.GetValue()
         conf.opt["warning/atNodeDlg"] = self.cb12.GetValue()
+        conf.opt["warning/ignAllocMsgForNew"] = self.cb20.GetValue()
         conf.opt["warning/period"] = int(self.sc1.GetValue())
 
 

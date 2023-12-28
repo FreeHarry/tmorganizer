@@ -1253,7 +1253,7 @@ class BaseFrame(wx.Frame):
                     if not (name in newnode.assistants or name == newnode.name):
                         apos -= 1
 
-                    # Similar update concept as in scheduletree.applydropdata!
+                    # Similar update concept as in scheduletree.ApplyDropData!
                     self.scheduletree.UpdateNode(newnode, dropdata.n)
                     conf.p.meetings.update_core_buffers()
                     self.scheduletree.RefreshItem(curitem)
@@ -1553,6 +1553,9 @@ class BaseFrame(wx.Frame):
 
     def SetModify(self, state=True):
         self.is_modify = state
+        if conf.opt["general/cloudCheck"]:
+            if self.permissions.in_progress or not self.permissions.write:
+                state = False
         for item in self.tbar_items["save"]:
             self.tb1.EnableTool(item, state)
         for item in self.menu_items["save"]:
@@ -1723,7 +1726,7 @@ class BaseFrame(wx.Frame):
         # Open notes contingently
         if conf.opt["props/showNotesAtOpen"]:
             if conf.p.properties.get("notes", ""):
-                wx.CallAfter(self.EditProperties, None, 2)
+                wx.CallAfter(self.EditProperties, None, 3)
 
     def OpenProject(self, event):
         # Open new
@@ -1799,7 +1802,7 @@ class BaseFrame(wx.Frame):
         return True
 
     def SaveProjectAtClosing(self):
-        if conf.p and self.is_modify:
+        if conf.p and self.is_modify and self.permissions.write:
             msgdlg = wx.MessageDialog(
                 self,
                 _("Save opened TMO-Project?"),
@@ -2535,8 +2538,10 @@ class BaseFrame(wx.Frame):
                     wx.CallAfter(change_bmp, 0)
 
                 elif not basic.is_cloud_accessible(conf.p.fname):
-                    if not conf.p:
-                        continue  # if project was closed during cloud check!
+                    if not conf.p or not conf.opt["general/cloudCheck"]:
+                        # If project was closed or cloud check was disabled
+                        # during the running cloud check!
+                        continue
                     conf.p.unlock()
                     self.permissions.update(
                         False,

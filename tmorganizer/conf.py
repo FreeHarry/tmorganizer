@@ -100,8 +100,6 @@ OPT_DEFAULT = dict([
     ("display/hideMtgTitle", False),
     ("display/show_exact_time", True),
     ("display/detailsAtDnd", True),
-    ("display/askAtSwap", False),
-    ("display/popupAtDnd", True),
     ("display/foldBlckMtg", False),
     ("display/foldExpiredMtg", [False, 0]),
     ("display/scopeExtn", 90),
@@ -127,9 +125,10 @@ OPT_DEFAULT = dict([
     ("warning/familyNameToAssist", True),
     ("warning/stdntAllocMsg", True),
     ("warning/assistAllocMsg", True),
-    ("warning/ignAssigned", False),
-    ("warning/ignAllocMsgForNew", False),
+    ("warning/atSwapping", False),
+    ("warning/forAssigned", False),
     ("warning/atNodeDlg", False),
+    ("warning/ignAllocMsgForNew", False),
     ("warning/period", 60),  # period in days
 
     # Mailing
@@ -151,6 +150,7 @@ OPT_DEFAULT = dict([
     ("backup/atClosing", 20),
 
     # Schedule tree
+    ("tree/swapNodeAttr", [3, 4]),
     ("tree/searchOpt", {
         "mode": 0,  # see conf.MW_SEARCH_MODES
         "matchcase": False,
@@ -365,6 +365,17 @@ STUDY_SOURCES = {
         ),
 }
 STUDY_SOURCES_LIST = list(STUDY_SOURCES.keys())
+
+# The enumeration of possible attributes when swapping nodes/assignments
+SWAP_NODE_ATTRIBUTES = [
+    (_("Title"), ["title"]),
+    (_("Scheme"), ["scheme"]),
+    (_("Typ"), ["typ"]),
+    (_("Student"), ["name", "notified"]),
+    (_("Assistants"), ["assistants"]),
+    (_("Study"), ["study", "study_src"]),
+    (_("Comment"), ["comment"]),
+]
 
 #=============================================================================#
 

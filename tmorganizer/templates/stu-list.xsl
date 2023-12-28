@@ -14,21 +14,17 @@
     xmlns:xalan="http://xml.apache.org/xalan"
     xmlns:javastr="xalan:java/java.lang.String">
 
+  <xsl:import href="extensions.xsl"/>
   <xsl:import href="stu-styles.xsl"/>
   <xsl:output method="xml" indent="yes"/>
 
-  <!-- get language from given parameter and load messages file -->
-  <!-- Using example: "$messages/Name/tmsg[@lang=$lang]" -->
-  <xsl:param name="lang" />
-  <xsl:variable name="messages" select="document('messages.xml')/messages"/>
-
   <xsl:template match="/">
     <fo:root>
-      <!-- some variables -->
+      <!-- Some variables -->
       <xsl:variable name="allstudents" select="/tmo:tmodata/tmo:students/tmo:student"/>
       <xsl:variable name="selstudents" select="/tmo:tmodata/tmo:students/tmo:student[@selected='1']"/>
 
-      <!-- defines the layout master -->
+      <!-- Defines the layout master -->
       <fo:layout-master-set>
         <fo:simple-page-master master-name="MasterPage"
               page-height="29.7cm" page-width="21.0cm" margin="0.8cm">
@@ -38,10 +34,10 @@
         </fo:simple-page-master>
       </fo:layout-master-set>
 
-      <!-- starts actual layout -->
+      <!-- Starts actual layout -->
       <fo:page-sequence master-reference="MasterPage">
 
-        <!-- page header -->
+        <!-- Page header -->
         <fo:static-content flow-name="xsl-region-before">
           <fo:block border-bottom="2.0pt solid #575A5D" padding-bottom="1pt">
             <fo:table xsl:use-attribute-sets="table" border-bottom="0.7pt solid #575A5D">
@@ -55,14 +51,14 @@
                       <fo:inline><xsl:value-of select="/tmo:tmodata/tmo:project/tmo:p_congregation"/></fo:inline>
                       <fo:inline>&#160;&#160;|&#160;&#160;</fo:inline>
                       <fo:inline><xsl:value-of select="count($selstudents)"/></fo:inline>
-                      <fo:inline>&#160;<xsl:value-of select="$messages/Of/tmsg[@lang=$lang]"/>&#160;</fo:inline>
+                      <fo:inline>&#160;<xsl:value-of select="$msg/Of"/>&#160;</fo:inline>
                       <fo:inline><xsl:value-of select="count($allstudents)"/></fo:inline>
                     </fo:block>
                   </fo:table-cell>
 
                   <fo:table-cell xsl:use-attribute-sets="td" padding-bottom="0pt" display-align="after">
                     <fo:block xsl:use-attribute-sets="h1" text-align="right">
-                      <fo:inline><xsl:value-of select="$messages/Students/tmsg[@lang=$lang]"/></fo:inline>
+                      <fo:inline><xsl:value-of select="$msg/Students"/></fo:inline>
                     </fo:block>
                   </fo:table-cell>
 
@@ -72,7 +68,7 @@
           </fo:block>
         </fo:static-content>
 
-        <!-- page footer -->
+        <!-- Page footer -->
         <fo:static-content flow-name="xsl-region-after">
           <fo:block xsl:use-attribute-sets="body" color="#575A5D" font-weight="bold" border-top="2.0pt solid #575A5D" padding-top="1pt">
             <fo:table xsl:use-attribute-sets="table" border-top="0.7pt solid #575A5D">
@@ -103,12 +99,12 @@
           </fo:block>
         </fo:static-content>
 
-        <!-- page body -->
+        <!-- Page body -->
         <fo:flow flow-name="xsl-region-body">
           <fo:block-container xsl:use-attribute-sets="body" font-size="8pt" border="0.7pt solid black">
             <fo:block>
 
-              <!-- build student list -->
+              <!-- Build student list -->
               <fo:table xsl:use-attribute-sets="table">
                 <fo:table-column column-width="14%"/>
                 <fo:table-column column-width="14%"/>
@@ -116,47 +112,47 @@
                 <fo:table-column column-width="30%"/>
                 <fo:table-column column-width="20%"/>
 
-                <!-- header line: name, phone_no, email, group, annotations -->
+                <!-- Header line: name, phone_no, email, group, annotations -->
                 <fo:table-header font-size="10pt">
                   <fo:table-row>
 
                     <fo:table-cell xsl:use-attribute-sets="td3">
                       <fo:block font-weight="bold" text-align="left">
-                          <fo:inline><xsl:value-of select="$messages/Name/tmsg[@lang=$lang]"/></fo:inline>
+                          <fo:inline><xsl:value-of select="$msg/Name"/></fo:inline>
                       </fo:block>
                     </fo:table-cell>
 
                     <fo:table-cell xsl:use-attribute-sets="td3">
                       <fo:block font-weight="bold" text-align="center">
-                          <fo:inline><xsl:value-of select="$messages/PhoneNo/tmsg[@lang=$lang]"/></fo:inline>
+                          <fo:inline><xsl:value-of select="$msg/PhoneNo"/></fo:inline>
                       </fo:block>
                     </fo:table-cell>
 
                     <fo:table-cell xsl:use-attribute-sets="td3">
                       <fo:block font-weight="bold" text-align="center">
-                          <fo:inline><xsl:value-of select="$messages/Email/tmsg[@lang=$lang]"/></fo:inline>
+                          <fo:inline><xsl:value-of select="$msg/Email"/></fo:inline>
                       </fo:block>
                     </fo:table-cell>
 
                     <fo:table-cell xsl:use-attribute-sets="td3">
                       <fo:block font-weight="bold" text-align="center">
-                          <fo:inline><xsl:value-of select="$messages/Group/tmsg[@lang=$lang]"/></fo:inline>
+                          <fo:inline><xsl:value-of select="$msg/Group"/></fo:inline>
                       </fo:block>
                     </fo:table-cell>
 
                     <fo:table-cell xsl:use-attribute-sets="td3">
                       <fo:block font-weight="bold" text-align="center">
-                          <fo:inline><xsl:value-of select="$messages/Annotations/tmsg[@lang=$lang]"/></fo:inline>
+                          <fo:inline><xsl:value-of select="$msg/Annotations"/></fo:inline>
                       </fo:block>
                     </fo:table-cell>
 
                   </fo:table-row>
                 </fo:table-header>
 
-                <!-- body line: name, phone_no, email, group, annotations -->
+                <!-- Body line: name, phone_no, email, group, annotations -->
                 <fo:table-body>
 
-                  <!-- iterate through all students -->
+                  <!-- Iterate through all students -->
                   <xsl:for-each select="$selstudents">
                     <fo:table-row page-break-inside="avoid">
                       <xsl:if test="number(tmo:s_mode) &gt; 1">

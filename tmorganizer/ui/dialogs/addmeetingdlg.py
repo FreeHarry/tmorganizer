@@ -243,7 +243,7 @@ class AddMeetingDialog(wx.Dialog):
                 self.UpdateButtons()
                 self.OnUpdateSummary(None)
 
-        items = ["%i." % i for i in range(1, 5)] + [_("Last")]
+        items = ["{}.".format(i) for i in range(1, 5)] + [_("Last")]
 
         # Show the popup right below or above the button
         pos, size = button.ClientToScreen((0, 0)), button.GetSize()
@@ -311,7 +311,7 @@ class AddMeetingDialog(wx.Dialog):
                 if w == 5:
                     items.append(_("Last"))
                 else:
-                    items.append("%i." % w)
+                    items.append("{}.".format(w))
             self.but_mweeks.SetLabel("|".join(items) or _("None"))
 
         # Update label of weekdays button

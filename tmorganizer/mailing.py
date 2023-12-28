@@ -144,7 +144,7 @@ class Email:
 
     def login(self, emailadress, password):
         user = emailadress.split("@")[0]
-        self.server = smtplib.SMTP_SSL()
+        self.server = smtplib.SMTP_SSL(host=self.host)
         self.server.connect(self.host, self.port)
         self.server.login(user, password)
         log(logger.info,
@@ -503,6 +503,7 @@ class EmailNotification(Email):
             err = traceback.format_exc(0).split("\n", 1)[1]
             log(logger.critical, err.rstrip() +
                 " -> check your mailing configuration")
+
         finally:
             if self.server is not None:
                 self.quit()

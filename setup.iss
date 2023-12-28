@@ -5,7 +5,7 @@
 
 #define MyAppName "TMOrganizer"
 #define MyAppExeName "tmorganizer.exe"
-#define MyAppVersion "2.1.1"
+#define MyAppVersion "2.2.0"
 #define MyAppPublisher "Hanöfner Harald"
 #define MyAppSourceDir "build"
 #define MyAppOutputDir "build"
@@ -16,7 +16,7 @@ AppId={{1F396DA5-B3D1-4031-BB7D-9C412A4A6A39}
 AppName={#MyAppName}
 AppVerName={#MyAppName}
 AppPublisher={#MyAppPublisher}
-DefaultDirName={pf64}\{#MyAppName}
+DefaultDirName={commonpf64}\{#MyAppName}
 DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=no
 OutputDir={#MyAppOutputDir}
@@ -29,6 +29,7 @@ VersionInfoVersion={#MyAppVersion}
 UsePreviousAppDir=no
 ArchitecturesAllowed=x64
 ArchitecturesInstallIn64BitMode=x64
+WizardStyle=modern
 
 [Languages]
 Name: "en"; MessagesFile: "compiler:Default.isl"

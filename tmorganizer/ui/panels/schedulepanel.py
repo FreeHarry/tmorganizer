@@ -88,12 +88,9 @@ class SchedulePanel(wx.Panel):
         popupmenu.Append(item)
         self.Bind(wx.EVT_MENU, self.EditNodes, item)
 
-        # popupmenu.AppendSeparator()
-        submenu1 = wx.Menu()
-        if selcount == 2:
-            self.SwapSubMenu(submenu1)
-        item = wx.MenuItem(popupmenu, -1, _("Swap"), subMenu=submenu1)
+        item = wx.MenuItem(popupmenu, -1, _("Swap"))
         popupmenu.Append(item)
+        self.Bind(wx.EVT_MENU, self.SwapNodes, item)
         item.Enable(selcount == 2)
 
         popupmenu.AppendSeparator()
@@ -187,34 +184,6 @@ class SchedulePanel(wx.Panel):
         popupmenu.Append(item)
         self.parent.Bind(wx.EVT_MENU, self.SaveAsXMLFile, item)
 
-    def SwapSubMenu(self, popupmenu):
-        nodes = self.scheduletree.GetSelectedLevelsData()
-        if len(nodes) != 2:
-            return
-
-        def do_swap(mode):
-            if not self.scheduletree.SwapNodes(*(nodes+[mode])):
-                return
-            # Reset quick access buffers
-            conf.p.meetings.update_core_buffers()
-
-            # Set modify state, update allocationlist and refresh tree items
-            self.scheduletree.RefreshTreeSelection()
-            self.parent.UpdateMainView(tree=False)
-            self.parent.SetModify(True)
-
-        item = wx.MenuItem(popupmenu, -1, _("Students and assistants"))
-        popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, aclib.etc.ffunc(do_swap, 1), item)
-
-        item = wx.MenuItem(popupmenu, -1, _("Students only"))
-        popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, aclib.etc.ffunc(do_swap, 2), item)
-
-        item = wx.MenuItem(popupmenu, -1, _("Assistants only"))
-        popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, aclib.etc.ffunc(do_swap, 3), item)
-
     #==========#
 
     def OnSelChanged(self, event):
@@ -303,6 +272,19 @@ class SchedulePanel(wx.Panel):
             self.parent.SetModify(True)
             self.ResetCopyBuffer()
         dlg.Destroy()
+
+    def SwapNodes(self, event):
+        nodes = self.scheduletree.GetSelectedLevelsData()
+        if len(nodes) != 2 or not self.scheduletree.SwapNodes(*nodes):
+            return
+
+        # Reset quick access buffers
+        conf.p.meetings.update_core_buffers()
+
+        # Set modify state, update allocationlist and refresh tree items
+        self.scheduletree.RefreshTreeSelection()
+        self.parent.UpdateMainView(tree=False)
+        self.parent.SetModify(True)
 
     def BlockNode(self, event):
         nodes = self.scheduletree.GetSelectedLevelsData()

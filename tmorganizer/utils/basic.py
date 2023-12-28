@@ -369,7 +369,7 @@ def splitname(name, sep=" "):
     sep = a string of separators. Each sign will operate as a separator
     """
     names = []
-    for n in re.split("[%s]" % sep, name):
+    for n in re.split("[{}]".format(sep), name):
         n = n.strip()
         if n and n not in names:
             names.append(n)

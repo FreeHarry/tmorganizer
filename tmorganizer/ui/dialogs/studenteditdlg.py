@@ -30,7 +30,7 @@ def get_prio_string(prio_id):
     elif not prio_id:
         label = "[ " + _("Standard") + " ]"
     else:
-        label = "[%+i%%]" % (prio_id*10)
+        label = "[{:+d}%]".format(prio_id*10)
     return label
 
 
@@ -549,7 +549,7 @@ class StudentAllocation(wx.Panel):
                                 -31, 30, style=wx.SL_HORIZONTAL)
         self.slider.Bind(wx.EVT_SCROLL, self.ChangePriority)
         self.scroll_label = wx.StaticText(
-            self, -1, 20*" ", size=(-1, -1),
+            self, -1, get_prio_string(0), size=(-1, -1),
             style=wx.ALIGN_RIGHT | wx.ST_NO_AUTORESIZE)
         self.scroll_label.Bind(wx.EVT_LEFT_DCLICK, self.OnSliderLeftDouble)
 

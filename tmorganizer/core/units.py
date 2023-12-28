@@ -350,7 +350,7 @@ class Student(Base):
         if not self.aprio:
             return _("Standard")
         else:
-            return "%+i%%" % (self.aprio)
+            return "{:+d}%".format(self.aprio)
 
     def get_gui_img(self, getter=imglib.pos):
         """

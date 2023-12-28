@@ -14,18 +14,14 @@
     xmlns:xalan="http://xml.apache.org/xalan"
     xmlns:javastr="xalan:java/java.lang.String">
 
+  <xsl:import href="extensions.xsl"/>
   <xsl:import href="uni-styles.xsl"/>
   <xsl:output method="xml" indent="yes"/>
-
-  <!-- get language from given parameter and load messages file -->
-  <!-- Using example: "$messages/Name/tmsg[@lang=$lang]" -->
-  <xsl:param name="lang" />
-  <xsl:variable name="messages" select="document('messages.xml')/messages"/>
 
   <xsl:template match="/">
     <fo:root>
 
-      <!-- defines the layout master -->
+      <!-- Defines the layout master -->
       <fo:layout-master-set>
         <fo:simple-page-master master-name="MasterPage"
               page-height="29.7cm" page-width="21.0cm" margin="0.8cm">
@@ -35,10 +31,10 @@
         </fo:simple-page-master>
       </fo:layout-master-set>
 
-      <!-- starts actual layout -->
+      <!-- Starts actual layout -->
       <fo:page-sequence master-reference="MasterPage">
 
-        <!-- page header -->
+        <!-- Page header -->
         <fo:static-content flow-name="xsl-region-before">
           <fo:block border-bottom="2.0pt solid #575A5D" padding-bottom="1pt">
             <fo:table xsl:use-attribute-sets="table" border-bottom="0.7pt solid #575A5D">
@@ -55,7 +51,7 @@
 
                   <fo:table-cell xsl:use-attribute-sets="td" padding-bottom="0pt" display-align="after">
                     <fo:block xsl:use-attribute-sets="h1" text-align="right">
-                      <xsl:value-of select="$messages/ProgramCaptionUNI/tmsg[@lang=$lang]"/>
+                      <xsl:value-of select="$msg/ProgramCaptionUNI"/>
                     </fo:block>
                   </fo:table-cell>
 
@@ -65,7 +61,7 @@
           </fo:block>
         </fo:static-content>
 
-        <!-- page footer -->
+        <!-- Page footer -->
         <fo:static-content flow-name="xsl-region-after">
           <fo:block xsl:use-attribute-sets="body" color="#575A5D" font-weight="bold" border-top="2.0pt solid #575A5D" padding-top="1pt">
             <fo:table xsl:use-attribute-sets="table" border-top="0.7pt solid #575A5D">
@@ -96,10 +92,10 @@
           </fo:block>
         </fo:static-content>
 
-        <!-- page body -->
+        <!-- Page body -->
         <fo:flow flow-name="xsl-region-body">
 
-          <!-- iterate through all subnodes -->
+          <!-- Iterate through all subnodes -->
           <fo:block-container xsl:use-attribute-sets="body" page-break-inside="auto" space-after.minimum="0.6cm">
 
             <fo:table table-layout="fixed" width="100%">
@@ -119,10 +115,10 @@
   </xsl:template>
 
   <!-- ************************ -->
-  <!-- form each node table row -->
+  <!-- Form each node table row -->
   <xsl:template match="tmo:node">
 
-    <!-- an empty row as empty space distance -->
+    <!-- An empty row as empty space distance -->
     <xsl:if test="@typ='MNode' and number(position())!=2">
       <fo:table-row>
         <fo:table-cell xsl:use-attribute-sets="td" number-columns-spanned="3" padding="5pt">
@@ -131,11 +127,11 @@
       </fo:table-row>
     </xsl:if>
 
-    <!-- time, title, names -->
+    <!-- Time, title, names -->
     <xsl:if test="@selected='1' or @typ='MNode'">
       <fo:table-row>
 
-        <!-- add specific cells for MNode -->
+        <!-- Add specific cells for MNode -->
         <xsl:if test="@typ='MNode'">
           <fo:table-cell xsl:use-attribute-sets="td" number-columns-spanned="2" display-align="before">
             <fo:block>
@@ -159,7 +155,7 @@
                       </xsl:if>
                       <xsl:if test="@selected='1' and tmo:n_room!='1'">
                         <fo:inline font-weight="bold" font-size="8pt" color="#575A5D">
-                          (<xsl:value-of select="$messages/Room/tmsg[@lang=$lang]"/>&#160;<xsl:value-of select="tmo:n_room"/>)
+                          (<xsl:value-of select="$msg/Room"/>&#160;<xsl:value-of select="tmo:n_room"/>)
                         </fo:inline>
                       </xsl:if>
                     </fo:block>
@@ -173,7 +169,7 @@
                     <xsl:if test="tmo:n_mblocker='1'">
                       <fo:block font-size="9pt" color="red" font-weight="bold" linefeed-treatment="preserve">
                         <fo:inline>
-                          <xsl:value-of select="$messages/Blocker/tmsg[@lang=$lang]"/>:&#160;<xsl:value-of select="tmo:n_mblocker_comment"/>
+                          <xsl:value-of select="$msg/Blocker"/>:&#160;<xsl:value-of select="tmo:n_mblocker_comment"/>
                         </fo:inline>
                       </fo:block>
                     </xsl:if>
@@ -184,7 +180,7 @@
           </fo:table-cell>
         </xsl:if>
 
-        <!-- add specific cells for JNode and FNode -->
+        <!-- Add specific cells for JNode and FNode -->
         <xsl:if test="@selected='1'">
           <xsl:if test="@typ='JNode' or @typ='FNode'">
             <xsl:variable name="level" select="count(ancestor::tmo:node)-1"/>
@@ -222,7 +218,7 @@
                         </xsl:if>
                         <xsl:if test="tmo:n_room!='1'">
                           <fo:inline font-weight="bold" font-size="8pt" color="#575A5D">
-                            (<xsl:value-of select="$messages/Room/tmsg[@lang=$lang]"/>&#160;<xsl:value-of select="tmo:n_room"/>)
+                            (<xsl:value-of select="$msg/Room"/>&#160;<xsl:value-of select="tmo:n_room"/>)
                           </fo:inline>
                         </xsl:if>
                       </fo:block>
@@ -240,19 +236,19 @@
             </fo:table-cell>
           </xsl:if>
 
-          <!-- add common cell each node -->
+          <!-- Add common cell each node -->
           <fo:table-cell xsl:use-attribute-sets="td" display-align="before">
             <fo:block-container padding-top="1.7pt">
               <fo:block line-height="90%">
                 <xsl:if test="@selected='1'">
-                  <!-- add study, if there is one -->
+                  <!-- Add study, if there is one -->
                   <xsl:if test="tmo:n_study!='0'">
                     <fo:inline color="#7E0024" font-size="7pt" font-weight="bold" padding="0.7pt" padding-bottom="0pt" border="1pt solid #7E0024" vertical-align="middle">
                       <xsl:value-of select="tmo:n_study_id"/>
                     </fo:inline>
                     <fo:inline>&#160;</fo:inline>
                   </xsl:if>
-                  <!-- detect name -->
+                  <!-- Detect name -->
                   <fo:inline>
                     <xsl:value-of select="tmo:n_name_trimmed"/>
                   </fo:inline>
@@ -269,7 +265,7 @@
       </fo:table-row>
     </xsl:if>
 
-    <!-- an empty row as empty space distance -->
+    <!-- An empty row as empty space distance -->
     <xsl:if test="@typ='MNode'">
       <fo:table-row>
         <fo:table-cell xsl:use-attribute-sets="td" number-columns-spanned="3" padding="2pt">
@@ -278,7 +274,7 @@
       </fo:table-row>
     </xsl:if>
 
-    <!-- apply this template recursive -->
+    <!-- Apply this template recursive -->
     <xsl:apply-templates select="tmo:node"/>
   </xsl:template>
 

@@ -1,0 +1,28 @@
+#!/bin/bash
+
+# Convert XML to PDF with FOP
+# *****************************************************************************
+# Get three parameter while calling:                                          *
+#  parameter %1 = xml file                                                    *
+#  parameter %2 = xsl file                                                    *
+#  parameter %3 = pdf file                                                    *
+#  parameter %4 = language                                                    *
+#                                                                             *
+# You can use the variable %KEEPXML%=TRUE on your start script for avoid      *
+# removing the xml file after processing!                                     *
+# *****************************************************************************
+
+# Set variables to this script
+cd $(dirname $0)
+FOP=fop
+XMLFILE=$1
+XSLFILE=$2
+PDFFILE=$3
+LANGUAGE=$4
+CFGFILE=config_fop.xml
+
+# Convert from XML to PDF with FOP converter
+# @$(FOP) -c "$(CFGFILE)" -xml "$(XMLFILE)" -xsl "$(XSLFILE)" -pdf "$(PDFFILE)" -param "lang" "$(LANGUAGE)"
+
+# Open PDF
+# rm -f "$(XMLFILE)"

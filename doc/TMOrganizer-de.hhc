@@ -40,24 +40,6 @@
 			</OBJECT>
 	</UL>
 	<LI> <OBJECT type="text/sitemap">
-		<param name="Name" value="Konfiguration">
-		<param name="Local" value="de\index_configuration.html">
-		</OBJECT>
-	<UL>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="Einstellungen">
-			<param name="Local" value="de\configuration.html">
-			</OBJECT>
-		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="Drucken und Druckvorlagen">
-			<param name="Local" value="de\printing.html">
-			</OBJECT>
-        <LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="E-Mail-Benachrichtigung">
-			<param name="Local" value="de\mailing.html">
-			</OBJECT>
-	</UL>
-	<LI> <OBJECT type="text/sitemap">
 		<param name="Name" value="Verwaltung">
 		<param name="Local" value="de\index_managing.html">
 		</OBJECT>
@@ -77,6 +59,24 @@
 		<LI> <OBJECT type="text/sitemap">
 			<param name="Name" value="Blocker">
 			<param name="Local" value="de\blockers.html">
+			</OBJECT>
+	</UL>
+	<LI> <OBJECT type="text/sitemap">
+		<param name="Name" value="Konfiguration">
+		<param name="Local" value="de\index_configuration.html">
+		</OBJECT>
+	<UL>
+		<LI> <OBJECT type="text/sitemap">
+			<param name="Name" value="Einstellungen">
+			<param name="Local" value="de\configuration.html">
+			</OBJECT>
+		<LI> <OBJECT type="text/sitemap">
+			<param name="Name" value="Drucken und Druckvorlagen">
+			<param name="Local" value="de\printing.html">
+			</OBJECT>
+        <LI> <OBJECT type="text/sitemap">
+			<param name="Name" value="E-Mail-Benachrichtigung">
+			<param name="Local" value="de\mailing.html">
 			</OBJECT>
 	</UL>
 </UL>

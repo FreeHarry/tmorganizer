@@ -14,18 +14,14 @@
     xmlns:xalan="http://xml.apache.org/xalan"
     xmlns:javastr="xalan:java/java.lang.String">
 
+  <xsl:import href="extensions.xsl"/>
   <xsl:import href="lmm-styles.xsl"/>
   <xsl:output method="xml" indent="yes"/>
-
-  <!-- get language from given parameter and load messages file -->
-  <!-- Using example: "$messages/Name/tmsg[@lang=$lang]" -->
-  <xsl:param name="lang" />
-  <xsl:variable name="messages" select="document('messages.xml')/messages"/>
 
   <xsl:template match="/">
     <fo:root>
 
-      <!-- defines the layout master -->
+      <!-- Defines the layout master -->
       <fo:layout-master-set>
         <fo:simple-page-master master-name="MasterPage"
               page-height="14.8cm" page-width="10.5cm" margin="0.8cm">
@@ -34,10 +30,10 @@
         </fo:simple-page-master>
       </fo:layout-master-set>
 
-      <!-- starts actual layout -->
+      <!-- Starts actual layout -->
       <fo:page-sequence master-reference="MasterPage">
 
-        <!-- page footer -->
+        <!-- Page footer -->
         <fo:static-content flow-name="xsl-region-after">
           <fo:block-container xsl:use-attribute-sets="body" font-size="6pt" overflow="hidden">
             <fo:table xsl:use-attribute-sets="table">
@@ -46,22 +42,22 @@
               <fo:table-column column-width="33%"/>
               <fo:table-body>
 
-                <!-- assignment footnote -->
+                <!-- Assignment footnote -->
                 <fo:table-row font-size="9.5pt">
                   <fo:table-cell xsl:use-attribute-sets="td" number-columns-spanned="3" padding-bottom="0.3cm">
                     <fo:block text-align="justify">
                       <fo:inline font-weight="bold">
-                        <xsl:value-of select="$messages/AssignmentFootnoteP1/tmsg[@lang=$lang]"/>&#160;</fo:inline>
+                        <xsl:value-of select="$msg/AssignmentFootnoteP1"/>&#160;</fo:inline>
                       <fo:inline>
-                        <xsl:value-of select="$messages/AssignmentFootnoteP2/tmsg[@lang=$lang]"/>&#160;</fo:inline>
+                        <xsl:value-of select="$msg/AssignmentFootnoteP2"/>&#160;</fo:inline>
                       <fo:inline font-weight="bold">
-                        <xsl:value-of select="$messages/AssignmentFootnoteP3/tmsg[@lang=$lang]"/>
+                        <xsl:value-of select="$msg/AssignmentFootnoteP3"/>
                       </fo:inline>
                     </fo:block>
                   </fo:table-cell>
                 </fo:table-row>
 
-                <!-- separator line -->
+                <!-- Separator line -->
                 <fo:table-row>
                   <fo:table-cell xsl:use-attribute-sets="td" number-columns-spanned="3">
                     <fo:block text-align="center" space-before.optimum="3pt" space-after.optimum="3pt">
@@ -70,7 +66,7 @@
                   </fo:table-cell>
                 </fo:table-row>
 
-                <!-- footer row -->
+                <!-- Footer row -->
                 <fo:table-row font-weight="bold">
                   <fo:table-cell xsl:use-attribute-sets="td" wrap-option="no-wrap">
                     <fo:block>
@@ -94,28 +90,28 @@
           </fo:block-container>
         </fo:static-content>
 
-        <!-- page body -->
+        <!-- Page body -->
         <fo:flow flow-name="xsl-region-body">
 
-          <!-- check nodes and raise an error message if there are none -->
+          <!-- Check nodes and raise an error message if there are none -->
           <xsl:variable name="nodes" select="/tmo:tmodata/tmo:meetings//tmo:node[@selected='1' and tmo:n_mtyp='1' and tmo:n_name!='']"/>
           <xsl:if test="count($nodes)=0">
             <fo:block xsl:use-attribute-sets="h1" color="red" text-align="center">
-              <xsl:value-of select="$messages/NoValidData/tmsg[@lang=$lang]"/>
+              <xsl:value-of select="$msg/NoValidData"/>
             </fo:block>
           </xsl:if>
 
-          <!-- iterate through all nodes -->
+          <!-- Iterate through all nodes -->
           <xsl:for-each select="$nodes">
 
-            <!-- get the current student dependent to node -->
+            <!-- Get the current student dependent to node -->
             <xsl:variable name="fullname" select="tmo:n_name"/>
             <xsl:variable name="student" select="//tmo:students/tmo:student[tmo:s_name=$fullname]"/>
 
-            <!-- caption -->
+            <!-- Caption -->
             <fo:block-container xsl:use-attribute-sets="h2" font-size="16pt" height="1.8cm" overflow="hidden">
               <fo:block text-align="center">
-                <xsl:value-of select="$messages/AssignmentCaption/tmsg[@lang=$lang]"/>
+                <xsl:value-of select="$msg/AssignmentCaption"/>
               </fo:block>
             </fo:block-container>
 
@@ -125,11 +121,11 @@
                 <fo:table-column column-width="75%"/>
                 <fo:table-body>
 
-                  <!-- name -->
+                  <!-- Name -->
                   <fo:table-row>
                     <fo:table-cell xsl:use-attribute-sets="td2" display-align="before">
                       <fo:block font-weight="bold">
-                        <xsl:value-of select="$messages/Name/tmsg[@lang=$lang]"/>
+                        <xsl:value-of select="$msg/Name"/>
                       </fo:block>
                     </fo:table-cell>
                     <fo:table-cell xsl:use-attribute-sets="td2" display-align="before">
@@ -145,11 +141,11 @@
                     </fo:table-cell>
                   </fo:table-row>
 
-                  <!-- assistant -->
+                  <!-- Assistant -->
                   <fo:table-row>
                     <fo:table-cell xsl:use-attribute-sets="td2" display-align="before">
                       <fo:block font-weight="bold">
-                        <xsl:value-of select="$messages/Assistant/tmsg[@lang=$lang]"/>
+                        <xsl:value-of select="$msg/Assistant"/>
                       </fo:block>
                     </fo:table-cell>
                     <fo:table-cell xsl:use-attribute-sets="td2" display-align="before">
@@ -159,11 +155,11 @@
                     </fo:table-cell>
                   </fo:table-row>
 
-                  <!-- date -->
+                  <!-- Date -->
                   <fo:table-row>
                     <fo:table-cell xsl:use-attribute-sets="td2" display-align="before">
                       <fo:block font-weight="bold">
-                        <xsl:value-of select="$messages/Date/tmsg[@lang=$lang]"/>
+                        <xsl:value-of select="$msg/Date"/>
                       </fo:block>
                     </fo:table-cell>
                     <fo:table-cell xsl:use-attribute-sets="td2" display-align="before">
@@ -173,47 +169,55 @@
                     </fo:table-cell>
                   </fo:table-row>
 
-                  <!-- room -->
+                  <!-- Room -->
                   <fo:table-row>
                     <fo:table-cell xsl:use-attribute-sets="td2" display-align="before">
                       <fo:block font-weight="bold">
-                        <xsl:value-of select="$messages/Room/tmsg[@lang=$lang]"/>
+                        <xsl:value-of select="$msg/Room"/>
                       </fo:block>
                     </fo:table-cell>
                     <fo:table-cell xsl:use-attribute-sets="td2" display-align="before">
                       <fo:block>
                         <xsl:if test="tmo:n_room='1'">
-                          <xsl:value-of select="$messages/Room1/tmsg[@lang=$lang]"/>
+                          <xsl:value-of select="$msg/Room1"/>
                         </xsl:if>
                         <xsl:if test="tmo:n_room='2'">
-                          <xsl:value-of select="$messages/Room2/tmsg[@lang=$lang]"/>
+                          <xsl:value-of select="$msg/Room2"/>
                         </xsl:if>
                         <xsl:if test="tmo:n_room='3'">
-                          <xsl:value-of select="$messages/Room3/tmsg[@lang=$lang]"/>
+                          <xsl:value-of select="$msg/Room3"/>
                         </xsl:if>
                       </fo:block>
                     </fo:table-cell>
                   </fo:table-row>
 
-                  <!-- assignment title -->
+                  <!-- Assignment title -->
                   <fo:table-row>
                     <fo:table-cell xsl:use-attribute-sets="td2" display-align="before">
                       <fo:block font-weight="bold">
-                        <xsl:value-of select="$messages/Assignment/tmsg[@lang=$lang]"/>
+                        <xsl:value-of select="$msg/Assignment"/>
                       </fo:block>
                     </fo:table-cell>
                     <fo:table-cell xsl:use-attribute-sets="td2" padding-top="3pt" display-align="before">
                       <fo:block font-size="9pt">
-                        <xsl:value-of select="tmo:n_title"/>
+                        <xsl:choose>
+                          <xsl:when test="starts-with(tmo:n_index, '3')">
+                            <fo:inline><xsl:value-of select="tmo:n_title"/></fo:inline>
+                            <fo:inline font-size="70%" baseline-shift="20%"><xsl:value-of select="concat(' [', number(substring(tmo:n_index, 3, 1))+1, ']')"/></fo:inline>
+                          </xsl:when>
+                          <xsl:otherwise>
+                            <xsl:value-of select="tmo:n_title"/>
+                          </xsl:otherwise>
+                        </xsl:choose>
                       </fo:block>
                     </fo:table-cell>
                   </fo:table-row>
 
-                  <!-- comment or note -->
+                  <!-- Comment or note -->
                   <fo:table-row>
                     <fo:table-cell xsl:use-attribute-sets="td2" display-align="before">
                       <fo:block font-weight="bold">
-                        <xsl:value-of select="$messages/Note/tmsg[@lang=$lang]"/>
+                        <xsl:value-of select="$msg/Note"/>
                       </fo:block>
                     </fo:table-cell>
                     <fo:table-cell xsl:use-attribute-sets="td2" padding-top="3pt" display-align="before">
@@ -241,12 +245,12 @@
   </xsl:template>
 
   <!-- ************************** -->
-  <!-- form local datetime string -->
+  <!-- Form local datetime string -->
   <xsl:template name="DateStr">
 
-    <!-- build variables -->
-    <xsl:variable name="daynames" select="str:split($messages/Weekdays_short/tmsg[@lang=$lang], ',')"/>
-    <xsl:variable name="monthnames" select="str:split($messages/MonthsNames/tmsg[@lang=$lang], ',')"/>
+    <!-- Build variables -->
+    <xsl:variable name="daynames" select="str:split($msg/Weekdays_short, ',')"/>
+    <xsl:variable name="monthnames" select="str:split($msg/MonthsNames, ',')"/>
     <xsl:variable name="wdaynum" select="number(tmo:n_mweekdaynum)+1"/>
     <xsl:variable name="dttuple" select="str:tokenize(tmo:n_mdt_iso, '-T:')"/>
 
@@ -255,8 +259,8 @@
     <xsl:variable name="month" select="$monthnames[number($dttuple[2])]"/>
     <xsl:variable name="year" select="number($dttuple[1])"/>
 
-    <!-- form date string -->
-    <xsl:variable name="outdt" select="$messages/DateFormat/tmsg[@lang=$lang]"/>
+    <!-- Form date string -->
+    <xsl:variable name="outdt" select="$msg/DateFormat"/>
     <xsl:variable name="outdt" select="javastr:replaceAll(string($outdt), '\$B', string($wday))"/>
     <xsl:variable name="outdt" select="javastr:replaceAll(string($outdt), '\$D', string($day))"/>
     <xsl:variable name="outdt" select="javastr:replaceAll(string($outdt), '\$M', string($month))"/>

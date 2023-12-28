@@ -24,7 +24,7 @@ from tmorganizer import PKG_INFO
 HERE = os.path.abspath(os.path.dirname(__file__))
 FOP_DIR = os.path.expandvars(os.path.join("%ProgramFiles(x86)%", "fop"))
 INNO_SETUP_EXE = os.path.expandvars(
-    os.path.join("%ProgramFiles(x86)%", "Inno Setup 5", "iscc.exe"))
+    os.path.join("%ProgramFiles(x86)%", "Inno Setup 6", "iscc.exe"))
 PKG_DATA_MAP = {
     "": [
         "include CHANGELOG.md LICENSE.txt",

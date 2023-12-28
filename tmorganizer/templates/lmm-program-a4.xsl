@@ -14,22 +14,18 @@
     xmlns:xalan="http://xml.apache.org/xalan"
     xmlns:javastr="xalan:java/java.lang.String">
 
+  <xsl:import href="extensions.xsl"/>
   <xsl:import href="lmm-styles.xsl"/>
   <xsl:output method="xml" indent="yes"/>
 
-  <!-- get language from given parameter and load messages file -->
-  <!-- Using example: "$messages/Name/tmsg[@lang=$lang]" -->
-  <xsl:param name="lang" />
-  <xsl:variable name="messages" select="document('messages.xml')/messages"/>
-
-  <!-- set the mode for filling empty name fields with the chairman's name -->
+  <!-- Set the mode for filling empty name fields with the chairman's name -->
   <!-- 0=No filling, 1=fill only at first prayer, 2=fill always -->
   <xsl:variable name="fill_with_chairman_mode" select="'1'"/>
 
   <xsl:template match="/">
     <fo:root>
 
-      <!-- defines the layout master -->
+      <!-- Defines the layout master -->
       <fo:layout-master-set>
         <fo:simple-page-master master-name="MasterPage"
               page-height="29.7cm" page-width="21.0cm" margin="0.8cm">
@@ -39,10 +35,10 @@
         </fo:simple-page-master>
       </fo:layout-master-set>
 
-      <!-- starts actual layout -->
+      <!-- Starts actual layout -->
       <fo:page-sequence master-reference="MasterPage">
 
-        <!-- page header -->
+        <!-- Page header -->
         <fo:static-content flow-name="xsl-region-before">
           <fo:block border-bottom="2.0pt solid #575A5D" padding-bottom="1pt">
             <fo:table xsl:use-attribute-sets="table" border-bottom="0.7pt solid #575A5D">
@@ -59,7 +55,7 @@
 
                   <fo:table-cell xsl:use-attribute-sets="td" padding-bottom="0pt" display-align="after">
                     <fo:block xsl:use-attribute-sets="h1" text-align="right">
-                      <xsl:value-of select="$messages/MidWeekMeeting/tmsg[@lang=$lang]"/>
+                      <xsl:value-of select="$msg/MidWeekMeeting"/>
                     </fo:block>
                   </fo:table-cell>
 
@@ -69,7 +65,7 @@
           </fo:block>
         </fo:static-content>
 
-        <!-- page footer -->
+        <!-- Page footer -->
         <fo:static-content flow-name="xsl-region-after">
           <fo:block xsl:use-attribute-sets="body" color="#575A5D" font-weight="bold" border-top="2.0pt solid #575A5D" padding-top="1pt">
             <fo:table xsl:use-attribute-sets="table" border-top="0.7pt solid #575A5D">
@@ -100,18 +96,18 @@
           </fo:block>
         </fo:static-content>
 
-        <!-- page body -->
+        <!-- Page body -->
         <fo:flow flow-name="xsl-region-body">
 
-          <!-- check nodes and raise an error message if there are none -->
+          <!-- Check nodes and raise an error message if there are none -->
           <xsl:variable name="mnodes" select="/tmo:tmodata/tmo:meetings/tmo:node[tmo:n_mtyp='1']"/>
           <xsl:if test="count($mnodes)=0">
             <fo:block xsl:use-attribute-sets="h1" color="red" text-align="center">
-              <xsl:value-of select="$messages/NoValidData/tmsg[@lang=$lang]"/>
+              <xsl:value-of select="$msg/NoValidData"/>
             </fo:block>
           </xsl:if>
 
-          <!-- iterate through meeting nodes -->
+          <!-- Iterate through meeting nodes -->
           <xsl:for-each select="$mnodes">
 
             <fo:block-container xsl:use-attribute-sets="body" page-break-inside="avoid" space-after.minimum="1.0cm">
@@ -122,7 +118,7 @@
                 <fo:table-column column-width="20%"/>
                 <fo:table-body>
 
-                  <!-- build meeting header -->
+                  <!-- Build meeting header -->
                   <fo:table-row>
 
                     <fo:table-cell xsl:use-attribute-sets="td">
@@ -135,7 +131,7 @@
                     <xsl:if test="@selected='1'">
                       <fo:table-cell xsl:use-attribute-sets="td">
                         <fo:block font-weight="bold" font-size="8pt" color="#575A5D" text-align="right">
-                          <xsl:value-of select="$messages/Chairman/tmsg[@lang=$lang]"/>:
+                          <xsl:value-of select="$msg/Chairman"/>:
                         </fo:block>
                       </fo:table-cell>
 
@@ -150,10 +146,10 @@
                   <fo:table-row>
 
                     <fo:table-cell xsl:use-attribute-sets="td" font-weight="bold" color="red" linefeed-treatment="preserve">
-                      <fo:block>                    
+                      <fo:block>
                         <xsl:if test="tmo:n_mblocker='1'">
                           <fo:inline>
-                            <xsl:value-of select="$messages/Blocker/tmsg[@lang=$lang]"/>:&#160;<xsl:value-of select="tmo:n_mblocker_comment"/>
+                            <xsl:value-of select="$msg/Blocker"/>:&#160;<xsl:value-of select="tmo:n_mblocker_comment"/>
                           </fo:inline>
                         </xsl:if>
                       </fo:block>
@@ -162,7 +158,7 @@
                     <xsl:if test="@selected='1'">
                       <fo:table-cell xsl:use-attribute-sets="td">
                         <fo:block font-weight="bold" font-size="8pt" color="#575A5D" text-align="right">
-                          <xsl:value-of select="$messages/Counselor2/tmsg[@lang=$lang]"/>:
+                          <xsl:value-of select="$msg/Counselor2"/>:
                         </fo:block>
                       </fo:table-cell>
 
@@ -177,7 +173,7 @@
                 </fo:table-body>
               </fo:table>
 
-              <!-- build remain rows -->
+              <!-- Build remain rows -->
               <xsl:variable name="subnodes" select=".//tmo:node[@selected='1']"/>
               <xsl:if test="count($subnodes)&gt;0">
                 <fo:table xsl:use-attribute-sets="table">
@@ -187,7 +183,7 @@
                   <fo:table-column column-width="20%"/>
                   <fo:table-body>
 
-                    <!-- iterate through subnodes -->
+                    <!-- Iterate through subnodes -->
                     <xsl:for-each select="./tmo:node">
                       <xsl:if test="@selected='1' and @typ='JNode'">
                         <xsl:call-template name="JNode">
@@ -212,23 +208,23 @@
   </xsl:template>
 
   <!-- ******************** -->
-  <!-- form FNode table row -->
+  <!-- Form FNode table row -->
   <xsl:template name="FNode">
     <xsl:variable name="subnodes" select=".//tmo:node[@selected='1']"/>
     <xsl:if test="count($subnodes)&gt;0">
 
-      <!-- an empty row as empty space distance -->
+      <!-- An empty row as empty space distance -->
       <fo:table-row>
         <fo:table-cell xsl:use-attribute-sets="td" number-columns-spanned="4" padding="3pt">
           <fo:block></fo:block>
         </fo:table-cell>
       </fo:table-row>
 
-      <!-- category of meeting part (colored) -->
+      <!-- Category of meeting part (colored) -->
       <fo:table-row>
 
         <fo:table-cell xsl:use-attribute-sets="td" number-columns-spanned="2">
-          <!-- detect background color -->
+          <!-- Detect background color -->
           <xsl:if test="tmo:n_index='2'">
             <xsl:attribute name="background-color">#575A5D</xsl:attribute>
           </xsl:if>
@@ -248,7 +244,7 @@
         <fo:table-cell xsl:use-attribute-sets="td">
           <fo:block font-weight="bold" font-size="8pt" color="#575A5D">
             <xsl:if test="tmo:n_index='2'">
-              <xsl:value-of select="$messages/Room2/tmsg[@lang=$lang]"/>
+              <xsl:value-of select="$msg/Room2"/>
             </xsl:if>
           </fo:block>
         </fo:table-cell>
@@ -256,21 +252,21 @@
         <fo:table-cell xsl:use-attribute-sets="td">
           <fo:block font-weight="bold" font-size="8pt" color="#575A5D">
             <xsl:if test="tmo:n_index='2'">
-              <xsl:value-of select="$messages/Room1/tmsg[@lang=$lang]"/>
+              <xsl:value-of select="$msg/Room1"/>
             </xsl:if>
           </fo:block>
         </fo:table-cell>
 
       </fo:table-row>
 
-      <!-- an empty row as empty space distance -->
+      <!-- An empty row as empty space distance -->
       <fo:table-row>
         <fo:table-cell xsl:use-attribute-sets="td" number-columns-spanned="4" padding="1pt">
           <fo:block></fo:block>
         </fo:table-cell>
       </fo:table-row>
 
-      <!-- iterate through all job children nodes -->
+      <!-- Iterate through all job children nodes -->
       <xsl:for-each select="./tmo:node[@selected='1' and @typ='JNode']">
         <xsl:call-template name="JNode">
         </xsl:call-template>
@@ -280,10 +276,10 @@
   </xsl:template>
 
   <!-- ******************** -->
-  <!-- form JNode table row -->
+  <!-- Form JNode table row -->
   <xsl:template name="JNode">
 
-    <!-- an empty row as empty space distance -->
+    <!-- An empty row as empty space distance -->
     <xsl:if test="tmo:n_index='0'">
       <fo:table-row>
         <fo:table-cell xsl:use-attribute-sets="td" number-columns-spanned="4" padding="3pt">
@@ -292,7 +288,7 @@
       </fo:table-row>
     </xsl:if>
 
-    <!-- time, title, names in room2, names in room1 -->
+    <!-- Time, title, names in room2, names in room1 -->
     <fo:table-row>
 
       <fo:table-cell xsl:use-attribute-sets="td" display-align="before">
@@ -332,12 +328,12 @@
           <xsl:choose>
             <xsl:when test="tmo:n_index='0' or (tmo:n_index!='1' and ../@typ='MNode' and position()=last())">
               <fo:block font-weight="bold" font-size="8pt" color="#575A5D" text-align="right">
-                <xsl:value-of select="$messages/Prayer/tmsg[@lang=$lang]"/>:
+                <xsl:value-of select="$msg/Prayer"/>:
               </fo:block>
             </xsl:when>
             <xsl:when test="../tmo:n_index='4' and position()=last() and count(../../tmo:node[*])=7">
               <fo:block font-weight="bold" font-size="8pt" color="#575A5D" text-align="right">
-                <xsl:value-of select="$messages/Conductor/tmsg[@lang=$lang]"/>&#47;<xsl:value-of select="$messages/Reader/tmsg[@lang=$lang]"/>:
+                <xsl:value-of select="$msg/Conductor"/>&#47;<xsl:value-of select="$msg/Reader"/>:
               </fo:block>
             </xsl:when>
             <xsl:otherwise>
@@ -356,7 +352,7 @@
       <fo:table-cell xsl:use-attribute-sets="td" display-align="before">
         <fo:block-container padding-top="1.7pt">
           <fo:block line-height="90%">
-            <!-- detect name; if empty fill it with the name of the chairman -->
+            <!-- Detect name; if empty fill it with the name of the chairman -->
             <xsl:if test="tmo:n_name_trimmed!=''">
               <fo:inline>
                 <xsl:value-of select="tmo:n_name_trimmed"/>
@@ -379,12 +375,12 @@
   </xsl:template>
 
   <!-- ************************** -->
-  <!-- form local datetime string -->
+  <!-- Form local datetime string -->
   <xsl:template name="DateStr">
 
-    <!-- build variables -->
-    <xsl:variable name="daynames" select="str:split($messages/Weekdays_short/tmsg[@lang=$lang], ',')"/>
-    <xsl:variable name="monthnames" select="str:split($messages/MonthsNames/tmsg[@lang=$lang], ',')"/>
+    <!-- Build variables -->
+    <xsl:variable name="daynames" select="str:split($msg/Weekdays_short, ',')"/>
+    <xsl:variable name="monthnames" select="str:split($msg/MonthsNames, ',')"/>
     <xsl:variable name="wdaynum" select="number(tmo:n_mweekdaynum)+1"/>
     <xsl:variable name="dttuple" select="str:tokenize(tmo:n_mdt_iso, '-T:')"/>
 
@@ -393,8 +389,8 @@
     <xsl:variable name="month" select="$monthnames[number($dttuple[2])]"/>
     <xsl:variable name="year" select="number($dttuple[1])"/>
 
-    <!-- form date string -->
-    <xsl:variable name="outdt" select="$messages/DateFormat/tmsg[@lang=$lang]"/>
+    <!-- Form date string -->
+    <xsl:variable name="outdt" select="$msg/DateFormat"/>
     <xsl:variable name="outdt" select="javastr:replaceAll(string($outdt), '\$B', string($wday))"/>
     <xsl:variable name="outdt" select="javastr:replaceAll(string($outdt), '\$D', string($day))"/>
     <xsl:variable name="outdt" select="javastr:replaceAll(string($outdt), '\$M', string($month))"/>

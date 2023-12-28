@@ -75,7 +75,7 @@ def clear_colors(xsldata):
         if value.lower().startswith("<xsl:attribute"):
             onelinevalue = XSL_SEARCHER["sep"].sub("", value)
             if XSL_SEARCHER["color_attr"].search(onelinevalue):
-                value = "<!-- %s -->" % value
+                value = "<!-- {} -->".format(value)
             elif XSL_SEARCHER["border_attr"].search(onelinevalue):
                 value += ('<xsl:attribute name="border-color">'
                           'black</xsl:attribute>')
@@ -197,7 +197,7 @@ class PrintBase:
             with open(templatepath, "r", encoding=encoding) as f:
                 xsldata = clear_colors(f.read())
             # Write
-            templatepath = "%s_no_colors.tmp" % templatepath
+            templatepath = "{}_no_colors.tmp".format(templatepath)
             with open(templatepath, "w", encoding=encoding) as f:
                 f.write(xsldata)
             _temporary_paths.append(templatepath)

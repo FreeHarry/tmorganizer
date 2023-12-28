@@ -179,9 +179,7 @@ class ConflictDialog(wx.Dialog):
 
 def FindConflicts(parent, *newnodes, **kwargs):
     """Returns True if there are conflicts and otherwise False."""
-    ask_before_swap = kwargs.get("ask_before_swap")
     ign_amsg = kwargs.get("ign_amsg")
-
     if len(newnodes) > 2:
         raise Exception("More than 2 nodes currently not supported!")
 
@@ -189,10 +187,10 @@ def FindConflicts(parent, *newnodes, **kwargs):
     names2newnode = []
     for newnode in newnodes:
         # Build name checking buffers
-        names = {**newnode.assistants, **{newnode.name: 1}}  # all names
+        names = {**{newnode.name: 1}, **newnode.assistants}  # all names
 
         # Check, if only new assigned names should used
-        if conf.opt["warning/ignAssigned"]:
+        if not conf.opt["warning/forAssigned"]:
             oldnode = conf.p.meetings.get_node(newnode.get_dt(),
                                                newnode.get_index())
             if oldnode:
@@ -205,23 +203,6 @@ def FindConflicts(parent, *newnodes, **kwargs):
 
         names.pop(("", ""), None)  # remove empty name
         names2newnode.append((names, newnode))
-
-    # Build complete name strings
-    namestrings = []
-    for names, newnode in names2newnode:
-        namestr = "+".join(basic.joinname(n) for n in names)
-        namestrings.append(namestr or _("No name"))
-
-    # Show swap message (optionally)
-    if parent is not None and ask_before_swap and len(namestrings) == 2:
-        msg = "{}\n{}{}\n{}".format(
-            namestrings[1], conf.SYM_ARROW_UP, conf.SYM_ARROW_DOWN,
-            namestrings[0])
-        msgdlg = wx.MessageDialog(
-            parent, msg, _("Swap assignments?"),
-            wx.YES_NO | wx.ICON_INFORMATION)
-        if msgdlg.ShowModal() != wx.ID_YES:
-            return True
 
     # Set conflict buffers; a set of tuples according to the arguments
     # of class ConflictData()
@@ -298,13 +279,10 @@ def FindConflicts(parent, *newnodes, **kwargs):
     if conflictdata:
         if parent is None:
             return True
-
-        if len(namestrings) == 2:
-            title = _("Warnings when swapping '{names1}' with '{names2}'")
-            title = title.format(names1=namestrings[1], names2=namestrings[0])
+        if len(newnodes) == 2:
+            title = _("Warnings when swapping")
         else:
-            title = _("Warnings when allocating '{name}'")
-            title = title.format(name=namestrings[0])
+            title = _("Warnings when allocating")
 
         dlg = ConflictDialog(parent, title, conflictdata)
         if dlg.ShowModal() != wx.ID_OK:

@@ -16,7 +16,7 @@
   <!-- STYLE DEFINITIONS FOR STU-SPECIFIC TEMPLATES ************************ -->
   <!-- ********************************************************************* -->
 
-  <!--body styles-->
+  <!-- Body styles -->
   <xsl:attribute-set name="body">
     <xsl:attribute name="color">black</xsl:attribute>
     <xsl:attribute name="font-style">normal</xsl:attribute>
@@ -27,7 +27,7 @@
     <xsl:attribute name="font-family">Calibri</xsl:attribute>
   </xsl:attribute-set>
 
-  <!--header styles-->
+  <!-- Header styles -->
   <xsl:attribute-set name="h1" use-attribute-sets="body">
     <xsl:attribute name="font-weight">bold</xsl:attribute>
     <xsl:attribute name="font-size">18pt</xsl:attribute>
@@ -40,14 +40,14 @@
     <xsl:attribute name="text-transform">uppercase</xsl:attribute>
   </xsl:attribute-set>
 
-  <!--table styles-->
+  <!-- Table styles -->
   <xsl:attribute-set name="table">
     <xsl:attribute name="table-layout">fixed</xsl:attribute>
     <xsl:attribute name="width">100%</xsl:attribute>
     <xsl:attribute name="border-collapse">collapse</xsl:attribute>
   </xsl:attribute-set>
 
-  <!--table data styles-->
+  <!-- Table data styles -->
   <xsl:attribute-set name="td">
     <xsl:attribute name="padding">1.5pt</xsl:attribute>
     <xsl:attribute name="padding-left">2pt</xsl:attribute>

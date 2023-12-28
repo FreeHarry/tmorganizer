@@ -1,29 +1,30 @@
-# **Todo**
+# Todo
 If you have any suggestions or comments, feel free to contact me per mail.
 
 ## Roadmap
-- Add automatic epub-downloader for testing.
+- 
 
 ## Potential features or ideas
 - Add a reminder function for important, upcoming events.
-- Allow dynamically time points (weekly, monthly, ...) in Absences.
-- Support flexible, user-configurable node parameters with respect to the 
-  meeting type. This would be also need the possibility of showing/hiding 
-  columns in the the Meeting tree and Node list
-- Meeting type selection in the Toolbar in addition to the year choice
-- Implement contact-import from csv-files
-- Allow parsing/import meetings directly from the text of the jw-website
+- Allow dynamical time points (weekly, monthly, ...) in Absences.
+- Support flexible, user-configurable node parameters with respect to the
+  meeting type. This would also require the possibility of show/hide columns in
+  the Meeting tree and Node list.
+- Meeting type selection in the Toolbar in addition to the year choice.
+- Implement contact-import from csv-files.
+- Allow parsing/import meetings directly from the text of the jw-website.
 - Auto-Write html or pdf
   - Defined over template, range, output path (Sub-Dialog?)
   - Optional: At program closing
-- Offer Tree model definition in an external text file
-- Implement a filter in UserImportDialog when importing contacts
-- Edit meetings in the Meeting manager directly
-- Allow to re-check (validate) warnings for already allocated assignments or#
-  absent students
-- Sortable groups and types
-- Better error logging for mailing
-- Implement/improve logging and debug mode 
+- Offer Tree model definition in an external text file.
+- Implement a filter in UserImportDialog when importing contacts.
+- Edit meetings in the Meeting manager directly.
+- Allow to re-check (validate) warnings for already allocated assignments or
+  absent students.
+- Sortable groups and types.
+- Better error logging for mailing.
+- Implement/improve logging and debug mode.
+- Add an automatic Epub-downloader for testing purpose.
 
 ## Rejected features
 - Undo/redo: Currently not really needed especially in accordance to its
