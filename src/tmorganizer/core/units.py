@@ -42,13 +42,24 @@ def get_student2node(node_or_name, students=None):
     return student
 
 
-def get_study_str(study_src, study, mode=0, studies=None):
+def get_study_id_str(study_src, study, point=0):
+    """Get the study source, number and point as combined id string"""
+    if not (study_src and study):
+        return ""
+    result = "-".join([study_src, str(study)])
+    if point:
+        result = " §".join([result, str(point)])
+    return result
+
+
+def get_study_str(study_src, study, point=0, mode=0, studies=None):
     """
-    Returns the study name string to the given study source and number.
+    Returns the study string to the given study source and number.
     mode = specified the returned string
-        0 => Return only the study string
-        1 => Return the study id
-        2 => Return the study id and the study string
+        0 => Return only the study name
+        1 => Return the study source, number and point (this is the id)
+        2 => Return the study source, number, point and name
+        3 => Return the study source, number and name (without point spec)
     studies = if None use it from current active project
     """
     if not conf.p and studies is None:
@@ -56,23 +67,28 @@ def get_study_str(study_src, study, mode=0, studies=None):
     elif studies is None:
         studies = conf.p.properties["studies"]
 
-    id_form = "{}-{}"
-    if not study_src or not study:
-        return ""
-    elif mode == 1:
-        return id_form.format(study_src, study)
-
-    study_strings = studies.get(study_src, [])
+    study_names = studies.get(study_src, [])
     try:
-        study_str = study_strings[study - 1]
+        study_name = study_names[study - 1]
     except (IndexError, TypeError):
-        study_str = ""
+        study_name = ""
 
     if mode == 0:
-        return study_str
-    elif not study_str:
-        return id_form.format(study_src, study)
-    return (id_form + " {}").format(study_src, study, study_str)
+        return study_name
+    elif mode == 1:
+        return get_study_id_str(study_src, study, point)
+    elif mode == 2:
+        if not study_name:
+            return get_study_id_str(study_src, study, point)
+        study_id_str = get_study_id_str(study_src, study)
+        if not point:
+            return " ".join([study_id_str, study_name])
+        return "{} {}, §{}".format(study_id_str, study_name, point)
+    else:
+        study_id_str = get_study_id_str(study_src, study)
+        if not study_name:
+            return study_id_str
+        return " ".join([study_id_str, study_name])
 
 
 def get_blocker(node, mblocker=None):
@@ -653,9 +669,11 @@ class Node(Base):
             (r"n_notified_iso", self.is_notified_isostr()),
             # Special jnode attributes =>
             (r"n_study", str(isjnode and self.study or 0)),
-            (r"n_study_str", isjnode and self.get_study_str() or ""),
             (r"n_study_src", isjnode and self.study_src or ""),
+            (r"n_study_point", str(isjnode and self.study_point or 0)),
+            (r"n_study_name", isjnode and self.get_study_str() or ""),
             (r"n_study_id", isjnode and self.get_study_str(mode=1) or ""),
+            (r"n_study_str", isjnode and self.get_study_str(mode=2) or ""),
         ]
 
         if as_dict:
@@ -672,7 +690,7 @@ class Node(Base):
             "Assignment: {n_title_trimmed}\n"
             "Scheme: {n_scheme}\n"
             "Type: {n_typ_str}\n"
-            "Study: [{n_study_id}] {n_study_str}\n"
+            "Study: {n_study_str}\n"
             "Comment: {n_comment}\n"
         )
         attrs = self.get_unique_attr(as_dict=True)
@@ -967,27 +985,35 @@ class Node(Base):
             return []
         return [ubase.dispname(a) for a in self.assistants]
 
-    def get_snapshot(self, extended=False):
+    def get_snapshot(self, extended=False, trim_longtext=False):
         """Returns a pretty printed snapshot of the object itself"""
 
-        def shorten(s, maxlen=40):
-            return ablib.ospath.trimname(s, maxlen, side="C").replace("\n", " ")
+        def trim(s, maxlen=40):
+            if not trim_longtext:
+                return s.replace("\n", conf.SYM_LINESEP)
+            return ablib.ospath.trimname(s, maxlen, side="C").replace(
+                "\n", conf.SYM_LINESEP
+            )
 
-        def iter_object(parent, level=1):
+        def iter_object(obj, level=1):
             indent = (level * 2) * " "
             lines = [
-                "{}{} {}".format(
-                    indent, conf.SYM_BULLET, shorten(parent.title, 70)
-                )
+                "{}{} {}".format(indent, conf.SYM_BULLET, trim(obj.title, 70))
             ]
             if extended:
                 lines.append(
-                    "{}  SCHEME: '{}'   LENGTH: '{}'".format(
-                        indent, shorten(parent.scheme), parent.length[1]
+                    "{}  SCHEME: '{}'".format(indent, trim(obj.scheme))
+                )
+                study = obj.get_study_id_str() if isinstance(obj, JNode) else ""
+                lines.append(
+                    "{}  LENGTH: '{}' STUDY: '{}'".format(
+                        indent,
+                        obj.length[1],
+                        study,
                     )
                 )
-            if parent.children:
-                for child in parent.children:
+            if obj.children:
+                for child in obj.children:
                     lines.extend(iter_object(child, level=level + 1))
             return lines
 
@@ -1169,6 +1195,7 @@ class JNode(Node):
 
         self.study_src = ""  # study source; string
         self.study = 0  # study number; int
+        self.study_point = 0  # study point number; int
 
     # ========== #
 
@@ -1185,17 +1212,27 @@ class JNode(Node):
                 self.add_child(dnode)
                 return dnode
 
-    def get_study_id(self):
-        """Get the study source and number as id-tuple"""
-        return (self.study_src, self.study)
+    def get_study_id(self, with_point=False):
+        """
+        Get the study source and number as id-tuple, optional with including the
+        study point.
+        """
+        if with_point:
+            return (self.study_src, self.study, self.study_point)
+        else:
+            return (self.study_src, self.study)
+
+    def get_study_id_str(self):
+        """Get the study source, number and point as combined id string"""
+        return get_study_id_str(self.study_src, self.study, self.study_point)
 
     def get_study_str(self, mode=0):
         """Returns the study name string. See function get_study_str()"""
-        return get_study_str(self.study_src, self.study, mode)
+        return get_study_str(self.study_src, self.study, self.study_point, mode)
 
     def set_study_id(self, study_id):
-        """Set the study source and number via the given id-tuple"""
-        self.study_src, self.study = study_id
+        """Set the study source, number and point via the given id-tuple"""
+        self.study_src, self.study, self.study_point = study_id
 
 
 # ============================================================================ #

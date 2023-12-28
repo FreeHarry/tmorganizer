@@ -14,11 +14,16 @@ If you have any suggestions or comments, feel free to contact me per mail.
   finishing the app.
 - Code refactoring
   - Use new `pathlib` instead of `os.path`.
+  - Improve doc strings and add type hinting.
 - Check if the generation of the documentation can be automatized/integrated in
   the main-build process.
 - Add templates for `public talks` and for the `service schedule`.
 - Separated language selection also for schemes and notification messages.
 - Make templates and schemes translatable with gettext, po/mo-files and Poedit.
+- Add `.extern` attribute to `unit.Students`, to distinguish between intern and
+  extern students.
+- Scheme catalog support in project properties as a pre-selection for assignment
+  scheme (e.g. for public talks). Preselected by meeting type.
 
 ## Potential features or ideas
 - Add a reminder function for important, upcoming events.

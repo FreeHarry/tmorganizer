@@ -12,7 +12,7 @@ import datetime
 import logging
 
 from tmorganizer.core import units
-from tmorganizer.parsing import models
+from tmorganizer.parsing import pbase
 
 logger = logging.getLogger(__name__)
 
@@ -30,24 +30,37 @@ class TreeParserError(Exception):
 
 
 class TreeParserNode:
-    def __init__(self, typ=None, regex=None, optional=False, greedy=False):
+    def __init__(
+        self,
+        typ=None,
+        regex=None,
+        optional=False,
+        greedy=False,
+        splitter=None,
+        cleaner=None,
+    ):
         """
         Represents a tree parser node.
-        typ = have to be an instance of Node or one of its
-              inherited classes
-        regex = a compiled regular expression. With it the node will be proofed
-                for machting
+        typ = have to be an instance of units.*Node
+        regex = a compiled regular expression, used to proof the node is
+                machting
         optional = True or False, whether it is optional or obligate
         greedy = if True, the node is greedy. It has only an affect when also
                  'optional' is True.
+        splitter = a compiled regular expression, used to split the founded node
+                   into multiple nodes.
+        cleaner = an optional compiled regular expression, used to clean unwanted
+                  chars within the node title.
         """
         self.typ = typ
         self.regex = regex
         self.optional = optional
         self.greedy = optional and greedy
+        self.splitter = splitter
+        self.cleaner = cleaner
 
         # Additional attributes
-        self.linked_obj = None  # will be filled later depend to typ
+        self.linked_objs = []  # will be filled later depend to typ
         self.parent = None
         self.children = []
         self.pos = 0  # position in parents children
@@ -58,9 +71,8 @@ class TreeParserNode:
 
     def __repr__(self):
         typ = self.typ.__name__ if self.typ is not None else None
-        regex = self.regex.pattern if self.regex is not None else None
         s = "TreeParserNode(typ={}, pos={}, pattern={!r})".format(
-            typ, self.pos, regex
+            typ, self.pos, self.regex
         )
         return s
 
@@ -136,12 +148,12 @@ class TreeParserNode:
             node = node.parent
         return index
 
-    def set_linked_obj(self, obj):
+    def add_linked_obj(self, obj):
         """
         Link a object to this node. The object have to be an instance of
         Node or one of its inherited classes.
         """
-        self.linked_obj = obj
+        self.linked_objs.append(obj)
 
     def add_child(self, node):
         """Add a child node to this node"""
@@ -157,7 +169,7 @@ class TreeParserNode:
 
     def is_match(self, text):
         """Returns True if the given text match this node"""
-        return models.mbase.re_search(self.regex, text)
+        return pbase.re_search(self.regex, text)
 
 
 class TreeParser:
@@ -179,11 +191,20 @@ class TreeParser:
     def __gen_tree(self, parent, tree, curlevel=0):
         """Generate the initial tree dependent on the tree model"""
         for index, data in enumerate(tree):
-            if len(data) == 4:
-                level, typ, copies, pattern = data
-                greedy = False
-            else:
-                level, typ, copies, pattern, greedy = data
+            (
+                level,
+                typ,
+                copies,
+                pattern,
+                greedy,
+                splitter,
+                cleaner,
+            ) = data.get_data()
+            if typ != units.JNode and splitter is not None:
+                raise TreeParserError(
+                    "Node splitting not allowed for nodes of type "
+                    "'{}'!".format(typ)
+                )
 
             # Set copies scope; can be (max) or (min, max)
             if isinstance(copies, int):
@@ -204,16 +225,18 @@ class TreeParser:
                 for copy in range(copies[1]):
                     node = TreeParserNode(
                         typ,
-                        models.mbase.get_compiled_pattern(pattern),
+                        pbase.get_compiled_pattern(pattern),
                         copy >= copies[0],
                         greedy,
+                        pbase.get_compiled_pattern(splitter),
+                        pbase.get_compiled_pattern(cleaner),
                     )
                     parent.add_child(node)
 
                     # Jump to deeper level
                     rest = tree[index + 1 :]
                     if rest:
-                        nextlevel = rest[0][0]
+                        nextlevel = rest[0].level
                         if nextlevel > curlevel + 1:
                             raise TreeParserError(
                                 "Illegal level jump from {} to {}!".format(
@@ -240,9 +263,9 @@ class TreeParser:
         greedy_mode = True or False; set the greedy mode for a walk.
                       If 'greedy' is allowed and a node is greedy, the optional
                       nodes are used (if matching) as long as the remaining
-                      lines match the entire remaining tree.
-                      If this mode is False, the optional nodes are only used,
-                      before the next none-optional left node is matching the
+                      nodes of tree model are matching the remaining lines. If
+                      this mode is False, the optional nodes are only used,
+                      before the next non-optional left node is matching the
                       same line.
                       Caution: The greedy mode can intensely increase the
                       runtime!
@@ -269,7 +292,7 @@ class TreeParser:
                             node = postnode
                     break
 
-                # Match optional; consider until the next none-optional left
+                # Match optional; consider until the next non-optional left
                 # node
                 elif node.optional:
                     postnode = node.leftnode(optionals=False)
@@ -283,12 +306,13 @@ class TreeParser:
                 elif node.is_match(line):
                     break
 
-            # Node wasn't match in remain lines
+            # Node wasn't match in remain lines or there are no lines at all.
             else:
                 if not node.optional:
                     # Stop walking. The tree model doesn't match/fit completely.
                     # We will reject also all trailing/subsequent lines because
                     # it is not possible to find the proper end of this object.
+                    line = ""
                     yield node, line, NODE_MISS_MATCH
                     break
 
@@ -301,11 +325,13 @@ class TreeParser:
 
             # Do final steps for this node position
             if precedingnode:
-                # Yield trailing/subsequent lines to the preceding node.
+                # Yield trailing/subsequent lines of the preceding node. Note
+                # that the preceding node can also be the root node of the tree,
+                # which means there can be lines before all other child nodes.
                 for trailingline in lines[:lineno]:
                     yield precedingnode, trailingline, NODE_SUBLINE_MATCH
 
-                # Yield current line to the new matching node
+                # Yield current line of the new matching node
                 yield node, line, NODE_FIRSTLINE_MATCH
 
                 # Prepare for the next iteration
@@ -315,17 +341,17 @@ class TreeParser:
             else:
                 precedingnode = node
 
-        # Yield trailing/subsequent lines to the preceding node.
+        # Yield trailing/subsequent lines of the preceding node.
         if precedingnode and lines:
             for trailingline in lines:
                 yield precedingnode, trailingline, NODE_SUBLINE_MATCH
 
     def __extract_dt(self, text, year):
         """
-        Extract and returns the datetime from the given text and
+        Extract and return the datetime from the given text and
         year definition.
         """
-        match = models.mbase.re_search(self.treemodel.dt, text)
+        match = pbase.re_search(self.treemodel.dt, text)
         if not match:
             return datetime.datetime.today()
 
@@ -334,7 +360,7 @@ class TreeParser:
         monthname = match.group("month")
         if monthname:
             for i, m in enumerate(self.treemodel.months):
-                if models.mbase.re_search(m, monthname):
+                if pbase.re_search(m, monthname):
                     month = i + 1
                     break
         if month is None:
@@ -349,15 +375,15 @@ class TreeParser:
         return dt
 
     def __extract_title(self, text):
-        """Extract and returns the title from the given text"""
-        match = models.mbase.re_search(self.treemodel.title, text)
+        """Extract and return the title from the given text"""
+        match = pbase.re_search(self.treemodel.title, text)
         if match:
             title = match.group("title")
         else:
             title = text
 
-        # Remove and reject bullet, length and study definition
-        title = title.lstrip(models.mbase.BULLET)  # remove possible bullet
+        # Remove and reject marker, length and study definition
+        title = title.lstrip(pbase.NODE_MARK)  # remove possible marker
         length = self.__extract_length(text)
         title = title.replace(length, "").strip()
         study = self.__extract_study(text)
@@ -365,78 +391,76 @@ class TreeParser:
         return title
 
     def __extract_scheme(self, text):
-        """Extract and returns the scheme from the given text"""
-        match = models.mbase.re_search(self.treemodel.scheme, text)
+        """Extract and return the scheme from the given text"""
+        match = pbase.re_search(self.treemodel.scheme, text)
         if not match:
             return ""
         scheme = match.group("scheme")
 
         # Remove and reject length and study definition
         length = self.__extract_length(text)
-        scheme = scheme.replace(length, "").strip()
+        if scheme.endswith(length):
+            scheme = scheme.replace(length, "").strip()
         study = self.__extract_study(text)
         scheme = scheme.replace(study, "").strip()
         return scheme
 
     def __extract_length(self, text, group=0):
         """
-        Extract and returns the length from the given text. The return value
+        Extract and return the length from the given text. The return value
         depends on the type of the ``group`` argument corresponds to it.
         group = the group of the match whose results should returned. It
-                can be int, string or list.
+                can be int, string or a list of int or strings.
         """
-        as_list = isinstance(group, list)
-        match = models.mbase.re_search(self.treemodel.length, text)
-        if not match:
-            if as_list:
-                return [""] * len(group)
-            return ""
-
-        if as_list:
-            return [match.group(g).strip() for g in group]
-        return match.group(group).strip()
+        return self.__extract_text(self.treemodel.length, text, group)
 
     def __extract_study(self, text, group=0):
         """
-        Extract and returns the length from the given text. The return value
+        Extract and return the length from the given text. The return value
         depends on the type of the ``group`` argument corresponds to it.
         group = the group of the match whose results should returned. It
                 can be int, string or list.
         """
+        return self.__extract_text(self.treemodel.study, text, group)
+
+    def __extract_text(self, pattern, text, group=0):
+        """
+        Extract and return the length from the text by the pattern. The return
+        value depends on the type of the ``group`` argument corresponds to it.
+        group = the group of the match whose results should returned. It
+                can be int, string or list.
+        """
         as_list = isinstance(group, list)
-        match = models.mbase.re_search(self.treemodel.study, text)
+        match = pbase.re_search(pattern, text)
         if not match:
             if as_list:
                 return [""] * len(group)
             return ""
 
         if as_list:
-            return [match.group(g).strip() for g in group]
-        return match.group(group).strip()
-
-    def __extend_scheme(self, obj, text, sep="\n"):
-        """
-        Extend the object scheme with the given text.
-        sep = a string to separate the extending string from the existing one
-        """
-        text = text.rstrip()
-        if text:
-            if obj.scheme and sep:
-                obj.scheme += sep
-            obj.scheme += text
+            result = []
+            for g in group:
+                try:
+                    s = (match.group(g) or "").strip()
+                except IndexError:
+                    s = ""
+                result.append(s)
+            return result
+        return (match.group(group) or "").strip()
 
     # ========== #
 
-    def parse(self, lines, year, study_src, allow_uncomplete=False):
+    def parse(self, lines, year, allow_uncomplete=False):
         """
         Parse the given lines with the initial tree model. Date definitions
         inside will be set relative to the given year. Returns a list of the
-        parsed root objects.
+        topmost objects which are of type units.*Node (usually units.MNode).
         """
         self.__reset()
-        topnodes = []
+        top_linked_objs = []
 
-        # Do parsing
+        # Reorganize to a list of nodes with all its associated lines.
+        nodes_with_lines = []
         node = self.__tree.nextnode()
         for node, line, node_state in self.__walk_node(node, lines):
             if node_state == NODE_MISS_MATCH:
@@ -447,50 +471,68 @@ class TreeParser:
                 )
                 if allow_uncomplete:
                     break
-                return topnodes
+                return top_linked_objs
+
+            # Add all associated lines to the corresponding node.
             elif node_state == NODE_FIRSTLINE_MATCH:
-                # Create new object according to the current tree model
-                # position and fill it with data
+                nodes_with_lines.append([node, [line]])
+            elif not nodes_with_lines:
+                # These lines belong to the root node of tree, which can be
+                # skipped, because they are not relevant here.
+                continue
+            elif node_state == NODE_SUBLINE_MATCH:
+                nodes_with_lines[-1][1].append(line)
+
+        # Do parsing
+        for node, node_lines in nodes_with_lines:
+            text = "\n".join(node_lines)
+
+            # Do node splitting if configured.
+            text_parts = [text]
+            if node.splitter:
+                text_parts = node.splitter.split(text)
+
+            for tpart in text_parts:
+                # Extract specific data by definitions.
+                title = self.__extract_title(tpart)
+                if node.cleaner:
+                    title = node.cleaner.sub("", title)
+                scheme = self.__extract_scheme(tpart)
+                length = self.__extract_length(tpart, "length")
+
+                # Create new object and fill it with extracted data.
                 if node.typ == units.MNode:
+                    dt = self.__extract_dt(tpart, year)
                     linked_obj = node.typ(
-                        dt=self.__extract_dt(line, year),
-                        title=self.__extract_title(line),
-                        scheme=self.__extract_scheme(line),
-                        length=self.__extract_length(line, "length"),
+                        dt=dt, title=title, scheme=scheme, length=length
                     )
                 else:
                     linked_obj = node.typ(
-                        title=self.__extract_title(line),
-                        scheme=self.__extract_scheme(line),
-                        length=self.__extract_length(line, "length"),
+                        title=title, scheme=scheme, length=length
                     )
                     if node.typ == units.JNode:
-                        study = int(self.__extract_study(line, "num") or 0)
-                        if study and study_src:
-                            # Current default publication is 'th'
-                            linked_obj.set_study_id((study_src, study))
+                        src, num, point = self.__extract_study(
+                            tpart, ["src", "num", "point"]
+                        )
+                        src = self.treemodel.study_src_repl.get(src, src)
+                        study_id = (src, int(num or 0), int(point or 0))
+                        linked_obj.set_study_id(study_id)
 
                 # Link new object properly to the node
-                node.set_linked_obj(linked_obj)
+                node.add_linked_obj(linked_obj)
                 if node.parent:
-                    parentobj = node.parent.linked_obj
-                    if parentobj:
+                    for parentobj in node.parent.linked_objs:
                         parentobj.add_child(linked_obj)
 
-            # If node has already a linked object, we will add the
-            # trailing/subsequent lines to scheme.
-            elif node.linked_obj is not None:
-                self.__extend_scheme(node.linked_obj, line)
-
-        # Return the topmost object (`units.Node`) from the linked objects
+        # Return the topmost object (`units.*Node`) from the linked objects
         for node in self.__tree.iter_childnodes():
-            if node.linked_obj is not None:
-                # Determine and fix the assignment type to the top node
-                # and all its children.
-                self.treemodel.determine_atype(node.linked_obj)
-                topnodes.append(node.linked_obj)
+            # Determine and fix the assignment type to the top node
+            # and all its children.
+            for linked_obj in node.linked_objs:
+                self.treemodel.determine_atype(linked_obj)
+                top_linked_objs.append(linked_obj)
 
-        return topnodes
+        return top_linked_objs
 
     def test(self):
         """Just for testing"""

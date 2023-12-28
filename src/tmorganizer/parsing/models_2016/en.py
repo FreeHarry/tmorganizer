@@ -4,11 +4,12 @@
 # ============================================================================ #
 
 """
-Contains the language specific LMM-model for ENGLISH.
+Contains the language specific LMM-model for ENGLISH of year 2016 to 2024.
 """
 
-from tmorganizer.core import units
-from tmorganizer.parsing.models.mbase import BULLET, TPM_LMM_Base, re_search
+from tmorganizer.core.units import FNode, JNode, MNode
+from tmorganizer.parsing.models_2016.mbase import TPM_LMM_Base
+from tmorganizer.parsing.pbase import NODE_MARK, TPM_Pattern, re_search
 
 
 class TPM_LMM(TPM_LMM_Base):
@@ -45,37 +46,36 @@ class TPM_LMM(TPM_LMM_Base):
         # Epub-page initial-regex searchers
         self.name = common.copy()
 
-        # Epub-page initial-regex extractors
-        self.year = "(?P<month>%s) +(?P<year>[0-9]{4})$" % monthstr
-
         # Treenode-data-regex extractors
         self.dt = common.copy()
         self.title = [
-            "(?P<title>.+?)(: *\(.*?[0-9]+ +min.*?\)|\([^\(]*?[0-9]+ +min.*?\): *|:$)",
-            "(?P<title>.+?): +",
+            "(?P<title>.+?)((: *|\n)\(.*?[0-9]+ +min.*?\)|\([^\(]*?[0-9]+ +min.*?\)(: *|\n)|:\n)",
+            "(?P<title>.+?)(: *|\n)",
         ]
         self.scheme = [
-            "(: *\(.*?[0-9]+ +min.*?\)|\([^\(]*?[0-9]+ +min.*?\): *)(?P<scheme>.+)",
-            ": +(?P<scheme>.+)",
+            "(?s)((: *|\n)\(.*?[0-9]+ +min.*?\)|\([^\(]*?[0-9]+ +min.*?\)(: *|\n))(?P<scheme>.+)",
+            "(?s)(: *|\n)(?P<scheme>.+)",
         ]
         self.length = "\((?P<length>[0-9]+ +min[^\)]*)\)"
-        self.study = "\( *(th) *study *(?P<num>\d{1,2}) *\)"
+        self.study = "\( *(?P<src>th) *study *(?P<num>\d{1,2})[^\)]*\)"
+
+        # Map of {source: source_repl, ..} for study source correction.
+        self.study_src_repl = {}
 
         # Proper tree model representation with treenode-title-regex searchers
-        # format: [(level, typ, copies, parsing_regex, is_greedy), ..]
         self.tree = [
-            (0, units.MNode, 1, common.copy()),
-            (1, units.JNode, 2, "^" + BULLET),
-            (
+            TPM_Pattern(0, MNode, 1, common.copy()),
+            TPM_Pattern(1, JNode, 2, "^" + NODE_MARK),
+            TPM_Pattern(
                 1,
-                units.FNode,
+                FNode,
                 3,
                 "^(TREASURES FROM GOD’S WORD|"
                 "APPLY YOURSELF TO THE FIELD MINISTRY|"
                 "LIVING AS CHRISTIANS)$",
             ),
-            (2, units.JNode, (1, 5), "^" + BULLET, True),
-            (1, units.JNode, 2, "^" + BULLET),
+            TPM_Pattern(2, JNode, (1, 5), "^" + NODE_MARK, greedy=True),
+            TPM_Pattern(1, JNode, 2, "^" + NODE_MARK),
         ]
 
     def determine_atype(self, topnode):

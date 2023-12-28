@@ -235,7 +235,8 @@ class Meetings:
         """
         Update a meeting with the given new meeting. If the meeting doesn't
         exist set it new. The updating process affects the following attributes
-        of each node: typ, title, scheme, length, study, study_src and gap.
+        of each node: typ, title, scheme, length, study, study_src, study_point
+        and gap.
         newmeeting = instance of class MNode()
         check_equality = if True, checks the equality of existing and new
                          structure. Update and return True if they are equal.
@@ -278,6 +279,7 @@ class Meetings:
                     if is_jnode:
                         enode.study = nnode.study
                         enode.study_src = nnode.study_src
+                        enode.study_point = nnode.study_point
 
                     # Update duplicate nodes, too!
                     if isinstance(enode, units.JNode) and enode.children:
@@ -291,6 +293,7 @@ class Meetings:
                             if is_jnode:
                                 dnode.study = nnode.study
                                 dnode.study_src = nnode.study_src
+                                dnode.study_point = nnode.study_point
 
                     do_update(enode, nnode)  # go one level deeper
                 except IndexError:
@@ -504,7 +507,7 @@ class Meetings:
 
     def get_nodes2studies(self, name, at_same_dt=False, ign_nodes=None):
         """
-        Return a dict like {study_id:[nodes], ...}.
+        Return a dict like {(study_src, study_num):[nodes], ...}.
         name = student name (name and firstname)
         at_same_dt = if True, collect also nodes at same date with same
                      study. Else take only the first node of these.
@@ -523,7 +526,7 @@ class Meetings:
         for node in nodes2name:
             if isinstance(node, units.JNode):
                 if not ign_nodes or node not in ign_nodes:
-                    study_id = node.get_study_id()
+                    study_id = node.get_study_id(with_point=False)
                     same_date_check = (node.get_dt(), study_id)
                     if at_same_dt or same_date_check not in checker:
                         checker.add(same_date_check)

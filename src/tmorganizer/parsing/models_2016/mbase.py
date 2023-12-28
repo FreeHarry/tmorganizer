@@ -4,48 +4,11 @@
 # ============================================================================ #
 
 """
-This is the models base for LMM (live-and-ministry-meeting) tree-parser-models.
+This is the models base for LMM (live-and-ministry-meeting) tree-parser-models
+from 2016 to 2024.
 """
 
-import re
-
-from tmorganizer import conf
-from tmorganizer.core import units
-
-# Defining the bullet to recognize and mark the first-order <li> elements
-# inside epub-file pages.
-BULLET = conf.SYM_BULLET
-
-# This buffer caches the already compiled regular expression.
-_compiled_pattern = {}
-
-# ============================================================================ #
-# Regular expression functions
-
-
-def get_compiled_pattern(pattern, flags=re.I):
-    """Re pattern creator and buffer"""
-    if isinstance(pattern, (str, bytes)):
-        attr = (pattern, flags)
-        if attr not in _compiled_pattern:
-            _compiled_pattern[attr] = re.compile(*attr)
-        return _compiled_pattern.get(attr)
-    return pattern
-
-
-def re_search(pattern, string, flags=re.I):
-    """
-    It is like re.search but pattern can also be a list of pattern and search
-    is case-insensitive by default. The first macht is returned.
-    """
-    if isinstance(pattern, list):
-        for branch in pattern:
-            match = get_compiled_pattern(branch, flags).search(string)
-            if match:
-                return match
-    else:
-        return get_compiled_pattern(pattern, flags).search(string)
-
+from tmorganizer.core.units import MNode
 
 # ============================================================================ #
 
@@ -60,7 +23,7 @@ class TPM_LMM_Base:
         tuples like [(node index, node), ..]. The other types can be determined
         in the language specific models.
         """
-        if isinstance(topnode, units.MNode):
+        if isinstance(topnode, MNode):
             topnode.typ = 2
         remaining = []
         for nindex, node in topnode.iter_all2():

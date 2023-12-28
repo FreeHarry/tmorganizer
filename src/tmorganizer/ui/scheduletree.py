@@ -57,7 +57,7 @@ COLUMNS = [
     ),
     basetree.Column(
         _("Study no."),
-        50,
+        80,
         wx.ALIGN_RIGHT,
         getter=lambda d: isinstance(d, units.JNode)
         and d.get_study_str(mode=1)
@@ -352,7 +352,7 @@ class ScheduleTree(basetree.BaseTree):
         dstnode.name = srcnode.name
         dstnode.assistants = srcnode.assistants
         if isinstance(dstnode, units.JNode):
-            dstnode.set_study_id(srcnode.get_study_id())
+            dstnode.set_study_id(srcnode.get_study_id(with_point=True))
 
         # Reset notify state too, if a future-date is changed
         if dstnode.is_dt_in_future():

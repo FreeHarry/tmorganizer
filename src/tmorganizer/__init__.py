@@ -16,7 +16,7 @@ within ``pyproject.toml``.
 import sys
 from pathlib import Path
 
-VERSION = "2.5.0"
+VERSION = "2.6.0"
 PKGNAME = "tmorganizer"
 
 if hasattr(sys, "frozen"):

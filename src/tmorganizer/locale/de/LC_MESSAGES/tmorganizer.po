@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer\n"
-"POT-Creation-Date: 2023-10-30 13:32+0100\n"
+"POT-Creation-Date: 2023-12-17 11:24+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Harald Hanöfner\n"
 "Language-Team: Harald Hanöfner <support@tmorganizer.4hy.de>\n"
@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.3.2\n"
+"X-Generator: Poedit 3.4.1\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-Basepath: ../../../../../../..\n"
 "X-Poedit-Flags-xgettext: --keyword=pgettext:1c,2 --keyword=npgettext:1c,2,3\n"
@@ -25,7 +25,7 @@ msgstr ""
 #: var/ablib/src/ablib/ui/choicedialog.py:60
 #: var/ablib/src/ablib/ui/msgdialog.py:113
 #: var/ablib/src/ablib/ui/pwddialog.py:138
-#: var/ablib/src/ablib/ui/scrollmsgdialog.py:158
+#: var/ablib/src/ablib/ui/scrollmsgdialog.py:153
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/absenceeditdlg.py:97
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/addmeetingdlg.py:157
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/allocdlg.py:162
@@ -34,21 +34,21 @@ msgstr ""
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/mailformatdlg.py:90
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/nameeditdlg.py:422
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/nameeditdlg.py:515
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:175
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:176
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:54
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/printdlg.py:526
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/printdlg.py:661
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/propdlg.py:58
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/renamedlg.py:47
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/studenteditdlg.py:130
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/studyeditdlg.py:128
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/studyeditdlg.py:137
 msgid "Ok"
 msgstr "Ok"
 
 #: var/ablib/src/ablib/ui/choicedialog.py:61
 #: var/ablib/src/ablib/ui/msgdialog.py:130
 #: var/ablib/src/ablib/ui/pwddialog.py:139
-#: var/ablib/src/ablib/ui/scrollmsgdialog.py:159
+#: var/ablib/src/ablib/ui/scrollmsgdialog.py:154
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/absenceeditdlg.py:98
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/addmeetingdlg.py:158
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/allocdlg.py:166
@@ -60,7 +60,7 @@ msgstr "Ok"
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/mailformatdlg.py:91
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/nameeditdlg.py:423
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/nameeditdlg.py:516
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:177
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:178
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:56
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/printdlg.py:219
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/printdlg.py:527
@@ -69,7 +69,7 @@ msgstr "Ok"
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/renamedlg.py:49
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/studenteditdlg.py:132
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/studentimportdlg.py:303
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/studyeditdlg.py:129
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/studyeditdlg.py:138
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -100,21 +100,21 @@ msgstr "Ja für alle"
 msgid "No to All"
 msgstr "Nein für alle"
 
-#: var/ablib/src/ablib/ui/scrollmsgdialog.py:155
+#: var/ablib/src/ablib/ui/scrollmsgdialog.py:150
 msgid "Go to page top/bottom"
 msgstr "Gehe zum Anfang/Ende der Seite"
 
-#: var/ablib/src/ablib/ui/scrollmsgdialog.py:157
+#: var/ablib/src/ablib/ui/scrollmsgdialog.py:152
 #: var/tmorganizer/src/tmorganizer/ui/mainwin.py:118
 #: var/tmorganizer/src/tmorganizer/ui/mainwin.py:439
 msgid "Save"
 msgstr "Speichern"
 
-#: var/ablib/src/ablib/ui/scrollmsgdialog.py:379
+#: var/ablib/src/ablib/ui/scrollmsgdialog.py:374
 msgid "Save text"
 msgstr "Text speichern"
 
-#: var/ablib/src/ablib/ui/scrollmsgdialog.py:382
+#: var/ablib/src/ablib/ui/scrollmsgdialog.py:377
 #: var/tmorganizer/src/tmorganizer/conf.py:221
 msgid "All files"
 msgstr "Alle Dateien"
@@ -160,161 +160,165 @@ msgstr "LDZ Aufgabenzettel A6"
 msgid "LMM Assignment sheet A6 (extended)"
 msgstr "LDZ Aufgabenzettel A6 (erweitert)"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:241
-msgid "LMM Assignment sheet A6 (S-89 fill out)"
-msgstr "LDZ Aufgabenzettel A6 (S-89 ausfüllen)"
-
-#: var/tmorganizer/src/tmorganizer/conf.py:243
+#: var/tmorganizer/src/tmorganizer/conf.py:239
 msgid "LMM Agenda A4"
 msgstr "LDZ Agenda A4"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:244
+#: var/tmorganizer/src/tmorganizer/conf.py:240
 msgid "LMM Program A4"
 msgstr "LDZ Programm A4"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:249
+#: var/tmorganizer/src/tmorganizer/conf.py:245
 msgid "Search in all"
 msgstr "Suche in allen"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:250
+#: var/tmorganizer/src/tmorganizer/conf.py:246
 msgid "Search in open"
 msgstr "Suche in offenen"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:251
+#: var/tmorganizer/src/tmorganizer/conf.py:247
 msgid "Search until end"
 msgstr "Suche bis zum Ende"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:316
+#: var/tmorganizer/src/tmorganizer/conf.py:312
 msgid "Name within the warning period"
 msgstr "Name innerhalb des Warnzeitraums"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:317
+#: var/tmorganizer/src/tmorganizer/conf.py:313
 msgid "Family name already allocated"
 msgstr "Familienname bereits zugewiesen"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:324
+#: var/tmorganizer/src/tmorganizer/conf.py:320
 msgid "Song and Prayer"
 msgstr "Lied und Gebet"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:325
+#: var/tmorganizer/src/tmorganizer/conf.py:321
 msgid "Chair"
 msgstr "Vorsitz"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:326
+#: var/tmorganizer/src/tmorganizer/conf.py:322
 msgid "Public talk"
 msgstr "Öffentlicher Vortrag"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:327
+#: var/tmorganizer/src/tmorganizer/conf.py:323
 msgid "Discussion"
 msgstr "Besprechung"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:328
+#: var/tmorganizer/src/tmorganizer/conf.py:324
 msgid "Questions and answers"
 msgstr "Fragen und Antworten"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:329
+#: var/tmorganizer/src/tmorganizer/conf.py:325
 msgid "Talk"
 msgstr "Vortrag"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:330
+#: var/tmorganizer/src/tmorganizer/conf.py:326
 msgid "Demonstration"
 msgstr "Dialog"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:331
+#: var/tmorganizer/src/tmorganizer/conf.py:327
 msgid "Reading"
 msgstr "Vorlesung"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:332
+#: var/tmorganizer/src/tmorganizer/conf.py:328
 msgid "Bible Reading"
 msgstr "Bibellesung"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:333
+#: var/tmorganizer/src/tmorganizer/conf.py:329
 msgid "Initial Call"
 msgstr "Erstbesuch"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:334
+#: var/tmorganizer/src/tmorganizer/conf.py:330
 msgid "Return Visit"
 msgstr "Rückbesuch"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:335
+#: var/tmorganizer/src/tmorganizer/conf.py:331
 msgid "Bible Study"
 msgstr "Bibelstudium"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:336
+#: var/tmorganizer/src/tmorganizer/conf.py:332
 msgid "Prolog"
 msgstr "Prolog"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:337
+#: var/tmorganizer/src/tmorganizer/conf.py:333
 msgid "Epilog"
 msgstr "Epilog"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:338
+#: var/tmorganizer/src/tmorganizer/conf.py:334
 msgid "Song"
 msgstr "Lied"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:343
+#: var/tmorganizer/src/tmorganizer/conf.py:335
+msgid "Conversation"
+msgstr "Gespräch"
+
+#: var/tmorganizer/src/tmorganizer/conf.py:340
 msgid "Life and Ministry Meeting"
 msgstr "Leben-und-Dienst-Zusammenkunft"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:348
+#: var/tmorganizer/src/tmorganizer/conf.py:345
 msgid "Elder"
 msgstr "Ältester"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:349
+#: var/tmorganizer/src/tmorganizer/conf.py:346
 msgid "Ministerial servant"
 msgstr "Dienstamtgehilfe"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:350
+#: var/tmorganizer/src/tmorganizer/conf.py:347
 msgid "Baptized male"
 msgstr "Bruder, getauft"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:351
+#: var/tmorganizer/src/tmorganizer/conf.py:348
 msgid "Baptized female"
 msgstr "Schwester, getauft"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:352
+#: var/tmorganizer/src/tmorganizer/conf.py:349
 msgid "Unbaptized male"
 msgstr "Ungetauft männlich"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:353
+#: var/tmorganizer/src/tmorganizer/conf.py:350
 msgid "Unbaptized female"
 msgstr "Ungetauft weiblich"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:358
+#: var/tmorganizer/src/tmorganizer/conf.py:355
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/propdlg.py:536
 msgid "Active"
 msgstr "Aktiv"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:359
+#: var/tmorganizer/src/tmorganizer/conf.py:356
 msgid "Passive"
 msgstr "Passiv"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:360
+#: var/tmorganizer/src/tmorganizer/conf.py:357
 msgid "Archived"
 msgstr "Archiviert"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:365
-#: var/tmorganizer/src/tmorganizer/core/units.py:358
+#: var/tmorganizer/src/tmorganizer/conf.py:362
+#: var/tmorganizer/src/tmorganizer/core/units.py:375
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/studenteditdlg.py:31
 msgid "Standard"
 msgstr "Standard"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:366
-#: var/tmorganizer/src/tmorganizer/core/project.py:231
-#: var/tmorganizer/src/tmorganizer/core/project.py:246
+#: var/tmorganizer/src/tmorganizer/conf.py:363
+#: var/tmorganizer/src/tmorganizer/core/project.py:234
+#: var/tmorganizer/src/tmorganizer/core/project.py:249
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/allocdlg.py:519
 msgid "Reader"
 msgstr "Leser"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:371
-msgid "Teaching (th) - 2018"
-msgstr "Lesen-und-Lehren-Broschüre (th) - 2018"
-
-#: var/tmorganizer/src/tmorganizer/conf.py:372
+#: var/tmorganizer/src/tmorganizer/conf.py:368
 msgid "Ministry School (be) - 2002"
 msgstr "Predigtdienstschul-Buch (be) - 2002"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:378
+#: var/tmorganizer/src/tmorganizer/conf.py:369
+msgid "Teaching (th) - 2018"
+msgstr "Lesen-und-Lehren-Broschüre (th) - 2018"
+
+#: var/tmorganizer/src/tmorganizer/conf.py:370
+msgid "Love People (lmd) - 2023"
+msgstr "Liebt Menschen (lmd) - 2023"
+
+#: var/tmorganizer/src/tmorganizer/conf.py:376
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/conflictdlg.py:27
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/importdlg.py:22
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/maildlg.py:25
@@ -324,18 +328,18 @@ msgstr "Predigtdienstschul-Buch (be) - 2002"
 msgid "Title"
 msgstr "Titel"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:379
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:432
+#: var/tmorganizer/src/tmorganizer/conf.py:377
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:434
 #: var/tmorganizer/src/tmorganizer/ui/nodelist.py:40
 #: var/tmorganizer/src/tmorganizer/ui/scheduletree.py:29
 msgid "Scheme"
 msgstr "Schema"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:380
+#: var/tmorganizer/src/tmorganizer/conf.py:378
 msgid "Typ"
 msgstr "Typ"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:381
+#: var/tmorganizer/src/tmorganizer/conf.py:379
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/allocdlg.py:483
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/maildlg.py:39
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/nameeditdlg.py:114
@@ -347,30 +351,30 @@ msgstr "Typ"
 msgid "Student"
 msgstr "Teilnehmer"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:382
+#: var/tmorganizer/src/tmorganizer/conf.py:380
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/maildlg.py:46
 #: var/tmorganizer/src/tmorganizer/ui/nodelist.py:68
 #: var/tmorganizer/src/tmorganizer/ui/scheduletree.py:53
 msgid "Assistants"
 msgstr "Assistenten"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:383
+#: var/tmorganizer/src/tmorganizer/conf.py:381
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/allocdlg.py:84
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:445
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:447
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/studyeditdlg.py:22
 msgid "Study"
 msgstr "Lerneinheit"
 
-#: var/tmorganizer/src/tmorganizer/conf.py:384
+#: var/tmorganizer/src/tmorganizer/conf.py:382
 #: var/tmorganizer/src/tmorganizer/ui/allocationlist.py:40
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/absenceeditdlg.py:85
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/blockereditdlg.py:85
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/nameeditdlg.py:66
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:173
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:174
 #: var/tmorganizer/src/tmorganizer/ui/manager/absencemanager.py:35
 #: var/tmorganizer/src/tmorganizer/ui/manager/blockermanager.py:35
 #: var/tmorganizer/src/tmorganizer/ui/manager/mmodelmanager.py:39
-#: var/tmorganizer/src/tmorganizer/ui/nodelist.py:94
+#: var/tmorganizer/src/tmorganizer/ui/nodelist.py:91
 #: var/tmorganizer/src/tmorganizer/ui/scheduletree.py:74
 #: var/tmorganizer/src/tmorganizer/ui/studentlist.py:81
 msgid "Comment"
@@ -388,46 +392,46 @@ msgstr[1] "{num:+d} Tage"
 msgid "Overdue"
 msgstr "Überfällig"
 
-#: var/tmorganizer/src/tmorganizer/core/project.py:229
-#: var/tmorganizer/src/tmorganizer/core/project.py:249
+#: var/tmorganizer/src/tmorganizer/core/project.py:232
+#: var/tmorganizer/src/tmorganizer/core/project.py:252
 msgid "Chairman"
 msgstr "Vorsitzender"
 
-#: var/tmorganizer/src/tmorganizer/core/project.py:230
-#: var/tmorganizer/src/tmorganizer/core/project.py:252
+#: var/tmorganizer/src/tmorganizer/core/project.py:233
+#: var/tmorganizer/src/tmorganizer/core/project.py:255
 msgid "Prayer"
 msgstr "Gebet"
 
-#: var/tmorganizer/src/tmorganizer/core/project.py:232
-#: var/tmorganizer/src/tmorganizer/core/project.py:243
+#: var/tmorganizer/src/tmorganizer/core/project.py:235
+#: var/tmorganizer/src/tmorganizer/core/project.py:246
 msgid "Assistant"
 msgstr "Assistent"
 
-#: var/tmorganizer/src/tmorganizer/core/project.py:338
+#: var/tmorganizer/src/tmorganizer/core/project.py:347
 msgid "Project opening error"
 msgstr "Fehler beim Öffnen des Projekts"
 
-#: var/tmorganizer/src/tmorganizer/core/project.py:382
+#: var/tmorganizer/src/tmorganizer/core/project.py:391
 msgid "Project reading error"
 msgstr "Fehler beim Lesen des Projekts"
 
-#: var/tmorganizer/src/tmorganizer/core/project.py:423
+#: var/tmorganizer/src/tmorganizer/core/project.py:432
 msgid "Project writing error"
 msgstr "Fehler beim Schreiben des Projekts"
 
-#: var/tmorganizer/src/tmorganizer/core/units.py:318
+#: var/tmorganizer/src/tmorganizer/core/units.py:335
 msgid "male"
 msgstr "männlich"
 
-#: var/tmorganizer/src/tmorganizer/core/units.py:320
+#: var/tmorganizer/src/tmorganizer/core/units.py:337
 msgid "female"
 msgstr "weiblich"
 
-#: var/tmorganizer/src/tmorganizer/core/units.py:322
+#: var/tmorganizer/src/tmorganizer/core/units.py:339
 msgid "undefined"
 msgstr "unbestimmt"
 
-#: var/tmorganizer/src/tmorganizer/core/units.py:667
+#: var/tmorganizer/src/tmorganizer/core/units.py:686
 #, python-brace-format
 msgid ""
 "Meeting: {n_mtyp_str}\n"
@@ -438,7 +442,7 @@ msgid ""
 "Assignment: {n_title_trimmed}\n"
 "Scheme: {n_scheme}\n"
 "Type: {n_typ_str}\n"
-"Study: [{n_study_id}] {n_study_str}\n"
+"Study: {n_study_str}\n"
 "Comment: {n_comment}\n"
 msgstr ""
 "Zusammenkunft: {n_mtyp_str}\n"
@@ -449,18 +453,18 @@ msgstr ""
 "Aufgabe: {n_title_trimmed}\n"
 "Schema: {n_scheme}\n"
 "Typ: {n_typ_str}\n"
-"Lerneinheit: [{n_study_id}] {n_study_str}\n"
+"Lerneinheit: {n_study_str}\n"
 "Kommentar: {n_comment}\n"
 
-#: var/tmorganizer/src/tmorganizer/core/units.py:733
+#: var/tmorganizer/src/tmorganizer/core/units.py:752
 msgid "Main hall"
 msgstr "Hauptsaal"
 
-#: var/tmorganizer/src/tmorganizer/core/units.py:735
+#: var/tmorganizer/src/tmorganizer/core/units.py:754
 msgid "Auxiliary classroom 1"
 msgstr "Nebenraum 1"
 
-#: var/tmorganizer/src/tmorganizer/core/units.py:737
+#: var/tmorganizer/src/tmorganizer/core/units.py:756
 msgid "Auxiliary classroom 2"
 msgstr "Nebenraum 2"
 
@@ -534,8 +538,8 @@ msgstr "Druckvorlage existiert nicht!"
 
 #: var/tmorganizer/src/tmorganizer/printing.py:706
 #: var/tmorganizer/src/tmorganizer/ui/mainwin.py:195
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1658
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1853
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1657
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1852
 msgid "Students"
 msgstr "Teilnehmer"
 
@@ -605,13 +609,13 @@ msgstr "Mindestens ein Teilnehmer muss selektiert werden!"
 #: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1137
 #: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1155
 #: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1177
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1307
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1381
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1498
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1574
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2875
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2977
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:3207
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1306
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1380
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1497
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1573
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2870
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2972
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:3192
 #: var/tmorganizer/src/tmorganizer/ui/manager/mmodelmanager.py:153
 #: var/tmorganizer/src/tmorganizer/ui/panels/schedulepanel.py:274
 #: var/tmorganizer/src/tmorganizer/ui/panels/schedulepanel.py:544
@@ -640,7 +644,7 @@ msgstr "Muster"
 
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/addmeetingdlg.py:92
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/printdlg.py:181
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1656
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1655
 msgid "All"
 msgstr "Alle"
 
@@ -669,7 +673,7 @@ msgid "meetings"
 msgstr "Zusammenkünften"
 
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/addmeetingdlg.py:150
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2717
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2716
 #: var/tmorganizer/src/tmorganizer/ui/manager/studentmanager.py:646
 msgid "Summary"
 msgstr "Zusammenfassung"
@@ -718,7 +722,7 @@ msgid "Edit names"
 msgstr "Namen editieren"
 
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/allocdlg.py:89
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:452
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:454
 msgid "Edit study"
 msgstr "Lerneinheit editieren"
 
@@ -791,7 +795,7 @@ msgid "Allocate - {name}"
 msgstr "Zuweisen - {name}"
 
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/allocdlg.py:408
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1702
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1701
 msgid "No name"
 msgstr "Ohne Name"
 
@@ -953,7 +957,7 @@ msgstr "Importieren"
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/importdlg.py:223
 #: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1225
 #: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1232
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:3110
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:3100
 #: var/tmorganizer/src/tmorganizer/utils/ubase.py:99
 #: var/tmorganizer/src/tmorganizer/utils/ubase.py:104
 msgid "Unknown"
@@ -994,7 +998,7 @@ msgid "Start meeting import?"
 msgstr "Import von Zusammenkünften starten?"
 
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/maildlg.py:53
-#: var/tmorganizer/src/tmorganizer/ui/nodelist.py:87
+#: var/tmorganizer/src/tmorganizer/ui/nodelist.py:84
 #: var/tmorganizer/src/tmorganizer/ui/scheduletree.py:68
 msgid "Notified at"
 msgstr "Benachrichtigt am"
@@ -1118,7 +1122,7 @@ msgid "Edit participants"
 msgstr "Teilnehmer bearbeiten"
 
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/nameeditdlg.py:510
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/studyeditdlg.py:123
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/studyeditdlg.py:132
 msgid "Remove selection"
 msgstr "Selektion entfernen"
 
@@ -1133,42 +1137,42 @@ msgid_plural "{num} names: {names}"
 msgstr[0] "Name: {names}"
 msgstr[1] "{num} Namen: {names}"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:127
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:128
 #, python-brace-format
 msgid "Edit meeting"
 msgid_plural "Edit {num} meetings"
 msgstr[0] "Zusammenkunft bearbeiten"
 msgstr[1] "{num} Zusammenkünfte bearbeiten"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:132
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:133
 #, python-brace-format
 msgid "Edit folder"
 msgid_plural "Edit {num} folder"
 msgstr[0] "Ordner bearbeiten"
 msgstr[1] "{num} Ordner bearbeiten"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:139
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:140
 #, python-brace-format
 msgid "Edit assignment"
 msgid_plural "Edit {num} assignments"
 msgstr[0] "Aufgabe bearbeiten"
 msgstr[1] "{num} Aufgaben bearbeiten"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:143
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:144
 #, python-brace-format
 msgid "Edit {num} nodes"
 msgstr "Editiere {num} Knoten"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:167
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:168
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/propdlg.py:126
 msgid "Description"
 msgstr "Beschreibung"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:170
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:171
 msgid "Participants"
 msgstr "Teilnehmer"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:256
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:258
 msgid ""
 "Date or time modification not possible.\n"
 "There is already another meeting!"
@@ -1176,27 +1180,27 @@ msgstr ""
 "Änderung von Datum oder Zeit nicht möglich.\n"
 "Es existiert bereits eine andere Zusammenkunft!"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:259
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:261
 msgid "Date modification forbidden"
 msgstr "Änderung des Datums nicht erlaubt"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:358
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:360
 msgid "Date and Meeting type"
 msgstr "Datum und Zusammenkunftstyp"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:389
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:391
 msgid "Type, Title and Length"
 msgstr "Typ, Titel und Länge"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:409
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:411
 msgid "Length (in minutes)"
 msgstr "Länge (in Minuten)"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:419
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:421
 msgid "Extra:"
 msgstr "Extra:"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:422
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:424
 msgid "Extra distance to the next assignment (in minutes)"
 msgstr "Zusätzlicher Abstand zur nächsten Aufgabe (in Minuten)"
 
@@ -1520,7 +1524,7 @@ msgstr "Ausgabepfad"
 
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/printdlg.py:174
 #: var/tmorganizer/src/tmorganizer/ui/mainwin.py:158
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1858
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1857
 msgid "Meetings"
 msgstr "Zusammenkünfte"
 
@@ -1672,7 +1676,7 @@ msgstr "Der Eintrag existiert bereits!"
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/propdlg.py:306
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/studenteditdlg.py:190
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/studenteditdlg.py:204
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:3051
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:3046
 #: var/tmorganizer/src/tmorganizer/ui/manager/mmodelmanager.py:176
 msgid "Error"
 msgstr "Fehler"
@@ -1885,6 +1889,10 @@ msgstr "Editiere Lerneinheit für {name}"
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/studyeditdlg.py:112
 msgid "Study source"
 msgstr "Lerneinheitquelle"
+
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/studyeditdlg.py:121
+msgid "Point:"
+msgstr "Punkt:"
 
 #: var/tmorganizer/src/tmorganizer/ui/dragging.py:186
 msgid "Not in student list!"
@@ -2179,11 +2187,11 @@ msgstr "Die Schreibberechtigungen wurden manuell freigegeben!"
 msgid "Project info"
 msgstr "Projektinformation"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1280
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1279
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1304
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1303
 #, python-brace-format
 msgid ""
 "You have chosen a different language.\n"
@@ -2192,7 +2200,7 @@ msgstr ""
 "Du hast eine andere Sprache ausgewählt.\n"
 "Der {app} wird nun neu gestartet!"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1378
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1377
 msgid ""
 "No selection in the Meeting tree.\n"
 "Please select at least one object!"
@@ -2200,172 +2208,172 @@ msgstr ""
 "Keine Selektion im Zusammenkunftsbaum.\n"
 "Bitte selektiere mindestens ein Objekt!"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1392
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1391
 msgid "Wait until allocating is finished ..."
 msgstr "Warte bis das Zuweisen beendet ist ..."
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1396
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1395
 msgid "Multi-Allocate progress"
 msgstr "Multi-Zuweisen-Forschritt"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1404
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1403
 #, python-brace-format
 msgid "{msg} [{num} of {max} nodes]"
 msgstr "{msg} [{num} of {max} Knoten]"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1497
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1496
 msgid "No matching student found!"
 msgstr "Kein passender Teilnehmer gefunden!"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1570
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1569
 msgid "End of selection reached!"
 msgstr "Ende der Selektion erreicht!"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1572
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1571
 msgid "Start of selection reached!"
 msgstr "Start der Selektion erreicht!"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1637
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1636
 msgid "and"
 msgstr "und"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1637
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1636
 msgid "or"
 msgstr "oder"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1660
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1659
 msgid "Male students"
 msgstr "Männliche Teilnehmer"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1662
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1661
 msgid "Female students"
 msgstr "Weibliche Teilnehmer"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1689
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1696
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1701
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1688
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1695
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1700
 #, python-brace-format
 msgid "Assignments [{num}, {name}]"
 msgstr "Aufgaben [{num}, {name}]"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1698
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1770
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1697
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1769
 msgid "Unspecific selection"
 msgstr "Unspezifische Selektion"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1766
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1769
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1765
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1768
 #, python-brace-format
 msgid "Details [{title}]"
 msgstr "Details [{title}]"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1863
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1862
 msgid "Assignments [Unspecific selection]"
 msgstr "Aufgaben [Unspezifische Selektion]"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1868
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1867
 msgid "Details [Unspecific selection]"
 msgstr "Details [Unspezifische Selektion]"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1989
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1988
 msgid "Close opened TMO-Project?"
 msgstr "Geöffnetes TMO-Projekt schließen?"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1990
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1989
 msgid "Close?"
 msgstr "Schließen?"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2000
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1999
 msgid "*New TMO-Project"
 msgstr "*Neues TMO-Projekt"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2067
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2066
 msgid "Open TMO-Project"
 msgstr "Öffne TMO-Projekt"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2099
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2098
 msgid "Save TMO-Project as"
 msgstr "TMO-Projekt speichern als"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2116
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2115
 msgid "This TMO-Project exist already. Overwrite?"
 msgstr "Dieses TMO-Projekt existiert bereits. Überschreiben?"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2117
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2116
 #: var/tmorganizer/src/tmorganizer/ui/manager/absencemanager.py:200
 #: var/tmorganizer/src/tmorganizer/ui/manager/blockermanager.py:214
 #: var/tmorganizer/src/tmorganizer/ui/panels/schedulepanel.py:453
 msgid "Overwrite?"
 msgstr "Überschreiben?"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2148
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2147
 msgid "Save opened TMO-Project?"
 msgstr "Geöffnetes TMO-Projekt speichern?"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2149
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2148
 msgid "Save?"
 msgstr "Speichern?"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2260
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2259
 msgid "Select until end"
 msgstr "Markiere bis zum Ende"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2264
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2263
 msgid "Select all open weeks"
 msgstr "Markiere alle offenen Wochen"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2269
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2268
 msgid "Select all open, occupied weeks"
 msgstr "Markiere alle offenen, belegten Wochen"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2359
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2358
 msgid "There is no meeting in current week!"
 msgstr "Für die aktuelle Woche existiert noch keine Zusammenkunft!"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2360
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2359
 msgid "Note"
 msgstr "Hinweis"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2446
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2445
 #: var/tmorganizer/src/tmorganizer/ui/manager/nodemanager.py:276
 msgid "Match case"
 msgstr "Groß-/Kleinschreibung beachten"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2451
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2450
 #: var/tmorganizer/src/tmorganizer/ui/manager/nodemanager.py:288
 msgid "Inverse"
 msgstr "Invers"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2461
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2460
 #: var/tmorganizer/src/tmorganizer/ui/manager/nodemanager.py:151
 #: var/tmorganizer/src/tmorganizer/ui/manager/studentmanager.py:217
 msgid "Columns"
 msgstr "Spalten"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2616
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2615
 #, python-brace-format
 msgid "[{num} match, {mode}]"
 msgid_plural "[{num} matches, {mode}]"
 msgstr[0] "[{num} Übereinstimmung, {mode}]"
 msgstr[1] "[{num} Übereinstimmungen, {mode}]"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2618
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2617
 msgid "in all"
 msgstr "in allen"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2618
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2617
 msgid "in open"
 msgstr "in offenen"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2618
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2617
 msgid "until end"
 msgstr "bis zum Ende"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2638
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2637
 msgid "Import students from TMO-Project"
 msgstr "Importiere Teilnehmer von einem TMO-Projekt"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2672
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2671
 #: var/tmorganizer/src/tmorganizer/ui/manager/studentmanager.py:597
 #, python-brace-format
 msgid "add one new"
@@ -2373,63 +2381,63 @@ msgid_plural "add {num} new"
 msgstr[0] "füge 1 neu hinzu"
 msgstr[1] "füge {num} neu hinzu"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2675
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2674
 #, python-brace-format
 msgid "overwrite one existing"
 msgid_plural "overwrite {num} existing"
 msgstr[0] "überschreibe 1 Bestehenden"
 msgstr[1] "überschreibe {num} Bestehende"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2682
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2681
 #: var/tmorganizer/src/tmorganizer/ui/manager/studentmanager.py:607
 msgid "Select, which students you want to import ..."
 msgstr "Selektiere, welche Teilnehmer du importieren möchtest ..."
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2683
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2682
 #: var/tmorganizer/src/tmorganizer/ui/manager/studentmanager.py:608
 msgid "Import choice"
 msgstr "Importauswahl"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2703
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2760
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2702
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2755
 #: var/tmorganizer/src/tmorganizer/ui/manager/studentmanager.py:506
 msgid "Import error"
 msgstr "Import Fehler"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2714
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2713
 #: var/tmorganizer/src/tmorganizer/ui/manager/studentmanager.py:643
 #, python-brace-format
 msgid "Imported students: {add} added and {mod} updated!"
 msgstr "Importierte Teilnehmer: {add} hinzugefügt und {mod} aktualisiert!"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2732
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2731
 msgid "Import Life and Ministry Meetings"
 msgstr "Importiere Leben-und-Dienst-Zusammenkünfte"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2754
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2749
 #, python-brace-format
 msgid "Please contact the author of {app} in case of unsolvable problems."
 msgstr ""
 "Bitte kontaktiere den Author des {app} falls die Probleme nicht lösbar sind."
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2759
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2754
 msgid "Import error:"
 msgstr "Importfehler:"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2769
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2764
 msgid "Import meetings"
 msgstr "Importiere Zusammenkünfte"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2788
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2783
 #, python-brace-format
 msgid "Imported meetings: {add} added and {mod} updated!"
 msgstr "Importierte Zusammenkünfte: {add} hinzugefügt und {mod} aktualisiert!"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2793
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2788
 msgid "Meeting import report"
 msgstr "Importbericht über Zusammenkünfte"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2868
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2863
 msgid ""
 "The TMO-Project is opened only in read mode.\n"
 "Subsequent modifications cannot be saved!"
@@ -2437,11 +2445,11 @@ msgstr ""
 "Das TMO-Projekt wird nur zum Lesen geöffnet. \n"
 "Anschließende Änderungen werden nicht gespeichert!"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2897
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2892
 msgid "The TMO-Project has not yet been saved."
 msgstr "Das TMO-Projekt wurde noch nicht gespeichert."
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2907
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2902
 msgid ""
 "The checking of write permissions in cloud folders\n"
 "is disabled in the settings."
@@ -2449,7 +2457,7 @@ msgstr ""
 "Die Prüfung der Schreibberechtigungen in Cloudordnern\n"
 "ist in den Einstellungen ausgeschaltet."
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2919
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2914
 msgid ""
 "The checking of write permissions in cloud folders\n"
 "is not active on this TMO-Project path."
@@ -2457,7 +2465,7 @@ msgstr ""
 "Die Prüfung der Schreibberechtigungen in Cloudordnern\n"
 "ist für diesen TMO-Projekt-Pfad nicht aktiv."
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2935
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2930
 msgid ""
 "It seems there is no cloud access. Please check\n"
 "your internet connection."
@@ -2465,7 +2473,7 @@ msgstr ""
 "Es scheint kein Cloudzugriff möglich zu sein. Bitte prüfe\n"
 "die Internetverbindung."
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2952
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2947
 #, python-brace-format
 msgid ""
 "This TMO-Project is already opened by:\n"
@@ -2474,23 +2482,23 @@ msgstr ""
 "Das TMO-Projekt ist bereits geöffnet von:\n"
 "{user}"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2976
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:2971
 msgid "No pending notifications!"
 msgstr "Keine anstehenden Benachrichtigungen!"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:3034
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:3029
 msgid "Checking for updates"
 msgstr "Suche nach Aktualisierungen"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:3035
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:3030
 msgid "Wait until update check is finished ..."
 msgstr "Warte bis der Update-Check beendet ist ..."
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:3050
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:3045
 msgid "The update check has failed!"
 msgstr "Die Updateprüfung ist fehlgeschlagen!"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:3070
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:3065
 #, python-brace-format
 msgid ""
 "No new version found!\n"
@@ -2499,7 +2507,7 @@ msgstr ""
 "Es wurde keine neue Version gefunden!\n"
 "Der {app} ist aktuell."
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:3074
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:3069
 #, python-brace-format
 msgid ""
 "There is an update for the {app} available!\n"
@@ -2508,16 +2516,16 @@ msgstr ""
 "Für den {app} ist ein Update verfügbar!\n"
 "Es kann von der Homepage heruntergeladen werden."
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:3087
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:3082
 msgid "Update info"
 msgstr "Update Info"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:3122
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:3112
 #, python-brace-format
 msgid "About {app}"
 msgstr "Über {app}"
 
-#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:3203
+#: var/tmorganizer/src/tmorganizer/ui/mainwin.py:3188
 #, python-brace-format
 msgid "The {app} is already opened!"
 msgstr "Der {app} ist bereits geöffnet!"
@@ -3119,6 +3127,9 @@ msgstr "Die Prüfung auf Schreibberechtigungen läuft gerade ..."
 #: var/tmorganizer/src/tmorganizer/utils/ubase.py:764
 msgid "No help manual found!"
 msgstr "Kein Hilfe-Handbuch gefunden!"
+
+#~ msgid "LMM Assignment sheet A6 (S-89 fill out)"
+#~ msgstr "LDZ Aufgabenzettel A6 (S-89 ausfüllen)"
 
 #~ msgid "Meeting classification filter"
 #~ msgstr "Klassifizierungsfilter für Zusammenkünfte"

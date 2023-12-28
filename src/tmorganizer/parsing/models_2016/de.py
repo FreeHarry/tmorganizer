@@ -1,0 +1,112 @@
+# ============================================================================ #
+# Author and Copyright © 2016-2023 Harald Hanöfner
+# MIT License
+# ============================================================================ #
+
+"""
+Contains the language specific LMM-model for GERMAN of year 2016 to 2024.
+"""
+
+from tmorganizer.core.units import FNode, JNode, MNode
+from tmorganizer.parsing.models_2016.mbase import TPM_LMM_Base
+from tmorganizer.parsing.pbase import NODE_MARK, TPM_Pattern, re_search
+
+
+class TPM_LMM(TPM_LMM_Base):
+    """Tree model parser"""
+
+    def __init__(self):
+        # Define language specific months; the list must be exakt 12 items
+        # long! These strings are also treated as regular expressions.
+        self.months = [
+            "Januar",
+            "Februar",
+            "März",
+            "April",
+            "Mai",
+            "Juni",
+            "Juli",
+            "August",
+            "September",
+            "Oktober",
+            "November",
+            "Dezember",
+        ]
+        monthstr = "|".join(self.months)
+
+        # Common pattern for page name, datetime and main heading
+        common = [
+            s.format(MONTHS=monthstr)
+            for s in [
+                "^(?P<firstweekday>[0-9]{{1,2}})\. *[–-] *[0-9]{{1,2}}\. *(?P<month>{MONTHS}).*",
+                "^(?P<firstweekday>[0-9]{{1,2}}).*?(?P<month>{MONTHS}).*?[0-9]{{1,2}}.*?({MONTHS}).*",
+            ]
+        ]
+
+        # Epub-page initial-regex searchers
+        self.name = common.copy()
+
+        # Treenode-data-regex extractors
+        self.dt = common.copy()
+        self.title = [
+            "(?P<title>.+?)((: *|\n)\(.*?[0-9]+ +Min.*?\)|\([^\(]*?[0-9]+ +Min.*?\)(: *|\n)|:\n)",
+            "(?P<title>.+?)(: *|\n)",
+        ]
+        self.scheme = [
+            "(?s)((: *|\n)\(.*?[0-9]+ +Min.*?\)|\([^\(]*?[0-9]+ +Min.*?\)(: *|\n))(?P<scheme>.+)",
+            "(?s)(: *|\n)(?P<scheme>.+)",
+        ]
+        self.length = "\((?P<length>[^\)]*?[0-9]+ +Min[^\)]*)\)"
+        self.study = "\( *(?P<src>th) *Lektion *(?P<num>\d{1,2})[^\)]*\)"
+
+        # Map of {source: source_repl, ..} for study source correction.
+        self.study_src_repl = {}
+
+        # Proper tree model representation with treenode-title-regex searchers
+        self.tree = [
+            TPM_Pattern(0, MNode, 1, common.copy()),
+            TPM_Pattern(1, JNode, 2, "^" + NODE_MARK),
+            TPM_Pattern(
+                1,
+                FNode,
+                3,
+                "^(SCHÄTZE AUS GOTTES WORT|"
+                "UNS IM DIENST VERBESSERN|"
+                "UNSER LEBEN ALS CHRIST)$",
+            ),
+            TPM_Pattern(2, JNode, (1, 5), "^" + NODE_MARK, greedy=True),
+            TPM_Pattern(1, JNode, 2, "^" + NODE_MARK),
+        ]
+
+    def determine_atype(self, topnode):
+        """Language specific determination of the assignment type"""
+        remaining = super().determine_atype(topnode)
+        for nindex, node in remaining:
+            # Field ministry
+            if nindex[0] == 3:
+                if re_search("Video", node.title):
+                    node.typ = 4
+                elif re_search("Besprechung", node.scheme):
+                    node.typ = 4
+                elif re_search("Erstes Gespräch", node.title):
+                    node.typ = 10
+                elif re_search("Rückbesuch", node.title):
+                    node.typ = 11
+                elif re_search("Bibelstudium", node.title):
+                    node.typ = 12
+                elif re_search("Vortrag", node.title):
+                    node.typ = 6
+            # Christian living
+            elif nindex[0] == 4:
+                if re_search("Versammlungsbibelstudium", node.title):
+                    node.typ = 5
+                elif re_search("Besprechung|^Besprich", node.scheme):
+                    node.typ = 4
+                elif re_search("Fragen und Antworten", node.scheme):
+                    node.typ = 5
+                elif re_search("Vortrag", node.scheme):
+                    node.typ = 6
+                elif re_search("^Aktuelles", node.title):
+                    node.typ = 6
+                elif re_search("Video", node.scheme):
+                    node.typ = 4

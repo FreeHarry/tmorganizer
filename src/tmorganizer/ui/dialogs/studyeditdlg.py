@@ -22,7 +22,7 @@ COLUMNS = (
         _("Study"),
         -1,
         wx.LIST_FORMAT_LEFT,
-        getter=lambda d: d.node.get_study_str(mode=2),
+        getter=lambda d: d.node.get_study_str(mode=3),
         sorter=lambda d: d.get_sort_key(),
         image=imglib.pos(r"study"),
     ),
@@ -118,6 +118,15 @@ class StudyEditDialog(wx.Dialog):
         self.studylist = StudyList(self)
         self.studylist.Bind(wx.EVT_LIST_ITEM_ACTIVATED, self.commit)
 
+        self.st1 = wx.StaticText(self, -1, _("Point:"))
+        self.tc1 = wx.TextCtrl(
+            self,
+            -1,
+            str(self.node.study_point or ""),
+            size=(50, -1),
+            style=wx.TE_RICH2,
+        )
+
         bmp = imglib.bmp(r"delete")
         self.btn_del1 = wx.Button(self, -1, style=wx.BU_EXACTFIT)
         self.btn_del1.SetToolTip(_("Remove selection"))
@@ -138,11 +147,14 @@ class StudyEditDialog(wx.Dialog):
         sizer.Add(self.cmb1, 1, wx.EXPAND | wx.RIGHT, 2)
 
         sizer2 = wx.BoxSizer(wx.HORIZONTAL)
+        sizer2.Add(self.st1, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 2)
+        sizer2.Add(self.tc1, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 0)
+        sizer2.Add(wx.Size(20, -1), 1, wx.EXPAND, 0)
         sizer2.Add(self.btn_del1, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 0)
 
         sizer3 = wx.StaticBoxSizer(stbox2, wx.VERTICAL)
         sizer3.Add(self.studylist, 1, wx.EXPAND | wx.ALL, 0)
-        sizer3.Add(sizer2, 0, wx.ALIGN_RIGHT | wx.TOP, 2)
+        sizer3.Add(sizer2, 0, wx.EXPAND | wx.TOP, 2)
 
         sizer4 = wx.BoxSizer(wx.HORIZONTAL)
         sizer4.Add(self.btn_ok, 1, wx.EXPAND | wx.ALL, 5)
@@ -162,7 +174,7 @@ class StudyEditDialog(wx.Dialog):
         conf.opt["dimensions"].load_dim(self)
 
         # Update list
-        self.update_list([self.node.get_study_str(mode=2)])
+        self.update_list([self.node.get_study_str(mode=3)])
 
     # ========== #
 
@@ -212,7 +224,7 @@ class StudyEditDialog(wx.Dialog):
 
         datalist = []  # a list of instances StudyData
         for study in studies:
-            study_id = (study_src, study)
+            study_id = (study_src, study, 0)
             nodes = nodes2studies.get(study_id, [])
             if nodes:
                 lastnode = max(nodes)
@@ -232,15 +244,12 @@ class StudyEditDialog(wx.Dialog):
     # ========== #
 
     def get_selected_study_id(self):
-        study = self.get_selected_study()
         study_src = self.get_selected_study_source()
-        if not study or not study_src:
-            study_src, study = "", 0
-        return (study_src, study)
-
-    def get_selected_study(self):
-        data = self.studylist.get_selection_data()
-        return data and data.node.study or 0
+        study = self.get_selected_study()
+        study_point = self.get_selected_study_point()
+        if not (study_src and study):
+            study_src, study, study_point = "", 0, 0
+        return (study_src, study, study_point)
 
     def get_selected_study_source(self):
         study_sources = conf.STUDY_SOURCES_LIST
@@ -249,6 +258,22 @@ class StudyEditDialog(wx.Dialog):
         except IndexError:
             study_src = conf.JOKER
         return study_src
+
+    def get_selected_study(self):
+        if not self.studylist.GetItemCount():
+            return self.node.study
+        data = self.studylist.get_selection_data()
+        return data and data.node.study or 0
+
+    def get_selected_study_point(self):
+        try:
+            study_point = self.tc1.GetValue().strip()
+            if study_point == conf.JOKER:
+                return study_point
+            study_point = int(study_point or 0)
+        except ValueError:
+            study_point = 0
+        return study_point
 
     def commit(self, evt):
         self.close_window(evt, wx.ID_OK)

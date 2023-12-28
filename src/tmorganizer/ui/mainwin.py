@@ -173,12 +173,12 @@ class BaseFrame(wx.Frame):
 
         self.menu2.AppendSeparator()
 
-        self.m2_submenu1 = self.build_menu_to_submenu1()
+        self.m2_submenu_1 = self.build_lmm_import_submenu()
         item = wx.MenuItem(
             self.menu2,
             -1,
             _("Import LM-Meetings from .epub"),
-            subMenu=self.m2_submenu1,
+            subMenu=self.m2_submenu_1,
         )
         self.menu2.Append(item)
 
@@ -1014,7 +1014,7 @@ class BaseFrame(wx.Frame):
         else:
             self.progressbar.set(curval)
 
-    def build_menu_to_submenu1(self):
+    def build_lmm_import_submenu(self):
         submenu = wx.Menu()
 
         item = wx.MenuItem(submenu, -1, _("Auto detect language..."))
@@ -1023,7 +1023,7 @@ class BaseFrame(wx.Frame):
 
         submenu.AppendSeparator()
         tparser = [
-            (i18n.get_lang_name(p), p) for p in epubparser.REGISTERED_TP_MODELS
+            (i18n.get_lang_name(p), p) for p in epubparser.SUPPORTED_LANGUAGES
         ]
         for n, p in sorted(tparser, key=lambda x: x[0]):
             item = wx.MenuItem(submenu, -1, "{}...".format(n))
@@ -1266,7 +1266,6 @@ class BaseFrame(wx.Frame):
         dlg = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
             self, title, htmlmsg, msgmode="WEBVIEW", size=(400, 400)
         )
-        dlg.set_font(ubase.get_font())
         dlg.CenterOnParent()
         dlg.ShowModal()
 
@@ -2743,11 +2742,7 @@ class BaseFrame(wx.Frame):
                 for path in paths:
                     epub = epubparser.EpubImporter(path)
                     metadata = epub.get_metadata()
-                    study_src = (
-                        conf.opt["props/activeStudySrc"]
-                        or conf.STUDY_SOURCES_LIST[0]
-                    )
-                    for meeting in epub.get_meetings(lang, study_src):
+                    for meeting in epub.get_meetings(lang):
                         epubdata.append((meeting, metadata))
             except Exception as err:
                 contact_info = _(
@@ -3086,12 +3081,7 @@ class BaseFrame(wx.Frame):
 
         title = _("Update info")
         dlg = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
-            self,
-            title,
-            htmlmsg,
-            msgmode="HTML",
-            size=(500, 220),
-            style=wx.DEFAULT_DIALOG_STYLE,
+            self, title, htmlmsg, msgmode="HTML", size=(500, 220)
         )
         dlg.set_font(ubase.get_font())
         dlg.show_view_pos_button(False)
@@ -3121,12 +3111,7 @@ class BaseFrame(wx.Frame):
 
         title = _("About {app}").format(app=PKG_INFO["title"])
         dlg = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
-            self,
-            title,
-            htmlmsg,
-            msgmode="HTML",
-            size=(400, 350),
-            style=wx.DEFAULT_DIALOG_STYLE,
+            self, title, htmlmsg, msgmode="HTML", size=(400, 350)
         )
         dlg.set_font(ubase.get_font())
         dlg.show_view_pos_button(False)

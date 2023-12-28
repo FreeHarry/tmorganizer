@@ -43,31 +43,22 @@
   </AssignmentFootnoteP1>
   <AssignmentFootnoteP2>
     <tmsg lang="en">The source material and study point for your assignment can
-      be found in the Life and Ministry Meeting Workbook. Please work on the
-      listed study point, which is discussed in the Teaching brochure. 
-      You should</tmsg>
+    be found in the Life and Ministry Meeting Workbook. Please review the
+    instructions for the part as outlined in Instructions for Our Christian Life
+    and Ministry Meeting (S-38).</tmsg>
     <tmsg lang="de">Das Quellenmaterial und die Lektion für deine Aufgabe stehen
-      im Arbeitsheft der Leben-und-Dienst-Zusammenkunft. Achte bitte auf die im
-      Arbeitsheft angegebene Lektion, die in der Lesen-und-Lehren-Broschüre
-      behandelt wird.</tmsg>  
-    <tmsg lang="pt_PT">A fonte de matéria para a sua designação encontra-se no
-      Manual de Atividades da Reunião Vida e Ministério. Por favor, trabalhe o
-      ponto de conselho que é designado, e que é abordado na brochura Melhore a
-      Sua Leitura e o Seu Ensino. Deverá</tmsg>
+    im Arbeitsheft der Leben-und-Dienst-Zusammenkunft. Mach dich bitte mit den
+    Anweisungen für deine Aufgabe in den Anweisungen für die
+    Leben-und-Dienst-Zusammenkunft (S-38) vertraut.</tmsg>
+    <tmsg lang="pt_PT">A fonte de matéria e o ponto de conselho para a sua
+    designação encontram-se no Manual de Atividades da Reunião Vida e
+    Ministério. Por favor, recapitule as instruções para a designação tal como
+    estão descritas nas Instruções para a Reunião Vida e Ministério Cristãos
+    (S-38).</tmsg>
     <tmsg lang="tr">Görevinde kullanacağın kaynak malzeme ve çalışma noktası
-    Hayatımız ve Hizmetimiz İbadeti Kitapçığı'nda bulunuyor. Lütfen Okumak ve
+    Hayatımız ve Hizmetimiz ibadet' Kitapçığı'nda bulunuyor. Lütfen Okumak ve
     Öğretmek kitapçığında yer alan çalışma noktası üzerinde çalış.</tmsg>
   </AssignmentFootnoteP2>
-  <AssignmentFootnoteP3>
-    <tmsg lang="en">bring your brochure, either printed or electronic, to the
-      Life and Ministry Meeting.</tmsg>
-    <tmsg lang="de">Bringe bitte deine Broschüre (gedruckte oder digitale
-      Version) zur Leben-und-Dienst-Zusammenkunft mit.</tmsg>
-    <tmsg lang="pt_PT">trazer a sua brochura, quer impressa ou em formato
-      electrónico para a Reunião Vida e Ministério.</tmsg>
-    <tmsg lang="tr">Kitapçığını basılı ya da elektronik formatta Hayatımız ve
-    Hizmetimiz lbadetine getirmelisin.</tmsg>
-  </AssignmentFootnoteP3>
   <Assignment>
     <tmsg lang="en">Assignment</tmsg>
     <tmsg lang="de">Aufgabe</tmsg>

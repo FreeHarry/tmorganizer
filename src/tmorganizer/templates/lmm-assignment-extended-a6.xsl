@@ -47,9 +47,6 @@
                         <xsl:value-of select="$msg/AssignmentFootnoteP1"/>&#160;</fo:inline>
                       <fo:inline>
                         <xsl:value-of select="$msg/AssignmentFootnoteP2"/>&#160;</fo:inline>
-                      <fo:inline font-weight="bold">
-                        <xsl:value-of select="$msg/AssignmentFootnoteP3"/>
-                      </fo:inline>
                     </fo:block>
                   </fo:table-cell>
                 </fo:table-row>
@@ -262,10 +259,7 @@
                       <fo:block font-size="9pt">
                         <xsl:if test="tmo:n_study!='0'">
                           <fo:inline>
-                            <xsl:value-of select="tmo:n_study_id"/>
-                            <xsl:if test="tmo:n_study_str!=tmo:n_study_id">
-                              &#160;<xsl:value-of select="tmo:n_study_str"/>
-                            </xsl:if>
+                            <xsl:value-of select="tmo:n_study_str"/>
                           </fo:inline>
                         </xsl:if>
                         <xsl:if test="tmo:n_study='0'">

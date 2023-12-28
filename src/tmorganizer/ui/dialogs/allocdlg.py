@@ -542,7 +542,14 @@ class AllocDialog(wx.Dialog):
     def is_unchanged(self):
         if self.orgnode is None:
             return False
-        attr_names = ["typ", "name", "assistants", "study", "study_src"]
+        attr_names = [
+            "typ",
+            "name",
+            "assistants",
+            "study",
+            "study_src",
+            "study_point",
+        ]
         cmp_buf = self.orgnode.get_cmp_buffer(
             attr_names, respect_dict_order=True
         )

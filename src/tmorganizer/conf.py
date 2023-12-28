@@ -93,7 +93,7 @@ OPT_DEFAULT = dict(
         ("view/showDetails", True),
         # Properties
         ("props/showNotesAtOpen", True),
-        ("props/activeStudySrc", "th"),
+        ("props/activeStudySrc", ""),
         # General
         ("general/autoUpdCheck", True),
         ("general/go2curWeekAtOpen", False),
@@ -236,10 +236,6 @@ STD_TEMPLATES = [  # related to the path => TEMPLDIR
         r"lmm-assignment-extended-a6.xsl",
         _("LMM Assignment sheet A6 (extended)"),
     ),
-    (
-        r"lmm-assignment-s89-fill-a6.xsl",
-        _("LMM Assignment sheet A6 (S-89 fill out)"),
-    ),
     (r"lmm-agenda-a4.xsl", _("LMM Agenda A4")),
     (r"lmm-program-a4.xsl", _("LMM Program A4")),
 ]
@@ -289,7 +285,7 @@ BG_COLOR_MEETING = wx.Colour(224, 224, 224)
 # Some default special unicode symbols
 SYM_BULLET = "•"  # \u2022
 SYM_CHECKMARK = "✔"  # \u2714
-SYM_LINESEP = "↩"  # \u21a9
+SYM_LINESEP = "↩"  # \u21a9  ... Alternatives: ↩ ⮐ ⮒ ␊␤ ⏎ ↵ ␍
 SYM_ELLIPSIS = "…"  # \u2026
 SYM_BOX = "☐"  # \u2610
 SYM_BOX_CHECKED = "☑"  # \u2611
@@ -336,6 +332,7 @@ ASSIGNMENT_TYPES = {
     13: _("Prolog"),
     14: _("Epilog"),
     15: _("Song"),
+    16: _("Conversation"),
 }
 
 # Standard types for meetings
@@ -368,8 +365,9 @@ ASSISTANT_TYPES = {
 
 # Standard study sources
 STUDY_SOURCES = {
-    "th": (list(range(1, 20 + 1)), _("Teaching (th) - 2018")),
     "be": (list(range(1, 53 + 1)), _("Ministry School (be) - 2002")),
+    "th": (list(range(1, 20 + 1)), _("Teaching (th) - 2018")),
+    "lmd": (list(range(1, 12 + 1)), _("Love People (lmd) - 2023")),
 }
 STUDY_SOURCES_LIST = list(STUDY_SOURCES.keys())
 
@@ -380,7 +378,7 @@ SWAP_NODE_ATTRIBUTES = [
     (_("Typ"), ["typ"]),
     (_("Student"), ["name", "notified"]),
     (_("Assistants"), ["assistants"]),
-    (_("Study"), ["study", "study_src"]),
+    (_("Study"), ["study", "study_src", "study_point"]),
     (_("Comment"), ["comment"]),
 ]
 

@@ -53,7 +53,7 @@ Project database version history:
   - Remove 'Chairman', 'Prayer', 'Reader' and 'Assistant' from student default
     groups.
   - Change the assistant type outside of teaching assignments to 'Reader'.
-  - Add node attribute 'study_src'.
+  - Add node attribute 'study_src' for JNode.
   - Add attribute 'studies' to project properties.
   - Change the type of node attribute 'assistants' from set to dict.
   - Move study parts in assignment scheme to the node study. This must be done
@@ -71,6 +71,9 @@ Project database version history:
 
 1.10.0
 - Support having meetings at the same date and time, if type is different.
+
+1.11.0
+- Add node attribute 'study_point' for JNode.
 """
 
 import datetime
@@ -97,7 +100,7 @@ if os.name == "nt":
 
 logger = logging.getLogger(__name__)
 
-DATA_VERSION = (1, 10, 0)
+DATA_VERSION = (1, 11, 0)
 PICKLE_PROTOCOL = 5
 _Revision = namedtuple("Revision", ["date", "appid", "user"])
 
@@ -299,7 +302,7 @@ class Project:
                 # Try to correct the right type for all existing assignments
                 lang = conf.opt["print/language"]
                 lang = epubparser.LANGUAGE_SYNONYMS.get(lang, lang)
-                treemodel_cls = epubparser.REGISTERED_TP_MODELS.get(lang)
+                treemodel_cls = epubparser.REGISTERED_TP_MODELS_2016.get(lang)
                 if treemodel_cls is not None:
                     treemodel = treemodel_cls()
                     if typ != "mmodels":
@@ -309,6 +312,12 @@ class Project:
                 if typ == "mmodels":
                     for name, mnode in data.models.items():
                         mnode.mtyp = name
+        if self.version < (1, 11, 0):
+            if isinstance(data, units.MNode) or typ == "mmodels":
+                # Structure changes because of new study settings
+                for subdata in data:
+                    if isinstance(subdata, units.JNode):
+                        setattr(subdata, "study_point", 0)
 
         return data
 
@@ -880,31 +889,30 @@ class Categories:
     def __setstate__(self, state):
         """
         Update category buffers with defaults upon unpickling/initializing and
-        ensure to have the necassary buffers available.
+        ensure to have the necessary buffers available.
         """
         for attr, typ, default in (
             ("sgroups", {}, conf.STUDENT_GROUPS),
             ("atypes", {}, conf.ASSIGNMENT_TYPES),
             ("asstypes", {}, conf.ASSISTANT_TYPES),
         ):
-            # Ensure the buffer exist
+            # Ensure the buffer exist.
             if attr not in state:
                 state[attr] = typ
 
-            # Ensure to have all default keys/value pairs.
-            # Keys can be a name string or an id number. Values represent
-            # the on/off state.
-            for i in default:
-                if i not in state[attr]:
-                    state[attr][i] = True
+            # Make a copy of old buffer and clear original buffer.
+            old_buf = state[attr].copy()
+            state[attr].clear()
 
-            # Remove obsolete keys
-            removed = []
-            for i in state[attr]:
-                if isinstance(i, int) and i not in default:
-                    removed.append(i)
-            for i in removed:
-                state[attr].pop(i)
+            # Add all default values to original buffer and get state from old
+            # buffer if possible.
+            for value in default:
+                state[attr][value] = old_buf.get(value, True)
+
+            # Add all existing configurable values to original buffer.
+            for value in old_buf:
+                if not isinstance(value, int) and value not in state[attr]:
+                    state[attr][value] = old_buf[value]
 
         self.__dict__.update(state)
 
@@ -932,6 +940,16 @@ class Studies(dict):
         self.__setstate__(self)  # initialize defaults
 
     # ========== #
+
+    def __getstate__(self):
+        """
+        Return the object which should be pickled upon unpickling as the
+        contents for the instance.
+
+        We need using '__getstate__', since by default it will return 'None' for
+        'dict' classes and then '__setstate__' would not be called.
+        """
+        return self
 
     def __setstate__(self, state):
         """Update study sources with defaults upon unpickling"""

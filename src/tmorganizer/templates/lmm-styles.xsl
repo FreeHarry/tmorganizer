@@ -65,4 +65,10 @@
     <xsl:attribute name="border">0.5pt solid black</xsl:attribute>
   </xsl:attribute-set>
 
+  <!-- Max block height for representing the scheme in LIVING AS CHRISTIANS -->
+  <xsl:attribute-set name="max-block-height">
+    <xsl:attribute name="overflow">hidden</xsl:attribute>
+    <xsl:attribute name="height">1cm</xsl:attribute>
+  </xsl:attribute-set>
+
 </xsl:stylesheet>

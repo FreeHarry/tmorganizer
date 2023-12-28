@@ -7,32 +7,31 @@
 Contains tests to the designated module.
 """
 
-import glob
-import os
 import unittest
+from pathlib import Path
 
-from tmorganizer.parsing import epubparser, epubsimplifier
+from src.tmorganizer.parsing import epubparser, epubsimplifier
 
 
 class BaseTests(unittest.TestCase):
     def test_epub_parsing(self):
-        # epubparser.DEBUG = True
-        # epubparser.debug("", truncate=True)
+        epubparser.DEBUG = True
+        epubparser.debug("", truncate=True)
 
-        path = os.path.join(os.path.dirname(__file__), "epub")
-        for name in sorted(os.listdir(path)):
-            subpath = os.path.join(path, name)
-            if os.path.isdir(subpath):
-                pattern = os.path.join(subpath, "*.epub")
-                for fname in sorted(glob.glob(pattern)):
-                    # Remove all images from epub file, if necessary, to
-                    # store the epub file only with a minimized size.
-                    epub_simplifier = epubsimplifier.EpubSimplifier(fname)
-                    epub_simplifier.squeeze(["OEBPS/images/*"])
+        path = Path(__file__).parent / "epub"
+        subpaths = list(path.iterdir())
+        for subpath in sorted(subpaths):
+            if not subpath.is_dir():
+                continue
+            for fname in sorted(subpath.glob("*.epub")):
+                # Remove all images from epub file, if necessary, to
+                # store the epub file only with a minimized size.
+                epub_simplifier = epubsimplifier.EpubSimplifier(fname)
+                epub_simplifier.squeeze(["OEBPS/images/*"])
 
-                    # Check the parsing of the epub file and output it
-                    print(epubparser.EpubImporter(fname))
-                    print("=" * 79)
+                # Check the parsing of the epub file and output it
+                print(epubparser.EpubImporter(fname))
+                print("=" * 79)
 
 
 # ============================================================================ #

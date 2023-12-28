@@ -4,11 +4,13 @@
 # ============================================================================ #
 
 """
-Contains the language specific LMM-model for PORTUGUESE (Portugal and Brazil).
+Contains the language specific LMM-model for PORTUGUESE (Portugal and Brazil) of
+year 2024 upwards.
 """
 
-from tmorganizer.core import units
-from tmorganizer.parsing.models.mbase import BULLET, TPM_LMM_Base, re_search
+from tmorganizer.core.units import FNode, JNode, MNode
+from tmorganizer.parsing.models_2024.mbase import TPM_LMM_Base
+from tmorganizer.parsing.pbase import NODE_MARK, TPM_Pattern, re_search
 
 
 class TPM_LMM(TPM_LMM_Base):
@@ -45,39 +47,36 @@ class TPM_LMM(TPM_LMM_Base):
         # Epub-page initial-regex searchers
         self.name = common.copy()
 
-        # Epub-page initial-regex extractors
-        self.year = "(?P<month>%s) +de +(?P<year>[0-9]{4})$" % monthstr
-
         # Treenode-data-regex extractors
         self.dt = common.copy()
-        self.title = [
-            "(?P<title>.+?)(: *\(.*?[0-9]+ +min.*?\)|\([^\(]*?[0-9]+ +min.*?\): *|:$)",
-            "(?P<title>.+?): +",
-        ]
-        self.scheme = [
-            "(: *\(.*?[0-9]+ +min.*?\)|\([^\(]*?[0-9]+ +min.*?\): *)(?P<scheme>.+)",
-            ": +(?P<scheme>.+)",
-        ]
+        self.title = "(?P<title>.+)( *\(.*?[0-9]+ +min.*?\))?"
+        self.scheme = "(?s).+?\n( *\(.*?[0-9]+ +min.*?\))?\s*(?P<scheme>.+)"
+        # @: (5 min.)
         self.length = "\((?P<length>[^\)]*?[0-9]+ +min[^\)]*)\)"
-        self.study = (
-            "\( *(Leitura e Ensino|Melhore) *lição *(?P<num>\d{1,2}) *\)"
-        )
+        # @: (th lição 1)
+        # @: (lmd lição 1 ponto 1)
+        self.study = [
+            "\( *(?P<src>th) *lição *(?P<num>\d{1,2}) *\)",
+            "\( *(?P<src>lmd) *lição *(?P<num>\d{1,2})([, ]ponto *(?P<point>\d{1,2}))? *\)",
+        ]
+
+        # Map of {source: source_repl, ..} for study source correction.
+        self.study_src_repl = {}
 
         # Proper tree model representation with treenode-title-regex searchers
-        # format: [(level, typ, copies, parsing_regex, is_greedy), ..]
         self.tree = [
-            (0, units.MNode, 1, common.copy()),
-            (1, units.JNode, 2, "^" + BULLET),
-            (
+            TPM_Pattern(0, MNode, 1, common.copy()),
+            TPM_Pattern(1, JNode, 1, "^" + NODE_MARK, splitter=" *\| *"),
+            TPM_Pattern(
                 1,
-                units.FNode,
+                FNode,
                 3,
                 "^(TESOUROS DA PALAVRA DE DEUS|"
                 "EMPENHE-SE NO MINISTÉRIO|FAÇA SEU MELHOR NO MINISTÉRIO|"
                 "VIVER COMO CRISTÃOS|NOSSA VIDA CRISTÃ)$",
             ),
-            (2, units.JNode, (1, 5), "^" + BULLET, True),
-            (1, units.JNode, 2, "^" + BULLET),
+            TPM_Pattern(2, JNode, (1, 5), "^" + NODE_MARK, greedy=True),
+            TPM_Pattern(1, JNode, 1, "^" + NODE_MARK, splitter=" *\| *"),
         ]
 
     def determine_atype(self, topnode):
@@ -90,15 +89,17 @@ class TPM_LMM(TPM_LMM_Base):
                     node.typ = 4
                 elif re_search("com.+da? assistência", node.scheme):
                     node.typ = 4
-                elif re_search(
-                    "Primeira Visita|Primeira Conversa|Contacto Inicial",
-                    node.title,
-                ):
-                    node.typ = 10
-                elif re_search("Revisita", node.title):
-                    node.typ = 11
-                elif re_search("Estudo bíblico", node.title):
+                elif re_search("Iniciar conversas", node.title):
+                    node.typ = 16
+                elif re_search("Cultivar o interesse", node.title):
+                    node.typ = 16
+                elif re_search("Fazer discípulos", node.title):
                     node.typ = 12
+                elif re_search("Explicar as suas crenças", node.title):
+                    if re_search("Demonstração", node.scheme):
+                        node.typ = 16
+                    else:
+                        node.typ = 6
                 elif re_search("Discurso", node.title):
                     node.typ = 6
             # Christian living

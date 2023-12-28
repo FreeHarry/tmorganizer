@@ -22,20 +22,32 @@ import zipfile
 
 from tmorganizer import conf
 from tmorganizer.core import units
-from tmorganizer.parsing import models, treeparser
+from tmorganizer.parsing import models_2016, models_2024, pbase, treeparser
 
 logger = logging.getLogger(__name__)
 
 # Debug switcher for this module; it should be off before distributing
 DEBUG = False
 
-# Registered tree models (use correct language codes!)
-REGISTERED_TP_MODELS = {
-    "en": models.en.TPM_LMM,
-    "de": models.de.TPM_LMM,
-    "pt": models.pt.TPM_LMM,
-    "tr": models.tr.TPM_LMM,
+# Registered tree models for year 2016 to 2023 (use correct language codes!)
+REGISTERED_TP_MODELS_2016 = {
+    "en": models_2016.en.TPM_LMM,
+    "de": models_2016.de.TPM_LMM,
+    "pt": models_2016.pt.TPM_LMM,
+    "tr": models_2016.tr.TPM_LMM,
 }
+
+# Registered tree models for year 2024 and upwards (use correct language codes!)
+REGISTERED_TP_MODELS_2024 = {
+    "en": models_2024.en.TPM_LMM,
+    "de": models_2024.de.TPM_LMM,
+    "pt": models_2024.pt.TPM_LMM,
+    "tr": models_2024.tr.TPM_LMM,
+}
+
+# Supported languages over all years.
+SUPPORTED_LANGUAGES = set(REGISTERED_TP_MODELS_2016)
+SUPPORTED_LANGUAGES.update(REGISTERED_TP_MODELS_2024)
 
 LANGUAGE_SYNONYMS = {
     "jw-tpo": "pt",
@@ -48,6 +60,11 @@ LANGUAGE_SYNONYMS_FILENAME = {  # not implemented yet
     "_tpo_": "pt",
     "_tk_": "tr",
 }
+
+# Stop modes for EpubPageParser
+STOP_MODE_NONE = 0  # Do NOT stop at the current element
+STOP_MODE_BEFORE = 1  # Stop before the current element
+STOP_MODE_AFTER = 2  # Stop after the current element
 
 # ============================================================================ #
 # Debug logging; should be off in default application mode!
@@ -79,10 +96,11 @@ def correct_whitespaces(text, strip=False):
     Correct whitespaces in text.
      - Sequences of whitespace will collapse into a single whitespace
      - Replace non-breaking spaces (\u00A0) with normal spaces
-     - Remove soft hyphens (\u00AD)
+     - Remove Soft hyphens (\u00AD) and Zero Width Space (\u200B)
     strip = if True, remove leading and trailing whitespaces
     """
-    text = re.sub(r"\s+", " ", text, flags=re.I).replace("­", "")
+    text = re.sub(r"\s+", " ", text, flags=re.I)
+    text = re.sub(r"[\u00AD\u200B]+", "", text, flags=re.I)
     if strip:
         return text.strip()
     return text
@@ -109,17 +127,18 @@ class EpubPageParser(html.parser.HTMLParser):
     def __init__(self, stopper=None, marker=None):
         """
         It represents a specified XHTML parser, doing following things:
-         - Extract text inside body tag
-         - Sequences of whitespace will collapse into a single whitespace
-         - Replace non-breaking spaces (\u00A0) with normal spaces
+         - Whitespace corrections (see :func:`correct_whitespaces`)
          - Remove leading and trailing whitespaces
          - Remove empty lines
 
-        stopper = a function, taking three args (parser, tag, attrs). If it
-                  returns True, the parsing is stoped after the current level
-                  is processed.
-        marker = a function, taking three args (parser, tag, attrs). If it
-                 returns a marker, that will be added ahead to the current data
+        stopper = a function, taking three args (parser, tag, attrs)
+                  representing the current element of processing. It must return
+                  a STOP_MODE_* for controlling how the parsing should be
+                  stopped or False if no stop is required at this element.
+        marker = a function, taking three args (parser, tag, attrs) representing
+                 the current element of processing. It must return a marker,
+                 that will be added ahead to the current text of the element or
+                 False if no marker is needed at this element.
         """
         super().__init__()
         self._stopper = stopper
@@ -172,7 +191,11 @@ class EpubPageParser(html.parser.HTMLParser):
         self._tagpath.append(tag)
 
         if self._stopper:
-            if self._stopper(self, tag, attrs):
+            stop_mode = self._stopper(self, tag, attrs)
+            if stop_mode == STOP_MODE_BEFORE:
+                self._tagstop = self._taglevel
+                raise EpubPageParserStop
+            elif stop_mode == STOP_MODE_AFTER:
                 self._tagstop = self._taglevel
 
         if tag == "body":
@@ -203,7 +226,7 @@ class EpubPageParser(html.parser.HTMLParser):
             self._tagbody = None
 
         if self.is_stopp():
-            raise (EpubPageParserStop)
+            raise EpubPageParserStop
 
         self._taglevel -= 1
         if self._tagpath:
@@ -258,17 +281,15 @@ class EpubImporter:
         self.__load()  # load metadata and pages
 
     def __repr__(self):
-        """Returns a snapshot of the imported epub file"""
-        snapshot = [
-            "[{}]\n{}".format(obj.dt.date(), obj.get_snapshot(True))
-            for obj in self.get_meetings()
-        ]
-        return "\n".join(snapshot)
+        """Return the representation of the imported epub file as snapshot of
+        itself.
+        """
+        return self.get_snapshot(trim_longtext=True)
 
-    def __read_zarchive(self, name, zarchive):
+    def __read_zip_archive(self, name, zip_archive):
         """Read the name from the given open zip archive"""
         try:
-            return zarchive.read(name)
+            return zip_archive.read(name)
         except KeyError:
             raise EpubImporterError("Can not find file {!r}".format(name))
 
@@ -278,7 +299,7 @@ class EpubImporter:
 
     def __get_page_str(self, page):
         """Returns the given page as text string depend to its encoding"""
-        find_xml_encoding = models.mbase.get_compiled_pattern(
+        find_xml_encoding = pbase.get_compiled_pattern(
             b'\<\? *xml +version.+?encoding *= *"(?P<enc>.+?)".*?\?\>',
             re.I | re.S,
         )
@@ -290,17 +311,38 @@ class EpubImporter:
             encoding = match.group("enc").decode()
         return page.decode(encoding)
 
-    def __get_text2page(self, xhtml):
-        """Returns the extracted text to the given xhtml code"""
-        # Stop at id='section4' and ignore extra stuff below
-        stopper = lambda p, t, a: dict(a).get("id") == "section4"
-
-        # Mark first-order <li> elements with a bullet
-        marker = (
-            lambda p, t, a: models.mbase.BULLET
-            if t == "li" and p._tagpath.count("li") == 1
-            else None
-        )
+    def __get_text2page(self, xhtml, year):
+        """Returns the extracted text to the given xhtml code and considering
+        the year of the publication.
+        """
+        # The stopper and marker functions are taking 3 arguments:
+        # => parser, tag, attrs
+        if year < 2024:
+            # Stop after <div> element with id='section4'
+            stopper = (
+                lambda p, t, a: STOP_MODE_AFTER
+                if t == "div" and dict(a).get("id") == "section4"
+                else STOP_MODE_NONE
+            )
+            # Mark first-order <li> elements with a marker symbol
+            marker = (
+                lambda p, t, a: pbase.NODE_MARK
+                if t == "li" and p._tagpath.count("li") == 1
+                else None
+            )
+        else:
+            # Stop before <div> element with class='groupExt'
+            stopper = (
+                lambda p, t, a: STOP_MODE_BEFORE
+                if t == "div" and dict(a).get("class") == "groupExt"
+                else STOP_MODE_NONE
+            )
+            # Mark first-order <h3> elements with a marker symbol
+            marker = (
+                lambda p, t, a: pbase.NODE_MARK
+                if t == "h3" and p._tagpath.count("h3") == 1
+                else None
+            )
 
         parser = EpubPageParser(stopper, marker)
         try:
@@ -310,20 +352,20 @@ class EpubImporter:
             pass
         return parser.get_text()
 
-    def __read_pages(self, zarchive):
+    def __read_pages(self, zip_archive):
         """
         The XML reading processes; returns a tuple like (metadata, pages).
         It is restricted to ignore all xml namespaces. All tags are treated
-        as namesspace independent. It should be enough for the subsequent
+        as namespace independent. It should be enough for the subsequent
         operations.
+
         Following things doing for Page names and Metadata values:
-         - Sequences of whitespace will collapse into a single whitespace
-         - Replace non-breaking spaces (\u00A0) with normal spaces
+         - Whitespace corrections (see :func:`correct_whitespaces`)
          - Remove leading and trailing whitespaces
-        zarchive = the opened zip archive object for reading
+        zip_archive = the opened zip archive object for reading
         """
         # Read in container.xml and get container file (opf)
-        metainf = self.__read_zarchive("META-INF/container.xml", zarchive)
+        metainf = self.__read_zip_archive("META-INF/container.xml", zip_archive)
         tree = xml.etree.ElementTree.fromstring(metainf)
 
         containerfile = None
@@ -339,7 +381,7 @@ class EpubImporter:
         debug("[CONTAINER FILE]\n{}".format(containerfile))
 
         # Read in container file (opf) and get metadata and navigation file
-        container = self.__read_zarchive(containerfile, zarchive)
+        container = self.__read_zip_archive(containerfile, zip_archive)
         tree = xml.etree.ElementTree.fromstring(container)
 
         navfile = None
@@ -370,7 +412,7 @@ class EpubImporter:
         debug("[METADATA]\n{!s}".format(metadata))
 
         # Read in navigation file and get pages
-        nav = self.__read_zarchive(navfile, zarchive)
+        nav = self.__read_zip_archive(navfile, zip_archive)
         tree = xml.etree.ElementTree.fromstring(nav)
 
         pages = []
@@ -389,8 +431,8 @@ class EpubImporter:
                         subtext = "".join(celem.itertext())
                         value = correct_whitespaces(str(subtext), True)
                         pagefile = urllib.parse.unquote(celem.get("href"))
-                        page = self.__read_zarchive(
-                            posixpath.join(containerdir, pagefile), zarchive
+                        page = self.__read_zip_archive(
+                            posixpath.join(containerdir, pagefile), zip_archive
                         )
                         pages.append(
                             (value, self.__get_page_str(page), pagefile)
@@ -405,8 +447,25 @@ class EpubImporter:
         self.pages = []  # holds the founded relevant pages
         self.metadata = {}  # a dict like {tag:[values], ..}
 
-        with zipfile.ZipFile(self.fname, "r") as zarchive:
-            self.metadata, self.pages = self.__read_pages(zarchive)
+        with zipfile.ZipFile(self.fname, "r") as zip_archive:
+            self.metadata, self.pages = self.__read_pages(zip_archive)
+
+    # ========== #
+
+    def get_snapshot(self, meetings=None, trim_longtext=False):
+        """Returns a pretty printed snapshot of the object itself. If no
+        meetings are given all contained meetings are used.
+        """
+        if meetings is None:
+            meetings = self.get_meetings()
+        snapshot = [
+            "[{}]\n{}".format(
+                obj.dt.date(),
+                obj.get_snapshot(extended=True, trim_longtext=trim_longtext),
+            )
+            for obj in meetings
+        ]
+        return "\n".join(snapshot)
 
     def get_metadata(self):
         """Returns the metadata of the epubfile"""
@@ -435,7 +494,40 @@ class EpubImporter:
 
         return lang
 
-    def get_meetings(self, lang="", study_src=""):
+    def get_year(self):
+        """Return the publication year of the epubfile"""
+        fbase = os.path.basename(self.fname)
+
+        # Find year in metadata.
+        year_metadata = None
+        match = pbase.re_search("\d{4}", self.metadata.get("title", "")[0])
+        if match:
+            year_metadata = int(match.group())
+
+        # Find year in pages names.
+        year_publication = None
+        for name, page, pagefile in self.pages:
+            match = pbase.re_search("20(?P<year>{\d}4){\d}3.xhtml", pagefile)
+            if match:
+                year_publication = int(match.group("year"))
+                break
+
+        # Check if year is unique.
+        year = year_metadata or year_publication
+        if (
+            not year
+            or year_metadata
+            and year_publication
+            and year_metadata != year_publication
+        ):
+            raise EpubImporterError(
+                "Could not detect a unique year specification in "
+                "file '{}'!".format(fbase)
+            )
+
+        return year
+
+    def get_meetings(self, lang=""):
         """
         Gets the meetings from epub file in dependence to the detected
         treemodel according the epub language. If no registered treemodel is
@@ -444,41 +536,40 @@ class EpubImporter:
         """
         fbase = os.path.basename(self.fname)
 
+        # Detect the year of the meeting workbook and select the model buffer.
+        year = self.get_year()
+        if year < 2024:
+            REGISTERED_TP_MODELS = REGISTERED_TP_MODELS_2016
+        else:
+            REGISTERED_TP_MODELS = REGISTERED_TP_MODELS_2024
+
         # Choose the right tree model according the detected language
         lang = self.get_lang(lang)
         treemodel_cls = REGISTERED_TP_MODELS.get(lang)
         debug("[CHOOSEN PARSER LANG]\n{}".format(lang))
         if treemodel_cls is None:
             raise treeparser.TreeParserError(
-                "No tree model found for language <{}> in file '{}'".format(
+                "No tree model found for language <{}> of file '{}'".format(
                     lang, fbase
                 )
             )
         treemodel = treemodel_cls()
 
-        # Define a second treemodel in English. It will be used for
-        # year and page detecting, because of partially missing title and
-        # name translations from English to the destination language in
-        # epub file.
+        # Define a second treemodel in English. It will be used for page
+        # detecting, because of partially missing title and name translations
+        # from English to the destination language in epub file.
         treemodel2 = None
         if lang != "en":
             treemodel2 = REGISTERED_TP_MODELS.get("en")()
 
-        def page_checker(tm_attr, name):
-            """Check given name to given treemodel(s) regex attribute"""
+        def page_checker(tm_attr, s):
+            """Check given string to given treemodel(s) regex attribute"""
             for tm in (treemodel, treemodel2):
                 if tm:
                     regex = getattr(tm, tm_attr)
-                    match = models.mbase.re_search(regex, name)
+                    match = pbase.re_search(regex, s)
                     if match:
                         return match
-
-        # Prepare year finding
-        year_metadata = None
-        year_publication = None
-        match = page_checker("year", self.metadata.get("title", "")[0])
-        if match:
-            year_metadata = int(match.group("year"))  # year from title tag
 
         # Parse relevant pages dependent to the treemodel conditions
         meetings = []
@@ -487,34 +578,20 @@ class EpubImporter:
         for name, page, pagefile in self.pages:
             debug("[PAGE FILE]\n{} [{}]".format(pagefile, name))
 
-            # Parse title page (have to exist before week pages); try to detect
-            # the year from the publication itself
-            if not year_publication and not meetings:
-                match = page_checker("year", name)
-                if match:
-                    year_publication = int(match.group("year"))
-                    continue
-
             # Parse week pages; try to detect the weekly agenda
             if page_checker("name", name):
-                if not year_metadata and not year_publication:
-                    raise EpubImporterError(
-                        "Could not find a year specification in "
-                        "file '{}'!".format(fbase)
-                    )
-
-                # Extract and parse; prefer the year of the publication
-                year = year_publication or year_metadata
-                text = self.__get_text2page(page)
+                # Extract the relevant text of the page.
+                text = self.__get_text2page(page, year)
                 lines = text.splitlines()
                 debug("[PAGE TEXT]\n{}".format(text.strip()))
 
                 # Do parsing
-                for meeting in parser.parse(lines, year, study_src):
+                for meeting in parser.parse(lines, year):
                     if not isinstance(meeting, units.MNode):
                         raise EpubImporterError(
                             "Root object must be an instance of MNode"
                         )
+                    debug("[SNAPSHOT]\n{}".format(self.get_snapshot([meeting])))
                     meetings.append(meeting)
                     month = (meeting.dt.year, meeting.dt.month)
                     if month not in months:
@@ -542,5 +619,4 @@ class EpubImporter:
                     fbase, len(meetings), len(real_weeks)
                 )
             )
-
         return meetings

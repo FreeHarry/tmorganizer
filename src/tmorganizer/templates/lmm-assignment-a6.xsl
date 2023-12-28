@@ -47,9 +47,6 @@
                         <xsl:value-of select="$msg/AssignmentFootnoteP1"/>&#160;</fo:inline>
                       <fo:inline>
                         <xsl:value-of select="$msg/AssignmentFootnoteP2"/>&#160;</fo:inline>
-                      <fo:inline font-weight="bold">
-                        <xsl:value-of select="$msg/AssignmentFootnoteP3"/>
-                      </fo:inline>
                     </fo:block>
                   </fo:table-cell>
                 </fo:table-row>

@@ -13,4 +13,4 @@ SCHEMA: $n_scheme
 TYP: $n_typ_str
 KOMMENTAR: $n_comment
 
-LERNEINHEIT: [$n_study_id] $n_study_str
+LERNEINHEIT: $n_study_str

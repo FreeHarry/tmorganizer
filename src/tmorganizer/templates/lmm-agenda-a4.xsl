@@ -376,11 +376,24 @@
                     </xsl:if>
                   </fo:block>
                   <xsl:if test="tmo:n_scheme!=''">
-                    <fo:block color="#303030" font-size="9.5pt" line-height="80%" linefeed-treatment="preserve">
-                      <fo:inline>
-                        <xsl:value-of select="tmo:n_scheme"/>
-                      </fo:inline>
-                    </fo:block>
+                    <xsl:choose>
+                      <xsl:when test="starts-with(tmo:n_index, '4') and (string-length(tmo:n_scheme) &gt; 150 or count(tokenize(tmo:n_scheme, '\n')) &gt; 4)">
+                        <fo:block-container xsl:use-attribute-sets="max-block-height">
+                          <fo:block color="#303030" font-size="9.5pt" line-height="80%" linefeed-treatment="preserve">
+                            <fo:inline>
+                              <xsl:value-of select="tmo:n_scheme"/>
+                            </fo:inline>
+                          </fo:block>
+                        </fo:block-container>
+                      </xsl:when>
+                      <xsl:otherwise>
+                        <fo:block color="#303030" font-size="9.5pt" line-height="80%" linefeed-treatment="preserve">
+                          <fo:inline>
+                            <xsl:value-of select="tmo:n_scheme"/>
+                          </fo:inline>
+                        </fo:block>
+                      </xsl:otherwise>
+                    </xsl:choose>
                   </xsl:if>
                  </fo:list-item-body>
               </fo:list-item>
@@ -413,10 +426,7 @@
                   <xsl:if test="$study_description_mode='1' and tmo:node[1]/tmo:n_study!='0'">
                     <fo:block-container overflow="hidden" padding="0.7pt" margin-bottom="0.7pt" border="0.7pt solid #7E0024">
                       <fo:block line-height="90%" color="#7E0024" font-size="7pt" font-weight="bold" >
-                        <xsl:value-of select="tmo:node[1]/tmo:n_study_id"/>
-                        <xsl:if test="tmo:node[1]/tmo:n_study_str!=tmo:node[1]/tmo:n_study_id">
-                          &#160;<xsl:value-of select="tmo:node[1]/tmo:n_study_str"/>
-                        </xsl:if>
+                        <xsl:value-of select="tmo:node[1]/tmo:n_study_str"/>
                       </fo:block>
                     </fo:block-container>
                   </xsl:if>
@@ -445,10 +455,7 @@
               <xsl:if test="$study_description_mode='1' and tmo:n_study!='0'">
                 <fo:block-container overflow="hidden" padding="0.7pt" margin-bottom="0.7pt" border="0.7pt solid #7E0024">
                   <fo:block line-height="90%" color="#7E0024" font-size="7pt" font-weight="bold">
-                    <xsl:value-of select="tmo:n_study_id"/>
-                    <xsl:if test="tmo:n_study_str!=tmo:n_study_id">
-                      &#160;<xsl:value-of select="tmo:n_study_str"/>
-                    </xsl:if>
+                    <xsl:value-of select="tmo:n_study_str"/>
                   </fo:block>
                 </fo:block-container>
               </xsl:if>

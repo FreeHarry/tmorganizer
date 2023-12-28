@@ -7,13 +7,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Changelog &#8212; TMOrganizer 2.5.0b1 Dokumentation</title>
+    <title>Changelog &#8212; TMOrganizer 2.6.0 Dokumentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
     <link rel="stylesheet" type="text/css" href="../../_static/bizstyle.css?v=532c1bf3" />
     <link rel="stylesheet" type="text/css" href="../../_static/bizstyle-custom.css?v=2d0cd3b7" />
     <link rel="stylesheet" type="text/css" href="../../_static/colors.css?v=a66d6bec" />
     
-    <script src="../../_static/documentation_options.js?v=fa32cc78"></script>
+    <script src="../../_static/documentation_options.js?v=d346102e"></script>
     <script src="../../_static/doctools.js?v=888ff710"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/translations.js?v=70a09b52"></script>
@@ -35,7 +35,7 @@
         <li class="right" >
           <a href="../annotations.html" title="Anmerkungen"
              accesskey="P">zurück</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">TMOrganizer 2.5.0b1 Dokumentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">TMOrganizer 2.6.0 Dokumentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">Changelog</a></li> 
       </ul>
     </div>  
@@ -52,9 +52,43 @@
 <!-- -->
 <!-- The first line is skipped to have a different page title -->
 <section id="id1">
-<h2>[2.5] - 2023-10-30<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<h2>[2.6] - 2023-12-17<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <section id="added">
 <h3>Hinzugefügt<a class="headerlink" href="#added" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Unterstützung des neuen LDZ-Arbeitsheft Formats für 2024 aufwärts.</p></li>
+<li><p>Epub-Parser erweitert.</p></li>
+<li><p>Der Unterpunkt einer Lerneinheit wird aus dem LDZ-Programm extrahiert und ist im Lerneinheiten-Dialog editierbar.</p></li>
+<li><p>Verwaltung der Lerneinheiten der neuen Publikation 'lmd' in den Projekteigenschaften.</p></li>
+<li><p>Standarddruckvorlagen angepasst.</p></li>
+<li><p>Neue knotenspezifische Variablen 'n_study_point' und 'n_study_name' beim Drucken.</p></li>
+</ul>
+</section>
+<section id="changed">
+<h3>Geändert<a class="headerlink" href="#changed" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Upgrade auf Python 3.11.7.</p></li>
+<li><p>Projektdatenbank aktualisiert auf Version 1.11.0.</p></li>
+</ul>
+</section>
+<section id="removed">
+<h3>Entfernt<a class="headerlink" href="#removed" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Veraltete Druckvorlage &quot;LDZ Aufgabenzettel A6 (S-89 ausfüllen)&quot; entfernt.</p></li>
+</ul>
+</section>
+<section id="fixed">
+<h3>Behoben<a class="headerlink" href="#fixed" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Übergroße Schriftgröße in einigen Info-Dialogen.</p></li>
+<li><p>Kleinere andere Bugfixes und Stabilitätsverbesserungen.</p></li>
+</ul>
+</section>
+</section>
+<section id="id2">
+<h2>[2.5] - 2023-10-30<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<section id="id3">
+<h3>Hinzugefügt<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Zusammenkunftsfilter in der Hauptansicht.</p></li>
 <li><p>Neue Checkbox 'Familienname zuerst (vor dem Vornamen)' im Tab 'Darstellung' der Programmeinstellungen.</p></li>
@@ -62,8 +96,8 @@
 <li><p>Neuer Kontextmenü-Eintrag 'Aufgaben in Zwischenablage kopieren' im Zusammenkunftsbaum und in der Aufgabenverwaltung.</p></li>
 </ul>
 </section>
-<section id="changed">
-<h3>Geändert<a class="headerlink" href="#changed" title="Link to this heading">¶</a></h3>
+<section id="id4">
+<h3>Geändert<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Das Standard E-Mail-Passwort in den Programmeinstellungen wird jetzt im Benutzerkonfigurationsverzeichnis statt im temporären Verzeichnis gespeichert. Bei der Verwendung sollte sichergestellt sein, dass das Benutzerprofil des Computers, auf dem der TMOrganizer ausgeführt wird, abgesichert ist.</p></li>
 <li><p>Der Zähler für gemeinsame Aufgaben ist jetzt in allen Panels und Dialogen sichtbar, wenn Teilnehmer für Aufgaben bearbeitet werden. Der Tooltip des Zählers zeigt auch das Datum der letzten gemeinsamen Zuweisung an.</p></li>
@@ -79,14 +113,14 @@
 <li><p>Projektdatenbank aktualisiert auf Version 1.10.0.</p></li>
 </ul>
 </section>
-<section id="removed">
-<h3>Entfernt<a class="headerlink" href="#removed" title="Link to this heading">¶</a></h3>
+<section id="id5">
+<h3>Entfernt<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Html-Programmhilfe im chm-Format. Die Programmhilfe liegt jetzt als reines HTML vor und wird im Webbrowser angezeigt.</p></li>
 </ul>
 </section>
-<section id="fixed">
-<h3>Behoben<a class="headerlink" href="#fixed" title="Link to this heading">¶</a></h3>
+<section id="id6">
+<h3>Behoben<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Ungültige Ergebnisse beim Filtern der Teilnehmerliste der Hauptansicht bei Benutzung des Dialogs 'Erweiterte Filter'.</p></li>
 <li><p>Nicht korrigierte bedingte Bindestriche in Epub-Dateien unterbrechen den Textfluss.</p></li>
@@ -98,17 +132,17 @@
 </ul>
 </section>
 </section>
-<section id="id2">
-<h2>[2.4] - 2020-09-16<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
-<section id="id3">
-<h3>Hinzugefügt<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<section id="id7">
+<h2>[2.4] - 2020-09-16<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
+<section id="id8">
+<h3>Hinzugefügt<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Ausgabe der Versionsinfo des TMOrganizer im Projektinfofenster.</p></li>
 <li><p>Implementierung zusätzlicher Bestätigungs-Buttons 'Ja für alle' und 'Nein für alle' für bereits benachrichtigte Teilnehmer beim Senden von E-Mail-Benachrichtigungen.</p></li>
 </ul>
 </section>
-<section id="id4">
-<h3>Geändert<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<section id="id9">
+<h3>Geändert<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Der Druckdialog speichert nun alle letzten Auswahlkombinationen in einer internen Selektionshistorie.</p></li>
 <li><p>Verbesserte Identifikation der Nummerierung von Dialog-Aufgaben auf den 'LDZ Aufgabenzetteln'.</p></li>
@@ -118,8 +152,8 @@
 <li><p>Projektdatenbank aktualisiert auf Version 1.9.0.</p></li>
 </ul>
 </section>
-<section id="id5">
-<h3>Behoben<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<section id="id10">
+<h3>Behoben<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Abbruch des Imports von LD-Zusammenkünften im Falle der Nicht-Übereinstimmung des Tree-Models beim Einlesen von Epub-Dateien. Fehlerhafte Wochen werden nun ohne Fehler verworfen.</p></li>
 <li><p>Ist die Cloud-Prüfung eingeschaltet und passt der Pfadfilter nicht auf den aktuellen Projektpfad, kann das Projekt nicht mehr abgespeichert werden.</p></li>
@@ -128,18 +162,18 @@
 </ul>
 </section>
 </section>
-<section id="id6">
-<h2>[2.3] - 2020-04-06<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
-<section id="id7">
-<h3>Geändert<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
+<section id="id11">
+<h2>[2.3] - 2020-04-06<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h2>
+<section id="id12">
+<h3>Geändert<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Die Website ist nun über 'https' erreichbar. Auch die Links innerhalb des TMOrganizer wurden auf 'https' abgeändert.</p></li>
 <li><p>Internes Logging und Debugging implementiert und verbessert.</p></li>
 <li><p>Programmhilfe aktualisiert und optimiert.</p></li>
 </ul>
 </section>
-<section id="id8">
-<h3>Behoben<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
+<section id="id13">
+<h3>Behoben<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Fehlerhafte Bestimmung der Sprache beim Importieren von Epub-Dateien, wenn die interne Sprachkennung in der Epub-Datei inkorrekt ist.</p></li>
 <li><p>Abbruch des LD-Zusammenkunft-Imports in Folge einer inadäquaten Bestimmung/Erkennung der einzelnen Wochen in Epub-Dateien.</p></li>
@@ -148,37 +182,37 @@
 </section>
 <section id="post2-2019-08-03">
 <h2>[2.2.post2] - 2019-08-03<a class="headerlink" href="#post2-2019-08-03" title="Link to this heading">¶</a></h2>
-<section id="id9">
-<h3>Behoben<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
+<section id="id14">
+<h3>Behoben<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Unerwarteter Abbruch beim Senden von E-Mail-Benachrichtigungen aufgrund eines Bugs in der Programmiersprache Python 3.7.</p></li>
 </ul>
 </section>
 </section>
-<section id="id10">
-<h2>[2.2] - 2019-07-31<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h2>
-<section id="id11">
-<h3>Hinzugefügt<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h3>
+<section id="id15">
+<h2>[2.2] - 2019-07-31<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h2>
+<section id="id16">
+<h3>Hinzugefügt<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Neue Checkbox 'Beim Tauschen von Aufgaben' im Tab 'Warnungen' der Programmeinstellungen.</p></li>
 <li><p>Drucken von 'LDZ Aufgabenzettel': Alle Aufgabentitel im Bereich 'Uns im Dienst verbessern' werden zusammen mit der Positions-Id der Aufgabe gedruckt.</p></li>
 </ul>
 </section>
-<section id="id12">
-<h3>Geändert<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h3>
+<section id="id17">
+<h3>Geändert<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Zeige beim Tauschen von Aufgaben einen Dialog anstatt eines Menüs und ermögliche dem Benutzer zu wählen, welche Attribute der Aufgabe sie/er austauschen möchte.</p></li>
 <li><p>Einige Checkboxen im Tab 'Warnungen' der Programmeinstellungen wurden umbenannt.</p></li>
 </ul>
 </section>
-<section id="id13">
-<h3>Entfernt<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
+<section id="id18">
+<h3>Entfernt<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Checkbox 'Nach Drag-and-Drop-Tausch immer ein Auswahlmenü einblenden' und 'Beim Tauschen von Aufgaben nachfragen' im Tab 'Darstellung' der Programmeinstellungen.</p></li>
 </ul>
 </section>
-<section id="id14">
-<h3>Behoben<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h3>
+<section id="id19">
+<h3>Behoben<a class="headerlink" href="#id19" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Zum Programmstart wird beim automatischen Öffnen der Notizen in den Projekteigenschaften die falsche Dialogseite geöffnet.</p></li>
 <li><p>Beim Tauschen von Aufgaben wird die Lerneinheit automatisch mitgetauscht ohne die Möglichkeit sie auszuschließen.</p></li>
@@ -187,19 +221,19 @@
 </ul>
 </section>
 </section>
-<section id="id15">
-<h2>[2.1.1] - 2019-02-09<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h2>
-<section id="id16">
-<h3>Geändert<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h3>
+<section id="id20">
+<h2>[2.1.1] - 2019-02-09<a class="headerlink" href="#id20" title="Link to this heading">¶</a></h2>
+<section id="id21">
+<h3>Geändert<a class="headerlink" href="#id21" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Erlaube den Import von Arbeitsheften mit weniger Zusammenkünften als Wochen des entsprechenden Monats. Dies kann nötig sein, wenn die Woche des Gedächtnismahls übersprungen wird.</p></li>
 </ul>
 </section>
 </section>
-<section id="id17">
-<h2>[2.1] - 2018-12-22<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h2>
-<section id="id18">
-<h3>Hinzugefügt<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h3>
+<section id="id22">
+<h2>[2.1] - 2018-12-22<a class="headerlink" href="#id22" title="Link to this heading">¶</a></h2>
+<section id="id23">
+<h3>Hinzugefügt<a class="headerlink" href="#id23" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Beim Einfügen neuer Abwesenheiten in der Abwesenheitsverwaltung werden aktuell selektierte Namen als Voreinstellung in den Bearbeiten-Dialog übernommen.</p></li>
 <li><p>Implementierung einer neuen Automatik zum Zuweisen der Aufgabentypen während des Imports von Leben-Und-Dienst-Zusammenkünften aus Epub-Dateien. Dies basiert auf der Sprache der Epub-Datei, der Aufgabenposition innerhalb der Knotenstruktur und des Aufgabeninhalts. Beim ersten Öffnen eines Projekts mit dieser Version werden die Typen aller existierender Aufgaben entsprechend der Automatik neu bestimmt und aktualisiert.</p></li>
@@ -207,8 +241,8 @@
 <li><p>Drei neue Standard-Aufgabentypen: 'Prolog', 'Epilog', 'Lied'.</p></li>
 </ul>
 </section>
-<section id="id19">
-<h3>Geändert<a class="headerlink" href="#id19" title="Link to this heading">¶</a></h3>
+<section id="id24">
+<h3>Geändert<a class="headerlink" href="#id24" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Abwesende Teilnehmer sind nun permanent zum Zuweisen gesperrt.</p></li>
 <li><p>Die Ausgabe der Lerneinheit auf der Druckvorlage 'LDZ Aufgabenzettel A6' wurde entfernt. Dies folgt der Konvention der Original-Vorlage.</p></li>
@@ -218,24 +252,24 @@
 <li><p>Projektdatenbank aktualisiert auf Version 1.8.0.</p></li>
 </ul>
 </section>
-<section id="id20">
-<h3>Entfernt<a class="headerlink" href="#id20" title="Link to this heading">¶</a></h3>
+<section id="id25">
+<h3>Entfernt<a class="headerlink" href="#id25" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Checkbox 'Teilnehmerabwesenheiten' im Tab 'Warnungen' der Programmeinstellungen. Abwesende Teilnehmer sind nun permanent zum Zuweisen gesperrt.</p></li>
 </ul>
 </section>
-<section id="id21">
-<h3>Behoben<a class="headerlink" href="#id21" title="Link to this heading">¶</a></h3>
+<section id="id26">
+<h3>Behoben<a class="headerlink" href="#id26" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Weitere kleine Bugfixes und Optimierungen.</p></li>
 </ul>
 </section>
 </section>
-<section id="id22">
-<h2>[2.0] - 2018-12-12<a class="headerlink" href="#id22" title="Link to this heading">¶</a></h2>
+<section id="id27">
+<h2>[2.0] - 2018-12-12<a class="headerlink" href="#id27" title="Link to this heading">¶</a></h2>
 <p>Dieses Release unterstützt die Änderungen in der Leben-Und-Dienst-Zusammenkunft für 2019. Bitte beachte, dass alle bereits schon importierten Zusammenkünfte für 2019 nochmals importiert werden müssen.</p>
-<section id="id23">
-<h3>Hinzugefügt<a class="headerlink" href="#id23" title="Link to this heading">¶</a></h3>
+<section id="id28">
+<h3>Hinzugefügt<a class="headerlink" href="#id28" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Unterstützung der Änderungen in der Leben-Und-Dienst-Zusammenkunft für 2019 und extrahieren der Lerneinheit aus den Leben-Und-Dienst-Zusammenkünften.</p></li>
 <li><p>Neuer Tab 'Lerneinheiten' im Dialog Projekteigenschaften.</p></li>
@@ -248,8 +282,8 @@
 <li><p>Neue knotenspezifische Variablen 'n_study_src' und 'n_study_id' beim Drucken.</p></li>
 </ul>
 </section>
-<section id="id24">
-<h3>Geändert<a class="headerlink" href="#id24" title="Link to this heading">¶</a></h3>
+<section id="id29">
+<h3>Geändert<a class="headerlink" href="#id29" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Anpassungen zur Unterstützung der Leben-Und-Dienst-Zusammenkunft für 2019.</p></li>
 <li><p>Neugestaltung des Aufgaben-Edit-Dialog für verbessertes Handling und Zugriff.</p></li>
@@ -267,8 +301,8 @@
 <li><p>Projektdatenbank aktualisiert auf Version 1.7.0.</p></li>
 </ul>
 </section>
-<section id="id25">
-<h3>Entfernt<a class="headerlink" href="#id25" title="Link to this heading">¶</a></h3>
+<section id="id30">
+<h3>Entfernt<a class="headerlink" href="#id30" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Ansicht mit Lerneinheiten in der Teilnehmerverwaltung.</p></li>
 <li><p>Automatische Zuweisung von Lerneinheiten.</p></li>
@@ -279,81 +313,81 @@
 <li><p>Knotenspezifische Variablen 'n_sdone' und 'n_edone' beim Drucken.</p></li>
 </ul>
 </section>
-<section id="id26">
-<h3>Behoben<a class="headerlink" href="#id26" title="Link to this heading">¶</a></h3>
+<section id="id31">
+<h3>Behoben<a class="headerlink" href="#id31" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Fehler 'unknown encoding: idna' während der Update-Prüfung.</p></li>
 <li><p>Weitere kleine Bugfixes und Optimierungen.</p></li>
 </ul>
 </section>
 </section>
-<section id="id27">
-<h2>[1.7.4] - 2017-12-03<a class="headerlink" href="#id27" title="Link to this heading">¶</a></h2>
-<section id="id28">
-<h3>Hinzugefügt<a class="headerlink" href="#id28" title="Link to this heading">¶</a></h3>
+<section id="id32">
+<h2>[1.7.4] - 2017-12-03<a class="headerlink" href="#id32" title="Link to this heading">¶</a></h2>
+<section id="id33">
+<h3>Hinzugefügt<a class="headerlink" href="#id33" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Standarddruckvorlagen nun auch in Türkisch verwendbar.</p></li>
 </ul>
 </section>
-<section id="id29">
-<h3>Geändert<a class="headerlink" href="#id29" title="Link to this heading">¶</a></h3>
+<section id="id34">
+<h3>Geändert<a class="headerlink" href="#id34" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Der Druckdialog wurde um die Zeile 'Filter' erweitert. Damit lässt sich nun zusätzlich eingrenzen, ob mit der gewählten Vorlage komplette Zusammenkünfte oder nur einzelne Konten (entsprechend Selektion) gedruckt werden sollen.</p></li>
 <li><p>Optimierungen an den Druckvorlagen und eine neue Druckvorlage 'UNI Liste A4'.</p></li>
 </ul>
 </section>
-<section id="id30">
-<h3>Behoben<a class="headerlink" href="#id30" title="Link to this heading">¶</a></h3>
+<section id="id35">
+<h3>Behoben<a class="headerlink" href="#id35" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Fehlerbehebungen und kleinere Verbesserungen.</p></li>
 </ul>
 </section>
 </section>
-<section id="id31">
-<h2>[1.7.3] - 2017-11-19<a class="headerlink" href="#id31" title="Link to this heading">¶</a></h2>
-<section id="id32">
-<h3>Behoben<a class="headerlink" href="#id32" title="Link to this heading">¶</a></h3>
+<section id="id36">
+<h2>[1.7.3] - 2017-11-19<a class="headerlink" href="#id36" title="Link to this heading">¶</a></h2>
+<section id="id37">
+<h3>Behoben<a class="headerlink" href="#id37" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Fehlerbehebungen und kleinere Verbesserungen.</p></li>
 </ul>
 </section>
 </section>
-<section id="id33">
-<h2>[1.7.2] - 2017-07-30<a class="headerlink" href="#id33" title="Link to this heading">¶</a></h2>
-<section id="id34">
-<h3>Geändert<a class="headerlink" href="#id34" title="Link to this heading">¶</a></h3>
+<section id="id38">
+<h2>[1.7.2] - 2017-07-30<a class="headerlink" href="#id38" title="Link to this heading">¶</a></h2>
+<section id="id39">
+<h3>Geändert<a class="headerlink" href="#id39" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Vor einer erneuten Prüfung auf Schreibberechtigungen wird das Projekt automatisch neu geladen.</p></li>
 <li><p>Bessere Unterscheidung zwischen den Status-Symbolen beim Auswählen von Lerneinheiten (Normal, Gesperrt, Offen, Vorgemerkt)</p></li>
 </ul>
 </section>
-<section id="id35">
-<h3>Behoben<a class="headerlink" href="#id35" title="Link to this heading">¶</a></h3>
+<section id="id40">
+<h3>Behoben<a class="headerlink" href="#id40" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Kleinere Fehlerbehebungen.</p></li>
 </ul>
 </section>
 </section>
-<section id="id36">
-<h2>[1.7.1] - 2017-07-23<a class="headerlink" href="#id36" title="Link to this heading">¶</a></h2>
-<section id="id37">
-<h3>Geändert<a class="headerlink" href="#id37" title="Link to this heading">¶</a></h3>
+<section id="id41">
+<h2>[1.7.1] - 2017-07-23<a class="headerlink" href="#id41" title="Link to this heading">¶</a></h2>
+<section id="id42">
+<h3>Geändert<a class="headerlink" href="#id42" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>In der Teilnehmerverwaltung besteht nun die Möglichkeit explizit eine bestimmte Lerneinheit für die nächste Zuweisung vorzumerken.</p></li>
 <li><p>Projektdatenbank aktualisiert auf Version 1.6.0.</p></li>
 </ul>
 </section>
-<section id="id38">
-<h3>Behoben<a class="headerlink" href="#id38" title="Link to this heading">¶</a></h3>
+<section id="id43">
+<h3>Behoben<a class="headerlink" href="#id43" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Kleinere Fehlerbehebungen.</p></li>
 </ul>
 </section>
 </section>
-<section id="id39">
-<h2>[1.7] - 2017-07-17<a class="headerlink" href="#id39" title="Link to this heading">¶</a></h2>
-<section id="id40">
-<h3>Hinzugefügt<a class="headerlink" href="#id40" title="Link to this heading">¶</a></h3>
+<section id="id44">
+<h2>[1.7] - 2017-07-17<a class="headerlink" href="#id44" title="Link to this heading">¶</a></h2>
+<section id="id45">
+<h3>Hinzugefügt<a class="headerlink" href="#id45" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Neue Funktion zur Prüfung der Schreibberechtigungen, falls in einem Cloudordner gearbeitet wird.</p>
 <ul>
@@ -366,8 +400,8 @@
 <li><p>Über die neue Operation 'Tauschen' im Kontextmenü des Zusammenkunftsbaums lassen sich die Teilnehmer von zwei selektierten Aufgaben gegeneinander austauschen. Das Tauschen per Drag-and-Drop wird nach wie vor unterstützt.</p></li>
 </ul>
 </section>
-<section id="id41">
-<h3>Geändert<a class="headerlink" href="#id41" title="Link to this heading">¶</a></h3>
+<section id="id46">
+<h3>Geändert<a class="headerlink" href="#id46" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Erweiterte Unterscheidung des Teilnehmermodus in der Teilnehmerverwaltung: Aktiv, Passiv, Archiviert.</p></li>
 <li><p>Passive Teilnehmer können in der Teilnehmerliste der Hauptansicht ein- oder ausgeblendet werden.</p></li>
@@ -386,23 +420,23 @@
 <li><p>Projektdatenbank aktualisiert auf Version 1.5.0.</p></li>
 </ul>
 </section>
-<section id="id42">
-<h3>Behoben<a class="headerlink" href="#id42" title="Link to this heading">¶</a></h3>
+<section id="id47">
+<h3>Behoben<a class="headerlink" href="#id47" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Kleinere Bugfixes und Optimierungen.</p></li>
 </ul>
 </section>
 </section>
-<section id="id43">
-<h2>[1.6] - 2017-05-30<a class="headerlink" href="#id43" title="Link to this heading">¶</a></h2>
-<section id="id44">
-<h3>Hinzugefügt<a class="headerlink" href="#id44" title="Link to this heading">¶</a></h3>
+<section id="id48">
+<h2>[1.6] - 2017-05-30<a class="headerlink" href="#id48" title="Link to this heading">¶</a></h2>
+<section id="id49">
+<h3>Hinzugefügt<a class="headerlink" href="#id49" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Die Korrelation zwischen der Zuordnungsart und dem Typ der Lerneinheit kann über einen neuen Dialog explizit eingestellt werden. Er macht das Zuordnungsverhalten transparent und kontrollierbar. Dieser Dialog ist über 'Menü/Projekteigenschaften/Kategorien/Lerneinheiten' erreichbar. Beim ersten Start dieser Version empfiehlt es sich, die Voreinstellung zu überprüfen und ggf. zu korrigieren.</p></li>
 </ul>
 </section>
-<section id="id45">
-<h3>Geändert<a class="headerlink" href="#id45" title="Link to this heading">¶</a></h3>
+<section id="id50">
+<h3>Geändert<a class="headerlink" href="#id50" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Die Informationen in der Statusleiste sind übersichtlicher.</p></li>
 <li><p>Verbesserter Update-Infodialog.</p></li>
@@ -419,17 +453,17 @@
 <li><p>Aus Kompatibilitäts- und Sicherheitsgründen wird die Datenbankversion &lt; 1.3.0 nicht mehr unterstützt.</p></li>
 </ul>
 </section>
-<section id="id46">
-<h3>Behoben<a class="headerlink" href="#id46" title="Link to this heading">¶</a></h3>
+<section id="id51">
+<h3>Behoben<a class="headerlink" href="#id51" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Einige wichtige Bugfixes, Optimierungen und GUI-Verbesserungen.</p></li>
 </ul>
 </section>
 </section>
-<section id="id47">
-<h2>[1.5.2] - 2017-04-17<a class="headerlink" href="#id47" title="Link to this heading">¶</a></h2>
-<section id="id48">
-<h3>Geändert<a class="headerlink" href="#id48" title="Link to this heading">¶</a></h3>
+<section id="id52">
+<h2>[1.5.2] - 2017-04-17<a class="headerlink" href="#id52" title="Link to this heading">¶</a></h2>
+<section id="id53">
+<h3>Geändert<a class="headerlink" href="#id53" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Standarddruckvorlagen</p>
 <ul>
@@ -441,32 +475,32 @@
 <li><p>Upgrade auf Apache FOP 2.2.</p></li>
 </ul>
 </section>
-<section id="id49">
-<h3>Behoben<a class="headerlink" href="#id49" title="Link to this heading">¶</a></h3>
+<section id="id54">
+<h3>Behoben<a class="headerlink" href="#id54" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Kleinere Bugfixes und Optimierungen.</p></li>
 </ul>
 </section>
 </section>
-<section id="id50">
-<h2>[1.5.1] - 2017-03-15<a class="headerlink" href="#id50" title="Link to this heading">¶</a></h2>
-<section id="id51">
-<h3>Geändert<a class="headerlink" href="#id51" title="Link to this heading">¶</a></h3>
+<section id="id55">
+<h2>[1.5.1] - 2017-03-15<a class="headerlink" href="#id55" title="Link to this heading">¶</a></h2>
+<section id="id56">
+<h3>Geändert<a class="headerlink" href="#id56" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Kleinere Optimierungen am Epub-Parser und den Übersetzungskatalogen (GUI und Druckvorlagen).</p></li>
 </ul>
 </section>
-<section id="id52">
-<h3>Behoben<a class="headerlink" href="#id52" title="Link to this heading">¶</a></h3>
+<section id="id57">
+<h3>Behoben<a class="headerlink" href="#id57" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Kleinere Fehlerbehebungen.</p></li>
 </ul>
 </section>
 </section>
-<section id="id53">
-<h2>[1.5] - 2017-02-19<a class="headerlink" href="#id53" title="Link to this heading">¶</a></h2>
-<section id="id54">
-<h3>Hinzugefügt<a class="headerlink" href="#id54" title="Link to this heading">¶</a></h3>
+<section id="id58">
+<h2>[1.5] - 2017-02-19<a class="headerlink" href="#id58" title="Link to this heading">¶</a></h2>
+<section id="id59">
+<h3>Hinzugefügt<a class="headerlink" href="#id59" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Abwesenheitsverwaltung</p></li>
 <li><p>Schnell-Zuweisen Funktion.</p></li>
@@ -474,8 +508,8 @@
 <li><p>Der Installer enthält jetzt das Microsoft Visual C++ 2015 Redistributable Package.</p></li>
 </ul>
 </section>
-<section id="id55">
-<h3>Geändert<a class="headerlink" href="#id55" title="Link to this heading">¶</a></h3>
+<section id="id60">
+<h3>Geändert<a class="headerlink" href="#id60" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Hauptansicht</p>
 <ul>
@@ -503,48 +537,48 @@
 <li><p>Upgrade auf Python 3 und wxPython 4.</p></li>
 </ul>
 </section>
-<section id="id56">
-<h3>Behoben<a class="headerlink" href="#id56" title="Link to this heading">¶</a></h3>
+<section id="id61">
+<h3>Behoben<a class="headerlink" href="#id61" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Verschiedene Bugfixes, Optimierungen und Verbesserungen an der GUI und CORE.</p></li>
 </ul>
 </section>
 </section>
-<section id="id57">
-<h2>[1.4.4] - 2016-10-20<a class="headerlink" href="#id57" title="Link to this heading">¶</a></h2>
-<section id="id58">
-<h3>Behoben<a class="headerlink" href="#id58" title="Link to this heading">¶</a></h3>
+<section id="id62">
+<h2>[1.4.4] - 2016-10-20<a class="headerlink" href="#id62" title="Link to this heading">¶</a></h2>
+<section id="id63">
+<h3>Behoben<a class="headerlink" href="#id63" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Kleinere Fehlerbehebungen.</p></li>
 </ul>
 </section>
 </section>
-<section id="id59">
-<h2>[1.4.3] - 2016-09-21<a class="headerlink" href="#id59" title="Link to this heading">¶</a></h2>
-<section id="id60">
-<h3>Hinzugefügt<a class="headerlink" href="#id60" title="Link to this heading">¶</a></h3>
+<section id="id64">
+<h2>[1.4.3] - 2016-09-21<a class="headerlink" href="#id64" title="Link to this heading">¶</a></h2>
+<section id="id65">
+<h3>Hinzugefügt<a class="headerlink" href="#id65" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Unterbrechung der Aktualisierungsprüfung und ggf. Anzeige des Fortschritts der Aktualisierung.</p></li>
 </ul>
 </section>
-<section id="id61">
-<h3>Geändert<a class="headerlink" href="#id61" title="Link to this heading">¶</a></h3>
+<section id="id66">
+<h3>Geändert<a class="headerlink" href="#id66" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Die Homepage und das Benutzerhandbuch sind jetzt in zwei Sprachen verfügbar: Englisch und Deutsch.</p></li>
 <li><p>Verbesserungen am Leben-Und-Dienst-Zusammenkunfts-Parser aufgrund einer Inkonsistenz in den englischen epub-Dateien.</p></li>
 </ul>
 </section>
-<section id="id62">
-<h3>Behoben<a class="headerlink" href="#id62" title="Link to this heading">¶</a></h3>
+<section id="id67">
+<h3>Behoben<a class="headerlink" href="#id67" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Einige kleinere Fehlerbehebungen und Optimierungen.</p></li>
 </ul>
 </section>
 </section>
-<section id="id63">
-<h2>[1.4] - 2016-09-01<a class="headerlink" href="#id63" title="Link to this heading">¶</a></h2>
-<section id="id64">
-<h3>Hinzugefügt<a class="headerlink" href="#id64" title="Link to this heading">¶</a></h3>
+<section id="id68">
+<h2>[1.4] - 2016-09-01<a class="headerlink" href="#id68" title="Link to this heading">¶</a></h2>
+<section id="id69">
+<h3>Hinzugefügt<a class="headerlink" href="#id69" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>E-Mail-Benachrichtigung: Assistenten können als 'Cc' benachrichtigt werden.</p></li>
 <li><p>Kopieren Sie den Text mit CTRL+C in der Detailansicht der Hauptansicht.</p></li>
@@ -560,8 +594,8 @@
 <li><p>Importparser für Leben-Und-Dienst-Zusammenkünfte in portugiesischer Sprache (Region: Portugal).</p></li>
 </ul>
 </section>
-<section id="id65">
-<h3>Geändert<a class="headerlink" href="#id65" title="Link to this heading">¶</a></h3>
+<section id="id70">
+<h3>Geändert<a class="headerlink" href="#id70" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Die Support-E-Mail-Adresse wurde geändert; siehe Website.</p></li>
 <li><p>E-Mail-Benachrichtigung: Statt der Besprechungszeit in den *.ics-Dateien wird nun die genaue Zuweisungszeit eingetragen.</p></li>
@@ -572,23 +606,23 @@
 <li><p>Verbesserter Treeparser; Stabilitätsverbesserungen.</p></li>
 </ul>
 </section>
-<section id="id66">
-<h3>Entfernt<a class="headerlink" href="#id66" title="Link to this heading">¶</a></h3>
+<section id="id71">
+<h3>Entfernt<a class="headerlink" href="#id71" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Paket für die USB-Installation.</p></li>
 </ul>
 </section>
-<section id="id67">
-<h3>Behoben<a class="headerlink" href="#id67" title="Link to this heading">¶</a></h3>
+<section id="id72">
+<h3>Behoben<a class="headerlink" href="#id72" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Einige kleinere Fehlerkorrekturen und Erweiterungen.</p></li>
 </ul>
 </section>
 </section>
-<section id="id68">
-<h2>[1.3] - 2017-05-30<a class="headerlink" href="#id68" title="Link to this heading">¶</a></h2>
-<section id="id69">
-<h3>Hinzugefügt<a class="headerlink" href="#id69" title="Link to this heading">¶</a></h3>
+<section id="id73">
+<h2>[1.3] - 2017-05-30<a class="headerlink" href="#id73" title="Link to this heading">¶</a></h2>
+<section id="id74">
+<h3>Hinzugefügt<a class="headerlink" href="#id74" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Neue Funktion in der Symbolleiste: 'Baum einklappen/ausklappen'.</p></li>
 <li><p>Namens- und Assistententausch im Namens-Edit-Dialog mit einem Klick.</p></li>
@@ -609,8 +643,8 @@
 </li>
 </ul>
 </section>
-<section id="id70">
-<h3>Geändert<a class="headerlink" href="#id70" title="Link to this heading">¶</a></h3>
+<section id="id75">
+<h3>Geändert<a class="headerlink" href="#id75" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Geänderte, vereinfachte Lizenz für den TMOrganizer (aufrufbar in der Installationsroutine).</p></li>
 <li><p>Die Funktion 'Gehe zur aktuellen Woche' in der Toolbar hat nun ein zusätzliches Auswahlmenü.</p></li>
@@ -624,14 +658,14 @@
 <li><p>Verbesserungen am Leben-Und-Dienst-Zusammenkunfts-Parser.</p></li>
 </ul>
 </section>
-<section id="id71">
-<h3>Entfernt<a class="headerlink" href="#id71" title="Link to this heading">¶</a></h3>
+<section id="id76">
+<h3>Entfernt<a class="headerlink" href="#id76" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Veralteter Menüeintrag 'Import aus altem TMS-Projekt'.</p></li>
 </ul>
 </section>
-<section id="id72">
-<h3>Behoben<a class="headerlink" href="#id72" title="Link to this heading">¶</a></h3>
+<section id="id77">
+<h3>Behoben<a class="headerlink" href="#id77" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Viele weitere Bugfixes, Erweiterungen und Optimierungen.</p></li>
 </ul>
@@ -643,58 +677,58 @@
 </ul>
 </section>
 </section>
-<section id="id73">
-<h2>[1.1.3] - 2016-03-06<a class="headerlink" href="#id73" title="Link to this heading">¶</a></h2>
-<section id="id74">
-<h3>Geändert<a class="headerlink" href="#id74" title="Link to this heading">¶</a></h3>
+<section id="id78">
+<h2>[1.1.3] - 2016-03-06<a class="headerlink" href="#id78" title="Link to this heading">¶</a></h2>
+<section id="id79">
+<h3>Geändert<a class="headerlink" href="#id79" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Verbesserungen beim automatischen Setzen der nächsten Lerneinheit beim Zuordnen mit Drag-and-Drop.</p></li>
 <li><p>Die LMM-Tagesordnung druckt nun die Studie aus, sofern eine solche vorhanden ist.</p></li>
 </ul>
 </section>
-<section id="id75">
-<h3>Behoben<a class="headerlink" href="#id75" title="Link to this heading">¶</a></h3>
+<section id="id80">
+<h3>Behoben<a class="headerlink" href="#id80" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Kleinere Fehlerbehebungen.</p></li>
 </ul>
 </section>
 </section>
-<section id="id76">
-<h2>[1.1.2] - 2016-02-25<a class="headerlink" href="#id76" title="Link to this heading">¶</a></h2>
-<section id="id77">
-<h3>Hinzugefügt<a class="headerlink" href="#id77" title="Link to this heading">¶</a></h3>
+<section id="id81">
+<h2>[1.1.2] - 2016-02-25<a class="headerlink" href="#id81" title="Link to this heading">¶</a></h2>
+<section id="id82">
+<h3>Hinzugefügt<a class="headerlink" href="#id82" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Eigene Homepage für den TMOrganizer verfügbar; siehe im Menü 'Info'.</p></li>
 <li><p>Manuelle und automatische Prüfung auf Updates des TMOrganizers; konfigurierbar in den Einstellungen.</p></li>
 </ul>
 </section>
-<section id="id78">
-<h3>Behoben<a class="headerlink" href="#id78" title="Link to this heading">¶</a></h3>
+<section id="id83">
+<h3>Behoben<a class="headerlink" href="#id83" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Kleinere Fehlerbehebungen.</p></li>
 </ul>
 </section>
 </section>
-<section id="id79">
-<h2>[1.1.1] - 2016-02-21<a class="headerlink" href="#id79" title="Link to this heading">¶</a></h2>
-<section id="id80">
-<h3>Geändert<a class="headerlink" href="#id80" title="Link to this heading">¶</a></h3>
+<section id="id84">
+<h2>[1.1.1] - 2016-02-21<a class="headerlink" href="#id84" title="Link to this heading">¶</a></h2>
+<section id="id85">
+<h3>Geändert<a class="headerlink" href="#id85" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Das LMM-Aufgabenblatt druckt nun den Zuweisungskommentar aus, falls vorhanden.</p></li>
 </ul>
 </section>
-<section id="id81">
-<h3>Behoben<a class="headerlink" href="#id81" title="Link to this heading">¶</a></h3>
+<section id="id86">
+<h3>Behoben<a class="headerlink" href="#id86" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Fehlerbehebung in der iCalendar-Datei (E-Mail-Benachrichtigungen).</p></li>
 <li><p>Behebung von zwei kleineren Fehlern bei der Zuweisung.</p></li>
 </ul>
 </section>
 </section>
-<section id="id82">
-<h2>[1.1] - 2016-02-20<a class="headerlink" href="#id82" title="Link to this heading">¶</a></h2>
-<section id="id83">
-<h3>Hinzugefügt<a class="headerlink" href="#id83" title="Link to this heading">¶</a></h3>
+<section id="id87">
+<h2>[1.1] - 2016-02-20<a class="headerlink" href="#id87" title="Link to this heading">¶</a></h2>
+<section id="id88">
+<h3>Hinzugefügt<a class="headerlink" href="#id88" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Zusammenkunftsverwaltung implementiert; mit ihm können Sie verschiedene Meeting-Vorlagen verwalten und organisieren.</p></li>
 <li><p>Meeting-Generator implementiert; verfügbar über das Menü 'Datei' oder das Kontextmenü des Zusammenkunfts-Baums.</p></li>
@@ -705,8 +739,8 @@
 <li><p>Importparser für Leben-Und-Dienst-Zusammenkünfte in türkischer Sprache.</p></li>
 </ul>
 </section>
-<section id="id84">
-<h3>Geändert<a class="headerlink" href="#id84" title="Link to this heading">¶</a></h3>
+<section id="id89">
+<h3>Geändert<a class="headerlink" href="#id89" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Sperren der Lerneinheit im Zuweisungsdialog, wenn kein Name aktiv ist.</p></li>
 <li><p>Zeige eine Meldung wenn versucht wird mehr als eine Programminstanz zu öffnen.</p></li>
@@ -714,15 +748,15 @@
 <li><p>Verbesserungen und Korrekturen an der Hilfe.</p></li>
 </ul>
 </section>
-<section id="id85">
-<h3>Behoben<a class="headerlink" href="#id85" title="Link to this heading">¶</a></h3>
+<section id="id90">
+<h3>Behoben<a class="headerlink" href="#id90" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Einige kleinere Fehlerkorrekturen und Erweiterungen.</p></li>
 </ul>
 </section>
 </section>
-<section id="id86">
-<h2>[1.0] - 2016-02-08<a class="headerlink" href="#id86" title="Link to this heading">¶</a></h2>
+<section id="id91">
+<h2>[1.0] - 2016-02-08<a class="headerlink" href="#id91" title="Link to this heading">¶</a></h2>
 <p>Erstes Release. Die Geburt.</p>
 <hr class="docutils" />
 <p>Das Format basiert auf <a class="reference external" href="https://keepachangelog.com/en/1.0.0/">Keep a Changelog</a> und das Projekt folgt <a class="reference external" href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
@@ -740,149 +774,156 @@
     <h3><a href="../../index.html">Inhaltsverzeichnis</a></h3>
     <ul>
 <li><a class="reference internal" href="#">Changelog</a><ul>
-<li><a class="reference internal" href="#id1">[2.5] - 2023-10-30</a><ul>
+<li><a class="reference internal" href="#id1">[2.6] - 2023-12-17</a><ul>
 <li><a class="reference internal" href="#added">Hinzugefügt</a></li>
 <li><a class="reference internal" href="#changed">Geändert</a></li>
 <li><a class="reference internal" href="#removed">Entfernt</a></li>
 <li><a class="reference internal" href="#fixed">Behoben</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id2">[2.4] - 2020-09-16</a><ul>
+<li><a class="reference internal" href="#id2">[2.5] - 2023-10-30</a><ul>
 <li><a class="reference internal" href="#id3">Hinzugefügt</a></li>
 <li><a class="reference internal" href="#id4">Geändert</a></li>
-<li><a class="reference internal" href="#id5">Behoben</a></li>
+<li><a class="reference internal" href="#id5">Entfernt</a></li>
+<li><a class="reference internal" href="#id6">Behoben</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id6">[2.3] - 2020-04-06</a><ul>
-<li><a class="reference internal" href="#id7">Geändert</a></li>
-<li><a class="reference internal" href="#id8">Behoben</a></li>
+<li><a class="reference internal" href="#id7">[2.4] - 2020-09-16</a><ul>
+<li><a class="reference internal" href="#id8">Hinzugefügt</a></li>
+<li><a class="reference internal" href="#id9">Geändert</a></li>
+<li><a class="reference internal" href="#id10">Behoben</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id11">[2.3] - 2020-04-06</a><ul>
+<li><a class="reference internal" href="#id12">Geändert</a></li>
+<li><a class="reference internal" href="#id13">Behoben</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#post2-2019-08-03">[2.2.post2] - 2019-08-03</a><ul>
-<li><a class="reference internal" href="#id9">Behoben</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#id10">[2.2] - 2019-07-31</a><ul>
-<li><a class="reference internal" href="#id11">Hinzugefügt</a></li>
-<li><a class="reference internal" href="#id12">Geändert</a></li>
-<li><a class="reference internal" href="#id13">Entfernt</a></li>
 <li><a class="reference internal" href="#id14">Behoben</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id15">[2.1.1] - 2019-02-09</a><ul>
-<li><a class="reference internal" href="#id16">Geändert</a></li>
+<li><a class="reference internal" href="#id15">[2.2] - 2019-07-31</a><ul>
+<li><a class="reference internal" href="#id16">Hinzugefügt</a></li>
+<li><a class="reference internal" href="#id17">Geändert</a></li>
+<li><a class="reference internal" href="#id18">Entfernt</a></li>
+<li><a class="reference internal" href="#id19">Behoben</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id17">[2.1] - 2018-12-22</a><ul>
-<li><a class="reference internal" href="#id18">Hinzugefügt</a></li>
-<li><a class="reference internal" href="#id19">Geändert</a></li>
-<li><a class="reference internal" href="#id20">Entfernt</a></li>
-<li><a class="reference internal" href="#id21">Behoben</a></li>
+<li><a class="reference internal" href="#id20">[2.1.1] - 2019-02-09</a><ul>
+<li><a class="reference internal" href="#id21">Geändert</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id22">[2.0] - 2018-12-12</a><ul>
+<li><a class="reference internal" href="#id22">[2.1] - 2018-12-22</a><ul>
 <li><a class="reference internal" href="#id23">Hinzugefügt</a></li>
 <li><a class="reference internal" href="#id24">Geändert</a></li>
 <li><a class="reference internal" href="#id25">Entfernt</a></li>
 <li><a class="reference internal" href="#id26">Behoben</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id27">[1.7.4] - 2017-12-03</a><ul>
+<li><a class="reference internal" href="#id27">[2.0] - 2018-12-12</a><ul>
 <li><a class="reference internal" href="#id28">Hinzugefügt</a></li>
 <li><a class="reference internal" href="#id29">Geändert</a></li>
-<li><a class="reference internal" href="#id30">Behoben</a></li>
+<li><a class="reference internal" href="#id30">Entfernt</a></li>
+<li><a class="reference internal" href="#id31">Behoben</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id31">[1.7.3] - 2017-11-19</a><ul>
-<li><a class="reference internal" href="#id32">Behoben</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#id33">[1.7.2] - 2017-07-30</a><ul>
+<li><a class="reference internal" href="#id32">[1.7.4] - 2017-12-03</a><ul>
+<li><a class="reference internal" href="#id33">Hinzugefügt</a></li>
 <li><a class="reference internal" href="#id34">Geändert</a></li>
 <li><a class="reference internal" href="#id35">Behoben</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id36">[1.7.1] - 2017-07-23</a><ul>
-<li><a class="reference internal" href="#id37">Geändert</a></li>
-<li><a class="reference internal" href="#id38">Behoben</a></li>
+<li><a class="reference internal" href="#id36">[1.7.3] - 2017-11-19</a><ul>
+<li><a class="reference internal" href="#id37">Behoben</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id39">[1.7] - 2017-07-17</a><ul>
-<li><a class="reference internal" href="#id40">Hinzugefügt</a></li>
-<li><a class="reference internal" href="#id41">Geändert</a></li>
-<li><a class="reference internal" href="#id42">Behoben</a></li>
+<li><a class="reference internal" href="#id38">[1.7.2] - 2017-07-30</a><ul>
+<li><a class="reference internal" href="#id39">Geändert</a></li>
+<li><a class="reference internal" href="#id40">Behoben</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id43">[1.6] - 2017-05-30</a><ul>
-<li><a class="reference internal" href="#id44">Hinzugefügt</a></li>
-<li><a class="reference internal" href="#id45">Geändert</a></li>
+<li><a class="reference internal" href="#id41">[1.7.1] - 2017-07-23</a><ul>
+<li><a class="reference internal" href="#id42">Geändert</a></li>
+<li><a class="reference internal" href="#id43">Behoben</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id44">[1.7] - 2017-07-17</a><ul>
+<li><a class="reference internal" href="#id45">Hinzugefügt</a></li>
+<li><a class="reference internal" href="#id46">Geändert</a></li>
+<li><a class="reference internal" href="#id47">Behoben</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id48">[1.6] - 2017-05-30</a><ul>
+<li><a class="reference internal" href="#id49">Hinzugefügt</a></li>
+<li><a class="reference internal" href="#id50">Geändert</a></li>
 <li><a class="reference internal" href="#deprecated">Veraltet</a></li>
-<li><a class="reference internal" href="#id46">Behoben</a></li>
+<li><a class="reference internal" href="#id51">Behoben</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id47">[1.5.2] - 2017-04-17</a><ul>
-<li><a class="reference internal" href="#id48">Geändert</a></li>
-<li><a class="reference internal" href="#id49">Behoben</a></li>
+<li><a class="reference internal" href="#id52">[1.5.2] - 2017-04-17</a><ul>
+<li><a class="reference internal" href="#id53">Geändert</a></li>
+<li><a class="reference internal" href="#id54">Behoben</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id50">[1.5.1] - 2017-03-15</a><ul>
-<li><a class="reference internal" href="#id51">Geändert</a></li>
-<li><a class="reference internal" href="#id52">Behoben</a></li>
+<li><a class="reference internal" href="#id55">[1.5.1] - 2017-03-15</a><ul>
+<li><a class="reference internal" href="#id56">Geändert</a></li>
+<li><a class="reference internal" href="#id57">Behoben</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id53">[1.5] - 2017-02-19</a><ul>
-<li><a class="reference internal" href="#id54">Hinzugefügt</a></li>
-<li><a class="reference internal" href="#id55">Geändert</a></li>
-<li><a class="reference internal" href="#id56">Behoben</a></li>
+<li><a class="reference internal" href="#id58">[1.5] - 2017-02-19</a><ul>
+<li><a class="reference internal" href="#id59">Hinzugefügt</a></li>
+<li><a class="reference internal" href="#id60">Geändert</a></li>
+<li><a class="reference internal" href="#id61">Behoben</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id57">[1.4.4] - 2016-10-20</a><ul>
-<li><a class="reference internal" href="#id58">Behoben</a></li>
+<li><a class="reference internal" href="#id62">[1.4.4] - 2016-10-20</a><ul>
+<li><a class="reference internal" href="#id63">Behoben</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id59">[1.4.3] - 2016-09-21</a><ul>
-<li><a class="reference internal" href="#id60">Hinzugefügt</a></li>
-<li><a class="reference internal" href="#id61">Geändert</a></li>
-<li><a class="reference internal" href="#id62">Behoben</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#id63">[1.4] - 2016-09-01</a><ul>
-<li><a class="reference internal" href="#id64">Hinzugefügt</a></li>
-<li><a class="reference internal" href="#id65">Geändert</a></li>
-<li><a class="reference internal" href="#id66">Entfernt</a></li>
+<li><a class="reference internal" href="#id64">[1.4.3] - 2016-09-21</a><ul>
+<li><a class="reference internal" href="#id65">Hinzugefügt</a></li>
+<li><a class="reference internal" href="#id66">Geändert</a></li>
 <li><a class="reference internal" href="#id67">Behoben</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id68">[1.3] - 2017-05-30</a><ul>
+<li><a class="reference internal" href="#id68">[1.4] - 2016-09-01</a><ul>
 <li><a class="reference internal" href="#id69">Hinzugefügt</a></li>
 <li><a class="reference internal" href="#id70">Geändert</a></li>
 <li><a class="reference internal" href="#id71">Entfernt</a></li>
 <li><a class="reference internal" href="#id72">Behoben</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id73">[1.3] - 2017-05-30</a><ul>
+<li><a class="reference internal" href="#id74">Hinzugefügt</a></li>
+<li><a class="reference internal" href="#id75">Geändert</a></li>
+<li><a class="reference internal" href="#id76">Entfernt</a></li>
+<li><a class="reference internal" href="#id77">Behoben</a></li>
 <li><a class="reference internal" href="#security">Sicherheit</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id73">[1.1.3] - 2016-03-06</a><ul>
-<li><a class="reference internal" href="#id74">Geändert</a></li>
-<li><a class="reference internal" href="#id75">Behoben</a></li>
+<li><a class="reference internal" href="#id78">[1.1.3] - 2016-03-06</a><ul>
+<li><a class="reference internal" href="#id79">Geändert</a></li>
+<li><a class="reference internal" href="#id80">Behoben</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id76">[1.1.2] - 2016-02-25</a><ul>
-<li><a class="reference internal" href="#id77">Hinzugefügt</a></li>
-<li><a class="reference internal" href="#id78">Behoben</a></li>
+<li><a class="reference internal" href="#id81">[1.1.2] - 2016-02-25</a><ul>
+<li><a class="reference internal" href="#id82">Hinzugefügt</a></li>
+<li><a class="reference internal" href="#id83">Behoben</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id79">[1.1.1] - 2016-02-21</a><ul>
-<li><a class="reference internal" href="#id80">Geändert</a></li>
-<li><a class="reference internal" href="#id81">Behoben</a></li>
+<li><a class="reference internal" href="#id84">[1.1.1] - 2016-02-21</a><ul>
+<li><a class="reference internal" href="#id85">Geändert</a></li>
+<li><a class="reference internal" href="#id86">Behoben</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id82">[1.1] - 2016-02-20</a><ul>
-<li><a class="reference internal" href="#id83">Hinzugefügt</a></li>
-<li><a class="reference internal" href="#id84">Geändert</a></li>
-<li><a class="reference internal" href="#id85">Behoben</a></li>
+<li><a class="reference internal" href="#id87">[1.1] - 2016-02-20</a><ul>
+<li><a class="reference internal" href="#id88">Hinzugefügt</a></li>
+<li><a class="reference internal" href="#id89">Geändert</a></li>
+<li><a class="reference internal" href="#id90">Behoben</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id86">[1.0] - 2016-02-08</a></li>
+<li><a class="reference internal" href="#id91">[1.0] - 2016-02-08</a></li>
 </ul>
 </li>
 </ul>
@@ -923,7 +964,7 @@
         <li class="right" >
           <a href="../annotations.html" title="Anmerkungen"
              >zurück</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">TMOrganizer 2.5.0b1 Dokumentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">TMOrganizer 2.6.0 Dokumentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">Changelog</a></li> 
       </ul>
     </div>

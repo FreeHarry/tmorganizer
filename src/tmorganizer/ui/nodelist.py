@@ -78,9 +78,6 @@ COLUMNS = (
         getter=lambda d: isinstance(d, units.JNode)
         and d.get_study_str(mode=1)
         or "",
-        sorter=lambda d: isinstance(d, units.JNode)
-        and d.get_study_id()
-        or ("", 0),
         image=imglib.pos("study"),
     ),
     baselist.Column(

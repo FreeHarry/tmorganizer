@@ -43,6 +43,7 @@ def build_combined_node(nodes):
         ("scheme", conf.JOKER),
         ("study", conf.JOKER),
         ("study_src", conf.JOKER),
+        ("study_point", conf.JOKER),
         ("comment", conf.JOKER),
         ("length", (0, conf.JOKER)),
         ("gap", -1),
@@ -219,6 +220,7 @@ class NodeEditDialog(wx.Dialog):
             "scheme",
             "study",
             "study_src",
+            "study_point",
             "comment",
             "length",
             "gap",
@@ -455,7 +457,11 @@ class Description(wx.Panel):
         self.btn_study.Enable(self.is_jnode)
         if self.is_jnode:
             self.tc5.SetValue(self.node.get_study_str(mode=2))
-            if conf.JOKER in (self.node.study_src, self.node.study):
+            if conf.JOKER in (
+                self.node.study_src,
+                self.node.study,
+                self.node.study_point,
+            ):
                 self.tc5.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
 
         # Sizing
@@ -614,7 +620,7 @@ class Description(wx.Panel):
 
     def reset_node(self):
         # Update the working node.
-        # Attributes study, study_src are already set during updating.
+        # 'Study' attributes are already set during updating.
         self.node.title = self.tc2.GetValue().strip()
         self.node.typ = self.atypes[self.cmb2.GetSelection()]
         self.node.scheme = self.tc4.GetValue().rstrip()

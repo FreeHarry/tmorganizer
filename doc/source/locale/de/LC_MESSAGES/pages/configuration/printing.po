@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-10-29 15:48+0100\n"
-"PO-Revision-Date: 2023-10-29 15:57+0100\n"
+"POT-Creation-Date: 2023-12-17 10:49+0100\n"
+"PO-Revision-Date: 2023-12-17 11:03+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language-Team: \n"
 "Language: de\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.13.1\n"
-"X-Generator: Poedit 3.3.2\n"
+"X-Generator: Poedit 3.4.1\n"
 
 #: ../../source/pages/configuration/printing.rst:3
 msgid "Printing and Print templates"
@@ -921,32 +921,48 @@ msgid "n_study"
 msgstr "n_study"
 
 #: ../../source/data/printing-variables-remain.csv:1
-msgid "Study as a number."
-msgstr "Lerneinheit als Nummer."
-
-#: ../../source/data/printing-variables-remain.csv:1
-msgid "n_study_str"
-msgstr "n_study_str"
-
-#: ../../source/data/printing-variables-remain.csv:1
-msgid "Study as text."
-msgstr "Lerneinheit als Text."
+msgid "Study as a number"
+msgstr "Lerneinheit als Nummer"
 
 #: ../../source/data/printing-variables-remain.csv:1
 msgid "n_study_src"
 msgstr "n_study_src"
 
 #: ../../source/data/printing-variables-remain.csv:1
-msgid "The source of the study."
-msgstr "Die Quelle der Lerneinheit."
+msgid "Source of the study"
+msgstr "Quelle der Lerneinheit"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_study_point"
+msgstr "n_study_point"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Specific point within the study"
+msgstr "Spezifischer Unterpunkt innerhalb der Lerneinheit"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_study_name"
+msgstr "n_study_name"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Full name of the study"
+msgstr "Kompletter Name der Lerneinheit"
 
 #: ../../source/data/printing-variables-remain.csv:1
 msgid "n_study_id"
 msgstr "n_study_id"
 
 #: ../../source/data/printing-variables-remain.csv:1
-msgid "The combination of study source and number."
-msgstr "Die Kombination aus Quelle und Nummer der Lerneinheit."
+msgid "Combination of study source, number and point"
+msgstr "Kombination aus Quelle, Nummer und Unterpunkt der Lerneinheit"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_study_str"
+msgstr "n_study_str"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Full study string including all info"
+msgstr "Vollständiger Text der Lerneinheit inklusive aller Infos"
 
 #~ msgid "assistant.png"
 #~ msgstr "n_assistants"
@@ -956,3 +972,6 @@ msgstr "Die Kombination aus Quelle und Nummer der Lerneinheit."
 
 #~ msgid "student-passive.png"
 #~ msgstr "Abwesenheiten des Teilnehmers"
+
+#~ msgid "Study as text."
+#~ msgstr "Lerneinheit als Text."

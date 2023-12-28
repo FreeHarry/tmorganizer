@@ -1,6 +1,29 @@
 # Changelog
 All notable changes to TMOrganizer will be documented in this file.
 
+## [2.6] - 2023-12-17
+
+### Added
+- Support new L&M meeting workbook format for 2024 upwards.
+- Enhanced the Epub-Parser.
+- Extract the study point out of the LDM-Schedule and make it editable in the
+  Study-Edit-Dialog.
+- Manage the study names for the new publication 'lmd' in the project
+  properties.
+- Print templates adjusted.
+- New node-specific variable 'n_study_point' and 'n_study_name' for printing.
+
+### Changed
+- Upgrade to Python 3.11.7.
+- Update project database to version 1.11.0.
+
+### Removed
+- Outdated Print template "LMM Assignment sheet A6 (S-89 fill out)".
+
+### Fixed
+- Too big font size in some info dialogs.
+- Minor bugfixes and stability improvements.
+
 ## [2.5] - 2023-10-30
 
 ### Added

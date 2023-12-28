@@ -6,7 +6,7 @@
 #define MyAppName "TMOrganizer"
 #define MyAppExeName "tmorganizer.exe"
 #define MyAppInstallerMarker "-setup-x64"
-#define MyAppVersion "2.5.0"
+#define MyAppVersion "2.6.0"
 #define MyAppPublisher "Harald Hanöfner"
 #define MyAppSourceDir "build"
 #define MyAppLicense "LICENSE.txt"
