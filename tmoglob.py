@@ -102,20 +102,20 @@ def get_cur_lang_pt_name():
 def get_notify_subject2lang():
     """Returns the notification subject to the current active language"""
     default = _("! Notification to your Assignment !")
-    return opt["email_notify_subject"].setdefault(lang, default)
+    return opt["email/notifySubj"].setdefault(lang, default)
 
 def get_notify_msg2lang(html=False):
     """Returns the notification message to the current active language"""
     msg = notify_msg_html if html else notify_msg
-    return opt["email_notify_msg"].setdefault((lang, html), msg)
+    return opt["email/notifyMsg"].setdefault((lang, html), msg)
 
 def set_notify_subject2lang(subject):
     """Set the current active language notification subject"""
-    opt["email_notify_subject"][lang] = subject
+    opt["email/notifySubj"][lang] = subject
 
 def set_notify_msg2lang(msg, html=False):
     """Returns the current active language notification message"""
-    opt["email_notify_msg"][(lang, html)] = msg
+    opt["email/notifyMsg"][(lang, html)] = msg
 
 def get_msg_scheme(name):
     """Return a message scheme from the given name"""
@@ -171,6 +171,7 @@ project_info_template = get_msg_scheme(r"project_info.html")
 mmananger_info_template = get_msg_scheme(r"mmananger_info.html")
 quick_allocate_info_template = get_msg_scheme(r"quick_allocate_info.html")
 about_info_template = get_msg_scheme(r"about_info.html")
+update_info_template = get_msg_scheme(r"update_info.html")
 
 # web access paths
 web_url = "http://www.tmorganizer.4hy.de"
@@ -178,87 +179,89 @@ web_version_check_url = "http://www.tmorganizer.4hy.de/builds/latestversion"
 
 # global default options
 default_opt = dict([
-    # general app options
+    # global app options
     ("version", None),
     ("dimensions", {}),
     ("perspective", [1, ""]),
-    ("lastupdcheck", 0),
-    ("newupdavailable", False),
-    ("lastdir", "data"),
-    ("lastfile", [True, None]),  # [open automatical on restart, filename]
+    ("lastUpdCheck", 0),
+    ("newUpdAvailable", False),
+    ("lastDir", "data"),
+    ("lastFile", [True, None]),  # [open automatical on restart, filename]
 
-    # view options
-    ("show_grid", True),
-    ("show_zebra", True),
-    ("show_details", True),
+    # global view options
+    ("view/showGrid", True),
+    ("view/showZebra", True),
+    ("view/showDetails", True),
 
-    # common control options
-    ("go2curweek_at_open", False),
-    ("advancedScrolling", False),
-    ("show_notes_at_open_project", True),
-    ("auto_upd_check", True),
-    ("scope_extension", 90),
-    ("details_at_dnd", True),
-    ("ask_before_swap", False),
-    ("menu_at_dnd", True),
-    ("hide_meeting_title", False),
-    ("show_exact_time", True),
-    ("fold_blocked_meetings", False),
-    ("fold_expired_meetings", [False, 0]),
+    # general options
+    ("general/autoUpdCheck", True),
+    ("general/showNotesAtOpen", True),
+    ("general/go2curWeekAtOpen", False),
+    ("general/advScroll", False),
+
+    # display options
+    ("display/hideMtgTitle", False),
+    ("display/show_exact_time", True),
+    ("display/detailsAtDnd", True),
+    ("display/askAtSwap", False),
+    ("display/popupAtDnd", True),
+    ("display/foldBlckMtg", False),
+    ("display/foldExpiredMtg", [False, 0]),
+    ("display/scopeExtn", 90),
 
     # print options
-    ("print_usertemp_dir", r".\templates\user"),
-    ("converter_cmd", r".\config\xml2pdf.cmd"),
-    ("save_pdf2path", False),
-    ("show_print_status", True),
-    ("auto_close_print_status", True),
-    ("ign_bg_fg_colors", False),
-    ("last_atypes", []),
+    ("print/userTempDir", r".\templates\user"),
+    ("print/convCmd", r".\config\xml2pdf.cmd"),
+    ("print/ignColors", False),
+    ("print/pdfToPath", False),
+    ("print/showStatus", True),
+    ("print/autoCloseStatus", True),
+    ("print/lastAtypes", []),
 
     # allocation warnings
-    ("check_stud_in_warn_period", True),
-    ("check_asst_in_warn_period", True),
-    ("check_family2stud_at_day", True),
-    ("check_family2asst_at_day", True),
-    ("check_student_amsg", True),
-    ("check_assistant_amsg", True),
-    ("check_absences", True),
-    ("warn_at_node_dlg", False),
-    ("ign_already_assigned", False),
-    ("ign_amsg_at_new_assign", False),
-    ("warn_period", 60),  # period in days
+    ("warning/stdntInPeriod", True),
+    ("warning/assistInPeriod", True),
+    ("warning/familyNameToStdnt", True),
+    ("warning/familyNameToAssist", True),
+    ("warning/stdntAllocMsg", True),
+    ("warning/assistAllocMsg", True),
+    ("warning/absences", True),
+    ("warning/ignAssigned", False),
+    ("warning/ignAllocMsgForNew", False),
+    ("warning/atNodeDlg", False),
+    ("warning/period", 60),  # period in days
 
     # mailing options
-    ("email_address", ""),
-    ("smtp_host", ""),
-    ("smtp_port", 465),
-    ("email_username", ""),
-    ("email_pwd_file", ""),
-    ("email_signalize", False),
-    ("email_attach_ics", True),
-    ("email_period", 8),
-    ("email_notify_subject", {}),
-    ("email_notify_msg", {}),
-    ("email_notify_is_html", True),
-    ("email_font", "Consolas"),
-    ("email_fontsize", "9"),
-    ("mail_cc", False),
+    ("email/userName", ""),
+    ("email/address", ""),
+    ("email/smtpHost", ""),
+    ("email/smtpPort", 465),
+    ("email/pwdFile", ""),
+    ("email/period", 8),
+    ("email/signalize", False),
+    ("email/attachIcs", True),
+    ("email/notifySubj", {}),
+    ("email/notifyMsg", {}),
+    ("email/notifyIsHtml", True),
+    ("email/font", "Consolas"),
+    ("email/fontSize", "9"),
+    ("email/mailToCc", False),
 
     # backup options
-    ("backupdirs", [
+    ("backup/dirs", [
         r".\backup"]),
-    ("maxbackups", 20),
-    ("save_also_on_close", 20),
+    ("backup/maxnum", 20),
+    ("backup/atClosing", 20),
 
     # schedule tree options
-    ("searchopt", {
+    ("tree/searchOpt", {
         "mode": 0,  # see tmogui._search_modes
         "matchcase": False,
         "inverse": False,
         }),
 
     # node list options
-    ("searchopt2", {
+    ("nlist/searchOpt", {
         "mode": 0,  # see nodemanager._filter_modes
         "re": False,
         "matchcase": False,
@@ -267,14 +270,14 @@ default_opt = dict([
         }),
 
     # allocation list options
-    ("consider_allocation_as_assistant", False),
-    ("student_groups_logical_op", 0),  # (values: 0=or, 1=and)
-    ("gender", 0),  # (values: 0=all, 1=males, 2=females)
-    ("cur_sel_sgroups", {}),  # (values: 0=ignore, 1=include, 2=exclude)
-    ("cur_sel_atypes", {}),   # (values: 0=ignore, 1=include, 2=exclude)
+    ("alist/sgroupsSel", {}),  # (values: 0=ignore, 1=include, 2=exclude)
+    ("alist/atypesSel", {}),   # (values: 0=ignore, 1=include, 2=exclude)
+    ("alist/sgroupsLogicOp", 0),  # (values: 0=or, 1=and)
+    ("alist/gender", 0),  # (values: 0=all, 1=males, 2=females)
+    ("alist/mindAllocAsAssist", False),
 
     # student list options
-    ("show_inactiv_user", True),
+    ("slist/showInactvUser", True),
     ])
 
 #=============================================================================#
@@ -355,6 +358,7 @@ sym_box_checked = "☑" # \u2611
 sym_box_x = "☒" # \u2612
 sym_arrow_right = "➔" # \u2794
 sym_until = "→" # \u2192
+sym_not_in = "∌" # \u220C
 joker = sym_ellipsis
 
 # some global used regular expressions
@@ -362,17 +366,9 @@ find_minutes = re.compile("[0-9]+")
 
 #=============================================================================#
 
-# global typ definitions (student groups, allocation types, ..)
-# DONT'T DELETE OR CHANGE POSITIONS OF THIS TYPES; THEY ARE COMPLEX ASSOCIATED
+# global typ definitions (student groups, assignment types, ..)
+# DONT'T DELETE OR CHANGE POSITIONS OF THIS TYPES; THEY ARE COMPLEX INTEGRATED
 # INSIDE THIS PROGRAM
-
-def multi_range(*range_args):
-    """Return a single list of multi range arguments"""
-    l = []
-    for args in range_args:
-        l.extend(list(range(*args)))
-    return l
-
 
 # current available types of allocation warnings; see conflictdlg
 conflict_types = {
@@ -383,7 +379,7 @@ conflict_types = {
     }
 
 # standard groups for organizing students inside groups
-student_std_groups = {
+student_groups = {
     1: _("Elder"),
     2: _("Ministerial servant"),
     3: _("Baptized male"),
@@ -397,7 +393,7 @@ student_std_groups = {
     }
 
 # standard types for allocations
-alloc_std_types = {
+alloc_types = {
     1: _("Song and Prayer"),
     2: _("Chair"),
     3: _("Talk"),
@@ -414,14 +410,14 @@ alloc_std_types = {
     }
 
 # standard modes for allocations
-alloc_std_modes = {
+alloc_modes = {
     1: _("As student"),
     2: _("As assistant"),
     3: _("As additional assistant"),
     }
 
 # standard types for meetings
-meeting_std_types = {
+meeting_types = {
     1: _("Life and Ministry Meeting"),
     }
 
@@ -483,13 +479,23 @@ studies = {
     53: _("Audience encouraged and strengthened"),
     }
 
+# standard study categories
 study_categories = {
-    1: (multi_range([1, 53+1]), _("All")),
-    2: (multi_range([1, 17+1]), _("Reading")),
-    3: (multi_range([1, 6+1], [8, 51+1]), _("Demonstration")),
-    4: (multi_range([1, 6+1], [8, 17+1], [19, 29+1], [31, 53+1]), _("Discourse")),
+    1: _("All (S. 1-53)"),
+    2: _("Reading (S. 1-17)"),
+    3: _("Demonstration (S. 1-51 ∌ 7)"),
+    4: _("Discourse (S. 1-53 ∌ 7,18,30)"),
     }
 
+# standard study ranges (dependent to study categories!)
+study_ranges = {
+    1: set(range(1,53+1)),
+    2: set(range(1,17+1)),
+    3: set(range(1,51+1)).difference((7,)),
+    4: set(range(1,53+1)).difference((7,18,30)),
+    }
+
+# standard study allocation modes
 study_modes = {
     1: _("Not any"),
     2: _("Ascending"),
@@ -510,6 +516,7 @@ class MonitorThread(threading.Thread):
 
 class UpdaterThread(threading.Thread):
     def __init__(self):
+        self.upd_version = None
         self.upd_info = None
         self.upd_err = None
         super().__init__()
@@ -517,7 +524,10 @@ class UpdaterThread(threading.Thread):
     def run(self):
         try:
             f = urllib.request.urlopen(web_version_check_url)
-            self.upd_info = (f.read().strip()).decode("utf-8")
+            version, *info = (f.read().strip()).decode("utf-8").split(":", 1)
+            self.upd_version = version
+            if info:
+                self.upd_info = info[0]
         except Exception as err:
             self.upd_err = err
 
@@ -625,8 +635,23 @@ class PwdFile:
                automatically at setting a new password inside.
         """
         user, pc = get_user(), os.environ.get("COMPUTERNAME", "NoName")
-        self.name = name
         self.salt = hashlib.sha256((user+pc).encode("utf-8")).hexdigest()
+        if isinstance(name, str):
+            self.name = name  # this will be removed in a future release!
+        else:
+            self.name = self.__decrypt_string(name)
+
+    def __encrypt_string(self, string):
+        """Encrypt the given string and return it as bytes"""
+        enc_b = (string + self.salt).encode("utf-8")
+        enc_b = base64.b64encode(enc_b)[::-1].hex()
+        enc_b_hash = hashlib.sha256(enc_b.encode()).hexdigest()
+        return (enc_b_hash[:32] + enc_b + enc_b_hash[32:]).encode()
+
+    def __decrypt_string(self, byt):
+        """Decrypt the given bytes and return it as string"""
+        dec_b = base64.b64decode(b"".fromhex(byt[32:-32].decode())[::-1])
+        return dec_b.decode("utf-8")[:-len(self.salt)]
 
     def get_pwd(self):
         """Returns the password from the file"""
@@ -634,10 +659,7 @@ class PwdFile:
         if self.name and os.path.exists(self.name):
             try:
                 with open(self.name, "rb") as f:
-                    pwd = f.read()
-                    pwd = pwd[32:-32]
-                    pwd = base64.b64decode(b"".fromhex(pwd.decode())[::-1])
-                    pwd = pwd.decode("utf-8")[:-len(self.salt)]
+                    pwd = self.__decrypt_string(f.read())
             except Exception:
                 pwd = ""
         return pwd
@@ -652,23 +674,24 @@ class PwdFile:
             self.name = ""
 
         if pwd:
-            pwd = (pwd + self.salt).encode("utf-8")
-            pwd = base64.b64encode(pwd)[::-1].hex()
-            pwd_hash = hashlib.sha256(pwd.encode()).hexdigest()
-            pwd = (pwd_hash[:32] + pwd + pwd_hash[32:]).encode()
             with tempfile.NamedTemporaryFile("wb", delete=False) as f:
-                f.write(pwd)
+                f.write(self.__encrypt_string(pwd))
                 self.name = f.name
-        return self.name
+        return self.__encrypt_string(self.name)
 
 #=============================================================================#
 # misc global functions
 
-def get_web_url_lang_domain():
-    """Return the tmorganizer web url with current specific language"""
+def get_web_url_lang_domain(page=""):
+    """
+    Return the tmorganizer web url for the current language.
+    page = a specific page on the domain
+    """
     domain = "en"
     if lang in ("de",):
         domain = lang
+    if page:
+        return "{}/{}/{}".format(web_url, domain, page)
     return "{}/{}".format(web_url, domain)
 
 def get_user():
@@ -1085,11 +1108,13 @@ def tol_sorted(items, reverse=False):
     """
     def _sort(x):
         if isinstance(x, (int, float)):
-            return (x,)
+            return [x,]
         elif isinstance(x, (tuple, list)):
-            return _sort(x[0])
+            if x:
+                return _sort(x[0])
+            return [0]
         else:
-            return (sys.maxsize, x)
+            return [sys.maxsize, x]
 
     return sorted(items, key=_sort, reverse=reverse)
 

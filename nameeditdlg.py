@@ -214,7 +214,7 @@ class NameEditDialog(wx.Dialog):
             bmp = s.get_gui_img(tmoimg.bmp)
             if name == curname:
                 sel = i
-            self.cb1.Append(name, bmp, name)
+            self.cb1.Append(name, bmp)
 
         self.cb1.Select(sel)
         self.cb1.Thaw()

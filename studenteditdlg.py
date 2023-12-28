@@ -211,7 +211,7 @@ class StudentEditDialog(wx.Dialog):
                         # update nodes
                         tmoglob.p.meetings.change_name(
                             oldname, self.student.name)
-                        # update allocation types in meeting models
+                        # update assignment types in meeting models
                         tmoglob.p.mmodels.change_name(
                             oldname, self.student.name)
 
@@ -482,7 +482,7 @@ class StudentGroups(wx.Panel):
             self.box1.Add(wx.StaticLine(self.spanel, size=(150, -1)), 0,
                 wx.LEFT|wx.TOP|wx.BOTTOM, 5)
         if isinstance(group, int):
-            group = tmoglob.student_std_groups[group]
+            group = tmoglob.student_groups[group]
         style = wx.CHK_3STATE
         if state == wx.CHK_UNDETERMINED:
             style = style|wx.CHK_ALLOW_3RD_STATE_FOR_USER
@@ -502,7 +502,7 @@ class StudentGroups(wx.Panel):
 
     def GetGroups(self):
         groups = {}
-        std_groups = tmoglob.student_std_groups
+        std_groups = tmoglob.student_groups
         for group, cb in enumerate(self.ctrls):
             group += 1
             state = int(cb.Get3StateValue())

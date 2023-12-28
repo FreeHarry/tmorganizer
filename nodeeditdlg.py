@@ -4,7 +4,7 @@
 Name:        nodeeditdlg.py
 Author:      Hanöfner Harald
 Created:     05.01.2010
-Modified:    08.12.2016
+Modified:    16.05.2017
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License
 Version:     1.0.0
@@ -75,8 +75,8 @@ class NodeEditDialog(wx.Dialog):
              ("mtyp", tmoglob.joker),
              ("title", tmoglob.joker),
              ("typ", tmoglob.joker),
-             ("name", tmoglob.joker),
-             ("assistants", set([tmoglob.joker])),
+             ("name", (tmoglob.joker, "")),
+             ("assistants", set([(tmoglob.joker, "")])),
              ("scheme", tmoglob.joker),
              ("study", tmoglob.joker),
              ("sdone", wx.CHK_UNDETERMINED),
@@ -429,12 +429,14 @@ class NodeEditDialog(wx.Dialog):
         dlg.Destroy()
 
     def EditStudy(self, event):
-        # get job type
-        jtyp = self.atypes[self.cb2.GetSelection()]
+        # update the node.typ from temporary modification node (that is
+        # important for connecting to the right study category at
+        # StudyEditDialog)
+        self.node.typ = self.atypes[self.cb2.GetSelection()]
 
         # get category to current job type
-        relations = tmoglob.p.properties["categories"].relations
-        category = relations.get(jtyp, 1)
+        studycat_rel = tmoglob.p.properties["categories"].studycat_rel
+        studycat = studycat_rel.get(self.node.typ, int(bool(self.node.study)))
 
         # get student to current node name
         student = tmodata.get_student2node(self.node.name)
@@ -444,25 +446,18 @@ class NodeEditDialog(wx.Dialog):
         if self.node.study == tmoglob.joker:
             studies.append(tmoglob.joker)
 
-        # get node; try to find a specific (real) one, for excluding it
-        # later at next study searching
-        orgnode = self.node
-        if self.is_jnode and len(self.nodes) == 1:
-            orgnode = self.nodes[0]
-
         # show study edit dialog
-        dlg = studyeditdlg.StudyEditDialog(self, student, orgnode, category,
+        dlg = studyeditdlg.StudyEditDialog(self, student, self.node, studycat,
             studies)
         dlg.SelectStudy(self.node.study)
         if dlg.ShowModal() == wx.ID_OK:
-
             newstudy = dlg.GetSelectedStudy()
             self.node.study = newstudy
             self.tc7.SetValue(self.node.get_study_str(True))
 
-            newcategory = dlg.GetSelectedCategory()
-            if jtyp not in (0, tmoglob.joker):
-                relations[jtyp] = newcategory  # save only vaild ones back
+            studycat_change_state = dlg.GetStudyCatChangeState()
+            if studycat_change_state == 1:
+                studycat_rel[self.node.typ] = dlg.GetSelectedStudyCat()
 
         dlg.Destroy()
 
@@ -473,7 +468,7 @@ class NodeEditDialog(wx.Dialog):
         cbox.Clear()
         if bmp:
             for item in items:
-                cbox.Append(item, bmp, item)
+                cbox.Append(item, bmp)
         else:
             cbox.SetItems(items)
         if isinstance(sel, int):
@@ -484,7 +479,7 @@ class NodeEditDialog(wx.Dialog):
 
     def BuildMTypeList(self):
         curtyp = self.node.get_mtyp()
-        defaults = tmoglob.meeting_std_types
+        defaults = tmoglob.meeting_types
         self.mtypes = [0] + [k for k in sorted(defaults)]
         self.mtypes.extend(sorted(tmoglob.p.mmodels.models))
         if curtyp == tmoglob.joker:
@@ -503,7 +498,7 @@ class NodeEditDialog(wx.Dialog):
     def BuildATypeList(self):
         # build atype buffer
         curtyp = self.node.typ
-        defaults = tmoglob.alloc_std_types
+        defaults = tmoglob.alloc_types
         projecttypes = tmoglob.p.properties["categories"].atypes
         self.atypes = [0] + tmoglob.tol_sorted(k for k, v in
             projecttypes.items() if v)
@@ -550,7 +545,7 @@ class NodeEditDialog(wx.Dialog):
                 self.node.edone = int(self.checkb2.Get3StateValue())
 
         # get relations
-        relations = tmoglob.p.properties["categories"].relations
+        atype_rel = tmoglob.p.properties["categories"].atype_rel
 
         # build compare buffers
         is_multi_edit = len(self.nodes) > 1
@@ -581,7 +576,7 @@ class NodeEditDialog(wx.Dialog):
                     return ID_CANCEL
 
             # check and show warnings in an dialog if there are one
-            if tmoglob.opt["warn_at_node_dlg"] and len(self.nodes) == 1:
+            if tmoglob.opt["warning/atNodeDlg"] and len(self.nodes) == 1:
                 if not conflictdlg.DoFindConflicts(self.parent, self.node):
                     return ID_CANCEL
 
@@ -600,7 +595,7 @@ class NodeEditDialog(wx.Dialog):
                                 newvalue = newdts[i]  # update specific
                             elif attr == "typ" and newvalue != tmoglob.joker:
                                 rid = node.get_relation_id()
-                                relations[rid] = newvalue  # update relations
+                                atype_rel[rid] = newvalue  # update relations
                             elif attr in ["sdone", "edone"]:
                                 if not getattr(node, "study"):
                                     newvalue = False  # clear if no study

@@ -213,12 +213,13 @@ class SchedulePanel(wx.Panel):
 
     def UpdateTree(self, year):
         self.scheduletree.UpdateTree(tmoglob.p.meetings.get2year(year,
-            tmoglob.opt["scope_extension"]))
+            tmoglob.opt["display/scopeExtn"]))
         self.UpdateStatusbarInfo2Item()
 
     def UpdateStatusbarInfo2Item(self):
         sel = self.scheduletree.GetSelections()
-        path = ninfo = ""
+        path = ""
+        ridstr = atype_str = studycat = _("None")
         if len(sel) == 1:
             level = self.scheduletree.ItemToLevel(sel[0])
             node = level.data
@@ -231,27 +232,26 @@ class SchedulePanel(wx.Panel):
             path = " / ".join(parts[::-1])
 
             # find relation id
-            relations = tmoglob.p.properties["categories"].relations
+            categories = tmoglob.p.properties["categories"]
             rid = node.get_relation_id()
             ridstr = node.get_relation_id_str()
 
-            # find current allocation typ and string to nodes relation id
-            atyp = relations.get(rid)
-            atyp_str = tmoglob.alloc_std_types.get(atyp, atyp or _("None"))
+            # find current assignment typ and string to nodes relation id
+            atype = categories.atype_rel.get(rid)
+            atype_str = tmoglob.alloc_types.get(atype, atype or atype_str)
 
             # find current study mode dependend to nodes relation id
-            scategory = _("None")
-            if atyp:
-                scategory = tmoglob.study_categories.get(
-                    relations.get(atyp, 1))[1]
-
-            ninfo = "{} [{}:{}]".format(ridstr, atyp_str, scategory)
-
+            if atype:
+                studycat = tmoglob.study_categories.get(
+                    categories.studycat_rel.get(atype), studycat)
         else:
             path = ("%i " % len(sel)) +  _("objects")
 
-        self.parent.sb.PushStatusText(path, 0)
-        self.parent.sb.GetChild(1).SetLabel(ninfo)
+        self.parent.sb.SetStatusText(path, 0)
+        self.parent.sb.SetStatusText(_("Id: {}").format(ridstr), 1)
+        self.parent.sb.SetStatusText(_("Type: {}").format(atype_str), 2)
+        self.parent.sb.SetStatusText(_("S-Cat: {}").format(studycat), 3)
+        self.parent.sb.FitFields(1, 2, 3, maxsize=250)
 
     def ResetCopyBuffer(self):
         self.copybuf = None
@@ -260,7 +260,9 @@ class SchedulePanel(wx.Panel):
 
     def GetPasteReference(self, node, pmode, show_err_msg=False):
         reference = (None, None)
-        if pmode == 0:  # before
+        if isinstance(node.parent, tmodata.JNode):
+            pass  # forbid paste into a jnode!
+        elif pmode == 0:  # before
             if node.parent:
                 reference = node.parent, node.pos
         elif pmode == 1:  # in
@@ -439,14 +441,14 @@ class SchedulePanel(wx.Panel):
         if parentnode is None:
             return
 
-        # add new nodes and try to set existing allocation typ from relations
+        # add new nodes and try to set existing assignment typ from relations
         newnodes = []
-        relations = tmoglob.p.properties["categories"].relations
+        atype_rel = tmoglob.p.properties["categories"].atype_rel
         for i in range(amount):
             newnode = inodetype(title=nodetitle)
             parentnode.add_child(newnode, ppos+i)
             rid = newnode.get_relation_id()
-            newnode.typ = relations.get(rid, 0)
+            newnode.typ = atype_rel.get(rid, 0)
             newnodes.append(newnode)
 
         # update
@@ -460,7 +462,7 @@ class SchedulePanel(wx.Panel):
         if not nodes:
             return
 
-        relations = tmoglob.p.properties["categories"].relations
+        atype_rel = tmoglob.p.properties["categories"].atype_rel
 
         # do duplicating
         duplicates = []
@@ -473,7 +475,7 @@ class SchedulePanel(wx.Panel):
 
                     # update relations
                     rid = dnode.get_relation_id()
-                    relations[rid] = node.typ
+                    atype_rel[rid] = node.typ
 
                     continue
             illegal.append(node)
@@ -621,12 +623,12 @@ class SchedulePanel(wx.Panel):
                 pastenode.parent.delete_child(pastenode)
             parentnode.add_child(pastenode, ppos+i)
 
-        # correct allocation typ in relations from node.typ
-        relations = tmoglob.p.properties["categories"].relations
+        # correct assignment typ in relations from node.typ
+        atype_rel = tmoglob.p.properties["categories"].atype_rel
         for pastenode in pastenodes:
             if pastenode.typ:
                 rid = pastenode.get_relation_id()
-                relations[rid] = pastenode.typ
+                atype_rel[rid] = pastenode.typ
 
         # clear copy buffer after cutting
         if not do_copy:

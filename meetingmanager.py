@@ -294,7 +294,7 @@ class AddMeetingsDialog(wx.Dialog):
         self.cbox1 = BitmapComboBox(self, -1, "", style=wx.CB_READONLY)
         bmp = tmoimg.bmp(r"mnode")
         for name, node in self.mmodels:
-            self.cbox1.Append(name, bmp, name)
+            self.cbox1.Append(name, bmp)
         self.cbox1.SetSelection(0)
 
         #

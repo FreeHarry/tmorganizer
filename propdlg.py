@@ -17,6 +17,8 @@ Shows a dialog for listing and editing tmodata project properties.
 """
 
 import wx
+import wx.lib.scrolledpanel as scrollPanel
+from wx.adv import BitmapComboBox
 import copy
 
 import hhCurry
@@ -30,7 +32,7 @@ _lastpage = [0]
 
 class PropertiesDialog(wx.Dialog):
     def __init__(self, parent, properties, page=None,
-         title=_("Edit properties"),
+         title=_("Edit project properties"),
         style=wx.DEFAULT_DIALOG_STYLE):
         super().__init__(parent, -1, title,
             (-1, -1), (700, 550), style=style)
@@ -90,7 +92,7 @@ class PropertiesDialog(wx.Dialog):
 
     def OnClose(self, event):
         if self.is_modify:
-            event.SetId(wx.ID_OK)  # do enforce modify!
+            event.SetId(wx.ID_OK)  # enforce modify!
 
         _lastpage[0] = self.nb.GetSelection()
         if self.parent:
@@ -147,9 +149,9 @@ class Categories(wx.Panel):
         self.properties = properties
 
         self.activ_lb = None
-        self.sgroups = self.properties["categories"].sgroups
-        self.atypes = self.properties["categories"].atypes
+        self.studycat2atypes = None
 
+        # widgets
         stbox1 = wx.StaticBox(self)
 
         bmp = tmoimg.bmp(r"group")
@@ -161,18 +163,18 @@ class Categories(wx.Panel):
             style=wx.LB_EXTENDED)
         self.lb1.Bind(wx.EVT_SET_FOCUS, self.OnSetFocus)
         self.lb1.Bind(wx.EVT_LEFT_DCLICK, hhCurry.fix(self.RenameItem))
-        self.SetItems(self.lb1, self.sgroups)
+        self.SetItems(self.lb1, self.properties["categories"].sgroups)
 
         bmp = tmoimg.bmp(r"atype")
         self.sb2 = wx.StaticBitmap(self, -1, bmp)
-        self.st2 = wx.StaticText(self, -1, _("Allocation types"))
+        self.st2 = wx.StaticText(self, -1, _("Assignment types"))
         self.st2.Bind(wx.EVT_LEFT_DOWN, self.OnSetFocus)
 
-        self.lb2 = wx.CheckListBox(self, -1, size=(200, 200),
+        self.lb2 = wx.CheckListBox(self, -1, size=(200, -1),
             style=wx.LB_EXTENDED)
         self.lb2.Bind(wx.EVT_SET_FOCUS, self.OnSetFocus)
         self.lb2.Bind(wx.EVT_LEFT_DCLICK, hhCurry.fix(self.RenameItem))
-        self.SetItems(self.lb2, self.atypes)
+        self.SetItems(self.lb2, self.properties["categories"].atypes)
 
         stbox2 = wx.StaticBox(self)
         self.st3 = wx.StaticText(self, -1, "{} = {}".format(
@@ -195,6 +197,12 @@ class Categories(wx.Panel):
         self.butdel.SetToolTip(_("Delete items from active list"))
         self.butdel.SetBitmap(bmp)
         self.Bind(wx.EVT_BUTTON, hhCurry.fix(self.DeleteItems), self.butdel)
+
+        bmp = tmoimg.bmp(r"atype-study-category")
+        self.butstudy = wx.Button(self, -1, style=wx.BU_EXACTFIT)
+        self.butstudy.SetToolTip(_("Study allocation settings"))
+        self.butstudy.SetBitmap(bmp)
+        self.Bind(wx.EVT_BUTTON, self.EditStudyAllocSettings, self.butstudy)
 
         self.Bind(wx.EVT_CHAR_HOOK, self.OnKey)
 
@@ -226,7 +234,9 @@ class Categories(wx.Panel):
         self.Box200.Add(wx.Size(-1, -1), 1, wx.EXPAND|wx.RIGHT, 0)
         self.Box200.Add(self.butadd, 0, wx.EXPAND|wx.RIGHT, 2)
         self.Box200.Add(self.butren, 0, wx.EXPAND|wx.RIGHT, 2)
-        self.Box200.Add(self.butdel, 0, wx.EXPAND|wx.RIGHT, 0)
+        self.Box200.Add(self.butdel, 0, wx.EXPAND|wx.RIGHT, 5)
+        self.Box200.Add(wx.StaticLine(self, style=wx.LI_VERTICAL), 0, wx.EXPAND)
+        self.Box200.Add(self.butstudy, 0, wx.EXPAND|wx.LEFT, 5)
 
         self.BoxAll = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
         self.BoxAll.Add(self.Box100, 1, wx.EXPAND|wx.TOP|wx.LEFT|wx.RIGHT, 2)
@@ -264,6 +274,19 @@ class Categories(wx.Panel):
             self.RenameItem()
         event.Skip()
 
+    def EditStudyAllocSettings(self, event):
+        curatypes = self.GetItems(self.lb2)
+        categories = self.properties["categories"]
+        studycat2atypes = categories.get_studycat2atypes(curatypes)
+        if self.studycat2atypes:
+            for atype, studycat in self.studycat2atypes.items():
+                if atype in studycat2atypes:
+                    # avoid previous changes to be lost
+                    studycat2atypes[atype] = studycat
+        dlg = StudyAllocSettingDialog(self, studycat2atypes=studycat2atypes)
+        if dlg.ShowModal() == wx.ID_OK:
+            self.studycat2atypes = dlg.GetStudyCat2Atypes()
+
     def AddItem(self):
         lb = self.activ_lb
         is_group = (lb == self.lb1)
@@ -279,8 +302,6 @@ class Categories(wx.Panel):
                 lb.Check(index)  # check by default
                 lb.SetSelection(wx.NOT_FOUND)  # deselect all other
                 lb.SetSelection(index)  # select new item
-
-                self.parent.is_modify = True  # do enforce modify!
         dlg.Destroy()
 
     def RenameItem(self):
@@ -302,10 +323,10 @@ class Categories(wx.Panel):
         oldname = lb.GetString(sel[0])
         dlg = renamedlg.NameDialog(self, title, oldname, msg)
         if dlg.ShowModal() == wx.ID_OK:
-            name = dlg.GetValue()
+            newname = dlg.GetValue()
             # do rename
-            if name != oldname and name not in lb.GetItems():
-                lb.SetString(sel[0], name)
+            if newname != oldname and newname not in lb.GetItems():
+                lb.SetString(sel[0], newname)
 
                 # synchronize buffers
                 if is_group:
@@ -313,30 +334,31 @@ class Categories(wx.Panel):
                     for student in tmoglob.p.students:
                         if oldname in student.groups:
                             student.groups.remove(oldname)
-                            student.groups.add(name)
+                            student.groups.add(newname)
                 else:
-                    # update allocation types in real assignments
+                    # update assignment types in real assignments
                     for node in tmoglob.p.meetings.sorted(True):
                         if node.typ == oldname:
-                            node.typ = name
+                            node.typ = newname
 
-                    # update allocation types in meeting models, too
+                    # update assignment types in meeting models, too
                     for node in tmoglob.p.mmodels.iter_all():
                         if node.typ == oldname:
-                            node.typ = name
+                            node.typ = newname
 
-                    # update relation buffer in categories
-                    relations = tmoglob.p.properties["categories"].relations
-                    items = relations.items()
-                    relations.clear()
-                    for k, v in items:
-                        if k == oldname:
-                            k = name
+                    # update assignment type relation buffer in categories
+                    atype_rel = tmoglob.p.properties["categories"].atype_rel
+                    for k, v in list(atype_rel.items()):
                         if v == oldname:
-                            v = name
-                        relations[k] = v
+                            atype_rel[k] = newname
 
-                self.parent.is_modify = True  # do enforce modify!
+                    # update study category relation buffer in categories
+                    studycat_rel = tmoglob.p.properties["categories"].studycat_rel
+                    for k, v in list(studycat_rel.items()):
+                        if k == oldname:
+                            studycat_rel[newname] = studycat_rel.pop(oldname)
+
+                self.parent.GetParent().is_modify = True  # enforce modify!
         dlg.Destroy()
 
     def DeleteItems(self):
@@ -377,26 +399,29 @@ class Categories(wx.Panel):
             for student in tmoglob.p.students:
                 student.groups.difference_update(itemnames)
         else:
-            # update allocation types in real assignments
+            # update assignment types in real assignments
             for node in tmoglob.p.meetings.sorted(True):
                 if node.typ in itemnames:
                     node.typ = 0
 
-            # update allocation types in meeting models, too
+            # update assignment types in meeting models, too
             for node in tmoglob.p.mmodels.iter_all():
                 if node.typ in itemnames:
                     node.typ = 0
 
-            # update relation buffer in categories
-            relations = tmoglob.p.properties["categories"].relations
-            items = relations.items()
-            relations.clear()
-            for k, v in items:
-                if k in itemnames or v in itemnames:
-                    continue
-                relations[k] = v
+            # update assignment type relation buffer in categories
+            atype_rel = tmoglob.p.properties["categories"].atype_rel
+            for k, v in list(atype_rel.items()):
+                if v in itemnames:
+                    atype_rel.pop(k)
 
-        self.parent.is_modify = True  # do force enforce!
+            # update study category relation buffer in categories
+            studycat_rel = tmoglob.p.properties["categories"].studycat_rel
+            for k, v in list(studycat_rel.items()):
+                if k in itemnames:
+                    studycat_rel.pop(k)
+
+        self.parent.GetParent().is_modify = True  # enforce modify!
 
         # select previous item
         previtem = sel[0]-1
@@ -424,13 +449,16 @@ class Categories(wx.Panel):
 
     def GetDefaults(self, lb):
         if lb == self.lb1:
-            return tmoglob.student_std_groups
+            return tmoglob.student_groups
         else:
-            return tmoglob.alloc_std_types
+            return tmoglob.alloc_types
 
     def ResetCategories(self):
         self.properties["categories"].sgroups = self.GetItems(self.lb1)
         self.properties["categories"].atypes = self.GetItems(self.lb2)
+        if self.studycat2atypes:
+            self.properties["categories"].set_studycat2atypes(
+                self.studycat2atypes)
 
 
 class Notes(wx.Panel):
@@ -449,7 +477,7 @@ class Notes(wx.Panel):
 
         self.cb1 = wx.CheckBox(self, -1,
             _("Show existing notes always when the project opens"))
-        self.cb1.SetValue(tmoglob.opt["show_notes_at_open_project"])
+        self.cb1.SetValue(tmoglob.opt["general/showNotesAtOpen"])
 
         # sizer
         self.Box50 = wx.GridBagSizer(2, 2)
@@ -467,8 +495,123 @@ class Notes(wx.Panel):
 
     def ResetNotes(self):
         self.properties["notes"] = self.tc1.GetValue()
-        tmoglob.opt["show_notes_at_open_project"] = self.cb1.GetValue()
+        tmoglob.opt["general/showNotesAtOpen"] = self.cb1.GetValue()
 
+
+class StudyAllocSettingDialog(wx.Dialog):
+    def __init__(self, parent, title=_("Study allocation settings"),
+         studycat2atypes={}, size=(420, 350)):
+        super().__init__(parent, -1, title, pos=(-1, -1), size=size,
+            style=wx.DEFAULT_DIALOG_STYLE)
+        self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
+
+        self.parent = parent
+        self.studycat2atypes = studycat2atypes
+
+        # create widgets
+        self.st1 = wx.StaticText(self, -1, _("Assignment type"),
+            style=wx.ALIGN_LEFT|wx.ST_NO_AUTORESIZE)
+        self.st2 = wx.StaticText(self, -1, _("Study category"))
+
+        self.spanel = scrollPanel.ScrolledPanel(self, -1,
+            style=wx.BORDER_STATIC)
+        self.st3 = wx.StaticText(self, -1, _("In the table above you can set,"
+            " how studies will be allocated in correlation to the assignment"
+            " type."))
+
+        # box for controls
+        self.gbs1 = wx.GridBagSizer(2, 2)
+        self.ctrls = {}
+
+        # add fields to scrolled panel
+        self.spanel.SetSizer(self.gbs1)
+        self.spanel.SetAutoLayout(True)
+        self.spanel.SetupScrolling()
+
+        # ok and cancel buttons
+        self.buttonOk = wx.Button(self, wx.ID_OK)
+        self.buttonClose = wx.Button(self, wx.ID_CANCEL)
+
+        # another events
+        self.Bind(wx.EVT_CLOSE, self.OnClose)
+        self.Bind(wx.EVT_BUTTON, self.OnOk, self.buttonOk)
+        self.Bind(wx.EVT_BUTTON, self.OnClose, self.buttonClose)
+
+        # sizer
+        boxsizer1 = wx.BoxSizer(wx.HORIZONTAL)
+        boxsizer1.Add(wx.StaticLine(self, style=wx.LI_VERTICAL), 0, wx.EXPAND)
+        boxsizer1.Add(self.st1, 0, wx.EXPAND|wx.LEFT, 2)
+        boxsizer1.Add(wx.StaticLine(self, style=wx.LI_VERTICAL), 0, wx.EXPAND)
+        boxsizer1.Add(self.st2, 1, wx.EXPAND|wx.LEFT, 2)
+        boxsizer1.Add(wx.StaticLine(self, style=wx.LI_VERTICAL), 0, wx.EXPAND)
+
+        boxsizer2 = wx.BoxSizer(wx.VERTICAL)
+        boxsizer2.Add(wx.StaticLine(self), 0, wx.EXPAND|wx.ALL, 2)
+        boxsizer2.Add(boxsizer1, 0, wx.EXPAND|wx.ALL, 2)
+        boxsizer2.Add(self.spanel, 1, wx.EXPAND|wx.ALL, 2)
+        boxsizer2.Add(self.st3, 0, wx.EXPAND|wx.ALL, 5)
+        boxsizer2.Add(wx.StaticLine(self), 0, wx.EXPAND|wx.ALL, 2)
+
+        btnsizer = wx.BoxSizer(wx.HORIZONTAL)
+        btnsizer.Add(self.buttonOk, 1, wx.ALIGN_RIGHT|wx.ALL, 5)
+        btnsizer.Add(self.buttonClose, 1, wx.ALIGN_RIGHT|wx.ALL, 5)
+
+        sizer = wx.BoxSizer(wx.VERTICAL)
+        sizer.Add(boxsizer2, 1, wx.EXPAND, 0)
+        sizer.Add(btnsizer, 0, wx.ALIGN_RIGHT|wx.ALL, 2)
+
+        self.SetSizer(sizer)
+        self.FillPanel(self.studycat2atypes)
+        self.CenterOnParent()
+
+    #=========================================================================#
+
+    def FillPanel(self, studycat2atypes):
+        # build table
+        for lno, atype in enumerate(tmoglob.tol_sorted(studycat2atypes)):
+            studycat = studycat2atypes[atype]
+            atype_str = "{}:".format(tmoglob.alloc_types.get(atype, atype))
+
+            st1 = wx.StaticText(self.spanel, -1, atype_str)
+            cb1 = BitmapComboBox(self.spanel, -1, "", style=wx.CB_READONLY)
+            self.ctrls[atype] = cb1
+
+            bmp = tmoimg.bmp(r"study-category")
+            cb1.Freeze()
+            cb1.Append(_("None"), bmp)
+            for i, label in sorted(tmoglob.study_categories.items()):
+                cb1.Append(label, bmp)
+            cb1.Select(studycat)
+            cb1.Thaw()
+
+            self.gbs1.Add(st1, (lno, 0),
+                flag=wx.ALIGN_CENTER_VERTICAL|wx.LEFT|wx.RIGHT, border=2)
+            self.gbs1.Add(cb1, (lno, 1),
+                flag=wx.EXPAND|wx.RIGHT, border=2)
+
+        self.gbs1.AddGrowableCol(1, 1)
+        self.spanel.SetFocus()
+
+        # recalc some widget sizes
+        self.Layout()
+        col_widths = self.gbs1.GetColWidths()
+        self.st1.SetMinSize((col_widths[0], -1))
+        self.st3.Wrap(sum(col_widths))
+
+    def GetStudyCat2Atypes(self):
+        studycat2atypes = {}
+        for atype, cb in self.ctrls.items():
+            studycat2atypes[atype] = cb.GetSelection()
+        return studycat2atypes
+
+    def OnOk(self, event):
+        self.OnClose(event, wx.ID_OK)
+
+    def OnClose(self, event, returnid=None):
+        if self.parent:
+            self.EndModal(returnid or event.GetId())
+        else:
+            self.Destroy()
 
 if __name__ == "__main__":
     pass

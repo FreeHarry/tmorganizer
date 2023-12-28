@@ -168,8 +168,8 @@ class PrintBase:
         self.data = data  # a list of data objects
 
         # set this as pre default; can be changed in temp choice dlg
-        self.save_pdf2path = tmoglob.opt["save_pdf2path"]
-        self.ign_fgbgcolors = tmoglob.opt["ign_bg_fg_colors"]
+        self.save_pdf2path = tmoglob.opt["print/pdfToPath"]
+        self.ign_fgbgcolors = tmoglob.opt["print/ignColors"]
 
     #=========================================================================#
 
@@ -206,7 +206,7 @@ class PrintBase:
                 f.write(xsldata)
             _tempfiles2remove.append(templatepath)
 
-        converter = tmoglob.get_abs_dir(tmoglob.opt["converter_cmd"])
+        converter = tmoglob.get_abs_dir(tmoglob.opt["print/convCmd"])
         xmlpath = None
         if self.save_pdf2path:
             fdlg = wx.FileDialog(self.parent, _("Save PDF-file"),
@@ -241,14 +241,14 @@ class PrintBase:
         args = [converter, xmlpath, templatepath, pdfpath, tmoglob.lang_pt]
 
         # pipe output in text control
-        if tmoglob.opt["show_print_status"]:
+        if tmoglob.opt["print/showStatus"]:
             p = subprocess.Popen(args, stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT, shell=True, universal_newlines=True,
                 creationflags=subprocess.CREATE_NEW_CONSOLE)
 
             dlg = ConsoleDlg(self.parent, _("Printing status..."))
             dlg.console.AcceptMouseInput(False)
-            if tmoglob.opt["auto_close_print_status"]:
+            if tmoglob.opt["print/autoCloseStatus"]:
                 dlg.FitWindow2Text(max(map(len, args)) + 13)
             dlg.Show()
             dlg.Update()
@@ -282,7 +282,7 @@ class PrintBase:
                 wx.GetApp().Yield(onlyIfNeeded=False)
 
             dlg.console.AcceptMouseInput(True)
-            if tmoglob.opt["auto_close_print_status"]:
+            if tmoglob.opt["print/autoCloseStatus"]:
                 def _close():
                     try:
                         if not dlg:
@@ -354,7 +354,7 @@ class PrintTemplate(PrintBase):
             objtyp = node.get_objtype_str()
             attr = node.get_unique_attr()
 
-            # check if selected and in allocation types
+            # check if selected and in assignment types
             selected = str(int(node in selnodes and
                 (not atypes or node.typ in atypes)))
 
@@ -388,7 +388,7 @@ class PrintTemplate(PrintBase):
     #=========================================================================#
 
     def print_it(self, template="", whole_weeks=False, xml_output=False):
-        usertempdir = tmoglob.opt["print_usertemp_dir"]
+        usertempdir = tmoglob.opt["print/userTempDir"]
         atypes = set()
 
         # check existing of printing template
@@ -630,11 +630,11 @@ class ChoiceTemplateDialog(wx.Dialog):
         # cb (options)
         self.checkb1 = wx.CheckBox(self, -1,
             _("Ignore foreground and background colors"))
-        self.checkb1.SetValue(tmoglob.opt["ign_bg_fg_colors"])
+        self.checkb1.SetValue(tmoglob.opt["print/ignColors"])
 
         self.checkb2 = wx.CheckBox(self, -1,
             _("Save pdf output to specific path"))
-        self.checkb2.SetValue(tmoglob.opt["save_pdf2path"])
+        self.checkb2.SetValue(tmoglob.opt["print/pdfToPath"])
 
         bmp = tmoimg.bmp(r"options-close")
         self.butOpt = wx.Button(self, -1, style=wx.BU_EXACTFIT)
@@ -709,10 +709,10 @@ class ChoiceTemplateDialog(wx.Dialog):
     def OnSelectATypes(self, event):
         button = event.GetEventObject()
 
-        # find current active allocation types
+        # find current active assignment types
         categories = tmoglob.p.properties["categories"]
         active_atypes = tmoglob.tol_sorted(categories.get_active_atypes())
-        active_atypes_str = [tmoglob.alloc_std_types.get(t, t)
+        active_atypes_str = [tmoglob.alloc_types.get(t, t)
             for t in active_atypes]
 
         # find current cbox selection
@@ -725,7 +725,7 @@ class ChoiceTemplateDialog(wx.Dialog):
                 return
             atypes = [active_atypes[i] for i in sel]
             if atypes:
-                tmoglob.update_history(tmoglob.opt["last_atypes"], atypes, 10)
+                tmoglob.update_history(tmoglob.opt["print/lastAtypes"], atypes, 10)
             self.BuildATypeList(int(bool(atypes)))
 
         # show the popup right below or above the button
@@ -736,28 +736,28 @@ class ChoiceTemplateDialog(wx.Dialog):
         win.Popup()
 
     def BuildATypeList(self, sel=0):
-        # clean print allocation types
+        # clean print assignment types
         categories = tmoglob.p.properties["categories"]
         active_atypes = categories.get_active_atypes()
         clean_atypes = []
-        for atypes in tmoglob.opt["last_atypes"]:
+        for atypes in tmoglob.opt["print/lastAtypes"]:
             if atypes:
                 atypes_set = set(atypes)
                 if atypes_set == atypes_set.intersection(active_atypes):
                     clean_atypes.append(atypes)
-        tmoglob.opt["last_atypes"] = clean_atypes
+        tmoglob.opt["print/lastAtypes"] = clean_atypes
 
         # build combo list items
         items = [""]  # <= always at start!
         for atypes in clean_atypes:
-            items.append(", ".join(tmoglob.alloc_std_types.get(t, t)
+            items.append(", ".join(tmoglob.alloc_types.get(t, t)
                 for t in atypes))
 
         # update combobox items
         self.cb1.Freeze()
         self.cb1.Clear()
         for item in items:
-            self.cb1.Append(item, tmoimg.bmp(r"atype"), item)
+            self.cb1.Append(item, tmoimg.bmp(r"atype"))
         self.cb1.Select(sel)
         self.cb1.Thaw()
         self.printlist.SetFocus()
@@ -770,7 +770,7 @@ class ChoiceTemplateDialog(wx.Dialog):
 
     def GetATypes(self):
         sel = self.cb1.GetSelection()
-        return sel and tmoglob.opt["last_atypes"][sel-1] or []
+        return sel and tmoglob.opt["print/lastAtypes"][sel-1] or []
 
     def IsIgnoreFgBgColors(self):
         return bool(self.checkb1.GetValue())

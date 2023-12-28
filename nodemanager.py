@@ -126,7 +126,7 @@ class ManageNodeDialog(wx.Dialog):
         self.OnSetColumns(None, self.column_but)
 
         # set start view
-        self.SetFilterFuncId(None, tmoglob.opt["searchopt2"]["mode"])
+        self.SetFilterFuncId(None, tmoglob.opt["nlist/searchOpt"]["mode"])
         self.searchc1.SetFocus()
 
     #=========================================================================#
@@ -270,7 +270,7 @@ class ManageNodeDialog(wx.Dialog):
 
     def CreateFilterMenu(self, popupmenu):
         call = hhCurry.right
-        curmode = tmoglob.opt["searchopt2"]["mode"]
+        curmode = tmoglob.opt["nlist/searchOpt"]["mode"]
 
         for mode in range(len(_filter_modes)):
             item = wx.MenuItem(popupmenu, -1, _filter_modes[mode],
@@ -284,55 +284,55 @@ class ManageNodeDialog(wx.Dialog):
             kind=wx.ITEM_CHECK)
         popupmenu.Append(item)
         self.Bind(wx.EVT_MENU, self.ToogleShowEmptyNodes, item)
-        item.Check(tmoglob.opt["searchopt2"]["showempty"])
+        item.Check(tmoglob.opt["nlist/searchOpt"]["showempty"])
 
         popupmenu.AppendSeparator()
         item = wx.MenuItem(popupmenu, -1, _("Match case"),
             kind=wx.ITEM_CHECK)
         popupmenu.Append(item)
         self.Bind(wx.EVT_MENU, self.ToogleMatchCase, item)
-        item.Check(tmoglob.opt["searchopt2"]["matchcase"])
+        item.Check(tmoglob.opt["nlist/searchOpt"]["matchcase"])
 
         item = wx.MenuItem(popupmenu, -1, _("Use regular expressions"),
             kind=wx.ITEM_CHECK)
         popupmenu.Append(item)
         self.Bind(wx.EVT_MENU, self.ToogleMatchRE, item)
-        item.Check(tmoglob.opt["searchopt2"]["re"])
+        item.Check(tmoglob.opt["nlist/searchOpt"]["re"])
 
         item = wx.MenuItem(popupmenu, -1, _("Inverse"),
             kind=wx.ITEM_CHECK)
         popupmenu.Append(item)
         self.Bind(wx.EVT_MENU, self.ToogleInverseMode, item)
-        item.Check(tmoglob.opt["searchopt2"]["inverse"])
+        item.Check(tmoglob.opt["nlist/searchOpt"]["inverse"])
 
         return popupmenu
 
     #=========================================================================#
 
     def ToogleShowEmptyNodes(self, event):
-        tmoglob.opt["searchopt2"]["showempty"] = event.IsChecked()
+        tmoglob.opt["nlist/searchOpt"]["showempty"] = event.IsChecked()
         self.UpdateTitle()
         self.UpdateList()
 
     def ToogleMatchCase(self, event):
-        tmoglob.opt["searchopt2"]["matchcase"] = event.IsChecked()
+        tmoglob.opt["nlist/searchOpt"]["matchcase"] = event.IsChecked()
         self.UpdateList()
 
     def ToogleMatchRE(self, event):
-        tmoglob.opt["searchopt2"]["re"] = event.IsChecked()
+        tmoglob.opt["nlist/searchOpt"]["re"] = event.IsChecked()
         self.UpdateList()
 
     def ToogleInverseMode(self, event):
-        tmoglob.opt["searchopt2"]["inverse"] = event.IsChecked()
+        tmoglob.opt["nlist/searchOpt"]["inverse"] = event.IsChecked()
         self.UpdateList()
 
     def GetSearchFunc(self, filterstr):
         flags = re.A
-        if not tmoglob.opt["searchopt2"]["matchcase"]:
+        if not tmoglob.opt["nlist/searchOpt"]["matchcase"]:
             flags = re.I|re.A
 
         # build regular expression search filter function
-        if tmoglob.opt["searchopt2"]["re"]:
+        if tmoglob.opt["nlist/searchOpt"]["re"]:
             try:
                 regex = re.compile(filterstr, flags)
             except Exception as err:
@@ -378,15 +378,15 @@ class ManageNodeDialog(wx.Dialog):
         event.Skip()
 
     def UpdateTitle(self):
-        subtitle = _filter_modes[tmoglob.opt["searchopt2"]["mode"]]
-        if tmoglob.opt["searchopt2"]["showempty"]:
+        subtitle = _filter_modes[tmoglob.opt["nlist/searchOpt"]["mode"]]
+        if tmoglob.opt["nlist/searchOpt"]["showempty"]:
             subtitle += "; {}".format(_("include empty"))
         else:
             subtitle += "; {}".format(_("exclude empty"))
         self.SetTitle("{} [{}]".format(self.stdtitle, subtitle))
 
     def SetFilterFuncId(self, event, func_id):
-        tmoglob.opt["searchopt2"]["mode"] = func_id  # save
+        tmoglob.opt["nlist/searchOpt"]["mode"] = func_id  # save
         self.UpdateTitle()
         self.UpdateList()
 
@@ -416,8 +416,8 @@ class ManageNodeDialog(wx.Dialog):
     def Search2Filter(self):
         # get filter string and filter function
         filterstr = self.searchc1.GetValue().strip()
-        filter_func = self.GetFilterFunc(tmoglob.opt["searchopt2"]["mode"])
-        showempty = tmoglob.opt["searchopt2"]["showempty"]
+        filter_func = self.GetFilterFunc(tmoglob.opt["nlist/searchOpt"]["mode"])
+        showempty = tmoglob.opt["nlist/searchOpt"]["showempty"]
 
         nodes = []
         if not filterstr:
@@ -430,7 +430,7 @@ class ManageNodeDialog(wx.Dialog):
 
         else:
             # search with filter string
-            inverse = tmoglob.opt["searchopt2"]["inverse"]
+            inverse = tmoglob.opt["nlist/searchOpt"]["inverse"]
             search_func = self.GetSearchFunc(filterstr)
             if search_func:
                 # set search columns

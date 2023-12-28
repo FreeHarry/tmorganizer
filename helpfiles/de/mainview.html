@@ -111,53 +111,47 @@
       </tbody>
     </table>
     <h3>Statusbar</h3>
-    <p>In der Statusbar des TMOrganizer werden einige Standardinformationen zu
-      den jeweils markierten Aufgaben im Zusammenkunftsbaum angezeigt.</p>
+    <p>In der Statusbar des TMOrganizer werden einige Basisinformationen zu den
+      jeweils markierten Aufgaben im Zusammenkunftsbaum angezeigt.</p>
     <table>
       <tbody>
         <tr>
           <td nowrap="nowrap">Feld 1</td>
-          <td colspan="2" rowspan="1">Zeigt den Pfad der aktuellen Selektion</td>
+          <td><span style="color: red;">Titelpfad</span> der aktuellen
+            Selektion.</td>
         </tr>
         <tr>
-          <td colspan="1" rowspan="5">Feld 2</td>
-          <td colspan="2" rowspan="1">Zeigt die Struktur-Id der aktuellen
-            Selektion<br>
-            Format: <span style="color: rgb(51, 51, 255);">MEETING-TYP</span>/<span
-              style="color: rgb(0, 153, 0);">CHILD-POS</span>:<span style="color: rgb(0, 153, 0);">MAX-POS</span>[/*]
-            [<span style="color: rgb(237, 94, 0);">ASSIGNMENT-TYP</span>:<span style="color: rgb(204, 51, 204);">LE-CATEGORY</span>]
-          </td>
+          <td>Feld 2</td>
+          <td>Die <span style="color: red;">Struktur-Id</span> der aktuellen
+            Selektion. Sie setzt sich zusammen aus dem Typ der Zusammenkunft
+            (Wurzelknoten) und dem Knotenpfad des Objekts (Pfad bis zum
+            Wurzelknoten aufsteigend). Jeder Teil des Knotenpfades entspricht
+            der aktuellen Knotenposition innerhalb des Elternknoten.</td>
         </tr>
         <tr>
-          <td><span style="color: rgb(51, 51, 255);">MEETING-TYP</span></td>
-          <td>Der Typ der Zusammenkunft (entspricht dem Wurzelknoten)</td>
+          <td>Feld 3</td>
+          <td>Der <span style="color: red;">Aufgabentyp</span> in Korrelation zur
+            Struktur-Id; die Verknüpfung erfolgt dynamisch beim Zuweisen.
+            Beachte: Dieses Feld verweist auf die zuletzt erfolgte Verknüpfung.
+            Es zeigt an, welcher Aufgabentyp als Standard für die nächste
+            Zuweisung auf ein Objekt mit derselben Struktur-Id verwendet wird.
+            Somit kann der Inhalt von der aktuell selektierten Aufgabe im
+            Zusammenkunftsbaum abweichen. </td>
         </tr>
         <tr>
-          <td nowrap="nowrap"><span style="color: rgb(0, 153, 0);">CHILD-POS</span>:<span
-              style="color: rgb(0, 153, 0);">MAX-POS</span></td>
-          <td>Die aktuelle Position und die Position des letzten Kindknoten
-            innerhalb des Elternknoten (entspricht dem Pfad bis zum Wurzelknoten
-            aufsteigend)</td>
+          <td>Feld 4</td>
+          <td>Die <span style="color: red;">Kategorie der Lerneinheit</span>
+            (Keine, Alle, Vorlesung, Dialog, Kurzvortrag) in Korrelation zum
+            Aufgabentyp; die Verknüpfung lässt sich voreinstellen und fest
+            definieren. Beim Klick auf das Statusbarfeld öffnet sich ein Dialog
+            dazu.</td>
         </tr>
         <tr>
-          <td><span style="color: rgb(237, 94, 0);">ASSIGNMENT-TYP</span></td>
-          <td>Verknüpfter Typ der Aufgabe in Relation zur Struktur-Id (ergibt
-            sich aus der Kombination der ersten zwei Einträge); Verknüpfung
-            geschieht automatisch beim Zuweisen</td>
-        </tr>
-        <tr>
-          <td><span style="color: rgb(204, 51, 204);">LE-CATEGORY</span></td>
-          <td>Verknüpfte Kategorie der Lerneinheit (Alle, Vorlesung, Dialog,
-            Kurzvortrag) in Relation zur Aufgabe; Verknüpfung geschieht
-            automatisch beim Zuweisen</td>
-        </tr>
-        <tr>
-          <td nowrap="nowrap">Feld 3</td>
-          <td colspan="2" rowspan="1">Zeigt das aktuelle Datum und die Zeit</td>
+          <td nowrap="nowrap">Feld 5</td>
+          <td>Zeigt das aktuelle <span style="color: red;">Datum und die Zeit</span>.</td>
         </tr>
       </tbody>
     </table>
-    <p> </p>
     <h2>Teilnehmerliste<br>
     </h2>
     <p>In der Teilnehmerliste erscheinen alle aktuell aktiven Teilnehmer. Sie
@@ -192,7 +186,7 @@
       ermöglicht einem eine Übersicht darüber, ob ein Typ von Aufgaben einem
       Teilnehmer bereits zugeteilt wurde und welcher Teilnehmer der nächste ist,
       der diesem Aufgabentyp zugeteilt werden sollte. Zum Verwalten der
-      Aufgabentypen siehe bitte den <a href="menubar.html#attributes">Eigenschaftendialog</a>.</p>
+      Aufgabentypen siehe die <a href="menubar.html#attributes">Projekteigenschaften</a>.</p>
     <h4>Selektionsmodus</h4>
     <table>
       <tbody>
@@ -366,12 +360,14 @@
     <p>Über den untergeordneten Lerneinheit-Edit-Dialog kann man nochmals
       spezifische Anpassungen vornehmen und der Benutzer erhält weitere
       nützliche Infos zu den Lerneinheiten des Teilnehmers. Die nächste
-      Lerneinheit kann anhand der Kategorie (Vorlesung, Dialog, Kurzvortrag -
-      definiert im Predigtdienstschulbuch) automatisch gesucht oder manuell
-      bestimmt werden. Wurde die Kategorie einmal zu einem bestimmten
-      Aufgabentyp festgelegt, speichert der TMOrganizer diese Konfiguration ab
-      und definiert bei der nächsten Zuweisung die Lerneinheit automatisch -
-      ohne zusätzlichen Aufwand für den Benutzer.</p>
+      Lerneinheit kann anhand der Kategorie (Keine, Alle, Vorlesung, Dialog,
+      Kurzvortrag - definiert im Predigtdienstschulbuch) automatisch gesucht
+      oder manuell bestimmt werden.</p>
+    <p>Tipp: In den <a href="menubar.html#study_alloc_settings">Projekteigenschaften</a>
+      lässt sich Korrelation zwischen der Kategorie der Lerneinheit und dem
+      Aufgabentyp explizit festlegen. Dies ermöglicht einen automatisierte,
+      dynamische Zuweisung der Lerneinheit, sobald man den Typ der Aufgabe
+      definiert.</p>
     <h4>Zuweisungshinweis</h4>
     <p>Dieses Feld zeigt den Zuweisungshinweis des Teilnehmers. Er kann hier
       auch für die nächste Zuweisung verändert oder entfernt werden. Nur im

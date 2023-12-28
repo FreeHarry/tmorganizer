@@ -314,31 +314,29 @@ class AllocDialog(wx.Dialog):
 
     def EditStudy(self, event):
         # get job type
-        jtyp = self.atypes[self.cb1.GetSelection()]
+        atype = self.atypes[self.cb1.GetSelection()]
 
-        # get category to current job type
-        relations = tmoglob.p.properties["categories"].relations
-        category = relations.get(jtyp, 1)
+        # get studycat to current job type
+        studycat_rel = tmoglob.p.properties["categories"].studycat_rel
+        studycat = studycat_rel.get(atype, int(bool(self.node.study)))
 
         # get student to current working node name
         student = tmodata.get_student2node(self.node.name)
 
         # collect studies
-        study = self.node.study
         studies = list(tmoglob.studies.keys())
 
         # show study edit dialog
         dlg = studyeditdlg.StudyEditDialog(self, student, self.node,
-            category, studies)
-        dlg.SelectStudy(study)
+            studycat, studies)
+        dlg.SelectStudy(self.node.study)
         if dlg.ShowModal() == wx.ID_OK:
-
             newstudy = dlg.GetSelectedStudy()
             self.node.study = newstudy
 
-            newcategory = dlg.GetSelectedCategory()
-            if jtyp:
-                relations[jtyp] = newcategory  # save only vaild ones back
+            studycat_change_state = dlg.GetStudyCatChangeState()
+            if studycat_change_state == 1:
+                studycat_rel[atype] = dlg.GetSelectedStudyCat()
 
             # update study in gui
             self.UpdateStudyStr()
@@ -399,7 +397,7 @@ class AllocDialog(wx.Dialog):
             sel = cbox.GetSelection()
         cbox.Clear()
         for item, bmp in zip(items, bitmaps):
-            cbox.Append(item, bmp, item)
+            cbox.Append(item, bmp)
         if isinstance(sel, int):
             cbox.Select(sel)
         else:
@@ -430,14 +428,14 @@ class AllocDialog(wx.Dialog):
         # detect correct typ
         if not self.node.typ:
             # try to preselect the node type from saved relations
-            relations = tmoglob.p.properties["categories"].relations
+            atype_rel = tmoglob.p.properties["categories"].atype_rel
             rid = self.node.get_relation_id()
-            if rid in relations:
-                self.node.typ = relations[rid]
+            if rid in atype_rel:
+                self.node.typ = atype_rel[rid]
 
         # build atype buffer
         curtyp = self.node.typ
-        defaults = tmoglob.alloc_std_types
+        defaults = tmoglob.alloc_types
         projecttypes = tmoglob.p.properties["categories"].atypes
         self.atypes = [0] + tmoglob.tol_sorted(k for k, v in
             projecttypes.items() if v)
@@ -454,7 +452,7 @@ class AllocDialog(wx.Dialog):
 
     def BuildAModeList(self):
         # build amode buffer
-        defaults = tmoglob.alloc_std_modes
+        defaults = tmoglob.alloc_modes
         self.amodes = [k for k in sorted(defaults)]
 
         # get current sel
@@ -478,21 +476,22 @@ class AllocDialog(wx.Dialog):
     def SetNextStudy(self):
         if self.is_drag2jnode:
             amode_sel = self.cb2.GetSelection()
-            jtyp = self.atypes[self.cb1.GetSelection()]
+            atype = self.atypes[self.cb1.GetSelection()]
             curamode = self.amodes[self.cb2.GetSelection()]
             if curamode == 1 and (self.orgnode.study == 0 or
                  self.node.name != self.orgnode.name or
                  self.node.typ != self.orgnode.typ):
-                if jtyp:
-                    # get category to current job type
-                    relations = tmoglob.p.properties["categories"].relations
-                    category = relations.get(jtyp, 1)
+                if atype:
+                    # get study category to current job type
+                    studycat_rel = tmoglob.p.properties["categories"].studycat_rel
+                    studycat = studycat_rel.get(atype, 0)  # study category
 
-                    # detect next study from student in current node; exclude
+                    # Detect next study from student in current node; exclude
                     # original node at next study searching!
-                    if category > 1:
+                    # Avoid assigning if study category is 0 ('None')!
+                    if studycat:
                         student = tmodata.get_student2node(self.node.name)
-                        self.node.study = student.get_next_study(category,
+                        self.node.study = student.get_next_study(studycat,
                             tmoglob.p.meetings, ign_nodes=[self.node])
             else:
                 self.node.study = self.orgnode.study
@@ -538,7 +537,7 @@ class AllocDialog(wx.Dialog):
         # check and show warnings in an dialog if there are one
         if event.GetId() not in (wx.ID_CANCEL, ID_NEXT, ID_PREVIOUS, ID_AUTO):
             if not conflictdlg.DoFindConflicts(self.parent, self.node,
-                 ign_amsg=tmoglob.opt["ign_amsg_at_new_assign"]):
+                 ign_amsg=tmoglob.opt["warning/ignAllocMsgForNew"]):
                 return
         self.OnClose(event)
 

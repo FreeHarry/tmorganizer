@@ -109,52 +109,45 @@
       </tbody>
     </table>
     <h3>Statusbar</h3>
-    <p>The statusbar displays some default information to the selected
-      assignments within the Meeting tree.</p>
+    <p>The Statusbar displays some basic information to the selected assignments
+      within the Meeting tree.</p>
     <table>
       <tbody>
         <tr>
           <td nowrap="nowrap">Field 1</td>
-          <td colspan="2" rowspan="1">Displays the path of the current selection</td>
+          <td>The <span style="color: red;">title path</span> of the current
+            selection.</td>
         </tr>
         <tr>
-          <td colspan="1" rowspan="5">Field 2</td>
-          <td colspan="2" rowspan="1">Displays the structure-id of the current
-            selection<br>
-            Format: <span style="color: rgb(51, 51, 255);">MEETING-TYP</span>/<span
-              style="color: rgb(0, 153, 0);">CHILD-POS</span>:<span style="color: rgb(0, 153, 0);">MAX-POS</span>[/*]
-            [<span style="color: rgb(237, 94, 0);">ASSIGNMENT-TYP</span>:<span style="color: rgb(204, 51, 204);">LE-CATEGORY</span>]
-          </td>
+          <td>Field 2</td>
+          <td>The <span style="color: red;">structur-id</span> of the current
+            selection. It is combined with the meeting type (root node) and the
+            node path of the object (the path, ascending to the root node).
+            Every part of the node path corresponds to the current node position
+            within the parent node.</td>
         </tr>
         <tr>
-          <td><span style="color: rgb(51, 51, 255);">MEETING-TYP</span></td>
-          <td>The meeting type (corresponds to the root node)</td>
+          <td>Field 3</td>
+          <td>The <span style="color: red;">assignment type</span> in correlation
+            to the structure-id; the link is built dynamically at allocating.
+            Notice: This field references to the last set link. It indicates,
+            which assignment type is the default for the next allocation to an
+            object with the same structure-id. Thus it can be vary from the
+            current selected assignment in the Meeting tree.</td>
         </tr>
         <tr>
-          <td nowrap="nowrap"><span style="color: rgb(0, 153, 0);">CHILD-POS</span>:<span
-              style="color: rgb(0, 153, 0);">MAX-POS</span></td>
-          <td>The current position and the position of the last child node
-            inside the parent node (corresponds the path ascending to the root
-            node)</td>
+          <td>Field 4</td>
+          <td>The <span style="color: red;">study category</span> (None, All,
+            Reading, Demonstration, Discourse) in correlation to the assignment
+            type; the link can be preset and defined. At clicking on the
+            Statusbar field a dialog will be opened for that.</td>
         </tr>
         <tr>
-          <td><span style="color: rgb(237, 94, 0);">ASSIGNMENT-TYP</span></td>
-          <td>Linked assignment type in relation to the structure-id (results
-            from the combination of the first two entries); the link is built
-            automatically</td>
-        </tr>
-        <tr>
-          <td><span style="color: rgb(204, 51, 204);">LE-CATEGORY</span></td>
-          <td>Linked study category (All, Reading, Demonstration, Discourse) in
-            relation to the assignment; the link is built automatically</td>
-        </tr>
-        <tr>
-          <td nowrap="nowrap">Field 3</td>
-          <td colspan="2" rowspan="1">Displays the current date and time</td>
+          <td nowrap="nowrap">Field 5</td>
+          <td>Displays the current <span style="color: red;">date and time</span>.</td>
         </tr>
       </tbody>
     </table>
-    <p> </p>
     <h2>The Student list<br>
     </h2>
     <p>The Student list shows all active students. They are sorted to its
@@ -177,15 +170,15 @@
       ignore students with respect to the listed groups. Additionally there are
       two logical operators 'or' and 'and'. These influence the kind of
       combination of the selected groups. This all helps you to allocate
-      students faster. For managing student groups please see the <a href="menubar.html#attributes">Properties
-        dialog</a>.</p>
+      students faster. For managing student groups please see the <a href="menubar.html#attributes">Project
+      properties</a>.</p>
     <h4>Assignment types</h4>
     <p>Click on the first button in the toolbar below the list and choose the <i>second
         check-list-box</i>. With it you can control the distance to the last
       allocation with respect to one (or more) specific assignment type(s).
       Thus, after selection, you will see immediately, which students could be
       used next for a specific type of assignment. For managing assignment types
-      please see the <a href="menubar.html#attributes">Properties dialog</a>.</p>
+      please see the <a href="menubar.html#attributes">Project properties</a>.</p>
     <h4>Selection mode</h4>
     <table>
       <tbody>
@@ -279,7 +272,8 @@
       is done for you.</p>
     <p>You have the option of opening extended exchange operations (via a
       selection menu; e.g. 'Swap assistant only' or 'Assign new') by pressing
-      the CTRL-key simultaneously before releasing the drag mode. Go to the <a
+      the CTRL-key simultaneously before releasing the drag mode. Go to the <a
+
         href="configuration.html#conflicts">Settings</a> to make the selection
       menu a default option - without pressing the CTRL-key.</p>
     <h4><a id="quick_allocate" name="quick_allocate"></a>2. Quick-Allocate<br>
@@ -299,9 +293,9 @@
     </ol>
     <p> </p>
     With the arrow buttons you can navigate through the selection in the Meeting
-    tree and/or allocate the students sequentially into the
-    selected assignments. During this process <a href="absences.html">student
-      absences</a> are observed.<br>
+    tree and/or allocate the students sequentially into the selected
+    assignments. During this process <a href="absences.html">student absences</a>
+    are observed.<br>
     <p>The automatic mode will do exactly the same as when you walk manually
       through the objects. It enables the filling of all assignments at once.
       But mind, that in this case no corrections or warnings will occur (e.g.
@@ -352,11 +346,12 @@
     <p>The study can be reworked&nbsp; in the subordinated Study-Edit-Dialog. It
       is possible to change the study manually or to detect the next free or
       unfinished study automatically. That is based on the chosen study category
-      (Reading, Demonstration, Discourse - defined in the Ministry School book)
-      which you can select in this dialog. The TMOrganizer remembers an already
-      set category with respect to the current assignment type. Then, for the
-      next allocation this configuration is reloaded and the study is set
-      automatically without additional work to the user.</p>
+      (None, All, Reading, Demonstration, Discourse - defined in the Ministry
+      School book) which you can select in this dialog.</p>
+    <p>Hint: Within the&nbsp;<a href="menubar.html#study_alloc_settings">Project
+        properties</a> you can set an explicit correlation between the study
+      category and the assignment type. This allows an automated, dynamically
+      study allocation as soon as you will be define the assignment type.</p>
     <h4>Allocation note</h4>
     <p>This field shows the allocation note for the student. You can even remove
       or modify it here, e.g. if the note is already obsolete or no longer

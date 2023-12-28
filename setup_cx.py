@@ -43,6 +43,7 @@ zip_exclude_packages = []
 include_files = [
     (r"app.ico", r"app.ico"),
     (r"app-file.ico", r"app-file.ico"),
+    (r"update.ico", r"update.ico"),
     (r"locale\de\LC_MESSAGES\TMOrganizer.mo",
         r"locale\de\LC_MESSAGES\TMOrganizer.mo"),
     (r"help", r"help"),

@@ -106,7 +106,7 @@ class NotifyDialog(wx.Dialog):
         self.Bind(wx.EVT_TOGGLEBUTTON, self.OnShowPwd, self.showPwdButton)
 
         self.cb1 = wx.CheckBox(self, -1, _("Mail 'Cc' to assistants, too"))
-        self.cb1.SetValue(tmoglob.opt["mail_cc"])
+        self.cb1.SetValue(tmoglob.opt["email/mailToCc"])
 
         self.tc1 = wx.TextCtrl(self, -1, globalcomment, size=(-1, 60),
             style=wx.TE_MULTILINE|wx.TE_RICH2)
@@ -232,7 +232,7 @@ class NotifyDialog(wx.Dialog):
     def OnClose(self, event, returnid=None):
         # save last pos, size and col widhts and states
         tmoglob.opt["dimensions"].save_dim(self)
-        tmoglob.opt["mail_cc"] = self.IsMailCc()
+        tmoglob.opt["email/mailToCc"] = self.IsMailCc()
 
         # close
         if self.parent:

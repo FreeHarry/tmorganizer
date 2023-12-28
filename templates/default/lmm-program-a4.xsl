@@ -20,10 +20,10 @@
   <!-- get language from given parameter and load messages file -->
   <!-- Using example: "$messages/Name/tmsg[@lang=$lang]" -->
   <xsl:param name="lang" />
-  <xsl:variable name="messages" select="document('messages.xml')/messages"/>   
+  <xsl:variable name="messages" select="document('messages.xml')/messages"/>
 
   <!-- set the mode for filling empty name fields with the chairman's name -->
-  <!-- 0=No filling | 1=fill only at first prayer | 2=fill always -->
+  <!-- 0=No filling, 1=fill only at first prayer, 2=fill always -->
   <xsl:variable name="fill_with_chairman_mode" select="'1'"/>
 
   <xsl:template match="/">
@@ -313,8 +313,8 @@
         </fo:block>
       </fo:table-cell>
 
-      <fo:table-cell xsl:use-attribute-sets="td">
-        <fo:block-container>
+      <fo:table-cell xsl:use-attribute-sets="td" display-align="before">
+        <fo:block-container padding-top="1.7pt">
           <xsl:choose>
             <xsl:when test="tmo:n_index='0' or (tmo:n_index!='1' and ../@typ='MNode' and position()=last())">
               <fo:block font-weight="bold" font-size="8pt" color="#575A5D" text-align="right">
@@ -339,8 +339,8 @@
         </fo:block-container>
       </fo:table-cell>
 
-      <fo:table-cell xsl:use-attribute-sets="td">
-        <fo:block-container>
+      <fo:table-cell xsl:use-attribute-sets="td" display-align="before">
+        <fo:block-container padding-top="1.7pt">
           <fo:block line-height="90%">
             <!-- detect name; if empty fill it with the name of the chairman -->
             <xsl:if test="tmo:n_name_trimmed!=''">

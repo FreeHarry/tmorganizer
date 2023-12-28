@@ -112,19 +112,19 @@ class General(wx.Panel):
 
         self.cb1 = wx.CheckBox(self, -1,
             _("Check automatically for updates"))
-        self.cb1.SetValue(tmoglob.opt["auto_upd_check"])
+        self.cb1.SetValue(tmoglob.opt["general/autoUpdCheck"])
 
         self.cb2 = wx.CheckBox(self, -1,
             _("Open last project at application start"))
-        self.cb2.SetValue(tmoglob.opt["lastfile"][0])
+        self.cb2.SetValue(tmoglob.opt["lastFile"][0])
 
         self.cb3 = wx.CheckBox(self, -1,
             _("Go to current week at opening a project"))
-        self.cb3.SetValue(tmoglob.opt["go2curweek_at_open"])
+        self.cb3.SetValue(tmoglob.opt["general/go2curWeekAtOpen"])
 
         self.cb4 = wx.CheckBox(self, -1,
             _("Enable advanced scrolling"))
-        self.cb4.SetValue(tmoglob.opt["advancedScrolling"])
+        self.cb4.SetValue(tmoglob.opt["general/advScroll"])
 
         stbox2 = wx.StaticBox(self, -1, _("Localization/Language"))
 
@@ -177,10 +177,10 @@ class General(wx.Panel):
 
     def ResetVars(self):
         self.ResetLanguage()
-        tmoglob.opt["auto_upd_check"] = self.cb1.GetValue()
-        tmoglob.opt["lastfile"][0] = self.cb2.GetValue()
-        tmoglob.opt["go2curweek_at_open"] = self.cb3.GetValue()
-        tmoglob.opt["advancedScrolling"] = self.cb4.GetValue()
+        tmoglob.opt["general/autoUpdCheck"] = self.cb1.GetValue()
+        tmoglob.opt["lastFile"][0] = self.cb2.GetValue()
+        tmoglob.opt["general/go2curWeekAtOpen"] = self.cb3.GetValue()
+        tmoglob.opt["general/advScroll"] = self.cb4.GetValue()
 
 
 class Display(wx.Panel):
@@ -192,42 +192,42 @@ class Display(wx.Panel):
 
         self.cb1 = wx.CheckBox(self, -1,
             _("Hide the title of meeting nodes"))
-        self.cb1.SetValue(tmoglob.opt["hide_meeting_title"])
+        self.cb1.SetValue(tmoglob.opt["display/hideMtgTitle"])
 
         self.cb2 = wx.CheckBox(self, -1,
             _("Show the exact time of assignments in the title of all nodes"))
-        self.cb2.SetValue(tmoglob.opt["show_exact_time"])
+        self.cb2.SetValue(tmoglob.opt["display/show_exact_time"])
 
         self.cb3 = wx.CheckBox(self, -1,
             _("Show details at student or assignment drag and drop"))
-        self.cb3.SetValue(tmoglob.opt["details_at_dnd"])
+        self.cb3.SetValue(tmoglob.opt["display/detailsAtDnd"])
 
         self.cb4 = wx.CheckBox(self, -1,
             _("Ask while swapping assignments per drag and drop"))
-        self.cb4.SetValue(tmoglob.opt["ask_before_swap"])
+        self.cb4.SetValue(tmoglob.opt["display/askAtSwap"])
 
         self.cb5 = wx.CheckBox(self, -1,
             _("Show always a selection menu after drag and drop swapping"))
-        self.cb5.SetValue(tmoglob.opt["menu_at_dnd"])
+        self.cb5.SetValue(tmoglob.opt["display/popupAtDnd"])
 
         self.cb6 = wx.CheckBox(self, -1,
             _("Fold blocked meetings"))
-        self.cb6.SetValue(tmoglob.opt["fold_blocked_meetings"])
+        self.cb6.SetValue(tmoglob.opt["display/foldBlckMtg"])
 
         self.cb7 = wx.CheckBox(self, -1,
             _("Fold expired meetings, after"))
-        self.cb7.SetValue(tmoglob.opt["fold_expired_meetings"][0])
+        self.cb7.SetValue(tmoglob.opt["display/foldExpiredMtg"][0])
         self.Bind(wx.EVT_CHECKBOX, self.OnCheckBox5, self.cb7)
 
         self.sc1 = wx.SpinCtrl(self, -1,
-            str(tmoglob.opt["fold_expired_meetings"][1]), size=(50, -1))
+            str(tmoglob.opt["display/foldExpiredMtg"][1]), size=(50, -1))
         self.sc1.SetRange(0, 999)
-        self.sc1.Enable(tmoglob.opt["fold_expired_meetings"][0])
+        self.sc1.Enable(tmoglob.opt["display/foldExpiredMtg"][0])
         self.st1 = wx.StaticText(self, -1, _("days"))
 
         self.st2 = wx.StaticText(self, -1, _("Scope extension:"))
         self.sc2 = wx.SpinCtrl(self, -1,
-            str(tmoglob.opt["scope_extension"]), size=(70, -1))
+            str(tmoglob.opt["display/scopeExtn"]), size=(70, -1))
         self.sc2.SetRange(0, 99999)
         self.st3 = wx.StaticText(self, -1,
             _("days, before and after the activated year"))
@@ -267,15 +267,15 @@ class Display(wx.Panel):
         event.Skip()
 
     def ResetVars(self):
-        tmoglob.opt["hide_meeting_title"] = self.cb1.GetValue()
-        tmoglob.opt["show_exact_time"] = self.cb2.GetValue()
-        tmoglob.opt["details_at_dnd"] = self.cb3.GetValue()
-        tmoglob.opt["ask_before_swap"] = self.cb4.GetValue()
-        tmoglob.opt["menu_at_dnd"] = self.cb5.GetValue()
-        tmoglob.opt["fold_blocked_meetings"] = self.cb6.GetValue()
-        tmoglob.opt["fold_expired_meetings"][0] = self.cb7.GetValue()
-        tmoglob.opt["fold_expired_meetings"][1] = int(self.sc1.GetValue())
-        tmoglob.opt["scope_extension"] = int(self.sc2.GetValue())
+        tmoglob.opt["display/hideMtgTitle"] = self.cb1.GetValue()
+        tmoglob.opt["display/show_exact_time"] = self.cb2.GetValue()
+        tmoglob.opt["display/detailsAtDnd"] = self.cb3.GetValue()
+        tmoglob.opt["display/askAtSwap"] = self.cb4.GetValue()
+        tmoglob.opt["display/popupAtDnd"] = self.cb5.GetValue()
+        tmoglob.opt["display/foldBlckMtg"] = self.cb6.GetValue()
+        tmoglob.opt["display/foldExpiredMtg"][0] = self.cb7.GetValue()
+        tmoglob.opt["display/foldExpiredMtg"][1] = int(self.sc1.GetValue())
+        tmoglob.opt["display/scopeExtn"] = int(self.sc2.GetValue())
 
 
 class Printing(wx.Panel):
@@ -286,28 +286,28 @@ class Printing(wx.Panel):
         stbox1 = wx.StaticBox(self)
 
         self.st0 = wx.StaticText(self, -1, _("User templates:"))
-        self.tc1 = wx.TextCtrl(self, -1, tmoglob.opt["print_usertemp_dir"],
+        self.tc1 = wx.TextCtrl(self, -1, tmoglob.opt["print/userTempDir"],
             style=wx.TE_RICH2)
 
         self.st1 = wx.StaticText(self, -1, _("Converter command:"))
-        self.tc2 = wx.TextCtrl(self, -1, tmoglob.opt["converter_cmd"],
+        self.tc2 = wx.TextCtrl(self, -1, tmoglob.opt["print/convCmd"],
             style=wx.TE_RICH2)
 
         self.cb1 = wx.CheckBox(self, -1,
             _("Ignore foreground and background colors"))
-        self.cb1.SetValue(tmoglob.opt["ign_bg_fg_colors"])
+        self.cb1.SetValue(tmoglob.opt["print/ignColors"])
 
         self.cb2 = wx.CheckBox(self, -1, _("Save pdf output to specific path"))
-        self.cb2.SetValue(tmoglob.opt["save_pdf2path"])
+        self.cb2.SetValue(tmoglob.opt["print/pdfToPath"])
 
         self.cb3 = wx.CheckBox(self, -1, _("Show status while printing"))
-        self.cb3.SetValue(tmoglob.opt["show_print_status"])
+        self.cb3.SetValue(tmoglob.opt["print/showStatus"])
         self.Bind(wx.EVT_CHECKBOX, self.OnCheckBox3, self.cb3)
 
         self.cb4 = wx.CheckBox(self, -1,
             _("Close automatically, if the window loose the focus"))
-        self.cb4.SetValue(tmoglob.opt["auto_close_print_status"])
-        self.cb4.Enable(tmoglob.opt["show_print_status"])
+        self.cb4.SetValue(tmoglob.opt["print/autoCloseStatus"])
+        self.cb4.Enable(tmoglob.opt["print/showStatus"])
 
         # sizer
         self.Box20 = wx.GridBagSizer(2, 2)
@@ -341,12 +341,12 @@ class Printing(wx.Panel):
         event.Skip()
 
     def ResetVars(self):
-        tmoglob.opt["print_usertemp_dir"] = self.tc1.GetValue()
-        tmoglob.opt["converter_cmd"] = self.tc2.GetValue()
-        tmoglob.opt["ign_bg_fg_colors"] = self.cb1.GetValue()
-        tmoglob.opt["save_pdf2path"] = self.cb2.GetValue()
-        tmoglob.opt["show_print_status"] = self.cb3.GetValue()
-        tmoglob.opt["auto_close_print_status"] = self.cb4.GetValue()
+        tmoglob.opt["print/userTempDir"] = self.tc1.GetValue()
+        tmoglob.opt["print/convCmd"] = self.tc2.GetValue()
+        tmoglob.opt["print/ignColors"] = self.cb1.GetValue()
+        tmoglob.opt["print/pdfToPath"] = self.cb2.GetValue()
+        tmoglob.opt["print/showStatus"] = self.cb3.GetValue()
+        tmoglob.opt["print/autoCloseStatus"] = self.cb4.GetValue()
 
 
 class Warnings(wx.Panel):
@@ -361,47 +361,47 @@ class Warnings(wx.Panel):
 
         self.cb1 = wx.CheckBox(self, -1,
             _("Name exist as student within the warning period"))
-        self.cb1.SetValue(tmoglob.opt["check_stud_in_warn_period"])
+        self.cb1.SetValue(tmoglob.opt["warning/stdntInPeriod"])
 
         self.cb2 = wx.CheckBox(self, -1,
             _(r"Name exist as assistant within the warning period"))
-        self.cb2.SetValue(tmoglob.opt["check_asst_in_warn_period"])
+        self.cb2.SetValue(tmoglob.opt["warning/assistInPeriod"])
 
         self.cb3 = wx.CheckBox(self, -1,
             _("Family name exist as student at same day"))
-        self.cb3.SetValue(tmoglob.opt["check_family2stud_at_day"])
+        self.cb3.SetValue(tmoglob.opt["warning/familyNameToStdnt"])
 
         self.cb4 = wx.CheckBox(self, -1,
             _("Family name exist as assistant at same day"))
-        self.cb4.SetValue(tmoglob.opt["check_family2asst_at_day"])
+        self.cb4.SetValue(tmoglob.opt["warning/familyNameToAssist"])
 
         self.cb5 = wx.CheckBox(self, -1,
             _(r"Allocation note for student"))
-        self.cb5.SetValue(tmoglob.opt["check_student_amsg"])
+        self.cb5.SetValue(tmoglob.opt["warning/stdntAllocMsg"])
 
         self.cb6 = wx.CheckBox(self, -1,
             _(r"Allocation note for assistant"))
-        self.cb6.SetValue(tmoglob.opt["check_assistant_amsg"])
+        self.cb6.SetValue(tmoglob.opt["warning/assistAllocMsg"])
 
         self.cb7 = wx.CheckBox(self, -1,
             _(r"Student absences"))
-        self.cb7.SetValue(tmoglob.opt["check_absences"])
+        self.cb7.SetValue(tmoglob.opt["warning/absences"])
 
         self.cb8 = wx.CheckBox(self, -1,
             _(r"Ignore warnings for already allocated names"))
-        self.cb8.SetValue(tmoglob.opt["ign_already_assigned"])
+        self.cb8.SetValue(tmoglob.opt["warning/ignAssigned"])
 
         self.cb9 = wx.CheckBox(self, -1,
             _(r"Ignore allocation notes at new-allocating"))
-        self.cb9.SetValue(tmoglob.opt["ign_amsg_at_new_assign"])
+        self.cb9.SetValue(tmoglob.opt["warning/ignAllocMsgForNew"])
 
         self.cb10 = wx.CheckBox(self, -1,
             _(r"Show warnings also at Assignment-Edit-Dialog"))
-        self.cb10.SetValue(tmoglob.opt["warn_at_node_dlg"])
+        self.cb10.SetValue(tmoglob.opt["warning/atNodeDlg"])
 
         self.st1 = wx.StaticText(self, -1, _("Warning period:"))
         self.sc1 = wx.SpinCtrl(self, -1,
-            str(tmoglob.opt["warn_period"]), size=(60, -1))
+            str(tmoglob.opt["warning/period"]), size=(60, -1))
         self.sc1.SetRange(0, 1000)
         self.st2 = wx.StaticText(self, -1,
             _("days, before and after allocation"))
@@ -440,17 +440,17 @@ class Warnings(wx.Panel):
         self.SetSizer(self.BoxAll)
 
     def ResetVars(self):
-        tmoglob.opt["check_stud_in_warn_period"] = self.cb1.GetValue()
-        tmoglob.opt["check_asst_in_warn_period"] = self.cb2.GetValue()
-        tmoglob.opt["check_family2stud_at_day"] = self.cb3.GetValue()
-        tmoglob.opt["check_family2asst_at_day"] = self.cb4.GetValue()
-        tmoglob.opt["check_student_amsg"] = self.cb5.GetValue()
-        tmoglob.opt["check_assistant_amsg"] = self.cb6.GetValue()
-        tmoglob.opt["check_absences"] = self.cb7.GetValue()
-        tmoglob.opt["ign_already_assigned"] = self.cb8.GetValue()
-        tmoglob.opt["ign_amsg_at_new_assign"] = self.cb9.GetValue()
-        tmoglob.opt["warn_at_node_dlg"] = self.cb10.GetValue()
-        tmoglob.opt["warn_period"] = int(self.sc1.GetValue())
+        tmoglob.opt["warning/stdntInPeriod"] = self.cb1.GetValue()
+        tmoglob.opt["warning/assistInPeriod"] = self.cb2.GetValue()
+        tmoglob.opt["warning/familyNameToStdnt"] = self.cb3.GetValue()
+        tmoglob.opt["warning/familyNameToAssist"] = self.cb4.GetValue()
+        tmoglob.opt["warning/stdntAllocMsg"] = self.cb5.GetValue()
+        tmoglob.opt["warning/assistAllocMsg"] = self.cb6.GetValue()
+        tmoglob.opt["warning/absences"] = self.cb7.GetValue()
+        tmoglob.opt["warning/ignAssigned"] = self.cb8.GetValue()
+        tmoglob.opt["warning/ignAllocMsgForNew"] = self.cb9.GetValue()
+        tmoglob.opt["warning/atNodeDlg"] = self.cb10.GetValue()
+        tmoglob.opt["warning/period"] = int(self.sc1.GetValue())
 
 
 class Email(wx.Panel):
@@ -463,26 +463,26 @@ class Email(wx.Panel):
         stbox2 = wx.StaticBox(self, -1, _("My e-mail account"))
 
         self.st1 = wx.StaticText(self, -1, _("Your name:"))
-        self.tc1 = wx.TextCtrl(self, -1, tmoglob.opt["email_username"],
+        self.tc1 = wx.TextCtrl(self, -1, tmoglob.opt["email/userName"],
             size=(300, -1), style=wx.TE_RICH2)
 
         self.st2 = wx.StaticText(self, -1, _("E-Mail address:"))
-        self.tc2 = wx.TextCtrl(self, -1, tmoglob.opt["email_address"],
+        self.tc2 = wx.TextCtrl(self, -1, tmoglob.opt["email/address"],
             size=(-1, -1), style=wx.TE_RICH2)
 
         self.st3 = wx.StaticText(self, -1, _("SMTP-server:"))
-        self.tc3 = wx.TextCtrl(self, -1, tmoglob.opt["smtp_host"],
+        self.tc3 = wx.TextCtrl(self, -1, tmoglob.opt["email/smtpHost"],
             size=(-1, -1), style=wx.TE_RICH2)
         self.tc3.SetToolTip(_("The Outgoing SMTP-server"))
 
         self.st4 = wx.StaticText(self, -1, _("Port:"))
-        self.tc4 = intctrl.IntCtrl(self, -1, tmoglob.opt["smtp_port"],
+        self.tc4 = intctrl.IntCtrl(self, -1, tmoglob.opt["email/smtpPort"],
             size=(30, -1), style=wx.TE_RICH2|wx.TE_CENTRE)
         self.tc4.SetMin(0)
         self.tc4.SetMax(999)
         self.tc4.SetLimited(True)
 
-        pwdfile = tmoglob.PwdFile(tmoglob.opt["email_pwd_file"])
+        pwdfile = tmoglob.PwdFile(tmoglob.opt["email/pwdFile"])
         self.st5 = wx.StaticText(self, -1, _("Password:"))
         self.tc5 = wx.TextCtrl(self, -1, pwdfile.get_pwd(),
             style=wx.TE_PASSWORD|wx.TE_READONLY)
@@ -499,17 +499,17 @@ class Email(wx.Panel):
             _("Check period for pending notifications:"))
         self.st7 = wx.StaticText(self, -1, _("Maximal"))
         self.sc1 = wx.SpinCtrl(self, -1,
-            str(tmoglob.opt["email_period"]), size=(50, -1))
+            str(tmoglob.opt["email/period"]), size=(50, -1))
         self.sc1.SetRange(1, 365)
         self.st8 = wx.StaticText(self, -1, _("days, before assignment"))
 
         self.cb1 = wx.CheckBox(self, -1,
             _("Signalize pending notifications in the toolbar"))
-        self.cb1.SetValue(tmoglob.opt["email_signalize"])
+        self.cb1.SetValue(tmoglob.opt["email/signalize"])
 
         self.cb2 = wx.CheckBox(self, -1,
             _("Attach an iCalendar (*.ics) information"))
-        self.cb2.SetValue(tmoglob.opt["email_attach_ics"])
+        self.cb2.SetValue(tmoglob.opt["email/attachIcs"])
 
         self.b1 = wx.Button(self, -1, _("Set message"))
         self.Bind(wx.EVT_BUTTON, self.SetEmailFormat, self.b1)
@@ -585,14 +585,14 @@ class Email(wx.Panel):
             tmoglob.get_notify_subject2lang(),
             tmoglob.get_notify_msg2lang(False),
             tmoglob.get_notify_msg2lang(True),
-            tmoglob.opt["email_notify_is_html"])
+            tmoglob.opt["email/notifyIsHtml"])
         if dlg.ShowModal() != wx.ID_OK:
             return
 
         tmoglob.set_notify_subject2lang(dlg.GetSubject())
         tmoglob.set_notify_msg2lang(dlg.GetTextMessage(), False)
         tmoglob.set_notify_msg2lang(dlg.GetHtmlMessage(), True)
-        tmoglob.opt["email_notify_is_html"] = dlg.IsMessageHtml()
+        tmoglob.opt["email/notifyIsHtml"] = dlg.IsMessageHtml()
 
     def OpenLogfile(self, event):
         logmsg = ""
@@ -609,20 +609,20 @@ class Email(wx.Panel):
         dlg.ShowModal()
 
     def ResetVars(self):
-        tmoglob.opt["email_username"] = self.tc1.GetValue()
-        tmoglob.opt["email_address"] = self.tc2.GetValue().strip()
-        tmoglob.opt["smtp_host"] = self.tc3.GetValue().strip()
-        tmoglob.opt["smtp_port"] = self.tc4.GetValue()
-        tmoglob.opt["email_signalize"] = self.cb1.GetValue()
-        tmoglob.opt["email_attach_ics"] = self.cb2.GetValue()
-        tmoglob.opt["email_period"] = int(self.sc1.GetValue())
+        tmoglob.opt["email/userName"] = self.tc1.GetValue()
+        tmoglob.opt["email/address"] = self.tc2.GetValue().strip()
+        tmoglob.opt["email/smtpHost"] = self.tc3.GetValue().strip()
+        tmoglob.opt["email/smtpPort"] = self.tc4.GetValue()
+        tmoglob.opt["email/signalize"] = self.cb1.GetValue()
+        tmoglob.opt["email/attachIcs"] = self.cb2.GetValue()
+        tmoglob.opt["email/period"] = int(self.sc1.GetValue())
 
         # change password if necessary
-        pwdfile = tmoglob.PwdFile(tmoglob.opt["email_pwd_file"])
+        pwdfile = tmoglob.PwdFile(tmoglob.opt["email/pwdFile"])
         pwd_old = pwdfile.get_pwd()
         pwd_new = self.tc5.GetValue()
         if pwd_old != pwd_new:
-            tmoglob.opt["email_pwd_file"] = pwdfile.set_pwd(pwd_new)
+            tmoglob.opt["email/pwdFile"] = pwdfile.set_pwd(pwd_new)
             mailing._password[0] = pwd_new
 
 class Backup(wx.Panel):
@@ -633,16 +633,16 @@ class Backup(wx.Panel):
         stbox1 = wx.StaticBox(self)
 
         self.st1 = wx.StaticText(self, -1, _("Backup directories:"))
-        self.tc1 = wx.TextCtrl(self, -1, "\n".join(tmoglob.opt["backupdirs"]),
+        self.tc1 = wx.TextCtrl(self, -1, "\n".join(tmoglob.opt["backup/dirs"]),
             size=(-1, 60), style=wx.TE_MULTILINE|wx.TE_RICH2)
 
         self.st2 = wx.StaticText(self, -1, _("Maximum backups per file:"))
-        self.sc1 = wx.SpinCtrl(self, -1, str(tmoglob.opt["maxbackups"]),
+        self.sc1 = wx.SpinCtrl(self, -1, str(tmoglob.opt["backup/maxnum"]),
             size=(50, -1))
         self.sc1.SetRange(0, 100)
 
         self.cb1 = wx.CheckBox(self, -1, _("Create backup also at closing"))
-        self.cb1.SetValue(tmoglob.opt["save_also_on_close"])
+        self.cb1.SetValue(tmoglob.opt["backup/atClosing"])
 
         # sizer
         self.Box10 = wx.BoxSizer(wx.VERTICAL)
@@ -665,9 +665,9 @@ class Backup(wx.Panel):
         self.SetSizer(self.BoxAll)
 
     def ResetVars(self):
-        tmoglob.opt["backupdirs"] = [s.strip() for s in
+        tmoglob.opt["backup/dirs"] = [s.strip() for s in
             self.tc1.GetValue().split("\n")]
-        tmoglob.opt["maxbackups"] = int(self.sc1.GetValue())
+        tmoglob.opt["backup/maxnum"] = int(self.sc1.GetValue())
 
 
 #=============================================================================#

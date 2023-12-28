@@ -201,7 +201,7 @@ def DoFindConflicts(parent, *newnodes, **kwargs):
         names = newnode.assistants.union([newnode.name])  # all names
 
         # check, if only new assigned names should used
-        if tmoglob.opt["ign_already_assigned"]:
+        if tmoglob.opt["warning/ignAssigned"]:
             oldnode = tmoglob.p.meetings.get_node(newnode.get_dt(),
                 newnode.get_index())
             if oldnode:
@@ -239,7 +239,7 @@ def DoFindConflicts(parent, *newnodes, **kwargs):
     conflicts4 = set()
 
     # find conflicts dependent on nodes and settings
-    wperiod = tmoglob.opt["warn_period"]
+    wperiod = tmoglob.opt["warning/period"]
     for names, newnode in names2newnode:
         dt = newnode.get_dt()
         min_dt = dt - datetime.timedelta(wperiod)
@@ -252,20 +252,20 @@ def DoFindConflicts(parent, *newnodes, **kwargs):
                 continue  # avoid checking nodes to themselves
 
             for name in names:
-                if tmoglob.opt["check_stud_in_warn_period"]:
+                if tmoglob.opt["warning/stdntInPeriod"]:
                     if name == node.name:
                         conflicts1.add((node, name, False))
 
-                if tmoglob.opt["check_asst_in_warn_period"]:
+                if tmoglob.opt["warning/assistInPeriod"]:
                     if name in node.assistants:
                         conflicts1.add((node, name, True))
 
                 if node.get_dt() == dt:
-                    if tmoglob.opt["check_family2stud_at_day"]:
+                    if tmoglob.opt["warning/familyNameToStdnt"]:
                         if name[0] == node.name[0]:
                             conflicts2.add((node, node.name, False))
 
-                    if tmoglob.opt["check_family2asst_at_day"]:
+                    if tmoglob.opt["warning/familyNameToAssist"]:
                         for a in node.assistants:
                             if name[0] == a[0]:
                                 conflicts2.add((node, a, True))
@@ -277,7 +277,7 @@ def DoFindConflicts(parent, *newnodes, **kwargs):
             name = student.name
 
             # do collect student absences
-            if tmoglob.opt["check_absences"] and student.get_absence(dt):
+            if tmoglob.opt["warning/absences"] and student.get_absence(dt):
                 if name == newnode.name:
                     conflicts3.add((newnode, name, False, student))
                 if name in newnode.assistants:
@@ -285,10 +285,10 @@ def DoFindConflicts(parent, *newnodes, **kwargs):
 
             # do collect student allocation notes
             if not ign_amsg and student.amsg:
-                if tmoglob.opt["check_student_amsg"]:
+                if tmoglob.opt["warning/stdntAllocMsg"]:
                     if name == newnode.name:
                         conflicts4.add((newnode, name, False, student))
-                if tmoglob.opt["check_assistant_amsg"]:
+                if tmoglob.opt["warning/assistAllocMsg"]:
                     if name in newnode.assistants:
                         conflicts4.add((newnode, name, True, student))
 

@@ -4,7 +4,7 @@
 Name:        studyeditdlg.py
 Author:      Hanöfner Harald
 Created:     05.01.2010
-Modified:    08.12.2016
+Modified:    16.05.2017
 Copyright:   (C) 2017 by Hanöfner
 Licence:     GNU General Public License
 Version:     1.0.0
@@ -16,6 +16,7 @@ Shows a dialog for finding and selecting assignment studies.
 
 """
 
+import sys
 import wx
 from wx.adv import BitmapComboBox, DatePickerCtrl
 import datetime
@@ -30,7 +31,7 @@ _columns = (
     # label, width, alignment, getter, sorter
     baselist.Column(_("Study"), -1, 0,
         lambda a:tmoglob.get_study_str(a.study, True),
-        lambda a:a.study,
+        lambda a:a.get_sort_key(),
         image=r"study"),
     baselist.Column(_("Counter"), 50, wx.LIST_FORMAT_CENTRE,
         lambda a:str(a.number or ""),
@@ -54,6 +55,11 @@ class StudyData:
 
     def get_dt(self):
         return self.dt
+
+    def get_sort_key(self):
+        if self.study == tmoglob.joker:
+            return sys.maxsize
+        return self.study
 
 
 class StudyList(baselist.BaseListSorted):
@@ -87,7 +93,7 @@ class StudyList(baselist.BaseListSorted):
 
 
 class StudyEditDialog(wx.Dialog):
-    def __init__(self, parent, student, node, category, studies=None):
+    def __init__(self, parent, student, node, studycat, studies=None):
         super().__init__(parent, -1, "", (-1, -1), (450, 400),
             style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER)
         self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
@@ -100,8 +106,9 @@ class StudyEditDialog(wx.Dialog):
         self.parent = parent
         self.student = student
         self.node = node  # important for auto-finding the next study
-        self.category = category
+        self.studycat = studycat
         self.studies = studies or list(tmoglob.studies.keys())
+        self.studycat_change_state = 0
 
         # create widgets
         stbox1 = wx.StaticBox(self, -1, _("Study category and mode"))
@@ -183,7 +190,7 @@ class StudyEditDialog(wx.Dialog):
     #=========================================================================#
 
     def OnComboBox1(self, event):
-        self.category = self.cb1.GetSelection()+1
+        self.studycat = self.cb1.GetSelection()
         self.UpdateList()
         event.Skip()
 
@@ -194,16 +201,17 @@ class StudyEditDialog(wx.Dialog):
     def FillComboBox1(self):
         bmp = tmoimg.bmp(r"study-category")
         self.cb1.Freeze()
-        for i, c in sorted(tmoglob.study_categories.items()):
-            self.cb1.Append(c[1], bmp, c[1])
-        self.cb1.Select(self.category-1)
+        self.cb1.Append(_("None"), bmp)
+        for i, label in sorted(tmoglob.study_categories.items()):
+            self.cb1.Append(label, bmp)
+        self.cb1.Select(self.studycat)
         self.cb1.Thaw()
 
     def FillComboBox2(self):
         bmp = tmoimg.bmp(r"study-mode")
         self.cb2.Freeze()
         for i, m in sorted(tmoglob.study_modes.items()):
-            self.cb2.Append(m, bmp, m)
+            self.cb2.Append(m, bmp)
         self.cb2.Select(self.student.smode-1)
         self.cb2.Thaw()
 
@@ -211,11 +219,13 @@ class StudyEditDialog(wx.Dialog):
         self.studylist.SetSelectAll(False)
 
     def AutoSetStudy(self, event):
-        category = self.cb1.GetSelection()+1
+        studycat = self.cb1.GetSelection()
+        if not studycat:
+            return
         smode = self.cb2.GetSelection()+1
 
         # detect study from student; exclude current node!
-        study = self.student.get_next_study(category, tmoglob.p.meetings,
+        study = self.student.get_next_study(studycat, tmoglob.p.meetings,
             smode, [self.node])
         self.SelectStudy(study)
 
@@ -226,7 +236,7 @@ class StudyEditDialog(wx.Dialog):
 
     def UpdateList(self):
         # collect all dates to studies from this student
-        studies = tmoglob.study_categories[self.category][0]
+        studies = tmoglob.study_ranges.get(self.studycat, set())
         lstudies = self.student.lstudies
 
         # get all dts to studies from student; exclude current node!
@@ -234,9 +244,11 @@ class StudyEditDialog(wx.Dialog):
             [self.node])
 
         datalist = [] # a list of instances StudyData
-        for study in sorted(self.studies):
-            if isinstance(study, int) and study not in studies:
-                continue  # ensure to allow 'joker'!
+        for study in tmoglob.tol_sorted(self.studies):
+            if study != tmoglob.joker and study not in studies:
+                # ensure to allow 'joker', but ignore studies outside of the
+                # current choosen study category!
+                continue
 
             dts = dts2studies.get(study, [])
             islock = study in lstudies
@@ -255,14 +267,31 @@ class StudyEditDialog(wx.Dialog):
 
     #=========================================================================#
 
-    def GetSelectedCategory(self):
-        return self.cb1.GetSelection()+1
-
     def GetSelectedStudy(self):
         data = self.studylist.GetSelectionData()
         return data and data.study or 0
 
+    def GetSelectedStudyCat(self):
+        return self.cb1.GetSelection()
+
+    def GetStudyCatChangeState(self):
+        return self.studycat_change_state
+
     def OnOk(self, event):
+        atype = self.node.typ
+        categories = tmoglob.p.properties["categories"]
+
+        new_studycat = self.GetSelectedStudyCat()
+        old_studycat = categories.studycat_rel.get(atype, 0)
+        if atype not in (0, tmoglob.joker) and new_studycat != old_studycat:
+            msg = _("Should the choosen study category be set as default for\n"
+                "the assignment type '{atype}'?").format(
+                atype=tmoglob.alloc_types.get(atype, atype or _("None")))
+            msgdlg = wx.MessageDialog(self, msg, _("Information"),
+               wx.YES_NO|wx.NO_DEFAULT|wx.ICON_INFORMATION)
+            if msgdlg.ShowModal() == wx.ID_YES:
+                self.studycat_change_state = 1
+
         self.OnClose(event, wx.ID_OK)
 
     def OnClose(self, event, returnid=None):

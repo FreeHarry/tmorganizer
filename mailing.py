@@ -191,7 +191,7 @@ class Email:
 
 class EmailNotification(Email):
     def __init__(self, parent):
-        super().__init__(tmoglob.opt["smtp_host"], tmoglob.opt["smtp_port"])
+        super().__init__(tmoglob.opt["email/smtpHost"], tmoglob.opt["email/smtpPort"])
 
         self.parent = parent
         self.__find_opt = re.compile("(.*)\$([0-9]*)\:?([0-9]*)\??([0-9]*)$")
@@ -266,8 +266,8 @@ class EmailNotification(Email):
         # build text
         if return_html:
             code = ["    <span>{}</span><br>".format(l) for l in tidylines]
-            text = hmtl_wrapper.format(facename=tmoglob.opt["email_font"],
-                size=tmoglob.opt["email_fontsize"], code="\n".join(code))
+            text = hmtl_wrapper.format(facename=tmoglob.opt["email/font"],
+                size=tmoglob.opt["email/fontSize"], code="\n".join(code))
         else:
             text = linesep.join(tidylines)
 
@@ -332,7 +332,7 @@ class EmailNotification(Email):
 
         # get email password and save it to password buffer
         if not _password[0]:
-            pwdfile = tmoglob.PwdFile(tmoglob.opt["email_pwd_file"])
+            pwdfile = tmoglob.PwdFile(tmoglob.opt["email/pwdFile"])
             _password[0] = pwdfile.get_pwd()
 
         # user query for combi selection, password and mail comment
@@ -371,8 +371,8 @@ class EmailNotification(Email):
         wx.GetApp().Yield(onlyIfNeeded=False)
         try:
             # login to server
-            self.login(tmoglob.opt["email_address"], _password[0],
-                tmoglob.opt["email_username"])
+            self.login(tmoglob.opt["email/address"], _password[0],
+                tmoglob.opt["email/userName"])
 
             # send notifications to students, by combi information
             for combi in selcombis:
@@ -404,7 +404,7 @@ class EmailNotification(Email):
                 elif combi.n.is_notified():
                     jump = True
                     if check_notify_state or not combi.n.is_notified_in_period(
-                        tmoglob.opt["email_period"]):
+                        tmoglob.opt["email/period"]):
                         msgdlg = wx.MessageDialog(msgview,
                             _("{student} is is already notified! "
                             "Notify again?").format(student=name),
@@ -424,14 +424,14 @@ class EmailNotification(Email):
                 mapping.update(combi.get_unique_attr())
                 mapping.update(
                     globalcomment=_globalcomment[0],
-                    sendername=tmoglob.opt["email_username"])
+                    sendername=tmoglob.opt["email/userName"])
 
                 # form and build subject
                 subject = self.form_text(tmoglob.get_notify_subject2lang(),
                     mapping=mapping)
 
                 # form and build html-message
-                if tmoglob.opt["email_notify_is_html"]:
+                if tmoglob.opt["email/notifyIsHtml"]:
                     msg = self.form_html(tmoglob.get_notify_msg2lang(True),
                         mapping=mapping)
                 else:
@@ -445,15 +445,15 @@ class EmailNotification(Email):
 
                 # form and build ics-attachment
                 ics_part = None
-                if tmoglob.opt["email_attach_ics"]:
-                    ics = self.form_ics(combi, tmoglob.opt["email_address"],
+                if tmoglob.opt["email/attachIcs"]:
+                    ics = self.form_ics(combi, tmoglob.opt["email/address"],
                         mapping=mapping)
                     ics_part = MIMEText(ics, _subtype="calendar;method=REQUEST",
                         _charset="utf-8")
                     log(logger.info, "Adding iCalendar (.ics) information")
 
                 # send message to server
-                self.send(tmoglob.opt["email_address"], mailto, mailto_cc,
+                self.send(tmoglob.opt["email/address"], mailto, mailto_cc,
                     subject, msg_part, ics_part)
 
                 # set combi state

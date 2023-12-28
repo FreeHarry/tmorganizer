@@ -214,7 +214,7 @@ class Student(BaseData):
         mailto = mail address (various can be separated with ',')
         groups = a list of strings that define the groups to that belongs the
                  student. If the group name is a number, it represents one of
-                 the standard groups; see tmoglob.student_std_groups.
+                 the standard groups; see tmoglob.student_groups.
         """
 
         self.name = name
@@ -318,7 +318,7 @@ class Student(BaseData):
         slist = []
         for g in tmoglob.tol_sorted(self.groups):
             if not only_user_defined and isinstance(g, int):
-                slist.append(tmoglob.student_std_groups[g])
+                slist.append(tmoglob.student_groups[g])
             else:
                 slist.append(g)
         return slist
@@ -443,12 +443,12 @@ class Student(BaseData):
 
         return future_studies, done_studies, open_studies
 
-    def get_next_study(self, category, meetings, smode=None, ign_nodes=None):
+    def get_next_study(self, studycat, meetings, smode=None, ign_nodes=None):
         """
         Returns the next free or unfinished study. The result is depended from
         study category and study allocation mode. If an unfinished study exist,
         this method always return this (except it is in future).
-        category = the study category int; see tmoglob.study_categories
+        studycat = the study category int; see tmoglob.study_categories
         meetings = instance of class Meetings()
         smode = the study allocation mode. If None, it is taken from student.
         ign_nodes = see method self.get_dts2studies()
@@ -458,7 +458,7 @@ class Student(BaseData):
             return 0  # it means "no study"!
 
         # collect and set classified studies
-        astudies = set(tmoglob.study_categories[category][0]) - self.lstudies
+        astudies = tmoglob.study_ranges[studycat] - self.lstudies
         fstudies, dstudies, ostudies = self.get_split_studies(meetings,
             ign_nodes) # return 3 dicts!
 
@@ -740,7 +740,7 @@ class BaseNode(BaseData):
         self.reset_length(length)
 
         self.gap = 0  # the gap to the next assignment (in minutes)
-        self.typ = 0  # 0 means unspecific; see tmoglob.alloc_std_types
+        self.typ = 0  # 0 means unspecific; see tmoglob.alloc_types
         self.pos = 0  # the position of itself in children
         self.parent = None  # the parent object
         self.children = []  # a list of child objects
@@ -983,7 +983,7 @@ class BaseNode(BaseData):
         returns it.
         """
         mtyp = self.get_mtyp()
-        return tmoglob.meeting_std_types.get(mtyp, mtyp or _("No type"))
+        return tmoglob.meeting_types.get(mtyp, mtyp or _("No type"))
 
     def get_block(self):
         """Grabs the blocking reason from the top level node and returns it"""
@@ -1102,11 +1102,11 @@ class BaseNode(BaseData):
         return str(type(self).__name__)
 
     def get_type_str(self):
-        """Returns the allocation type as string"""
+        """Returns the assignment type as string"""
         if not self.typ:
             return ""
         elif isinstance(self.typ, int):
-            return tmoglob.alloc_std_types[self.typ]
+            return tmoglob.alloc_types[self.typ]
         else:
             return self.typ
 
@@ -1128,8 +1128,8 @@ class BaseNode(BaseData):
                  2> no time string at all
         """
         is_mnode = isinstance(self, MNode)
-        hide_title = is_mnode and tmoglob.opt["hide_meeting_title"]
-        t_mode = t_mode or int(tmoglob.opt["show_exact_time"])
+        hide_title = is_mnode and tmoglob.opt["display/hideMtgTitle"]
+        t_mode = t_mode or int(tmoglob.opt["display/show_exact_time"])
 
         title = []
         if is_mnode:
@@ -1432,7 +1432,7 @@ class MNode(BaseNode):
         super().__init__(*args, **kwargs)
 
         self.dt = dt or tmoglob.min_out_date
-        self.mtyp = 0  # 0 means unspecific; see tmoglob.meeting_std_types
+        self.mtyp = 0  # 0 means unspecific; see tmoglob.meeting_types
         self.block = None  # None or a string defining the blocking reason
 
     #=========================================================================#
@@ -1936,18 +1936,23 @@ class Combi:
 class Categories:
     def __init__(self):
         """
-        Categories stores student groups, allocation types and relations id's
+        Categories stores student groups, assignment types and relations id's
         """
 
-        self.sgroups = {}  # like {student group:state, ..}
-        self.atypes = {}  # like {allocation typ:state, ..}
+        self.sgroups = {}  # {student group:state, ..}   (key is int or string)
+        self.atypes = {}  # {assignment typ:state, ..}   (key is int or string)
 
-        # save the allocation types and the study categories to the node
-        # relation id's.
-        # The buffer is a dictionary. Key-value pairs can be:
-        # either => {node relation id: allocation typ,..}        (key is tuple)
-        # or => {allocation typ: study category,..}     (key is int or unicode)
-        self.relations = {}
+        # relations between the node relation id and the assignment type
+        # {node relation id: assignment typ,..}                  (key is tuple)
+        self.atype_rel = {}
+
+        # relations between the assignment typ and the study category
+        # {assignment typ: study category,..}            (key is int or string)
+        self.studycat_rel = {}
+
+        # relation alternatives regarding the assignment type relations
+        # {node relation id: assignment typ,..}                  (key is tuple)
+        #self.atype_rel_alternatives
 
         self.__setstate__(self.__dict__)  # initialize defaults
 
@@ -1955,8 +1960,8 @@ class Categories:
 
     def __setstate__(self, state):
         """Update groups and types with defaults upon unpickling"""
-        for attr, default in (("sgroups", tmoglob.student_std_groups),
-             ("atypes", tmoglob.alloc_std_types)):
+        for attr, default in (("sgroups", tmoglob.student_groups),
+             ("atypes", tmoglob.alloc_types)):
             for i in default:
                 if i not in state[attr]:
                     state[attr][i] = True
@@ -1969,8 +1974,30 @@ class Categories:
         return set(g for g,v in self.sgroups.items() if v)
 
     def get_active_atypes(self):
-        """Return a set of current active allocation types"""
+        """Return a set of current active assignment types"""
         return set(t for t,v in self.atypes.items() if v)
+
+    def get_studycat2atypes(self, atypes=None):
+        """
+        Return a dictionary that holds the correlation between study categories
+        linked to assignment types.
+        atypes = if None, self.atypes is used
+        """
+        if atypes is None:
+            atypes = self.atypes
+        return dict((t, self.studycat_rel.get(t, 0)) for t in atypes)
+
+    def set_studycat2atypes(self, studycat2atypes):
+        """
+        Set the given dictionary of {assignment type:study category} into
+        the relation buffer.
+        """
+        for atype, studycat in studycat2atypes.items():
+            if atype in self.atypes:
+                if not studycat:
+                    self.studycat_rel.pop(atype, None)  # holds the buffer clean!
+                else:
+                    self.studycat_rel[atype] = studycat
 
 
 class MModels:
@@ -2035,39 +2062,12 @@ class RestrictedUnpickler(pickle.Unpickler):
             "global '%s.%s' is forbidden" % (module, name))
 
 
-# This class is only temporary for reading pickles files from py2 versions. It
-# will be removed in future release!
-class RestrictedUnpickler_PY2(pickle._Unpickler):
-    def find_class(self, module, name):
-        """Overrides the default for controlling what specifically are loaded"""
-        if module in allowed or (module, name) in allowed:
-            return super().find_class(module, name)
-        raise pickle.UnpicklingError(  # forbid all other
-            "global '%s.%s' is forbidden" % (module, name))
-
-    def _decode_string(self, value):
-        # changed unpickle method for own requirements; only temporary
-        if self.encoding == "bytes":
-            return value
-        else:
-            try :
-                return value.decode("ASCII")
-            except UnicodeDecodeError:
-                return value
-
-
-def restricted_load(stream, old_db=False):
+def restricted_load(stream):
     """Like pickle.load, but restricted to specific objects"""
-    if old_db:
-        # old db query will be removed in future release!
-        return RestrictedUnpickler_PY2(stream).load()
     return RestrictedUnpickler(stream).load()
 
-def restricted_loads(s, old_db=False):
+def restricted_loads(s):
     """Like pickle.loads, but restricted to specific objects"""
-    if old_db:
-        # old db query will be removed in future release!
-        return RestrictedUnpickler_PY2(io.BytesIO(s)).load()
     return RestrictedUnpickler(io.BytesIO(s)).load()
 
 
@@ -2080,8 +2080,10 @@ def restricted_loads(s, old_db=False):
 # 1.3.0  Use py3 and newest pickle protocol. Version info now avaiblable as
 #        string info in a separate zfile object.
 #        Add Student().absences attribute
+# 1.4.0  Remove support of database version < 1.3.0 because of compatibility
+#        and security reasons
 
-_data_version = (1, 3, 0)
+_data_version = (1, 4, 0)
 
 class TMOData:
     def __init__(self, fname=None, show_err_msg=False):
@@ -2136,11 +2138,11 @@ class TMOData:
         students = len(self.students)
         sgroups = len(self.properties["categories"].sgroups)
         atypes = len(self.properties["categories"].atypes)
-        relations = len(self.properties["categories"].relations)
+        atype_rel = len(self.properties["categories"].atype_rel)
         mmodels = len(self.mmodels.models)
         msg = ("{}: {} meetings, {} students, {} sgroups, {} atypes, "
             "{} relations, {} mmodels").format(mode, meetings, students,
-            sgroups, atypes, relations, mmodels)
+            sgroups, atypes, atype_rel, mmodels)
         return msg
 
     def __verify_version_updates(self, data, typ=None):
@@ -2150,79 +2152,18 @@ class TMOData:
         data = any object data
         typ = a string that can be used to designate a special type of data
         """
-
-        if typ == "options" and "version" in data:
-            # check old version handling (will be removed in future release!)
-            self.version = data.pop("version")
-
-        if self.version < (1, 1, 0):
-            if isinstance(data, Student):
-                # add Student().male and Student().female attributes for better
-                # distinction
-                data.male = not data.groups.isdisjoint((1, 2, 3, 5))
-                data.female = not data.groups.isdisjoint((4, 6))
-
-        if self.version < (1, 2, 0):
-            # splitter for node title and node length
-            def split_title(node):
-                find_length = re.compile(
-                    "(\([0-9]+ +min[^\)]*\)|"
-                    "\([^\)]*?[0-9]+ +Min[^\)]*\)|"
-                    "\([^\)]*?[0-9]+ +dk[^\)]*\))",
-                    re.I|re.A)
-                match = find_length.search(node.title)
-                if match:
-                    # split existing title to title and length
-                    lstring = match.group(1)
-                    node.title = node.title.replace(lstring, "").strip()
-                    node.reset_length(lstring.strip("([{}]) "))
-                else:
-                    # default for nodes that have no length
-                    minutes = 0
-                    if isinstance(node, JNode) and node.get_mtyp() == 1:
-                        # jobnode inside LM meetings
-                        minutes = 5
-                    node.reset_length(minutes)
-
-                node.gap = 0
-                if isinstance(node, JNode) and node.get_mtyp() == 1:
-                    index = node.get_index()
-                    if index == (2, 2) or (index[0] == 3 and \
-                         len(node.parent.children) > 1):
-                        node.gap = 1  # gap for counsel
-
-            if isinstance(data, Student):
-                # add Student().afname attribute for representing a fast and
-                # smart abbreviation of students firstname
-                data.afname = ""
-
-            elif isinstance(data, (BaseNode, FNode, JNode, MNode)):
-                # add BaseNode().length and BaseNode().gap attribute for
-                # better treatment of the assignment length
-                split_title(data)
-                for subnode in data.iter_all():
-                    split_title(subnode)
-
-            if typ == "mmodels":
-                # add BaseNode().length and BaseNode().gap attribute for
-                # better treatment of the assignment length
-                for mmodel in data.models.values():
-                    split_title(mmodel)
-                    for subnode in mmodel.iter_all():
-                        split_title(subnode)
-
-            elif typ == "options":
-                # extend the dict values of option 'cur_mimp_tvalues'
-                # to 4 values
-                for key in data["cur_mimp_tvalues"]:
-                    values = data["cur_mimp_tvalues"][key]
-                    data["cur_mimp_tvalues"][key] = values + (5, 1)
-
-        if self.version < (1, 3, 0):
-            if isinstance(data, Student):
-                # add Student().absences attribute for representing a buffer
-                # for students absences
-                data.absences = {}
+        if self.version < (1, 4, 0):
+            if typ == "properties":
+                # Separate the attribute 'relations' into the two attributes
+                # 'atype_rel' and 'studycat_rel' for a better distinction
+                atype_rel = data["categories"].atype_rel = {}
+                studycat_rel = data["categories"].studycat_rel = {}
+                for key, value in data["categories"].relations.items():
+                    if isinstance(key, tuple):
+                        atype_rel[key] = value
+                    else:
+                        studycat_rel[key] = value
+                del data["categories"].relations
 
         return data
 
@@ -2242,8 +2183,8 @@ class TMOData:
             # version checking
             if self.version > _data_version:
                 raise ProjectDatabaseError("Database version is newer than "
-                    "TMOrganizer version (please update to the newest "
-                    "TMOrganizer version).")
+                    "TMOrganizer version!\nPlease update to the latest "
+                    "TMOrganizer version.")
 
             self.__is_open = True
             return True
@@ -2251,6 +2192,8 @@ class TMOData:
         except Exception as err:
             if self.show_err_msg:
                 self.__show_err_msg(err, _("Project opening error"))
+            else:
+                raise err
 
         return False
 
@@ -2346,15 +2289,14 @@ class TMOData:
         zfile_obj = the open zipfile.ZipFile instance
         typ = one of available types => "students" or "meetings"
         """
-        old_db = self.version < (1, 3, 0)  # will be removed in future release!
         pobj = zfile_obj.read(typ)
         pobj_stream = io.BytesIO(pobj)
         subdata = getattr(self, typ)  # for types see self.__reset_data
         while True:
             try:
-                upobj = self.__verify_version_updates(
-                    restricted_load(pobj_stream, old_db), typ)
-                subdata.set(upobj)
+                verified_pobj = self.__verify_version_updates(
+                    restricted_load(pobj_stream), typ)
+                subdata.set(verified_pobj)
                 self.progress_func(1)
             except EOFError:
                 break
@@ -2381,40 +2323,35 @@ class TMOData:
         zfile_obj = the open zipfile.ZipFile instance
         """
         # first read the database version
-        old_db = False
         try:
             zinfo = zfile_obj.getinfo("version")
             bytstr = zfile_obj.read(zinfo)
             self.version = tuple(map(int, bytstr.decode().split(".")))
         except KeyError:
-            # handling will be changed in future release!
-            old_db = True
+            # this message appears if the version info can't be read as
+            # zipfile object. Normally it indicates a db-version < 1.3
+            raise ProjectDatabaseError("The database version seems to be "
+                "outdated or corrupted.\nIn important cases, please contact "
+                "the author of the TMOrganizer for support!")
 
+        # second read project initialization data
         for typ in ("attributes", "properties", "mmodels"):
-            curdefaultdata = getattr(self, typ)
-
-            # this query will be removed in future release!
-            newtyp = typ
-            if old_db and typ == "attributes":
-                typ = "options"  # old naming
-            #
-
+            current_pobj = getattr(self, typ)
             try:
                 pobj = zfile_obj.read(typ)
-                attr = self.__verify_version_updates(
-                    restricted_loads(pobj, old_db), typ)
-                setattr(self, newtyp, attr)
-                newdata = getattr(self, newtyp)
+                verified_pobj = self.__verify_version_updates(
+                    restricted_loads(pobj), typ)
+                setattr(self, typ, verified_pobj)
 
                 # do immediately updating new keys in dictionary parts of
                 # initialization data
-                if isinstance(newdata, dict):
-                    for key in curdefaultdata:
-                        if key not in newdata:
-                            newdata[key] = curdefaultdata[key]
+                if isinstance(verified_pobj, dict):
+                    for key in current_pobj:
+                        if key not in verified_pobj:
+                            verified_pobj[key] = current_pobj[key]
 
             except KeyError:
-                setattr(self, newtyp, curdefaultdata)
+                setattr(self, typ, current_pobj)
 
     def write(self, zfile_obj, typ):
         """
@@ -2551,7 +2488,7 @@ class TMOData:
             (r"p_congregation", self.properties.get(r"congregation", "")),
             (r"p_description", self.properties.get(r"description", "")),
             (r"p_notes", self.properties.get(r"notes", "")),
-            (r"p_cuser", tmoglob.opt["email_username"] or tmoglob.get_user()),
+            (r"p_cuser", tmoglob.opt["email/userName"] or tmoglob.get_user()),
             ]
 
         if as_dict:

@@ -276,8 +276,8 @@
       </xsl:if>
 
       <!-- add common cell each node -->
-      <fo:table-cell xsl:use-attribute-sets="td">
-        <fo:block-container>
+      <fo:table-cell xsl:use-attribute-sets="td" display-align="before">
+        <fo:block-container padding-top="1.7pt">
           <fo:block line-height="90%">
             <!-- add study, if there is one -->
             <xsl:if test="tmo:n_study!='0'">
@@ -285,7 +285,7 @@
                 <xsl:value-of select="$messages/StudyShort/tmsg[@lang=$lang]"/><xsl:value-of select="tmo:n_study"/></fo:inline>
                 <fo:inline>&#160;</fo:inline>
             </xsl:if>
-            <!-- detect name; if empty fill it with the name of the chairman -->
+            <!-- detect name -->
             <fo:inline>
               <xsl:value-of select="tmo:n_name_trimmed"/>
             </fo:inline>

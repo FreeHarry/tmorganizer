@@ -7,28 +7,37 @@
 |Upcoming|
 ----------
 * Detect overwritten of classes
-* check => [sys.executable, __file__] in tmogui.py
 * Absent student in different color (lists and tree); if assigned
 * Allow ignoring specific groups at calculating next allocation time
+* User config in %appdata%
+* agw.aui?
+
 
 
 ------
 |Done|
 ------
-* Python 3.6.1
-* Improved Englisch documentation (thanks to Jacqueline Hanöfner for 
-  many correction hints!)
-* Bugfix: Swap nodes doesn't works correctly for swap only names or assistants
-* Print templates:
-  + The name of the chairman will be set for empty name fields in the Program 
-    and the Agenda only at the first prayer and not everywhere (that is the 
-    default setting now)
-  + Output long study description by default for template 'Agenda'
+* Save pwd file path encrypted
+* Improved statusbar info
+* Improved handling long study string for two classrooms in LMM-Agenda
+* Dialog for setting relations between allocation types and study categories.
+  Ask also after manually connecting a study category to a allocation typ
+* Improved internal settings format
+* Bugfix: Allow Multi-edit study/name on Assignment-Edit-Dialog again
+* Bugfix: Properties dialog didn't set modify flag, after adding/deleting ...
+  a group or type.
+* Bugfix: If a group or allocation type is deleted all relations are cleared
+* Make better New-Version-Dialog (with changelog and download link)
+* Some GUI enhancements
+* Remove py2 pickle behaviour (maybe also some other old things); cancel 
+  opening db-versions < 1.3.0
 
 
 -------------------------------
 |Potential for future releases|
 -------------------------------
+* Add user-configurable mask, that enables to set an alternative correlation 
+  between the assignment-type and the node-title
 * Processing blocking comment in print templates
 * Better cloud support and change management
   + Check open file to local copy at start

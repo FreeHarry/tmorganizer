@@ -116,8 +116,8 @@ class TPM_LMM_en:
 
         # treenode-data-regex EXTRACTORS
         self.dt = "^(?P<month>%s) +(?P<fday>[0-9]{1,2})(, *[0-9]{4})* *[–-].*" % monthstr
-        self.title = "(?P<title>.+?): *\("
-        self.scheme = ": *\((?P<scheme>.+)"
+        self.title = "(?P<title>.+?): "
+        self.scheme = ": (?P<scheme>.+)"
         self.length = "(?P<length>\([0-9]+ +min[^\)]*\))"
 
         # proper tree model representation with treenode-title-regex SEARCHERS
@@ -156,8 +156,8 @@ class TPM_LMM_de:
 
         # treenode-data-regex EXTRACTORS
         self.dt = "^(?P<fday>[0-9]{1,2})\.( *[–-] *[0-9]{1,2}\.)? +?(?P<month>%s).*" % monthstr
-        self.title = "(?P<title>.+?\)) *:"
-        self.scheme = "\) *:(?P<scheme>.+)"
+        self.title = "(?P<title>.+?): "
+        self.scheme = ": (?P<scheme>.+)"
         self.length = "(?P<length>\([^\)]*?[0-9]+ +Min[^\)]*\))"
 
         # proper tree model representation with treenode-title-regex SEARCHERS
@@ -196,8 +196,8 @@ class TPM_LMM_pt:
 
         # treenode-data-regex EXTRACTORS
         self.dt = "^(?P<fday>[0-9]{1,2})( *(-|a|de) *[0-9]{1,2})? *?(de +)?(?P<month>%s).*" % monthstr
-        self.title = "(?P<title>.+?): *\("
-        self.scheme = " *\(:(?P<scheme>.+)"
+        self.title = "(?P<title>.+?): "
+        self.scheme = ": (?P<scheme>.+)"
         self.length = "(?P<length>\([^\)]*?[0-9]+ +min[^\)]*\))"
 
         # proper tree model representation with treenode-title-regex SEARCHERS
@@ -236,8 +236,8 @@ class TPM_LMM_tr:
 
         # treenode-data-regex EXTRACTORS
         self.dt = "^(?P<fday>[0-9]{1,2})( *[–-] *[0-9]{1,2})? +?(?P<month>%s).*" % monthstr
-        self.title = "(?P<title>.+?): *\("
-        self.scheme = " *\(:(?P<scheme>.+)"
+        self.title = "(?P<title>.+?): "
+        self.scheme = ": (?P<scheme>.+)"
         self.length = "(?P<length>\([^\)]*?[0-9]+ +dk[^\)]*\))"
 
         # proper tree model representation with treenode-title-regex SEARCHERS
@@ -593,7 +593,7 @@ class TreeParser:
 
     def __extract_title(self, text, with_length=False):
         """
-        Extract and returns the title from the given text
+        Extract and returns the title from the given text.
         with_length = if is True, add length to title, if there is one
         """
         match = get_compiled_pattern(self.treemodel.title).search(text)
@@ -610,7 +610,7 @@ class TreeParser:
 
     def __extract_length(self, text, remove_brackets=False):
         """
-        Extract and returns the length from the given text
+        Extract and returns the length from the given text.
         remove_brackets = if True, remove leading/trailing brackets '([{}])'
                           and spaces from the string
         """
@@ -625,7 +625,7 @@ class TreeParser:
 
     def __extract_scheme(self, text, with_length=False):
         """
-        Extract and returns the scheme from the given text
+        Extract and returns the scheme from the given text.
         with_length = if is True, add length to scheme, if there is one
         """
         match = get_compiled_pattern(self.treemodel.scheme).search(text)
@@ -640,7 +640,7 @@ class TreeParser:
 
     def __extend_scheme(self, obj, text, sep="\n"):
         """
-        Extend the object scheme with the given text
+        Extend the object scheme with the given text.
         sep = a string to separate the extending string from the existing one
         """
         text = text.rstrip()

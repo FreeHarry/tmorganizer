@@ -51,7 +51,7 @@ class BaseList(wx.ListCtrl, listmix.ListCtrlAutoWidthMixin):
             style=wx.LC_REPORT|wx.LC_VIRTUAL):
         wx.ListCtrl.__init__(self, parent, -1, pos, size, style)
 
-        self.ShowGridStyle(tmoglob.opt["show_grid"])
+        self.ShowGridStyle(tmoglob.opt["view/showGrid"])
 
         if enable_auto_width:
             listmix.ListCtrlAutoWidthMixin.__init__(self)
@@ -322,7 +322,7 @@ class BaseList(wx.ListCtrl, listmix.ListCtrlAutoWidthMixin):
         self.Thaw()
 
     def GetItemAttr(self, item_id, color, bold=False):
-        if tmoglob.opt["show_zebra"] and not item_id % 2:
+        if tmoglob.opt["view/showZebra"] and not item_id % 2:
             key = (tuple(color), True, bold)
         else:
             key = (tuple(color), False, bold)

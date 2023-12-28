@@ -80,8 +80,8 @@ class MailFormatDialog(wx.Dialog):
 
         # some variables
         self.parent = parent
-        self.curfont = tmoglob.get_font(tmoglob.opt["email_fontsize"],
-            tmoglob.opt["email_font"])
+        self.curfont = tmoglob.get_font(tmoglob.opt["email/fontSize"],
+            tmoglob.opt["email/font"])
 
         # center window on screen on default
         x, y = pos
@@ -115,12 +115,12 @@ class MailFormatDialog(wx.Dialog):
         fe.EnumerateFacenames()
         facenames = sorted([n for n in fe.GetFacenames()
             if not n.startswith("@")])
-        self.cb1 = wx.ComboBox(self, -1, tmoglob.opt["email_font"],
+        self.cb1 = wx.ComboBox(self, -1, tmoglob.opt["email/font"],
             choices=facenames, size=(-1, -1), style=wx.CB_READONLY)
         self.cb1.Bind(wx.EVT_COMBOBOX, self.ChangeFontFacename)
 
         sizes = [str(i) for i in list(range(5, 13))+list(range(14, 30, 2))]
-        self.cb2 = wx.ComboBox(self, -1, tmoglob.opt["email_fontsize"],
+        self.cb2 = wx.ComboBox(self, -1, tmoglob.opt["email/fontSize"],
             choices=sizes, size=(50, -1))
         self.cb2.Bind(wx.EVT_TEXT, self.ChangeFontSize)
 
@@ -256,8 +256,8 @@ class MailFormatDialog(wx.Dialog):
             text = tmoglob.notify_msg
             curpage.textView.ChangeValue(text)
 
-            facename = tmoglob.default_opt["email_font"]
-            size = tmoglob.default_opt["email_fontsize"]
+            facename = tmoglob.default_opt["email/font"]
+            size = tmoglob.default_opt["email/fontSize"]
             self.cb1.SetValue(facename)
             self.cb2.SetValue(size)
             self.curfont.SetFaceName(facename)
@@ -285,8 +285,8 @@ class MailFormatDialog(wx.Dialog):
     def OnOk(self, event):
         facename = self.curfont.GetFaceName()
         size = str(self.curfont.GetPointSize())
-        tmoglob.opt["email_font"] = facename
-        tmoglob.opt["email_fontsize"] = size
+        tmoglob.opt["email/font"] = facename
+        tmoglob.opt["email/fontSize"] = size
         self.OnClose(event)
 
     def OnClose(self, event):

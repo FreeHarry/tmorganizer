@@ -151,7 +151,7 @@ class DragImage(wx.DragImage):
                 availability = "{}: {}".format(_("Group"), groups)
 
             # build details
-            if tmoglob.opt["details_at_dnd"]:
+            if tmoglob.opt["display/detailsAtDnd"]:
                 prio = student.get_aprio_str()
                 smode = student.get_smode_str()
                 absences = student.get_absences_str()
@@ -461,14 +461,14 @@ class ScheduleTree(basetree.BaseTree):
 
     def SmartExpand(self):
         collaps_dt = datetime.datetime.today() - datetime.timedelta(
-            tmoglob.opt["fold_expired_meetings"][1])
+            tmoglob.opt["display/foldExpiredMtg"][1])
         for item, level in self.IterChildren():
             self.ExpandAll(item)  # first expand all!
             meeting = level.data
-            if tmoglob.opt["fold_expired_meetings"][0] and \
+            if tmoglob.opt["display/foldExpiredMtg"][0] and \
                  meeting.get_dt() < collaps_dt:
                 self.Collapse(item)  # collapse again
-            elif tmoglob.opt["fold_blocked_meetings"] and \
+            elif tmoglob.opt["display/foldBlckMtg"] and \
                  meeting.get_block():
                 self.Collapse(item)  # collapse again
 
@@ -552,7 +552,7 @@ class ScheduleTree(basetree.BaseTree):
         level = self.ItemToLevel(item)
 
         aagent = get_aagent(level.data)
-        if not self.dragimage.from_outside and (tmoglob.opt["menu_at_dnd"] or
+        if not self.dragimage.from_outside and (tmoglob.opt["display/popupAtDnd"] or
              is_ctrl_down):
             self.OnDropPopupMenu(point, aagent, item)
         else:
@@ -608,9 +608,9 @@ class ScheduleTree(basetree.BaseTree):
             dstnode.notified = []
 
         # update relation buffer to choosen node typ
-        relations = tmoglob.p.properties["categories"].relations
+        atype_rel = tmoglob.p.properties["categories"].atype_rel
         rid = dstnode.get_relation_id()
-        relations[rid] = srcnode.typ
+        atype_rel[rid] = srcnode.typ
         return True
 
     def SwapNodes(self, srcnode, dstnode, dropmode=0):
@@ -637,7 +637,7 @@ class ScheduleTree(basetree.BaseTree):
 
         # check and show warnings in an dialog if there are one
         if not conflictdlg.DoFindConflicts(self.parent, node1, node2,
-             ask_before_swap=tmoglob.opt["ask_before_swap"]):
+             ask_before_swap=tmoglob.opt["display/askAtSwap"]):
             return False
 
         # do swap with according swap mode
@@ -649,11 +649,11 @@ class ScheduleTree(basetree.BaseTree):
                 node.notified = []
 
         # update node types from relation buffer
-        relations = tmoglob.p.properties["categories"].relations
+        atype_rel = tmoglob.p.properties["categories"].atype_rel
         for node in (srcnode, dstnode):
             rid = node.get_relation_id()
-            if rid in relations:
-                node.typ = relations[rid]
+            if rid in atype_rel:
+                node.typ = atype_rel[rid]
         return True
 
     def ApplyDropData(self, dropdata, dropitem, dropmode=0):
@@ -692,7 +692,7 @@ class ScheduleTree(basetree.BaseTree):
 
         if not self.dragimage.from_outside and dragdata.n == dropdata.n:
             return False
-        elif self.dragimage.from_outside and not tmoglob.opt["check_absences"] \
+        elif self.dragimage.from_outside and not tmoglob.opt["warning/absences"] \
              and dragstudent.get_absence(dropdata.n.get_dt()):
             return False
 

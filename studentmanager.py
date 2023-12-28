@@ -87,7 +87,7 @@ class ManageStudentDialog(wx.Dialog):
         self.b4 = wx.BitmapToggleButton(self, -1, style=wx.BU_EXACTFIT)
         self.b4.SetToolTip(_("Show inactive students"))
         self.b4.SetBitmap(bmp)
-        self.b4.SetValue(tmoglob.opt["show_inactiv_user"])
+        self.b4.SetValue(tmoglob.opt["slist/showInactvUser"])
         self.b4.Bind(wx.EVT_TOGGLEBUTTON, self.ShowInactiveDatasets)
 
         bmp = tmoimg.bmp(r"study")
@@ -273,7 +273,7 @@ class ManageStudentDialog(wx.Dialog):
             item = wx.MenuItem(popupmenu, -1, _("Show inactive students"),
                 kind=wx.ITEM_CHECK)
             popupmenu.Append(item)
-            item.Check(tmoglob.opt["show_inactiv_user"])
+            item.Check(tmoglob.opt["slist/showInactvUser"])
             self.Bind(wx.EVT_MENU, self.ShowInactiveDatasets, item)
 
             popupmenu.AppendSeparator()
@@ -440,7 +440,7 @@ class ManageStudentDialog(wx.Dialog):
         # searcher
         def _searcher(student):
             # first check global showing state
-            if not (tmoglob.opt["show_inactiv_user"] or student.active):
+            if not (tmoglob.opt["slist/showInactvUser"] or student.active):
                 return
 
             # second check input filter
@@ -486,8 +486,8 @@ class ManageStudentDialog(wx.Dialog):
         if state: self.studytree.Refresh()
 
     def ShowInactiveDatasets(self, event):
-        state = tmoglob.opt["show_inactiv_user"]
-        tmoglob.opt["show_inactiv_user"] = state^1
+        state = tmoglob.opt["slist/showInactvUser"]
+        tmoglob.opt["slist/showInactvUser"] = state^1
         self.UpdateStudentList()
 
     #=========================================================================#

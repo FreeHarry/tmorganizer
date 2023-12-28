@@ -197,8 +197,8 @@ class BaseTree(wx.dataview.DataViewCtrl):
     def __init__(self, parent, style=wx.dataview.DV_MULTIPLE):
         super().__init__(parent, style=style)
 
-        self.ShowGridStyle(tmoglob.opt["show_grid"])
-        self.ShowZebraStyle(tmoglob.opt["show_zebra"])
+        self.ShowGridStyle(tmoglob.opt["view/showGrid"])
+        self.ShowZebraStyle(tmoglob.opt["view/showZebra"])
 
         self.pymodel = None
         self.sel = []

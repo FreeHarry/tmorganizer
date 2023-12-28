@@ -4,10 +4,10 @@
 Name:        tmogui.py
 Author:      Hanöfner Harald
 Created:     05.01.2010
-Modified:    19.02.2017
+Modified:    30.05.2017
 Copyright:   (C) 2017-2017 by Hanöfner
 Licence:     GNU General Public License
-Version:     1.5.0
+Version:     1.6.0
 OS:          Windows
 ===============================================================================
 
@@ -17,8 +17,8 @@ Jehovahs Witnesses.
 
 """
 
-__version__ =  "1.5.2"
-__date__ = "17.04.2017"
+__version__ =  "1.6.0"
+__date__ = "30.05.2017"
 __author__ = "Hanöfner Harald"
 
 import wx
@@ -144,14 +144,14 @@ class TMOWin(wx.Frame):
         self.m_items_std.append(item)
 
         self.menu1.AppendSeparator()
-        item = wx.MenuItem(self.menu1, -1, _("Properties...") + "\tCtrl+E")
-        self.menu1.Append(item)
-        self.Bind(wx.EVT_MENU, self.EditProperties, item)
-        self.m_items_std.append(item)
-
         item = wx.MenuItem(self.menu1, -1, _("Project info..."))
         self.menu1.Append(item)
         self.Bind(wx.EVT_MENU, self.ShowInfoWin, item)
+        self.m_items_std.append(item)
+
+        item = wx.MenuItem(self.menu1, -1, _("Project properties...") + "\tCtrl+E")
+        self.menu1.Append(item)
+        self.Bind(wx.EVT_MENU, self.EditProperties, item)
         self.m_items_std.append(item)
 
         self.menu1.AppendSeparator()
@@ -249,7 +249,7 @@ class TMOWin(wx.Frame):
             kind=wx.ITEM_CHECK)
         self.menu5.Append(item)
         self.Bind(wx.EVT_MENU, self.ToggleDetails, item)
-        item.Check(tmoglob.opt["show_details"])
+        item.Check(tmoglob.opt["view/showDetails"])
         self.mt_items_toogle.append(item)
 
         self.menu5.AppendSeparator()
@@ -257,13 +257,13 @@ class TMOWin(wx.Frame):
             kind=wx.ITEM_CHECK)
         self.menu5.Append(item)
         self.Bind(wx.EVT_MENU, self.ToogleGridStyle, item)
-        item.Check(tmoglob.opt["show_grid"])
+        item.Check(tmoglob.opt["view/showGrid"])
 
         item = wx.MenuItem(self.menu5, -1, _("Show zebra style"),
             kind=wx.ITEM_CHECK)
         self.menu5.Append(item)
         self.Bind(wx.EVT_MENU, self.ToogleZebraStyle, item)
-        item.Check(tmoglob.opt["show_zebra"])
+        item.Check(tmoglob.opt["view/showZebra"])
 
         self.menu6 = wx.Menu()
         self.menuBar.Append(self.menu6, _("Extras"))
@@ -303,25 +303,22 @@ class TMOWin(wx.Frame):
         self.SetMenuBar(self.menuBar)
 
         # set status bar
-        self.sb = hhStatusbar.Statusbar(self, 3, [-1, 300, 180], False)
+        self.sb = hhStatusbar.Statusbar(self, 5)
         self.SetStatusBar(self.sb)
         self.SetStatusBarPane(-1)
+        self.sb.Bind(wx.EVT_LEFT_DOWN, self.OnStatusBarMouseLeftDown)
 
         # create progress view
         self.g1 = wx.Gauge(self.sb, -1)
         self.sb.SetChild(0, self.g1)
-        self.sb.ShowChildren(0, False)
+        self.sb.ShowChildren(0, state=False)
         self.progressbar = hhProgressBar.GuiBar(wxgauge=self.g1)
-
-        # create message views for fields > 1
-        style = wx.ALIGN_CENTRE_HORIZONTAL|wx.ST_ELLIPSIZE_END
-        self.sb.SetChild(1, wx.StaticText(self.sb, -1, style=style))
-        self.sb.SetChild(2, wx.StaticText(self.sb, -1, style=style))
 
         # set statusbar timer
         self.timer = wx.PyTimer(self.notifyTime)
         self.timer.Start(1000)
         self.notifyTime()
+        self.sb.FitFields(4)  # initialize the field width for the timer
 
         # set window manager
         self.mgr = aui.AuiManager()
@@ -411,7 +408,7 @@ class TMOWin(wx.Frame):
 
         idn = wx.NewId()
         bmp = tmoimg.bmp(r"properties")
-        self.tb1.AddSimpleTool(idn, "", bmp, _("Properties...") + " (Ctrl+E)")
+        self.tb1.AddSimpleTool(idn, "", bmp, _("Project properties...") + " (Ctrl+E)")
         self.tb1.SetToolDisabledBitmap(idn, bmp.ConvertToDisabled())
         self.Bind(wx.EVT_TOOL, self.EditProperties, id=idn)
         self.t_items_std.append(idn)
@@ -427,7 +424,7 @@ class TMOWin(wx.Frame):
         bmp = tmoimg.bmp(r"details")
         self.tb1.AddCheckTool(idn, "", bmp, bmp, _("Show details"))
         self.tb1.SetToolDisabledBitmap(idn, bmp.ConvertToDisabled())
-        self.tb1.ToggleTool(idn, tmoglob.opt["show_details"])
+        self.tb1.ToggleTool(idn, tmoglob.opt["view/showDetails"])
         self.Bind(wx.EVT_TOOL, self.ToggleDetails, id=idn)
         self.t_items_std.append(idn)
         self.mt_items_toogle.append(idn)
@@ -473,7 +470,7 @@ class TMOWin(wx.Frame):
         self.searchc1 = searchctrl.SearchCtrl(self.tb1, size=(200, -1))
         self.searchc1.SetToolTip(_("Apply with ENTER for searching"))
         self.searchc1.SetDescriptiveText(
-            _search_modes[tmoglob.opt["searchopt"]["mode"]])
+            _search_modes[tmoglob.opt["tree/searchOpt"]["mode"]])
         self.searchc1.SetMenu(wx.Menu())
         self.searchc1.Bind(wx.EVT_SEARCHCTRL_SEARCH_BTN, self.OnSetSearchMenu)
         self.searchc1.Bind(wx.EVT_TEXT_ENTER, self.MarkAllMatches)
@@ -490,7 +487,7 @@ class TMOWin(wx.Frame):
 
         self.tb1.AddSeparator()
         idn = wx.NewId()
-        bmp = tmoimg.bmp(r"pencil")
+        bmp = tmoimg.bmp(r"mark-all")
         self.tb1.AddSimpleTool(idn, "", bmp, _("Mark all matches"))
         self.tb1.SetToolDisabledBitmap(idn, bmp.ConvertToDisabled())
         self.Bind(wx.EVT_TOOL, self.MarkAllMatches, id=idn)
@@ -632,16 +629,16 @@ class TMOWin(wx.Frame):
         start_func = []
 
         # add 'check updates'-method to start buffer
-        if tmoglob.opt["auto_upd_check"]:
+        if tmoglob.opt["general/autoUpdCheck"]:
             start_func.append([self.OnCheckForUpdates, (None, True)])
 
         # add 'open project from cmd or last file'-method to start buffer
         if len(sys.argv) > 1:
             start_func.append([self.OpenProjectDirect,
                 (sys.argv[1],)])
-        elif tmoglob.opt["lastfile"][0] and tmoglob.opt["lastfile"][1]:
+        elif tmoglob.opt["lastFile"][0] and tmoglob.opt["lastFile"][1]:
             start_func.append([self.OpenProjectDirect,
-                (tmoglob.opt["lastfile"][1],)])
+                (tmoglob.opt["lastFile"][1],)])
 
         # do start initial functions
         def execute_start_func():
@@ -671,7 +668,7 @@ class TMOWin(wx.Frame):
         event.Skip()
 
     def OnAppMouseWheel(self, event):
-        if tmoglob.opt["advancedScrolling"]:
+        if tmoglob.opt["general/advScroll"]:
             win2point, mousepoint = wx.FindWindowAtPointer()
             if win2point and win2point.IsEnabled() and not win2point.HasFocus():
                 rotation = event.GetWheelRotation()
@@ -687,6 +684,12 @@ class TMOWin(wx.Frame):
                         direction = rotation < 0
                         win2point.ScrollLines(lines and direction or -lines)
                         return
+        event.Skip()
+
+    def OnStatusBarMouseLeftDown(self, event):
+        field = self.sb.GetFieldToPoint(event.GetPosition())
+        if field == 3:
+            self.EditStudyAllocSettings(None)
         event.Skip()
 
     def OnSpinButton(self, event):
@@ -757,10 +760,10 @@ class TMOWin(wx.Frame):
 
     def notifyTime(self):
         st = tmoglob.uts(time, tmoglob.dt_form_std_long)
-        self.sb.GetChild(2).SetLabel(st)
+        self.sb.SetStatusText(st, 4)
 
     def getCurWorkDir(self):
-        return tmoglob.opt["lastdir"]
+        return tmoglob.opt["lastDir"]
 
     def setProgress(self, curval=0, maxval=0, reset=False):
         if maxval:
@@ -795,7 +798,7 @@ class TMOWin(wx.Frame):
             # check backup dirs
             checkdir = os.path.dirname(fpath).lower()
             backupdirs = []
-            for bpath in tmoglob.opt["backupdirs"]:
+            for bpath in tmoglob.opt["backup/dirs"]:
                 # check computername, if it given
                 if "::" in bpath:
                     computer, bpath = bpath.split("::", 1)
@@ -813,7 +816,7 @@ class TMOWin(wx.Frame):
                     backupdirs.append(bpath)
 
             # save file to backupdir(s) if they given
-            maxnum = tmoglob.opt["maxbackups"]
+            maxnum = tmoglob.opt["backup/maxnum"]
             for backupdir in backupdirs:
                 # create backup root
                 if maxnum and not os.path.exists(backupdir):
@@ -871,16 +874,17 @@ class TMOWin(wx.Frame):
         cell = "<tr><td>{}:</td><td>{}</td></tr>"
         gcells = []
         for group, amount in tmoglob.tol_sorted(groups.items()):
-            group = tmoglob.student_std_groups.get(group, group)
+            group = tmoglob.student_groups.get(group, group)
             gcells.append(cell.format(group, amount))
 
-        # build allocation-typ/study-category correlation string
+        # build assignment-typ/study-category correlation string
         rcells = []
-        relations = tmoglob.p.properties["categories"].relations
-        for atyp in tmoglob.tol_sorted(categories.atypes):
-            scategory = tmoglob.study_categories.get(relations.get(atyp, 1))[1]
-            atyp_str = tmoglob.alloc_std_types.get(atyp, atyp or _("None"))
-            rcells.append(cell.format(atyp_str, scategory))
+        studycat2atypes = categories.get_studycat2atypes()
+        for atype in tmoglob.tol_sorted(studycat2atypes):
+            studycat = tmoglob.study_categories.get(
+                studycat2atypes[atype], _("None"))
+            atype_str = tmoglob.alloc_types.get(atype, atype or _("None"))
+            rcells.append(cell.format(atype_str, studycat))
 
         # build variable mapping
         mapping = {
@@ -889,7 +893,7 @@ class TMOWin(wx.Frame):
             "nodes": "%i" % len(tmoglob.p.meetings.filter_nodes()),
             "sgroups": "%i" % len(categories.sgroups),
             "atypes": "%i" % len(categories.atypes),
-            "relations": "%i" % len(categories.relations),
+            "relations": "%i" % len(categories.atype_rel),
             "models": "%i" % len(tmoglob.p.mmodels.models),
             #
             "students": "%i" % len(students),
@@ -899,7 +903,7 @@ class TMOWin(wx.Frame):
             "female": "%i" % len(students.get_females()),
             "undefined": "%i" % len(students.get_undefined()),
             "groups": "\n".join(gcells),
-            "atype_scategory_relations": "\n".join(rcells),
+            "atype_studycat_relations": "\n".join(rcells),
             }
 
         # replace variables
@@ -910,7 +914,7 @@ class TMOWin(wx.Frame):
         # show message
         title = _("Project info")
         dlg = hhScrollMsgDlg.ScrolledMessageDialog(self, title, htmlmsg,
-            msgmode="WEBVIEW", size=(300, 300))
+            msgmode="WEBVIEW", size=(400, 400))
         dlg.SetFont(wx.SystemSettings.GetFont(wx.SYS_DEFAULT_GUI_FONT))
         dlg.CenterOnParent()
         dlg.ShowModal()
@@ -955,6 +959,20 @@ class TMOWin(wx.Frame):
                     self.UpdateMainView(tree_only_refresh=True)
                     self.SetModify()
                     self.schedulepanel.ResetCopyBuffer()
+            dlg.Destroy()
+
+    def EditStudyAllocSettings(self, event):
+        if tmoglob.p:
+            categories = tmoglob.p.properties["categories"]
+            studycat2atypes = categories.get_studycat2atypes()
+            dlg = propdlg.StudyAllocSettingDialog(self,
+                studycat2atypes=studycat2atypes)
+            if dlg.ShowModal() == wx.ID_OK:
+                new_studycat2atypes = dlg.GetStudyCat2Atypes()
+                if new_studycat2atypes != studycat2atypes:
+                    categories.set_studycat2atypes(new_studycat2atypes)
+                    self.schedulepanel.UpdateStatusbarInfo2Item()
+                    self.SetModify()
             dlg.Destroy()
 
     def EditAssignments(self, event):
@@ -1120,11 +1138,11 @@ class TMOWin(wx.Frame):
         # update caption afterwards; because of correct indication of
         # student number
         num = self.allocationlist.GetItemCount()
-        gender = tmoglob.opt["gender"]
-        log_op = tmoglob.opt["student_groups_logical_op"]
+        gender = tmoglob.opt["alist/gender"]
+        log_op = tmoglob.opt["alist/sgroupsLogicOp"]
         op_sep = " {} ".format(log_op and _("and") or _("or"))
-        sel_sgroups = tmoglob.opt["cur_sel_sgroups"]
-        std_sgroups = tmoglob.student_std_groups
+        sel_sgroups = tmoglob.opt["alist/sgroupsSel"]
+        std_sgroups = tmoglob.student_groups
         sgroups = set(g for g, v in sel_sgroups.items() if v)
 
         if tmoglob.p:
@@ -1284,9 +1302,9 @@ class TMOWin(wx.Frame):
         self.mgr.LoadPerspective(tmoglob.opt["perspective"][1])
         if not self.schedulepanel.IsShown():
             self.ShowPerspective1(None)
-        self.mgr.GetPane(self.detailswin).Show(tmoglob.opt["show_details"])
-        self.mt_items_toogle[0].Check(tmoglob.opt["show_details"])
-        self.tb1.ToggleTool(self.mt_items_toogle[1], tmoglob.opt["show_details"])
+        self.mgr.GetPane(self.detailswin).Show(tmoglob.opt["view/showDetails"])
+        self.mt_items_toogle[0].Check(tmoglob.opt["view/showDetails"])
+        self.tb1.ToggleTool(self.mt_items_toogle[1], tmoglob.opt["view/showDetails"])
         self.ResetGlobalSelectionBuffer()
         self.ResetMainViewPaneIcons()
         self.ResetMenuAndToolbarStates(True)
@@ -1427,10 +1445,10 @@ class TMOWin(wx.Frame):
             return
 
         state = self.mgr.GetPane(self.detailswin).IsShown()^1
-        tmoglob.opt["show_details"] = state
+        tmoglob.opt["view/showDetails"] = state
 
         # before hide save current size of detail pane for later restore
-        if not tmoglob.opt["show_details"]:
+        if not tmoglob.opt["view/showDetails"]:
             tmoglob.opt["perspective"][1] = self.mgr.SavePerspective()
 
         self.mgr.GetPane(self.detailswin).Show(state)
@@ -1440,15 +1458,15 @@ class TMOWin(wx.Frame):
         self.UpdateMainView(tree=False, alist=False, nlist=False)
 
     def ToogleGridStyle(self, event):
-        state = tmoglob.opt["show_grid"]^1
-        tmoglob.opt["show_grid"] = state
+        state = tmoglob.opt["view/showGrid"]^1
+        tmoglob.opt["view/showGrid"] = state
         for win in [self.allocationlist, self.scheduletree, self.nodelist]:
             win.ShowGridStyle(state)
             win.Refresh()
 
     def ToogleZebraStyle(self, event):
-        state = tmoglob.opt["show_zebra"]^1
-        tmoglob.opt["show_zebra"] = state
+        state = tmoglob.opt["view/showZebra"]^1
+        tmoglob.opt["view/showZebra"] = state
         self.scheduletree.ShowZebraStyle(state)
         for win in [self.allocationlist, self.scheduletree, self.nodelist]:
             win.Refresh()
@@ -1501,7 +1519,7 @@ class TMOWin(wx.Frame):
             return
 
         self.ShowMainView()
-        tmoglob.opt["lastdir"] = os.path.dirname(path)
+        tmoglob.opt["lastDir"] = os.path.dirname(path)
         self.SetTitle("%s [%s]" % (self.win_title, path))
 
         # open project
@@ -1528,7 +1546,7 @@ class TMOWin(wx.Frame):
         # load nodes in tree
         today = datetime.datetime.today()
         self.schedulepanel.ResetCopyBuffer()
-        if tmoglob.opt["go2curweek_at_open"]:
+        if tmoglob.opt["general/go2curWeekAtOpen"]:
             self.Go2NearestMeeting(today)
         else:
             self.Go2FirstMeetingOfYear(today.year)
@@ -1537,7 +1555,7 @@ class TMOWin(wx.Frame):
         self.start_threads()
 
         # open notes contingently
-        if tmoglob.opt["show_notes_at_open_project"]:
+        if tmoglob.opt["general/showNotesAtOpen"]:
             if tmoglob.p.properties.get("notes", ""):
                 wx.CallAfter(self.EditProperties, None, 2)
 
@@ -1593,7 +1611,7 @@ class TMOWin(wx.Frame):
         self.setProgress(reset=True)
         self.Enable(True)
 
-        tmoglob.opt["lastdir"] = os.path.dirname(path)
+        tmoglob.opt["lastDir"] = os.path.dirname(path)
         self.SetTitle("%s [%s]" % (self.win_title, path))
         return True
 
@@ -1602,14 +1620,14 @@ class TMOWin(wx.Frame):
             return
 
         if tmoglob.p:
-            tmoglob.opt["lastfile"][1] = tmoglob.p.fname
-            if tmoglob.p.fname and tmoglob.opt["save_also_on_close"]:
+            tmoglob.opt["lastFile"][1] = tmoglob.p.fname
+            if tmoglob.p.fname and tmoglob.opt["backup/atClosing"]:
                 self.create_backup(tmoglob.p.fname)  # evt. make backup
 
             # save last perspective
             tmoglob.opt["dimensions"].save_dim(self.mgr)
         else:
-            tmoglob.opt["lastfile"][1] = None
+            tmoglob.opt["lastFile"][1] = None
         tmoglob.p = None
 
         # reset list and project
@@ -1720,7 +1738,7 @@ class TMOWin(wx.Frame):
 
         # find first meeting of year, if scope extension is ON
         selitem = None
-        if tmoglob.opt["scope_extension"]:
+        if tmoglob.opt["display/scopeExtn"]:
             for item, level in self.scheduletree.IterChildren():
                 if level.data.get_dt().year == year:
                     selitem = item
@@ -1837,13 +1855,13 @@ class TMOWin(wx.Frame):
     def CreateSearchMenu(self, popupmenu):
         call = hhCurry.right
         def setmode(event, mode):
-            tmoglob.opt["searchopt"]["mode"] = mode
+            tmoglob.opt["tree/searchOpt"]["mode"] = mode
             self.searchc1.SetDescriptiveText(_search_modes[mode])
             if self.searchc1.GetValue().strip():
                 self.MarkAllMatches()
 
         def setoption(event, opt):
-            tmoglob.opt["searchopt"][opt] = event.IsChecked()
+            tmoglob.opt["tree/searchOpt"][opt] = event.IsChecked()
             if self.searchc1.GetValue().strip():
                 self.MarkAllMatches()
 
@@ -1852,20 +1870,20 @@ class TMOWin(wx.Frame):
                 kind=wx.ITEM_CHECK)
             popupmenu.Append(item)
             self.Bind(wx.EVT_MENU, call(setmode, mode), item)
-            item.Check(tmoglob.opt["searchopt"]["mode"] == mode)
+            item.Check(tmoglob.opt["tree/searchOpt"]["mode"] == mode)
 
         popupmenu.AppendSeparator()
         item = wx.MenuItem(popupmenu, -1, _("Match case"),
             kind=wx.ITEM_CHECK)
         popupmenu.Append(item)
         self.Bind(wx.EVT_MENU, call(setoption, "matchcase"), item)
-        item.Check(tmoglob.opt["searchopt"]["matchcase"])
+        item.Check(tmoglob.opt["tree/searchOpt"]["matchcase"])
 
         item = wx.MenuItem(popupmenu, -1, _("Inverse"),
             kind=wx.ITEM_CHECK)
         popupmenu.Append(item)
         self.Bind(wx.EVT_MENU, call(setoption, "inverse"), item)
-        item.Check(tmoglob.opt["searchopt"]["inverse"])
+        item.Check(tmoglob.opt["tree/searchOpt"]["inverse"])
 
         return popupmenu
 
@@ -1938,7 +1956,7 @@ class TMOWin(wx.Frame):
         markall = not direction
 
         # initialize search mode
-        searchmode = tmoglob.opt["searchopt"]["mode"]
+        searchmode = tmoglob.opt["tree/searchOpt"]["mode"]
         start_dt, until_end = None, False
         if searchmode == 1:
             start_dt = datetime.datetime.today()
@@ -1956,8 +1974,8 @@ class TMOWin(wx.Frame):
         elif not findstr:
             return
 
-        inverse = tmoglob.opt["searchopt"]["inverse"]
-        flags = re.A if tmoglob.opt["searchopt"]["matchcase"] else re.I|re.A
+        inverse = tmoglob.opt["tree/searchOpt"]["inverse"]
+        flags = re.A if tmoglob.opt["tree/searchOpt"]["matchcase"] else re.I|re.A
         regex = re.compile(tmoglob.get_enhanced_findstr(findstr), flags)
         search_filter = (lambda x:regex.match(x))
 
@@ -2112,8 +2130,7 @@ class TMOWin(wx.Frame):
             msgdlg.Destroy()
 
         except Exception as err:
-            msgdlg = wx.MessageDialog(self,
-                _("Import error:") + "\n%s" % err,
+            msgdlg = wx.MessageDialog(self, "{}".format(err),
                 _("Import error"), wx.OK|wx.ICON_ERROR)
             msgdlg.ShowModal()
             return
@@ -2162,7 +2179,7 @@ class TMOWin(wx.Frame):
                 return
 
             # open meeting import dialog
-            mtyp = 1  # see tmoglob.meeting_std_types
+            mtyp = 1  # see tmoglob.meeting_types
             dlg = importdlg.ImportDialog(self, _("Import meetings"),
                 epubdata, mtyp)
             if dlg.ShowModal() == wx.ID_OK:
@@ -2193,12 +2210,12 @@ class TMOWin(wx.Frame):
     def GetPendingNotifyNodes(self):
         if tmoglob.p:
             mindt = datetime.datetime.today()
-            maxdt = mindt + datetime.timedelta(tmoglob.opt["email_period"])
+            maxdt = mindt + datetime.timedelta(tmoglob.opt["email/period"])
             pending_nodes = []
             for node in tmoglob.p.meetings.get_nodes2period(mindt, maxdt):
                 mailto = tmodata.get_student2node(node).mailto
                 if not mailto or node.is_dt_in_past() or \
-                     node.is_notified_in_period(tmoglob.opt["email_period"]):
+                     node.is_notified_in_period(tmoglob.opt["email/period"]):
                     continue
                 pending_nodes.append(node)
             return pending_nodes
@@ -2218,7 +2235,7 @@ class TMOWin(wx.Frame):
         try:
             while not thread.stop.wait(1):
                 # signalizing pending nodes
-                if tmoglob.opt["email_signalize"]:
+                if tmoglob.opt["email/signalize"]:
                     if self.GetPendingNotifyNodes():
                         for i in range(1,11):
                             # signal blinking bitmap
@@ -2288,10 +2305,10 @@ class TMOWin(wx.Frame):
 
         # if consider_interval is True, then do checking only when necessary
         if consider_interval:
-            if not tmoglob.opt["newupdavailable"]:
-                if tmoglob.opt["lastupdcheck"]+(3600*24*7) >= sec2epoche:
+            if not tmoglob.opt["newUpdAvailable"]:
+                if tmoglob.opt["lastUpdCheck"]+(3600*24*7) >= sec2epoche:
                     return
-        tmoglob.opt["lastupdcheck"] = sec2epoche
+        tmoglob.opt["lastUpdCheck"] = sec2epoche
 
         # start update checking in a separate thread
         updater = tmoglob.UpdaterThread()
@@ -2325,24 +2342,36 @@ class TMOWin(wx.Frame):
                 _("Error"), wx.OK|wx.ICON_ERROR)
             msgdlg.ShowModal()
             return
-        elif updater.upd_info:
-            latestversion = updater.upd_info
+        elif updater.upd_version:
+            latestversion = updater.upd_version
         else:
             return
 
         # show results and reset version dependent options if necassary
-        tmoglob.opt["newupdavailable"] = is_upd = (latestversion != __version__)
-        if is_upd:
-            msg = _("There is an update for the TMOrganizer available!\n"
-                "You can download the new version {version} from the "
-                "homepage.").format(version=latestversion)
-        elif not event:
-            return  # don't show 'no version msg', if method starts without evt
-        else:
+        tmoglob.opt["newUpdAvailable"] = is_upd = (latestversion != __version__)
+        if not is_upd and not event:
+            return  # don't show 'no version msg' if method starts without evt
+        elif not is_upd:
             msg = _("Update check: No new version found!")
-        msgdlg = wx.MessageDialog(self, msg,
-            _("Information"), wx.OK|wx.ICON_INFORMATION)
-        msgdlg.ShowModal()
+            msgdlg = wx.MessageDialog(self, msg,
+                _("Information"), wx.OK|wx.ICON_INFORMATION)
+            msgdlg.ShowModal()
+            return
+
+        # show update-message
+        htmlmsg = tmoglob.update_info_template.format(
+            newversion=latestversion,
+            changelogurl=tmoglob.get_web_url_lang_domain("changelog.html"),
+            downloadurl=tmoglob.get_web_url_lang_domain("download.html"),
+            )
+
+        title = _("Update info")
+        dlg = hhScrollMsgDlg.ScrolledMessageDialog(self, title, htmlmsg,
+            msgmode="HTML", size=(500, 220), style=wx.DEFAULT_DIALOG_STYLE)
+        dlg.SetFont(wx.SystemSettings.GetFont(wx.SYS_DEFAULT_GUI_FONT))
+        dlg.ShowGoButtons(False)
+        dlg.CenterOnParent()
+        dlg.ShowModal()
 
     def OnInfo(self, event):
         htmlmsg = tmoglob.about_info_template.format(
@@ -2354,7 +2383,7 @@ class TMOWin(wx.Frame):
             licfile=r"license.txt",
             )
 
-        title = _("TMOrganizer - About")
+        title = _("About TMOrganizer")
         dlg = hhScrollMsgDlg.ScrolledMessageDialog(self, title, htmlmsg,
             msgmode="HTML", size=(400, 320), style=wx.DEFAULT_DIALOG_STYLE)
         dlg.SetFont(wx.SystemSettings.GetFont(wx.SYS_DEFAULT_GUI_FONT))
@@ -2378,11 +2407,11 @@ class TMOWin(wx.Frame):
         self.mgr.UnInit()
 
         # save last file relativ to appdir (if it is relativ!)
-        if tmoglob.opt["lastfile"][1]:
+        if tmoglob.opt["lastFile"][1]:
             try:
-                if tmoglob.opt["lastfile"][1].startswith(tmoglob.appdir):
-                    tmoglob.opt["lastfile"][1] = os.path.relpath(
-                        tmoglob.opt["lastfile"][1], tmoglob.appdir)
+                if tmoglob.opt["lastFile"][1].startswith(tmoglob.appdir):
+                    tmoglob.opt["lastFile"][1] = os.path.relpath(
+                        tmoglob.opt["lastFile"][1], tmoglob.appdir)
             except ValueError:
                 pass
 
@@ -2406,10 +2435,10 @@ class TMOWin(wx.Frame):
                 except NameError:
                     # if __file__ isn't available, it was freezed with cx_Freeze
                     args = [sys.executable]
-                if not tmoglob.opt["lastfile"][0]:
-                    if tmoglob.opt["lastfile"][1]:
+                if not tmoglob.opt["lastFile"][0]:
+                    if tmoglob.opt["lastFile"][1]:
                         # open last file always if auto restart was triggered
-                        args.append(tmoglob.opt["lastfile"][1])
+                        args.append(tmoglob.opt["lastFile"][1])
                 subprocess.Popen(args)
 
 
@@ -2450,10 +2479,11 @@ class BaseApp(wx.App):
 
     def loadOptions(self):
         cfgpath = os.path.join(tmoglob.configdir, r"options")
+        default = tmoglob.default_opt
 
         opt = hhOptFile.OptFile(cfgpath)
-        opt.load(tmoglob.default_opt)
-        #opt.reset(tmoglob.default_opt, "dimensions", "perspective")
+        opt.load(default, sort=True)
+        #opt.reset(default, "dimensions", "perspective")
 
         tmoglob.opt = opt  # set as global activ options
         if __version__ == opt.get("version"):
@@ -2465,13 +2495,13 @@ class BaseApp(wx.App):
         # reset options for version < 1.1.1
         if [0] < curversion < [1, 1, 1]:
             # reset some options
-            opt.reset(tmoglob.default_opt, "email_notify_msg")
+            opt.reset(default, "email/notifyMsg")
 
         # reset options for version < 1.3.0
         if [0] < curversion < [1, 3, 0]:
-            opt.reset(tmoglob.default_opt, "cur_sel_sgroups",
-                "cur_sel_atypes", "ask_before_swap", "fold_expired_meetings",
-                "email_notify_subject", "email_notify_msg")
+            opt.reset(default, "alist/sgroupsSel",
+                "alist/atypesSel", "display/askAtSwap", "display/foldExpiredMtg",
+                "email/notifySubj", "email/notifyMsg")
 
             # remove old/obsolete files
             tmoglob.remove_path(tmoglob.appdir, "license.txt")
@@ -2494,10 +2524,81 @@ class BaseApp(wx.App):
 
         # reset options for version < 1.5
         if [0] < curversion < [1, 5, 0]:
-            opt.reset(tmoglob.default_opt, "dimensions", "perspective")
+            opt.reset(default, "dimensions", "perspective")
+
+        # reset options for version < 1.6
+        if [0] < curversion < [1, 6, 0]:
+            old2new_names = {  # option renaming from up to this version!
+                "lastupdcheck": "lastUpdCheck",
+                "newupdavailable": "newUpdAvailable",
+                "lastdir": "lastDir",
+                "lastfile": "lastFile",
+                "show_grid": "view/showGrid",
+                "show_zebra": "view/showZebra",
+                "show_details": "view/showDetails",
+                "auto_upd_check": "general/autoUpdCheck",
+                "show_notes_at_open_project": "general/showNotesAtOpen",
+                "go2curweek_at_open": "general/go2curWeekAtOpen",
+                "advancedScrolling": "general/advScroll",
+                "hide_meeting_title": "display/hideMtgTitle",
+                "show_exact_time": "display/show_exact_time",
+                "details_at_dnd": "display/detailsAtDnd",
+                "ask_before_swap": "display/askAtSwap",
+                "menu_at_dnd": "display/popupAtDnd",
+                "fold_blocked_meetings": "display/foldBlckMtg",
+                "fold_expired_meetings": "display/foldExpiredMtg",
+                "scope_extension": "display/scopeExtn",
+                "print_usertemp_dir": "print/userTempDir",
+                "converter_cmd": "print/convCmd",
+                "ign_bg_fg_colors": "print/ignColors",
+                "save_pdf2path": "print/pdfToPath",
+                "show_print_status": "print/showStatus",
+                "auto_close_print_status": "print/autoCloseStatus",
+                "last_atypes": "print/lastAtypes",
+                "check_stud_in_warn_period": "warning/stdntInPeriod",
+                "check_asst_in_warn_period": "warning/assistInPeriod",
+                "check_family2stud_at_day": "warning/familyNameToStdnt",
+                "check_family2asst_at_day": "warning/familyNameToAssist",
+                "check_student_amsg": "warning/stdntAllocMsg",
+                "check_assistant_amsg": "warning/assistAllocMsg",
+                "check_absences": "warning/absences",
+                "ign_already_assigned": "warning/ignAssigned",
+                "ign_amsg_at_new_assign": "warning/ignAllocMsgForNew",
+                "warn_at_node_dlg": "warning/atNodeDlg",
+                "warn_period": "warning/period",
+                "email_username": "email/userName",
+                "email_address": "email/address",
+                "smtp_host": "email/smtpHost",
+                "smtp_port": "email/smtpPort",
+                "email_pwd_file": "email/pwdFile",
+                "email_period": "email/period",
+                "email_signalize": "email/signalize",
+                "email_attach_ics": "email/attachIcs",
+                "email_notify_subject": "email/notifySubj",
+                "email_notify_msg": "email/notifyMsg",
+                "email_notify_is_html": "email/notifyIsHtml",
+                "email_font": "email/font",
+                "email_fontsize": "email/fontSize",
+                "mail_cc": "email/mailToCc",
+                "backupdirs": "backup/dirs",
+                "maxbackups": "backup/maxnum",
+                "save_also_on_close": "backup/atClosing",
+                "searchopt": "tree/searchOpt",
+                "searchopt2": "nlist/searchOpt",
+                "cur_sel_sgroups": "alist/sgroupsSel",
+                "cur_sel_atypes": "alist/atypesSel",
+                "student_groups_logical_op": "alist/sgroupsLogicOp",
+                "gender": "alist/gender",
+                "consider_allocation_as_assistant": "alist/mindAllocAsAssist",
+                "show_inactiv_user": "slist/showInactvUser",
+                }
+            opt.rename(old2new_names)
 
         # set new version string
         opt["version"] = __version__
+
+        # tidy obsolete options; do it if all modifications/adaptions done
+        opt.tidy(default)
 
 if __name__ == '__main__':
     BaseApp(redirect=False)
