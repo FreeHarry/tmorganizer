@@ -1,5 +1,5 @@
 # ============================================================================ #
-# Author and Copyright © 2018-2020 Harald Hanöfner
+# Author and Copyright © 2018-2023 Harald Hanöfner
 # MIT License
 # ============================================================================ #
 
@@ -10,20 +10,18 @@ Configuration file for the Sphinx documentation builder.
 import sys
 from pathlib import Path
 
-pkgdir = Path("..", "..").resolve()
+pkgdir = Path("..", "..", "src").resolve()
 sys.path.insert(0, str(pkgdir))
 
-from tmorganizer import PKG_INFO  # isort:skip
-
+from tmorganizer import VERSION  # isort:skip
 
 # ============================================================================ #
 # Project information
 
-project = PKG_INFO["title"]
-copyright = PKG_INFO["copyright"].split("©")[-1].strip()
-author = PKG_INFO["author"]
-version = release = PKG_INFO["version"]
-
+project = "TMOrganizer"
+copyright = "2016-2023 Harald Hanöfner"
+author = "Harald Hanöfner"
+version = release = VERSION
 
 # ============================================================================ #
 # General configuration
@@ -31,7 +29,9 @@ version = release = PKG_INFO["version"]
 # Add any Sphinx extension module names here, as strings. They can be
 # extensions coming with Sphinx (named 'sphinx.ext.*') or your custom
 # ones.
-extensions = []
+extensions = [
+    "myst_parser",
+]
 
 # Global definitions included as prolog of each file.
 rst_prolog = Path("global.rst").read_text(encoding="utf-8")
@@ -46,7 +46,7 @@ templates_path = ["templates"]
 # You can specify multiple suffix as a list of string:
 #
 # source_suffix = ['.rst', '.md']
-source_suffix = ".rst"
+source_suffix = [".rst", ".md"]
 
 # The master toctree document.
 master_doc = "index"
@@ -56,7 +56,6 @@ master_doc = "index"
 #
 # This is also used if you do content translation via gettext catalogs.
 # Usually you set "language" from the command line for these cases.
-language = ""
 locale_dirs = ["locale"]
 gettext_compact = False
 
@@ -68,6 +67,16 @@ exclude_patterns = ["global.rst"]
 # The name of the Pygments (syntax highlighting) style to use.
 pygments_style = "sphinx"
 
+# Switch off that Sphinx verifies server certifications. It is necessary to
+# avoid ssl-certificate problems behind a proxy when using the 'intersphinx'
+# extensions.
+tls_verify = False
+
+# We want suppress the following warnings
+suppress_warnings = ["myst.header"]
+
+# Convert quotes and dashes to typographically correct entities.
+smartquotes = False
 
 # ============================================================================ #
 # Options for HTML output
@@ -80,15 +89,13 @@ html_theme = "bizstyle"
 # Add any paths that contain custom static files (such as style sheets) here,
 # relative to this directory. They are copied after the builtin static files,
 # so a file named "default.css" will overwrite the builtin "default.css".
-html_static_path = ["static", str(Path("../" * 5 + "reStructuredText/styles"))]
+html_static_path = ["static"]
 
 # These paths are either relative to html_static_path
 # or fully qualified paths (eg. https://...)
 html_css_files = ["bizstyle-custom.css", "colors.css"]
 
-
 # ============================================================================ #
-# Options for HTMLHelp output
+# Options for extensions
 
-# Output file base name for HTML help builder.
-htmlhelp_basename = PKG_INFO["name"]
+myst_heading_anchors = 4

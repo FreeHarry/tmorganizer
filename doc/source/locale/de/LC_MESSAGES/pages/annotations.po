@@ -5,9 +5,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: CadManager\n"
+"Project-Id-Version:  CadManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-04-05 16:09+0200\n"
+"POT-Creation-Date: 2023-10-29 14:59+0100\n"
 "PO-Revision-Date: 2020-04-05 16:26+0200\n"
 "Last-Translator: Hanöfner Harald\n"
 "Language: de\n"
@@ -16,12 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.8.0\n"
-"X-Generator: Poedit 2.3\n"
-
-#: ../../source/pages/annotations.rst:9
-msgid "IE=edge"
-msgstr ""
+"Generated-By: Babel 2.13.1\n"
 
 #: ../../source/pages/annotations.rst:3
 msgid "Annotations"
@@ -29,11 +24,11 @@ msgstr "Anmerkungen"
 
 #: ../../source/pages/annotations.rst:5
 msgid ""
-"This page contains some additional explanations and specifications to this "
-"manual."
+"This page contains some additional explanations and specifications to "
+"this manual."
 msgstr ""
-"Diese Seite enthält einige zusätzliche Erklärungen und Spezifikationen zu "
-"diesem Handbuch."
+"Diese Seite enthält einige zusätzliche Erklärungen und Spezifikationen zu"
+" diesem Handbuch."
 
 #: ../../source/pages/annotations.rst:11
 msgid "Wildcards"
@@ -45,9 +40,9 @@ msgid ""
 "more characters and simplify e.g. search engines. The table below shows "
 "the Unix shell-style wildcards supported within the TMOrganizer."
 msgstr ""
-"Wildcards sind Platzhalter. Sie repräsentieren eines oder mehrere Zeichen "
-"und vereinfachen z.B. Suchanfragen. Die Tabelle unten zeigt die Unix shell-"
-"style wildcards, die im TMOrganizer unterstützt werden."
+"Wildcards sind Platzhalter. Sie repräsentieren eines oder mehrere Zeichen"
+" und vereinfachen z.B. Suchanfragen. Die Tabelle unten zeigt die Unix "
+"shell-style wildcards, die im TMOrganizer unterstützt werden."
 
 #: ../../source/pages/annotations.rst:18
 msgid "Wildcard"
@@ -95,10 +90,10 @@ msgid ""
 "one after another. You can separate them with a vertical bar (``|``) and "
 "each pattern will be treated isolated (e.g. ``pattern-1|pattern-2``)."
 msgstr ""
-"Der TMOrganizer unterstützt zusätzlich den Gebrauch von multiplen Wildcard-"
-"Mustern hintereinander. Sie lassen sich durch einen senkrechten Strich ``|"
-"`` separieren, wobei dann jedes Muster isoliert betrachtet wird (z.B. "
-"``Muster-1|Muster-2``)."
+"Der TMOrganizer unterstützt zusätzlich den Gebrauch von multiplen "
+"Wildcard-Mustern hintereinander. Sie lassen sich durch einen senkrechten "
+"Strich ``|`` separieren, wobei dann jedes Muster isoliert betrachtet wird"
+" (z.B. ``Muster-1|Muster-2``)."
 
 #: ../../source/pages/annotations.rst:36
 msgid "Regular expressions"
@@ -106,14 +101,14 @@ msgstr "Reguläre Ausdrücke"
 
 #: ../../source/pages/annotations.rst:38
 msgid ""
-"Regular expressions opens are powerful kind of search. The TMOrganizer use "
-"the syntax of the programming language ``Python``. Within a regular "
+"Regular expressions opens are powerful kind of search. The TMOrganizer "
+"use the syntax of the programming language ``Python``. Within a regular "
 "expression some specific characters are metacharacters with a special "
 "meaning (e.g. ``| ? + - * ^ \\ $``). The meta-quality can be nullified "
 "with a preceding backslash (``\\``). All other characters are literal."
 msgstr ""
-"Reguläre Ausdrücke eröffnen eine mächtige Form der Suche. Der TMOrganizer "
-"nutzt die Syntax der Programmiersprache ``Python``. Innerhalb eines "
+"Reguläre Ausdrücke eröffnen eine mächtige Form der Suche. Der TMOrganizer"
+" nutzt die Syntax der Programmiersprache ``Python``. Innerhalb eines "
 "regulären Ausdrucks gibt es bestimmte Metazeichen mit einer speziellen "
 "Bedeutung (z.B. ``| ? + - * ^ \\ $``). Die Metaqualität kann aufgehoben "
 "werden indem man einen Backslash (``\\``) davor stellt. Alle anderen "
@@ -165,8 +160,8 @@ msgstr "``.``"
 
 #: ../../source/data/regex-chars.csv:1
 msgid ""
-"Normally matches any character except a newline. Within ``[]`` the dot is "
-"literal."
+"Normally matches any character except a newline. Within ``[]`` the dot is"
+" literal."
 msgstr ""
 "Steht normalerweise für jedes Zeichen außer dem Zeilenendezeichen. "
 "Innerhalb ``[]`` steht es für sich selbst."
@@ -201,8 +196,8 @@ msgstr "``{M,N}``"
 
 #: ../../source/data/regex-chars.csv:1
 msgid ""
-"Denotes the minimum ``M`` and the maximum ``N`` match count. ``M`` can be "
-"0 and ``N`` can be omitted."
+"Denotes the minimum ``M`` and the maximum ``N`` match count. ``M`` can be"
+" 0 and ``N`` can be omitted."
 msgstr ""
 "Kennzeichnet das Minimum ``M`` und das Maximum ``N`` an Wiederholungen. "
 "``M`` kann 0 sein und ``N`` kann weggelassen werden."
@@ -264,8 +259,8 @@ msgid ""
 "Matches an alphanumeric character, including ``_``. Normally the same as "
 "``[A-Za-z0-9_]``."
 msgstr ""
-"Steht für ein alpha-numerisches Zeichen, ``_`` eingeschlossen. Entspricht "
-"normalerweise ``[A-Za-z0-9_]``."
+"Steht für ein alpha-numerisches Zeichen, ``_`` eingeschlossen. Entspricht"
+" normalerweise ``[A-Za-z0-9_]``."
 
 #: ../../source/data/regex-chars.csv:1
 msgid "``\\W``"
@@ -293,8 +288,8 @@ msgid ""
 "Syntax <https://docs.python.org/3/library/re.html#regular-expression-"
 "syntax>`_."
 msgstr ""
-"Für weitere Details und Information siehe auch `Python Regular Expression "
-"Syntax <https://docs.python.org/3/library/re.html#regular-expression-"
+"Für weitere Details und Information siehe auch `Python Regular Expression"
+" Syntax <https://docs.python.org/3/library/re.html#regular-expression-"
 "syntax>`_."
 
 #: ../../source/pages/annotations.rst:58
@@ -383,8 +378,7 @@ msgstr "CTRL+A"
 
 #: ../../source/data/shortcuts.csv:1
 msgid "Select all objects in the list (only if multi selection is allowed)."
-msgstr ""
-"Markiert alle Objekte der Liste (nur wenn multiple Selektion erlaubt)."
+msgstr "Markiert alle Objekte der Liste (nur wenn multiple Selektion erlaubt)."
 
 #: ../../source/data/shortcuts.csv:1
 msgid "CTRL+SHIFT+A"
@@ -504,8 +498,7 @@ msgstr "F9"
 
 #: ../../source/data/shortcuts.csv:1
 msgid "Maximize/restore the Main view window."
-msgstr ""
-"Maximieren/Wiederherstellen des Zusammenkunftsbaums der Hauptansicht."
+msgstr "Maximieren/Wiederherstellen des Zusammenkunftsbaums der Hauptansicht."
 
 #: ../../source/data/shortcuts.csv:1
 msgid ":steel:`Other`"
@@ -522,3 +515,94 @@ msgstr "ESC"
 #: ../../source/data/shortcuts.csv:1
 msgid "Close opened dialogs."
 msgstr "Schließt geöffnete Dialoge."
+
+#~ msgid "alloc-hint.png"
+#~ msgstr ""
+
+#~ msgid "assistant.png"
+#~ msgstr ""
+
+#~ msgid "block-symbol.png"
+#~ msgstr ""
+
+#~ msgid "box-empty.png"
+#~ msgstr ""
+
+#~ msgid "box-exclude.png"
+#~ msgstr ""
+
+#~ msgid "box-include.png"
+#~ msgstr ""
+
+#~ msgid "clear.png"
+#~ msgstr ""
+
+#~ msgid "group.png"
+#~ msgstr ""
+
+#~ msgid "jnode-room1.png"
+#~ msgstr ""
+
+#~ msgid "jnode-std.png"
+#~ msgstr ""
+
+#~ msgid "link-symbol.png"
+#~ msgstr ""
+
+#~ msgid "logical-and.png"
+#~ msgstr ""
+
+#~ msgid "logical-or.png"
+#~ msgstr ""
+
+#~ msgid "mnode-block.png"
+#~ msgstr ""
+
+#~ msgid "mnode.png"
+#~ msgstr ""
+
+#~ msgid "node.png"
+#~ msgstr ""
+
+#~ msgid "show-hidden.png"
+#~ msgstr ""
+
+#~ msgid "smiley.png"
+#~ msgstr ""
+
+#~ msgid "student-archived.png"
+#~ msgstr ""
+
+#~ msgid "student-female.png"
+#~ msgstr ""
+
+#~ msgid "student-male.png"
+#~ msgstr ""
+
+#~ msgid "student-passive.png"
+#~ msgstr ""
+
+#~ msgid "student.png"
+#~ msgstr ""
+
+#~ msgid "warn-absence.png"
+#~ msgstr ""
+
+#~ msgid "warn-family.png"
+#~ msgstr ""
+
+#~ msgid "warn-period.png"
+#~ msgstr ""
+
+#~ msgid "write-off.png"
+#~ msgstr ""
+
+#~ msgid "write-on.png"
+#~ msgstr ""
+
+#~ msgid "write-refresh.png"
+#~ msgstr ""
+
+#~ msgid "IE=edge"
+#~ msgstr ""
+

@@ -76,7 +76,7 @@ use `wildcards` (``*`` and ``?``) to specify the folder. In the
 case of the latter, the asterisk sign (``*``) stands for zero or more characters
 and the question mark (``?``) for one single character. For instance, if the
 cloud folder correlates to the path ``C:\Users\MyName\Google Drive\TMOrganizer``
-it is sufficient to enter ``*\Google Drive\*`` in the text field. Then, if there
+it is sufficient to enter ``*\Google Drive\*`` in the text field. Then, if there
 a TMO-Project in this folder and it is opened, the checking of write permissions
 is active for this project.
 
@@ -99,7 +99,7 @@ restart automatically.
 Print templates
 ^^^^^^^^^^^^^^^
 
-Sets the language for the `Print templates </pages/configuration/printing>`. A
+Sets the language for the `Print templates </pages/configuration/printing>`. A
 selection menu shows all currently available languages.
 
 Display
@@ -111,18 +111,27 @@ Hide the title of meeting nodes
 Hides the title of all meeting nodes. Only the current date and the type of the
 meeting is shown.
 
-Show the exact time of assignments in the title of all nodes
-------------------------------------------------------------
+Time indication in the title of all assignment nodes
+----------------------------------------------------
 
-Shows the exact time of assignments in the title of all nodes. If inactive, you
-will see the time only in the top node (the meeting node itself).
+Indicates the exact time of all assignments within the title of all nodes. If
+inactive, you will see the time only in the top node (the meeting node itself).
 
-Show details at student or assignment drag and drop
----------------------------------------------------
+Details at student or assignment drag and drop
+----------------------------------------------
 
 Shows additional details in the info-box at the cursor during the drag-and-drop
 process (e.g. the student group, the kind of the allocation and the student
 allocation note).
+
+Family name first (before the first name)
+-----------------------------------------
+
+If activated, the family name will be displayed first and the first name
+following it. Otherwise the format is vice versa.
+
+This option will have an effect everywhere in the application where names are
+displayed, including when printing.
 
 | ---
 
@@ -342,6 +351,10 @@ My e-mail account
        didn't defined a password here, then it have to be entered before each
        notification process of the current instance).
 
+       **Note:** If you are not sure about the security of your local user
+       directory or you don't understand what it meant, do NOT enter anything
+       here.
+
 .. _check_period:
 
 Check period for pending notifications
@@ -356,7 +369,7 @@ Signalize pending notifications in the toolbar
 ----------------------------------------------
 
 If active, then you will see the notification button in the
-`/pages/elements/toolbar` is blinking as soon as there are new pending
+`/pages/elements/toolbar` is blinking as soon as there are new pending
 notifications within the check period.
 
 Attach an iCalendar (.ics) information

@@ -1,0 +1,170 @@
+
+
+<!doctype html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>E-Mail notification &#8212; TMOrganizer 2.5.0b1 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../../_static/bizstyle.css?v=532c1bf3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/bizstyle-custom.css?v=2d0cd3b7" />
+    <link rel="stylesheet" type="text/css" href="../../_static/colors.css?v=a66d6bec" />
+    
+    <script src="../../_static/documentation_options.js?v=874d1772"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/bizstyle.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Annotations" href="../annotations.html" />
+    <link rel="prev" title="Printing and Print templates" href="printing.html" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <!--[if lt IE 9]>
+    <script src="_static/css3-mediaqueries.js"></script>
+    <![endif]-->
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../annotations.html" title="Annotations"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="printing.html" title="Printing and Print templates"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">TMOrganizer 2.5.0b1 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Configuration</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">E-Mail notification</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="e-mail-notification">
+<h1>E-Mail notification<a class="headerlink" href="#e-mail-notification" title="Link to this heading">¶</a></h1>
+<p>The TMOrganizer offers a way to notify students per e-mail about its future
+assignments.</p>
+<section id="functionality">
+<h2>Functionality<a class="headerlink" href="#functionality" title="Link to this heading">¶</a></h2>
+<p>Three conditions should be fulfilled for a successful electronic notification:</p>
+<ul class="simple">
+<li><p>The data to about your own mailbox has to be set correctly in the
+<a class="reference internal" href="settings.html#email"><span class="std std-ref">Settings</span></a>.</p></li>
+<li><p>Student email addresses have to be registered in the
+<a class="reference internal" href="../administration/students.html"><span class="doc">Student manager</span></a>. I advise to always ask for the students
+permission, before saving or adding any email address.</p></li>
+<li><p>No notifications can be sent for past assignments or assignments whose
+meeting is locked in the <a class="reference internal" href="../elements/mainview.html"><span class="doc">Main view</span></a>.</p></li>
+</ul>
+<p>The notification itself can be send manually over the context menus of
+<a class="reference internal" href="../elements/mainview.html"><span class="doc">Main view</span></a> and <a class="reference internal" href="../administration/assignments.html"><span class="doc">Assignment manager</span></a>, or by
+clicking on the notification button in the <a class="reference internal" href="../elements/toolbar.html"><span class="doc">Toolbar</span></a>. If you
+have already notified a student, a dialog box will pop up and ask whether you
+want to send again.</p>
+<section id="notification-dialog">
+<span id="notify-dlg"></span><h3>Notification dialog<a class="headerlink" href="#notification-dialog" title="Link to this heading">¶</a></h3>
+<p>This dialog is opened each time you start an e-mail-notification. It shows a
+summary of all manually or automatically chosen students and gives you a last
+option to decide explicit, which student you really want to notify. Optionally
+you can notify the assistants with <code class="docutils literal notranslate"><span class="pre">Cc</span></code> and/or attach a global comment to the
+outgoing notifications.</p>
+<p>Your mailbox password is automatically taken from the Settings (if set there) or
+you can set/edit it directly in the password field of the dialog (the change
+made will be saved temporarily for this instance only).</p>
+<p>If defined in the Settings, an iCalendar-file (<code class="docutils literal notranslate"><span class="pre">.ics</span></code>) is attached to all
+outgoing notifications.</p>
+</section>
+<section id="signaling-of-pending-notifications">
+<h3>Signaling of pending notifications<a class="headerlink" href="#signaling-of-pending-notifications" title="Link to this heading">¶</a></h3>
+<p>The automatic under the Toolbar searches for all future assignments (past
+assignments are excluded). The option <a class="reference internal" href="settings.html#check-period"><span class="std std-ref">Check period</span></a> in
+the Settings allows you to set a from-to time preference. The automatic ignores
+students without an email-address.</p>
+</section>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="../../index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">E-Mail notification</a><ul>
+<li><a class="reference internal" href="#functionality">Functionality</a><ul>
+<li><a class="reference internal" href="#notification-dialog">Notification dialog</a></li>
+<li><a class="reference internal" href="#signaling-of-pending-notifications">Signaling of pending notifications</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="printing.html"
+                          title="previous chapter">Printing and Print templates</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="../annotations.html"
+                          title="next chapter">Annotations</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../../_sources/pages/configuration/mailing.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../annotations.html" title="Annotations"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="printing.html" title="Printing and Print templates"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">TMOrganizer 2.5.0b1 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >Configuration</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">E-Mail notification</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2016-2023 Harald Hanöfner.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

@@ -1,5 +1,5 @@
 # ============================================================================ #
-# Author and Copyright © 2019-2020 Harald Hanöfner
+# Author and Copyright © 2019-2023 Harald Hanöfner
 # MIT License
 # ============================================================================ #
 
@@ -12,7 +12,7 @@ import os
 import shutil
 from pathlib import Path
 
-HERE = Path(os.path.abspath(__file__)).parent
+HERE = Path(__file__).resolve().parent
 IS_WINNT = os.name == "nt"
 
 # ============================================================================ #
@@ -20,22 +20,25 @@ IS_WINNT = os.name == "nt"
 
 sourcedir = "source"
 builddir = "build"
-sphinxopts = ""
-
-builders = ["html", "htmlhelp"]
+sphinxopts = []
 translations = ["de"]
-hhc = Path(os.path.expandvars("%ProgramFiles(x86)%/HTML Help Workshop/hhc.exe"))
+
+# Only for automatic mode.
+builders = ["html"]
 
 
 def postprocess(lang, builder, builddir):
-    """Copy the chm-archiv to the right folder in the applications docpath"""
-    if builder == "htmlhelp" and IS_WINNT:
-        chm = list(Path(builddir, builder).glob("*.chm"))
-        if chm:
-            app_docpath = Path("..") / "tmorganizer/doc" / (lang or "en")
-            print("copying '{}' to '{}'".format(chm[0], app_docpath))
+    """
+    Copy the html directory build to the right folder in the applications
+    docpath.
+    """
+    if builder == "html":
+        html_doc = Path(builddir, builder)
+        if html_doc.exists():
+            subdir = "{}-{}".format(lang or "en", builder)
+            app_docpath = Path("..") / "src/tmorganizer/doc" / subdir
             os.makedirs(app_docpath, exist_ok=True)
-            try:
-                shutil.copy2(chm[0], app_docpath)
-            except shutil.SameFileError as err:
-                pass
+            print("copying '{}' to '{}'".format(html_doc, app_docpath))
+            if app_docpath.exists():
+                shutil.rmtree(app_docpath)
+            shutil.copytree(html_doc, app_docpath)

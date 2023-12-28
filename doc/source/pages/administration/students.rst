@@ -221,4 +221,4 @@ Allocation note
 If an allocation note has been attached to a student, it will be shown during
 the allocation process. It could be any important information that should be
 visible at allocating. See also the explanations to the
-`allocation process <alloc_process>`. 
+`allocation process <alloc_process>`. 

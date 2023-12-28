@@ -2,7 +2,23 @@
 If you have any suggestions or comments, feel free to contact me per mail.
 
 ## Roadmap
--
+- Rewrite print functionality with jinja2 templates and html/pdf output.
+- Fill Epilog/Prolog automatically with chairman in Print templates.
+- Check Auto-Col-Size function on linux.
+- Add consistency check. No-Problem-Msg could be: 'No obvious problems found.'
+- Improve behavior if there are pending/incomplete events in the loop when they
+  were called with `wx.CallAfter`. If we currently open the app and immediately
+  close it again, we got errors when accessing objects from CallAfter-Callable's
+  during the app is closing (after `self.Destory()`). Maybe a different approach
+  is necessary. Maybe own CallAfter-Threads which we can close safely when
+  finishing the app.
+- Code refactoring
+  - Use new `pathlib` instead of `os.path`.
+- Check if the generation of the documentation can be automatized/integrated in
+  the main-build process.
+- Add templates for `public talks` and for the `service schedule`.
+- Separated language selection also for schemes and notification messages.
+- Make templates and schemes translatable with gettext, po/mo-files and Poedit.
 
 ## Potential features or ideas
 - Add a reminder function for important, upcoming events.
@@ -27,7 +43,7 @@ If you have any suggestions or comments, feel free to contact me per mail.
   Allocation-Dialog.
 
 ## Rejected features
-- Undo/redo: Currently not really needed especially in accordance to its
+- Undo/redo: Currently not really needed, especially in accordance to its
   implementation effort.
 
 ## Other notes

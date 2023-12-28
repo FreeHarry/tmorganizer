@@ -8,21 +8,17 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-04-06 12:43+0200\n"
-"PO-Revision-Date: 2020-04-06 12:48+0200\n"
+"POT-Creation-Date: 2023-10-30 12:07+0100\n"
+"PO-Revision-Date: 2023-10-30 12:11+0100\n"
 "Last-Translator: Harald Hanöfner\n"
-"Language: de\n"
 "Language-Team: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.8.0\n"
-"X-Generator: Poedit 2.3\n"
-
-#: ../../source/pages/elements/menubar.rst:9
-msgid "IE=edge"
-msgstr ""
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Generated-By: Babel 2.13.1\n"
+"X-Generator: Poedit 3.3.2\n"
 
 #: ../../source/pages/elements/menubar.rst:3
 msgid "Menubar"
@@ -667,16 +663,16 @@ msgid "Help"
 msgstr "Hilfe"
 
 #: ../../source/pages/elements/menubar.rst:328
-msgid "Opens the user manual."
-msgstr "Öffnet diese Hilfe."
+msgid "Opens the user manual in the webbrowser."
+msgstr "Öffnet das Handbuch im Webbrowser."
 
 #: ../../source/pages/elements/menubar.rst:331
 msgid "Changelog"
 msgstr "Changelog"
 
 #: ../../source/pages/elements/menubar.rst:333
-msgid "Shows the complete changelog of TMOrganizer."
-msgstr "Zeigt die vollständige Änderungshistorie des TMOrganizer."
+msgid "Shows the complete changelog of TMOrganizer in the webbrowser."
+msgstr "Zeigt die vollständige Änderungshistorie des TMOrganizer im Webbrowser."
 
 #: ../../source/pages/elements/menubar.rst:338
 msgid "User directory"
@@ -695,20 +691,34 @@ msgstr ""
 "`Druckvorlagen </pages/configuration/printing>`."
 
 #: ../../source/pages/elements/menubar.rst:346
+msgid "Application directory"
+msgstr "Anwendungsverzeichnis"
+
+#: ../../source/pages/elements/menubar.rst:348
+msgid ""
+"Opens the application directory of the TMOrganizer in the file manager of the "
+"operating system. Do not change anything here. It is just for informational "
+"purpose."
+msgstr ""
+"Öffnet das Anwendungsverzeichnis des TMOrganizer im Dateimanager des "
+"Betriebssystems. Hier soll nichts verändert werden. Es dient nur zu "
+"Informationszwecken."
+
+#: ../../source/pages/elements/menubar.rst:353
 msgid "Homepage"
 msgstr "Homepage"
 
-#: ../../source/pages/elements/menubar.rst:348
+#: ../../source/pages/elements/menubar.rst:355
 msgid ""
 "Opens the Homepage of the TMOrganizer in the current browser of the operating "
 "system."
 msgstr "Öffnet die Homepage des TMOrganizer im Browser des Betriebssystems."
 
-#: ../../source/pages/elements/menubar.rst:352
+#: ../../source/pages/elements/menubar.rst:359
 msgid "Check for updates"
 msgstr "Prüfe auf Updates"
 
-#: ../../source/pages/elements/menubar.rst:354
+#: ../../source/pages/elements/menubar.rst:361
 msgid ""
 "Check for updates of the TMOrganizer. New updates will be shown. The newest "
 "version can be downloaded and installed from the `Homepage <https://www."
@@ -721,11 +731,11 @@ msgstr ""
 "installiert werden. Es wird empfohlen immer mit der aktuellsten Version zu "
 "arbeiten."
 
-#: ../../source/pages/elements/menubar.rst:360
+#: ../../source/pages/elements/menubar.rst:367
 msgid "Jw.org"
 msgstr "Jw.org"
 
-#: ../../source/pages/elements/menubar.rst:362
+#: ../../source/pages/elements/menubar.rst:369
 msgid ""
 "Opens the website `jw.org <https://www.jw.org>`_ in the current browser of the "
 "operating system."
@@ -733,11 +743,11 @@ msgstr ""
 "Öffnet die Seite `jw.org <https://www.jw.org>`_ im aktuellen Browser des "
 "Betriebssystems."
 
-#: ../../source/pages/elements/menubar.rst:366
+#: ../../source/pages/elements/menubar.rst:373
 msgid "About TMOrganizer"
 msgstr "Über den TMOrganizer"
 
-#: ../../source/pages/elements/menubar.rst:368
+#: ../../source/pages/elements/menubar.rst:375
 msgid ""
 "Shows the current version number, the author, the license and some other "
 "important information about the TMOrganizer."
@@ -767,3 +777,15 @@ msgstr ""
 #~ "settings` zugeordnet werden können. Diese Kategorisierung erleichtert das "
 #~ "spätere Zuweisen der Aufgaben erheblich. In der Teilnehmerliste der `/pages/"
 #~ "elements/mainview` hat man die Möglichkeit nach diesen Gruppen zu filtern."
+
+#~ msgid "assistant.png"
+#~ msgstr "Assistenttypen"
+
+#~ msgid "student.png"
+#~ msgstr "Teilnehmer"
+
+#~ msgid "Opens the user manual."
+#~ msgstr "Öffnet diese Hilfe."
+
+#~ msgid "Help (show in webbrowser)"
+#~ msgstr "Hilfe (im Webbrowser anzeigen)"

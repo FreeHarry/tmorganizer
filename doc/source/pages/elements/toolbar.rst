@@ -4,7 +4,7 @@ Toolbar
 
 The Toolbar opens a direct access to some important tools and tasks of
 TMOrganizer. It offers also a convenient search engine for finding objects
-quickly within the Meeting tree of the `/pages/elements/mainview`.
+quickly within the Meeting tree of the `/pages/elements/mainview`.
 
 New
 ===
@@ -83,12 +83,6 @@ the following cycle:
 -  Unfold the tree according to the options on tab ``Display`` in the
    `/pages/configuration/settings`.
 
-Current year
-============
-
-Select the desired year in the `/pages/elements/mainview` - if exist. The
-permitted range are the years from 2016 to 2099.
-
 Select the current week
 =======================
 
@@ -99,7 +93,7 @@ Further options are:
 .. list-table::
    :widths: auto
 
-   * - Select until end 
+   * - Select until end
      - All nodes from the current selection until the end of the tree.
    * - Select all open weeks
      - All nodes from the current week until the end of the tree.
@@ -107,14 +101,28 @@ Further options are:
      - All occupied nodes (nodes with at least one assigned name) from the
        current week until the end of the tree.
 
+Current year
+============
+
+Select the desired year in the `/pages/elements/mainview` - if exist. The
+permitted range are the years from 2016 to 2099.
+
+Meeting filter
+==============
+
+Filter the meetings by its classification. A classification corresponds to the
+meetings founded on `Meeting templates <meetings>` according to which they were
+created. If nothing is selected here, all meetings will be show in the
+`meeting_tree`.
+
 .. _search_engine:
 
 Search
 ======
 
 The engine offers searching of objects within the Meeting tree in the
-`/pages/elements/mainview`. The number of matches and the position of the current reference
-appears to the right of the search field.
+`/pages/elements/mainview`. The number of matches and the position of the
+current reference appears to the right of the search field.
 
 How works searching?
 --------------------
@@ -130,7 +138,7 @@ character. E.g. would you like to search for a family name only, then type:
 Furthermore, with a vertical bar (``|``) you can separate several text and
 search for it at once. Each text will be treated isolated. For instance, the
 following search text cause an investigation of two different family
-names: ``Familyname1*|Familyname2*``.
+names: ``Familyname1*|Familyname2*``.
 
 After pressing the Enter key or clicking one of the buttons right next to the
 search field, executes the search process.

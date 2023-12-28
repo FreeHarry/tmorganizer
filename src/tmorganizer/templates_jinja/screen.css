@@ -1,0 +1,20 @@
+/*
+Author and Copyright © 2023-2023 Harald Hanöfner
+MIT License
+
+Default style for templates.
+*/
+
+:root {
+  --page-width: 1100px;
+}
+
+html {
+  max-width: var(--page-width);
+  margin: auto;
+}
+
+header,
+footer {
+  width: var(--page-width);
+}

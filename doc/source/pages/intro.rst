@@ -4,7 +4,7 @@ Introduction
 
 The TMOrganizer (Theocratic Meeting Organizer) is a private, autonomic software
 project that facilitates the scheduling and administration of theocratic
-meetings of Jehovah’s Witnesses.
+meetings of Jehovah's Witnesses.
 
 Privacy Law and Data handling
 =============================
@@ -57,7 +57,7 @@ the `Students </pages/administration/students>`,
 the `Assignments </pages/administration/assignments>` and global
 information about the congregation. Student absences are coordinated in the
 `/pages/administration/absences`. Appropriate tools allow a transparent
-organization and administration. The `/pages/elements/menubar`, the
+organization and administration. The `/pages/elements/menubar`, the
 `/pages/elements/toolbar` and corresponding context menus help you to process
 and interlink data.
 
@@ -91,7 +91,7 @@ How do I create and edit a TMO-Project?
    data as epub-files from `jw.org <https://www.jw.org>`_). After the import is
    complete the meetings will appear under the `meeting_tree`.
 #. Now you can start `do_allocate` in
-   the `/pages/elements/mainview` by drag-and-drop from the Student list into
+   the `/pages/elements/mainview` by drag-and-drop from the Student list into
    the `meeting_tree`. That opens the Allocation
    dialog. With it you can set certain options with respect to the assignment
    and the student. Afterwards it is also possible to move or swap already set
@@ -119,13 +119,15 @@ System requirements
 
 Recommended Minimum System Requirements:
 
-- A computer :-)
-- Windows 7/8/8.1/10 with 64-Bit architecture
+- A computer or anything similar :-)
+- Windows 7/8/8.1/10 with 64-Bit architecture or Linux via 
+  `Wine <https://www.winehq.org/>`_.
 
 Programs/Packages for the Printing functionality:
 
--  `Java <https://java.com/>`_ for using the
-   `Fop <https://xmlgraphics.apache.org/fop/>`_ (the FOP-Package is included
-   in the TMOrganizer Installation).
+-  `Java <https://java.com/>`_ for using
+   `Fop <https://xmlgraphics.apache.org/fop/>`_ and
+   `Saxon-HE <https://www.saxonica.com/>`_ (Fop and Saxon-HE packages are
+   included in the TMOrganizer Installation).
 -  A PDF-Reader, linked with the file extension ``.pdf``, for viewing
    PDF-Documents (e.g. `Adobe Reader <https://get.adobe.com/reader/>`_).

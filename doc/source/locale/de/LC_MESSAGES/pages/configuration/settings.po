@@ -8,21 +8,17 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-04-28 16:52+0200\n"
-"PO-Revision-Date: 2020-04-28 16:53+0200\n"
+"POT-Creation-Date: 2023-10-30 09:57+0100\n"
+"PO-Revision-Date: 2023-10-30 09:59+0100\n"
 "Last-Translator: Harald Hanöfner\n"
-"Language: de\n"
 "Language-Team: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.8.0\n"
-"X-Generator: Poedit 2.3\n"
-
-#: ../../source/pages/configuration/settings.rst:9
-msgid "IE=edge"
-msgstr ""
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Generated-By: Babel 2.13.1\n"
+"X-Generator: Poedit 3.3.2\n"
 
 #: ../../source/pages/configuration/settings.rst:3
 msgid "Settings"
@@ -99,11 +95,11 @@ msgstr ""
 "kann deswegen hier ausgeschaltet werden."
 
 #: ../../source/pages/configuration/settings.rst:39
-#: ../../source/pages/configuration/settings.rst:127
-#: ../../source/pages/configuration/settings.rst:140
-#: ../../source/pages/configuration/settings.rst:281
-#: ../../source/pages/configuration/settings.rst:301
+#: ../../source/pages/configuration/settings.rst:136
+#: ../../source/pages/configuration/settings.rst:149
+#: ../../source/pages/configuration/settings.rst:290
 #: ../../source/pages/configuration/settings.rst:310
+#: ../../source/pages/configuration/settings.rst:319
 msgid "---"
 msgstr "---"
 
@@ -186,7 +182,7 @@ msgid ""
 "latter, the asterisk sign (``*``) stands for zero or more characters and the "
 "question mark (``?``) for one single character. For instance, if the cloud "
 "folder correlates to the path ``C:\\Users\\MyName\\Google Drive\\TMOrganizer`` "
-"it is sufficient to enter ``*\\Google Drive\\*`` in the text field. Then, if "
+"it is sufficient to enter ``*\\Google Drive\\*`` in the text field. Then, if "
 "there a TMO-Project in this folder and it is opened, the checking of write "
 "permissions is active for this project."
 msgstr ""
@@ -194,8 +190,8 @@ msgstr ""
 "werden oder man verwendet sogenannte `wildcards` (``*`` und ``?``). Dabei steht "
 "ein Sternchen für eine beliebige Anzahl beliebiger Zeichen, wobei ein "
 "Fragezeichen nur für ein einzelnes Zeichen steht. Entspricht der Cloudordner z."
-"B. dem Pfad ``C:\\Users\\MyName\\Google Drive\\TMOrganizer`` genügt es ``*"
-"\\Google Drive\\*`` in das Textfeld einzutragen. Befindet sich dann ein TMO-"
+"B. dem Pfad ``C:\\Users\\MyName\\Google Drive\\TMOrganizer`` genügt es "
+"``*\\Google Drive\\*`` in das Textfeld einzutragen. Befindet sich dann ein TMO-"
 "Projekt in diesem Ordner und wird dieses geöffnet, ist die Prüfung der "
 "Schreibberechtigungen für dieses Projekt aktiv."
 
@@ -239,7 +235,7 @@ msgstr "Druckvorlagen"
 
 #: ../../source/pages/configuration/settings.rst:102
 msgid ""
-"Sets the language for the `Print templates </pages/configuration/printing>`. A "
+"Sets the language for the `Print templates </pages/configuration/printing>`. A "
 "selection menu shows all currently available languages."
 msgstr ""
 "Setzt die Sprache für die `Druckvorlagen </pages/configuration/printing>`. Ein "
@@ -262,20 +258,20 @@ msgstr ""
 "aktuelle Datum und der Typ der Zusammenkunft."
 
 #: ../../source/pages/configuration/settings.rst:115
-msgid "Show the exact time of assignments in the title of all nodes"
-msgstr "Die exakte Zeit der Aufgabe im Titel aller Knoten anzeigen"
+msgid "Time indication in the title of all assignment nodes"
+msgstr "Zeitangabe im Titel aller Aufgabenknoten"
 
 #: ../../source/pages/configuration/settings.rst:117
 msgid ""
-"Shows the exact time of assignments in the title of all nodes. If inactive, you "
-"will see the time only in the top node (the meeting node itself)."
+"Indicates the exact time of all assignments within the title of all nodes. If "
+"inactive, you will see the time only in the top node (the meeting node itself)."
 msgstr ""
-"Zeigt die exakte Zeit der Aufgaben im Titel aller Knoten. Wenn deaktiviert, "
+"Zeigt die exakte Zeit aller Aufgaben im Titel aller Knoten. Wenn deaktiviert, "
 "wird die Zeit nur im obersten Knoten (Zusammenkunftsknoten) angezeigt."
 
 #: ../../source/pages/configuration/settings.rst:121
-msgid "Show details at student or assignment drag and drop"
-msgstr "Zeige Details bei Drag-and-Drop von Teilnehmern oder Aufgaben"
+msgid "Details at student or assignment drag and drop"
+msgstr "Details bei Drag-and-Drop von Teilnehmern oder Aufgaben"
 
 #: ../../source/pages/configuration/settings.rst:123
 msgid ""
@@ -287,21 +283,41 @@ msgstr ""
 "eingeblendet. Dazu zählen die Art der Zuweisung von Lerneinheit und Rahmen, die "
 "Zuweisungspriorität, die Teilnehmergruppen und der Zuweisungshinweis."
 
+#: ../../source/pages/configuration/settings.rst:128
+msgid "Family name first (before the first name)"
+msgstr "Familienname zuerst (vor dem Vornamen)"
+
 #: ../../source/pages/configuration/settings.rst:130
+msgid ""
+"If activated, the family name will be displayed first and the first name "
+"following it. Otherwise the format is vice versa."
+msgstr ""
+"Wenn aktiviert, wird der Familienname zuerst angezeigt, gefolgt von dem "
+"Vornamen. Ansonsten ist es genau umgekehrt."
+
+#: ../../source/pages/configuration/settings.rst:133
+msgid ""
+"This option will have an effect everywhere in the application where names are "
+"displayed, including when printing."
+msgstr ""
+"Diese Option hat Auswirkung auf das gesamte Programm. Überall wo Namen "
+"angezeigt werden, ebenso wie beim Drucken."
+
+#: ../../source/pages/configuration/settings.rst:139
 msgid "Fold blocked meetings"
 msgstr "Gesperrte Zusammenkünfte einklappen"
 
-#: ../../source/pages/configuration/settings.rst:132
+#: ../../source/pages/configuration/settings.rst:141
 msgid "Blocked meetings will be folded automatically in the Meeting tree."
 msgstr ""
 "Wenn aktiv, werden gesperrte Zusammenkünfte bei einer Aktualisierung des "
 "Zusammenkunftbaums automatisch eingeklappt."
 
-#: ../../source/pages/configuration/settings.rst:135
+#: ../../source/pages/configuration/settings.rst:144
 msgid "Fold expired meetings, after [...] days"
 msgstr "Abgelaufene Zusammenkünfte einklappen, nach [...] Tagen"
 
-#: ../../source/pages/configuration/settings.rst:137
+#: ../../source/pages/configuration/settings.rst:146
 msgid ""
 "Expired meetings will be folded automatically in the Meeting tree after the "
 "chosen days."
@@ -310,11 +326,11 @@ msgstr ""
 "Zusammenkunftbaums automatisch nach der eingestellten Anzahl an Tagen "
 "eingeklappt."
 
-#: ../../source/pages/configuration/settings.rst:143
+#: ../../source/pages/configuration/settings.rst:152
 msgid "Scope extension: [...] days, before and after the activated year"
 msgstr "Bereichserweiterung: [...] Tage, vor und nach dem aktivierten Jahr"
 
-#: ../../source/pages/configuration/settings.rst:145
+#: ../../source/pages/configuration/settings.rst:154
 msgid ""
 "Here you can define the number of days, that should be shown additionally "
 "before and after the selected year. This allows a better overview, especially "
@@ -329,15 +345,15 @@ msgstr ""
 "Funktionen, wie z.B. das Drucken von Objekten an der Jahresgrenze, sind dadurch "
 "einfacher möglich."
 
-#: ../../source/pages/configuration/settings.rst:152
+#: ../../source/pages/configuration/settings.rst:161
 msgid "Printing"
 msgstr "Drucken"
 
-#: ../../source/pages/configuration/settings.rst:157
+#: ../../source/pages/configuration/settings.rst:166
 msgid "User templates"
 msgstr "Benutzervorlagen"
 
-#: ../../source/pages/configuration/settings.rst:159
+#: ../../source/pages/configuration/settings.rst:168
 msgid ""
 "That is the search folder for `User templates <default_templ>`. Relative paths "
 "refer to the `user_dir`."
@@ -345,7 +361,7 @@ msgstr ""
 "Der Suchorder für die `Benutzervorlagen <default_templ>`. Relative Pfadangaben "
 "beziehen sich auf das `user_dir`."
 
-#: ../../source/pages/configuration/settings.rst:162
+#: ../../source/pages/configuration/settings.rst:171
 msgid ""
 "When you create new User templates they have to be located in this folder or a "
 "subfolder of it. The subfolder technique might be convenient for grouping your "
@@ -357,7 +373,7 @@ msgstr ""
 "Benutzervorlagenordners in Unterverzeichnissen gruppiert werden. Die "
 "Benutzervorlagen stehen dann im Druckdialog des TMOrganizer zur Auswahl bereit."
 
-#: ../../source/pages/configuration/settings.rst:166
+#: ../../source/pages/configuration/settings.rst:175
 msgid ""
 "The `Default templates <default_templ>` always located in the folder ``."
 "\\templates`` of the application directory. They shouldn't be modified!"
@@ -366,11 +382,11 @@ msgstr ""
 "Verzeichnis ``..\\templates`` des Anwendungsverzeichnisses. Sie sollten nicht "
 "verändert werden!"
 
-#: ../../source/pages/configuration/settings.rst:170
+#: ../../source/pages/configuration/settings.rst:179
 msgid "Converter"
 msgstr "Converter"
 
-#: ../../source/pages/configuration/settings.rst:172
+#: ../../source/pages/configuration/settings.rst:181
 msgid ""
 "Defines the path for calling the PDF-converter. The default is ``.\\xml2pdf."
 "cmd``. It starts a script that executes the FOP (see `here <using_xslfo>`). You "
@@ -385,39 +401,39 @@ msgstr ""
 "Pfadangaben beziehen sich entweder auf das `user_dir` oder das "
 "Anwendungsverzeichnis - in dieser Reihenfolge."
 
-#: ../../source/pages/configuration/settings.rst:179
+#: ../../source/pages/configuration/settings.rst:188
 msgid "The TMOrganizer is calling the converter with exactly four parameters:"
 msgstr "An den Konverter werden vom TMOrganizer exakt 4 Variablen übergeben:"
 
-#: ../../source/pages/configuration/settings.rst:184
+#: ../../source/pages/configuration/settings.rst:193
 msgid "Parameter |~| 1"
 msgstr "Parameter |~| 1"
 
-#: ../../source/pages/configuration/settings.rst:185
+#: ../../source/pages/configuration/settings.rst:194
 msgid "Path of the xml-file (contains the printing data)."
 msgstr "Pfad der XML-Datei (enthält die zu druckenden Daten)."
 
-#: ../../source/pages/configuration/settings.rst:186
+#: ../../source/pages/configuration/settings.rst:195
 msgid "Parameter |~| 2"
 msgstr "Parameter |~| 2"
 
-#: ../../source/pages/configuration/settings.rst:187
+#: ../../source/pages/configuration/settings.rst:196
 msgid "Path of the xsl-file (the chosen print template)."
 msgstr "Pfad der XSL-Datei (die ausgewählte Druckvorlage)."
 
-#: ../../source/pages/configuration/settings.rst:188
+#: ../../source/pages/configuration/settings.rst:197
 msgid "Parameter |~| 3"
 msgstr "Parameter |~| 3"
 
-#: ../../source/pages/configuration/settings.rst:189
+#: ../../source/pages/configuration/settings.rst:198
 msgid "Path of the pdf-output (the generating pdf-file)."
 msgstr "Pfad der PDF-Ausgabe (die zu generierende PDF-Datei)."
 
-#: ../../source/pages/configuration/settings.rst:190
+#: ../../source/pages/configuration/settings.rst:199
 msgid "Parameter |~| 4"
 msgstr "Parameter |~| 4"
 
-#: ../../source/pages/configuration/settings.rst:191
+#: ../../source/pages/configuration/settings.rst:200
 msgid ""
 "The currently chosen template language (as language code, e.g. ``en`` for "
 "English or ``de`` for German)."
@@ -425,15 +441,15 @@ msgstr ""
 "Die aktuell gewählte Vorlagensprache (als Sprachcode, z.B. ``de`` für Deutsch "
 "oder ``en`` für Englisch)."
 
-#: ../../source/pages/configuration/settings.rst:194
+#: ../../source/pages/configuration/settings.rst:203
 msgid "These parameters can be used in the converter."
 msgstr "Diese Variablen können im Konverter entsprechend verwendet werden."
 
-#: ../../source/pages/configuration/settings.rst:197
+#: ../../source/pages/configuration/settings.rst:206
 msgid "Ignore foreground and background colors"
 msgstr "Ignoriere Vorder- und Hintergrundfarben"
 
-#: ../../source/pages/configuration/settings.rst:199
+#: ../../source/pages/configuration/settings.rst:208
 msgid ""
 "If active, the color definitions (foreground color, background color and border "
 "color) within the `Print templates </pages/configuration/printing>` are "
@@ -446,11 +462,11 @@ msgstr ""
 "<print_dlg>` zur Auswahl der Druckvorlagen verfügbar; dort wirkt sie aber nur "
 "temporär für den aktuellen Druck."
 
-#: ../../source/pages/configuration/settings.rst:205
+#: ../../source/pages/configuration/settings.rst:214
 msgid "Open 'Save as' dialog before printing"
 msgstr "Öffne den 'Speichern unter' Dialog vor dem Drucken"
 
-#: ../../source/pages/configuration/settings.rst:207
+#: ../../source/pages/configuration/settings.rst:216
 msgid ""
 "If active, you will see a file-save-dialog before the pdf output starts and you "
 "can set a specific location for the pdf-file. Otherwise the output is going "
@@ -465,7 +481,7 @@ msgstr ""
 "nicht definiert wurde, temporär im Temp-Verzeichnis des Betriebssystems "
 "abgelegt. Die PDF-Datei wird in jedem Fall nach der Ausgabe geöffnet."
 
-#: ../../source/pages/configuration/settings.rst:213
+#: ../../source/pages/configuration/settings.rst:222
 msgid ""
 "This option is also temporary available in the `Print dialog <print_dlg>` and "
 "only takes effect for the current printout."
@@ -473,11 +489,11 @@ msgstr ""
 "Die Option ist auch in dem `Dialog <print_dlg>` zur Auswahl der Druckvorlagen "
 "verfügbar; dort wirkt sie aber nur temporär für den aktuellen Druck."
 
-#: ../../source/pages/configuration/settings.rst:217
+#: ../../source/pages/configuration/settings.rst:226
 msgid "Show status while printing"
 msgstr "Zeige eine Statusanzeige während des Druckens"
 
-#: ../../source/pages/configuration/settings.rst:219
+#: ../../source/pages/configuration/settings.rst:228
 msgid ""
 "Shows a status display informing you about the printing process. It also helps "
 "when testing new Print templates, because you can retrace errors much easier."
@@ -487,27 +503,27 @@ msgstr ""
 "erkennen, die bei der Verarbeitung der Vorlagen entstehen könnten. Dies kann "
 "besonders bei der Erstellung neuer Vorlagen hilfreich sein."
 
-#: ../../source/pages/configuration/settings.rst:222
+#: ../../source/pages/configuration/settings.rst:231
 msgid "If this option is off, the printing process runs in silent mode."
 msgstr ""
 "Bei Deaktivierung werden keine Informationen während des Druckens angezeigt."
 
-#: ../../source/pages/configuration/settings.rst:225
+#: ../../source/pages/configuration/settings.rst:234
 msgid "Close status automatically if the window loose the focus"
 msgstr "Statusanzeige automatisch schließen wenn sie keinen Fokus mehr hat"
 
-#: ../../source/pages/configuration/settings.rst:227
+#: ../../source/pages/configuration/settings.rst:236
 msgid "Closes the status display automatically if the window loose its focus."
 msgstr ""
 "Sorgt dafür, dass die Druckstatusanzeige automatisch geschlossen wird, sobald "
 "sie keinen Fokus mehr hat - beispielsweise wenn ein anders Programm geöffnet "
 "wird."
 
-#: ../../source/pages/configuration/settings.rst:232
+#: ../../source/pages/configuration/settings.rst:241
 msgid "Warnings"
 msgstr "Warnungen"
 
-#: ../../source/pages/configuration/settings.rst:234
+#: ../../source/pages/configuration/settings.rst:243
 msgid ""
 "Warnings give the user a feedback over potential conflicts `at allocating "
 "students <do_allocate>` per drag-and-drop within the `/pages/elements/"
@@ -522,11 +538,11 @@ msgstr ""
 "in einer `warn_list`. Die möglichen Warnungen können nach folgenden Konditionen "
 "ein- oder ausgeschaltet werden."
 
-#: ../../source/pages/configuration/settings.rst:242
+#: ../../source/pages/configuration/settings.rst:251
 msgid "Name exist as student within the warning period"
 msgstr "Name existiert als Teilnehmer innerhalb des Warnzeitraums"
 
-#: ../../source/pages/configuration/settings.rst:244
+#: ../../source/pages/configuration/settings.rst:253
 msgid ""
 "Shows a warning, if there is already an existing allocation of the complete "
 "name within the warning period. This warning helps to avoid allocations of the "
@@ -537,11 +553,11 @@ msgstr ""
 "aufmerksam gemacht. Diese Warnung hilft dabei zeitnahe Zuteilungen des selben "
 "Teilnehmers zu vermeiden."
 
-#: ../../source/pages/configuration/settings.rst:249
+#: ../../source/pages/configuration/settings.rst:258
 msgid "Name exist as assistant within the warning period"
 msgstr "Name existiert als Assistent innerhalb des Warnzeitraums"
 
-#: ../../source/pages/configuration/settings.rst:251
+#: ../../source/pages/configuration/settings.rst:260
 msgid ""
 "Shows a warning, if there is already an existing allocation of the complete "
 "name as assistant within the warning period. This warning helps to avoid "
@@ -552,11 +568,11 @@ msgstr ""
 "aufmerksam gemacht. Diese Warnung hilft dabei zeitnahe Zuteilungen des selben "
 "Teilnehmers zu vermeiden."
 
-#: ../../source/pages/configuration/settings.rst:256
+#: ../../source/pages/configuration/settings.rst:265
 msgid "Family name exist as student at same day"
 msgstr "Familienname existiert als Teilnehmer am selben Tag"
 
-#: ../../source/pages/configuration/settings.rst:258
+#: ../../source/pages/configuration/settings.rst:267
 msgid ""
 "Shows a warning, if there is already an existing allocation of the family name "
 "on the same day."
@@ -564,11 +580,11 @@ msgstr ""
 "Existiert bereits eine Zuweisung des Familiennamens als Teilnehmer an diesem "
 "Tag, wird bei einer weiteren Zuweisung darauf aufmerksam gemacht."
 
-#: ../../source/pages/configuration/settings.rst:262
+#: ../../source/pages/configuration/settings.rst:271
 msgid "Family name exist as assistant at same day"
 msgstr "Familienname existiert als Assistent am selben Tag"
 
-#: ../../source/pages/configuration/settings.rst:264
+#: ../../source/pages/configuration/settings.rst:273
 msgid ""
 "Shows a warning, if there is already an existing allocation of the family name "
 "as assistant on the same day."
@@ -576,11 +592,11 @@ msgstr ""
 "Existiert bereits eine Zuweisung des Familiennamens als Assistent an diesem "
 "Tag, wird bei einer weiteren Zuweisung darauf aufmerksam gemacht."
 
-#: ../../source/pages/configuration/settings.rst:268
+#: ../../source/pages/configuration/settings.rst:277
 msgid "Allocation note for student"
 msgstr "Zuweisungshinweis beim Teilnehmer"
 
-#: ../../source/pages/configuration/settings.rst:270
+#: ../../source/pages/configuration/settings.rst:279
 msgid ""
 "Shows a warning, if the name has an existing allocation note and it will be "
 "allocated as student. This helps to verify the allocation once again with "
@@ -590,11 +606,11 @@ msgstr ""
 "Name als Teilnehmer zugewiesen, erscheint der Hinweis in der Warnliste. So kann "
 "man die Zuweisung nochmals mit dem Hinweis verifizieren."
 
-#: ../../source/pages/configuration/settings.rst:275
+#: ../../source/pages/configuration/settings.rst:284
 msgid "Allocation note for assistant"
 msgstr "Zuweisungshinweis beim Assistent"
 
-#: ../../source/pages/configuration/settings.rst:277
+#: ../../source/pages/configuration/settings.rst:286
 msgid ""
 "Shows a warning, if the name has an existing allocation note and it will be "
 "allocated as assistant. This helps to verify the allocation once again with "
@@ -604,19 +620,19 @@ msgstr ""
 "Name als Assistent zugewiesen, erscheint der Hinweis in der Warnliste. So kann "
 "man die Zuweisung nochmals mit dem Hinweis verifizieren."
 
-#: ../../source/pages/configuration/settings.rst:284
+#: ../../source/pages/configuration/settings.rst:293
 msgid "When swapping assignments"
 msgstr "Beim Tauschen von Aufgaben"
 
-#: ../../source/pages/configuration/settings.rst:286
+#: ../../source/pages/configuration/settings.rst:295
 msgid "Warnings will be shown also at swapping assignments."
 msgstr "Warnung werden auch beim Tauschen von Aufgaben angezeigt."
 
-#: ../../source/pages/configuration/settings.rst:289
+#: ../../source/pages/configuration/settings.rst:298
 msgid "For already allocated names"
 msgstr "Für bereits zugewiesene Namen"
 
-#: ../../source/pages/configuration/settings.rst:291
+#: ../../source/pages/configuration/settings.rst:300
 msgid ""
 "At the time of allocating assignments, it will show warnings also for names "
 "that have already been allocated. This applies only for new allocations and not "
@@ -626,11 +642,11 @@ msgstr ""
 "zugewiesenen Namen Warnungen angezeigt. Dies gilt nicht beim Verschieben oder "
 "Tauschen von Aufgaben."
 
-#: ../../source/pages/configuration/settings.rst:296
+#: ../../source/pages/configuration/settings.rst:305
 msgid "In the Assignment-Edit-Dialog"
 msgstr "Im Aufgaben-Edit-Dialog"
 
-#: ../../source/pages/configuration/settings.rst:298
+#: ../../source/pages/configuration/settings.rst:307
 msgid ""
 "Warnings will be shown also at allocating or modifying with the Assignment-Edit-"
 "Dialog."
@@ -638,11 +654,11 @@ msgstr ""
 "Warnungen werden auch beim Zuweisen oder Ändern im Aufgaben-Edit-Dialog "
 "angezeigt."
 
-#: ../../source/pages/configuration/settings.rst:304
+#: ../../source/pages/configuration/settings.rst:313
 msgid "Ignore allocation notes at new-allocating"
 msgstr "Ignoriere Zuweisungshinweise beim Neu-Zuweisen"
 
-#: ../../source/pages/configuration/settings.rst:306
+#: ../../source/pages/configuration/settings.rst:315
 msgid ""
 "An allocation note normally will be permanently visible at the new-allocation "
 "within the Allocation dialog. Use this option to avoid any further display of "
@@ -652,11 +668,11 @@ msgstr ""
 "Anzeige des Zuweisungshinweises. Möchte man ihn nicht nochmals zusätzlich in "
 "der Warnliste angezeigt bekommen, kann man dies hier konfigurieren."
 
-#: ../../source/pages/configuration/settings.rst:313
+#: ../../source/pages/configuration/settings.rst:322
 msgid "Warning period: [...] days, before and after allocation"
 msgstr "Warnzeitraum: [...] Tage, vor und nach der Zuweisung"
 
-#: ../../source/pages/configuration/settings.rst:315
+#: ../../source/pages/configuration/settings.rst:324
 msgid ""
 "Here you can set the range of warning period. It will be defined as a number of "
 "days before and after the allocation point. It is recommended to use a "
@@ -668,57 +684,57 @@ msgstr ""
 "gewählt, erscheint wahrscheinlich bei fast jeder Zuteilung eine Warnung. Ist er "
 "zu hoch wird zu selten gewarnt."
 
-#: ../../source/pages/configuration/settings.rst:322
+#: ../../source/pages/configuration/settings.rst:331
 msgid "Email"
 msgstr "Email"
 
-#: ../../source/pages/configuration/settings.rst:324
+#: ../../source/pages/configuration/settings.rst:333
 msgid ""
 "Below this tab you can set the options for the `/pages/configuration/mailing`."
 msgstr ""
 "Hier können Einstellungen zur `/pages/configuration/mailing` getroffen werden."
 
-#: ../../source/pages/configuration/settings.rst:327
+#: ../../source/pages/configuration/settings.rst:336
 msgid "My e-mail account"
 msgstr "Mein E-Mail Konto"
 
-#: ../../source/pages/configuration/settings.rst:332
+#: ../../source/pages/configuration/settings.rst:341
 msgid "Your name"
 msgstr "Name"
 
-#: ../../source/pages/configuration/settings.rst:333
+#: ../../source/pages/configuration/settings.rst:342
 msgid "The owner of the e-mail account; appears as sender name in the e-mail."
 msgstr "Der Name des Kontoinhabers; erscheint als Absendername in der E-Mail."
 
-#: ../../source/pages/configuration/settings.rst:334
+#: ../../source/pages/configuration/settings.rst:343
 msgid "E-Mail address"
 msgstr "E-Mail-Adresse"
 
-#: ../../source/pages/configuration/settings.rst:335
+#: ../../source/pages/configuration/settings.rst:344
 msgid "The email address."
 msgstr "Die E-Mail Adresse."
 
-#: ../../source/pages/configuration/settings.rst:336
+#: ../../source/pages/configuration/settings.rst:345
 msgid "SMTP-Server"
 msgstr "SMTP-Server"
 
-#: ../../source/pages/configuration/settings.rst:337
+#: ../../source/pages/configuration/settings.rst:346
 msgid "The Outgoing SMTP-server of the e-mail account."
 msgstr "Postausgang Server des E-Mail-Postfach."
 
-#: ../../source/pages/configuration/settings.rst:338
+#: ../../source/pages/configuration/settings.rst:347
 msgid "Port"
 msgstr "Port"
 
-#: ../../source/pages/configuration/settings.rst:339
+#: ../../source/pages/configuration/settings.rst:348
 msgid "The Server-Port."
 msgstr "Der Server-Port."
 
-#: ../../source/pages/configuration/settings.rst:340
+#: ../../source/pages/configuration/settings.rst:349
 msgid "Password"
 msgstr "Passwort"
 
-#: ../../source/pages/configuration/settings.rst:341
+#: ../../source/pages/configuration/settings.rst:350
 msgid ""
 "The Password. It is stored encrypted in the local user directory (if you didn't "
 "defined a password here, then it have to be entered before each notification "
@@ -728,11 +744,20 @@ msgstr ""
 "(wurde hier kein Passwort eingetragen, ist es bei jedem ersten "
 "Benachrichtigungsprozess der aktuellen Sitzung neu einzugeben)."
 
-#: ../../source/pages/configuration/settings.rst:348
+#: ../../source/pages/configuration/settings.rst:354
+msgid ""
+"**Note:** If you are not sure about the security of your local user directory "
+"or you don't understand what it meant, do NOT enter anything here."
+msgstr ""
+"**Beachte:** Wenn du dir nicht sicher bist über die Sicherheit deines lokalen "
+"Benutzerverzeichnisses oder du nicht verstehst was damit gemeint ist, dann gib "
+"hier NICHTS ein."
+
+#: ../../source/pages/configuration/settings.rst:361
 msgid "Check period for pending notifications"
 msgstr "Prüfzeitraum für anstehende Benachrichtigungen"
 
-#: ../../source/pages/configuration/settings.rst:350
+#: ../../source/pages/configuration/settings.rst:363
 msgid ""
 "Defines the check period for pending notifications, given as a number of days. "
 "The start point of search is always the current date. Pending notifications can "
@@ -745,25 +770,25 @@ msgstr ""
 "Prüfzeitraums liegen, können dann über den E-Mail-Button in der `/pages/"
 "elements/toolbar` abgefragt und verschickt werden."
 
-#: ../../source/pages/configuration/settings.rst:356
+#: ../../source/pages/configuration/settings.rst:369
 msgid "Signalize pending notifications in the toolbar"
 msgstr "Signalisiere anstehende Benachrichtigungen in der Toolbar"
 
-#: ../../source/pages/configuration/settings.rst:358
+#: ../../source/pages/configuration/settings.rst:371
 msgid ""
 "If active, then you will see the notification button in the `/pages/elements/"
-"toolbar` is blinking as soon as there are new pending notifications within the "
+"toolbar` is blinking as soon as there are new pending notifications within the "
 "check period."
 msgstr ""
 "Ist die Signalisierung eingeschaltet, so blinkt der E-Mail-Button in der `/"
 "pages/elements/toolbar`, sobald anstehende Benachrichtigungen innerhalb des "
 "Prüfzeitraums gefunden werden."
 
-#: ../../source/pages/configuration/settings.rst:363
+#: ../../source/pages/configuration/settings.rst:376
 msgid "Attach an iCalendar (.ics) information"
 msgstr "Eine iCalendar (.ics) Information anhängen"
 
-#: ../../source/pages/configuration/settings.rst:365
+#: ../../source/pages/configuration/settings.rst:378
 msgid ""
 "It attaches an iCalendar-file (``.ics``) to the outgoing e-mail notifications. "
 "This file contains a calendar entry for the specified assignment. Later, the "
@@ -774,11 +799,11 @@ msgstr ""
 "Aufgabe. Dieser lässt sich später vom Empfänger direkt in seinen Kalender "
 "importieren oder er kann ihn hinzufügen."
 
-#: ../../source/pages/configuration/settings.rst:370
+#: ../../source/pages/configuration/settings.rst:383
 msgid "Edit message"
 msgstr "Nachricht bearbeiten"
 
-#: ../../source/pages/configuration/settings.rst:372
+#: ../../source/pages/configuration/settings.rst:385
 msgid ""
 "Opens a dialog for the definition and formatting of the email subject and "
 "message. You must define the text as html-code - according to its rules. If you "
@@ -790,30 +815,30 @@ msgstr ""
 "entsprechenden Regeln. Der Html-Code kann auch in einem dafür geeigneten Html-"
 "Editor erstellt und dann per Copy/Paste hier eingefügt werden."
 
-#: ../../source/pages/configuration/settings.rst:377
+#: ../../source/pages/configuration/settings.rst:390
 msgid "The button ``Set defaults`` resets to the default message."
 msgstr ""
 "Der Button ``Standard`` setzt zurück auf den Standard-Benachrichtigungstext."
 
-#: ../../source/pages/configuration/settings.rst:380
+#: ../../source/pages/configuration/settings.rst:393
 msgid "Variables"
 msgstr "Variablen"
 
-#: ../../source/pages/configuration/settings.rst:382
+#: ../../source/pages/configuration/settings.rst:395
 msgid ""
 "Within the e-mail-message the use of variables is supported. You can use the "
 "same variables as in the `XSL-FO Print templates <print_vars>`. Thus, the "
 "TMOrganizer knows what is a variable and what not, you have to designate the "
-"variables with a preceding dollar sign (``$``). Examples: ``$n_mdate_str``, ``"
-"$n_name``, ``$p_congregation``, ``$n_study_id``."
+"variables with a preceding dollar sign (``$``). Examples: ``$n_mdate_str``, "
+"``$n_name``, ``$p_congregation``, ``$n_study_id``."
 msgstr ""
 "Innerhalb des E-Mail-Textes wird der Gebrauch von Variablen unterstützt. Als "
 "Variablen sind dieselben wie innerhalb der `XSL-FO-Druckvorlagen <print_vars>` "
 "einsetzbar. Um hier im E-Mail-Text als Variable erkannt zu werden, muss der "
-"Variable nur das Dollar-Zeichen (``$``) vorangestellt werden. Beispiele: ``"
-"$n_mdate_str``, ``$n_name``, ``$p_congregation``, ``$n_study_id``."
+"Variable nur das Dollar-Zeichen (``$``) vorangestellt werden. Beispiele: "
+"``$n_mdate_str``, ``$n_name``, ``$p_congregation``, ``$n_study_id``."
 
-#: ../../source/pages/configuration/settings.rst:388
+#: ../../source/pages/configuration/settings.rst:401
 msgid ""
 "One variable is additionally available here: ``$globalcomment``. It contains "
 "the global comment applicable for the `notify_dlg`."
@@ -822,7 +847,7 @@ msgstr ""
 "``$globalcomment``. Sie enthält den globalen Kommentar, der im `notify_dlg` "
 "eingetragen werden kann."
 
-#: ../../source/pages/configuration/settings.rst:391
+#: ../../source/pages/configuration/settings.rst:404
 msgid ""
 "The variables will have to be only inside the html ``<body>`` element and "
 "outside of html markup tags (all what is within ``<>``). Otherwise they are "
@@ -832,15 +857,15 @@ msgstr ""
 "von Markup Tags (alles was innerhalb von ``<>`` definiert ist) stehen; "
 "anderseits werden sie als Variablen ignoriert!"
 
-#: ../../source/pages/configuration/settings.rst:395
+#: ../../source/pages/configuration/settings.rst:408
 msgid "Tip: Please inspect the default message - it makes the use clearer."
 msgstr "Tip: Aus dem Standard-Text ist der Einsatz der Variablen gut ersichtlich."
 
-#: ../../source/pages/configuration/settings.rst:398
+#: ../../source/pages/configuration/settings.rst:411
 msgid "Preview"
 msgstr "Vorschau"
 
-#: ../../source/pages/configuration/settings.rst:400
+#: ../../source/pages/configuration/settings.rst:413
 msgid ""
 "This button opens the current html-code in the default browser of the operating "
 "system. So you can check your code with this preview."
@@ -848,26 +873,26 @@ msgstr ""
 "Über diesen Button lässt sich der aktuelle Html-Code im Standardbrowser des "
 "Betriebssystem anzeigen. So kann man den Code vorab als Vorschau prüfen."
 
-#: ../../source/pages/configuration/settings.rst:404
+#: ../../source/pages/configuration/settings.rst:417
 msgid "Show report"
 msgstr "Report anzeigen"
 
-#: ../../source/pages/configuration/settings.rst:406
+#: ../../source/pages/configuration/settings.rst:419
 msgid "Opens the e-mail report. It might be helpful for logging or debugging."
 msgstr ""
 "Öffnet den E-Mail-Report. Dieser ermöglicht es z.B. versandte "
 "Benachrichtigungen nachzuvollziehen oder eventuelle Fehler in der E-Mail-"
 "Übermittlung aufzuspüren."
 
-#: ../../source/pages/configuration/settings.rst:409
+#: ../../source/pages/configuration/settings.rst:422
 msgid "Backup"
 msgstr "Backup"
 
-#: ../../source/pages/configuration/settings.rst:412
+#: ../../source/pages/configuration/settings.rst:425
 msgid "Backup directories"
 msgstr "Backupverzeichnisse"
 
-#: ../../source/pages/configuration/settings.rst:414
+#: ../../source/pages/configuration/settings.rst:427
 msgid ""
 "Set one or more backup paths in the text box. Each single line represents a new "
 "backup path. You can use also relative paths; they refer to the `user_dir`. If "
@@ -877,7 +902,7 @@ msgstr ""
 "werden. Jede einzelne Zeile repräsentiert einen neuen Sicherungspfad. Die Pfade "
 "können auch relativ angegeben werden und beziehen sich dann auf das `user_dir`."
 
-#: ../../source/pages/configuration/settings.rst:419
+#: ../../source/pages/configuration/settings.rst:432
 msgid ""
 "The backup is created each time before opening a project and the whole source "
 "path is emulated inside a single backup subdirectory into the backup root. It "
@@ -888,11 +913,11 @@ msgstr ""
 "innerhalb des Backupverzeichnisses erzeugt. Es wird nur angelegt, wenn sich die "
 "Daten zum letzten Stand verändert haben."
 
-#: ../../source/pages/configuration/settings.rst:424
+#: ../../source/pages/configuration/settings.rst:437
 msgid "Maximum backups per file"
 msgstr "Maximale Anzahl Backups/Datei"
 
-#: ../../source/pages/configuration/settings.rst:426
+#: ../../source/pages/configuration/settings.rst:439
 msgid ""
 "Here you can regulate how many backups should be stored. Older backups are "
 "removed automatically."
@@ -900,11 +925,11 @@ msgstr ""
 "Hier kann man die Anzahl der Backups pro Datei definieren. Ältere Backups "
 "werden automatisch entfernt."
 
-#: ../../source/pages/configuration/settings.rst:430
+#: ../../source/pages/configuration/settings.rst:443
 msgid "Create backup also at closing"
 msgstr "Backup auch beim Schließen"
 
-#: ../../source/pages/configuration/settings.rst:432
+#: ../../source/pages/configuration/settings.rst:445
 msgid ""
 "Normally a backup is created only before opening a project. But if you want to "
 "do the same after closing a project, you have to activate this option, too. "
@@ -918,3 +943,9 @@ msgstr ""
 
 #~ msgid "Your Name."
 #~ msgstr "Der Name des Kontoinhabers; erscheint als Absendername in der E-Mail."
+
+#~ msgid "warn-family.png"
+#~ msgstr "Warnungen"
+
+#~ msgid "warn-period.png"
+#~ msgstr "Warnungen"

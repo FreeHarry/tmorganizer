@@ -1,0 +1,16 @@
+*DETAILS TO THIS ASSIGNMENT*
+
+$globalcomment $?2
+
+MEETING: $n_mtyp_str
+DATE: $n_mdt_str
+NAME: $n_name
+ASSISTANTS: $n_assistants_full
+ROOM: $n_room
+
+ASSIGNMENT: $n_title_trimmed
+SCHEME: $n_scheme
+TYPE: $n_typ_str
+COMMENT: $n_comment
+
+STUDY: [$n_study_id] $n_study_str

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-04-06 10:45+0200\n"
+"POT-Creation-Date: 2023-10-29 14:59+0100\n"
 "PO-Revision-Date: 2020-04-06 10:58+0200\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language: de\n"
@@ -17,12 +17,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.8.0\n"
-"X-Generator: Poedit 2.3\n"
-
-#: ../../source/pages/administration/absences.rst:9
-msgid "IE=edge"
-msgstr ""
+"Generated-By: Babel 2.13.1\n"
 
 #: ../../source/pages/administration/absences.rst:3
 msgid "Absence manager"
@@ -30,9 +25,9 @@ msgstr "Abwesenheitsverwaltung"
 
 #: ../../source/pages/administration/absences.rst:5
 msgid ""
-"The Absence manager facilitates the coordination of student absences. "
-"The absences are saved into the respective students and will be "
-"considered at allocating."
+"The Absence manager facilitates the coordination of student absences. The"
+" absences are saved into the respective students and will be considered "
+"at allocating."
 msgstr ""
 "Die Abwesenheitsverwaltung ermöglicht es Teilnehmerabwesenheiten zu "
 "koordinieren. Die Abwesenheiten werden zu den jeweiligen Teilnehmern "
@@ -45,9 +40,8 @@ msgstr "Vorgehensweise"
 #: ../../source/pages/administration/absences.rst:12
 msgid ""
 "With the buttons below the absence list you can create, edit, remove and "
-"clear student absences. For that an Edit-dialog is opened. It allows "
-"also multi-creating and multi-editing of several student absences at "
-"once."
+"clear student absences. For that an Edit-dialog is opened. It allows also"
+" multi-creating and multi-editing of several student absences at once."
 msgstr ""
 "Über die Buttons unterhalb der Abwesenheitsliste lassen sich "
 "Abwesenheiten erzeugen, bearbeiten, löschen und bereinigen. Dazu öffnet "
@@ -56,9 +50,9 @@ msgstr ""
 
 #: ../../source/pages/administration/absences.rst:16
 msgid ""
-"Applied absences appear in the absence list and will be considered in "
-"the subsequent allocating process. Students are blocked permanently for "
-"the specified time ranges."
+"Applied absences appear in the absence list and will be considered in the"
+" subsequent allocating process. Students are blocked permanently for the "
+"specified time ranges."
 msgstr ""
 "In die Liste übernommene Abwesenheiten werden dann beim Zuweisen "
 "berücksichtigt und die Teilnehmer für die definierten Zeiträumen "
@@ -140,3 +134,94 @@ msgstr "Schwarz"
 #: ../../source/pages/administration/absences.rst:52
 msgid "Student absence is active."
 msgstr "Teilnehmerabwesenheit aktiv."
+
+#~ msgid "alloc-hint.png"
+#~ msgstr ""
+
+#~ msgid "assistant.png"
+#~ msgstr "|student.png|"
+
+#~ msgid "block-symbol.png"
+#~ msgstr ""
+
+#~ msgid "box-empty.png"
+#~ msgstr ""
+
+#~ msgid "box-exclude.png"
+#~ msgstr ""
+
+#~ msgid "box-include.png"
+#~ msgstr ""
+
+#~ msgid "clear.png"
+#~ msgstr ""
+
+#~ msgid "group.png"
+#~ msgstr ""
+
+#~ msgid "jnode-room1.png"
+#~ msgstr ""
+
+#~ msgid "jnode-std.png"
+#~ msgstr ""
+
+#~ msgid "link-symbol.png"
+#~ msgstr ""
+
+#~ msgid "logical-and.png"
+#~ msgstr ""
+
+#~ msgid "logical-or.png"
+#~ msgstr ""
+
+#~ msgid "mnode-block.png"
+#~ msgstr ""
+
+#~ msgid "mnode.png"
+#~ msgstr ""
+
+#~ msgid "node.png"
+#~ msgstr ""
+
+#~ msgid "show-hidden.png"
+#~ msgstr ""
+
+#~ msgid "smiley.png"
+#~ msgstr ""
+
+#~ msgid "warn-absence.png"
+#~ msgstr ""
+
+#~ msgid "warn-family.png"
+#~ msgstr ""
+
+#~ msgid "warn-period.png"
+#~ msgstr ""
+
+#~ msgid "write-off.png"
+#~ msgstr ""
+
+#~ msgid "write-on.png"
+#~ msgstr ""
+
+#~ msgid "write-refresh.png"
+#~ msgstr ""
+
+#~ msgid "student-male.png"
+#~ msgstr "|student-male.png|"
+
+#~ msgid "student-female.png"
+#~ msgstr "|student-female.png|"
+
+#~ msgid "student.png"
+#~ msgstr "|student.png|"
+
+#~ msgid "student-passive.png"
+#~ msgstr "|student-passive.png|"
+
+#~ msgid "student-archived.png"
+#~ msgstr "|student-archived.png|"
+
+#~ msgid "IE=edge"
+#~ msgstr ""
+

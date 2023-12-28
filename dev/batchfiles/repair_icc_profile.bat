@@ -1,4 +1,4 @@
-:: Author and Copyright © 2011-2020 Harald Hanöfner
+:: Author and Copyright © 2011-2023 Harald Hanöfner
 :: MIT License
 ::
 :: Repair incorrect sRGB profile warnings for png-files.

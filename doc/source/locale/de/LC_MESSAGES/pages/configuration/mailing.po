@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-04-06 11:08+0200\n"
+"POT-Creation-Date: 2023-10-29 14:59+0100\n"
 "PO-Revision-Date: 2020-04-06 11:10+0200\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language: de\n"
@@ -17,12 +17,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.8.0\n"
-"X-Generator: Poedit 2.3\n"
-
-#: ../../source/pages/configuration/mailing.rst:9
-msgid "IE=edge"
-msgstr ""
+"Generated-By: Babel 2.13.1\n"
 
 #: ../../source/pages/configuration/mailing.rst:3
 msgid "E-Mail notification"
@@ -30,11 +25,11 @@ msgstr "E-Mail-Benachrichtigung"
 
 #: ../../source/pages/configuration/mailing.rst:5
 msgid ""
-"The TMOrganizer offers a way to notify students per e-mail about its future "
-"assignments."
+"The TMOrganizer offers a way to notify students per e-mail about its "
+"future assignments."
 msgstr ""
-"Der TMOrganizer ermöglicht es Teilnehmer auch per E-Mail über ihre zukünftigen "
-"Aufgaben zu benachrichtigen."
+"Der TMOrganizer ermöglicht es Teilnehmer auch per E-Mail über ihre "
+"zukünftigen Aufgaben zu benachrichtigen."
 
 #: ../../source/pages/configuration/mailing.rst:9
 msgid "Functionality"
@@ -42,50 +37,52 @@ msgstr "Funktionsweise"
 
 #: ../../source/pages/configuration/mailing.rst:11
 msgid ""
-"Three conditions should be fulfilled for a successful electronic notification:"
+"Three conditions should be fulfilled for a successful electronic "
+"notification:"
 msgstr "Drei Bedingungen müssen zur elektronischen Benachrichtigung erfüllt sein:"
 
 #: ../../source/pages/configuration/mailing.rst:13
 msgid ""
-"The data to about your own mailbox has to be set correctly in the `Settings "
-"<email>`."
+"The data to about your own mailbox has to be set correctly in the "
+"`Settings <email>`."
 msgstr ""
 "Die Daten zum eigenen Postfach müssen in den `Einstellungen <email>` "
 "eingetragen sein."
 
 #: ../../source/pages/configuration/mailing.rst:15
 msgid ""
-"Student email addresses have to be registered in the `/pages/administration/"
-"students`. I advise to always ask for the students permission, before saving or "
-"adding any email address."
+"Student email addresses have to be registered in the "
+"`/pages/administration/students`. I advise to always ask for the students"
+" permission, before saving or adding any email address."
 msgstr ""
-"Die E-Mail-Adressen, der zu benachrichtigenden Teilnehmer müssen in der `/pages/"
-"administration/students` hinterlegt sein. Davor sollte man sich die Zustimmung "
-"der Teilnehmer holen und sie ausreichend über die E-Mail-Benachrichtung "
-"informieren."
+"Die E-Mail-Adressen, der zu benachrichtigenden Teilnehmer müssen in der "
+"`/pages/administration/students` hinterlegt sein. Davor sollte man sich "
+"die Zustimmung der Teilnehmer holen und sie ausreichend über die E-Mail-"
+"Benachrichtung informieren."
 
 #: ../../source/pages/configuration/mailing.rst:18
 msgid ""
-"No notifications can be sent for past assignments or assignments whose meeting "
-"is locked in the `/pages/elements/mainview`."
+"No notifications can be sent for past assignments or assignments whose "
+"meeting is locked in the `/pages/elements/mainview`."
 msgstr ""
 "Zu Aufgaben, die bereits in der Vergangenheit liegen, kann nicht mehr "
-"benachrichtigt werden. Ebenfalls von der Benachrichtigung ausgenommen sind in "
-"der `/pages/elements/mainview` gesperrte Zusammenkünfte."
+"benachrichtigt werden. Ebenfalls von der Benachrichtigung ausgenommen "
+"sind in der `/pages/elements/mainview` gesperrte Zusammenkünfte."
 
 #: ../../source/pages/configuration/mailing.rst:21
 msgid ""
-"The notification itself can be send manually over the context menus of `/pages/"
-"elements/mainview` and `/pages/administration/assignments`, or by clicking on "
-"the notification button in the `/pages/elements/toolbar`. If you have already "
-"notified a student, a dialog box will pop up and ask whether you want to send "
-"again."
+"The notification itself can be send manually over the context menus of "
+"`/pages/elements/mainview` and `/pages/administration/assignments`, or by"
+" clicking on the notification button in the `/pages/elements/toolbar`. If"
+" you have already notified a student, a dialog box will pop up and ask "
+"whether you want to send again."
 msgstr ""
-"Die Benachrichtigung selbst erfolgt entweder manuell über die Kontextmenüs der "
-"`/pages/elements/mainview` und der `/pages/administration/assignments`, oder "
-"über den Benachrichtigungs-Button in der `/pages/elements/toolbar`. Wurde ein "
-"Teilnehmer schon benachrichtigt, erscheint eine Nachfrage, ob dies nochmals "
-"geschehen soll."
+"Die Benachrichtigung selbst erfolgt entweder manuell über die "
+"Kontextmenüs der `/pages/elements/mainview` und der "
+"`/pages/administration/assignments`, oder über den Benachrichtigungs-"
+"Button in der `/pages/elements/toolbar`. Wurde ein Teilnehmer schon "
+"benachrichtigt, erscheint eine Nachfrage, ob dies nochmals geschehen "
+"soll."
 
 #: ../../source/pages/configuration/mailing.rst:30
 msgid "Notification dialog"
@@ -93,36 +90,39 @@ msgstr "Benachrichtigungsdialog"
 
 #: ../../source/pages/configuration/mailing.rst:32
 msgid ""
-"This dialog is opened each time you start an e-mail-notification. It shows a "
-"summary of all manually or automatically chosen students and gives you a last "
-"option to decide explicit, which student you really want to notify. Optionally "
-"you can notify the assistants with ``Cc`` and/or attach a global comment to the "
-"outgoing notifications."
+"This dialog is opened each time you start an e-mail-notification. It "
+"shows a summary of all manually or automatically chosen students and "
+"gives you a last option to decide explicit, which student you really want"
+" to notify. Optionally you can notify the assistants with ``Cc`` and/or "
+"attach a global comment to the outgoing notifications."
 msgstr ""
-"Dieser Dialog öffnet sich jedes Mal beim Starten der E-Mail-Benachrichtigung. "
-"Er zeigt eine Übersicht über alle manuell oder automatisch gewählten Teilnehmer "
-"und bietet die Möglichkeit nochmals explizit festzulegen, an wen die "
-"Benachrichtigungen zu versenden sind. Optional lassen sich die Assistenten der "
-"Teilnehmer als ``Cc`` benachrichtigen und/oder man kann noch einen "
-"zusätzlichen, globalen Kommentar hinzufügen."
+"Dieser Dialog öffnet sich jedes Mal beim Starten der E-Mail-"
+"Benachrichtigung. Er zeigt eine Übersicht über alle manuell oder "
+"automatisch gewählten Teilnehmer und bietet die Möglichkeit nochmals "
+"explizit festzulegen, an wen die Benachrichtigungen zu versenden sind. "
+"Optional lassen sich die Assistenten der Teilnehmer als ``Cc`` "
+"benachrichtigen und/oder man kann noch einen zusätzlichen, globalen "
+"Kommentar hinzufügen."
 
 #: ../../source/pages/configuration/mailing.rst:38
 msgid ""
-"Your mailbox password is automatically taken from the Settings (if set there) "
-"or you can set/edit it directly in the password field of the dialog (the change "
-"made will be saved temporarily for this instance only)."
+"Your mailbox password is automatically taken from the Settings (if set "
+"there) or you can set/edit it directly in the password field of the "
+"dialog (the change made will be saved temporarily for this instance "
+"only)."
 msgstr ""
 "Das Passwort für das Email-Postfach wird entweder aus den Einstellungen "
-"übernommen, falls dort definiert, oder es kann hier direkt eingegeben/verändert "
-"werden (dann bleibt es für die aktuelle Sitzung gespeichert)."
+"übernommen, falls dort definiert, oder es kann hier direkt "
+"eingegeben/verändert werden (dann bleibt es für die aktuelle Sitzung "
+"gespeichert)."
 
 #: ../../source/pages/configuration/mailing.rst:42
 msgid ""
-"If defined in the Settings, an iCalendar-file (``.ics``) is attached to all "
-"outgoing notifications."
+"If defined in the Settings, an iCalendar-file (``.ics``) is attached to "
+"all outgoing notifications."
 msgstr ""
-"Wenn in den Einstellungen definiert, wird eine iCalendar-Datei (``.ics``) an "
-"die ausgehenden Benachrichtigungen angefügt."
+"Wenn in den Einstellungen definiert, wird eine iCalendar-Datei (``.ics``)"
+" an die ausgehenden Benachrichtigungen angefügt."
 
 #: ../../source/pages/configuration/mailing.rst:46
 msgid "Signaling of pending notifications"
@@ -130,13 +130,105 @@ msgstr "Signalisierung anstehender Benachrichtigungen"
 
 #: ../../source/pages/configuration/mailing.rst:48
 msgid ""
-"The automatic under the Toolbar searches for all future assignments (past "
-"assignments are excluded). The option `Check period <check_period>` in the "
-"Settings allows you to set a from-to time preference. The automatic ignores "
-"students without an email-address."
+"The automatic under the Toolbar searches for all future assignments (past"
+" assignments are excluded). The option `Check period <check_period>` in "
+"the Settings allows you to set a from-to time preference. The automatic "
+"ignores students without an email-address."
 msgstr ""
-"Die Automatik in der Toolbar sucht nach allen zukünftigen Aufgaben; in der "
-"Vergangenheit liegende Aufgaben sind ausgeschlossen. Wie weit voraus geschaut "
-"werden soll, lässt sich über die Option `Prüfzeitraum <check_period>` in den "
-"Einstellungen festlegen. Teilnehmer, bei denen noch keine E-Mail-Adresse "
-"hinterlegt wurde sind von der Automatik ausgenommen."
+"Die Automatik in der Toolbar sucht nach allen zukünftigen Aufgaben; in "
+"der Vergangenheit liegende Aufgaben sind ausgeschlossen. Wie weit voraus "
+"geschaut werden soll, lässt sich über die Option `Prüfzeitraum "
+"<check_period>` in den Einstellungen festlegen. Teilnehmer, bei denen "
+"noch keine E-Mail-Adresse hinterlegt wurde sind von der Automatik "
+"ausgenommen."
+
+#~ msgid "alloc-hint.png"
+#~ msgstr ""
+
+#~ msgid "assistant.png"
+#~ msgstr ""
+
+#~ msgid "block-symbol.png"
+#~ msgstr ""
+
+#~ msgid "box-empty.png"
+#~ msgstr ""
+
+#~ msgid "box-exclude.png"
+#~ msgstr ""
+
+#~ msgid "box-include.png"
+#~ msgstr ""
+
+#~ msgid "clear.png"
+#~ msgstr ""
+
+#~ msgid "group.png"
+#~ msgstr ""
+
+#~ msgid "jnode-room1.png"
+#~ msgstr ""
+
+#~ msgid "jnode-std.png"
+#~ msgstr ""
+
+#~ msgid "link-symbol.png"
+#~ msgstr ""
+
+#~ msgid "logical-and.png"
+#~ msgstr ""
+
+#~ msgid "logical-or.png"
+#~ msgstr ""
+
+#~ msgid "mnode-block.png"
+#~ msgstr ""
+
+#~ msgid "mnode.png"
+#~ msgstr ""
+
+#~ msgid "node.png"
+#~ msgstr ""
+
+#~ msgid "show-hidden.png"
+#~ msgstr ""
+
+#~ msgid "smiley.png"
+#~ msgstr ""
+
+#~ msgid "student-archived.png"
+#~ msgstr ""
+
+#~ msgid "student-female.png"
+#~ msgstr ""
+
+#~ msgid "student-male.png"
+#~ msgstr ""
+
+#~ msgid "student-passive.png"
+#~ msgstr ""
+
+#~ msgid "student.png"
+#~ msgstr ""
+
+#~ msgid "warn-absence.png"
+#~ msgstr ""
+
+#~ msgid "warn-family.png"
+#~ msgstr ""
+
+#~ msgid "warn-period.png"
+#~ msgstr ""
+
+#~ msgid "write-off.png"
+#~ msgstr ""
+
+#~ msgid "write-on.png"
+#~ msgstr ""
+
+#~ msgid "write-refresh.png"
+#~ msgstr ""
+
+#~ msgid "IE=edge"
+#~ msgstr ""
+

@@ -1,14 +1,21 @@
 # Definition rules for additional files within this package
 
-# Info files
+include .gitignore
 include *.txt *.md
+include MANIFEST.in
+include setup.iss
+include setup_nt.py
 
-# Data files
-recursive-include tmorganizer/config *
-recursive-include tmorganizer/doc *
-recursive-include tmorganizer/locale *.mo
-recursive-include tmorganizer/resources *
-recursive-include tmorganizer/templates *
+global-include *.pyi *.cfg
 
-# Excludes
-prune tests
+graft dev/images
+graft doc
+graft src/tmorganizer/bin
+graft src/tmorganizer/config
+graft src/tmorganizer/doc
+graft src/tmorganizer/locale
+graft src/tmorganizer/resources
+graft src/tmorganizer/templates
+graft tests
+
+prune tests/epub

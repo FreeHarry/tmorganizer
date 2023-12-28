@@ -29,7 +29,7 @@ TMOrganizer can manage up to 3 different classrooms.
 Study and exercise can be checked or unchecked accordingly in each columns
 check box.
 
-Saving a complete meeting node as template for future meetings is also possible.
+Saving a complete meeting node as template for future meetings is also possible.
 Click in the context menu on ``Save as meeting model`` and give it a unique name.
 With the `Meeting manager <meetings>` you can later insert new
 meetings in regard to the saved template.

@@ -1,0 +1,1546 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2016-2023 Harald Hanöfner
+# This file is distributed under the same license as the TMOrganizer
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2023.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TMOrganizer 2.5.0b1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-10-30 16:47+0100\n"
+"PO-Revision-Date: 2023-10-30 16:47+0100\n"
+"Last-Translator: Harald Hanöfner\n"
+"Language-Team: de <LL@li.org>\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Generated-By: Babel 2.13.1\n"
+"X-Generator: Poedit 3.3.2\n"
+
+#: ../../source/pages/md-includes/changelog.md:1
+msgid "Changelog"
+msgstr "Changelog"
+
+#: ../../../CHANGELOG.md:5
+msgid "[2.5] - 2023-10-30"
+msgstr "[2.5] - 2023-10-30"
+
+#: ../../../CHANGELOG.md:7 ../../../CHANGELOG.md:55 ../../../CHANGELOG.md:101
+#: ../../../CHANGELOG.md:133 ../../../CHANGELOG.md:170 ../../../CHANGELOG.md:225
+#: ../../../CHANGELOG.md:265 ../../../CHANGELOG.md:309 ../../../CHANGELOG.md:362
+#: ../../../CHANGELOG.md:398 ../../../CHANGELOG.md:412 ../../../CHANGELOG.md:446
+#: ../../../CHANGELOG.md:508 ../../../CHANGELOG.md:527
+msgid "Added"
+msgstr "Hinzugefügt"
+
+#: ../../../CHANGELOG.md:8
+msgid "Meeting filter/selector in Main view."
+msgstr "Zusammenkunftsfilter in der Hauptansicht."
+
+#: ../../../CHANGELOG.md:9
+msgid ""
+"New checkbox 'Family name first (before the first name)' on the tab 'Display' of "
+"application settings."
+msgstr ""
+"Neue Checkbox 'Familienname zuerst (vor dem Vornamen)' im Tab 'Darstellung' der "
+"Programmeinstellungen."
+
+#: ../../../CHANGELOG.md:11
+msgid ""
+"Failed Email-Notifications are listed by name at the end of the notification "
+"report."
+msgstr ""
+"Fehlgeschlagene E-Mail-Benachrichtigungen werden am Ende des Benachrichtigungs-"
+"Reports bei ihrem Namen aufgelistet."
+
+#: ../../../CHANGELOG.md:13
+msgid ""
+"New context menu entry 'Copy assignments to clipboard' of the Meeting tree and "
+"the Assignment manager."
+msgstr ""
+"Neuer Kontextmenü-Eintrag 'Aufgaben in Zwischenablage kopieren' im "
+"Zusammenkunftsbaum und in der Aufgabenverwaltung."
+
+#: ../../../CHANGELOG.md:16 ../../../CHANGELOG.md:60 ../../../CHANGELOG.md:81
+#: ../../../CHANGELOG.md:108 ../../../CHANGELOG.md:127 ../../../CHANGELOG.md:147
+#: ../../../CHANGELOG.md:188 ../../../CHANGELOG.md:228 ../../../CHANGELOG.md:244
+#: ../../../CHANGELOG.md:255 ../../../CHANGELOG.md:283 ../../../CHANGELOG.md:317
+#: ../../../CHANGELOG.md:337 ../../../CHANGELOG.md:353 ../../../CHANGELOG.md:369
+#: ../../../CHANGELOG.md:401 ../../../CHANGELOG.md:425 ../../../CHANGELOG.md:470
+#: ../../../CHANGELOG.md:498 ../../../CHANGELOG.md:518 ../../../CHANGELOG.md:540
+msgid "Changed"
+msgstr "Geändert"
+
+#: ../../../CHANGELOG.md:17
+msgid ""
+"The default email password in the application settings is now stored in the user "
+"config directory instead of the temp-directory. If you use it, be aware to have "
+"a secure user profile on the machine where TMOrganizer is running."
+msgstr ""
+"Das Standard E-Mail-Passwort in den Programmeinstellungen wird jetzt im "
+"Benutzerkonfigurationsverzeichnis statt im temporären Verzeichnis gespeichert. "
+"Bei der Verwendung sollte sichergestellt sein, dass das Benutzerprofil des "
+"Computers, auf dem der TMOrganizer ausgeführt wird, abgesichert ist."
+
+#: ../../../CHANGELOG.md:20
+msgid ""
+"The counter of common assignments is now visible on all panels and dialogs when "
+"editing participants for assignments. The tooltip of the counter shows also the "
+"date of the last common assignment."
+msgstr ""
+"Der Zähler für gemeinsame Aufgaben ist jetzt in allen Panels und Dialogen "
+"sichtbar, wenn Teilnehmer für Aufgaben bearbeitet werden. Der Tooltip des "
+"Zählers zeigt auch das Datum der letzten gemeinsamen Zuweisung an."
+
+#: ../../../CHANGELOG.md:23
+msgid ""
+"Show all common assignments within the list of the Name-Edit-Dialog, instead of "
+"showing only the last one."
+msgstr ""
+"Zeige alle gemeinsamen Aufgaben in der Liste des Namen-Bearbeiten-Dialogs, "
+"anstatt nur die letzte."
+
+#: ../../../CHANGELOG.md:25
+msgid ""
+"Use Saxon-HE processor instead of outdated Xalan processor for internal XSLT "
+"transformations."
+msgstr ""
+"Für interne XSLT-Transformationen wird nun anstelle des veralteten Xalan-"
+"Prozessors der Saxon-HE-Prozessor verwendet."
+
+#: ../../../CHANGELOG.md:27
+msgid "Search bar in Main view is stretchable."
+msgstr "Die Suchleiste in der Hauptansicht ist flexibel."
+
+#: ../../../CHANGELOG.md:28
+msgid "Improved building process of distribution packages."
+msgstr "Verbesserter Erstellungsprozess der Verteilungspakete."
+
+#: ../../../CHANGELOG.md:29
+msgid "Switch from 'wx.lib.agw.aui' to 'wx.aui' internally."
+msgstr "Interner Wechsel von 'wx.lib.agw.aui' zu 'wx.aui'."
+
+#: ../../../CHANGELOG.md:30
+msgid "Support having meetings at the same date and time, if type is different."
+msgstr ""
+"Es ist nun möglich verschiedene Zusammenkünfte am gleichen Datum und zur "
+"gleichen Uhrzeit anzulegen, solange der Typ unterschiedlich ist."
+
+#: ../../../CHANGELOG.md:31
+msgid ""
+"The Installer contains now the Microsoft Visual C++ 2022 Redistributable Package."
+msgstr ""
+"Der Installer enthält jetzt das Microsoft Visual C++ 2022 Redistributable "
+"Package."
+
+#: ../../../CHANGELOG.md:33
+msgid "Partial code refactoring."
+msgstr "Partielles Code-Refactoring."
+
+#: ../../../CHANGELOG.md:34
+msgid "Upgrade to Python 3.11.6 and wxPython 4.2.1."
+msgstr "Upgrade auf Python 3.11.6 und wxPython 4.2.1."
+
+#: ../../../CHANGELOG.md:35
+msgid "Update project database to version 1.10.0."
+msgstr "Projektdatenbank aktualisiert auf Version 1.10.0."
+
+#: ../../../CHANGELOG.md:37 ../../../CHANGELOG.md:113 ../../../CHANGELOG.md:157
+#: ../../../CHANGELOG.md:208 ../../../CHANGELOG.md:438 ../../../CHANGELOG.md:487
+msgid "Removed"
+msgstr "Entfernt"
+
+#: ../../../CHANGELOG.md:38
+msgid ""
+"Html-Help manual in chm-format. The help manual is now provided as pure Html and "
+"is shown within the webbrowser."
+msgstr ""
+"Html-Programmhilfe im chm-Format. Die Programmhilfe liegt jetzt als reines HTML "
+"vor und wird im Webbrowser angezeigt."
+
+#: ../../../CHANGELOG.md:41 ../../../CHANGELOG.md:70 ../../../CHANGELOG.md:87
+#: ../../../CHANGELOG.md:95 ../../../CHANGELOG.md:117 ../../../CHANGELOG.md:161
+#: ../../../CHANGELOG.md:219 ../../../CHANGELOG.md:234 ../../../CHANGELOG.md:239
+#: ../../../CHANGELOG.md:250 ../../../CHANGELOG.md:260 ../../../CHANGELOG.md:304
+#: ../../../CHANGELOG.md:332 ../../../CHANGELOG.md:348 ../../../CHANGELOG.md:357
+#: ../../../CHANGELOG.md:388 ../../../CHANGELOG.md:393 ../../../CHANGELOG.md:407
+#: ../../../CHANGELOG.md:441 ../../../CHANGELOG.md:490 ../../../CHANGELOG.md:503
+#: ../../../CHANGELOG.md:513 ../../../CHANGELOG.md:521 ../../../CHANGELOG.md:546
+msgid "Fixed"
+msgstr "Behoben"
+
+#: ../../../CHANGELOG.md:42
+msgid ""
+"Invalid results when filtering the Student list of the Main view via the "
+"Advanced filter dialog."
+msgstr ""
+"Ungültige Ergebnisse beim Filtern der Teilnehmerliste der Hauptansicht bei "
+"Benutzung des Dialogs 'Erweiterte Filter'."
+
+#: ../../../CHANGELOG.md:44
+msgid "Uncorrected soft hyphens in epub files interrupt the text flow."
+msgstr ""
+"Nicht korrigierte bedingte Bindestriche in Epub-Dateien unterbrechen den "
+"Textfluss."
+
+#: ../../../CHANGELOG.md:45
+msgid ""
+"Search menu on search control of the Main view is not shown correctly on Linux."
+msgstr ""
+"Das Suchmenü im Suchfeld der Hauptansicht wird unter Linux nicht korrekt "
+"angezeigt."
+
+#: ../../../CHANGELOG.md:47
+msgid "Wrong selection on the selection dialog if all items are selected."
+msgstr "Falsche Auswahl im Auswahldialog, wenn alle Elemente ausgewählt sind."
+
+#: ../../../CHANGELOG.md:48
+msgid "Adding new meetings can accidentally overwrite existing meetings."
+msgstr ""
+"Das Hinzufügen neuer Zusammenkünfte könnte bestehende Zusammenkünfte "
+"versehentlich überschreiben."
+
+#: ../../../CHANGELOG.md:49
+msgid ""
+"Time control field shows sometimes incorrect results, depending on input "
+"behavior."
+msgstr ""
+"Abhängig vom Eingabeverhalten zeigt das Zeiteingabefeld manchmal inkorrekte "
+"Ergebnisse."
+
+#: ../../../CHANGELOG.md:51
+msgid "Minor other bugfixes and stability improvements."
+msgstr "Kleinere andere Bugfixes und Stabilitätsverbesserungen."
+
+#: ../../../CHANGELOG.md:53
+msgid "[2.4] - 2020-09-16"
+msgstr "[2.4] - 2020-09-16"
+
+#: ../../../CHANGELOG.md:56
+msgid "Report the version info of the TMOrganizer in the Project info window."
+msgstr "Ausgabe der Versionsinfo des TMOrganizer im Projektinfofenster."
+
+#: ../../../CHANGELOG.md:57
+msgid ""
+"Implement 'Yes to All' and 'No to All' confirmation buttons for already notified "
+"students in Email-Notifications."
+msgstr ""
+"Implementierung zusätzlicher Bestätigungs-Buttons 'Ja für alle' und 'Nein für "
+"alle' für bereits benachrichtigte Teilnehmer beim Senden von E-Mail-"
+"Benachrichtigungen."
+
+#: ../../../CHANGELOG.md:61
+msgid ""
+"The Print dialog will now remember all last selection combinations in an "
+"internal selection history."
+msgstr ""
+"Der Druckdialog speichert nun alle letzten Auswahlkombinationen in einer "
+"internen Selektionshistorie."
+
+#: ../../../CHANGELOG.md:63
+msgid ""
+"Improved identification of the numbering for conversation assignments on 'LMM "
+"Assignment sheets'."
+msgstr ""
+"Verbesserte Identifikation der Nummerierung von Dialog-Aufgaben auf den 'LDZ "
+"Aufgabenzetteln'."
+
+#: ../../../CHANGELOG.md:65
+msgid "Extensive code refactoring."
+msgstr "Umfangreiches Code-Refactoring."
+
+#: ../../../CHANGELOG.md:66
+msgid "More consistent internal method and variable naming."
+msgstr "Konsistentere Benennung interner Methoden und Variablen."
+
+#: ../../../CHANGELOG.md:67
+msgid "Improve internal module and package documentation."
+msgstr "Verbesserung der internen Modul- und Paketdokumentation."
+
+#: ../../../CHANGELOG.md:68
+msgid "Update project database to version 1.9.0."
+msgstr "Projektdatenbank aktualisiert auf Version 1.9.0."
+
+#: ../../../CHANGELOG.md:71
+msgid ""
+"LM-Meeting import fails because of breaking tree model matching when parsing "
+"epub files. Miss-matching weeks now are rejected silently without an error."
+msgstr ""
+"Abbruch des Imports von LD-Zusammenkünften im Falle der Nicht-Übereinstimmung "
+"des Tree-Models beim Einlesen von Epub-Dateien. Fehlerhafte Wochen werden nun "
+"ohne Fehler verworfen."
+
+#: ../../../CHANGELOG.md:73
+msgid ""
+"Saving a project isn't possible if cloud checking is enabled and if the path "
+"filter does not match the project path."
+msgstr ""
+"Ist die Cloud-Prüfung eingeschaltet und passt der Pfadfilter nicht auf den "
+"aktuellen Projektpfad, kann das Projekt nicht mehr abgespeichert werden."
+
+#: ../../../CHANGELOG.md:75
+msgid ""
+"Wrong position of the indicator 'Conductor/Reader' (e.g. in Ministry weeks) when "
+"printing via the Default Print templates."
+msgstr ""
+"Falsche Position des Indikators 'Leiter/Leser' (e.g. bei Dienstwochen) während "
+"des Druckens über die Standarddruckvorlagen."
+
+#: ../../../CHANGELOG.md:77 ../../../CHANGELOG.md:123 ../../../CHANGELOG.md:162
+#: ../../../CHANGELOG.md:221
+msgid "Other minor bugfixes and improvements."
+msgstr "Weitere kleine Bugfixes und Optimierungen."
+
+#: ../../../CHANGELOG.md:79
+msgid "[2.3] - 2020-04-06"
+msgstr "[2.3] - 2020-04-06"
+
+#: ../../../CHANGELOG.md:82
+msgid ""
+"The website is now available via 'https'. Also the links within the TMOrganizer "
+"are changed to 'https'."
+msgstr ""
+"Die Website ist nun über 'https' erreichbar. Auch die Links innerhalb des "
+"TMOrganizer wurden auf 'https' abgeändert."
+
+#: ../../../CHANGELOG.md:84
+msgid "Implement improved logging and debug mode internally."
+msgstr "Internes Logging und Debugging implementiert und verbessert."
+
+#: ../../../CHANGELOG.md:85
+msgid "Help manual updated and optimized."
+msgstr "Programmhilfe aktualisiert und optimiert."
+
+#: ../../../CHANGELOG.md:88
+msgid ""
+"Failing language detection when importing epub files if the internal language "
+"identifier in the epub file is wrong."
+msgstr ""
+"Fehlerhafte Bestimmung der Sprache beim Importieren von Epub-Dateien, wenn die "
+"interne Sprachkennung in der Epub-Datei inkorrekt ist."
+
+#: ../../../CHANGELOG.md:90
+msgid ""
+"LM-Meeting import fails because of a inadequate determination/recognition of "
+"single weeks in epub files."
+msgstr ""
+"Abbruch des LD-Zusammenkunft-Imports in Folge einer inadäquaten Bestimmung/"
+"Erkennung der einzelnen Wochen in Epub-Dateien."
+
+#: ../../../CHANGELOG.md:93
+msgid "[2.2.post2] - 2019-08-03"
+msgstr "[2.2.post2] - 2019-08-03"
+
+#: ../../../CHANGELOG.md:96
+msgid ""
+"Unexceptional cancellation when sending email notifications due a bug in the "
+"programming language Python 3.7 itself."
+msgstr ""
+"Unerwarteter Abbruch beim Senden von E-Mail-Benachrichtigungen aufgrund eines "
+"Bugs in der Programmiersprache Python 3.7."
+
+#: ../../../CHANGELOG.md:99
+msgid "[2.2] - 2019-07-31"
+msgstr "[2.2] - 2019-07-31"
+
+#: ../../../CHANGELOG.md:102
+msgid ""
+"New checkbox 'When swapping assignments' on the tab 'Warnings' of application "
+"settings."
+msgstr ""
+"Neue Checkbox 'Beim Tauschen von Aufgaben' im Tab 'Warnungen' der "
+"Programmeinstellungen."
+
+#: ../../../CHANGELOG.md:104
+msgid ""
+"Printing 'LMM Assignment sheets': All assignment titles inside the section "
+"'Apply yourself to the field ministry' will be printed together with the "
+"positioning-id of the assignment."
+msgstr ""
+"Drucken von 'LDZ Aufgabenzettel': Alle Aufgabentitel im Bereich 'Uns im Dienst "
+"verbessern' werden zusammen mit der Positions-Id der Aufgabe gedruckt."
+
+#: ../../../CHANGELOG.md:109
+msgid ""
+"Show a dialog instead a menu when swapping assignments and allow the user to "
+"select which assignment attributes she/he wants to exchange."
+msgstr ""
+"Zeige beim Tauschen von Aufgaben einen Dialog anstatt eines Menüs und ermögliche "
+"dem Benutzer zu wählen, welche Attribute der Aufgabe sie/er austauschen möchte."
+
+#: ../../../CHANGELOG.md:111
+msgid "Some checkboxes on the tab 'Warnings' of application settings were renamed."
+msgstr ""
+"Einige Checkboxen im Tab 'Warnungen' der Programmeinstellungen wurden umbenannt."
+
+#: ../../../CHANGELOG.md:114
+msgid ""
+"Checkbox 'Show always a selection menu after drag and drop swapping' and 'Ask "
+"while swapping assignments' on the tab 'Display' of application settings."
+msgstr ""
+"Checkbox 'Nach Drag-and-Drop-Tausch immer ein Auswahlmenü einblenden' und 'Beim "
+"Tauschen von Aufgaben nachfragen' im Tab 'Darstellung' der Programmeinstellungen."
+
+#: ../../../CHANGELOG.md:118
+msgid ""
+"Wrong dialog page opened when auto-showing notes in the project properties at "
+"application start."
+msgstr ""
+"Zum Programmstart wird beim automatischen Öffnen der Notizen in den "
+"Projekteigenschaften die falsche Dialogseite geöffnet."
+
+#: ../../../CHANGELOG.md:120
+msgid ""
+"Auto-including the study at assignment swapping without the possibility for "
+"excluding it."
+msgstr ""
+"Beim Tauschen von Aufgaben wird die Lerneinheit automatisch mitgetauscht ohne "
+"die Möglichkeit sie auszuschließen."
+
+#: ../../../CHANGELOG.md:122
+msgid "Confusing save status in the toolbar if no write permissions available."
+msgstr ""
+"Verwirrender Speicherstatus in der Toolbar falls keine Schreibberechtigungen "
+"verfügbar sind."
+
+#: ../../../CHANGELOG.md:125
+msgid "[2.1.1] - 2019-02-09"
+msgstr "[2.1.1] - 2019-02-09"
+
+#: ../../../CHANGELOG.md:128
+msgid ""
+"Allow importing meeting books if they have less meetings than weeks of the "
+"specific month. It can be necessary when the week of the Memorial is omitted."
+msgstr ""
+"Erlaube den Import von Arbeitsheften mit weniger Zusammenkünften als Wochen des "
+"entsprechenden Monats. Dies kann nötig sein, wenn die Woche des Gedächtnismahls "
+"übersprungen wird."
+
+#: ../../../CHANGELOG.md:131
+msgid "[2.1] - 2018-12-22"
+msgstr "[2.1] - 2018-12-22"
+
+#: ../../../CHANGELOG.md:134
+msgid ""
+"When inserting new absences in the Absence list already selected names are taken "
+"as preset into the Edit-Dialog."
+msgstr ""
+"Beim Einfügen neuer Abwesenheiten in der Abwesenheitsverwaltung werden aktuell "
+"selektierte Namen als Voreinstellung in den Bearbeiten-Dialog übernommen."
+
+#: ../../../CHANGELOG.md:136
+msgid ""
+"Implement a new automatic for allocating the assignment type during the import "
+"of L&M meetings from epub files. It is based on the specific language of the "
+"epub file, the assignment position inside the node structure and the assignment "
+"content. When opening an project first time with this version the existing types "
+"of all assignments will be re-determined and updated according this automatic."
+msgstr ""
+"Implementierung einer neuen Automatik zum Zuweisen der Aufgabentypen während des "
+"Imports von Leben-Und-Dienst-Zusammenkünften aus Epub-Dateien. Dies basiert auf "
+"der Sprache der Epub-Datei, der Aufgabenposition innerhalb der Knotenstruktur "
+"und des Aufgabeninhalts. Beim ersten Öffnen eines Projekts mit dieser Version "
+"werden die Typen aller existierender Aufgaben entsprechend der Automatik neu "
+"bestimmt und aktualisiert."
+
+#: ../../../CHANGELOG.md:142
+msgid ""
+"New Print template 'LMM Assignment sheet A6 (S-89 fill out)'. It can be used to "
+"fill out the original form sheet S-89. To ensure that this works properly, it is "
+"important to have set the right assignment types."
+msgstr ""
+"Neue Druckvorlage 'LDZ Aufgabenzettel A6 (S-89 ausfüllen)'. Sie kann zum "
+"Ausfüllen des Originalformulars S-89 benutzt werden. Dafür ist es wichtig "
+"sicherzustellen, dass die korrekten Aufgabentypen gesetzt sind."
+
+#: ../../../CHANGELOG.md:145
+msgid "Three new standard assignment types: 'Prolog', 'Epilog', 'Song'."
+msgstr "Drei neue Standard-Aufgabentypen: 'Prolog', 'Epilog', 'Lied'."
+
+#: ../../../CHANGELOG.md:148
+msgid "Absent students are now permanently blocked for allocating."
+msgstr "Abwesende Teilnehmer sind nun permanent zum Zuweisen gesperrt."
+
+#: ../../../CHANGELOG.md:149
+msgid ""
+"Output of study from Print template 'LMM Assignment sheet A6' removed. It "
+"follows now the convention from the original sheet."
+msgstr ""
+"Die Ausgabe der Lerneinheit auf der Druckvorlage 'LDZ Aufgabenzettel A6' wurde "
+"entfernt. Dies folgt der Konvention der Original-Vorlage."
+
+#: ../../../CHANGELOG.md:151
+msgid ""
+"The installer does check if the system architecture is 64-bit. Otherwise it will "
+"cancel the installing process."
+msgstr ""
+"Der Installer prüft nun ob die Systemarchitektur 64-bit ist. Falls dem nicht so "
+"ist, wird die Installation abgebrochen."
+
+#: ../../../CHANGELOG.md:153
+msgid "The installer removes created registry entries properly during uninstall."
+msgstr ""
+"Bei der Deinstallation werden erstellte Registry-Einträge korrekt entfernt."
+
+#: ../../../CHANGELOG.md:154
+msgid "Some gui enhancements."
+msgstr "Einige Gui-Verbesserungen."
+
+#: ../../../CHANGELOG.md:155
+msgid "Update project database to version 1.8.0."
+msgstr "Projektdatenbank aktualisiert auf Version 1.8.0."
+
+#: ../../../CHANGELOG.md:158
+msgid ""
+"Checkbox 'Student absences' on the tab 'Warnings' of application settings. "
+"Student absences are now permanently blocked for allocating."
+msgstr ""
+"Checkbox 'Teilnehmerabwesenheiten' im Tab 'Warnungen' der Programmeinstellungen. "
+"Abwesende Teilnehmer sind nun permanent zum Zuweisen gesperrt."
+
+#: ../../../CHANGELOG.md:164
+msgid "[2.0] - 2018-12-12"
+msgstr "[2.0] - 2018-12-12"
+
+#: ../../../CHANGELOG.md:166
+msgid ""
+"This release will support also the changes of the Live-And-Ministry-Meetings for "
+"the year 2019. Please note, that already imported meetings from year 2019 have "
+"to be imported again."
+msgstr ""
+"Dieses Release unterstützt die Änderungen in der Leben-Und-Dienst-Zusammenkunft "
+"für 2019. Bitte beachte, dass alle bereits schon importierten Zusammenkünfte für "
+"2019 nochmals importiert werden müssen."
+
+#: ../../../CHANGELOG.md:171
+msgid ""
+"Support L&M meeting changes for 2019 and extracting the study from Live-And-"
+"Ministry-Meetings."
+msgstr ""
+"Unterstützung der Änderungen in der Leben-Und-Dienst-Zusammenkunft für 2019 und "
+"extrahieren der Lerneinheit aus den Leben-Und-Dienst-Zusammenkünften."
+
+#: ../../../CHANGELOG.md:173
+msgid "New tab 'Studies' on the Properties dialog."
+msgstr "Neuer Tab 'Lerneinheiten' im Dialog Projekteigenschaften."
+
+#: ../../../CHANGELOG.md:174
+msgid ""
+"New category for distinguish different types of assistants. Currently the types "
+"'Standard' and 'Reader' are implemented by default."
+msgstr ""
+"Neue Kategorie zur Unterscheidung unterschiedlicher Typen von Assistenten. "
+"Aktuell sind die Typen 'Standard' und 'Leser' als Vorgabe implementiert."
+
+#: ../../../CHANGELOG.md:176
+msgid ""
+"New manager for meeting blockers. It is possible to add blockers for meetings "
+"they do not already exist."
+msgstr ""
+"Neue Verwaltung für geblockte Zusammenkünfte. Dies erlaubt unter anderem das "
+"Blockieren von Zusammenkünften, die noch nicht im Zusammenkunftsbaum existieren."
+
+#: ../../../CHANGELOG.md:178
+msgid ""
+"Improved Multi-Allocate mode. It is now possible to switch between 'Ignore/"
+"Respect/Show warnings'."
+msgstr ""
+"Verbessertes Multi-Zuweisen. Es ist nun möglich zwischen den Warn-Modi "
+"'Warnungen ignorieren/beachten/anzeigen' zu wechseln."
+
+#: ../../../CHANGELOG.md:180
+msgid ""
+"When selecting a student in the Student manager detailed info is shown on a "
+"right side panel."
+msgstr "Zusätzliche Infoansicht in der Teilnehmerverwaltung."
+
+#: ../../../CHANGELOG.md:182
+msgid ""
+"The last selection priority in the Print dialog ('Single nodes' or 'Meetings') "
+"is saved per chosen print template."
+msgstr ""
+"Die zuletzt gewählte Selektionspriorität im Druckdialog ('Einzelne Knoten' oder "
+"'Zusammenkünfte') bleibt für jede gewählte Vorlage gespeichert."
+
+#: ../../../CHANGELOG.md:184
+msgid ""
+"Additional print template for the assignment card that prints also the scheme "
+"info."
+msgstr "Zusätzliche Druckvorlage für Aufgabenzettel mit Schema."
+
+#: ../../../CHANGELOG.md:186
+msgid "New node-specific variables 'n_study_src', 'n_study_id' for printing."
+msgstr ""
+"Neue knotenspezifische Variablen 'n_study_src' und 'n_study_id' beim Drucken."
+
+#: ../../../CHANGELOG.md:189
+msgid "Adaptions for supporting the L&M meeting changes for 2019."
+msgstr "Anpassungen zur Unterstützung der Leben-Und-Dienst-Zusammenkunft für 2019."
+
+#: ../../../CHANGELOG.md:190
+msgid ""
+"Redesign of the Assignment-Edit-Dialog for improving the accessibility and "
+"handling."
+msgstr ""
+"Neugestaltung des Aufgaben-Edit-Dialog für verbessertes Handling und Zugriff."
+
+#: ../../../CHANGELOG.md:192
+msgid "Redesign of the tab 'Categories' on the Properties dialog."
+msgstr "Neugestaltung des Tabs 'Kategorien' im Dialog Projekteigenschaften."
+
+#: ../../../CHANGELOG.md:193
+msgid "Redesign of the Advanced filter dialog for the Allocation list."
+msgstr "Neugestaltung des Dialogs für erweiterte Filter in der Zuweisungsliste."
+
+#: ../../../CHANGELOG.md:194
+msgid ""
+"Enhanced controlling of the selection of assistants in the Allocation dialog."
+msgstr "Verbesserte Kontrolle bei der Auswahl von Assistenten im Zuweisungsdialog."
+
+#: ../../../CHANGELOG.md:195
+msgid ""
+"Improved handling in Absence manager. Students of existing absences can now "
+"modified too."
+msgstr ""
+"Erweiteres Handling in der Abwesenheitsverwaltung. Die Teilnehmer bereits "
+"angelegter Abwesenheiten können editiert werden."
+
+#: ../../../CHANGELOG.md:197
+msgid "Quick-Allocate renamed to Multi-Allocate."
+msgstr "Schnell-Zuweisen umbenannt in Multi-Zuweisen."
+
+#: ../../../CHANGELOG.md:198
+msgid ""
+"Prevent to open closed folders in Meeting Tree while drag-and-drop operations in "
+"the meeting were blocked."
+msgstr ""
+"Verhindern des Öffnens von eingeklappten Ordner im Zusammenkunftsbaum für "
+"geblockte Zusammenkünfte während Drag-and-Drop Operationen."
+
+#: ../../../CHANGELOG.md:200
+msgid "Adaptation of Print templates to the LMM-changes."
+msgstr "Anpassung der Druckvorlagen an die LDZ-Änderungen."
+
+#: ../../../CHANGELOG.md:201
+msgid ""
+"The node-specific variable for querying blockers at printing is now split into "
+"two variables 'n_mblocker' and 'n_mblocker_comment'."
+msgstr ""
+"Die knotenspezifische Variable zur Abfrage von Blockern beim Drucken ist nun in "
+"zwei Variablen 'n_mblocker' und 'n_mblocker_comment' aufgeteilt."
+
+#: ../../../CHANGELOG.md:203
+msgid "Various gui enhancements."
+msgstr "Verschiedene GUI-Verbesserungen."
+
+#: ../../../CHANGELOG.md:204
+msgid "Extensive code refactoring and improving."
+msgstr "Umfangreiches Code-Refactoring und Verbesserungen."
+
+#: ../../../CHANGELOG.md:205
+msgid "Starting from this version only 64-bit is supported."
+msgstr "Ab dieser Version wird nur noch 64-bit unterstützt."
+
+#: ../../../CHANGELOG.md:206
+msgid "Update project database to version 1.7.0."
+msgstr "Projektdatenbank aktualisiert auf Version 1.7.0."
+
+#: ../../../CHANGELOG.md:209
+msgid "Side panel with Studies from Student manager."
+msgstr "Ansicht mit Lerneinheiten in der Teilnehmerverwaltung."
+
+#: ../../../CHANGELOG.md:210
+msgid "Automatic study allocation."
+msgstr "Automatische Zuweisung von Lerneinheiten."
+
+#: ../../../CHANGELOG.md:211
+msgid "Automatic assignment type allocation."
+msgstr "Automatische Zuweisung von Aufgabentypen."
+
+#: ../../../CHANGELOG.md:212
+msgid "Definition of Simple-Text-Messages for email-notifications."
+msgstr ""
+"Definition von Nachrichten als einfacher Text für Email-Benachrichtigungen."
+
+#: ../../../CHANGELOG.md:213
+msgid ""
+"Standard assignment types 'Chairman', 'Prayer', 'Reader' and 'Assistant'. They "
+"are now non-default."
+msgstr ""
+"Standard-Aufgabentypen 'Vorsitz', 'Gebet', 'Leser' und 'Assistant'. Sie sind "
+"jetzt intern nicht mehr als Standard festgelegt."
+
+#: ../../../CHANGELOG.md:215
+msgid ""
+"Student-specific variables 's_smode', 's_smode_str', 's_lstudies' for printing."
+msgstr ""
+"Teilnehmerspezifische Variablen 's_smode', 's_smode_str' und 's_lstudies' beim "
+"Drucken."
+
+#: ../../../CHANGELOG.md:217
+msgid "Node-specific variables 'n_sdone', 'n_edone' for printing."
+msgstr "Knotenspezifische Variablen 'n_sdone' und 'n_edone' beim Drucken."
+
+#: ../../../CHANGELOG.md:220
+msgid "Fix bug 'unknown encoding: idna' while update check is running."
+msgstr "Fehler 'unknown encoding: idna' während der Update-Prüfung."
+
+#: ../../../CHANGELOG.md:223
+msgid "[1.7.4] - 2017-12-03"
+msgstr "[1.7.4] - 2017-12-03"
+
+#: ../../../CHANGELOG.md:226
+msgid "Default Print templates available in Turkish language."
+msgstr "Standarddruckvorlagen nun auch in Türkisch verwendbar."
+
+#: ../../../CHANGELOG.md:229
+msgid ""
+"The Print dialog is now enhanced with the line 'Filter'. With it you can "
+"determine, whether whole meetings or only single nodes (in accordance with the "
+"selection) to be printed with the chosen Print template."
+msgstr ""
+"Der Druckdialog wurde um die Zeile 'Filter' erweitert. Damit lässt sich nun "
+"zusätzlich eingrenzen, ob mit der gewählten Vorlage komplette Zusammenkünfte "
+"oder nur einzelne Konten (entsprechend Selektion) gedruckt werden sollen."
+
+#: ../../../CHANGELOG.md:232
+msgid ""
+"Optimizations at the Print templates and one new Print template 'UNI List A4'."
+msgstr ""
+"Optimierungen an den Druckvorlagen und eine neue Druckvorlage 'UNI Liste A4'."
+
+#: ../../../CHANGELOG.md:235 ../../../CHANGELOG.md:240
+msgid "Bugfixes and minor improvements."
+msgstr "Fehlerbehebungen und kleinere Verbesserungen."
+
+#: ../../../CHANGELOG.md:237
+msgid "[1.7.3] - 2017-11-19"
+msgstr "[1.7.3] - 2017-11-19"
+
+#: ../../../CHANGELOG.md:242
+msgid "[1.7.2] - 2017-07-30"
+msgstr "[1.7.2] - 2017-07-30"
+
+#: ../../../CHANGELOG.md:245
+msgid ""
+"Before retrying the checking for write permissions, the project will be reloaded "
+"automatically."
+msgstr ""
+"Vor einer erneuten Prüfung auf Schreibberechtigungen wird das Projekt "
+"automatisch neu geladen."
+
+#: ../../../CHANGELOG.md:247
+msgid ""
+"Better distinction between the status symbols while selecting studies (Normal, "
+"Locked, Open, Reserved)."
+msgstr ""
+"Bessere Unterscheidung zwischen den Status-Symbolen beim Auswählen von "
+"Lerneinheiten (Normal, Gesperrt, Offen, Vorgemerkt)"
+
+#: ../../../CHANGELOG.md:251 ../../../CHANGELOG.md:261 ../../../CHANGELOG.md:358
+#: ../../../CHANGELOG.md:394 ../../../CHANGELOG.md:504 ../../../CHANGELOG.md:514
+msgid "Minor bugfixes."
+msgstr "Kleinere Fehlerbehebungen."
+
+#: ../../../CHANGELOG.md:253
+msgid "[1.7.1] - 2017-07-23"
+msgstr "[1.7.1] - 2017-07-23"
+
+#: ../../../CHANGELOG.md:256
+msgid ""
+"In the Student manager it is now possible to reserve a specific study explicit "
+"for the next allocation."
+msgstr ""
+"In der Teilnehmerverwaltung besteht nun die Möglichkeit explizit eine bestimmte "
+"Lerneinheit für die nächste Zuweisung vorzumerken."
+
+#: ../../../CHANGELOG.md:258
+msgid "Update project database to version 1.6.0."
+msgstr "Projektdatenbank aktualisiert auf Version 1.6.0."
+
+#: ../../../CHANGELOG.md:263
+msgid "[1.7] - 2017-07-17"
+msgstr "[1.7] - 2017-07-17"
+
+#: ../../../CHANGELOG.md:266
+msgid ""
+"New function for checking the write permissions when working inside a cloud "
+"folder."
+msgstr ""
+"Neue Funktion zur Prüfung der Schreibberechtigungen, falls in einem Cloudordner "
+"gearbeitet wird."
+
+#: ../../../CHANGELOG.md:268
+msgid ""
+"You can activate the check in the settings. It prevents multiple users from "
+"editing the same file at the same time and considerable minimizes the risk of "
+"data loss. For further information see the user manual."
+msgstr ""
+"Die Prüfung kann in den Einstellungen eingeschaltet werden. Sie verhindert das "
+"gleichzeitige Editieren derselben Datei durch verschiedene Benutzer und "
+"minimiert somit das Risiko von Datenverlusten erheblich. Für weitere Infos siehe "
+"die Programmhilfe."
+
+#: ../../../CHANGELOG.md:271
+msgid ""
+"The current write permissions can be inquired over a new button in the Toolbar."
+msgstr ""
+"Die aktuellen Schreibberechtigungen können über einen neuen Button in der "
+"Toolbar abgefragt werden."
+
+#: ../../../CHANGELOG.md:273
+msgid ""
+"It is now possible to set a project-independent user name available over the "
+"Toolbar. This name is used on printings, at email-notifications and during the "
+"checking of write permissions."
+msgstr ""
+"Es ist nun möglich einen projekt-unabhängigen Benutzernamen zu vergeben. Er wird "
+"auf den Ausdrucken, bei der E-Mail-Benachrichtigung und der Prüfung der "
+"Schreibberechtigungen verwendet. Die Funktion ist über die Toolbar erreichbar."
+
+#: ../../../CHANGELOG.md:276
+msgid ""
+"New menu entry 'Info/User directory'. From now on all user-specific files are "
+"saved into this directory (and no longer into the application directory), e.g. "
+"the Settings and self-made Print templates."
+msgstr ""
+"Neuer Menüeintrag 'Info/Benutzerverzeichnis'. In diesem Verzeichnis (und nicht "
+"mehr direkt im Anwendungsverzeichnis) werden ab sofort alle benutzer-"
+"spezifischen Dateien abgespeichert. Dies betrifft z.B. die Programmeinstellungen "
+"und selbst erstellte Druckvorlagen."
+
+#: ../../../CHANGELOG.md:279
+msgid ""
+"With the new operation 'Swap' within the context menu of the Meeting tree it is "
+"possible to swap the students of two selected assignments against each other. "
+"Swapping via drag-and-drop is still supported."
+msgstr ""
+"Über die neue Operation 'Tauschen' im Kontextmenü des Zusammenkunftsbaums lassen "
+"sich die Teilnehmer von zwei selektierten Aufgaben gegeneinander austauschen. "
+"Das Tauschen per Drag-and-Drop wird nach wie vor unterstützt."
+
+#: ../../../CHANGELOG.md:284
+msgid ""
+"Enhanced differentiation of the student mode in the Student Manager: Active, "
+"Passive, Archived."
+msgstr ""
+"Erweiterte Unterscheidung des Teilnehmermodus in der Teilnehmerverwaltung: "
+"Aktiv, Passiv, Archiviert."
+
+#: ../../../CHANGELOG.md:286
+msgid ""
+"Passive students can be shown or hidden in the Student list of the Main view."
+msgstr ""
+"Passive Teilnehmer können in der Teilnehmerliste der Hauptansicht ein- oder "
+"ausgeblendet werden."
+
+#: ../../../CHANGELOG.md:287
+msgid ""
+"The option 'Allocations as assistant should be taken into account' in the "
+"Student list of the Main view was moved into the advanced filter and control "
+"options."
+msgstr ""
+"Die Option 'Berücksichtige Zuweisungen als Assistent' in der Teilnehmerliste der "
+"Hauptansicht wurde in die erweiterten Filter- und Steuerungsoptionen verschoben."
+
+#: ../../../CHANGELOG.md:290
+msgid ""
+"The Print dialog enables to define optionally a specific output path for each "
+"Print template (right mouse click on the template)."
+msgstr ""
+"Im Druckdialog lässt sich für jede Druckvorlage optional ein fester Ausgabepfad "
+"festlegen (rechter Mausklick auf die Vorlage)."
+
+#: ../../../CHANGELOG.md:292 ../../../CHANGELOG.md:417 ../../../CHANGELOG.md:461
+msgid "Enhancements in the Settings."
+msgstr "Erweiterungen in den Einstellungen."
+
+#: ../../../CHANGELOG.md:293
+msgid "New option: 'General/Check write permissions in cloud folders'."
+msgstr "Neue Option: 'Allgemein/Schreibberechtigungen in Cloudordnern prüfen'."
+
+#: ../../../CHANGELOG.md:294
+msgid ""
+"Changed option: 'Print/User templates'; relative paths now refer to the User "
+"directory."
+msgstr ""
+"Geänderte Option: 'Drucken/Benutzervorlagen'; relative Pfadangaben beziehen sich "
+"nun auf das Benutzerverzeichnis."
+
+#: ../../../CHANGELOG.md:296
+msgid ""
+"Changed option: 'Print/Converter'; relative paths now refer to the User "
+"directory and the Application directory."
+msgstr ""
+"Geänderte Option: 'Drucken/Konverter'; relative Pfadangaben beziehen sich auf "
+"das Benutzerverzeichnis und das Anwendungsverzeichnis."
+
+#: ../../../CHANGELOG.md:298
+msgid ""
+"The backup automatic (if activated) now generates only one single subdirectory "
+"instead to emulate the whole path into the backup root."
+msgstr ""
+"Die Backupautomatik (falls aktiviert) generiert nur noch einen einzigen "
+"Unterordner mit dem Namen des Pfades, anstelle den Pfad komplett nachzubilden."
+
+#: ../../../CHANGELOG.md:300
+msgid "An info to the last revision is saved into the TMO-Project."
+msgstr "Eine Info zur letzten Revision wir nun im TMO-Projekt gespeichert."
+
+#: ../../../CHANGELOG.md:301
+msgid "Improved fault tolerance and precision within the Epub-Parser."
+msgstr "Verbesserungen von Fehlertoleranz und Exaktheit im Epub-Parser."
+
+#: ../../../CHANGELOG.md:302
+msgid "Update project database to version 1.5.0."
+msgstr "Projektdatenbank aktualisiert auf Version 1.5.0."
+
+#: ../../../CHANGELOG.md:305 ../../../CHANGELOG.md:349
+msgid "Minor bugfixes and optimizations."
+msgstr "Kleinere Bugfixes und Optimierungen."
+
+#: ../../../CHANGELOG.md:307
+msgid "[1.6] - 2017-05-30"
+msgstr "[1.6] - 2017-05-30"
+
+#: ../../../CHANGELOG.md:310
+msgid ""
+"The correlation between the assignment type and the study category can be set "
+"explicit by a new dialog. It makes the allocation behavior transparent and "
+"controllable. This dialog is accessible over 'Menu/Project properties/Categories/"
+"Study allocation settings'. At first time you start this version, it is "
+"recommended to check and maybe correct the default of this setting."
+msgstr ""
+"Die Korrelation zwischen der Zuordnungsart und dem Typ der Lerneinheit kann über "
+"einen neuen Dialog explizit eingestellt werden. Er macht das Zuordnungsverhalten "
+"transparent und kontrollierbar. Dieser Dialog ist über 'Menü/"
+"Projekteigenschaften/Kategorien/Lerneinheiten' erreichbar. Beim ersten Start "
+"dieser Version empfiehlt es sich, die Voreinstellung zu überprüfen und ggf. zu "
+"korrigieren."
+
+#: ../../../CHANGELOG.md:318
+msgid "Information within the Statusbar are more clearly."
+msgstr "Die Informationen in der Statusleiste sind übersichtlicher."
+
+#: ../../../CHANGELOG.md:319
+msgid "Enhanced Update info dialog."
+msgstr "Verbesserter Update-Infodialog."
+
+#: ../../../CHANGELOG.md:320
+msgid ""
+"The path for saving the email password in the local user directory is now "
+"encrypted as well."
+msgstr ""
+"Der Pfad zum Speichern des E-Mail-Passworts im lokalen Benutzerverzeichnis ist "
+"nun ebenfalls verschlüsselt."
+
+#: ../../../CHANGELOG.md:322
+msgid ""
+"Improved display of the study; also for two class rooms (Default Print template "
+"'LMM Agenda A4')."
+msgstr ""
+"Verbesserte Darstellung der Lerneinheit; auch für zwei Klassenzimmer (Standard "
+"Druckvorlage 'LMM Agenda A4')."
+
+#: ../../../CHANGELOG.md:324
+msgid "Better structured option file format."
+msgstr "Besser strukturiertes Dateiformat für die Programmeinstellungen."
+
+#: ../../../CHANGELOG.md:325
+msgid "Update project database to version 1.4.0."
+msgstr "Projektdatenbank aktualisiert auf Version 1.4.0."
+
+#: ../../../CHANGELOG.md:326
+msgid "More exact differentiation between title and scheme within the Epub-Parser."
+msgstr "Genauere Unterscheidung zwischen Titel und Schema im Epub-Parser."
+
+#: ../../../CHANGELOG.md:328
+msgid "Deprecated"
+msgstr "Veraltet"
+
+#: ../../../CHANGELOG.md:329
+msgid ""
+"Because of compatibility and security reasons the database version < 1.3.0 is no "
+"longer supported."
+msgstr ""
+"Aus Kompatibilitäts- und Sicherheitsgründen wird die Datenbankversion < 1.3.0 "
+"nicht mehr unterstützt."
+
+#: ../../../CHANGELOG.md:333
+msgid "Some important bugfixes, optimizations and GUI enhancements."
+msgstr "Einige wichtige Bugfixes, Optimierungen und GUI-Verbesserungen."
+
+#: ../../../CHANGELOG.md:335
+msgid "[1.5.2] - 2017-04-17"
+msgstr "[1.5.2] - 2017-04-17"
+
+#: ../../../CHANGELOG.md:338
+msgid "Default print templates"
+msgstr "Standarddruckvorlagen"
+
+#: ../../../CHANGELOG.md:339
+msgid ""
+"The name of the chairman is no more set to all unassigned name fields by "
+"default, but only for the first prayer ('LMM Program A4' and 'LMM Agenda A4')."
+msgstr ""
+"Der Name des Vorsitzenden wird nicht mehr standardmäßig auf alle nicht "
+"zugewiesenen Namensfelder gesetzt, sondern nur für das erste Gebet ('LMM-"
+"Programm A4' und 'LMM-Agenda A4')."
+
+#: ../../../CHANGELOG.md:342
+msgid ""
+"The study, if assigned, now appears always written out in full ('LMM Agenda A4')."
+msgstr ""
+"Die zugewiesene Lerneinheit erscheint nun immer vollständig ausgeschrieben ('LMM "
+"Agenda A4')."
+
+#: ../../../CHANGELOG.md:344
+msgid ""
+"Improvement of the English user manual; many thanks to Jacqueline Hanöfner for "
+"the inspection and a lot of corrections."
+msgstr ""
+"Verbesserung des englischen Benutzerhandbuchs; vielen Dank an Jacqueline "
+"Hanöfner für die Durchsicht und viele Korrekturen."
+
+#: ../../../CHANGELOG.md:346
+msgid "Upgrade to Apache FOP 2.2."
+msgstr "Upgrade auf Apache FOP 2.2."
+
+#: ../../../CHANGELOG.md:351
+msgid "[1.5.1] - 2017-03-15"
+msgstr "[1.5.1] - 2017-03-15"
+
+#: ../../../CHANGELOG.md:354
+msgid ""
+"Minor optimizations at the Epub-Parser and the translation catalogs (GUI and "
+"Print templates)."
+msgstr ""
+"Kleinere Optimierungen am Epub-Parser und den Übersetzungskatalogen (GUI und "
+"Druckvorlagen)."
+
+#: ../../../CHANGELOG.md:360
+msgid "[1.5] - 2017-02-19"
+msgstr "[1.5] - 2017-02-19"
+
+#: ../../../CHANGELOG.md:363
+msgid "Absence manager"
+msgstr "Abwesenheitsverwaltung"
+
+#: ../../../CHANGELOG.md:364
+msgid "Quick-Allocate function."
+msgstr "Schnell-Zuweisen Funktion."
+
+#: ../../../CHANGELOG.md:365
+msgid "New option in settings: 'Warnings/Student absences'."
+msgstr "Neue Option in den Einstellungen: 'Warnungen/Teilnehmerabwesenheiten'."
+
+#: ../../../CHANGELOG.md:366
+msgid ""
+"The Installer contains now the Microsoft Visual C++ 2015 Redistributable Package."
+msgstr ""
+"Der Installer enthält jetzt das Microsoft Visual C++ 2015 Redistributable "
+"Package."
+
+#: ../../../CHANGELOG.md:370
+msgid "Main view"
+msgstr "Hauptansicht"
+
+#: ../../../CHANGELOG.md:371
+msgid ""
+"Selection of search column possible and additional options in the search field."
+msgstr "Auswahl der Suchspalte möglich und zusätzliche Optionen im Suchfeld."
+
+#: ../../../CHANGELOG.md:373
+msgid "The filter function in the Student list can now filter to the gender."
+msgstr ""
+"Die Filterfunktion in der Teilnehmerliste kann nun nach dem Geschlecht filtern."
+
+#: ../../../CHANGELOG.md:374
+msgid "Assignment manager"
+msgstr "Aufgabenverwaltung"
+
+#: ../../../CHANGELOG.md:375 ../../../CHANGELOG.md:379
+msgid "Selection of search column possible."
+msgstr "Auswahl der Suchspalte möglich."
+
+#: ../../../CHANGELOG.md:376
+msgid "Filter can become inverted => 'Inverse'."
+msgstr "Filter kann invertiert werden => 'Inverse'."
+
+#: ../../../CHANGELOG.md:377
+msgid "Student manager"
+msgstr "Teilnehmerverwaltung"
+
+#: ../../../CHANGELOG.md:378
+msgid "Changes in the field 'gender' can be done for lots of students at once."
+msgstr ""
+"Änderungen im Feld 'Geschlecht' können für viele Schüler auf einmal vorgenommen "
+"werden."
+
+#: ../../../CHANGELOG.md:380
+msgid "Layout optimized."
+msgstr "Layout optimiert."
+
+#: ../../../CHANGELOG.md:381
+msgid "The Notification dialog shows now the email addresses."
+msgstr "Der Benachrichtigungsdialog zeigt nun die E-Mail-Adressen an."
+
+#: ../../../CHANGELOG.md:382
+msgid "Enhancements in the project information."
+msgstr "Erweiterungen in den Projektinformationen."
+
+#: ../../../CHANGELOG.md:383
+msgid ""
+"Default print template 'LMM Agenda A4': Font styling for 'Scheme' more readable."
+msgstr ""
+"Standard-Druckvorlage 'LMM Agenda A4': Schriftstil für 'Schema' besser lesbar."
+
+#: ../../../CHANGELOG.md:385
+msgid "Update project database to version 1.3.0."
+msgstr "Projektdatenbank aktualisiert auf Version 1.3.0."
+
+#: ../../../CHANGELOG.md:386
+msgid "Upgrade to Python 3 and wxPython 4."
+msgstr "Upgrade auf Python 3 und wxPython 4."
+
+#: ../../../CHANGELOG.md:389
+msgid "Various bugfixes, optimizations and improvements on the GUI and CORE."
+msgstr ""
+"Verschiedene Bugfixes, Optimierungen und Verbesserungen an der GUI und CORE."
+
+#: ../../../CHANGELOG.md:391
+msgid "[1.4.4] - 2016-10-20"
+msgstr "[1.4.4] - 2016-10-20"
+
+#: ../../../CHANGELOG.md:396
+msgid "[1.4.3] - 2016-09-21"
+msgstr "[1.4.3] - 2016-09-21"
+
+#: ../../../CHANGELOG.md:399
+msgid "Update check interruption and if applicable show of progress update."
+msgstr ""
+"Unterbrechung der Aktualisierungsprüfung und ggf. Anzeige des Fortschritts der "
+"Aktualisierung."
+
+#: ../../../CHANGELOG.md:402
+msgid ""
+"The homepage and the user manual are now available in two languages: English and "
+"German."
+msgstr ""
+"Die Homepage und das Benutzerhandbuch sind jetzt in zwei Sprachen verfügbar: "
+"Englisch und Deutsch."
+
+#: ../../../CHANGELOG.md:404
+msgid ""
+"Improvements to the Live-And-Ministry-Meeting parser due to an inconsistency in "
+"the English epub-files."
+msgstr ""
+"Verbesserungen am Leben-Und-Dienst-Zusammenkunfts-Parser aufgrund einer "
+"Inkonsistenz in den englischen epub-Dateien."
+
+#: ../../../CHANGELOG.md:408
+msgid "Some minor bugfixes and optimizations."
+msgstr "Einige kleinere Fehlerbehebungen und Optimierungen."
+
+#: ../../../CHANGELOG.md:410
+msgid "[1.4] - 2016-09-01"
+msgstr "[1.4] - 2016-09-01"
+
+#: ../../../CHANGELOG.md:413
+msgid "E-Mail notification: Assistants can be notified as 'Cc'."
+msgstr ""
+"E-Mail-Benachrichtigung: Assistenten können als 'Cc' benachrichtigt werden."
+
+#: ../../../CHANGELOG.md:414
+msgid "Copy text with CTRL+C in the Details View of the Main View."
+msgstr "Kopieren Sie den Text mit CTRL+C in der Detailansicht der Hauptansicht."
+
+#: ../../../CHANGELOG.md:415
+msgid ""
+"The project information is available over the toolbar; and it shows the number "
+"of nodes in the project."
+msgstr ""
+"Die Projektinformationen sind über die Toolbar verfügbar und zeigen die Anzahl "
+"der Knoten im Projekt an."
+
+#: ../../../CHANGELOG.md:418
+msgid "New option: 'Warnings/Allocation note for student'."
+msgstr "Neue Option: 'Warnungen/Zuweisungshinweis für Teilnehmer'."
+
+#: ../../../CHANGELOG.md:419
+msgid "New option: 'Warnings/Allocation note for assistant'."
+msgstr "Neue Option: 'Warnungen/Zuweisungshinweis für Assistenten'."
+
+#: ../../../CHANGELOG.md:420
+msgid "New option: 'Warnings/Ignore allocation notes at new-allocating'."
+msgstr "Neue Option: 'Warnungen/Ignoriere Zuweisungshinweise beim Neu-Zuweisen'."
+
+#: ../../../CHANGELOG.md:421
+msgid ""
+"Default Print templates available in Portuguese language (Region: Portugal)."
+msgstr ""
+"Standard-Druckvorlagen sind in portugiesischer Sprache verfügbar (Region: "
+"Portugal)."
+
+#: ../../../CHANGELOG.md:422
+msgid ""
+"Import parser for Live-And-Ministry-Meetings in Portuguese language (Region: "
+"Portugal)."
+msgstr ""
+"Importparser für Leben-Und-Dienst-Zusammenkünfte in portugiesischer Sprache "
+"(Region: Portugal)."
+
+#: ../../../CHANGELOG.md:426
+msgid "Support email address changed; see the website."
+msgstr "Die Support-E-Mail-Adresse wurde geändert; siehe Website."
+
+#: ../../../CHANGELOG.md:427
+msgid ""
+"E-Mail notification: Instead setting the meeting time in the *.ics-files, it "
+"sets now the exact assignment time."
+msgstr ""
+"E-Mail-Benachrichtigung: Statt der Besprechungszeit in den *.ics-Dateien wird "
+"nun die genaue Zuweisungszeit eingetragen."
+
+#: ../../../CHANGELOG.md:429
+msgid ""
+"Enhancements at the warning management: More meaningful messages, clearer "
+"symbolism, display of allocation notes."
+msgstr ""
+"Verbesserungen beim Warnungsmanagement: Aussagekräftigere Meldungen, deutlichere "
+"Symbolik, Anzeige von Zuweisungshinweisen."
+
+#: ../../../CHANGELOG.md:431
+msgid ""
+"Language differentiation between User interface and Print templates; you can "
+"choose the language for it separately."
+msgstr ""
+"Sprachunterscheidung zwischen Benutzeroberfläche und Druckvorlagen; die Sprache "
+"kann separat gewählt werden."
+
+#: ../../../CHANGELOG.md:433
+msgid ""
+"The menu entry 'Meetings/Import LM-Meetings from .epub' has been extended to a "
+"submenu."
+msgstr ""
+"Der Menüeintrag 'Zusammenkünfte/Importiere LD-Zusammenkünfte von .epub' wurde zu "
+"einem Untermenü erweitert."
+
+#: ../../../CHANGELOG.md:435
+msgid "Some messages are reworked and improved."
+msgstr "Einige Meldungen wurden überarbeitet und verbessert."
+
+#: ../../../CHANGELOG.md:436
+msgid "Enhanced tree parser; stability improvements."
+msgstr "Verbesserter Treeparser; Stabilitätsverbesserungen."
+
+#: ../../../CHANGELOG.md:439
+msgid "Package for the USB-installation."
+msgstr "Paket für die USB-Installation."
+
+#: ../../../CHANGELOG.md:442 ../../../CHANGELOG.md:547
+msgid "Some minor bugfixes and enhancements."
+msgstr "Einige kleinere Fehlerkorrekturen und Erweiterungen."
+
+#: ../../../CHANGELOG.md:444
+msgid "[1.3] - 2016-06-30"
+msgstr "[1.3] - 2017-05-30"
+
+#: ../../../CHANGELOG.md:447
+msgid "New function in the Toolbar: 'Fold/unfold tree'."
+msgstr "Neue Funktion in der Symbolleiste: 'Baum einklappen/ausklappen'."
+
+#: ../../../CHANGELOG.md:448
+msgid "Name and assistant exchange in the Name-Edit-Dialog with one click."
+msgstr "Namens- und Assistententausch im Namens-Edit-Dialog mit einem Klick."
+
+#: ../../../CHANGELOG.md:449
+msgid ""
+"Support of abbreviations of the first name and duplicating of students in the "
+"Student manager."
+msgstr ""
+"Unterstützung von Abkürzungen des Vornamens und Duplizierung von Studenten im "
+"Studentenmanager."
+
+#: ../../../CHANGELOG.md:451
+msgid ""
+"Additional selection menu at swapping assignments; configurable in the Settings."
+msgstr ""
+"Zusätzliches Auswahlmenü beim Tausch von Zuordnungen; konfigurierbar in den "
+"Einstellungen."
+
+#: ../../../CHANGELOG.md:453
+msgid ""
+"During the function 'Add new nodes' you can modify the title of the new node at "
+"once."
+msgstr ""
+"Während der Funktion 'Neue Knoten hinzufügen' können Sie den Titel des neuen "
+"Knotens sofort ändern."
+
+#: ../../../CHANGELOG.md:455
+msgid ""
+"Evaluation of the assignment length (length and buffer) implemented; can be "
+"modified in the Assignment-Edit-Dialog."
+msgstr ""
+"Auswertung der Zuweisungslänge (Länge und Puffer) implementiert; kann im "
+"Aufgaben-Edit-Dialog geändert werden."
+
+#: ../../../CHANGELOG.md:457
+msgid ""
+"The exact assignment time is now shown in the Meeting tree and the Assignment "
+"list."
+msgstr ""
+"Die genaue Zuweisungszeit wird nun im Zusammenkunftsbaum und in der "
+"Zuweisungsliste angezeigt."
+
+#: ../../../CHANGELOG.md:459
+msgid ""
+"Additional fields for the length definition of song/prayer and counsel within "
+"the Import dialog."
+msgstr ""
+"Zusätzliche Felder für die Längenangabe von Lied/Gebet und Rat im Importdialog."
+
+#: ../../../CHANGELOG.md:462
+msgid "New option: 'General/Go to current week at opening a project'."
+msgstr ""
+"Neue Option: 'Allgemein/Gehe beim Öffnen eines Projekts zur aktuellen Woche'."
+
+#: ../../../CHANGELOG.md:463
+msgid ""
+"New option: 'Display/Show the exact time of assignments in the title of all "
+"nodes'."
+msgstr "Neue Option: 'Darstellung/Zeitangabe im Titel aller Aufgabenknoten'."
+
+#: ../../../CHANGELOG.md:465
+msgid "New option: 'Display/Fold expired meetings, after ... days'."
+msgstr ""
+"Neue Option: 'Darstellung/Abgelaufene Zusammenkünfte einklappen nach ... Tagen'."
+
+#: ../../../CHANGELOG.md:466
+msgid ""
+"New option: 'Display/Show always a selection menu after drag and drop swapping'."
+msgstr ""
+"Neue Option: 'Darstellung/Beim Tausch per Drag & Drop immer ein Auswahlmenü "
+"anzeigen'."
+
+#: ../../../CHANGELOG.md:468
+msgid "The email password can now stored encrypted in the locale user directory."
+msgstr ""
+"Das E-Mail-Passwort kann jetzt verschlüsselt im lokalen Benutzerverzeichnis "
+"gespeichert werden."
+
+#: ../../../CHANGELOG.md:471
+msgid ""
+"Modified, simplified license for the TMOrganizer (callable in the installation "
+"routine)."
+msgstr ""
+"Geänderte, vereinfachte Lizenz für den TMOrganizer (aufrufbar in der "
+"Installationsroutine)."
+
+#: ../../../CHANGELOG.md:473
+msgid ""
+"The function 'Go to current week' in the Toolbar has now an additional selection "
+"menu."
+msgstr ""
+"Die Funktion 'Gehe zur aktuellen Woche' in der Toolbar hat nun ein zusätzliches "
+"Auswahlmenü."
+
+#: ../../../CHANGELOG.md:475
+msgid "More transparent design of the context menus."
+msgstr "Transparentere Gestaltung der Kontextmenüs."
+
+#: ../../../CHANGELOG.md:476
+msgid ""
+"Enhanced student group and assignment type selection in the Student list of the "
+"Main view; supports now three modes."
+msgstr ""
+"Verbesserte Auswahl von Teilnehmergruppen und Zuweisungstypen in der "
+"Teilnehmerliste der Hauptansicht; unterstützt jetzt drei Modi."
+
+#: ../../../CHANGELOG.md:478
+msgid "Enhancements in the Meeting generator; extended pattern are available."
+msgstr "Erweiterungen im Meeting-Generator; erweiterte Muster sind verfügbar."
+
+#: ../../../CHANGELOG.md:479
+msgid ""
+"Combined the operations 'Clear' and 'Delete' in the Meeting tree and Assignment "
+"list into one single affirmation dialog."
+msgstr ""
+"Die Operationen 'Leeren' und 'Löschen' in der Besprechungsstruktur und der "
+"Zuordnungsliste wurden in einem einzigen Bestätigungsdialog zusammengefasst."
+
+#: ../../../CHANGELOG.md:481
+msgid ""
+"The design of the Print templates was equalized to the current templates on jw."
+"org."
+msgstr ""
+"Das Design der Druckvorlagen wurde an die aktuellen Vorlagen auf jw.org "
+"angeglichen."
+
+#: ../../../CHANGELOG.md:483
+msgid "Improved info window."
+msgstr "Verbessertes Infofenster."
+
+#: ../../../CHANGELOG.md:484
+msgid "Extended disclaimer in the Email notification."
+msgstr "Erweiterter Disclaimer in der E-Mail-Benachrichtigung."
+
+#: ../../../CHANGELOG.md:485
+msgid "Enhancements at the Live-And-Ministry-Meeting parser."
+msgstr "Verbesserungen am Leben-Und-Dienst-Zusammenkunfts-Parser."
+
+#: ../../../CHANGELOG.md:488
+msgid "Old, obsolete menu entry 'Import from old TMS-Project'."
+msgstr "Veralteter Menüeintrag 'Import aus altem TMS-Projekt'."
+
+#: ../../../CHANGELOG.md:491
+msgid "Many further bugfixes, enhancements and optimizations."
+msgstr "Viele weitere Bugfixes, Erweiterungen und Optimierungen."
+
+#: ../../../CHANGELOG.md:493
+msgid "Security"
+msgstr "Sicherheit"
+
+#: ../../../CHANGELOG.md:494
+msgid "Close a potential security hole at opening projects."
+msgstr ""
+"Schließen Sie eine potenzielle Sicherheitslücke bei der Eröffnung von Projekten."
+
+#: ../../../CHANGELOG.md:496
+msgid "[1.1.3] - 2016-03-06"
+msgstr "[1.1.3] - 2016-03-06"
+
+#: ../../../CHANGELOG.md:499
+msgid ""
+"Enhancements at auto-setting the next study when allocating with drag-and-drop."
+msgstr ""
+"Verbesserungen beim automatischen Setzen der nächsten Lerneinheit beim Zuordnen "
+"mit Drag-and-Drop."
+
+#: ../../../CHANGELOG.md:501
+msgid "The LMM-Agenda now prints the study, if there is one."
+msgstr ""
+"Die LMM-Tagesordnung druckt nun die Studie aus, sofern eine solche vorhanden ist."
+
+#: ../../../CHANGELOG.md:506
+msgid "[1.1.2] - 2016-02-25"
+msgstr "[1.1.2] - 2016-02-25"
+
+#: ../../../CHANGELOG.md:509
+msgid "Own homepage for the TMOrganizer available; see in menu 'Info'."
+msgstr "Eigene Homepage für den TMOrganizer verfügbar; siehe im Menü 'Info'."
+
+#: ../../../CHANGELOG.md:510
+msgid ""
+"Manually and automatically check for updates of the TMOrganizer; configurable in "
+"the Settings."
+msgstr ""
+"Manuelle und automatische Prüfung auf Updates des TMOrganizers; konfigurierbar "
+"in den Einstellungen."
+
+#: ../../../CHANGELOG.md:516
+msgid "[1.1.1] - 2016-02-21"
+msgstr "[1.1.1] - 2016-02-21"
+
+#: ../../../CHANGELOG.md:519
+msgid ""
+"The LMM-Assignment sheet now prints the assignment comment, if there is one."
+msgstr ""
+"Das LMM-Aufgabenblatt druckt nun den Zuweisungskommentar aus, falls vorhanden."
+
+#: ../../../CHANGELOG.md:522
+msgid "Bugfix in iCalendar-file (Email notifications)."
+msgstr "Fehlerbehebung in der iCalendar-Datei (E-Mail-Benachrichtigungen)."
+
+#: ../../../CHANGELOG.md:523
+msgid "Fix two minor bugs at allocating."
+msgstr "Behebung von zwei kleineren Fehlern bei der Zuweisung."
+
+#: ../../../CHANGELOG.md:525
+msgid "[1.1] - 2016-02-20"
+msgstr "[1.1] - 2016-02-20"
+
+#: ../../../CHANGELOG.md:528
+msgid ""
+"Meeting manager implemented; with it you can manage and organize various meeting "
+"templates."
+msgstr ""
+"Zusammenkunftsverwaltung implementiert; mit ihm können Sie verschiedene Meeting-"
+"Vorlagen verwalten und organisieren."
+
+#: ../../../CHANGELOG.md:530
+msgid ""
+"Meeting generator implemented; available over the menu 'File' or the context "
+"menu of the Meeting tree."
+msgstr ""
+"Meeting-Generator implementiert; verfügbar über das Menü 'Datei' oder das "
+"Kontextmenü des Zusammenkunfts-Baums."
+
+#: ../../../CHANGELOG.md:532
+msgid "New operations in the Meeting tree: Add, Copy, Cut and Paste nodes."
+msgstr ""
+"Neue Operationen im Besprechungsbaum: Hinzufügen, Kopieren, Ausschneiden und "
+"Einfügen von Knoten."
+
+#: ../../../CHANGELOG.md:533
+msgid "Project information available in the 'File' menu."
+msgstr "Projektinformationen sind über das Menü 'Datei' verfügbar."
+
+#: ../../../CHANGELOG.md:534
+msgid ""
+"Delete buttons in the name and study selection dialog; the delete key is also "
+"supported now."
+msgstr ""
+"Schaltflächen zum Löschen im Namens- und Lerneinheiten-Auswahldialog; die "
+"Löschtaste wird nun auch unterstützt."
+
+#: ../../../CHANGELOG.md:536
+msgid ""
+"Additional field for the gender at editing students; it will no more deduced "
+"from the group definition."
+msgstr ""
+"Zusätzliches Feld für das Geschlecht bei der Bearbeitung von Teilnehmern; es "
+"wird nicht mehr aus der Gruppendefinition abgeleitet."
+
+#: ../../../CHANGELOG.md:538
+msgid "Import parser for Live-And-Ministry-Meetings in Turkish language."
+msgstr "Importparser für Leben-Und-Dienst-Zusammenkünfte in türkischer Sprache."
+
+#: ../../../CHANGELOG.md:541
+msgid "Lock the study in the Allocation dialog if no name is active."
+msgstr "Sperren der Lerneinheit im Zuweisungsdialog, wenn kein Name aktiv ist."
+
+#: ../../../CHANGELOG.md:542
+msgid "Display a message if you try to open more than one instance."
+msgstr ""
+"Zeige eine Meldung wenn versucht wird mehr als eine Programminstanz zu öffnen."
+
+#: ../../../CHANGELOG.md:543
+msgid ""
+"Tree parser models modified; now they are more tolerant and less error-prone."
+msgstr ""
+"Tree-Models geändert; sie sind jetzt toleranter und weniger fehleranfällig."
+
+#: ../../../CHANGELOG.md:544
+msgid "Improvements and corrections in the help."
+msgstr "Verbesserungen und Korrekturen an der Hilfe."
+
+#: ../../../CHANGELOG.md:549
+msgid "[1.0] - 2016-02-08"
+msgstr "[1.0] - 2016-02-08"
+
+#: ../../../CHANGELOG.md:551
+msgid "Initial release. The birth."
+msgstr "Erstes Release. Die Geburt."
+
+#: ../../../CHANGELOG.md:554
+msgid ""
+"The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) "
+"and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0."
+"html)."
+msgstr ""
+"Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) "
+"und das Projekt folgt [Semantic Versioning](https://semver.org/spec/v2.0.0.html)."

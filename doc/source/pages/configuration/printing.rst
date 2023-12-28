@@ -4,7 +4,7 @@ Printing and Print templates
 
 The TMOrganizer offers the potential of
 `XSL-FO <https://en.wikipedia.org/wiki/XSL_Formatting_Objects>`_ (Extensible
-Stylesheet Language – Formatting Objects) for printing. XSL-FO is a
+Stylesheet Language - Formatting Objects) for printing. XSL-FO is a
 `XML <https://en.wikipedia.org/wiki/XML>`_-application describes how text,
 images, lines and other graphical elements have to be arranged on a page.
 
@@ -40,7 +40,7 @@ The FOP converter is located in the subfolder ``.\fop``, referring to the
 application directory of the TMOrganizer. For running it, Java have to be
 installed.
 
-With the FOP converter all given XML-data now will be formed according to the
+With the FOP converter all given XML-data now will be formed according to the
 `XSL-FO-Stylesheets <https://en.wikipedia.org/wiki/XSL_Formatting_Objects>`_
 into a
 `PDF-document <https://en.wikipedia.org/wiki/Portable_Document_Format>`_.

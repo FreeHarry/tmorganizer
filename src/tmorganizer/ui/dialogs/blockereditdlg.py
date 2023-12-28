@@ -1,0 +1,202 @@
+# ============================================================================ #
+# Author and Copyright © 2016-2023 Harald Hanöfner
+# MIT License
+# ============================================================================ #
+
+"""
+Shows a dialog for editing meeting blocker.
+"""
+
+import wx
+from wx.adv import BitmapComboBox, DatePickerCtrl
+
+from tmorganizer import conf, imglib
+from tmorganizer.utils import ubase
+
+
+class BlockerEditDialog(wx.Dialog):
+    def __init__(
+        self, parent, title, mtyp=None, start=None, end=None, comment=""
+    ):
+        super().__init__(
+            parent,
+            -1,
+            title,
+            (-1, -1),
+            (450, 350),
+            style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
+        )
+        self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
+
+        # Set variables
+        self.parent = parent
+        self.mtyp = mtyp
+        self.start = start
+        self.end = end
+        self.comment = comment
+
+        self.dates_enabled = None not in (start, end)
+
+        # They are filled later
+        self.mtypes = []
+
+        # Create widgets
+        stbox1 = wx.StaticBox(self, -1, _("Meeting type and date range"))
+        self.cmb1 = BitmapComboBox(self, -1, "", style=wx.CB_READONLY)
+        self.build_mtype_list()
+
+        self.dpc1 = DatePickerCtrl(
+            self,
+            -1,
+            style=(
+                self.start
+                and wx.adv.DP_DROPDOWN
+                or wx.adv.DP_DROPDOWN | wx.adv.DP_ALLOWNONE
+            ),
+        )
+        self.dpc1.SetRange(
+            ubase.conv_pydt2wxdt(conf.MIN_DATE),
+            ubase.conv_pydt2wxdt(conf.MAX_DATE),
+        )
+        if self.start:
+            self.dpc1.SetValue(ubase.conv_pydt2wxdt(self.start))
+        self.dpc1.Bind(wx.adv.EVT_DATE_CHANGED, self.start_date_changed)
+        self.dpc1.Enable(self.dates_enabled)
+
+        self.st1 = wx.StaticText(self, -1, conf.SYM_ARROW_RIGHT)
+
+        self.dpc2 = DatePickerCtrl(
+            self,
+            -1,
+            style=(
+                self.end
+                and wx.adv.DP_DROPDOWN
+                or wx.adv.DP_DROPDOWN | wx.adv.DP_ALLOWNONE
+            ),
+        )
+        self.dpc2.SetRange(
+            ubase.conv_pydt2wxdt(conf.MIN_DATE),
+            ubase.conv_pydt2wxdt(conf.MAX_DATE),
+        )
+        if self.end:
+            self.dpc2.SetValue(ubase.conv_pydt2wxdt(self.end))
+        self.dpc2.Enable(self.dates_enabled)
+
+        stbox2 = wx.StaticBox(self, -1, _("Comment"))
+        self.tc2 = wx.TextCtrl(
+            self,
+            -1,
+            self.comment,
+            size=(300, 100),
+            style=wx.TE_MULTILINE | wx.TE_RICH2,
+        )
+        if self.comment == conf.JOKER:
+            self.tc2.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
+
+        # Ok and cancel buttons
+        self.btn_ok = wx.Button(self, wx.ID_OK, _("Ok"))
+        self.btn_close = wx.Button(self, wx.ID_CANCEL, _("Cancel"))
+
+        # Another events
+        self.Bind(wx.EVT_CLOSE, self.close_window)
+        self.Bind(wx.EVT_BUTTON, self.commit, self.btn_ok)
+        self.Bind(wx.EVT_BUTTON, self.close_window, self.btn_close)
+
+        # Sizing
+        sizer = wx.BoxSizer(wx.HORIZONTAL)
+        sizer.Add(self.cmb1, 1, wx.EXPAND | wx.RIGHT, 0)
+
+        sizer2 = wx.BoxSizer(wx.HORIZONTAL)
+        sizer2.Add(self.dpc1, 1, wx.EXPAND | wx.RIGHT, 10)
+        sizer2.Add(self.st1, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 10)
+        sizer2.Add(self.dpc2, 1, wx.EXPAND | wx.RIGHT, 0)
+
+        sizer3 = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
+        sizer3.Add(sizer, 0, wx.EXPAND | wx.BOTTOM, 2)
+        sizer3.Add(sizer2, 0, wx.EXPAND | wx.ALL, 0)
+
+        sizer4 = wx.StaticBoxSizer(stbox2, wx.HORIZONTAL)
+        sizer4.Add(self.tc2, 1, wx.EXPAND | wx.ALL, 0)
+
+        sizer5 = wx.BoxSizer(wx.VERTICAL)
+        sizer5.Add(sizer3, 0, wx.EXPAND | wx.TOP, 0)
+        sizer5.Add(sizer4, 1, wx.EXPAND | wx.TOP, 5)
+
+        sizer6 = wx.BoxSizer(wx.HORIZONTAL)
+        sizer6.Add(self.btn_ok, 0, wx.EXPAND | wx.ALL, 5)
+        sizer6.Add(self.btn_close, 0, wx.EXPAND | wx.ALL, 5)
+
+        sizer7 = wx.BoxSizer(wx.VERTICAL)
+        sizer7.Add(sizer5, 1, wx.EXPAND | wx.ALL, 2)
+        sizer7.Add(wx.StaticLine(self), 0, wx.EXPAND | wx.ALL, 2)
+        sizer7.Add(sizer6, 0, wx.ALIGN_RIGHT | wx.ALL, 2)
+
+        self.SetAutoLayout(True)
+        self.SetSizerAndFit(sizer7)
+        self.Layout()
+
+        # Set last dimension
+        conf.opt["dimensions"].load_dim(self)
+
+    # ========== #
+
+    def start_date_changed(self, evt):
+        value1 = self.dpc1.GetValue()
+        value2 = self.dpc2.GetValue()
+        if value1.IsValid() and value2.IsValid():
+            if value1 > value2:
+                self.dpc2.SetValue(value1)
+        evt.Skip()
+
+    def build_mtype_list(self):
+        curtyp = self.mtyp
+        defaults = conf.MEETING_TYPES
+        self.mtypes = [0] + [k for k in sorted(defaults)]
+        self.mtypes.extend(sorted(conf.p.mmodels.models))
+        if curtyp not in self.mtypes:
+            self.mtypes.append(curtyp)
+
+        # Build item list
+        sel = self.mtypes.index(curtyp)
+        items = [defaults.get(t, t) or "" for t in self.mtypes]
+
+        # Set combobox items
+        bmp = imglib.bmp(r"mnode")
+        ubase.set_combo_box_items(self.cmb1, items, sel, bmp)
+
+    def disable_mtyp_and_dates_edit(self):
+        self.cmb1.Enable(False)
+        self.dpc1.Enable(False)
+        self.dpc2.Enable(False)
+
+    # ========== #
+
+    def get_mtyp(self):
+        return self.mtypes[self.cmb1.GetSelection()]
+
+    def get_start_date(self):
+        wxdt1 = self.dpc1.GetValue()
+        if not wxdt1.IsValid():
+            return None
+        return ubase.conv_wxdt2pydt(wxdt1).date()
+
+    def get_end_date(self):
+        wxdt2 = self.dpc2.GetValue()
+        if not wxdt2.IsValid():
+            return None
+        return ubase.conv_wxdt2pydt(wxdt2).date()
+
+    def get_comment(self):
+        return self.tc2.GetValue().strip()
+
+    def commit(self, evt):
+        self.close_window(evt)
+
+    def close_window(self, evt):
+        # Save last pos and size
+        conf.opt["dimensions"].save_dim(self)
+
+        if self.parent:
+            self.EndModal(evt.GetId())
+        else:
+            self.Destroy()

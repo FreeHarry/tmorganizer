@@ -151,6 +151,11 @@ will be asked to save before closing.
 Meetings
 ========
 
+Blockers
+--------
+
+Opens the `/pages/administration/blockers`.
+
 Models
 ------
 
@@ -165,11 +170,6 @@ To modify an existing meeting template the following steps are necessary:
 #. Change the model there.
 #. Save the model back to the model manager.
 #. Remove the model from the meeting tree.
-
-Blockers
---------
-
-Opens the `/pages/administration/blockers`.
 
 Add new meetings
 ----------------
@@ -325,12 +325,12 @@ Info
 Help
 ----
 
-Opens the user manual.
+Opens the user manual in the webbrowser.
 
 Changelog
 ---------
 
-Shows the complete changelog of TMOrganizer.
+Shows the complete changelog of TMOrganizer in the webbrowser.
 
 .. _user_dir:
 
@@ -341,6 +341,13 @@ Opens the user directory of the TMOrganizer in the file manager of the operating
 system. Into this directory the user-specific files are saved, e.g. the
 `/pages/configuration/settings` and self-made
 `Print templates </pages/configuration/printing>`.
+
+Application directory
+---------------------
+
+Opens the application directory of the TMOrganizer in the file manager of the
+operating system. Do not change anything here. It is just for informational
+purpose.
 
 Homepage
 --------

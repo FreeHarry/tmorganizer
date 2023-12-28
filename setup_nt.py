@@ -1,5 +1,5 @@
 # ============================================================================ #
-# Author and Copyright © 2016-2020 Harald Hanöfner
+# Author and Copyright © 2016-2023 Harald Hanöfner
 # MIT License
 # ============================================================================ #
 
@@ -12,72 +12,81 @@ https://cx-freeze.readthedocs.io/en/latest/index.html
 """
 
 import os
+import shutil
 import subprocess
+import sys
+from pathlib import Path
 
+import ablib.pkginfo
 from cx_Freeze import Executable, setup
 
-import ablib
-import ablib.pkginfo
+HERE = Path(__file__).resolve().parent
+NAME = "tmorganizer"
+BUILDDIR = HERE / "build"
+SRCDIR = Path("src", NAME)
+INNO_SETUP_EXE = "iscc.exe"
+FOP_DIR = Path(os.path.expandvars("%ProgramFiles(x86)%"), "fop")
 
-from tmorganizer import PKG_INFO
-
-HERE = os.path.abspath(os.path.dirname(__file__))
-FOP_DIR = os.path.expandvars(os.path.join("%ProgramFiles(x86)%", "fop"))
-INNO_SETUP_EXE = os.path.expandvars(
-    os.path.join("%ProgramFiles(x86)%", "Inno Setup 6", "iscc.exe")
-)
 PKG_DATA_MAP = {
-    "": ["include CHANGELOG.md LICENSE.txt",],
-    PKG_INFO["name"]: [
+    "": [
+        "include CHANGELOG.md LICENSE.txt",
+    ],
+    SRCDIR: [
+        "recursive-include bin *",
         "recursive-include config *",
         "recursive-include doc *",
         "recursive-include locale *.mo",
         "recursive-include resources *",
         "recursive-include templates *",
     ],
-    (FOP_DIR, "fop"): ["global-include *", "prune examples",],
+    (FOP_DIR, "bin/fop"): [
+        "global-include *",
+        "prune examples",
+    ],
 }
 
 # ============================================================================ #
 
-# Build setup
+
+def post_process():
+    """Do some necessary post operations."""
+    print("** Build the Windows installer with 'Inno Setup' ...")
+    if shutil.which(INNO_SETUP_EXE):
+        argv = [INNO_SETUP_EXE, HERE / "setup.iss"]
+        subprocess.run(argv)
+    else:
+        print("Warning: Inno Setup is not on $PATH!")
+
+
+# ============================================================================ #
+
+# Build setup; missing arguments are taken from 'pyproject.toml'.
 setup_args = {
-    "name": PKG_INFO["name"],
-    "version": 0,
-    "author": PKG_INFO["author"],
     "options": {
         "build_exe": {
-            "build_exe": "build",
+            "build_exe": BUILDDIR,
             "includes": [],
-            "excludes": ["tkinter"],
+            "excludes": ["tkinter", "numpy", "matplotlib", "PIL"],
             "packages": [],
             "replace_paths": [("*", "")],
-            "path": [],
+            "path": ["src"] + sys.path,
             "optimize": 1,  # keep docstrings!
             "include_files": ablib.pkginfo.find_pkg_data_files(PKG_DATA_MAP),
             "zip_include_packages": ["*"],
             "zip_exclude_packages": [],
-            "include_msvcr": True,
-            "bin_path_excludes": [os.path.join("C:\\", "Program Files")],
+            "include_msvcr": False,
             "silent": True,
         },
     },
     "executables": [
         Executable(
-            script=os.path.join(PKG_INFO["name"], "__main__.py"),
-            initScript="Console",
+            script=Path(SRCDIR, "__main__.py"),
+            init_script="Console",
             base="Win32GUI",
-            # base="Console",
-            targetName="{}.exe".format(PKG_INFO["name"]),
-            icon=os.path.join(PKG_INFO["name"], "resources", "app.ico"),
-            copyright="{copyright}".format(**PKG_INFO),
-            trademarks=PKG_INFO["trademarks"],
+            target_name=NAME,
+            icon=Path(SRCDIR, "resources", "app.ico"),
         ),
     ],
 }
 setup(**setup_args)
-
-# Build windows installer with 'Inno Setup'
-print("** Build the installer ...")
-argv = [INNO_SETUP_EXE, os.path.join(HERE, "setup.iss")]
-subprocess.run(argv)
+post_process()

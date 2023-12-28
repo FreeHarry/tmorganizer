@@ -1,0 +1,116 @@
+﻿<!DOCTYPE html>
+<html lang="{{ project.data.p_lang_templates }}">
+
+{#
+Chrome headless printing command
+https://peter.sh/experiments/chromium-command-line-switches/
+https://stackoverflow.com/questions/46077392/additional-options-in-chrome-headless-print-to-pdf
+
+google-chrome-stable
+--headless
+--run-all-compositor-stages-before-draw
+--no-pdf-header-footer
+--disable-gpu
+--print-to-pdf="$OUTPUT"
+"$INPUT_URL"
+#}
+
+<head>
+    <title>Output Test</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="screen.css" media="screen">
+    <link rel="stylesheet" href="print.css" media="print">
+</head>
+
+<header>
+    <div class="header">
+        <table>
+            <tr>
+                <td>
+                    <h2>{{ project.data.p_congregation|upper }}</h2>
+                </td>
+                <td class="td-right">
+                    <h1>Zusammenkunft unter der Woche</h1>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="header-line">
+    </div>
+</header>
+
+<body>
+    <table class="document">
+        <thead>
+            <tr>
+                <td>
+                    <div class="header-space">&nbsp;</div>
+                </td>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <div class="content">
+                        {% for meeting in meetings %}
+                        <li>Node
+                            <ul>
+                                {% for key, value in
+                                meeting.data.items() %}
+                                <li>"{{ key }} => {{ value }}"</li>
+                                {% endfor %}
+                                {% for node in meeting recursive %}
+                                {% filter indent(4*loop.depth0) %}
+                                <li>Node
+                                    <ul>
+                                        {% for key, value in
+                                        node.data.items() %}
+                                        <li>"{{ key }} => {{ value }}"
+                                        </li>
+                                        {% endfor %}
+                                        {% if node.children %}
+                                        {{ loop(node.children) }}
+                                        {% endif %}
+                                    </ul>
+                                </li>
+                                {% endfilter %}
+                                {% endfor %}
+                            </ul>
+                        </li>
+                        <div class="pagebreak"> </div>
+                        {% endfor %}
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td>
+                    <div class="footer-space">&nbsp;</div>
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+</body>
+
+<footer>
+    <div class="footer-line">
+    </div>
+    <div class="footer">
+        <table>
+            <tr>
+                <td>
+                    <span>{{ project.data.p_cdt_iso.split('T')[0] }},</span>
+                    {% if project.data.p_cuser %}
+                    <span>{{ project.data.p_cuser }}</span>
+                    {% endif %}
+                </td>
+                <td class="td-right">
+                    <span>TMOrganizer</span>
+                </td>
+            </tr>
+        </table>
+    </div>
+</footer>
+
+</html>

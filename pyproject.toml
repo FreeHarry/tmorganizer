@@ -1,0 +1,52 @@
+[build-system]
+build-backend = "setuptools.build_meta"
+requires = ["setuptools"]
+
+[project]
+name = "tmorganizer"
+authors = [{name = "Harald Hanöfner", email = "support@tmorganizer.4hy.de"}]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Operating System :: Microsoft :: Windows",
+  "Intended Audience :: End Users/Desktop",
+  "Topic :: Utilities",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python",
+]
+dependencies = [
+  "ablib",
+  "pywin32",
+  "wxPython",
+]
+description = "Organizer for theocratic meetings of Jehovah's Witnesses."
+dynamic = ["version"]
+keywords = ["theocratic", "ministry", "jw", "meeting"]
+license = {text = "MIT License"}
+readme = "README.md"
+requires-python = ">=3.11"
+
+[project.scripts]
+testdonkey = "tmorganizer.__main__:launch"
+
+[project.urls]
+Homepage = "https://www.tmorganizer.4hy.de"
+
+[tool.setuptools]
+license-files = ["LICENSE.txt"]
+zip-safe = false
+
+[tool.setuptools.dynamic]
+version = {attr = "tmorganizer.VERSION"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line_length = 80
+
+[tool.isort]
+known_first_party = ["tmorganizer", "tests"]
+line_length = 80
+no_lines_before = "LOCALFOLDER"
+profile = "black"
+sections = ["FUTURE", "STDLIB", "THIRDPARTY", "FIRSTPARTY", "LOCALFOLDER"]

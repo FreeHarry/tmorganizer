@@ -63,7 +63,7 @@ Colors
 Assignment-Edit-Dialog
 ----------------------
 
-Go to the corresponding description in the `Main view <assign_edit_dlg>`.
+Go to the corresponding description in the `Main view <assign_edit_dlg>`.
 
 Filter engine
 -------------

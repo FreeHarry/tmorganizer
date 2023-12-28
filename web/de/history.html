@@ -1,311 +1,829 @@
 <!DOCTYPE html>
 <html lang="de">
-  <head>
-    <meta content="text/html; charset=UTF-8" http-equiv="content-type">
-    <title>TMOrganizer Historie</title>
-    <meta content="Harald Hanöfner" name="author">
-    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="../styling.css" type="text/css" rel="stylesheet">
-    <link rel="shortcut icon" href="../images/app.ico">
-  </head>
-  <body>
-    <header>
-      <a href="../home.html">
-        <p>
-          <img src="../images/app.ico"/>
-          <span>TMOrganizer</span>
-        </p>
-      </a>
-      <ul>
-        <li class="dropdown">
-          <a href="#" class="dropbtn"><img src="../images/language.svg"/></a>
-          <div class="dropdown-content">
-            <a href="../en/history.html">Englisch</a>
-            <a class="active" href="#">Deutsch</a>
-          </div>
-        </li>
-        <li><a href="home.html">Startseite</a> </li>
-        <li><a href="screenshots.html">Screenshots</a> </li>
-        <li><a href="features.html">Features</a> </li>
-        <li class="active"><a href="history.html">Historie</a> </li>
-        <li><a href="download.html">Download</a> </li>
-        <li><a href="about.html">Über...</a> </li>
-      </ul>
-    </header>
-    <section>
-      <p>Die folgende Auflistung zeigt die Änderungshistorie des TMOrganizer. Es
+
+<head>
+  <meta content="text/html; charset=UTF-8" http-equiv="content-type">
+  <title>TMOrganizer Historie</title>
+  <meta content="Harald Hanöfner" name="author">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../styling.css" type="text/css" rel="stylesheet">
+  <link rel="shortcut icon" href="../images/app.ico">
+</head>
+
+<body>
+  <header>
+    <a href="../home.html">
+      <p>
+        <img src="../images/app.ico" />
+        <span>TMOrganizer</span>
+      </p>
+    </a>
+    <ul>
+      <li class="dropdown">
+        <a href="#" class="dropbtn"><img src="../images/language.svg" /></a>
+        <div class="dropdown-content">
+          <a href="../en/history.html">Englisch</a>
+          <a class="active" href="#">Deutsch</a>
+        </div>
+      </li>
+      <li><a href="home.html">Startseite</a> </li>
+      <li><a href="screenshots.html">Screenshots</a> </li>
+      <li><a href="features.html">Features</a> </li>
+      <li class="active"><a href="history.html">Historie</a> </li>
+      <li><a href="download.html">Download</a> </li>
+      <li><a href="about.html">Über...</a> </li>
+    </ul>
+  </header>
+  <section>
+    <p>Die folgende Auflistung zeigt die Änderungshistorie des TMOrganizer. Es
       werden nur die letzten Releases und deren Schwerpunkte dargestellt. Für
       einen vollständigen und detaillierten Report siehe die Changelog im
       TMOrganizer.</p>
-      <hr>
-      <h2>[2.4] - 2020-09-16<br>
-      </h2>
-	    <ul>
-        <li>Ausgabe der Versionsinfo des TMOrganizer im Projektinfofenster.</li>
-        <li>Implementierung zusätzlicher Bestätigungs-Buttons 'Ja für alle' und
+    <hr>
+
+    <h2>[2.5] - 2023-10-30</h2>
+
+    <h3>Hinzugefügt</h3>
+    <ul>
+      <li>Zusammenkunftsfilter in der Hauptansicht.</li>
+      <li>Neue Checkbox 'Familienname zuerst (vor dem Vornamen)' im Tab
+        'Darstellung' der Programmeinstellungen.</li>
+      <li>Fehlgeschlagene E-Mail-Benachrichtigungen werden am Ende des
+        Benachrichtigungs-Reports bei ihrem Namen aufgelistet.</li>
+      <li>Neuer Kontextmenü-Eintrag 'Aufgaben in Zwischenablage kopieren' im
+        Zusammenkunftsbaum und in der Aufgabenverwaltung.</li>
+    </ul>
+
+    <h3>Geändert</h3>
+    <ul>
+      <li>Das Standard E-Mail-Passwort in den Programmeinstellungen wird jetzt
+        im Benutzerkonfigurationsverzeichnis statt im temporären Verzeichnis
+        gespeichert. Bei der Verwendung sollte sichergestellt sein, dass das
+        Benutzerprofil des Computers, auf dem der TMOrganizer ausgeführt wird,
+        abgesichert ist.</li>
+      <li>Der Zähler für gemeinsame Aufgaben ist jetzt in allen Panels und
+        Dialogen sichtbar, wenn Teilnehmer für Aufgaben bearbeitet werden. Der
+        Tooltip des Zählers zeigt auch das Datum der letzten gemeinsamen
+        Zuweisung an.</li>
+      <li>Zeige alle gemeinsamen Aufgaben in der Liste des
+        Namen-Bearbeiten-Dialogs, anstatt nur die letzte.</li>
+      <li>Für interne XSLT-Transformationen wird nun anstelle des veralteten
+        Xalan-Prozessors der Saxon-HE-Prozessor verwendet.</li>
+      <li>Die Suchleiste in der Hauptansicht ist flexibel.</li>
+      <li>Verbesserter Erstellungsprozess der Verteilungspakete.</li>
+      <li>Interner Wechsel von 'wx.lib.agw.aui' zu 'wx.aui'.</li>
+      <li>Es ist nun möglich verschiedene Zusammenkünfte am gleichen Datum und
+        zur gleichen Uhrzeit anzulegen, solange der Typ unterschiedlich ist.
+      </li>
+      <li>Der Installer enthält jetzt das Microsoft Visual C++ 2022
+        Redistributable Package.</li>
+      <li>Partielles Code-Refactoring.</li>
+      <li>Upgrade auf Python 3.11.6 und wxPython 4.2.1.</li>
+      <li>Projektdatenbank aktualisiert auf Version 1.10.0.</li>
+    </ul>
+
+    <h3>Entfernt</h3>
+    <ul>
+      <li>Html-Programmhilfe im chm-Format. Die Programmhilfe liegt jetzt als
+        reines HTML vor und wird im Webbrowser angezeigt.</li>
+    </ul>
+
+    <h3>Behoben</h3>
+    <ul>
+      <li>Ungültige Ergebnisse beim Filtern der Teilnehmerliste der Hauptansicht
+        bei Benutzung des Dialogs 'Erweiterte Filter'.</li>
+      <li>Nicht korrigierte bedingte Bindestriche in Epub-Dateien unterbrechen
+        den Textfluss.</li>
+      <li>Das Suchmenü im Suchfeld der Hauptansicht wird unter Linux nicht
+        korrekt angezeigt.</li>
+      <li>Falsche Auswahl im Auswahldialog, wenn alle Elemente ausgewählt sind.
+      </li>
+      <li>Das Hinzufügen neuer Zusammenkünfte könnte bestehende Zusammenkünfte
+        versehentlich überschreiben.</li>
+      <li>Abhängig vom Eingabeverhalten zeigt das Zeiteingabefeld manchmal
+        inkorrekte Ergebnisse.</li>
+      <li>Kleinere andere Bugfixes und Stabilitätsverbesserungen.</li>
+    </ul>
+
+    <h2>[2.4] - 2020-09-16</h2>
+
+    <h3>Hinzugefügt</h3>
+    <ul>
+      <li>Ausgabe der Versionsinfo des TMOrganizer im Projektinfofenster.</li>
+      <li>Implementierung zusätzlicher Bestätigungs-Buttons 'Ja für alle' und
         'Nein für alle' für bereits benachrichtigte Teilnehmer beim Senden von
         E-Mail-Benachrichtigungen.</li>
-        <li>Der Druckdialog speichert nun alle letzten Auswahlkombinationen in
+    </ul>
+
+    <h3>Geändert</h3>
+    <ul>
+      <li>Der Druckdialog speichert nun alle letzten Auswahlkombinationen in
         einer internen Selektionshistorie.</li>
-        <li>Verbesserte Identifikation der Nummerierung von Dialog-Aufgaben auf
+      <li>Verbesserte Identifikation der Nummerierung von Dialog-Aufgaben auf
         den 'LDZ Aufgabenzetteln'.</li>
-        <li>Behoben ...</li>
-          <ul>
-            <li>Abbruch des Imports von LD-Zusammenkünften im Falle der
-            Nicht-Übereinstimmung des Tree-Models beim Einlesen von
-            Epub-Dateien. Fehlerhafte Wochen werden nun ohne Fehler
-            verworfen.</li>
-            <li>Ist die Cloud-Prüfung eingeschaltet und passt der Pfadfilter
-            nicht auf den aktuellen Projektpfad, kann das Projekt nicht mehr
-            abgespeichert werden.</li>
-            <li>Falsche Position des Indikators 'Leiter/Leser' (e.g. bei
-            Dienstwochen) während des Druckens über die
-            Standarddruckvorlagen.</li>
-          </ul>
-        <li>Projektdatenbank aktualisiert auf Version 1.9.0.</li>
-        <li>Weitere kleine Bugfixes und Optimierungen.</li>
-      </ul>
-      <h2>[2.3] - 2020-04-06<br>
-      </h2>
-	    <ul>
-        <li>Die Website ist nun über 'https' erreichbar. Auch die Links
-        innerhalb des TMOrganizer wurden auf 'https' abgeändert.</li>
-        <li>Internes Logging und Debugging implementiert und verbessert.</li>
-        <li>Programmhilfe aktualisiert und optimiert.</li>
-        <li>Behoben ...</li>
-          <ul>
-            <li>Fehlerhafte Bestimmung der Sprache beim Importieren von
-            Epub-Dateien, wenn die interne Sprachkennung in der Epub-Datei
-            inkorrekt ist.</li>
-            <li>Abbruch des LD-Zusammenkunft-Imports in Folge einer inadäquaten
-            Bestimmung/Erkennung der einzelnen Wochen in Epub-Dateien.</li>
-          </ul>          
-        <li>Weitere kleine Bugfixes und Optimierungen.</li>
-      </ul>
-      <h2>[2.2.post2] - 2019-08-03<br>
-      </h2>
-	    <ul>
-        <li>Bugfix: Unerwarteter Abbruch beim Senden von
-        E-Mail-Benachrichtigungen.</li>
-	    </ul>
-      <h2>[2.2] - 2019-07-31<br>
-      </h2>
-	    <ul>
-        <li>Neue Checkbox 'Beim Tauschen von Aufgaben' im Tab 'Warnungen' der
+      <li>Umfangreiches Code-Refactoring.</li>
+      <li>Konsistentere Benennung interner Methoden und Variablen.</li>
+      <li>Verbesserung der internen Modul- und Paketdokumentation.</li>
+      <li>Projektdatenbank aktualisiert auf Version 1.9.0.</li>
+    </ul>
+
+    <h3>Behoben</h3>
+    <ul>
+      <li>Abbruch des Imports von LD-Zusammenkünften im Falle der
+        Nicht-Übereinstimmung des Tree-Models beim Einlesen von Epub-Dateien.
+        Fehlerhafte Wochen werden nun ohne Fehler verworfen.</li>
+      <li>Ist die Cloud-Prüfung eingeschaltet und passt der Pfadfilter nicht auf
+        den aktuellen Projektpfad, kann das Projekt nicht mehr abgespeichert
+        werden.</li>
+      <li>Falsche Position des Indikators 'Leiter/Leser' (e.g. bei Dienstwochen)
+        während des Druckens über die Standarddruckvorlagen.</li>
+      <li>Weitere kleine Bugfixes und Optimierungen.</li>
+    </ul>
+
+    <h2>[2.3] - 2020-04-06</h2>
+
+    <h3>Geändert</h3>
+    <ul>
+      <li>Die Website ist nun über 'https' erreichbar. Auch die Links innerhalb
+        des TMOrganizer wurden auf 'https' abgeändert.</li>
+      <li>Internes Logging und Debugging implementiert und verbessert.</li>
+      <li>Programmhilfe aktualisiert und optimiert.</li>
+    </ul>
+
+    <h3>Behoben</h3>
+    <ul>
+      <li>Fehlerhafte Bestimmung der Sprache beim Importieren von Epub-Dateien,
+        wenn die interne Sprachkennung in der Epub-Datei inkorrekt ist.</li>
+      <li>Abbruch des LD-Zusammenkunft-Imports in Folge einer inadäquaten
+        Bestimmung/Erkennung der einzelnen Wochen in Epub-Dateien.</li>
+    </ul>
+
+    <h2>[2.2.post2] - 2019-08-03</h2>
+
+    <h3>Behoben</h3>
+    <ul>
+      <li>Unerwarteter Abbruch beim Senden von E-Mail-Benachrichtigungen
+        aufgrund eines Bugs in der Programmiersprache Python 3.7.</li>
+    </ul>
+
+    <h2>[2.2] - 2019-07-31</h2>
+
+    <h3>Hinzugefügt</h3>
+    <ul>
+      <li>Neue Checkbox 'Beim Tauschen von Aufgaben' im Tab 'Warnungen' der
         Programmeinstellungen.</li>
-        <li>Drucken von 'LDZ Aufgabenzettel': Alle Aufgabentitel im Bereich 'Uns
+      <li>Drucken von 'LDZ Aufgabenzettel': Alle Aufgabentitel im Bereich 'Uns
         im Dienst verbessern' werden zusammen mit der Positions-Id der Aufgabe
         gedruckt.</li>
-        <li>Zeige beim Tauschen von Aufgaben einen Dialog anstatt eines Menüs
-        und ermögliche dem Benutzer zu wählen, welche Attribute der Aufgabe
-        sie/er austauschen möchte.</li>
-        <li>Einige Checkboxen im Tab 'Warnungen' der Programmeinstellungen
-        wurden umbenannt.</li>
-        <li>Entfernt ...</li>
-          <ul>
-            <li>Checkbox 'Nach Drag-and-Drop-Tausch immer ein Auswahlmenü
-            einblenden' und 'Beim Tauschen von Aufgaben nachfragen' im Tab
-            'Darstellung' der Programmeinstellungen.</li>
-          </ul>        
-        <li>Behoben ...</li>
-          <ul>
-            <li>Zum Programmstart wird beim automatischen Öffnen der Notizen in
-            den Projekteigenschaften die falsche Dialogseite geöffnet.</li>
-            <li>Beim Tauschen von Aufgaben wird die Lerneinheit automatisch
-            mitgetauscht ohne die Möglichkeit sie auszuschließen.</li>
-            <li>Verwirrender Speicherstatus in der Toolbar falls keine
-            Schreibberechtigungen verfügbar sind.</li>
-          </ul>
-        <li>Weitere kleine Bugfixes und Optimierungen.</li>
-	    </ul>      
-      <h2>[2.1.1] - 2019-02-09<br>
-      </h2>
-	    <ul>
-        <li>Erlaube den Import von Arbeitsheften mit weniger Zusammenkünften als
+    </ul>
+
+    <h3>Geändert</h3>
+    <ul>
+      <li>Zeige beim Tauschen von Aufgaben einen Dialog anstatt eines Menüs und
+        ermögliche dem Benutzer zu wählen, welche Attribute der Aufgabe sie/er
+        austauschen möchte.</li>
+      <li>Einige Checkboxen im Tab 'Warnungen' der Programmeinstellungen wurden
+        umbenannt.</li>
+    </ul>
+
+    <h3>Entfernt</h3>
+    <ul>
+      <li>Checkbox 'Nach Drag-and-Drop-Tausch immer ein Auswahlmenü einblenden'
+        und 'Beim Tauschen von Aufgaben nachfragen' im Tab 'Darstellung' der
+        Programmeinstellungen.</li>
+    </ul>
+
+    <h3>Behoben</h3>
+    <ul>
+      <li>Zum Programmstart wird beim automatischen Öffnen der Notizen in den
+        Projekteigenschaften die falsche Dialogseite geöffnet.</li>
+      <li>Beim Tauschen von Aufgaben wird die Lerneinheit automatisch
+        mitgetauscht ohne die Möglichkeit sie auszuschließen.</li>
+      <li>Verwirrender Speicherstatus in der Toolbar falls keine
+        Schreibberechtigungen verfügbar sind.</li>
+      <li>Weitere kleine Bugfixes und Optimierungen.</li>
+    </ul>
+
+    <h2>[2.1.1] - 2019-02-09</h2>
+
+    <h3>Geändert</h3>
+    <ul>
+      <li>Erlaube den Import von Arbeitsheften mit weniger Zusammenkünften als
         Wochen des entsprechenden Monats. Dies kann nötig sein, wenn die Woche
         des Gedächtnismahls übersprungen wird.</li>
-	    </ul>
-      <h2>[2.1] - 2018-12-22<br>
-      </h2>
-	    <ul>
-        <li>Beim Einfügen neuer Abwesenheiten in der Abwesenheitsverwaltung
-        werden aktuell selektierte Namen als Voreinstellung in den
-        Bearbeiten-Dialog übernommen.</li>
-        <li>Implementierung einer neuen Automatik zum Zuweisen der Aufgabentypen
+    </ul>
+
+    <h2>[2.1] - 2018-12-22</h2>
+
+    <h3>Hinzugefügt</h3>
+    <ul>
+      <li>Beim Einfügen neuer Abwesenheiten in der Abwesenheitsverwaltung werden
+        aktuell selektierte Namen als Voreinstellung in den Bearbeiten-Dialog
+        übernommen.</li>
+      <li>Implementierung einer neuen Automatik zum Zuweisen der Aufgabentypen
         während des Imports von Leben-Und-Dienst-Zusammenkünften aus
         Epub-Dateien. Dies basiert auf der Sprache der Epub-Datei, der
-        Aufgabenposition innerhalb der Knotenstruktur und des
-        Aufgabeninhalts.<br>
+        Aufgabenposition innerhalb der Knotenstruktur und des Aufgabeninhalts.
         Beim ersten Öffnen eines Projekts mit dieser Version werden die Typen
         aller existierender Aufgaben entsprechend der Automatik neu bestimmt und
-        aktualisiert.</li>      
-        <li>Drei neue Standard-Aufgabentypen: 'Prolog', 'Epilog', 'Lied'.</li>
-        <li>Abwesende Teilnehmer sind nun permanent zum Zuweisen gesperrt.</li>
-        <li>Neue Druckvorlage 'LDZ Aufgabenzettel A6 (S-89 ausfüllen)'. Sie kann
+        aktualisiert.</li>
+      <li>Neue Druckvorlage 'LDZ Aufgabenzettel A6 (S-89 ausfüllen)'. Sie kann
         zum Ausfüllen des Originalformulars S-89 benutzt werden. Dafür ist es
-        wichtig sicherzustellen, dass die korrekten Aufgabentypen gesetzt
-        sind.</li>
-        <li>Die Ausgabe der Lerneinheit auf der Druckvorlage 'LDZ Aufgabenzettel
+        wichtig sicherzustellen, dass die korrekten Aufgabentypen gesetzt sind.
+      </li>
+      <li>Drei neue Standard-Aufgabentypen: 'Prolog', 'Epilog', 'Lied'.</li>
+    </ul>
+
+    <h3>Geändert</h3>
+    <ul>
+      <li>Abwesende Teilnehmer sind nun permanent zum Zuweisen gesperrt.</li>
+      <li>Die Ausgabe der Lerneinheit auf der Druckvorlage 'LDZ Aufgabenzettel
         A6' wurde entfernt. Dies folgt der Konvention der Original-Vorlage.</li>
-        <li>Entfernt ...</li>
-        <ul>          
-          <li>Checkbox 'Teilnehmerabwesenheiten' im Tab 'Warnungen' der
-          Programmeinstellungen. Abwesende Teilnehmer sind nun permanent zum
-          Zuweisen gesperrt.</li>
-        </ul>
-        <li>Der Installer prüft nun ob die Systemarchitektur 64-bit ist. Falls
-        dem nicht so ist, wird die Installation abgebrochen.</li>
-        <li>Bei der Deinstallation werden erstellte Registry-Einträge korrekt
-        entfernt.</li>        
-        <li>Projektdatenbank aktualisiert auf Version 1.8.0.</li>
-        <li>Einige Gui-Verbesserungen.</li>
-        <li>Bugfixes und Optimierungen.</li>         
-	    </ul>      
-	    <h2>[2.0] - 2018-12-12<br>
-      </h2>
-	    <ul>
-        <li>Dieses Release unterstützt die Änderungen in der
-        Leben-Und-Dienst-Zusammenkunft für 2019. Bitte beachte, dass alle
-        bereits schon importierten Zusammenkünfte für 2019, nochmals importiert
-        werden müssen!</li>
-        <li>Neuer Tab 'Lerneinheiten' im Dialog Projekteigenschaften.</li>
-        <li>Neue Kategorie zur Unterscheidung unterschiedlicher Typen von
+      <li>Der Installer prüft nun ob die Systemarchitektur 64-bit ist. Falls dem
+        nicht so ist, wird die Installation abgebrochen.</li>
+      <li>Bei der Deinstallation werden erstellte Registry-Einträge korrekt
+        entfernt.</li>
+      <li>Einige Gui-Verbesserungen.</li>
+      <li>Projektdatenbank aktualisiert auf Version 1.8.0.</li>
+    </ul>
+
+    <h3>Entfernt</h3>
+    <ul>
+      <li>Checkbox 'Teilnehmerabwesenheiten' im Tab 'Warnungen' der
+        Programmeinstellungen. Abwesende Teilnehmer sind nun permanent zum
+        Zuweisen gesperrt.</li>
+    </ul>
+
+    <h3>Behoben</h3>
+    <ul>
+      <li>Weitere kleine Bugfixes und Optimierungen.</li>
+    </ul>
+
+    <h2>[2.0] - 2018-12-12</h2>
+    <p>Dieses Release unterstützt die Änderungen in der
+      Leben-Und-Dienst-Zusammenkunft für 2019. Bitte beachte, dass alle bereits
+      schon importierten Zusammenkünfte für 2019 nochmals importiert werden
+      müssen.</p>
+
+    <h3>Hinzugefügt</h3>
+    <ul>
+      <li>Unterstützung der Änderungen in der Leben-Und-Dienst-Zusammenkunft für
+        2019 und extrahieren der Lerneinheit aus den
+        Leben-Und-Dienst-Zusammenkünften.</li>
+      <li>Neuer Tab 'Lerneinheiten' im Dialog Projekteigenschaften.</li>
+      <li>Neue Kategorie zur Unterscheidung unterschiedlicher Typen von
         Assistenten. Aktuell sind die Typen 'Standard' und 'Leser' als Vorgabe
         implementiert.</li>
-        <li>Neue Verwaltung für geblockte Zusammenkünfte. Dies erlaubt unter
+      <li>Neue Verwaltung für geblockte Zusammenkünfte. Dies erlaubt unter
         anderem das Blockieren von Zusammenkünften, die noch nicht im
         Zusammenkunftsbaum existieren.</li>
-        <li>Zusätzliche Infoansicht in der Teilnehmerverwaltung.</li>
-        <li>Verbessertes Multi-Zuweisen. Es ist nun möglich zwischen den
-        Warn-Modi 'Warnungen ignorieren/beachten/anzeigen' zu wechseln.</li>
-        <li>Die zuletzt gewählte Selektionspriorität im Druckdialog ('Einzelne
+      <li>Verbessertes Multi-Zuweisen. Es ist nun möglich zwischen den Warn-Modi
+        'Warnungen ignorieren/beachten/anzeigen' zu wechseln.</li>
+      <li>Zusätzliche Infoansicht in der Teilnehmerverwaltung.</li>
+      <li>Die zuletzt gewählte Selektionspriorität im Druckdialog ('Einzelne
         Knoten' oder 'Zusammenkünfte') bleibt für jede gewählte Vorlage
         gespeichert.</li>
-        <li>Zusätzliche Druckvorlage für Aufgabenzettel mit Schema.</li>
-        <li>Neugestaltung des Aufgaben-Edit-Dialog für verbessertes Handling und
+      <li>Zusätzliche Druckvorlage für Aufgabenzettel mit Schema.</li>
+      <li>Neue knotenspezifische Variablen 'n_study_src' und 'n_study_id' beim
+        Drucken.</li>
+    </ul>
+
+    <h3>Geändert</h3>
+    <ul>
+      <li>Anpassungen zur Unterstützung der Leben-Und-Dienst-Zusammenkunft für
+        2019.</li>
+      <li>Neugestaltung des Aufgaben-Edit-Dialog für verbessertes Handling und
         Zugriff.</li>
-        <li>Neugestaltung des Tabs 'Kategorien' im Dialog
-        Projekteigenschaften.</li>
-        <li>Neugestaltung des Dialogs für erweiterte Filter in der
+      <li>Neugestaltung des Tabs 'Kategorien' im Dialog Projekteigenschaften.
+      </li>
+      <li>Neugestaltung des Dialogs für erweiterte Filter in der
         Zuweisungsliste.</li>
-        <li>Verbesserte Kontrolle bei der Auswahl von Assistenten im
+      <li>Verbesserte Kontrolle bei der Auswahl von Assistenten im
         Zuweisungsdialog.</li>
-        <li>Erweiteres Handling in der Abwesenheitsverwaltung. Die Teilnehmer
+      <li>Erweiteres Handling in der Abwesenheitsverwaltung. Die Teilnehmer
         bereits angelegter Abwesenheiten können editiert werden.</li>
-        <li>Schnell-Zuweisen umbenannt in Multi-Zuweisen.</li>
-        <li>Anpassung der Druckvorlagen an die LDZ-Änderungen.</li>
-        <li>Entfernt ...</li>
-        <ul> 
-          <li>Ansicht mit Lerneinheiten in der Teilnehmerverwaltung.</li>
-          <li>Automatische Zuweisung von Lerneinheiten.</li>
-          <li>Automatische Zuweisung von Aufgabentypen.</li>
-          <li>Definition von Nachrichten als einfacher Text für
-          Email-Benachrichtigungen.</li>
-        </ul>
-        <li>Ab dieser Version wird nur noch 64-bit unterstützt.</li>
-        <li>Projektdatenbank aktualisiert auf Version 1.7.0.</li>
-        <li>Diverse Gui-Verbesserungen.</li>
-        <li>Bugfixes und Optimierungen.</li>             
-	    </ul>  
-	    <h2>[1.7.4] - 2017-12-03<br>
-	    </h2>
-	    <ul>
-	      <li>Der Druckdialog wurde um die Zeile 'Filter' erweitert. Damit lässt
-	      sich nun zusätzlich eingrenzen, ob mit der gewählten Vorlage komplette
-	      Zusammenkünfte oder nur einzelne Konten (entsprechend Selektion)
-	      gedruckt werden sollen.</li>
-	      <li>Optimierungen an den Druckvorlagen und eine neue Druckvorlage 'UNI
-	      Liste A4'</li>
-	      <li>Standarddruckvorlagen nun auch in Türkisch verwendbar</li>
-	      <li>Bugfixes und kleinere Verbesserungen</li>
-	    </ul>
-      <h2>[1.7.3] - 2017-11-19<br>
-      </h2>
-      <ul>
-        <li>Bugfixes und kleinere Verbesserungen</li>
-      </ul>
-      <h2>[1.7.2] - 2017-07-30<br>
-      </h2>
-      <ul>
-        <li>Vor einer erneuten Prüfung auf Schreibberechtigungen wird das
-        Projekt automatisch neu geladen</li>
-        <li>Bessere Unterscheidung zwischen den Status-Symbolen beim Auswählen
-        von Lerneinheiten (Normal, Gesperrt, Offen, Vorgemerkt) </li>
-        <li>Bugfixes</li>
-      </ul>
-      <h2>[1.7.1] - 2017-07-23<br>
-      </h2>
-      <ul>
-        <li>In der Teilnehmerverwaltung besteht nun die Möglichkeit explizit
-        eine bestimmte Lerneinheit für die nächste Zuweisung vorzumerken</li>
-        <li>Projektdatenbank aktualisiert auf Version 1.6.0.</li>
-        <li>Bugfixes</li>
-      </ul>
-      <h2>[1.7.0] - 2017-07-17<br>
-      </h2>
-      <ul>
-        <li>Neue Funktion zur Prüfung der Schreibberechtigungen, falls in einem
-        Cloudordner gearbeitet wird</li>
+      <li>Schnell-Zuweisen umbenannt in Multi-Zuweisen.</li>
+      <li>Verhindern des Öffnens von eingeklappten Ordner im Zusammenkunftsbaum
+        für geblockte Zusammenkünfte während Drag-and-Drop Operationen.</li>
+      <li>Anpassung der Druckvorlagen an die LDZ-Änderungen.</li>
+      <li>Die knotenspezifische Variable zur Abfrage von Blockern beim Drucken
+        ist nun in zwei Variablen 'n_mblocker' und 'n_mblocker_comment'
+        aufgeteilt.</li>
+      <li>Verschiedene GUI-Verbesserungen.</li>
+      <li>Umfangreiches Code-Refactoring und Verbesserungen.</li>
+      <li>Ab dieser Version wird nur noch 64-bit unterstützt.</li>
+      <li>Projektdatenbank aktualisiert auf Version 1.7.0.</li>
+    </ul>
+
+    <h3>Entfernt</h3>
+    <ul>
+      <li>Ansicht mit Lerneinheiten in der Teilnehmerverwaltung.</li>
+      <li>Automatische Zuweisung von Lerneinheiten.</li>
+      <li>Automatische Zuweisung von Aufgabentypen.</li>
+      <li>Definition von Nachrichten als einfacher Text für
+        Email-Benachrichtigungen.</li>
+      <li>Standard-Aufgabentypen 'Vorsitz', 'Gebet', 'Leser' und 'Assistant'.
+        Sie sind jetzt intern nicht mehr als Standard festgelegt.</li>
+      <li>Teilnehmerspezifische Variablen 's_smode', 's_smode_str' und
+        's_lstudies' beim Drucken.</li>
+      <li>Knotenspezifische Variablen 'n_sdone' und 'n_edone' beim Drucken.</li>
+    </ul>
+
+    <h3>Behoben</h3>
+    <ul>
+      <li>Fehler 'unknown encoding: idna' während der Update-Prüfung.</li>
+      <li>Weitere kleine Bugfixes und Optimierungen.</li>
+    </ul>
+
+    <h2>[1.7.4] - 2017-12-03</h2>
+
+    <h3>Hinzugefügt</h3>
+    <ul>
+      <li>Standarddruckvorlagen nun auch in Türkisch verwendbar.</li>
+    </ul>
+
+    <h3>Geändert</h3>
+    <ul>
+      <li>Der Druckdialog wurde um die Zeile 'Filter' erweitert. Damit lässt
+        sich nun zusätzlich eingrenzen, ob mit der gewählten Vorlage komplette
+        Zusammenkünfte oder nur einzelne Konten (entsprechend Selektion)
+        gedruckt werden sollen.</li>
+      <li>Optimierungen an den Druckvorlagen und eine neue Druckvorlage 'UNI
+        Liste A4'.</li>
+    </ul>
+
+    <h3>Behoben</h3>
+    <ul>
+      <li>Fehlerbehebungen und kleinere Verbesserungen.</li>
+    </ul>
+
+    <h2>[1.7.3] - 2017-11-19</h2>
+
+    <h3>Behoben</h3>
+    <ul>
+      <li>Fehlerbehebungen und kleinere Verbesserungen.</li>
+    </ul>
+
+    <h2>[1.7.2] - 2017-07-30</h2>
+
+    <h3>Geändert</h3>
+    <ul>
+      <li>Vor einer erneuten Prüfung auf Schreibberechtigungen wird das Projekt
+        automatisch neu geladen.</li>
+      <li>Bessere Unterscheidung zwischen den Status-Symbolen beim Auswählen von
+        Lerneinheiten (Normal, Gesperrt, Offen, Vorgemerkt)</li>
+    </ul>
+
+    <h3>Behoben</h3>
+    <ul>
+      <li>Kleinere Fehlerbehebungen.</li>
+    </ul>
+
+    <h2>[1.7.1] - 2017-07-23</h2>
+
+    <h3>Geändert</h3>
+    <ul>
+      <li>In der Teilnehmerverwaltung besteht nun die Möglichkeit explizit eine
+        bestimmte Lerneinheit für die nächste Zuweisung vorzumerken.</li>
+      <li>Projektdatenbank aktualisiert auf Version 1.6.0.</li>
+    </ul>
+
+    <h3>Behoben</h3>
+    <ul>
+      <li>Kleinere Fehlerbehebungen.</li>
+    </ul>
+
+    <h2>[1.7] - 2017-07-17</h2>
+
+    <h3>Hinzugefügt</h3>
+    <ul>
+      <li>Neue Funktion zur Prüfung der Schreibberechtigungen, falls in einem
+        Cloudordner gearbeitet wird.
         <ul>
           <li>Die Prüfung kann in den Einstellungen eingeschaltet werden. Sie
-          verhindert das gleichzeitige Editieren derselben Datei durch
-          verschiedene Benutzer und minimiert somit das Risiko von
-          Datenverlusten erheblich. Für weitere Infos siehe die
-          Programmhilfe.</li>
+            verhindert das gleichzeitige Editieren derselben Datei durch
+            verschiedene Benutzer und minimiert somit das Risiko von
+            Datenverlusten erheblich. Für weitere Infos siehe die Programmhilfe.
+          </li>
           <li>Die aktuellen Schreibberechtigungen können über einen neuen Button
-          in der Toolbar abgefragt werden</li>
+            in der Toolbar abgefragt werden.</li>
         </ul>
-        <li>Es ist nun möglich einen projekt-unabhängigen Benutzernamen zu
+      </li>
+      <li>Es ist nun möglich einen projekt-unabhängigen Benutzernamen zu
         vergeben. Er wird auf den Ausdrucken, bei der E-Mail-Benachrichtigung
         und der Prüfung der Schreibberechtigungen verwendet. Die Funktion ist
         über die Toolbar erreichbar.</li>
-        <li>Neuer Menüeintrag 'Info/Benutzerverzeichnis'. In diesem Verzeichnis
+      <li>Neuer Menüeintrag 'Info/Benutzerverzeichnis'. In diesem Verzeichnis
         (und nicht mehr direkt im Anwendungsverzeichnis) werden ab sofort alle
         benutzer-spezifischen Dateien abgespeichert. Dies betrifft z.B. die
         Programmeinstellungen und selbst erstellte Druckvorlagen.</li>
-        <li>Erweiterte Unterscheidung des Teilnehmermodus in der
-        Teilnehmerverwaltung: Aktiv, Passiv, Archiviert</li>
-        <li>Passive Teilnehmer können in der Teilnehmerliste der Hauptansicht
-        ein- oder ausgeblendet werden</li>
-        <li>Über die neue Operation 'Tauschen' im Kontextmenü des
+      <li>Über die neue Operation 'Tauschen' im Kontextmenü des
         Zusammenkunftsbaums lassen sich die Teilnehmer von zwei selektierten
         Aufgaben gegeneinander austauschen. Das Tauschen per Drag-and-Drop wird
         nach wie vor unterstützt.</li>
-        <li>Die Option 'Berücksichtige Zuweisungen als Assistent' in der
+    </ul>
+
+    <h3>Geändert</h3>
+    <ul>
+      <li>Erweiterte Unterscheidung des Teilnehmermodus in der
+        Teilnehmerverwaltung: Aktiv, Passiv, Archiviert.</li>
+      <li>Passive Teilnehmer können in der Teilnehmerliste der Hauptansicht ein-
+        oder ausgeblendet werden.</li>
+      <li>Die Option 'Berücksichtige Zuweisungen als Assistent' in der
         Teilnehmerliste der Hauptansicht wurde in die erweiterten Filter- und
-        Steuerungsoptionen verschoben</li>
-        <li>Im Druckdialog lässt sich für jede Druckvorlage optional ein fester
-        Ausgabepfad festlegen (rechter Mausklick auf die Vorlage)</li>
-        <li>Erweiterungen in den Einstellungen</li>
+        Steuerungsoptionen verschoben.</li>
+      <li>Im Druckdialog lässt sich für jede Druckvorlage optional ein fester
+        Ausgabepfad festlegen (rechter Mausklick auf die Vorlage).</li>
+      <li>Erweiterungen in den Einstellungen.
         <ul>
           <li>Neue Option: 'Allgemein/Schreibberechtigungen in Cloudordnern
-          prüfen'</li>
+            prüfen'.</li>
           <li>Geänderte Option: 'Drucken/Benutzervorlagen'; relative Pfadangaben
-          beziehen sich nun auf das Benutzerverzeichnis</li>
+            beziehen sich nun auf das Benutzerverzeichnis.</li>
           <li>Geänderte Option: 'Drucken/Konverter'; relative Pfadangaben
-          beziehen sich auf das Benutzerverzeichnis und das
-          Anwendungsverzeichnis</li>
+            beziehen sich auf das Benutzerverzeichnis und das
+            Anwendungsverzeichnis.</li>
         </ul>
-        <li>Die Backupautomatik (falls aktiviert) generiert nur noch einen
+      </li>
+      <li>Die Backupautomatik (falls aktiviert) generiert nur noch einen
         einzigen Unterordner mit dem Namen des Pfades, anstelle den Pfad
-        komplett nachzubilden</li>
-        <li>Eine Info zur letzten Revision wir nun im TMO-Projekt
-        gespeichert</li>
-        <li>Verbesserungen von Fehlertoleranz und Exaktheit im Epub-Parser</li>
-        <li>Projektdatenbank aktualisiert auf Version 1.5.0.</li>
-        <li>Bugfixes und kleinere Optimierungen</li>
-      </ul>
-      <h2>Weitere Releases ...<br>
-      </h2>
-      <ul>
-        <li>Für einen vollständigen und detaillierten Report siehe die Changelog
-        im TMOrganizer.</li>
-      </ul>
-    </section>
-    <footer>
-      <p>Author and Copyright © 2016-2020 Harald Hanöfner</p>
-    </footer>
-  </body>
+        komplett nachzubilden.</li>
+      <li>Eine Info zur letzten Revision wir nun im TMO-Projekt gespeichert.
+      </li>
+      <li>Verbesserungen von Fehlertoleranz und Exaktheit im Epub-Parser.</li>
+      <li>Projektdatenbank aktualisiert auf Version 1.5.0.</li>
+    </ul>
+
+    <h3>Behoben</h3>
+    <ul>
+      <li>Kleinere Bugfixes und Optimierungen.</li>
+    </ul>
+
+    <h2>[1.6] - 2017-05-30</h2>
+
+    <h3>Hinzugefügt</h3>
+    <ul>
+      <li>Die Korrelation zwischen der Zuordnungsart und dem Typ der Lerneinheit
+        kann über einen neuen Dialog explizit eingestellt werden. Er macht das
+        Zuordnungsverhalten transparent und kontrollierbar. Dieser Dialog ist
+        über 'Menü/Projekteigenschaften/Kategorien/Lerneinheiten' erreichbar.
+        Beim ersten Start dieser Version empfiehlt es sich, die Voreinstellung
+        zu überprüfen und ggf. zu korrigieren.</li>
+    </ul>
+
+    <h3>Geändert</h3>
+    <ul>
+      <li>Die Informationen in der Statusleiste sind übersichtlicher.</li>
+      <li>Verbesserter Update-Infodialog.</li>
+      <li>Der Pfad zum Speichern des E-Mail-Passworts im lokalen
+        Benutzerverzeichnis ist nun ebenfalls verschlüsselt.</li>
+      <li>Verbesserte Darstellung der Lerneinheit; auch für zwei Klassenzimmer
+        (Standard Druckvorlage 'LMM Agenda A4').</li>
+      <li>Besser strukturiertes Dateiformat für die Programmeinstellungen.</li>
+      <li>Projektdatenbank aktualisiert auf Version 1.4.0.</li>
+      <li>Genauere Unterscheidung zwischen Titel und Schema im Epub-Parser.</li>
+    </ul>
+
+    <h3>Veraltet</h3>
+    <ul>
+      <li>Aus Kompatibilitäts- und Sicherheitsgründen wird die Datenbankversion
+        &lt; 1.3.0 nicht mehr unterstützt.</li>
+    </ul>
+
+    <h3>Behoben</h3>
+    <ul>
+      <li>Einige wichtige Bugfixes, Optimierungen und GUI-Verbesserungen.</li>
+    </ul>
+
+    <h2>[1.5.2] - 2017-04-17</h2>
+
+    <h3>Geändert</h3>
+    <ul>
+      <li>Standarddruckvorlagen
+        <ul>
+          <li>Der Name des Vorsitzenden wird nicht mehr standardmäßig auf alle
+            nicht zugewiesenen Namensfelder gesetzt, sondern nur für das erste
+            Gebet ('LMM-Programm A4' und 'LMM-Agenda A4').</li>
+          <li>Die zugewiesene Lerneinheit erscheint nun immer vollständig
+            ausgeschrieben ('LMM Agenda A4').</li>
+        </ul>
+      </li>
+      <li>Verbesserung des englischen Benutzerhandbuchs; vielen Dank an
+        Jacqueline Hanöfner für die Durchsicht und viele Korrekturen.</li>
+      <li>Upgrade auf Apache FOP 2.2.</li>
+    </ul>
+
+    <h3>Behoben</h3>
+    <ul>
+      <li>Kleinere Bugfixes und Optimierungen.</li>
+    </ul>
+
+    <h2>[1.5.1] - 2017-03-15</h2>
+
+    <h3>Geändert</h3>
+    <ul>
+      <li>Kleinere Optimierungen am Epub-Parser und den Übersetzungskatalogen
+        (GUI und Druckvorlagen).</li>
+    </ul>
+
+    <h3>Behoben</h3>
+    <ul>
+      <li>Kleinere Fehlerbehebungen.</li>
+    </ul>
+
+    <h2>[1.5] - 2017-02-19</h2>
+
+    <h3>Hinzugefügt</h3>
+    <ul>
+      <li>Abwesenheitsverwaltung</li>
+      <li>Schnell-Zuweisen Funktion.</li>
+      <li>Neue Option in den Einstellungen: 'Warnungen/Teilnehmerabwesenheiten'.
+      </li>
+      <li>Der Installer enthält jetzt das Microsoft Visual C++ 2015
+        Redistributable Package.</li>
+    </ul>
+
+    <h3>Geändert</h3>
+    <ul>
+      <li>Hauptansicht
+        <ul>
+          <li>Auswahl der Suchspalte möglich und zusätzliche Optionen im
+            Suchfeld.</li>
+          <li>Die Filterfunktion in der Teilnehmerliste kann nun nach dem
+            Geschlecht filtern.</li>
+        </ul>
+      </li>
+      <li>Aufgabenverwaltung
+        <ul>
+          <li>Auswahl der Suchspalte möglich.</li>
+          <li>Filter kann invertiert werden =&gt; 'Inverse'.</li>
+        </ul>
+      </li>
+      <li>Teilnehmerverwaltung
+        <ul>
+          <li>Änderungen im Feld 'Geschlecht' können für viele Schüler auf
+            einmal vorgenommen werden.</li>
+          <li>Auswahl der Suchspalte möglich.</li>
+          <li>Layout optimiert.</li>
+        </ul>
+      </li>
+      <li>Der Benachrichtigungsdialog zeigt nun die E-Mail-Adressen an.</li>
+      <li>Erweiterungen in den Projektinformationen.</li>
+      <li>Standard-Druckvorlage 'LMM Agenda A4': Schriftstil für 'Schema' besser
+        lesbar.</li>
+      <li>Projektdatenbank aktualisiert auf Version 1.3.0.</li>
+      <li>Upgrade auf Python 3 und wxPython 4.</li>
+    </ul>
+
+    <h3>Behoben</h3>
+    <ul>
+      <li>Verschiedene Bugfixes, Optimierungen und Verbesserungen an der GUI und
+        CORE.</li>
+    </ul>
+
+    <h2>[1.4.4] - 2016-10-20</h2>
+
+    <h3>Behoben</h3>
+    <ul>
+      <li>Kleinere Fehlerbehebungen.</li>
+    </ul>
+
+    <h2>[1.4.3] - 2016-09-21</h2>
+
+    <h3>Hinzugefügt</h3>
+    <ul>
+      <li>Unterbrechung der Aktualisierungsprüfung und ggf. Anzeige des
+        Fortschritts der Aktualisierung.</li>
+    </ul>
+
+    <h3>Geändert</h3>
+    <ul>
+      <li>Die Homepage und das Benutzerhandbuch sind jetzt in zwei Sprachen
+        verfügbar: Englisch und Deutsch.</li>
+      <li>Verbesserungen am Leben-Und-Dienst-Zusammenkunfts-Parser aufgrund
+        einer Inkonsistenz in den englischen epub-Dateien.</li>
+    </ul>
+
+    <h3>Behoben</h3>
+    <ul>
+      <li>Einige kleinere Fehlerbehebungen und Optimierungen.</li>
+    </ul>
+
+    <h2>[1.4] - 2016-09-01</h2>
+
+    <h3>Hinzugefügt</h3>
+    <ul>
+      <li>E-Mail-Benachrichtigung: Assistenten können als 'Cc' benachrichtigt
+        werden.</li>
+      <li>Kopieren Sie den Text mit CTRL+C in der Detailansicht der
+        Hauptansicht.</li>
+      <li>Die Projektinformationen sind über die Toolbar verfügbar und zeigen
+        die Anzahl der Knoten im Projekt an.</li>
+      <li>Erweiterungen in den Einstellungen.
+        <ul>
+          <li>Neue Option: 'Warnungen/Zuweisungshinweis für Teilnehmer'.</li>
+          <li>Neue Option: 'Warnungen/Zuweisungshinweis für Assistenten'.</li>
+          <li>Neue Option: 'Warnungen/Ignoriere Zuweisungshinweise beim
+            Neu-Zuweisen'.</li>
+        </ul>
+      </li>
+      <li>Standard-Druckvorlagen sind in portugiesischer Sprache verfügbar
+        (Region: Portugal).</li>
+      <li>Importparser für Leben-Und-Dienst-Zusammenkünfte in portugiesischer
+        Sprache (Region: Portugal).</li>
+    </ul>
+
+    <h3>Geändert</h3>
+    <ul>
+      <li>Die Support-E-Mail-Adresse wurde geändert; siehe Website.</li>
+      <li>E-Mail-Benachrichtigung: Statt der Besprechungszeit in den
+        *.ics-Dateien wird nun die genaue Zuweisungszeit eingetragen.</li>
+      <li>Verbesserungen beim Warnungsmanagement: Aussagekräftigere Meldungen,
+        deutlichere Symbolik, Anzeige von Zuweisungshinweisen.</li>
+      <li>Sprachunterscheidung zwischen Benutzeroberfläche und Druckvorlagen;
+        die Sprache kann separat gewählt werden.</li>
+      <li>Der Menüeintrag 'Zusammenkünfte/Importiere LD-Zusammenkünfte von
+        .epub' wurde zu einem Untermenü erweitert.</li>
+      <li>Einige Meldungen wurden überarbeitet und verbessert.</li>
+      <li>Verbesserter Treeparser; Stabilitätsverbesserungen.</li>
+    </ul>
+
+    <h3>Entfernt</h3>
+    <ul>
+      <li>Paket für die USB-Installation.</li>
+    </ul>
+
+    <h3>Behoben</h3>
+    <ul>
+      <li>Einige kleinere Fehlerkorrekturen und Erweiterungen.</li>
+    </ul>
+
+    <h2>[1.3] - 2017-05-30</h2>
+
+    <h3>Hinzugefügt</h3>
+    <ul>
+      <li>Neue Funktion in der Symbolleiste: 'Baum einklappen/ausklappen'.</li>
+      <li>Namens- und Assistententausch im Namens-Edit-Dialog mit einem Klick.
+      </li>
+      <li>Unterstützung von Abkürzungen des Vornamens und Duplizierung von
+        Studenten im Studentenmanager.</li>
+      <li>Zusätzliches Auswahlmenü beim Tausch von Zuordnungen; konfigurierbar
+        in den Einstellungen.</li>
+      <li>Während der Funktion 'Neue Knoten hinzufügen' können Sie den Titel des
+        neuen Knotens sofort ändern.</li>
+      <li>Auswertung der Zuweisungslänge (Länge und Puffer) implementiert; kann
+        im Aufgaben-Edit-Dialog geändert werden.</li>
+      <li>Die genaue Zuweisungszeit wird nun im Zusammenkunftsbaum und in der
+        Zuweisungsliste angezeigt.</li>
+      <li>Zusätzliche Felder für die Längenangabe von Lied/Gebet und Rat im
+        Importdialog.</li>
+      <li>Erweiterungen in den Einstellungen.
+        <ul>
+          <li>Neue Option: 'Allgemein/Gehe beim Öffnen eines Projekts zur
+            aktuellen Woche'.</li>
+          <li>Neue Option: 'Darstellung/Zeitangabe im Titel aller
+            Aufgabenknoten'.</li>
+          <li>Neue Option: 'Darstellung/Abgelaufene Zusammenkünfte einklappen
+            nach ... Tagen'.</li>
+          <li>Neue Option: 'Darstellung/Beim Tausch per Drag &amp; Drop immer
+            ein Auswahlmenü anzeigen'.</li>
+          <li>Das E-Mail-Passwort kann jetzt verschlüsselt im lokalen
+            Benutzerverzeichnis gespeichert werden.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>Geändert</h3>
+    <ul>
+      <li>Geänderte, vereinfachte Lizenz für den TMOrganizer (aufrufbar in der
+        Installationsroutine).</li>
+      <li>Die Funktion 'Gehe zur aktuellen Woche' in der Toolbar hat nun ein
+        zusätzliches Auswahlmenü.</li>
+      <li>Transparentere Gestaltung der Kontextmenüs.</li>
+      <li>Verbesserte Auswahl von Teilnehmergruppen und Zuweisungstypen in der
+        Teilnehmerliste der Hauptansicht; unterstützt jetzt drei Modi.</li>
+      <li>Erweiterungen im Meeting-Generator; erweiterte Muster sind verfügbar.
+      </li>
+      <li>Die Operationen 'Leeren' und 'Löschen' in der Besprechungsstruktur und
+        der Zuordnungsliste wurden in einem einzigen Bestätigungsdialog
+        zusammengefasst.</li>
+      <li>Das Design der Druckvorlagen wurde an die aktuellen Vorlagen auf
+        jw.org angeglichen.</li>
+      <li>Verbessertes Infofenster.</li>
+      <li>Erweiterter Disclaimer in der E-Mail-Benachrichtigung.</li>
+      <li>Verbesserungen am Leben-Und-Dienst-Zusammenkunfts-Parser.</li>
+    </ul>
+
+    <h3>Entfernt</h3>
+    <ul>
+      <li>Veralteter Menüeintrag 'Import aus altem TMS-Projekt'.</li>
+    </ul>
+
+    <h3>Behoben</h3>
+    <ul>
+      <li>Viele weitere Bugfixes, Erweiterungen und Optimierungen.</li>
+    </ul>
+
+    <h3>Sicherheit</h3>
+    <ul>
+      <li>Schließen Sie eine potenzielle Sicherheitslücke bei der Eröffnung von
+        Projekten.</li>
+    </ul>
+
+    <h2>[1.1.3] - 2016-03-06</h2>
+
+    <h3>Geändert</h3>
+    <ul>
+      <li>Verbesserungen beim automatischen Setzen der nächsten Lerneinheit beim
+        Zuordnen mit Drag-and-Drop.</li>
+      <li>Die LMM-Tagesordnung druckt nun die Studie aus, sofern eine solche
+        vorhanden ist.</li>
+    </ul>
+
+    <h3>Behoben</h3>
+    <ul>
+      <li>Kleinere Fehlerbehebungen.</li>
+    </ul>
+
+    <h2>[1.1.2] - 2016-02-25</h2>
+
+    <h3>Hinzugefügt</h3>
+    <ul>
+      <li>Eigene Homepage für den TMOrganizer verfügbar; siehe im Menü 'Info'.
+      </li>
+      <li>Manuelle und automatische Prüfung auf Updates des TMOrganizers;
+        konfigurierbar in den Einstellungen.</li>
+    </ul>
+
+    <h3>Behoben</h3>
+    <ul>
+      <li>Kleinere Fehlerbehebungen.</li>
+    </ul>
+
+    <h2>[1.1.1] - 2016-02-21</h2>
+
+    <h3>Geändert</h3>
+    <ul>
+      <li>Das LMM-Aufgabenblatt druckt nun den Zuweisungskommentar aus, falls
+        vorhanden.</li>
+    </ul>
+
+    <h3>Behoben</h3>
+    <ul>
+      <li>Fehlerbehebung in der iCalendar-Datei (E-Mail-Benachrichtigungen).
+      </li>
+      <li>Behebung von zwei kleineren Fehlern bei der Zuweisung.</li>
+    </ul>
+
+    <h2>[1.1] - 2016-02-20</h2>
+
+    <h3>Hinzugefügt</h3>
+    <ul>
+      <li>Zusammenkunftsverwaltung implementiert; mit ihm können Sie
+        verschiedene Meeting-Vorlagen verwalten und organisieren.</li>
+      <li>Meeting-Generator implementiert; verfügbar über das Menü 'Datei' oder
+        das Kontextmenü des Zusammenkunfts-Baums.</li>
+      <li>Neue Operationen im Besprechungsbaum: Hinzufügen, Kopieren,
+        Ausschneiden und Einfügen von Knoten.</li>
+      <li>Projektinformationen sind über das Menü 'Datei' verfügbar.</li>
+      <li>Schaltflächen zum Löschen im Namens- und Lerneinheiten-Auswahldialog;
+        die Löschtaste wird nun auch unterstützt.</li>
+      <li>Zusätzliches Feld für das Geschlecht bei der Bearbeitung von
+        Teilnehmern; es wird nicht mehr aus der Gruppendefinition abgeleitet.
+      </li>
+      <li>Importparser für Leben-Und-Dienst-Zusammenkünfte in türkischer
+        Sprache.</li>
+    </ul>
+
+    <h3>Geändert</h3>
+    <ul>
+      <li>Sperren der Lerneinheit im Zuweisungsdialog, wenn kein Name aktiv ist.
+      </li>
+      <li>Zeige eine Meldung wenn versucht wird mehr als eine Programminstanz zu
+        öffnen.</li>
+      <li>Tree-Models geändert; sie sind jetzt toleranter und weniger
+        fehleranfällig.</li>
+      <li>Verbesserungen und Korrekturen an der Hilfe.</li>
+    </ul>
+
+    <h3>Behoben</h3>
+    <ul>
+      <li>Einige kleinere Fehlerkorrekturen und Erweiterungen.</li>
+    </ul>
+
+    <h2>[1.0] - 2016-02-08</h2>
+    <p>Erstes Release. Die Geburt.</p>
+    <hr />
+    <p>Das Format basiert auf <a
+        href="https://keepachangelog.com/en/1.0.0/">Keep a Changelog</a> und das
+      Projekt folgt <a href="https://semver.org/spec/v2.0.0.html">Semantic
+        Versioning</a>.</p>
+
+  </section>
+  <footer>
+    <p>Author and Copyright © 2016-2023 Harald Hanöfner</p>
+  </footer>
+</body>
 
 </html>

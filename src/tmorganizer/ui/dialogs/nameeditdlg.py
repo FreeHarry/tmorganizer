@@ -1,0 +1,618 @@
+# ============================================================================ #
+# Author and Copyright © 2016-2023 Harald Hanöfner
+# MIT License
+# ============================================================================ #
+
+"""
+Shows a dialog to select student and assistants.
+"""
+
+import ablib.etc
+import wx
+from wx.adv import BitmapComboBox
+from wx.lib import scrolledpanel as scrollPanel
+
+from tmorganizer import conf, imglib
+from tmorganizer.core import agents, units
+from tmorganizer.ui import baselist
+from tmorganizer.utils import ubase
+
+COLUMNS = (
+    baselist.Column(
+        _("Name"),
+        150,
+        wx.LIST_FORMAT_LEFT,
+        getter=lambda d: d.s.get_name_str(),
+        sorter=lambda d: d.s.get_name_str(),
+    ),
+    baselist.Column(
+        _("Last assignment"),
+        90,
+        wx.LIST_FORMAT_CENTRE,
+        getter=lambda d: d.n.get_dt_str(conf.DATE_FORM_STD),
+        sorter=[lambda d: d.last_alloc, lambda d: d.last_common_alloc],
+    ),
+    baselist.Column(
+        _("Common assignments"),
+        90,
+        wx.LIST_FORMAT_CENTRE,
+        getter=lambda d: d.get_common_alloc_str(),
+        sorter=[lambda d: d.last_common_alloc, lambda d: d.last_alloc],
+    ),
+    baselist.Column(
+        _("Number of common assignments"),
+        30,
+        wx.LIST_FORMAT_CENTRE,
+        getter=lambda d: str(len(d.common_alloc)),
+        sorter=lambda d: len(d.common_alloc),
+    ),
+    baselist.Column(
+        _("Group"),
+        30,
+        wx.LIST_FORMAT_LEFT,
+        getter=lambda d: d.s.get_groups_str(),
+        sorter=lambda d: d.s.get_groups_str(),
+        image=imglib.pos("group"),
+    ),
+    baselist.Column(
+        _("Allocation note"),
+        30,
+        wx.LIST_FORMAT_CENTRE,
+        getter=lambda d: d.s.amsg,
+        sorter=lambda d: d.s.amsg,
+        image=imglib.pos("alloc-hint"),
+    ),
+    baselist.Column(
+        _("Comment"),
+        30,
+        wx.LIST_FORMAT_CENTRE,
+        getter=lambda d: d.s.comment,
+        sorter=lambda d: d.s.comment,
+        image=imglib.pos("comment"),
+    ),
+)
+
+# ============================================================================ #
+
+
+class NamesList(baselist.BaseList):
+    def __init__(self, parent):
+        super().__init__(parent, COLUMNS, size=(430, 200))
+
+        self.set_auto_resize_columns(0)
+        self.set_sort_state(0, reverse=False)
+
+    # ========== #
+
+    def OnGetItemImage(self, item_id):
+        """Overwrites original wx-method"""
+        data = self.get_data_from_index(item_id)
+        return data.s.get_gui_img()
+
+    def OnGetItemAttr(self, item_id):
+        """Overwrites original wx-method"""
+        data = self.get_data_from_index(item_id)
+        color = data.s.get_fgcolor()
+        return self.get_item_attr(item_id, fgcolor=color)
+
+
+class NameEditPanel(wx.Panel):
+    def __init__(self, parent, node):
+        super().__init__(parent, -1)
+
+        # Set variables
+        self.parent = parent
+        self.node = node  # Can be modified inside this class!
+        self.diff_assistants = (conf.JOKER, "") in self.node.assistants
+
+        # Filled later
+        self.asstypes = {}
+
+        # Create widgets
+        self.spanel = scrollPanel.ScrolledPanel(self, -1, size=(300, 200))
+
+        stbox1 = wx.StaticBox(self.spanel, -1, _("Student"))
+        stbox1.SetForegroundColour(conf.FG_COLOR_TITLE)
+        sizer = wx.StaticBoxSizer(stbox1, wx.HORIZONTAL)
+
+        stbox2 = wx.StaticBox(self.spanel, -1, _("Assistants (Name/Type)"))
+        stbox2.SetForegroundColour(conf.FG_COLOR_TITLE)
+        sizer2 = wx.StaticBoxSizer(stbox2, wx.VERTICAL)
+
+        sizer3 = wx.BoxSizer(wx.VERTICAL)
+        sizer3.Add(sizer, 0, wx.EXPAND | wx.BOTTOM, 10)
+        sizer3.Add(sizer2, 1, wx.EXPAND | wx.BOTTOM, 0)
+
+        self.sizer = sizer
+        self.sizer2 = sizer2
+
+        # Add lines
+        self.add_student_line()
+        self.assistant_lines = []
+        self.update_assistant_lines(upd_layout=False)
+
+        # Add fields to scrolled panel
+        self.spanel.SetSizer(sizer3)
+        self.spanel.SetAutoLayout(1)
+        self.spanel.SetupScrolling()
+
+        # sizer
+        sizer4 = wx.BoxSizer(wx.VERTICAL)
+        sizer4.Add(self.spanel, 1, wx.EXPAND | wx.ALL, 0)
+
+        self.SetSizer(sizer4)
+
+    # ========== #
+
+    def combo_box(self, evt, num):
+        cmb = evt.GetEventObject()
+        names = self.get_name_list()
+        assistant = names[num]
+        asstyp = self.asstypes[num][cmb.GetSelection()]
+        self.node.assistants[assistant] = asstyp
+        evt.Skip()
+
+    def popup_menu(self, evt, num):
+        popupmenu = wx.Menu()
+
+        item = wx.MenuItem(popupmenu, -1, _("Edit"))
+        popupmenu.Append(item)
+        self.Bind(wx.EVT_MENU, ablib.etc.ffunc(self.edit_name, num), item)
+
+        item = wx.MenuItem(popupmenu, -1, _("Remove"))
+        popupmenu.Append(item)
+        self.Bind(wx.EVT_MENU, ablib.etc.ffunc(self.remove_name, num), item)
+
+        popupmenu.AppendSeparator()
+        submenu = wx.Menu()
+        for n, name in enumerate(self.get_name_list()):
+            if n != num:
+                namestr = ubase.dispname(name)
+                if not namestr:
+                    if n == 0:
+                        namestr = _("Student")
+                    elif num == 0:
+                        namestr = _("{num}. Assistant").format(num=n)
+                    else:
+                        continue
+                item = wx.MenuItem(submenu, -1, namestr)
+                submenu.Append(item)
+                self.Bind(
+                    wx.EVT_MENU, ablib.etc.ffunc(self.swap_names, num, n), item
+                )
+
+        item = wx.MenuItem(popupmenu, -1, _("Swap with"), subMenu=submenu)
+        popupmenu.Append(item)
+
+        btn = evt.GetEventObject()
+        btn.PopupMenu(popupmenu, (0, btn.GetSize().height))
+        popupmenu.Destroy()
+        self.Update()
+        evt.Skip()
+
+    # ========== #
+
+    def build_asstype_list(self, curtyp, cmb, num):
+        # Build atype buffer
+        defaults = conf.ASSISTANT_TYPES
+        projecttypes = conf.p.properties["categories"].asstypes
+        self.asstypes[num] = [0] + [k for k, v in projecttypes.items() if v]
+        if curtyp not in self.asstypes[num]:
+            self.asstypes[num].append(curtyp)
+
+        # Build item list
+        sel = self.asstypes[num].index(curtyp)
+        items = [defaults.get(t, t) or "" for t in self.asstypes[num]]
+
+        # Set combobox items
+        bmp = imglib.bmp(r"asstype")
+        ubase.set_combo_box_items(cmb, items, sel, bmp)
+
+    def add_student_line(self):
+        self.tc1 = wx.TextCtrl(
+            self.spanel,
+            -1,
+            self.node.get_name_str(),
+            style=wx.TE_RICH2 | wx.TE_READONLY,
+        )
+        if self.node.name[0] == conf.JOKER:
+            self.tc1.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
+
+        bmp = imglib.bmp(r"student")
+        self.btn_edit = wx.Button(self.spanel, -1, style=wx.BU_EXACTFIT)
+        self.btn_edit.SetToolTip(_("Select name"))
+        self.btn_edit.SetBitmap(bmp)
+        self.Bind(
+            wx.EVT_BUTTON, ablib.etc.ffunc(self.edit_name, 0), self.btn_edit
+        )
+
+        self.btn_menu = wx.Button(self.spanel, -1, style=wx.BU_EXACTFIT)
+        self.btn_menu.SetToolTip(_("Other operations"))
+        self.btn_menu.SetBitmap(conf.ARROW_DN_IMG.GetBitmap())
+        self.Bind(
+            wx.EVT_BUTTON, ablib.etc.rfunc(self.popup_menu, 0), self.btn_menu
+        )
+
+        self.sizer.Add(self.tc1, 1, wx.EXPAND | wx.RIGHT, 2)
+        self.sizer.Add(self.btn_edit, 0, wx.EXPAND | wx.RIGHT, 0)
+        self.sizer.Add(self.btn_menu, 0, wx.EXPAND | wx.RIGHT, 0)
+
+    def add_assistant_line(self, name=("", "")):
+        namestr = ubase.dispname(name)
+        asstyp = self.node.assistants.get(name, 0)
+        num = len(self.assistant_lines) + 1
+
+        tc1 = wx.TextCtrl(
+            self.spanel, -1, namestr, style=wx.TE_RICH2 | wx.TE_READONLY
+        )
+        if self.diff_assistants:
+            tc1.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
+
+        cmb1 = BitmapComboBox(self.spanel, -1, "", style=wx.CB_READONLY)
+        cmb1.Bind(wx.EVT_COMBOBOX, ablib.etc.rfunc(self.combo_box, num))
+        self.build_asstype_list(asstyp, cmb1, num)
+
+        st1 = wx.StaticText(self.spanel, -1, "")
+        st1.SetFont(st1.GetFont().Bold())
+        self.update_common_assignment_counter(st1, name)
+
+        bmp = imglib.bmp(r"assistant")
+        butedit = wx.Button(self.spanel, -1, style=wx.BU_EXACTFIT)
+        butedit.SetToolTip(_("Select name"))
+        butedit.SetBitmap(bmp)
+        self.Bind(wx.EVT_BUTTON, ablib.etc.ffunc(self.edit_name, num), butedit)
+
+        butmenu = wx.Button(self.spanel, -1, style=wx.BU_EXACTFIT)
+        butmenu.SetToolTip(_("Other operations"))
+        butmenu.SetBitmap(conf.ARROW_DN_IMG.GetBitmap())
+        self.Bind(wx.EVT_BUTTON, ablib.etc.rfunc(self.popup_menu, num), butmenu)
+
+        sizer5 = wx.BoxSizer(wx.HORIZONTAL)
+        sizer5.Add(tc1, 1, wx.EXPAND | wx.RIGHT, 2)
+        sizer5.Add(cmb1, 1, wx.EXPAND | wx.RIGHT, 7)
+        sizer5.Add(st1, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 2)
+        sizer5.Add(butedit, 0, wx.EXPAND | wx.RIGHT, 0)
+        sizer5.Add(butmenu, 0, wx.EXPAND | wx.RIGHT, 0)
+
+        line = [tc1, cmb1, st1, butedit, butmenu]
+        self.assistant_lines.append(line)
+
+        self.sizer2.Add(sizer5, 0, wx.EXPAND | wx.BOTTOM, 2)
+
+    def update_assistant_lines(self, upd_layout=True):
+        self.Freeze()
+        self.sizer2.Clear(True)
+        self.assistant_lines.clear()
+
+        # Add empty assistant at the end and rebuild lines
+        self.node.assistants.pop(("", ""), None)
+        self.node.assistants[("", "")] = 0
+        for name in self.node.assistants:
+            self.add_assistant_line(name)
+        if upd_layout:
+            self.Layout()
+        self.Thaw()
+
+    def update_common_assignment_counter(self, st_win, assistant):
+        # Check common assignments; original node is EXCLUDED here.
+        nodes = set(
+            conf.p.meetings.get_nodes2common_allocations(
+                self.node.name, assistant, True
+            )
+        )
+        nodes.discard(self.node)
+        common_alloc_num = len(nodes)
+
+        # Update tooltip
+        tooltip = _("Other common assignments of student and assistant.")
+        if nodes:
+            dt = ubase.uts(max(nodes).get_dt(), conf.DATE_FORM_STD)
+            tooltip += "\n" + _("The last one was on {}.").format(dt)
+        st_win.SetToolTip(tooltip)
+
+        # Update label
+        if common_alloc_num:
+            st_win.SetForegroundColour(conf.FG_COLOR_IMPORTANT)
+        else:
+            st_win.SetForegroundColour(wx.NullColour)
+        st_win.SetLabel(str(common_alloc_num))
+
+    def get_name_list(self):
+        names = [self.node.name]
+        names.extend(self.node.assistants.keys())
+        return names
+
+    # ========== #
+
+    def remove_name(self, num):
+        if num == 0:
+            self.node.name = ("", "")
+            self.tc1.SetValue("")
+        else:
+            names = self.get_name_list()
+            lastname = names[num]
+            if num < len(names) - 1:
+                self.node.assistants.pop(lastname)
+                self.update_assistant_lines()
+
+    def edit_name(self, num):
+        if num == 0:
+            node = None
+            name = self.node.name
+            title = _("Select student")
+        else:
+            node = self.node
+            name = self.get_name_list()[num]
+            namestr = self.node.get_name_str()
+            if namestr:
+                title = _("Select assistant to {name}").format(name=namestr)
+            else:
+                title = _("Select assistant")
+
+        students = list(conf.p.students)
+        if not conf.p.students.has(name):
+            students.append(units.Student(name))
+
+        dlg = NameChoiceDialog(self, students, node)
+        dlg.SetTitle(title)
+        dlg.select_names([name])
+        if dlg.ShowModal() == wx.ID_OK:
+            selnames = dlg.get_selected_names()
+            newname = selnames and selnames[0] or ("", "")
+            student = units.get_student2node(newname)
+            if name == newname:
+                pass
+            elif student.get_absence(self.node.get_dt()):
+                msg = _("Student is not available at this date!")
+                dlg = wx.MessageDialog(
+                    self, msg, _("Information"), wx.OK | wx.ICON_WARNING
+                )
+                dlg.ShowModal()
+            elif num == 0:
+                self.node.name = newname
+                self.tc1.SetValue(ubase.dispname(newname))
+            elif newname not in self.node.assistants:
+                self.node.replace_assistant(name, newname)
+                self.node.assistants[newname] = 1
+                self.update_assistant_lines()
+
+        dlg.Destroy()
+
+    def swap_names(self, num1, num2):
+        names = self.get_name_list()
+        if num1 == num2:
+            return
+        elif num1 == 0:
+            self.node.name = names[num2]
+            self.tc1.SetValue(self.node.get_name_str())
+            self.node.replace_assistant(names[num2], names[num1])
+        elif num2 == 0:
+            self.node.name = names[num1]
+            self.tc1.SetValue(self.node.get_name_str())
+            self.node.replace_assistant(names[num1], names[num2])
+        else:
+            self.node.swap_assistants(names[num1], names[num2])
+
+        self.update_assistant_lines()
+
+
+class NameEditDialog(wx.Dialog):
+    def __init__(self, parent, node):
+        super().__init__(
+            parent,
+            -1,
+            "",
+            (-1, -1),
+            (450, 400),
+            style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
+        )
+        self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
+
+        #
+        self.parent = parent
+        self.node = node.get_deepcopy()  # working copy
+
+        # Set title
+        self.SetTitle(_("Edit participants"))
+
+        #
+        self.namepanel = NameEditPanel(self, self.node)
+
+        # Ok and cancel buttons
+        self.btn_ok = wx.Button(self, wx.ID_OK, _("Ok"))
+        self.btn_close = wx.Button(self, wx.ID_CANCEL, _("Cancel"))
+
+        # Another events
+        self.Bind(wx.EVT_CLOSE, self.close_window)
+        self.Bind(wx.EVT_BUTTON, self.commit, self.btn_ok)
+        self.Bind(wx.EVT_BUTTON, self.close_window, self.btn_close)
+
+        # Sizing
+        sizer = wx.BoxSizer(wx.HORIZONTAL)
+        sizer.Add(self.btn_ok, 0, wx.EXPAND | wx.ALL, 5)
+        sizer.Add(self.btn_close, 0, wx.EXPAND | wx.ALL, 5)
+
+        sizer2 = wx.BoxSizer(wx.VERTICAL)
+        sizer2.Add(self.namepanel, 1, wx.EXPAND | wx.ALL, 2)
+        sizer2.Add(wx.StaticLine(self), 0, wx.EXPAND | wx.ALL, 2)
+        sizer2.Add(sizer, 0, wx.ALIGN_RIGHT | wx.ALL, 2)
+
+        self.SetAutoLayout(True)
+        self.SetSizerAndFit(sizer2)
+        self.Layout()
+
+        # Set last dimension
+        conf.opt["dimensions"].load_dim(self)
+
+    # ========== #
+
+    def get_name(self):
+        return self.node.name
+
+    def get_assistants(self):
+        self.node.assistants.pop(("", ""), None)  # remove empty one
+        return self.node.assistants
+
+    def commit(self, evt):
+        self.close_window(evt, wx.ID_OK)
+
+    def close_window(self, evt, returnid=None):
+        # Save last pos, size
+        conf.opt["dimensions"].save_dim(self)
+
+        # Close
+        if self.parent:
+            self.EndModal(returnid or evt.GetId())
+        else:
+            self.Destroy()
+
+
+class NameChoiceDialog(wx.Dialog):
+    def __init__(self, parent, students, node=None, hide_archived=True):
+        super().__init__(
+            parent,
+            -1,
+            "",
+            (-1, -1),
+            (450, 400),
+            style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
+        )
+        self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
+
+        # Set title
+        self.SetTitle(_("Select names"))
+
+        # Set variables
+        self.parent = parent
+        self.students = [units.Student()]  # allow empty
+        if hide_archived:
+            self.students.extend(s for s in students if not s.is_archived())
+        else:
+            self.students.extend(students)
+        self.node = node
+
+        #
+        stbox1 = wx.StaticBox(self)
+        self.namelist = NamesList(self)
+        self.namelist.Bind(wx.EVT_LIST_ITEM_ACTIVATED, self.commit)
+        self.namelist.Bind(wx.EVT_LIST_CACHE_HINT, self.cache_changed)
+
+        self.st1 = wx.StaticText(
+            self,
+            -1,
+            "",
+            size=(-1, -1),
+            style=wx.ALIGN_LEFT | wx.ST_ELLIPSIZE_END,
+        )
+
+        bmp = imglib.bmp(r"delete")
+        self.btn_del = wx.Button(self, -1, style=wx.BU_EXACTFIT)
+        self.btn_del.SetToolTip(_("Remove selection"))
+        self.btn_del.SetBitmap(bmp)
+        self.Bind(wx.EVT_BUTTON, self.clear_names, self.btn_del)
+
+        # Ok and cancel buttons
+        self.btn_ok = wx.Button(self, wx.ID_OK, _("Ok"))
+        self.btn_close = wx.Button(self, wx.ID_CANCEL, _("Cancel"))
+
+        # Another events
+        self.Bind(wx.EVT_CLOSE, self.close_window)
+        self.Bind(wx.EVT_BUTTON, self.commit, self.btn_ok)
+        self.Bind(wx.EVT_BUTTON, self.close_window, self.btn_close)
+
+        # Sizing
+        sizer = wx.BoxSizer(wx.HORIZONTAL)
+        sizer.Add(self.st1, 1, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 30)
+        sizer.Add(self.btn_del, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 0)
+
+        sizer2 = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
+        sizer2.Add(self.namelist, 1, wx.EXPAND | wx.ALL, 0)
+        sizer2.Add(sizer, 0, wx.EXPAND | wx.TOP, 2)
+
+        sizer3 = wx.BoxSizer(wx.HORIZONTAL)
+        sizer3.Add(self.btn_ok, 0, wx.EXPAND | wx.ALL, 5)
+        sizer3.Add(self.btn_close, 0, wx.EXPAND | wx.ALL, 5)
+
+        sizer4 = wx.BoxSizer(wx.VERTICAL)
+        sizer4.Add(sizer2, 1, wx.EXPAND | wx.ALL, 2)
+        sizer4.Add(wx.StaticLine(self), 0, wx.EXPAND | wx.ALL, 2)
+        sizer4.Add(sizer3, 0, wx.ALIGN_RIGHT | wx.ALL, 2)
+
+        self.SetAutoLayout(True)
+        self.SetSizerAndFit(sizer4)
+        self.Layout()
+
+        # Set last dimension
+        conf.opt["dimensions"].load_dim(self)
+
+        # Update list
+        self.update_list()
+
+    # ========== #
+
+    def cache_changed(self, evt):
+        selcount = self.namelist.GetSelectedItemCount()
+        if not selcount:
+            info = _("No names selected")
+        else:
+            names = "; ".join(
+                a.s.get_name_str() for a in self.namelist.get_selections_data()
+            )
+            info = ngettext(
+                "Name: {names}", "{num} names: {names}", selcount
+            ).format(num=selcount, names=names)
+
+        self.st1.SetLabel(info)
+        evt.Skip()
+
+    def clear_names(self, evt):
+        self.namelist.select_all(False)
+        self.namelist.SetFocus()
+
+    def select_names(self, names):
+        names = [ubase.dispname(a) for a in names]
+        self.namelist.select_names(*names)
+        self.namelist.ensure_selection_visible()
+        self.namelist.SetFocus()
+
+    def update_list(self):
+        meetings = conf.p.meetings
+        selnames = self.namelist.get_selections_names()
+
+        # Build allocation agents
+        allocators = []
+        for student in sorted(self.students):
+            if not student.has_name():
+                continue
+            nodes = meetings.get_nodes2name(student.name)
+            node = nodes and nodes[-1] or None
+
+            allocator = agents.Allocator(student, node)
+            if self.node:
+                allocator.detect_common_alloc(self.node.name, meetings)
+            allocators.append(allocator)
+
+        self.namelist.update_list(allocators)
+        self.namelist.select_names(*selnames)
+        self.namelist.ensure_selection_visible()
+
+    # ========== #
+
+    def get_selected_students(self):
+        return [a.s for a in self.namelist.get_selections_data()]
+
+    def get_selected_names(self):
+        return [a.s.name for a in self.namelist.get_selections_data()]
+
+    def commit(self, evt):
+        self.close_window(evt, wx.ID_OK)
+
+    def close_window(self, evt, returnid=None):
+        # Save last pos, size
+        conf.opt["dimensions"].save_dim(self)
+
+        # Close
+        if self.parent:
+            self.EndModal(returnid or evt.GetId())
+        else:
+            self.Destroy()

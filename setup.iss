@@ -1,14 +1,14 @@
-﻿; Author and Copyright © 2016-2020 Harald Hanöfner
+﻿; Author and Copyright © 2016-2023 Harald Hanöfner
 ; MIT License
 ;
 ; Inno Setup installer script
 
 #define MyAppName "TMOrganizer"
 #define MyAppExeName "tmorganizer.exe"
-#define MyAppVersion "2.4.0"
+#define MyAppInstallerMarker "-setup-x64"
+#define MyAppVersion "2.5.0"
 #define MyAppPublisher "Harald Hanöfner"
 #define MyAppSourceDir "build"
-#define MyAppOutputDir "build"
 #define MyAppLicense "LICENSE.txt"
 
 [Setup]
@@ -16,17 +16,17 @@ AppId={{1F396DA5-B3D1-4031-BB7D-9C412A4A6A39}
 AppName={#MyAppName}
 AppVerName={#MyAppName}
 AppPublisher={#MyAppPublisher}
-DefaultDirName={commonpf64}\{#MyAppName}
+DefaultDirName={autopf64}\{#MyAppName}
 DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=no
-OutputDir={#MyAppOutputDir}
-OutputBaseFilename={#LowerCase(MyAppName)}-{#MyAppVersion}-setup-x64
+OutputDir={#MyAppSourceDir}{#MyAppInstallerMarker}
+OutputBaseFilename={#LowerCase(MyAppName)}-{#MyAppVersion}{#MyAppInstallerMarker}
 LicenseFile={#MyAppLicense}
 SetupIconFile={#MyAppSourceDir}\resources\app.ico
+VersionInfoVersion={#MyAppVersion}
 Compression=lzma
 SolidCompression=yes
-VersionInfoVersion={#MyAppVersion}
-UsePreviousAppDir=no
+DisableDirPage=no
 ArchitecturesAllowed=x64
 ArchitecturesInstallIn64BitMode=x64
 WizardStyle=modern
@@ -39,11 +39,11 @@ Name: "de"; MessagesFile: "compiler:Languages\German.isl"
 en.MyUninstallCaption=Further preparations
 en.MyUninstallDescription=Uninstall the old version
 en.MyUninstallMsg=Click Next to start the uninstaller of the old %1 version. The user settings remain unchanged.
-en.VcRedistInstallMsg=Install "Microsoft Visual C++ 2017 Redistributable Package" ...
+en.VcRedistInstallMsg=Install "Microsoft Visual C++ 2022 Redistributable Package" ...
 de.MyUninstallCaption=Weitere Vorbereitungen
 de.MyUninstallDescription=Deinstallieren der alten Version
 de.MyUninstallMsg=Klicken Sie auf "Weiter" um die Deinstallation der alten %1 Version zu starten. Die Benutzereinstellungen bleiben unverändert.
-de.VcRedistInstallMsg=Installiere "Microsoft Visual C++ 2017 Redistributable Package" ...
+de.VcRedistInstallMsg=Installiere "Microsoft Visual C++ 2022 Redistributable Package" ...
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
@@ -59,15 +59,15 @@ Name: "{app}"; Permissions: users-modify
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
 Name: "{group}\{cm:UninstallProgram,{#MyAppName}}"; Filename: "{uninstallexe}"
-Name: "{commondesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
-Name: "{commonappdata}\Microsoft\Internet Explorer\Quick Launch\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: quicklaunchicon
+Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
+Name: "{autoappdata}\Microsoft\Internet Explorer\Quick Launch\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: quicklaunchicon
 
 [Registry]
-Root: HKCR; Subkey: ".tmo"; ValueType:  string; ValueData: "{#MyAppName}.tmofile"; Flags: uninsdeletekey
-Root: HKCR; Subkey: "{#MyAppName}.tmofile"; ValueType:  string; ValueData: "{#MyAppName}-File"; Flags: uninsdeletekey
-Root: HKCR; Subkey: "{#MyAppName}.tmofile\DefaultIcon"; ValueType:  string; ValueData: "{app}\resources\app-file.ico"
-Root: HKCR; Subkey: "{#MyAppName}.tmofile\shell"; ValueType:  string; ValueData: "Open"
-Root: HKCR; Subkey: "{#MyAppName}.tmofile\shell\open\command"; ValueType:  string; ValueData: """{app}\{#MyAppExeName}"" ""%1"""
+Root: HKA; Subkey: "Software\Classes\.tmo"; ValueType:  string; ValueData: "{#MyAppName}.tmofile"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\{#MyAppName}.tmofile"; ValueType:  string; ValueData: "{#MyAppName}-File"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\{#MyAppName}.tmofile\DefaultIcon"; ValueType:  string; ValueData: "{app}\resources\app-file.ico"
+Root: HKA; Subkey: "Software\Classes\{#MyAppName}.tmofile\shell"; ValueType:  string; ValueData: "Open"
+Root: HKA; Subkey: "Software\Classes\{#MyAppName}.tmofile\shell\open\command"; ValueType:  string; ValueData: """{app}\{#MyAppExeName}"" ""%1"""
 
 [Run]
 Filename: "{tmp}\vc_redist.x64.exe"; Parameters: "/quiet /norestart"; StatusMsg: "{cm:VcRedistInstallMsg}"

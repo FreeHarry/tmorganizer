@@ -1,0 +1,584 @@
+
+
+<!doctype html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Settings &#8212; TMOrganizer 2.5.0b1 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../../_static/bizstyle.css?v=532c1bf3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/bizstyle-custom.css?v=2d0cd3b7" />
+    <link rel="stylesheet" type="text/css" href="../../_static/colors.css?v=a66d6bec" />
+    
+    <script src="../../_static/documentation_options.js?v=874d1772"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/bizstyle.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Printing and Print templates" href="printing.html" />
+    <link rel="prev" title="Configuration" href="index.html" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <!--[if lt IE 9]>
+    <script src="_static/css3-mediaqueries.js"></script>
+    <![endif]-->
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="printing.html" title="Printing and Print templates"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="index.html" title="Configuration"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">TMOrganizer 2.5.0b1 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Configuration</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Settings</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="settings">
+<h1>Settings<a class="headerlink" href="#settings" title="Link to this heading">¶</a></h1>
+<p>In the Settings the user can set specific adjustments for the TMOrganizer. The
+possible options are described in the following.</p>
+<section id="general">
+<h2>General<a class="headerlink" href="#general" title="Link to this heading">¶</a></h2>
+<section id="check-automatically-for-updates">
+<h3>Check automatically for updates<a class="headerlink" href="#check-automatically-for-updates" title="Link to this heading">¶</a></h3>
+<p>At application start the TMOrganizer will check automatically, once a week, for
+updates. As long as the new version isn't installed, the TMOrganizer will
+check/advert additionally at each program start.</p>
+</section>
+<section id="open-last-project-at-application-start">
+<h3>Open last project at application start<a class="headerlink" href="#open-last-project-at-application-start" title="Link to this heading">¶</a></h3>
+<p>The last opened project at application end is reloaded automatically at the next
+application start.</p>
+</section>
+<section id="go-to-current-week-at-opening-a-project">
+<h3>Go to current week at opening a project<a class="headerlink" href="#go-to-current-week-at-opening-a-project" title="Link to this heading">¶</a></h3>
+<p>If a project is opened, the TMOrganizer will jump automatically to the nearest
+meeting within the current week and select it. Otherwise the first meeting of
+the active year is selected.</p>
+</section>
+<section id="enable-advanced-scrolling">
+<h3>Enable advanced scrolling<a class="headerlink" href="#enable-advanced-scrolling" title="Link to this heading">¶</a></h3>
+<p>Enable the scrolling by hovering the mouse over the views that are not currently
+in focus. This is very helpful, as you don't have to click into other views,
+when scrolling. On Windows 10 this is normally already integrated by default and
+so you can switch off this option.</p>
+<div class="line-block">
+<div class="line">---</div>
+</div>
+</section>
+<section id="check-write-permissions-in-cloud-folders">
+<span id="write-perm-check"></span><h3>Check write permissions in cloud folders<a class="headerlink" href="#check-write-permissions-in-cloud-folders" title="Link to this heading">¶</a></h3>
+<p>This function enables the checking of write permissions in cloud folders and
+prevents multiple users from editing the same file at the same time. If you have
+a specific TMO-Project within a synchronized cloud folder and another user had
+opened it already, this file is locked for editing for all other users. They
+will get only read permissions in this case.</p>
+<p>Ensure the following conditions in order to work properly with this function:</p>
+<ol class="arabic simple">
+<li><p>The cloud folder, which will be synchronized from the cloud client and which
+contains the shared TMO-Project, is registered in the text field
+<a class="reference internal" href="#cloudfilter"><span class="std std-ref">Filter</span></a>.</p></li>
+<li><p>The synchronization of the cloud folder by the cloud client (e.g. DropBox,
+GoogleDrive, OneDrive ...) is active.</p></li>
+<li><p>An existing and working internet connection.</p></li>
+</ol>
+<p>Note: The function is not an absolute protection against data loss due to
+simultaneously editing the same file, but it considerable minimizes this risk.
+For that it is important for each editor of the TMO-Project, to ensure the
+conditions above, if collaborating within a cloud folder!</p>
+<section id="filter">
+<span id="cloudfilter"></span><h4>Filter<a class="headerlink" href="#filter" title="Link to this heading">¶</a></h4>
+<p>In this text field you have to registered the used cloud folder. Otherwise the
+checking of this folder (and the TMO-Project in it) is categorically inactive.</p>
+<p>If you want to register a folder you can either enter the whole path or you can
+use <a class="reference internal" href="../annotations.html#wildcards"><span class="std std-ref">Wildcards</span></a> (<code class="docutils literal notranslate"><span class="pre">*</span></code> and <code class="docutils literal notranslate"><span class="pre">?</span></code>) to specify the folder. In the
+case of the latter, the asterisk sign (<code class="docutils literal notranslate"><span class="pre">*</span></code>) stands for zero or more characters
+and the question mark (<code class="docutils literal notranslate"><span class="pre">?</span></code>) for one single character. For instance, if the
+cloud folder correlates to the path <code class="docutils literal notranslate"><span class="pre">C:\Users\MyName\Google</span> <span class="pre">Drive\TMOrganizer</span></code>
+it is sufficient to enter <code class="docutils literal notranslate"><span class="pre">*\Google</span> <span class="pre">Drive\*</span></code> in the text field. Then, if there
+a TMO-Project in this folder and it is opened, the checking of write permissions
+is active for this project.</p>
+<p>It is possible to enter different cloud folders separated with a vertical bar
+(<code class="docutils literal notranslate"><span class="pre">|</span></code>) into the text field.</p>
+</section>
+</section>
+<section id="localization-language">
+<h3>Localization/Language<a class="headerlink" href="#localization-language" title="Link to this heading">¶</a></h3>
+<p>In the TMOrganizer you can set the language for the User interface and the Print
+templates separately.</p>
+<section id="user-interface">
+<h4>User interface<a class="headerlink" href="#user-interface" title="Link to this heading">¶</a></h4>
+<p>Choose the language for the User interface. A selection menu shows all currently
+available languages. For initializing a new language, the TMOrganizer has to
+restart automatically.</p>
+</section>
+<section id="print-templates">
+<h4>Print templates<a class="headerlink" href="#print-templates" title="Link to this heading">¶</a></h4>
+<p>Sets the language for the <a class="reference internal" href="printing.html"><span class="doc">Print templates</span></a>. A
+selection menu shows all currently available languages.</p>
+</section>
+</section>
+</section>
+<section id="display">
+<h2>Display<a class="headerlink" href="#display" title="Link to this heading">¶</a></h2>
+<section id="hide-the-title-of-meeting-nodes">
+<h3>Hide the title of meeting nodes<a class="headerlink" href="#hide-the-title-of-meeting-nodes" title="Link to this heading">¶</a></h3>
+<p>Hides the title of all meeting nodes. Only the current date and the type of the
+meeting is shown.</p>
+</section>
+<section id="time-indication-in-the-title-of-all-assignment-nodes">
+<h3>Time indication in the title of all assignment nodes<a class="headerlink" href="#time-indication-in-the-title-of-all-assignment-nodes" title="Link to this heading">¶</a></h3>
+<p>Indicates the exact time of all assignments within the title of all nodes. If
+inactive, you will see the time only in the top node (the meeting node itself).</p>
+</section>
+<section id="details-at-student-or-assignment-drag-and-drop">
+<h3>Details at student or assignment drag and drop<a class="headerlink" href="#details-at-student-or-assignment-drag-and-drop" title="Link to this heading">¶</a></h3>
+<p>Shows additional details in the info-box at the cursor during the drag-and-drop
+process (e.g. the student group, the kind of the allocation and the student
+allocation note).</p>
+</section>
+<section id="family-name-first-before-the-first-name">
+<h3>Family name first (before the first name)<a class="headerlink" href="#family-name-first-before-the-first-name" title="Link to this heading">¶</a></h3>
+<p>If activated, the family name will be displayed first and the first name
+following it. Otherwise the format is vice versa.</p>
+<p>This option will have an effect everywhere in the application where names are
+displayed, including when printing.</p>
+<div class="line-block">
+<div class="line">---</div>
+</div>
+</section>
+<section id="fold-blocked-meetings">
+<h3>Fold blocked meetings<a class="headerlink" href="#fold-blocked-meetings" title="Link to this heading">¶</a></h3>
+<p>Blocked meetings will be folded automatically in the Meeting tree.</p>
+</section>
+<section id="fold-expired-meetings-after-days">
+<h3>Fold expired meetings, after [...] days<a class="headerlink" href="#fold-expired-meetings-after-days" title="Link to this heading">¶</a></h3>
+<p>Expired meetings will be folded automatically in the Meeting tree after the
+chosen days.</p>
+<div class="line-block">
+<div class="line">---</div>
+</div>
+</section>
+<section id="scope-extension-days-before-and-after-the-activated-year">
+<h3>Scope extension: [...] days, before and after the activated year<a class="headerlink" href="#scope-extension-days-before-and-after-the-activated-year" title="Link to this heading">¶</a></h3>
+<p>Here you can define the number of days, that should be shown additionally before
+and after the selected year. This allows a better overview, especially if you
+working between two adjacent years; you must not constantly switch from the
+current year to the previous/next year. Also some other functions like printing
+between two years is much more easier.</p>
+</section>
+</section>
+<section id="printing">
+<h2>Printing<a class="headerlink" href="#printing" title="Link to this heading">¶</a></h2>
+<section id="user-templates">
+<span id="template-root"></span><h3>User templates<a class="headerlink" href="#user-templates" title="Link to this heading">¶</a></h3>
+<p>That is the search folder for <a class="reference internal" href="printing.html#default-templ"><span class="std std-ref">User templates</span></a>. Relative paths
+refer to the <a class="reference internal" href="../elements/menubar.html#user-dir"><span class="std std-ref">User directory</span></a>.</p>
+<p>When you create new User templates they have to be located in this folder or a
+subfolder of it. The subfolder technique might be convenient for grouping your
+templates. Then they can be selected in the Printing dialog.</p>
+<p>The <a class="reference internal" href="printing.html#default-templ"><span class="std std-ref">Default templates</span></a> always located in the folder
+<code class="docutils literal notranslate"><span class="pre">.\templates</span></code> of the application directory. They shouldn't be modified!</p>
+</section>
+<section id="converter">
+<h3>Converter<a class="headerlink" href="#converter" title="Link to this heading">¶</a></h3>
+<p>Defines the path for calling the PDF-converter. The default is
+<code class="docutils literal notranslate"><span class="pre">.\xml2pdf.cmd</span></code>. It starts a script that executes the FOP (see
+<a class="reference internal" href="printing.html#using-xslfo"><span class="std std-ref">here</span></a>). You find it in the configfolder of the
+application directory of the TMOrganizer. Relative paths refer either to the
+<a class="reference internal" href="../elements/menubar.html#user-dir"><span class="std std-ref">User directory</span></a> or to the application directory - in
+this order.</p>
+<p>The TMOrganizer is calling the converter with exactly four parameters:</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>Parameter 1</p></td>
+<td><p>Path of the xml-file (contains the printing data).</p></td>
+</tr>
+<tr class="row-even"><td><p>Parameter 2</p></td>
+<td><p>Path of the xsl-file (the chosen print template).</p></td>
+</tr>
+<tr class="row-odd"><td><p>Parameter 3</p></td>
+<td><p>Path of the pdf-output (the generating pdf-file).</p></td>
+</tr>
+<tr class="row-even"><td><p>Parameter 4</p></td>
+<td><p>The currently chosen template language (as language code, e.g. <code class="docutils literal notranslate"><span class="pre">en</span></code> for
+English or <code class="docutils literal notranslate"><span class="pre">de</span></code> for German).</p></td>
+</tr>
+</tbody>
+</table>
+<p>These parameters can be used in the converter.</p>
+</section>
+<section id="ignore-foreground-and-background-colors">
+<h3>Ignore foreground and background colors<a class="headerlink" href="#ignore-foreground-and-background-colors" title="Link to this heading">¶</a></h3>
+<p>If active, the color definitions (foreground color, background color and border
+color) within the <a class="reference internal" href="printing.html"><span class="doc">Print templates</span></a> are ignored.
+This option is also temporary available in the <a class="reference internal" href="../elements/menubar.html#print-dlg"><span class="std std-ref">Print dialog</span></a> and
+only takes effect for the current printout.</p>
+</section>
+<section id="open-save-as-dialog-before-printing">
+<h3>Open 'Save as' dialog before printing<a class="headerlink" href="#open-save-as-dialog-before-printing" title="Link to this heading">¶</a></h3>
+<p>If active, you will see a file-save-dialog before the pdf output starts and you
+can set a specific location for the pdf-file. Otherwise the output is going
+directly to the output path (configurable in Print dialog) or if this path
+wasn't defined, to the temp-directory of the operating system. In any case the
+pdf-file will be opened afterwards.</p>
+<p>This option is also temporary available in the <a class="reference internal" href="../elements/menubar.html#print-dlg"><span class="std std-ref">Print dialog</span></a> and
+only takes effect for the current printout.</p>
+</section>
+<section id="show-status-while-printing">
+<h3>Show status while printing<a class="headerlink" href="#show-status-while-printing" title="Link to this heading">¶</a></h3>
+<p>Shows a status display informing you about the printing process. It also helps
+when testing new Print templates, because you can retrace errors much easier.</p>
+<p>If this option is off, the printing process runs in silent mode.</p>
+</section>
+<section id="close-status-automatically-if-the-window-loose-the-focus">
+<h3>Close status automatically if the window loose the focus<a class="headerlink" href="#close-status-automatically-if-the-window-loose-the-focus" title="Link to this heading">¶</a></h3>
+<p>Closes the status display automatically if the window loose its focus.</p>
+</section>
+</section>
+<section id="warnings">
+<span id="id1"></span><h2>Warnings<a class="headerlink" href="#warnings" title="Link to this heading">¶</a></h2>
+<p>Warnings give the user a feedback over potential conflicts
+<a class="reference internal" href="../elements/mainview.html#do-allocate"><span class="std std-ref">at allocating students</span></a> per drag-and-drop within
+the <a class="reference internal" href="../elements/mainview.html"><span class="doc">Main view</span></a>. For instance, if you are unintentional
+allocating a student in quick succession. The warnings will be shown in the
+<a class="reference internal" href="../elements/mainview.html#warn-list"><span class="std std-ref">Warning list</span></a>. You can control which warnings are
+active with the following conditions.</p>
+<section id="name-exist-as-student-within-the-warning-period">
+<h3>Name exist as student within the warning period<a class="headerlink" href="#name-exist-as-student-within-the-warning-period" title="Link to this heading">¶</a></h3>
+<p>Shows a warning, if there is already an existing allocation of the complete name
+within the warning period. This warning helps to avoid allocations of the same
+student in quick succession.</p>
+</section>
+<section id="name-exist-as-assistant-within-the-warning-period">
+<h3>Name exist as assistant within the warning period<a class="headerlink" href="#name-exist-as-assistant-within-the-warning-period" title="Link to this heading">¶</a></h3>
+<p>Shows a warning, if there is already an existing allocation of the complete name
+as assistant within the warning period. This warning helps to avoid allocations
+of the same student in quick succession.</p>
+</section>
+<section id="family-name-exist-as-student-at-same-day">
+<h3>Family name exist as student at same day<a class="headerlink" href="#family-name-exist-as-student-at-same-day" title="Link to this heading">¶</a></h3>
+<p>Shows a warning, if there is already an existing allocation of the family name
+on the same day.</p>
+</section>
+<section id="family-name-exist-as-assistant-at-same-day">
+<h3>Family name exist as assistant at same day<a class="headerlink" href="#family-name-exist-as-assistant-at-same-day" title="Link to this heading">¶</a></h3>
+<p>Shows a warning, if there is already an existing allocation of the family name
+as assistant on the same day.</p>
+</section>
+<section id="allocation-note-for-student">
+<h3>Allocation note for student<a class="headerlink" href="#allocation-note-for-student" title="Link to this heading">¶</a></h3>
+<p>Shows a warning, if the name has an existing allocation note and it will be
+allocated as student. This helps to verify the allocation once again with
+respect to the allocation note.</p>
+</section>
+<section id="allocation-note-for-assistant">
+<h3>Allocation note for assistant<a class="headerlink" href="#allocation-note-for-assistant" title="Link to this heading">¶</a></h3>
+<p>Shows a warning, if the name has an existing allocation note and it will be
+allocated as assistant. This helps to verify the allocation once again with
+respect to the allocation note.</p>
+<div class="line-block">
+<div class="line">---</div>
+</div>
+</section>
+<section id="when-swapping-assignments">
+<h3>When swapping assignments<a class="headerlink" href="#when-swapping-assignments" title="Link to this heading">¶</a></h3>
+<p>Warnings will be shown also at swapping assignments.</p>
+</section>
+<section id="for-already-allocated-names">
+<h3>For already allocated names<a class="headerlink" href="#for-already-allocated-names" title="Link to this heading">¶</a></h3>
+<p>At the time of allocating assignments, it will show warnings also for names that
+have already been allocated. This applies only for new allocations and not when
+you moving or swapping assignments.</p>
+</section>
+<section id="in-the-assignment-edit-dialog">
+<h3>In the Assignment-Edit-Dialog<a class="headerlink" href="#in-the-assignment-edit-dialog" title="Link to this heading">¶</a></h3>
+<p>Warnings will be shown also at allocating or modifying with the
+Assignment-Edit-Dialog.</p>
+<div class="line-block">
+<div class="line">---</div>
+</div>
+</section>
+<section id="ignore-allocation-notes-at-new-allocating">
+<h3>Ignore allocation notes at new-allocating<a class="headerlink" href="#ignore-allocation-notes-at-new-allocating" title="Link to this heading">¶</a></h3>
+<p>An allocation note normally will be permanently visible at the new-allocation
+within the Allocation dialog. Use this option to avoid any further display of
+the allocation note within the Warning list.</p>
+<div class="line-block">
+<div class="line">---</div>
+</div>
+</section>
+<section id="warning-period-days-before-and-after-allocation">
+<h3>Warning period: [...] days, before and after allocation<a class="headerlink" href="#warning-period-days-before-and-after-allocation" title="Link to this heading">¶</a></h3>
+<p>Here you can set the range of warning period. It will be defined as a number of
+days before and after the allocation point. It is recommended to use a realistic
+value. Otherwise you will get too many or too view warnings.</p>
+</section>
+</section>
+<section id="email">
+<span id="id2"></span><h2>Email<a class="headerlink" href="#email" title="Link to this heading">¶</a></h2>
+<p>Below this tab you can set the options for the <a class="reference internal" href="mailing.html"><span class="doc">E-Mail notification</span></a>.</p>
+<section id="my-e-mail-account">
+<h3>My e-mail account<a class="headerlink" href="#my-e-mail-account" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 15.0%" />
+<col style="width: 85.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>Your name</p></td>
+<td><p>The owner of the e-mail account; appears as sender name in the e-mail.</p></td>
+</tr>
+<tr class="row-even"><td><p>E-Mail address</p></td>
+<td><p>The email address.</p></td>
+</tr>
+<tr class="row-odd"><td><p>SMTP-Server</p></td>
+<td><p>The Outgoing SMTP-server of the e-mail account.</p></td>
+</tr>
+<tr class="row-even"><td><p>Port</p></td>
+<td><p>The Server-Port.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Password</p></td>
+<td><p>The Password. It is stored encrypted in the local user directory (if you
+didn't defined a password here, then it have to be entered before each
+notification process of the current instance).</p>
+<p><strong>Note:</strong> If you are not sure about the security of your local user
+directory or you don't understand what it meant, do NOT enter anything
+here.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="check-period-for-pending-notifications">
+<span id="check-period"></span><h3>Check period for pending notifications<a class="headerlink" href="#check-period-for-pending-notifications" title="Link to this heading">¶</a></h3>
+<p>Defines the check period for pending notifications, given as a number of days.
+The start point of search is always the current date. Pending notifications can
+be retrieved and sent through the notification button in the
+<a class="reference internal" href="../elements/toolbar.html"><span class="doc">Toolbar</span></a>.</p>
+</section>
+<section id="signalize-pending-notifications-in-the-toolbar">
+<h3>Signalize pending notifications in the toolbar<a class="headerlink" href="#signalize-pending-notifications-in-the-toolbar" title="Link to this heading">¶</a></h3>
+<p>If active, then you will see the notification button in the
+<a class="reference internal" href="../elements/toolbar.html"><span class="doc">Toolbar</span></a> is blinking as soon as there are new pending
+notifications within the check period.</p>
+</section>
+<section id="attach-an-icalendar-ics-information">
+<h3>Attach an iCalendar (.ics) information<a class="headerlink" href="#attach-an-icalendar-ics-information" title="Link to this heading">¶</a></h3>
+<p>It attaches an iCalendar-file (<code class="docutils literal notranslate"><span class="pre">.ics</span></code>) to the outgoing e-mail notifications.
+This file contains a calendar entry for the specified assignment. Later, the
+recipient can add or import this in its desired calendar.</p>
+</section>
+<section id="edit-message">
+<h3>Edit message<a class="headerlink" href="#edit-message" title="Link to this heading">¶</a></h3>
+<p>Opens a dialog for the definition and formatting of the email subject and
+message. You must define the text as html-code - according to its rules. If you
+prefer to create/edit the html-code in your desired text editor, then you can
+operate with copy/paste out and into the intern dialog editor.</p>
+<p>The button <code class="docutils literal notranslate"><span class="pre">Set</span> <span class="pre">defaults</span></code> resets to the default message.</p>
+<section id="variables">
+<h4>Variables<a class="headerlink" href="#variables" title="Link to this heading">¶</a></h4>
+<p>Within the e-mail-message the use of variables is supported. You can use the
+same variables as in the <a class="reference internal" href="printing.html#print-vars"><span class="std std-ref">XSL-FO Print templates</span></a>. Thus,
+the TMOrganizer knows what is a variable and what not, you have to designate the
+variables with a preceding dollar sign (<code class="docutils literal notranslate"><span class="pre">$</span></code>). Examples: <code class="docutils literal notranslate"><span class="pre">$n_mdate_str</span></code>,
+<code class="docutils literal notranslate"><span class="pre">$n_name</span></code>, <code class="docutils literal notranslate"><span class="pre">$p_congregation</span></code>, <code class="docutils literal notranslate"><span class="pre">$n_study_id</span></code>.</p>
+<p>One variable is additionally available here: <code class="docutils literal notranslate"><span class="pre">$globalcomment</span></code>. It contains the
+global comment applicable for the <a class="reference internal" href="mailing.html#notify-dlg"><span class="std std-ref">Notification dialog</span></a>.</p>
+<p>The variables will have to be only inside the html <code class="docutils literal notranslate"><span class="pre">&lt;body&gt;</span></code> element and
+outside of html markup tags (all what is within <code class="docutils literal notranslate"><span class="pre">&lt;&gt;</span></code>). Otherwise they are
+ignored as variables!</p>
+<p>Tip: Please inspect the default message - it makes the use clearer.</p>
+</section>
+<section id="preview">
+<h4>Preview<a class="headerlink" href="#preview" title="Link to this heading">¶</a></h4>
+<p>This button opens the current html-code in the default browser of the operating
+system. So you can check your code with this preview.</p>
+</section>
+</section>
+<section id="show-report">
+<h3>Show report<a class="headerlink" href="#show-report" title="Link to this heading">¶</a></h3>
+<p>Opens the e-mail report. It might be helpful for logging or debugging.</p>
+</section>
+</section>
+<section id="backup">
+<h2>Backup<a class="headerlink" href="#backup" title="Link to this heading">¶</a></h2>
+<section id="backup-directories">
+<h3>Backup directories<a class="headerlink" href="#backup-directories" title="Link to this heading">¶</a></h3>
+<p>Set one or more backup paths in the text box. Each single line represents a new
+backup path. You can use also relative paths; they refer to the
+<a class="reference internal" href="../elements/menubar.html#user-dir"><span class="std std-ref">User directory</span></a>. If you set no backup path, no backup
+will be created.</p>
+<p>The backup is created each time before opening a project and the whole source
+path is emulated inside a single backup subdirectory into the backup root. It
+will be created only if the data is changed (file size or file date).</p>
+</section>
+<section id="maximum-backups-per-file">
+<h3>Maximum backups per file<a class="headerlink" href="#maximum-backups-per-file" title="Link to this heading">¶</a></h3>
+<p>Here you can regulate how many backups should be stored. Older backups are
+removed automatically.</p>
+</section>
+<section id="create-backup-also-at-closing">
+<h3>Create backup also at closing<a class="headerlink" href="#create-backup-also-at-closing" title="Link to this heading">¶</a></h3>
+<p>Normally a backup is created only before opening a project. But if you want to
+do the same after closing a project, you have to activate this option, too.
+Since changes are saved when closing, a backup when opening it logically omitted
+in almost all cases.</p>
+</section>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="../../index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Settings</a><ul>
+<li><a class="reference internal" href="#general">General</a><ul>
+<li><a class="reference internal" href="#check-automatically-for-updates">Check automatically for updates</a></li>
+<li><a class="reference internal" href="#open-last-project-at-application-start">Open last project at application start</a></li>
+<li><a class="reference internal" href="#go-to-current-week-at-opening-a-project">Go to current week at opening a project</a></li>
+<li><a class="reference internal" href="#enable-advanced-scrolling">Enable advanced scrolling</a></li>
+<li><a class="reference internal" href="#check-write-permissions-in-cloud-folders">Check write permissions in cloud folders</a><ul>
+<li><a class="reference internal" href="#filter">Filter</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#localization-language">Localization/Language</a><ul>
+<li><a class="reference internal" href="#user-interface">User interface</a></li>
+<li><a class="reference internal" href="#print-templates">Print templates</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#display">Display</a><ul>
+<li><a class="reference internal" href="#hide-the-title-of-meeting-nodes">Hide the title of meeting nodes</a></li>
+<li><a class="reference internal" href="#time-indication-in-the-title-of-all-assignment-nodes">Time indication in the title of all assignment nodes</a></li>
+<li><a class="reference internal" href="#details-at-student-or-assignment-drag-and-drop">Details at student or assignment drag and drop</a></li>
+<li><a class="reference internal" href="#family-name-first-before-the-first-name">Family name first (before the first name)</a></li>
+<li><a class="reference internal" href="#fold-blocked-meetings">Fold blocked meetings</a></li>
+<li><a class="reference internal" href="#fold-expired-meetings-after-days">Fold expired meetings, after [...] days</a></li>
+<li><a class="reference internal" href="#scope-extension-days-before-and-after-the-activated-year">Scope extension: [...] days, before and after the activated year</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#printing">Printing</a><ul>
+<li><a class="reference internal" href="#user-templates">User templates</a></li>
+<li><a class="reference internal" href="#converter">Converter</a></li>
+<li><a class="reference internal" href="#ignore-foreground-and-background-colors">Ignore foreground and background colors</a></li>
+<li><a class="reference internal" href="#open-save-as-dialog-before-printing">Open 'Save as' dialog before printing</a></li>
+<li><a class="reference internal" href="#show-status-while-printing">Show status while printing</a></li>
+<li><a class="reference internal" href="#close-status-automatically-if-the-window-loose-the-focus">Close status automatically if the window loose the focus</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#warnings">Warnings</a><ul>
+<li><a class="reference internal" href="#name-exist-as-student-within-the-warning-period">Name exist as student within the warning period</a></li>
+<li><a class="reference internal" href="#name-exist-as-assistant-within-the-warning-period">Name exist as assistant within the warning period</a></li>
+<li><a class="reference internal" href="#family-name-exist-as-student-at-same-day">Family name exist as student at same day</a></li>
+<li><a class="reference internal" href="#family-name-exist-as-assistant-at-same-day">Family name exist as assistant at same day</a></li>
+<li><a class="reference internal" href="#allocation-note-for-student">Allocation note for student</a></li>
+<li><a class="reference internal" href="#allocation-note-for-assistant">Allocation note for assistant</a></li>
+<li><a class="reference internal" href="#when-swapping-assignments">When swapping assignments</a></li>
+<li><a class="reference internal" href="#for-already-allocated-names">For already allocated names</a></li>
+<li><a class="reference internal" href="#in-the-assignment-edit-dialog">In the Assignment-Edit-Dialog</a></li>
+<li><a class="reference internal" href="#ignore-allocation-notes-at-new-allocating">Ignore allocation notes at new-allocating</a></li>
+<li><a class="reference internal" href="#warning-period-days-before-and-after-allocation">Warning period: [...] days, before and after allocation</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#email">Email</a><ul>
+<li><a class="reference internal" href="#my-e-mail-account">My e-mail account</a></li>
+<li><a class="reference internal" href="#check-period-for-pending-notifications">Check period for pending notifications</a></li>
+<li><a class="reference internal" href="#signalize-pending-notifications-in-the-toolbar">Signalize pending notifications in the toolbar</a></li>
+<li><a class="reference internal" href="#attach-an-icalendar-ics-information">Attach an iCalendar (.ics) information</a></li>
+<li><a class="reference internal" href="#edit-message">Edit message</a><ul>
+<li><a class="reference internal" href="#variables">Variables</a></li>
+<li><a class="reference internal" href="#preview">Preview</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#show-report">Show report</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#backup">Backup</a><ul>
+<li><a class="reference internal" href="#backup-directories">Backup directories</a></li>
+<li><a class="reference internal" href="#maximum-backups-per-file">Maximum backups per file</a></li>
+<li><a class="reference internal" href="#create-backup-also-at-closing">Create backup also at closing</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="index.html"
+                          title="previous chapter">Configuration</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="printing.html"
+                          title="next chapter">Printing and Print templates</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../../_sources/pages/configuration/settings.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="printing.html" title="Printing and Print templates"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="index.html" title="Configuration"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">TMOrganizer 2.5.0b1 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >Configuration</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Settings</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2016-2023 Harald Hanöfner.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

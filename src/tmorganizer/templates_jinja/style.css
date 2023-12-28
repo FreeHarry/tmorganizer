@@ -1,0 +1,115 @@
+/*
+Author and Copyright © 2023-2023 Harald Hanöfner
+MIT License
+
+Default style for templates.
+*/
+
+
+* {
+  margin: 0;
+  padding: 0;
+  border-spacing: 0px;
+}
+
+body,
+header,
+footer {
+  font-family: Calibri, "Liberation Sans", Tahoma, Geneva, Helvetica, Arial, "sans serif";
+  font-size: 15px;
+}
+
+footer {
+  color:#575A5D;
+  font-weight: bold;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.header1-font-size,
+.header2-font-size,
+.header3-font-size {
+  font-family: Cambria, "Liberation Serif", Times, "Times New Roman", serif;
+  font-weight: bold;
+}
+
+h1,
+.header1-font-size {
+  font-size: 24px;
+}
+
+h2,
+.header2-font-size {
+  font-size: 15px;
+}
+
+h3,
+.header3-font-size {
+  font-size: 13px;
+}
+
+/* Style to have a header and footer on every page, also when printing */
+.header-space,
+.footer-space {
+  height: 50px;
+}
+
+header,
+footer {
+  position: fixed;
+  background-color: white;
+}
+
+header {
+  top: 0;
+}
+
+footer {
+  bottom: 0;
+}
+
+.td-right {
+  text-align: right;
+}
+
+.header td {
+  vertical-align:baseline;
+}
+
+.header table {
+  width: 100%;
+}
+
+.header {
+  padding-bottom: 2px;
+  border-bottom: 1px solid #575A5D;
+  margin-bottom: 2px;
+}
+
+.header-line {
+  border-top: 3px solid #575A5D;
+}
+
+.footer {
+
+  padding-top: 2px;
+  border-top: 1px solid #575A5D;
+  margin-top: 2px;
+}
+
+.footer-line {
+  border-bottom: 3px solid #575A5D;
+}
+
+
+.footer td {
+  vertical-align:baseline;
+}
+
+.footer table {
+  width: 100%;
+}

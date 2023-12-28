@@ -1,0 +1,608 @@
+# ============================================================================ #
+# Author and Copyright © 2016-2023 Harald Hanöfner
+# MIT License
+# ============================================================================ #
+
+"""
+Shows a dialog for listing all nodes in a project. Allows also
+modifying, removing, printing and other node depending functions.
+"""
+
+import datetime
+import re
+
+import ablib.etc
+import ablib.lrtscheduler
+import ablib.ui.msgdialog
+import wx
+
+from tmorganizer import conf, imglib, mailing, printing
+from tmorganizer.core import units
+from tmorganizer.ui import nodelist, searchctrl
+from tmorganizer.ui.dialogs import checkdlg, nodeeditdlg
+from tmorganizer.ui.manager import studentmanager
+from tmorganizer.utils import ubase
+
+# Temporary buffer for last column and filer settings
+_column_width = []
+_filter_cols = []
+
+# The possible filter mode
+FILTER_MODES = {
+    0: _("Filter all"),
+    1: _("Filter all open"),
+    2: _("Filter last week"),
+    3: _("Filter current week"),
+    4: _("Filter next week"),
+    5: _("Filter last year"),
+    6: _("Filter current year"),
+    7: _("Filter last 3 years"),
+}
+
+
+class NodeManager(wx.Dialog):
+    def __init__(self, parent, title=_("Manage assignments")):
+        super().__init__(
+            parent,
+            -1,
+            title,
+            (-1, -1),
+            (800, 500),
+            style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
+        )
+        self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
+
+        # Variables
+        self.parent = parent
+        self.stdtitle = title
+        self.filter_cols = _filter_cols
+
+        self.is_modify = False
+
+        # Create LRT-Scheduler
+        self.lrt_scheduler = ablib.lrtscheduler.LrtScheduler()
+
+        # Build widgets
+        self.searchc1 = searchctrl.SearchCtrl(self)
+        self.searchc1.SetMenu(wx.Menu())
+        self.searchc1.init_search_menu(self.update_filter_menu)
+        self.searchc1.Bind(wx.EVT_TEXT, self.search)
+
+        bmp = imglib.bmp(r"sel-columns")
+        self.column_but = wx.Button(self, -1, " ", style=wx.BU_EXACTFIT)
+        self.column_but.SetToolTip(_("Choose filter columns"))
+        self.column_but.SetBitmap(bmp)
+        self.Bind(wx.EVT_BUTTON, self.set_filter_columns, self.column_but)
+
+        self.nodelist = nodelist.NodeList(self)
+        self.nodelist.Bind(wx.EVT_RIGHT_DOWN, self.popup_node_list)
+        self.nodelist.Bind(
+            wx.EVT_LIST_ITEM_RIGHT_CLICK, self.popup_node_list_item
+        )
+        self.nodelist.Bind(wx.EVT_LIST_ITEM_ACTIVATED, self.edit_nodes)
+        self.nodelist.Bind(wx.EVT_KEY_DOWN, self.key_node_list)
+        self.nodelist.Bind(wx.EVT_LIST_CACHE_HINT, self.cache_changed)
+
+        # Bind LRT-Scheduler (see baselist.BaseList for details)
+        self.nodelist.lrt_scheduler = self.lrt_scheduler
+
+        self.st2 = wx.StaticText(self, -1, "", style=wx.ST_NO_AUTORESIZE)
+        self.b1 = wx.Button(self, wx.ID_CANCEL, _("Close"))
+        self.Bind(wx.EVT_BUTTON, self.close_window, self.b1)
+
+        sizer = wx.BoxSizer(wx.HORIZONTAL)
+        sizer.Add(self.searchc1, 1, wx.EXPAND | wx.LEFT, 0)
+        sizer.Add(self.column_but, 0, wx.ALIGN_CENTER_VERTICAL | wx.LEFT, 2)
+
+        sizer2 = wx.BoxSizer(wx.HORIZONTAL)
+        sizer2.Add(self.st2, 1, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 0)
+        sizer2.Add(self.b1, 0, wx.EXPAND | wx.ALL, 0)
+
+        sizer3 = wx.BoxSizer(wx.VERTICAL)
+        sizer3.Add(sizer, 0, wx.EXPAND | wx.ALL, 2)
+        sizer3.Add(self.nodelist, 1, wx.EXPAND | wx.RIGHT | wx.LEFT, 2)
+        sizer3.Add(sizer2, 0, wx.EXPAND | wx.ALL, 2)
+
+        self.Bind(wx.EVT_CLOSE, self.close_window)
+
+        self.SetAutoLayout(True)
+        self.SetSizer(sizer3)
+        self.Layout()
+
+        # Set last dimension
+        conf.opt["dimensions"].load_dim(self)
+
+        # Set last label widths
+        for col, width in enumerate(_column_width):
+            self.nodelist.SetColumnWidth(col, width)
+
+        # Additional events
+        self.Bind(wx.EVT_CHAR_HOOK, self.key_stroke)
+
+        # Initialize search column state
+        self.set_filter_columns(None, init=True)
+
+        # Set start view
+        self.set_filter_func_id(None, conf.opt["nlist/searchOpt"]["mode"])
+        self.searchc1.SetFocus()
+
+    # ========== #
+
+    def key_stroke(self, evt):
+        key = evt.GetKeyCode()
+        if key == wx.WXK_F7:
+            self.searchc1.SetFocus()
+            self.searchc1.SetInsertionPointEnd()
+        elif key == wx.WXK_F5:
+            self.update_list()
+        evt.Skip()
+
+    def key_node_list(self, evt):
+        key = evt.GetKeyCode()
+        if key == wx.WXK_DELETE:
+            self.delete_nodes(None)
+        elif key == wx.WXK_F2:
+            self.edit_nodes(None)
+        evt.Skip()
+
+    def set_filter_columns(self, evt, init=False):
+        choices = [c.label for c in self.nodelist.columns]
+        if not init:
+            dlg = checkdlg.CheckDialog(self, _("Columns"), choices)
+            dlg.set_selection(self.filter_cols)
+            if dlg.ShowModal() != wx.ID_OK:
+                return
+
+            sel = dlg.get_selection()
+            dlg.Destroy()
+            if sel == self.filter_cols:
+                return
+            self.filter_cols.clear()
+            if len(sel) < len(choices):
+                self.filter_cols.extend(sel)
+
+        # Reset button label
+        label = ""
+        if self.filter_cols:
+            label = "'{}'".format(choices[self.filter_cols[0]])
+            if len(self.filter_cols) > 1:
+                label += " + {} ...".format(len(self.filter_cols) - 1)
+        self.column_but.SetLabel(label)
+        self.Layout()
+
+        # Update list
+        if not init:
+            self.update_list()
+
+    # ========== #
+
+    def popup_node_list(self, evt):
+        pos = evt.GetPosition()
+        sel = self.nodelist.select_item_from_point(pos, on_item_label=True)
+        if sel:
+            evt.Skip()
+        else:
+            popupmenu = wx.Menu()
+            submenu = wx.Menu()
+            self.print_submenu(submenu)
+            item = wx.MenuItem(popupmenu, -1, _("Print"), subMenu=submenu)
+            popupmenu.Append(item)
+
+            self.nodelist.PopupMenu(popupmenu, pos)
+            popupmenu.Destroy()
+            self.Update()
+
+    def popup_node_list_item(self, evt):
+        sel = self.nodelist.get_selections()
+        selcount = len(sel)
+
+        popupmenu = wx.Menu()
+
+        item = wx.MenuItem(popupmenu, -1, _("Edit") + "\tF2")
+        popupmenu.Append(item)
+        self.Bind(wx.EVT_MENU, self.edit_nodes, item)
+
+        popupmenu.AppendSeparator()
+        item = wx.MenuItem(popupmenu, -1, _("Clear/Delete") + "\tDel")
+        popupmenu.Append(item)
+        self.Bind(wx.EVT_MENU, self.delete_nodes, item)
+
+        popupmenu.AppendSeparator()
+        item = wx.MenuItem(popupmenu, -1, _("Name in Student manager"))
+        popupmenu.Append(item)
+        self.Bind(wx.EVT_MENU, self.show_names_in_student_manager, item)
+
+        item = wx.MenuItem(popupmenu, -1, _("Assistant in Student manager"))
+        popupmenu.Append(item)
+        self.Bind(wx.EVT_MENU, self.show_ass_in_student_manager, item)
+
+        popupmenu.AppendSeparator()
+        item = wx.MenuItem(popupmenu, -1, _("Send e-mail notification"))
+        popupmenu.Append(item)
+        self.Bind(wx.EVT_MENU, self.send_email_notification, item)
+
+        item = wx.MenuItem(popupmenu, -1, _("Copy assignments to clipboard"))
+        popupmenu.Append(item)
+        self.Bind(wx.EVT_MENU, self.copy_assignment_to_clp, item)
+
+        popupmenu.AppendSeparator()
+        submenu = wx.Menu()
+        self.print_submenu(submenu)
+        item = wx.MenuItem(popupmenu, -1, _("Print"), subMenu=submenu)
+        popupmenu.Append(item)
+
+        self.nodelist.PopupMenu(popupmenu)
+        popupmenu.Destroy()
+        self.Update()
+        evt.Skip()
+
+    def print_submenu(self, popupmenu):
+        item = wx.MenuItem(popupmenu, -1, _("Print...") + "\tCtrl+P")
+        popupmenu.Append(item)
+        self.Bind(wx.EVT_MENU, self.choose_print_template, item)
+
+        item = wx.MenuItem(popupmenu, -1, _("Print range..."))
+        popupmenu.Append(item)
+        self.Bind(wx.EVT_MENU, self.print_range, item)
+
+        popupmenu.AppendSeparator()
+        item = wx.MenuItem(popupmenu, -1, _("Save as XML file..."))
+        popupmenu.Append(item)
+        self.Bind(wx.EVT_MENU, self.save_as_xml_file, item)
+
+    # ========== #
+
+    def update_filter_menu(self, popupmenu):
+        call = ablib.etc.rfunc
+        curmode = conf.opt["nlist/searchOpt"]["mode"]
+
+        for mode in range(len(FILTER_MODES)):
+            item = wx.MenuItem(
+                popupmenu, -1, FILTER_MODES[mode], kind=wx.ITEM_CHECK
+            )
+            popupmenu.Append(item)
+            self.Bind(wx.EVT_MENU, call(self.set_filter_func_id, mode), item)
+            item.Check(curmode == mode)
+
+        popupmenu.AppendSeparator()
+        item = wx.MenuItem(
+            popupmenu, -1, _("Show empty assignments"), kind=wx.ITEM_CHECK
+        )
+        popupmenu.Append(item)
+        self.Bind(wx.EVT_MENU, self.toggle_show_empty_nodes, item)
+        item.Check(conf.opt["nlist/searchOpt"]["showempty"])
+
+        popupmenu.AppendSeparator()
+        item = wx.MenuItem(popupmenu, -1, _("Match case"), kind=wx.ITEM_CHECK)
+        popupmenu.Append(item)
+        self.Bind(wx.EVT_MENU, self.toggle_match_case, item)
+        item.Check(conf.opt["nlist/searchOpt"]["matchcase"])
+
+        item = wx.MenuItem(
+            popupmenu, -1, _("Use regular expressions"), kind=wx.ITEM_CHECK
+        )
+        popupmenu.Append(item)
+        self.Bind(wx.EVT_MENU, self.toggle_match_re, item)
+        item.Check(conf.opt["nlist/searchOpt"]["re"])
+
+        item = wx.MenuItem(popupmenu, -1, _("Inverse"), kind=wx.ITEM_CHECK)
+        popupmenu.Append(item)
+        self.Bind(wx.EVT_MENU, self.toggle_inverse_mode, item)
+        item.Check(conf.opt["nlist/searchOpt"]["inverse"])
+
+    # ========== #
+
+    def toggle_show_empty_nodes(self, evt):
+        conf.opt["nlist/searchOpt"]["showempty"] = evt.IsChecked()
+        self.update_title()
+        self.update_list()
+
+    def toggle_match_case(self, evt):
+        conf.opt["nlist/searchOpt"]["matchcase"] = evt.IsChecked()
+        self.update_list()
+
+    def toggle_match_re(self, evt):
+        conf.opt["nlist/searchOpt"]["re"] = evt.IsChecked()
+        self.update_list()
+
+    def toggle_inverse_mode(self, evt):
+        conf.opt["nlist/searchOpt"]["inverse"] = evt.IsChecked()
+        self.update_list()
+
+    def get_search_func(self, filterstr):
+        flags = 0
+        if not conf.opt["nlist/searchOpt"]["matchcase"]:
+            flags = re.I
+
+        # Build regular expression search filter function
+        if conf.opt["nlist/searchOpt"]["re"]:
+            try:
+                regex = re.compile(filterstr, flags)
+            except Exception as err:
+                return
+            return regex.search
+
+        # Build fnmatch-like search filter function; filters can
+        # separated with "|"
+        if not filterstr:
+            return
+        else:
+            regex = re.compile(ubase.get_enhanced_findstr(filterstr), flags)
+            return regex.match
+
+    # ========== #
+
+    def cache_changed(self, evt):
+        c = self.nodelist.GetItemCount()
+        selcount = self.nodelist.GetSelectedItemCount()
+        info = ngettext(
+            "{selnum} of {maxnum} object selected",
+            "{selnum} of {maxnum} objects selected",
+            c,
+        ).format(selnum=selcount, maxnum=c)
+        if selcount == 1:
+            node = self.nodelist.get_selection_data()
+            dtstr = node.get_exact_dt_str(conf.DT_FORM_NODE)
+            room = str(node.get_room())
+            info += " »» {} | {}".format(dtstr, room)
+        self.st2.SetLabel(info)
+        evt.Skip()
+
+    # ========== #
+
+    def update_list(self, upd_func=None, *args):
+        if not upd_func:
+            upd_func = self.search_to_filter
+        self.lrt_scheduler.add_wx(upd_func, *args)
+
+    # ========== #
+
+    def search(self, evt):
+        self.update_list()
+        evt.Skip()
+
+    def update_title(self):
+        subtitle = FILTER_MODES[conf.opt["nlist/searchOpt"]["mode"]]
+        if conf.opt["nlist/searchOpt"]["showempty"]:
+            subtitle += "; {}".format(_("include empty"))
+        else:
+            subtitle += "; {}".format(_("exclude empty"))
+        self.SetTitle("{} [{}]".format(self.stdtitle, subtitle))
+
+    def set_filter_func_id(self, evt, func_id):
+        conf.opt["nlist/searchOpt"]["mode"] = func_id  # save
+        self.update_title()
+        self.update_list()
+
+    def get_filter_func(self, func_id):
+        today = datetime.date.today()
+        if func_id == 0:
+            return None
+        elif func_id == 1:
+            return lambda node: node.get_dt().date() >= today
+        elif func_id == 2:
+            weekdate = today - datetime.timedelta(today.weekday() + 7)
+            return lambda node: node.get_dt(True).date() == weekdate
+        elif func_id == 3:
+            weekdate = today - datetime.timedelta(today.weekday())
+            return lambda node: node.get_dt(True).date() == weekdate
+        elif func_id == 4:
+            weekdate = today - datetime.timedelta(today.weekday() - 7)
+            return lambda node: node.get_dt(True).date() == weekdate
+        elif func_id == 5:
+            return lambda node: node.get_dt().year == today.year - 1
+        elif func_id == 6:
+            return lambda node: node.get_dt().year == today.year
+        elif func_id == 7:
+            last3years = (
+                today.year - 2,
+                today.year - 1,
+                today.year,
+                today.year + 1,
+            )
+            return lambda node: node.get_dt().year in last3years
+
+    def search_to_filter(self):
+        # Get filter string and filter function
+        filterstr = self.searchc1.GetValue()
+        filter_func = self.get_filter_func(conf.opt["nlist/searchOpt"]["mode"])
+        showempty = conf.opt["nlist/searchOpt"]["showempty"]
+
+        nodes = []
+        if not filterstr:
+            # Search without filter string
+            for node in conf.p.meetings.sorted(True):
+                self.lrt_scheduler.interrupt(wx_yield=True)
+                if showempty or not node.is_empty():
+                    if not filter_func or filter_func(node):
+                        nodes.append(node)
+
+        else:
+            # Search with filter string
+            inverse = conf.opt["nlist/searchOpt"]["inverse"]
+            search_func = self.get_search_func(filterstr)
+            if search_func:
+                # Set search columns
+                columns = self.filter_cols
+                if not columns:
+                    columns = range(self.nodelist.GetColumnCount())
+
+                # Filter
+                for node in conf.p.meetings.sorted(True):
+                    self.lrt_scheduler.interrupt(wx_yield=True)
+                    if showempty or not node.is_empty():
+                        if not filter_func or filter_func(node):
+                            anymatch = False
+                            for col in columns:
+                                value = self.nodelist.get_item_text_from_data(
+                                    node, col
+                                )
+                                if search_func(value):
+                                    if not inverse:
+                                        nodes.append(node)
+                                        break
+                                    anymatch = True
+                            if inverse and not anymatch:
+                                nodes.append(node)
+
+        self.nodelist.update_list(nodes)
+
+    # ========== #
+
+    def edit_nodes(self, evt):
+        nodes = self.nodelist.get_selections_data()
+        if not nodes:
+            return
+
+        dlg = nodeeditdlg.NodeEditDialog(self, nodes)
+        if dlg.ShowModal() == wx.ID_OK:
+            # !nodes are updated inside dialog!
+            conf.p.meetings.update_core_buffers()
+            self.nodelist.Refresh()
+            self.is_modify = True
+        dlg.Destroy()
+
+    def delete_nodes(self, evt):
+        sel = self.nodelist.get_selections_data_tuple()
+        if not sel:
+            return
+
+        # Show info message
+        msg = ngettext(
+            "Clear the object?", "Clear {num} objects?", len(sel)
+        ).format(num=len(sel))
+        msg += "\n" + _("It resets all student dependent attributes.")
+        cbox = _("Delete completely")
+        msgdlg = ablib.ui.msgdialog.MsgDlg(
+            self,
+            msg,
+            _("Clear/Delete?"),
+            checks=[(cbox, 0)],
+            style=wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION,
+        )
+        msgdlg.SetMinSize((350, -1))
+        msgdlg.Fit()
+        msgdlg.CenterOnParent()
+        if msgdlg.ShowModal() == wx.ID_YES:
+            delete_all = msgdlg.get_check_box_state(0)
+
+            # Delete objects completely
+            if delete_all:
+                # Second user query for savety
+                msg = ngettext(
+                    "Delete the object completely?",
+                    "Delete {num} objects completely?",
+                    len(sel),
+                ).format(num=len(sel))
+                msgdlg = wx.MessageDialog(
+                    self,
+                    msg,
+                    _("Delete completely?"),
+                    wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION,
+                )
+                if msgdlg.ShowModal() != wx.ID_YES:
+                    return
+
+                # Do deleting
+                self.nodelist.Freeze()
+                while sel:
+                    item_id, node = sel.pop(-1)
+                    self.nodelist.delete_virtual_item(item_id)
+                    if isinstance(node, units.MNode):
+                        conf.p.meetings.delete(node)
+                    else:
+                        node.parent.delete_child(node)
+                self.nodelist.Thaw()
+                self.nodelist.Refresh()
+
+                # Update
+                conf.p.meetings.update_core_buffers()
+                self.update_list()
+
+            # Clear only
+            else:
+                # Do clear
+                for item_id, node in sel:
+                    node.clear()
+                    self.nodelist.RefreshItem(item_id)
+                # Update
+                conf.p.meetings.update_core_buffers()
+
+            self.is_modify = True
+
+    def send_email_notification(self, evt):
+        nodes = self.nodelist.get_selections_data()
+        server = mailing.EmailNotification(self.parent)
+        if server.arrange_and_send(nodes, True):
+            self.is_modify = True
+
+    def copy_assignment_to_clp(self, evt):
+        nodes = self.nodelist.get_selections_data()
+        ubase.set_clipbrd_text("\n".join(n.get_info_str() for n in nodes))
+
+    def show_names_in_student_manager(self, evt, item=None):
+        names = []
+        for node in self.nodelist.get_selections_data():
+            if node.has_name():
+                names.append(node.get_name_str())
+
+        if names:
+            dlg = studentmanager.StudentManager(self, names)
+            dlg.ShowModal()
+
+            if dlg.is_modify:
+                self.is_modify = True
+            dlg.Destroy()
+
+    def show_ass_in_student_manager(self, evt, item=None):
+        names = []
+        for node in self.nodelist.get_selections_data():
+            if node.assistants:
+                names.extend(node.get_assistants_str_list())
+
+        if names:
+            dlg = studentmanager.StudentManager(self, names)
+            dlg.ShowModal()
+
+            if dlg.is_modify:
+                self.is_modify = True
+            dlg.Destroy()
+
+    # ========== #
+
+    def choose_print_template(self, evt):
+        nodes = self.nodelist.get_selections_data()
+        title = _("Print")
+        prtmp = printing.PrintTemplate(self, title, nodes)
+        prtmp.print_it()
+
+    def print_range(self, evt):
+        nodes = self.nodelist.get_selections_data()
+        title = _("Print range")
+        prtmp = printing.PrintTemplate(self, title, nodes)
+        prtmp.print_it(whole_weeks=True)
+
+    def save_as_xml_file(self, evt):
+        nodes = self.nodelist.get_selections_data()
+        title = _("Save as XML file")
+        prtmp = printing.PrintTemplate(self, title, nodes)
+        prtmp.print_it(xml_output=True)
+
+    # ========== #
+
+    def close_window(self, evt):
+        # Terminate lrt scheduler
+        self.lrt_scheduler.terminate()
+
+        # Save dimension
+        conf.opt["dimensions"].save_dim(self)
+
+        # Save last label widths
+        _column_width.clear()
+        for col in range(self.nodelist.GetColumnCount()):
+            _column_width.append(self.nodelist.GetColumnWidth(col))
+
+        if self.parent:
+            self.EndModal(evt.GetId())
+        else:
+            self.Destroy()

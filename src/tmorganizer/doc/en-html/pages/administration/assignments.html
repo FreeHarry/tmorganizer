@@ -1,0 +1,239 @@
+
+
+<!doctype html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Assignment manager &#8212; TMOrganizer 2.5.0b1 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../../_static/bizstyle.css?v=532c1bf3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/bizstyle-custom.css?v=2d0cd3b7" />
+    <link rel="stylesheet" type="text/css" href="../../_static/colors.css?v=a66d6bec" />
+    
+    <script src="../../_static/documentation_options.js?v=874d1772"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/bizstyle.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Student manager" href="students.html" />
+    <link rel="prev" title="Administration" href="index.html" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <!--[if lt IE 9]>
+    <script src="_static/css3-mediaqueries.js"></script>
+    <![endif]-->
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="students.html" title="Student manager"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="index.html" title="Administration"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">TMOrganizer 2.5.0b1 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Administration</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Assignment manager</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="assignment-manager">
+<h1>Assignment manager<a class="headerlink" href="#assignment-manager" title="Link to this heading">¶</a></h1>
+<p>The Assignment manager shows all assignments of the whole project. There you can
+edit, print and delete assignments. The integrated filter engine allows you to
+filter specific assignments efficiently. After closing the manager, all
+modifications will take effect within the Meeting tree of the <a class="reference internal" href="../elements/mainview.html"><span class="doc">Main view</span></a>.</p>
+<section id="assignment-list">
+<h2>Assignment list<a class="headerlink" href="#assignment-list" title="Link to this heading">¶</a></h2>
+<p>The Assignment list shows all assignments of the whole project. The single
+columns separate the information of each assignment. You can click on a column
+header to sort the values within. Over the context menu (right-mouse-click on a
+node selection) are diverse operations available and they are normally
+self-explanatory. But note, that not all operations are enabled for each node
+selection and/or multi selection.</p>
+<section id="symbolism-and-colors">
+<h3>Symbolism and colors<a class="headerlink" href="#symbolism-and-colors" title="Link to this heading">¶</a></h3>
+<p>The following symbols and colors are used throughout all lists representing
+assignments. They give the user a better overview and visualization.</p>
+<section id="symbols">
+<h4>Symbols<a class="headerlink" href="#symbols" title="Link to this heading">¶</a></h4>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><img alt="" src="../../_images/mnode.png" /></p></td>
+<td><p>Meeting node</p></td>
+</tr>
+<tr class="row-even"><td><p><img alt="" src="../../_images/node.png" /></p></td>
+<td><p>Folder node</p></td>
+</tr>
+<tr class="row-odd"><td><p><img alt="" src="../../_images/jnode-std.png" /></p></td>
+<td><p>Assignment node</p></td>
+</tr>
+<tr class="row-even"><td><p><img alt="" src="../../_images/jnode-room1.png" /></p></td>
+<td><p>Assignment node; duplicated for an additional room (maximum 3 are
+permitted).</p></td>
+</tr>
+<tr class="row-odd"><td><p><img alt="" src="../../_images/link-symbol.png" /></p></td>
+<td><p>Shortcut; combined with one of the symbols above, for identifying an
+allocation as assistant.</p></td>
+</tr>
+<tr class="row-even"><td><p><img alt="" src="../../_images/block-symbol.png" /></p></td>
+<td><p>Blocker; combined with one of the symbols above. The current meeting is
+locked with a <a class="reference internal" href="blockers.html"><span class="doc">blocker</span></a>.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="colors">
+<h4>Colors<a class="headerlink" href="#colors" title="Link to this heading">¶</a></h4>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>Brown</p></td>
+<td><p>Assignment folder</p></td>
+</tr>
+<tr class="row-even"><td><p>Grey</p></td>
+<td><p>The meeting, to which the assignment belongs, is locked.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Blue</p></td>
+<td><p>Assignment is in the future.</p></td>
+</tr>
+<tr class="row-even"><td><p>Black</p></td>
+<td><p>Assignment is finished.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="assignment-edit-dialog">
+<h3>Assignment-Edit-Dialog<a class="headerlink" href="#assignment-edit-dialog" title="Link to this heading">¶</a></h3>
+<p>Go to the corresponding description in the <a class="reference internal" href="../elements/mainview.html#assign-edit-dlg"><span class="std std-ref">Main view</span></a>.</p>
+</section>
+<section id="filter-engine">
+<h3>Filter engine<a class="headerlink" href="#filter-engine" title="Link to this heading">¶</a></h3>
+<p>Although the filter engine is very similar to the search engine within the
+<a class="reference internal" href="../elements/toolbar.html"><span class="doc">Toolbar</span></a>, there is one significant difference: The support of
+<a class="reference internal" href="../annotations.html#regex"><span class="std std-ref">Regular expressions</span></a>. These options are configurable by the user.
+The engine reacts instantly, while inputting. Note the following details.</p>
+<section id="default">
+<h4>Default<a class="headerlink" href="#default" title="Link to this heading">¶</a></h4>
+<p>By default, the filter engine supports <a class="reference internal" href="../annotations.html#wildcards"><span class="std std-ref">Wildcards</span></a>. The asterisk
+sign (<code class="docutils literal notranslate"><span class="pre">*</span></code>) matches zero or more characters and the question mark (<code class="docutils literal notranslate"><span class="pre">?</span></code>)
+matches a single character. In the filter menu you can choose whether you want
+to ignore upper/lower case or not. Each cell object of the Assignment list is
+filtered separately.</p>
+<p>Furthermore, with a vertical bar (<code class="docutils literal notranslate"><span class="pre">|</span></code>) you can separate several texts and
+filter for it at once. Then, each text will be treated separately.</p>
+</section>
+<section id="filter-menu">
+<h4>Filter menu<a class="headerlink" href="#filter-menu" title="Link to this heading">¶</a></h4>
+<p>The filter menu provides some additional options. For instance, you can choose
+one of the default filter ranges (e.g. weekly or yearly). The filter range is
+active, as long as you select another one.</p>
+<p>With the option <code class="docutils literal notranslate"><span class="pre">Show</span> <span class="pre">empty</span> <span class="pre">assignments</span></code> you can control whether empty
+assignments are shown or hidden. Apart from using regular expressions (explained
+in the next paragraph) all other options should be self explanatory.</p>
+</section>
+<section id="regular-expressions">
+<h4>Regular expressions<a class="headerlink" href="#regular-expressions" title="Link to this heading">¶</a></h4>
+<p>Please see <a class="reference internal" href="../annotations.html#regex"><span class="std std-ref">Regular expressions</span></a>.</p>
+</section>
+</section>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="../../index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Assignment manager</a><ul>
+<li><a class="reference internal" href="#assignment-list">Assignment list</a><ul>
+<li><a class="reference internal" href="#symbolism-and-colors">Symbolism and colors</a><ul>
+<li><a class="reference internal" href="#symbols">Symbols</a></li>
+<li><a class="reference internal" href="#colors">Colors</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#assignment-edit-dialog">Assignment-Edit-Dialog</a></li>
+<li><a class="reference internal" href="#filter-engine">Filter engine</a><ul>
+<li><a class="reference internal" href="#default">Default</a></li>
+<li><a class="reference internal" href="#filter-menu">Filter menu</a></li>
+<li><a class="reference internal" href="#regular-expressions">Regular expressions</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="index.html"
+                          title="previous chapter">Administration</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="students.html"
+                          title="next chapter">Student manager</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../../_sources/pages/administration/assignments.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="students.html" title="Student manager"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="index.html" title="Administration"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">TMOrganizer 2.5.0b1 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >Administration</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Assignment manager</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2016-2023 Harald Hanöfner.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

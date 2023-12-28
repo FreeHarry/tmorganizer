@@ -4,7 +4,7 @@
 Except where otherwise noted, all of the documentation and software included
 in the TMOrganizer package is copyrighted by Harald Hanöfner.
 
-Author and Copyright © 2016-2020 Harald Hanöfner
+Author and Copyright © 2016-2023 Harald Hanöfner
 
 This software is provided as "as-is" without any express or implied warranty
 and only for non-commercial use. In no event shall the author be held liable
@@ -29,12 +29,17 @@ the terms and conditions of this License Agreement.
 Software or documentation. You may not change (add, delete or modify),
 de-compile, disassemble or reverse engineer the Software.
 
-4. The enclosed Apache FOP (Formatting Objects Processor) package is under
-the Apache License, Version 2.0. The license is included in this package (or
-optional at https://www.apache.org/licenses/) and have to be accepted apart
+4. The enclosed Apache FOP (Formatting Objects Processor) package is under the
+Apache License, Version 2.0. The license is included in this package (or
+accessible via https://www.apache.org/licenses/) and have to be accepted apart
 from the TMOrganizer License.
 
-5. The enclosed Microsoft Visual C++ 2017 Redistributable Package is under
+5. The enclosed Saxon-HE (Saxon Home Edition; XSLT Processor) package is under
+the Mozilla Public License, Version 2.0. The license is included in this package
+(or accessible via https://www.saxonica.com/download/java.xml) and have to be
+accepted apart from the TMOrganizer License.
+
+6. The enclosed Microsoft Visual C++ 2022 Redistributable Package is under
 the appropriate Microsoft license.
 
 

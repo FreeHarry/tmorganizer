@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-04-06 10:45+0200\n"
+"POT-Creation-Date: 2023-10-29 14:59+0100\n"
 "PO-Revision-Date: 2020-04-06 10:59+0200\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language: de\n"
@@ -17,12 +17,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.8.0\n"
-"X-Generator: Poedit 2.3\n"
-
-#: ../../source/pages/administration/blockers.rst:9
-msgid "IE=edge"
-msgstr ""
+"Generated-By: Babel 2.13.1\n"
 
 #: ../../source/pages/administration/blockers.rst:3
 msgid "Blocker manager"
@@ -31,8 +26,8 @@ msgstr "Blockerverwaltung"
 #: ../../source/pages/administration/blockers.rst:5
 msgid "The Blocker manager lists all blocked meetings and allows to edit these."
 msgstr ""
-"Die Blockerverwaltung listet alle Zusammenkunftsblocker auf und ermöglicht "
-"diese zu bearbeiten."
+"Die Blockerverwaltung listet alle Zusammenkunftsblocker auf und "
+"ermöglicht diese zu bearbeiten."
 
 #: ../../source/pages/administration/blockers.rst:8
 msgid "Procedure"
@@ -40,15 +35,15 @@ msgstr "Vorgehensweise"
 
 #: ../../source/pages/administration/blockers.rst:10
 msgid ""
-"With the buttons below the blocker list you can create, edit and remove the "
-"meeting blockers. For that an Edit-dialog is opened and it allows to multi-"
-"editing of several blockers at once. Applied blockers appear in the blocker "
-"list and will be blocked in the `meeting_tree`."
+"With the buttons below the blocker list you can create, edit and remove "
+"the meeting blockers. For that an Edit-dialog is opened and it allows to "
+"multi-editing of several blockers at once. Applied blockers appear in the"
+" blocker list and will be blocked in the `meeting_tree`."
 msgstr ""
-"Über die Buttons unterhalb der Blockerliste lassen sich Blocker erzeugen, "
-"bearbeiten und löschen. Dazu öffnet sich ein Bearbeitungsdialog und man kann "
-"dort mehrere Blocker auf einmal editieren. In die Liste übernommene Blocker "
-"werden dann im `meeting_tree` geblockt."
+"Über die Buttons unterhalb der Blockerliste lassen sich Blocker erzeugen,"
+" bearbeiten und löschen. Dazu öffnet sich ein Bearbeitungsdialog und man "
+"kann dort mehrere Blocker auf einmal editieren. In die Liste übernommene "
+"Blocker werden dann im `meeting_tree` geblockt."
 
 #: ../../source/pages/administration/blockers.rst:15
 msgid ""
@@ -60,12 +55,12 @@ msgstr ""
 
 #: ../../source/pages/administration/blockers.rst:18
 msgid ""
-"It is possible to create blockers for future meeting, they do not already "
-"exist in the Meeting tree. And you can specify a date range there."
+"It is possible to create blockers for future meeting, they do not already"
+" exist in the Meeting tree. And you can specify a date range there."
 msgstr ""
-"Blocker können auch für zukünftige Zusammenkünfte erstellt werden, die sich "
-"aktuell noch nicht im Zusammenkunftsbaum befinden. Dabei ist es möglich ein "
-"Datumsbereich anzugeben."
+"Blocker können auch für zukünftige Zusammenkünfte erstellt werden, die "
+"sich aktuell noch nicht im Zusammenkunftsbaum befinden. Dabei ist es "
+"möglich ein Datumsbereich anzugeben."
 
 #: ../../source/pages/administration/blockers.rst:22
 msgid "Symbolism and colors"
@@ -73,11 +68,12 @@ msgstr "Symbolik und Farben"
 
 #: ../../source/pages/administration/blockers.rst:24
 msgid ""
-"The following symbols and colors are used to provide a better overview and "
-"visualization in the blocker list."
+"The following symbols and colors are used to provide a better overview "
+"and visualization in the blocker list."
 msgstr ""
-"Die folgende Symbolik und die verwendeten Farben kommen in der Blockerliste "
-"zur Geltung. Sie geben dem Benutzer eine besserer Übersicht und Transparenz."
+"Die folgende Symbolik und die verwendeten Farben kommen in der "
+"Blockerliste zur Geltung. Sie geben dem Benutzer eine besserer Übersicht "
+"und Transparenz."
 
 #: ../../source/pages/administration/blockers.rst:28
 msgid "Symbols"
@@ -113,3 +109,94 @@ msgstr "Blocker noch gegenwärtig."
 
 #~ msgid "Schwarz"
 #~ msgstr "Schwarz"
+
+#~ msgid "alloc-hint.png"
+#~ msgstr ""
+
+#~ msgid "assistant.png"
+#~ msgstr ""
+
+#~ msgid "block-symbol.png"
+#~ msgstr ""
+
+#~ msgid "box-empty.png"
+#~ msgstr ""
+
+#~ msgid "box-exclude.png"
+#~ msgstr ""
+
+#~ msgid "box-include.png"
+#~ msgstr ""
+
+#~ msgid "clear.png"
+#~ msgstr ""
+
+#~ msgid "group.png"
+#~ msgstr ""
+
+#~ msgid "jnode-room1.png"
+#~ msgstr "|mnode-block.png|"
+
+#~ msgid "jnode-std.png"
+#~ msgstr "|mnode-block.png|"
+
+#~ msgid "link-symbol.png"
+#~ msgstr ""
+
+#~ msgid "logical-and.png"
+#~ msgstr ""
+
+#~ msgid "logical-or.png"
+#~ msgstr ""
+
+#~ msgid "mnode.png"
+#~ msgstr "|mnode-block.png|"
+
+#~ msgid "node.png"
+#~ msgstr "|mnode-block.png|"
+
+#~ msgid "show-hidden.png"
+#~ msgstr ""
+
+#~ msgid "smiley.png"
+#~ msgstr ""
+
+#~ msgid "student-archived.png"
+#~ msgstr ""
+
+#~ msgid "student-female.png"
+#~ msgstr ""
+
+#~ msgid "student-male.png"
+#~ msgstr ""
+
+#~ msgid "student-passive.png"
+#~ msgstr ""
+
+#~ msgid "student.png"
+#~ msgstr ""
+
+#~ msgid "warn-absence.png"
+#~ msgstr ""
+
+#~ msgid "warn-family.png"
+#~ msgstr ""
+
+#~ msgid "warn-period.png"
+#~ msgstr ""
+
+#~ msgid "write-off.png"
+#~ msgstr ""
+
+#~ msgid "write-on.png"
+#~ msgstr ""
+
+#~ msgid "write-refresh.png"
+#~ msgstr ""
+
+#~ msgid "mnode-block.png"
+#~ msgstr "|mnode-block.png|"
+
+#~ msgid "IE=edge"
+#~ msgstr ""
+

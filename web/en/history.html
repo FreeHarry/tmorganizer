@@ -1,293 +1,886 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta content="text/html; charset=UTF-8" http-equiv="content-type">
-    <title>TMOrganizer History</title>
-    <meta content="Harald Hanöfner" name="author">
-    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="../styling.css" type="text/css" rel="stylesheet">
-    <link rel="shortcut icon" href="../images/app.ico">
-  </head>
-  <body>
-    <header>
-      <a href="../home.html">
-        <p>
-          <img src="../images/app.ico"/>
-          <span>TMOrganizer</span>
-        </p>
-      </a>
-      <ul>
-        <li class="dropdown">
-          <a href="#" class="dropbtn"><img src="../images/language.svg"/></a>
-          <div class="dropdown-content">
-            <a class="active" href="#">English</a>
-            <a href="../de/history.html">German</a>
-          </div>
-        </li>
-        <li><a href="home.html">Home</a> </li>
-        <li><a href="screenshots.html">Screenshots</a> </li>
-        <li><a href="features.html">Features</a> </li>
-        <li class="active"><a href="history.html">History</a> </li>
-        <li><a href="download.html">Download</a> </li>
-        <li><a href="about.html">About...</a> </li>
-      </ul>
-    </header>
-    <section>
-      <p>The following list shows the revision history of the TMOrganizer. It
+
+<head>
+  <meta content="text/html; charset=UTF-8" http-equiv="content-type">
+  <title>TMOrganizer History</title>
+  <meta content="Harald Hanöfner" name="author">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../styling.css" type="text/css" rel="stylesheet">
+  <link rel="shortcut icon" href="../images/app.ico">
+</head>
+
+<body>
+  <header>
+    <a href="../home.html">
+      <p>
+        <img src="../images/app.ico" />
+        <span>TMOrganizer</span>
+      </p>
+    </a>
+    <ul>
+      <li class="dropdown">
+        <a href="#" class="dropbtn"><img src="../images/language.svg" /></a>
+        <div class="dropdown-content">
+          <a class="active" href="#">English</a>
+          <a href="../de/history.html">German</a>
+        </div>
+      </li>
+      <li><a href="home.html">Home</a> </li>
+      <li><a href="screenshots.html">Screenshots</a> </li>
+      <li><a href="features.html">Features</a> </li>
+      <li class="active"><a href="history.html">History</a> </li>
+      <li><a href="download.html">Download</a> </li>
+      <li><a href="about.html">About...</a> </li>
+    </ul>
+  </header>
+  <section>
+    <p>The following list shows the revision history of the TMOrganizer. It
       represents only the recent releases and its focal points. For a complete
       and detailed report see the Changelog in the TMOrganizer.</p>
-      <hr>
-      <h2>[2.4] - 2020-09-16<br>
-      </h2>
-	    <ul>
-        <li>Report the version info of the TMOrganizer in the Project info
-        window.</li>
-        <li>Implement 'Yes to All' and 'No to All' confirmation buttons for
-        already notified students in Email-Notifications.</li>
-        <li>The Print dialog will now remember all last selection combinations
-        in an internal selection history.</li>
-        <li>Improved identification of the numbering for conversation
-        assignments on 'LMM Assignment sheets'.</li>
-        <li>Fixed ...</li>
-          <ul>
-            <li>LM-Meeting import fails because of breaking tree model matching
-            when parsing epub files. Miss-matching weeks now are rejected
-            silently without an error.</li>
-            <li>Saving a project isn't possible if cloud checking is enabled and
-            if the path filter does not match the project path.</li>
-            <li>Wrong position of the indicator 'Conductor/Reader' (e.g. in
-            Ministry weeks) when printing via the Default Print templates.</li>
-          </ul>
-        <li>Update project database to version 1.9.0.</li>
-        <li>Other minor bugfixes and improvements.</li>
-      </ul>
-      <h2>[2.3] - 2020-04-06<br>
-      </h2>
-	    <ul>
-        <li>The website is now available via 'https'. Also the links within the
+    <hr>
+
+    <h2>[2.5] - 2023-10-30</h2>
+
+    <h3>Added</h3>
+    <ul>
+      <li>Meeting filter/selector in Main view.</li>
+      <li>New checkbox 'Family name first (before the first name)' on the tab
+        'Display'
+        of application settings.</li>
+      <li>Failed Email-Notifications are listed by name at the end of the
+        notification
+        report.</li>
+      <li>New context menu entry 'Copy assignments to clipboard' of the Meeting
+        tree and
+        the Assignment manager.</li>
+    </ul>
+
+    <h3>Changed</h3>
+    <ul>
+      <li>The default email password in the application settings is now stored
+        in the
+        user config directory instead of the temp-directory. If you use it, be
+        aware
+        to have a secure user profile on the machine where TMOrganizer is
+        running.</li>
+      <li>The counter of common assignments is now visible on all panels and
+        dialogs
+        when editing participants for assignments. The tooltip of the counter
+        shows
+        also the date of the last common assignment.</li>
+      <li>Show all common assignments within the list of the Name-Edit-Dialog,
+        instead
+        of showing only the last one.</li>
+      <li>Use Saxon-HE processor instead of outdated Xalan processor for
+        internal XSLT
+        transformations.</li>
+      <li>Search bar in Main view is stretchable.</li>
+      <li>Improved building process of distribution packages.</li>
+      <li>Switch from 'wx.lib.agw.aui' to 'wx.aui' internally.</li>
+      <li>Support having meetings at the same date and time, if type is
+        different.</li>
+      <li>The Installer contains now the Microsoft Visual C++ 2022
+        Redistributable
+        Package.</li>
+      <li>Partial code refactoring.</li>
+      <li>Upgrade to Python 3.11.6 and wxPython 4.2.1.</li>
+      <li>Update project database to version 1.10.0.</li>
+    </ul>
+
+    <h3>Removed</h3>
+    <ul>
+      <li>Html-Help manual in chm-format. The help manual is now provided as
+        pure Html
+        and is shown within the webbrowser.</li>
+    </ul>
+
+    <h3>Fixed</h3>
+    <ul>
+      <li>Invalid results when filtering the Student list of the Main view via
+        the
+        Advanced filter dialog.</li>
+      <li>Uncorrected soft hyphens in epub files interrupt the text flow.</li>
+      <li>Search menu on search control of the Main view is not shown correctly
+        on
+        Linux.</li>
+      <li>Wrong selection on the selection dialog if all items are selected.
+      </li>
+      <li>Adding new meetings can accidentally overwrite existing meetings.</li>
+      <li>Time control field shows sometimes incorrect results, depending on
+        input
+        behavior.</li>
+      <li>Minor other bugfixes and stability improvements.</li>
+    </ul>
+
+    <h2>[2.4] - 2020-09-16</h2>
+
+    <h3>Added</h3>
+    <ul>
+      <li>Report the version info of the TMOrganizer in the Project info window.
+      </li>
+      <li>Implement 'Yes to All' and 'No to All' confirmation buttons for
+        already
+        notified students in Email-Notifications.</li>
+    </ul>
+
+    <h3>Changed</h3>
+    <ul>
+      <li>The Print dialog will now remember all last selection combinations in
+        an
+        internal selection history.</li>
+      <li>Improved identification of the numbering for conversation assignments
+        on 'LMM
+        Assignment sheets'.</li>
+      <li>Extensive code refactoring.</li>
+      <li>More consistent internal method and variable naming.</li>
+      <li>Improve internal module and package documentation.</li>
+      <li>Update project database to version 1.9.0.</li>
+    </ul>
+
+    <h3>Fixed</h3>
+    <ul>
+      <li>LM-Meeting import fails because of breaking tree model matching when
+        parsing
+        epub files. Miss-matching weeks now are rejected silently without an
+        error.</li>
+      <li>Saving a project isn't possible if cloud checking is enabled and if
+        the path
+        filter does not match the project path.</li>
+      <li>Wrong position of the indicator 'Conductor/Reader' (e.g. in Ministry
+        weeks)
+        when printing via the Default Print templates.</li>
+      <li>Other minor bugfixes and improvements.</li>
+    </ul>
+
+    <h2>[2.3] - 2020-04-06</h2>
+
+    <h3>Changed</h3>
+    <ul>
+      <li>The website is now available via 'https'. Also the links within the
         TMOrganizer are changed to 'https'.</li>
-        <li>Implement improved logging and debug mode internally.</li>
-        <li>Help manual updated and optimized.</li>
-        <li>Fixed ...</li>
-          <ul>
-            <li>Failing language detection when importing epub files if the
-            internal identifier language in the epub file is wrong.</li>
-            <li>LM-Meeting import fails because of a inadequate
-            determination/recognition of single weeks in epub files.</li>
-          </ul>
-        <li>Other minor bugfixes and improvements.</li>
-      </ul>
-      <h2>[2.2.post2] - 2019-08-03<br>
-      </h2>
-	    <ul>
-        <li>Bugfix: Unexceptional cancellation when sending email
-        notifications.</li>
-	    </ul>
-      <h2>[2.2] - 2019-07-31<br>
-      </h2>
-	    <ul>
-        <li>New checkbox 'When swapping assignments' on the tab 'Warnings' of
-        application settings.</li>
-        <li>Printing 'LMM Assignment sheets': All assignment titles inside the
-        section 'Apply yourself to the field ministry' will be printed together
-        with the positioning-id of the assignment.</li>
-        <li>Show a dialog instead a menu when swapping assignments and allow the
-        user to select which assignment attributes she/he wants to
-        exchange.</li>
-        <li>Some checkboxes on the tab 'Warnings' of application settings were
+      <li>Implement improved logging and debug mode internally.</li>
+      <li>Help manual updated and optimized.</li>
+    </ul>
+
+    <h3>Fixed</h3>
+    <ul>
+      <li>Failing language detection when importing epub files if the internal
+        language
+        identifier in the epub file is wrong.</li>
+      <li>LM-Meeting import fails because of a inadequate
+        determination/recognition of
+        single weeks in epub files.</li>
+    </ul>
+
+    <h2>[2.2.post2] - 2019-08-03</h2>
+
+    <h3>Fixed</h3>
+    <ul>
+      <li>Unexceptional cancellation when sending email notifications due a bug
+        in the
+        programming language Python 3.7 itself.</li>
+    </ul>
+
+    <h2>[2.2] - 2019-07-31</h2>
+
+    <h3>Added</h3>
+    <ul>
+      <li>New checkbox 'When swapping assignments' on the tab 'Warnings' of
+        application
+        settings.</li>
+      <li>Printing 'LMM Assignment sheets': All assignment titles inside the
+        section
+        'Apply yourself to the field ministry' will be printed together with the
+        positioning-id of the assignment.</li>
+    </ul>
+
+    <h3>Changed</h3>
+    <ul>
+      <li>Show a dialog instead a menu when swapping assignments and allow the
+        user to
+        select which assignment attributes she/he wants to exchange.</li>
+      <li>Some checkboxes on the tab 'Warnings' of application settings were
         renamed.</li>
-        <li>Removed ...</li>
-          <ul>
-            <li>Checkbox 'Show always a selection menu after drag and drop
-            swapping' and 'Ask while swapping assignments' on the tab 'Display'
-            of application settings.</li>
-          </ul>        
-        <li>Fixed ...</li>
-          <ul>
-            <li>Wrong dialog page opened when auto-showing notes in the project
-            properties at application start.</li>
-            <li>Auto-including the study at assignment swapping without the
-            possibility for excluding it.</li>
-            <li>Confusing save status in the toolbar if no write permissions
-            available.</li>
-          </ul>
-        <li>Other minor bugfixes and improvements.</li>
-	    </ul>
-      <h2>[2.1.1] - 2019-02-09<br>
-      </h2>
-	    <ul>
-        <li>Allow importing meeting books if they have less meetings than weeks
-        of the specific month. It can be necessary when the week of the Memorial
-        is omitted.</li>
-	    </ul>
-      <h2>[2.1] - 2018-12-22<br>
-      </h2>
-	    <ul>
-        <li>When inserting new absences in the Absence list already selected
-        names are taken as preset into the Edit-Dialog.</li>
-        <li>Implement a new automatic for allocating the assignment type during
-        the import of L&M meetings from epub files. It is based on the specific
-        language of the epub file, the assignment position inside the node
-        structure and the assignment content.<br>
+    </ul>
+
+    <h3>Removed</h3>
+    <ul>
+      <li>Checkbox 'Show always a selection menu after drag and drop swapping'
+        and 'Ask
+        while swapping assignments' on the tab 'Display' of application
+        settings.</li>
+    </ul>
+
+    <h3>Fixed</h3>
+    <ul>
+      <li>Wrong dialog page opened when auto-showing notes in the project
+        properties at
+        application start.</li>
+      <li>Auto-including the study at assignment swapping without the
+        possibility for
+        excluding it.</li>
+      <li>Confusing save status in the toolbar if no write permissions
+        available.</li>
+      <li>Other minor bugfixes and improvements.</li>
+    </ul>
+
+    <h2>[2.1.1] - 2019-02-09</h2>
+
+    <h3>Changed</h3>
+    <ul>
+      <li>Allow importing meeting books if they have less meetings than weeks of
+        the
+        specific month. It can be necessary when the week of the Memorial is
+        omitted.</li>
+    </ul>
+
+    <h2>[2.1] - 2018-12-22</h2>
+
+    <h3>Added</h3>
+    <ul>
+      <li>When inserting new absences in the Absence list already selected names
+        are
+        taken as preset into the Edit-Dialog.</li>
+      <li>Implement a new automatic for allocating the assignment type during
+        the import
+        of L&amp;M meetings from epub files. It is based on the specific
+        language of the
+        epub file, the assignment position inside the node structure and the
+        assignment content.
         When opening an project first time with this version the existing types
-        of all assignments will be re-determined and updated according this
-        automatic.</li>
-        <li>Three new standard assignment types: 'Prolog', 'Epilog',
-        'Song'.</li>
-        <li>Absent students are now permanently blocked for allocating.</li>
-        <li>New Print template 'LMM Assignment sheet A6 (S-89 fill out)'. It can
-        be used to fill out the original form sheet S-89. To ensure that this
-        works properly, it is important to have set the right assignment
-        types.</li>
-        <li>Output of study from Print template 'LMM Assignment sheet A6'
-        removed. It follows now the convention from the original sheet.</li>
-        <li>Removed ...</li>
-        <ul>
-          <li>Checkbox 'Student absences' on the tab 'Warnings' of application
-          settings. Student absences are now permanently blocked for
-          allocating.</li>
-        </ul>
-        <li>The installer does check if the system architecture is 64-bit.
-        Otherwise it will cancel the installing process.</li>
-        <li>The installer removes created registry entries properly during
+        of all
+        assignments will be re-determined and updated according this automatic.
+      </li>
+      <li>New Print template 'LMM Assignment sheet A6 (S-89 fill out)'. It can
+        be used
+        to fill out the original form sheet S-89. To ensure that this works
+        properly,
+        it is important to have set the right assignment types.</li>
+      <li>Three new standard assignment types: 'Prolog', 'Epilog', 'Song'.</li>
+    </ul>
+
+    <h3>Changed</h3>
+    <ul>
+      <li>Absent students are now permanently blocked for allocating.</li>
+      <li>Output of study from Print template 'LMM Assignment sheet A6' removed.
+        It
+        follows now the convention from the original sheet.</li>
+      <li>The installer does check if the system architecture is 64-bit.
+        Otherwise it
+        will cancel the installing process.</li>
+      <li>The installer removes created registry entries properly during
         uninstall.</li>
-        <li>Update project database to version 1.8.0.</li>
-        <li>Some gui enhancements.</li>
-        <li>Other minor bugfixes and improvements.</li>
-	    </ul>
-	    <h2>[2.0] - 2018-12-12<br>
-      </h2>
-	    <ul>
-        <li>This release will support the changes of the
-        Live-And-Ministry-Meetings for the year 2019. Please note, that already
-        imported meetings from year 2019 have to be imported again!</li>
-        <li>New tab 'Studies' on the Project-Properties-Dialog.</li>
-        <li>New category for distinguish different types of assistants.
-        Currently the types 'Standard' and 'Reader' are implemented by
-        default.</li>
-        <li>New manager for meeting blockers. It is possible to add blockers for
-        meetings they do not already exist in the Meeting tree.</li>
-        <li>Additional info panel in the Student manager.</li>
-        <li>Improved Multi-Allocate mode. It is now possible to switch between
+      <li>Some gui enhancements.</li>
+      <li>Update project database to version 1.8.0.</li>
+    </ul>
+
+    <h3>Removed</h3>
+    <ul>
+      <li>Checkbox 'Student absences' on the tab 'Warnings' of application
+        settings.
+        Student absences are now permanently blocked for allocating.</li>
+    </ul>
+
+    <h3>Fixed</h3>
+    <ul>
+      <li>Other minor bugfixes and improvements.</li>
+    </ul>
+
+    <h2>[2.0] - 2018-12-12</h2>
+    <p>This release will support also the changes of the
+      Live-And-Ministry-Meetings for
+      the year 2019. Please note, that already imported meetings from year 2019
+      have
+      to be imported again.</p>
+
+    <h3>Added</h3>
+    <ul>
+      <li>Support L&amp;M meeting changes for 2019 and extracting the study from
+        Live-And-Ministry-Meetings.</li>
+      <li>New tab 'Studies' on the Properties dialog.</li>
+      <li>New category for distinguish different types of assistants. Currently
+        the
+        types 'Standard' and 'Reader' are implemented by default.</li>
+      <li>New manager for meeting blockers. It is possible to add blockers for
+        meetings
+        they do not already exist.</li>
+      <li>Improved Multi-Allocate mode. It is now possible to switch between
         'Ignore/Respect/Show warnings'.</li>
-        <li>The last selection priority in the Print dialog ('Single nodes' or
-        'Meetings') is saved per chosen print template.</li>
-        <li>Additional print template for the assignment card that prints also
+      <li>When selecting a student in the Student manager detailed info is shown
+        on a
+        right side panel.</li>
+      <li>The last selection priority in the Print dialog ('Single nodes' or
+        'Meetings')
+        is saved per chosen print template.</li>
+      <li>Additional print template for the assignment card that prints also
         the scheme info.</li>
-        <li>Redesign of the Assignment-Edit-Dialog for improving the
-        accessibility and handling.</li>
-        <li>Redesign of the tab 'Categories' on the
-        Project-Properties-Dialog.</li>
-        <li>Redesign of the Advanced filter dialog for the Allocation list.</li>
-        <li>Enhanced controlling of the selection of assistants in the
-        Allocation dialog.</li>
-        <li>Improved handling in Absence manager. Students of existing absences
-        can now modified too.</li>
-        <li>Quick-Allocate renamed to Multi-Allocate.</li>
-        <li>Adaptation of Print templates to the LMM-changes.</li>
-        <li>Removed ...</li>
-        <ul>
-          <li>Side panel with Studies from Student manager.</li>
-          <li>Automatic study allocation.</li>
-          <li>Automatic assignment type allocation.</li>
-          <li>Definition of Simple-Text-Messages for email-notifications.</li>
-        </ul>
-        <li>Starting from this version only 64-bit is supported.</li>
-        <li>Update project database to version 1.7.0.</li>
-        <li>Various gui enhancements.</li>
-        <li>Bugfixes and optimizations.</li>
-	    </ul>
-	    <h2>[1.7.4] - 2017-12-03<br>
-	    </h2>
-	    <ul>
-	      <li>The Print dialog is now enhanced with the line 'Filter'. With it you
-	      can determine, whether whole meetings or only single nodes (in
-	      accordance with the selection) to be printed with the chosen Print
-	      template.</li>
-	      <li>Optimizations at the Print templates and one new Print template 'UNI
-	      List A4'</li>
-	      <li>Default Print templates available in Turkish language</li>
-	      <li>Bugfixes and minor improvements</li>
-	    </ul>
-      <h2>[1.7.3] - 2017-11-19<br>
-      </h2>
-      <ul>
-        <li>Bugfixes and minor improvements</li>
-      </ul>
-      <h2>[1.7.2] - 2017-07-30<br>
-      </h2>
-      <ul>
-        <li>Before retrying the checking for write permissions, the project will
-        be reloaded automatically</li>
-        <li>Better distinction between the status symbols while selecting
-        studies (Normal, Locked, Open, Reserved)</li>
-        <li>Bugfixes</li>
-      </ul>
-      <h2>[1.7.1] - 2017-07-23<br>
-      </h2>
-      <ul>
-        <li>In the Student manager it is now possible to reserve a specific
-        study explicit for the next allocation</li>
-        <li>Update project database to version 1.6.0.</li>
-        <li>Bugfixes</li>
-      </ul>
-      <h2>[1.7.0] - 2017-07-17<br>
-      </h2>
-      <ul>
-        <li>New function for checking the write permissions when working inside
-        a cloud folder</li>
+      <li>New node-specific variables 'n_study_src', 'n_study_id' for printing.
+      </li>
+    </ul>
+
+    <h3>Changed</h3>
+    <ul>
+      <li>Adaptions for supporting the L&amp;M meeting changes for 2019.</li>
+      <li>Redesign of the Assignment-Edit-Dialog for improving the accessibility
+        and
+        handling.</li>
+      <li>Redesign of the tab 'Categories' on the Properties dialog.</li>
+      <li>Redesign of the Advanced filter dialog for the Allocation list.</li>
+      <li>Enhanced controlling of the selection of assistants in the Allocation
+        dialog.</li>
+      <li>Improved handling in Absence manager. Students of existing absences
+        can now
+        modified too.</li>
+      <li>Quick-Allocate renamed to Multi-Allocate.</li>
+      <li>Prevent to open closed folders in Meeting Tree while drag-and-drop
+        operations
+        in the meeting were blocked.</li>
+      <li>Adaptation of Print templates to the LMM-changes.</li>
+      <li>The node-specific variable for querying blockers at printing is now
+        split
+        into two variables 'n_mblocker' and 'n_mblocker_comment'.</li>
+      <li>Various gui enhancements.</li>
+      <li>Extensive code refactoring and improving.</li>
+      <li>Starting from this version only 64-bit is supported.</li>
+      <li>Update project database to version 1.7.0.</li>
+    </ul>
+
+    <h3>Removed</h3>
+    <ul>
+      <li>Side panel with Studies from Student manager.</li>
+      <li>Automatic study allocation.</li>
+      <li>Automatic assignment type allocation.</li>
+      <li>Definition of Simple-Text-Messages for email-notifications.</li>
+      <li>Standard assignment types 'Chairman', 'Prayer', 'Reader' and
+        'Assistant'. They
+        are now non-default.</li>
+      <li>Student-specific variables 's_smode', 's_smode_str', 's_lstudies' for
+        printing.</li>
+      <li>Node-specific variables 'n_sdone', 'n_edone' for printing.</li>
+    </ul>
+
+    <h3>Fixed</h3>
+    <ul>
+      <li>Fix bug 'unknown encoding: idna' while update check is running.</li>
+      <li>Other minor bugfixes and improvements.</li>
+    </ul>
+
+    <h2>[1.7.4] - 2017-12-03</h2>
+
+    <h3>Added</h3>
+    <ul>
+      <li>Default Print templates available in Turkish language.</li>
+    </ul>
+
+    <h3>Changed</h3>
+    <ul>
+      <li>The Print dialog is now enhanced with the line 'Filter'. With it you
+        can
+        determine, whether whole meetings or only single nodes (in accordance
+        with
+        the selection) to be printed with the chosen Print template.</li>
+      <li>Optimizations at the Print templates and one new Print template 'UNI
+        List A4'.</li>
+    </ul>
+
+    <h3>Fixed</h3>
+    <ul>
+      <li>Bugfixes and minor improvements.</li>
+    </ul>
+
+    <h2>[1.7.3] - 2017-11-19</h2>
+
+    <h3>Fixed</h3>
+    <ul>
+      <li>Bugfixes and minor improvements.</li>
+    </ul>
+
+    <h2>[1.7.2] - 2017-07-30</h2>
+
+    <h3>Changed</h3>
+    <ul>
+      <li>Before retrying the checking for write permissions, the project will
+        be
+        reloaded automatically.</li>
+      <li>Better distinction between the status symbols while selecting studies
+        (Normal, Locked, Open, Reserved).</li>
+    </ul>
+
+    <h3>Fixed</h3>
+    <ul>
+      <li>Minor bugfixes.</li>
+    </ul>
+
+    <h2>[1.7.1] - 2017-07-23</h2>
+
+    <h3>Changed</h3>
+    <ul>
+      <li>In the Student manager it is now possible to reserve a specific study
+        explicit for the next allocation.</li>
+      <li>Update project database to version 1.6.0.</li>
+    </ul>
+
+    <h3>Fixed</h3>
+    <ul>
+      <li>Minor bugfixes.</li>
+    </ul>
+
+    <h2>[1.7] - 2017-07-17</h2>
+
+    <h3>Added</h3>
+    <ul>
+      <li>New function for checking the write permissions when working inside a
+        cloud
+        folder.
         <ul>
           <li>You can activate the check in the settings. It prevents multiple
-          users from editing the same file at the same time and considerable
-          minimizes the risk of data loss. For further information see the user
-          manual.</li>
+            users from
+            editing the same file at the same time and considerable minimizes
+            the
+            risk of data loss. For further information see the user manual.</li>
           <li>The current write permissions can be inquired over a new button in
-          the Toolbar</li>
+            the
+            Toolbar.</li>
         </ul>
-        <li>It is now possible to set a project-independent user name -
-        available over the Toolbar. This name is used on printings, at
-        email-notifications and during the checking of write permissions.</li>
-        <li>New menu entry 'Info/User directory'. From now on all user-specific
-        files are saved into this directory (and no longer into the application
-        directory), e.g. the Settings and self-made Print templates.</li>
-        <li>Enhanced differentiation of the student mode in the Student Manager:
-        Active, Passive, Archived</li>
-        <li>Passive students can be shown or hidden in the Student list of the
-        Main view</li>
-        <li>With the new operation 'Swap' within the context menu of the Meeting
-        tree it is possible to swap the students of two selected assignments
-        against each other. Swapping via drag-and-drop is still supported.</li>
-        <li>The option 'Allocations as assistant should be taken into account'
-        in the Student list of the Main view was moved into the advanced filter
-        and control options</li>
-        <li>The Print dialog enables to define optionally a specific output path
-        for each Print template (right mouse click on the template) </li>
-        <li>Enhancements in the Settings</li>
+      </li>
+      <li>It is now possible to set a project-independent user name available
+        over
+        the Toolbar. This name is used on printings, at email-notifications and
+        during the checking of write permissions.</li>
+      <li>New menu entry 'Info/User directory'. From now on all user-specific
+        files are
+        saved into this directory (and no longer into the application
+        directory),
+        e.g. the Settings and self-made Print templates.</li>
+      <li>With the new operation 'Swap' within the context menu of the Meeting
+        tree it
+        is possible to swap the students of two selected assignments against
+        each
+        other. Swapping via drag-and-drop is still supported.</li>
+    </ul>
+
+    <h3>Changed</h3>
+    <ul>
+      <li>Enhanced differentiation of the student mode in the Student Manager:
+        Active,
+        Passive, Archived.</li>
+      <li>Passive students can be shown or hidden in the Student list of the
+        Main view.</li>
+      <li>The option 'Allocations as assistant should be taken into account' in
+        the
+        Student list of the Main view was moved into the advanced filter and
+        control options.</li>
+      <li>The Print dialog enables to define optionally a specific output path
+        for
+        each Print template (right mouse click on the template).</li>
+      <li>Enhancements in the Settings.
         <ul>
-          <li>New option: 'General/Check write permissions in cloud
-          folders'</li>
+          <li>New option: 'General/Check write permissions in cloud folders'.
+          </li>
           <li>Changed option: 'Print/User templates'; relative paths now refer
-          to the User directory</li>
+            to the
+            User directory.</li>
           <li>Changed option: 'Print/Converter'; relative paths now refer to the
-          User directory and the Application directory </li>
+            User
+            directory and the Application directory.</li>
         </ul>
-        <li>The backup automatic (if activated) now generates only one single
-        subdirectory instead to emulate the whole path into the backup root</li>
-        <li>An info to the last revision is saved into the TMO-Project</li>
-        <li>Improved fault tolerance and precision within the Epub-Parser</li>
-        <li>Update project database to version 1.5.0.</li>
-        <li>Bugfixes and optimizations</li>
-      </ul>
-      <h2>Other releases ...<br>
-      </h2>
-      <ul>
-        <li>For a complete and detailed report see the Changelog in the
-        TMOrganizer.</li>
-      </ul>
-    </section>
-    <footer>
-      <p>Author and Copyright © 2016-2020 Harald Hanöfner</p>
-    </footer>
-  </body>
+      </li>
+      <li>The backup automatic (if activated) now generates only one single
+        subdirectory instead to emulate the whole path into the backup root.
+      </li>
+      <li>An info to the last revision is saved into the TMO-Project.</li>
+      <li>Improved fault tolerance and precision within the Epub-Parser.</li>
+      <li>Update project database to version 1.5.0.</li>
+    </ul>
+
+    <h3>Fixed</h3>
+    <ul>
+      <li>Minor bugfixes and optimizations.</li>
+    </ul>
+
+    <h2>[1.6] - 2017-05-30</h2>
+
+    <h3>Added</h3>
+    <ul>
+      <li>The correlation between the assignment type and the study category can
+        be set
+        explicit by a new dialog. It makes the allocation behavior transparent
+        and
+        controllable. This dialog is accessible over
+        'Menu/Project properties/Categories/Study allocation settings'. At first
+        time
+        you start this version, it is recommended to check and maybe correct the
+        default of this setting.</li>
+    </ul>
+
+    <h3>Changed</h3>
+    <ul>
+      <li>Information within the Statusbar are more clearly.</li>
+      <li>Enhanced Update info dialog.</li>
+      <li>The path for saving the email password in the local user directory is
+        now
+        encrypted as well.</li>
+      <li>Improved display of the study; also for two class rooms (Default Print
+        template 'LMM Agenda A4').</li>
+      <li>Better structured option file format.</li>
+      <li>Update project database to version 1.4.0.</li>
+      <li>More exact differentiation between title and scheme within the
+        Epub-Parser.</li>
+    </ul>
+
+    <h3>Deprecated</h3>
+    <ul>
+      <li>Because of compatibility and security reasons the database
+        version &lt; 1.3.0 is no longer supported.</li>
+    </ul>
+
+    <h3>Fixed</h3>
+    <ul>
+      <li>Some important bugfixes, optimizations and GUI enhancements.</li>
+    </ul>
+
+    <h2>[1.5.2] - 2017-04-17</h2>
+
+    <h3>Changed</h3>
+    <ul>
+      <li>Default print templates
+        <ul>
+          <li>The name of the chairman is no more set to all unassigned name
+            fields by
+            default, but only for the first prayer ('LMM Program A4' and
+            'LMM Agenda A4').</li>
+          <li>The study, if assigned, now appears always written out in full
+            ('LMM Agenda A4').</li>
+        </ul>
+      </li>
+      <li>Improvement of the English user manual; many thanks to Jacqueline
+        Hanöfner
+        for the inspection and a lot of corrections.</li>
+      <li>Upgrade to Apache FOP 2.2.</li>
+    </ul>
+
+    <h3>Fixed</h3>
+    <ul>
+      <li>Minor bugfixes and optimizations.</li>
+    </ul>
+
+    <h2>[1.5.1] - 2017-03-15</h2>
+
+    <h3>Changed</h3>
+    <ul>
+      <li>Minor optimizations at the Epub-Parser and the translation catalogs
+        (GUI
+        and Print templates).</li>
+    </ul>
+
+    <h3>Fixed</h3>
+    <ul>
+      <li>Minor bugfixes.</li>
+    </ul>
+
+    <h2>[1.5] - 2017-02-19</h2>
+
+    <h3>Added</h3>
+    <ul>
+      <li>Absence manager</li>
+      <li>Quick-Allocate function.</li>
+      <li>New option in settings: 'Warnings/Student absences'.</li>
+      <li>The Installer contains now the Microsoft Visual C++ 2015
+        Redistributable
+        Package.</li>
+    </ul>
+
+    <h3>Changed</h3>
+    <ul>
+      <li>Main view
+        <ul>
+          <li>Selection of search column possible and additional options in the
+            search
+            field.</li>
+          <li>The filter function in the Student list can now filter to the
+            gender.</li>
+        </ul>
+      </li>
+      <li>Assignment manager
+        <ul>
+          <li>Selection of search column possible.</li>
+          <li>Filter can become inverted =&gt; 'Inverse'.</li>
+        </ul>
+      </li>
+      <li>Student manager
+        <ul>
+          <li>Changes in the field 'gender' can be done for lots of students at
+            once.</li>
+          <li>Selection of search column possible.</li>
+          <li>Layout optimized.</li>
+        </ul>
+      </li>
+      <li>The Notification dialog shows now the email addresses.</li>
+      <li>Enhancements in the project information.</li>
+      <li>Default print template 'LMM Agenda A4': Font styling for 'Scheme' more
+        readable.</li>
+      <li>Update project database to version 1.3.0.</li>
+      <li>Upgrade to Python 3 and wxPython 4.</li>
+    </ul>
+
+    <h3>Fixed</h3>
+    <ul>
+      <li>Various bugfixes, optimizations and improvements on the GUI and CORE.
+      </li>
+    </ul>
+
+    <h2>[1.4.4] - 2016-10-20</h2>
+
+    <h3>Fixed</h3>
+    <ul>
+      <li>Minor bugfixes.</li>
+    </ul>
+
+    <h2>[1.4.3] - 2016-09-21</h2>
+
+    <h3>Added</h3>
+    <ul>
+      <li>Update check interruption and if applicable show of progress update.
+      </li>
+    </ul>
+
+    <h3>Changed</h3>
+    <ul>
+      <li>The homepage and the user manual are now available in two languages:
+        English
+        and German.</li>
+      <li>Improvements to the Live-And-Ministry-Meeting parser due to an
+        inconsistency
+        in the English epub-files.</li>
+    </ul>
+
+    <h3>Fixed</h3>
+    <ul>
+      <li>Some minor bugfixes and optimizations.</li>
+    </ul>
+
+    <h2>[1.4] - 2016-09-01</h2>
+
+    <h3>Added</h3>
+    <ul>
+      <li>E-Mail notification: Assistants can be notified as 'Cc'.</li>
+      <li>Copy text with CTRL+C in the Details View of the Main View.</li>
+      <li>The project information is available over the toolbar; and it shows
+        the
+        number of nodes in the project.</li>
+      <li>Enhancements in the Settings.
+        <ul>
+          <li>New option: 'Warnings/Allocation note for student'.</li>
+          <li>New option: 'Warnings/Allocation note for assistant'.</li>
+          <li>New option: 'Warnings/Ignore allocation notes at new-allocating'.
+          </li>
+        </ul>
+      </li>
+      <li>Default Print templates available in Portuguese language (Region:
+        Portugal).</li>
+      <li>Import parser for Live-And-Ministry-Meetings in Portuguese language
+        (Region: Portugal).</li>
+    </ul>
+
+    <h3>Changed</h3>
+    <ul>
+      <li>Support email address changed; see the website.</li>
+      <li>E-Mail notification: Instead setting the meeting time in the
+        *.ics-files, it
+        sets now the exact assignment time.</li>
+      <li>Enhancements at the warning management: More meaningful messages,
+        clearer
+        symbolism, display of allocation notes.</li>
+      <li>Language differentiation between User interface and Print templates;
+        you can
+        choose the language for it separately.</li>
+      <li>The menu entry 'Meetings/Import LM-Meetings from .epub' has been
+        extended to
+        a submenu.</li>
+      <li>Some messages are reworked and improved.</li>
+      <li>Enhanced tree parser; stability improvements.</li>
+    </ul>
+
+    <h3>Removed</h3>
+    <ul>
+      <li>Package for the USB-installation.</li>
+    </ul>
+
+    <h3>Fixed</h3>
+    <ul>
+      <li>Some minor bugfixes and enhancements.</li>
+    </ul>
+
+    <h2>[1.3] - 2016-06-30</h2>
+
+    <h3>Added</h3>
+    <ul>
+      <li>New function in the Toolbar: 'Fold/unfold tree'.</li>
+      <li>Name and assistant exchange in the Name-Edit-Dialog with one click.
+      </li>
+      <li>Support of abbreviations of the first name and duplicating of students
+        in the
+        Student manager.</li>
+      <li>Additional selection menu at swapping assignments; configurable in the
+        Settings.</li>
+      <li>During the function 'Add new nodes' you can modify the title of the
+        new node
+        at once.</li>
+      <li>Evaluation of the assignment length (length and buffer) implemented;
+        can be
+        modified in the Assignment-Edit-Dialog.</li>
+      <li>The exact assignment time is now shown in the Meeting tree and the
+        Assignment
+        list.</li>
+      <li>Additional fields for the length definition of song/prayer and counsel
+        within
+        the Import dialog.</li>
+      <li>Enhancements in the Settings.
+        <ul>
+          <li>New option: 'General/Go to current week at opening a project'.
+          </li>
+          <li>New option: 'Display/Show the exact time of assignments in the
+            title of
+            all nodes'.</li>
+          <li>New option: 'Display/Fold expired meetings, after ... days'.</li>
+          <li>New option: 'Display/Show always a selection menu after drag and
+            drop
+            swapping'.</li>
+          <li>The email password can now stored encrypted in the locale user
+            directory.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>Changed</h3>
+    <ul>
+      <li>Modified, simplified license for the TMOrganizer (callable in the
+        installation routine).</li>
+      <li>The function 'Go to current week' in the Toolbar has now an additional
+        selection menu.</li>
+      <li>More transparent design of the context menus.</li>
+      <li>Enhanced student group and assignment type selection in the Student
+        list of
+        the Main view; supports now three modes.</li>
+      <li>Enhancements in the Meeting generator; extended pattern are available.
+      </li>
+      <li>Combined the operations 'Clear' and 'Delete' in the Meeting tree and
+        Assignment list into one single affirmation dialog.</li>
+      <li>The design of the Print templates was equalized to the current
+        templates
+        on jw.org.</li>
+      <li>Improved info window.</li>
+      <li>Extended disclaimer in the Email notification.</li>
+      <li>Enhancements at the Live-And-Ministry-Meeting parser.</li>
+    </ul>
+
+    <h3>Removed</h3>
+    <ul>
+      <li>Old, obsolete menu entry 'Import from old TMS-Project'.</li>
+    </ul>
+
+    <h3>Fixed</h3>
+    <ul>
+      <li>Many further bugfixes, enhancements and optimizations.</li>
+    </ul>
+
+    <h3>Security</h3>
+    <ul>
+      <li>Close a potential security hole at opening projects.</li>
+    </ul>
+
+    <h2>[1.1.3] - 2016-03-06</h2>
+
+    <h3>Changed</h3>
+    <ul>
+      <li>Enhancements at auto-setting the next study when allocating with
+        drag-and-drop.</li>
+      <li>The LMM-Agenda now prints the study, if there is one.</li>
+    </ul>
+
+    <h3>Fixed</h3>
+    <ul>
+      <li>Minor bugfixes.</li>
+    </ul>
+
+    <h2>[1.1.2] - 2016-02-25</h2>
+
+    <h3>Added</h3>
+    <ul>
+      <li>Own homepage for the TMOrganizer available; see in menu 'Info'.</li>
+      <li>Manually and automatically check for updates of the TMOrganizer;
+        configurable
+        in the Settings.</li>
+    </ul>
+
+    <h3>Fixed</h3>
+    <ul>
+      <li>Minor bugfixes.</li>
+    </ul>
+
+    <h2>[1.1.1] - 2016-02-21</h2>
+
+    <h3>Changed</h3>
+    <ul>
+      <li>The LMM-Assignment sheet now prints the assignment comment, if there
+        is one.</li>
+    </ul>
+
+    <h3>Fixed</h3>
+    <ul>
+      <li>Bugfix in iCalendar-file (Email notifications).</li>
+      <li>Fix two minor bugs at allocating.</li>
+    </ul>
+
+    <h2>[1.1] - 2016-02-20</h2>
+
+    <h3>Added</h3>
+    <ul>
+      <li>Meeting manager implemented; with it you can manage and organize
+        various
+        meeting templates.</li>
+      <li>Meeting generator implemented; available over the menu 'File' or the
+        context
+        menu of the Meeting tree.</li>
+      <li>New operations in the Meeting tree: Add, Copy, Cut and Paste nodes.
+      </li>
+      <li>Project information available in the 'File' menu.</li>
+      <li>Delete buttons in the name and study selection dialog; the delete key
+        is also supported now.</li>
+      <li>Additional field for the gender at editing students; it will no more
+        deduced
+        from the group definition.</li>
+      <li>Import parser for Live-And-Ministry-Meetings in Turkish language.</li>
+    </ul>
+
+    <h3>Changed</h3>
+    <ul>
+      <li>Lock the study in the Allocation dialog if no name is active.</li>
+      <li>Display a message if you try to open more than one instance.</li>
+      <li>Tree parser models modified; now they are more tolerant and less
+        error-prone.</li>
+      <li>Improvements and corrections in the help.</li>
+    </ul>
+
+    <h3>Fixed</h3>
+    <ul>
+      <li>Some minor bugfixes and enhancements.</li>
+    </ul>
+
+    <h2>[1.0] - 2016-02-08</h2>
+    <p>Initial release. The birth.</p>
+    <hr />
+    <p>The format is based on <a
+        href="https://keepachangelog.com/en/1.0.0/">Keep a Changelog</a>
+      and this project adheres to <a
+        href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
+
+  </section>
+  <footer>
+    <p>Author and Copyright © 2016-2023 Harald Hanöfner</p>
+  </footer>
+</body>
+
 </html>
