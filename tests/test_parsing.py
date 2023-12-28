@@ -21,11 +21,11 @@ class BaseTests(unittest.TestCase):
         # epubparser.debug("", truncate=True)
 
         path = os.path.join(os.path.dirname(__file__), "epub")
-        for name in os.listdir(path):
+        for name in sorted(os.listdir(path)):
             subpath = os.path.join(path, name)
             if os.path.isdir(subpath):
                 pattern = os.path.join(subpath, "*.epub")
-                for fname in glob.glob(pattern):
+                for fname in sorted(glob.glob(pattern)):
                     # 1: Remove all images from epub file, if necessary, to
                     # store the epub file only with a minimized size.
                     epub_simplifier = epubsimplifier.EpubSimplifier(fname)

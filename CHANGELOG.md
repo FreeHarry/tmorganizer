@@ -2,6 +2,13 @@
 All notable changes to TMOrganizer will be documented in this file.
 
 ---
+## [2.1.1] - 2019-02-09
+
+### Changed
+- Allow importing meeting books if they have less meetings than weeks of the
+  specific month. It can be necessary when the week of the Memorial is omitted.
+
+---
 ## [2.1] - 2018-12-22
 
 ### Added

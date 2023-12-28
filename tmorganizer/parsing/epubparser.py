@@ -454,9 +454,8 @@ class EpubImporter:
 
         weeks = get_weeks2month(meetings[0].dt.year, meetings[0].dt.month)
         if len(meetings) != len(weeks):
-            raise EpubImporterError(
-                "Incorrect number of weeks in file '{}': "
-                "Only {} of {} weeks could be verified!".format(
+            print("Incorrect number of weeks in file '{}': "
+                  "Only {} of {} weeks could be verified!".format(
                     fbase, len(meetings), len(weeks)))
 
         return meetings

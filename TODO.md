@@ -2,7 +2,7 @@
 If you have any suggestions or comments, feel free to contact me per mail.
 
 ## Roadmap
-- 
+- Add automatic epub-downloader for testing.
 
 ## Potential features or ideas
 - Add a reminder function for important, upcoming events.
