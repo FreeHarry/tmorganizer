@@ -2,7 +2,8 @@
 If you have any suggestions or comments, feel free to contact me per mail.
 
 ## Roadmap
-- 
+- Move to python 3.8 and change to pickle format 5. Raise an error message if an
+  old TMOrganizer version will load such a file (increase the database version).
 
 ## Potential features or ideas
 - Add a reminder function for important, upcoming events.
@@ -22,9 +23,9 @@ If you have any suggestions or comments, feel free to contact me per mail.
 - Allow to re-check (validate) warnings for already allocated assignments or
   absent students.
 - Sortable groups and types.
-- Better error logging for mailing.
-- Implement/improve logging and debug mode.
 - Add an automatic Epub-downloader for testing purpose.
+- Show an quick info about the last common assignments on the counter inside the
+  Allocation-Dialog.
 
 ## Rejected features
 - Undo/redo: Currently not really needed especially in accordance to its

@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -12,7 +12,7 @@ import tempfile
 import hashlib
 import base64
 
-from tmorganizer.utils import basic
+from tmorganizer.utils import ubase
 
 
 class PwdFile:
@@ -23,7 +23,7 @@ class PwdFile:
         name = the path of the current password file; the name changed
                automatically at setting a new password inside.
         """
-        user, pc = basic.get_pc_user(), os.environ.get("COMPUTERNAME", "NoName")
+        user, pc = ubase.get_pc_user(), os.environ.get("COMPUTERNAME", "NoName")
         self.salt = hashlib.sha256((user+pc).encode("utf-8")).hexdigest()
         if isinstance(name, str):
             self.name = name  # this will be removed in a future release!
@@ -59,7 +59,7 @@ class PwdFile:
         the new file name.
         """
         if self.name:
-            basic.remove_path(self.name)
+            ubase.remove_path(self.name)
             self.name = ""
 
         if pwd:

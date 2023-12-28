@@ -1,12 +1,12 @@
-﻿; Author: Hanöfner Harald (C) Copyright 2016-2019
-; License: MIT License
+﻿; Author and Copyright © 2016-2020 Harald Hanöfner
+; MIT License
 ;
 ; Inno Setup installer script
 
 #define MyAppName "TMOrganizer"
 #define MyAppExeName "tmorganizer.exe"
-#define MyAppVersion "2.2.0"
-#define MyAppPublisher "Hanöfner Harald"
+#define MyAppVersion "2.3.0"
+#define MyAppPublisher "Harald Hanöfner"
 #define MyAppSourceDir "build"
 #define MyAppOutputDir "build"
 #define MyAppLicense "LICENSE.txt"

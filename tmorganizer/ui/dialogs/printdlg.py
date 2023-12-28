@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -12,10 +12,10 @@ import os
 import wx
 from wx.adv import BitmapComboBox, DatePickerCtrl
 
-import aclib.ui.console
+import ablib.ui.console
 
 from tmorganizer import conf, imglib
-from tmorganizer.utils import basic
+from tmorganizer.utils import ubase
 from tmorganizer.ui import baselist
 from tmorganizer.ui.dialogs import checkdlg
 
@@ -202,7 +202,7 @@ class ChoiceTemplateDialog(wx.Dialog):
             path = os.path.join(os.path.expanduser("~"), name + ".pdf")
 
         dlg = FilePickerDialog(self, _("Edit output path"), path,
-                               basic.get_fd_wildcards(5))
+                               ubase.get_fd_wildcards(5))
         if dlg.ShowModal() == wx.ID_OK:
             newpath = dlg.GetPath()
             if not newpath:
@@ -241,7 +241,7 @@ class ChoiceTemplateDialog(wx.Dialog):
             if sel != cursel:
                 atypes = [active_atypes[i] for i in sel]
                 if atypes:
-                    basic.update_history(conf.opt["print/lastAtypes"],
+                    ubase.update_history(conf.opt["print/lastAtypes"],
                                          atypes, 10)
                 self.BuildATypeList(int(bool(atypes)))
 
@@ -351,8 +351,8 @@ class ChoiceDatesDialog(wx.Dialog):
         if self.printdata:
             dlow = self.printdata[0].get_dt()
             dhigh = self.printdata[-1].get_dt()
-            wxdtlow = basic.conv_pydt2wxdt(dlow)
-            wxdthigh = basic.conv_pydt2wxdt(dhigh)
+            wxdtlow = ubase.conv_pydt2wxdt(dlow)
+            wxdthigh = ubase.conv_pydt2wxdt(dhigh)
 
         # Create widgets
         stbox1 = wx.StaticBox(self)
@@ -405,9 +405,9 @@ class ChoiceDatesDialog(wx.Dialog):
 
     def GetMinMaxDate(self):
         wxdt1 = self.dpc1.GetValue()
-        date1 = basic.conv_wxdt2pydt(wxdt1)
+        date1 = ubase.conv_wxdt2pydt(wxdt1)
         wxdt2 = self.dpc2.GetValue()
-        date2 = basic.conv_wxdt2pydt(wxdt2, 23, 59, 59)
+        date2 = ubase.conv_wxdt2pydt(wxdt2, 23, 59, 59)
         return date1, date2
 
     def OnOk(self, event):
@@ -431,7 +431,7 @@ class ConsoleDialog(wx.Dialog):
         self.Bind(wx.EVT_CLOSE, self.OnClose)
         self.Bind(wx.EVT_CHAR_HOOK, self.OnKeyAll)
 
-        self.console = aclib.ui.console.Console(self, "")
+        self.console = ablib.ui.console.Console(self, "")
 
         self.BoxAll = wx.BoxSizer(wx.HORIZONTAL)
         self.BoxAll.Add(self.console, 1, wx.EXPAND | wx.ALL, 5)
@@ -469,7 +469,7 @@ class ConsoleDialog(wx.Dialog):
 
 class FilePickerDialog(wx.Dialog):
     def __init__(self, parent, title, path="",
-                 wildcards=basic.get_fd_wildcards(0)):
+                 wildcards=ubase.get_fd_wildcards(0)):
         super().__init__(parent, -1, title,
                          style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
         self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())

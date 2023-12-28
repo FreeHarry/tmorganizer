@@ -1,0 +1,960 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2016-2020 Harald Hanöfner
+# This file is distributed under the same license as the TMOrganizer
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2020.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TMOrganizer 2.3\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2020-04-06 10:45+0200\n"
+"PO-Revision-Date: 2020-04-06 11:32+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.8.0\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Last-Translator: Harald Hanöfner\n"
+"Language-Team: \n"
+"Language: de\n"
+"X-Generator: Poedit 2.3\n"
+
+#: ../../source/pages/configuration/printing.rst:9
+msgid "IE=edge"
+msgstr ""
+
+#: ../../source/pages/configuration/printing.rst:3
+msgid "Printing and Print templates"
+msgstr "Drucken und Druckvorlagen"
+
+#: ../../source/pages/configuration/printing.rst:5
+msgid ""
+"The TMOrganizer offers the potential of `XSL-FO <https://en.wikipedia.org/wiki/"
+"XSL_Formatting_Objects>`_ (Extensible Stylesheet Language – Formatting "
+"Objects) for printing. XSL-FO is a `XML <https://en.wikipedia.org/wiki/XML>`_-"
+"application describes how text, images, lines and other graphical elements "
+"have to be arranged on a page."
+msgstr ""
+"Der TMOrganizer bietet zum Drucken das Potential von `XSL-FO <https://en."
+"wikipedia.org/wiki/XSL_Formatting_Objects>`_ (Extensible Stylesheet Language – "
+"Formatting Objects). XSL-FO ist eine `XML <https://en.wikipedia.org/wiki/"
+"XML>`_-Anwendung, die beschreibt, wie Text, Bilder, Linien und andere "
+"grafische Elemente auf einer Seite angeordnet werden."
+
+#: ../../source/pages/configuration/printing.rst:11
+msgid ""
+"For the XSL-FO-Stylesheet language you will find much more material and "
+"instructions on the web. Therefore this manual will not give a detailed "
+"guidance about programming XSL-FO-Stylesheets, but a brief introduction as to "
+"how the TMOrganizer operates with it giving you an impressive and extensive "
+"print functionality. Somebody already having adequate skills (or wants to "
+"develop any) will find sufficient information for using and creating XSL-FO-"
+"Stylesheets as Print templates."
+msgstr ""
+"Zur Beschreibung der XSL-FO-Stylesheet-Sprache existiert bereits genügend und "
+"fundierte Anleitung in Internet und Büchern. Im Folgenden soll somit nicht die "
+"Programmierung, also Erstellung der Stylesheets selbst erörtert werden. An "
+"dieser Stelle wird nur kurz erklärt, wie der TMOrganizer die Stylesheets "
+"einsetzt, um dann eine anspruchsvolle und umfangreiche Druckfunktion durch XSL-"
+"FO anzubieten. Sie geben demjenigen, der bereits ausreichende Kenntnisse zu "
+"XSL-FO besitzt (oder sich diese erarbeiten will), Informationen zum Einsatz "
+"und zur Erstellung von XSL-FO-Stylesheets als Druckvorlagen."
+
+#: ../../source/pages/configuration/printing.rst:19
+msgid ""
+"All other users can use the `Default templates <default_templ>` of the "
+"TMOrganizer - without having to study the details laid out here."
+msgstr ""
+"Alle anderen Benutzer können - ohne sich hier zu vertiefen - auf die "
+"`Standarddruckvorlagen <default_templ>` im TMOrganizer zurückgreifen."
+
+#: ../../source/pages/configuration/printing.rst:25
+msgid "Using a XSL-FO-Stylesheet as template"
+msgstr "Ein XSL-FO-Stylesheet als Vorlage verwenden"
+
+#: ../../source/pages/configuration/printing.rst:28
+msgid "Way of working"
+msgstr "Arbeitsweise"
+
+#: ../../source/pages/configuration/printing.rst:30
+msgid ""
+"The TMOrganizer creates, based on the selected objects from the user, a "
+"temporary `xml-file <https://en.wikipedia.org/wiki/XML>`_ within the system "
+"temp-directory. This contains all the data in the XML-format. After it, this "
+"file is given to the external converter `FOP <https://xmlgraphics.apache.org/"
+"fop/>`_ (Formatting Objects Processor). That is a `Java <https://java.com/>`_ "
+"application and a part of the Apache Software Foundation, that can generate "
+"various output formats based on XSL-FO-Stylesheets. The package is Open Source "
+"and Licensed under the `Apache License, Version 2.0 <https://xmlgraphics."
+"apache.org/fop/license.html>`_. The FOP converter is located in the subfolder "
+"``.\\fop``, referring to the application directory of the TMOrganizer. For "
+"running it, Java have to be installed."
+msgstr ""
+"Der TMOrganizer erstellt anhand der vom Benutzer selektierten Objekte, "
+"temporär in das Temp-Verzeichnis des Betriebssystems, eine `XML-Datei <https://"
+"en.wikipedia.org/wiki/XML>`_. Diese enthält alle Daten der Objekte im XML-"
+"Format. Danach wird diese XML-Datei an den externen Konverter FOP übergeben. "
+"`FOP <https://xmlgraphics.apache.org/fop/>`_ (Formatting Objects Processor) "
+"ist eine `Java <https://java.com/>`_-Anwendung der Apache Software Foundation, "
+"die aus den XSL-FO-Stylesheets verschiedene Ausgabeformate erstellt. Das "
+"Programm ist Open Source und unterliegt der `Apache License, Version 2.0 "
+"<https://xmlgraphics.apache.org/fop/license.html>`_. Der FOP-Konverter "
+"befindet sich im Untervereichnis ``.\\fop`` des Anwendungsverzeichnisses des "
+"TMOrganizer. Für dessen Funktionstüchtigkeit muss Java auf dem Computer "
+"installiert sein."
+
+#: ../../source/pages/configuration/printing.rst:43
+msgid ""
+"With the FOP converter all given XML-data now will be formed according to the "
+"`XSL-FO-Stylesheets <https://en.wikipedia.org/wiki/XSL_Formatting_Objects>`_ "
+"into a `PDF-document <https://en.wikipedia.org/wiki/"
+"Portable_Document_Format>`_. Thereafter the PDF-document can be opened and "
+"printed (a PDF-reader have to be installed and registered before). At printing "
+"it is recommend to deactivate additional margin and scaling options for the "
+"page sizing - if supported in your print application. This guarantees the "
+"correct realization of the margin settings defined in the XSL-FO-Stylesheets."
+msgstr ""
+"Mit Hilfe des FOP-Konverters werden nun die übergebenen XML-Daten entsprechend "
+"der `XSL-FO-Stylesheets <https://en.wikipedia.org/wiki/"
+"XSL_Formatting_Objects>`_ zu einem `PDF-Dokument <https://en.wikipedia.org/"
+"wiki/Portable_Document_Format>`_ formatiert. Das PDF-Dokument wird danach "
+"geöffnet und kann dann ausgedruckt werden (ein PDF-Reader muss installiert und "
+"der Dateityp .pdf registriert sein). Beim Ausdrucken ist zu empfehlen, "
+"zusätzliche Rand- oder Skalierungsoptionen zur Seitenanpassung auszuschalten - "
+"falls in der Druckanwendung möglich. Dadurch wird eine korrekte Realisierung "
+"der Randeinstellungen aus den XSL-FO-Stylesheets gewährleistet."
+
+#: ../../source/pages/configuration/printing.rst:53
+msgid ""
+"Self-created XSL-FO-Stylesheets have to be located in the folder for User "
+"templates (see in the `Settings <template_root>`). After it, you can choose it "
+"in the `Print dialog <print_dlg>`."
+msgstr ""
+"Selbst entworfene XSL-FO-Stylesheets müssen im Ordner für Benutzervorlagen "
+"(siehe die `Einstellungen <template_root>`) erstellt werden. Danach stehen sie "
+"im `Druckdialog <print_dlg>` des TMOrganizer zur Auswahl bereit."
+
+#: ../../source/pages/configuration/printing.rst:57
+msgid ""
+"Tip: You can save the xml-file also directly to a desired path. Furthermore it "
+"is possible to do the same with the generated PDF-document. See the `/pages/"
+"configuration/settings`, below the tab ``Print`` for more details."
+msgstr ""
+"Tip: Die XML-Datei kann über den Druckdialog auch direkt auf einem gewünschten "
+"Pfad abgespeichert werden. Des weiteren ist es auch möglich das PDF-Dokument "
+"auf einem selbst gewählten Pfad abzuspeichern. Siehe dazu in den `/pages/"
+"configuration/settings` unter dem Reiter ``Drucken``."
+
+#: ../../source/pages/configuration/printing.rst:64
+msgid "Default templates and User templates"
+msgstr "Standardvorlagen und Benutzervorlagen"
+
+#: ../../source/pages/configuration/printing.rst:66
+msgid ""
+"There are some supplied Default templates in the TMOrganizer, but you can also "
+"create and use your own User-specific templates (see in the `Settings "
+"<template_root>`). The separation between Default and User templates enables "
+"an exact splitting to each other and helps to avoid the overwriting of User "
+"templates at updating the TMOrganizer."
+msgstr ""
+"Der TMOrganizer enthält standardmäßig einige Standardvorlagen. Es ist aber "
+"auch möglich benutzer-spezifische Druckvorlagen zu erstellen und zu verwenden "
+"(siehe in den `Einstellungen <template_root>`). Die Trennung der Druckvorlagen "
+"in Standard- und Benutzer-bezogene Vorlagen ermöglicht eine exakte Trennung "
+"und es wird vermieden, dass eigene Druckvorlagen bei einem Update "
+"überschrieben werden."
+
+#: ../../source/pages/configuration/printing.rst:72
+msgid ""
+"If you need or want to integrate an additional Default template, please let "
+"me, the author, know. Perhaps I will add it if your proposal makes sense and "
+"would work out well within TMOrganizer."
+msgstr ""
+"Wird eine zusätzliche Vorlage als Standardvorlage gewünscht, schreibt bitte "
+"eine entsprechende EMail an mich als Autor. Vielleicht kann ich da was machen, "
+"falls mir der Vorschlag sinnvoll erscheint."
+
+#: ../../source/pages/configuration/printing.rst:77
+msgid "Available Default templates"
+msgstr "Aktuell verfügbare Standardvorlagen"
+
+#: ../../source/pages/configuration/printing.rst:1
+msgid "Name"
+msgstr "Name"
+
+#: ../../source/pages/configuration/printing.rst:1
+msgid "Description and usage"
+msgstr "Beschreibung und Verwendung"
+
+#: ../../source/data/printing-templates.csv:1
+msgid "UNI Tree A4"
+msgstr "UNI Baum A4"
+
+#: ../../source/data/printing-templates.csv:1
+msgid ""
+"Prints a tree-like summary (with scheme) to the selected nodes. This template "
+"can be used universal for all types of meetings."
+msgstr ""
+"Druckt eine baumähnliche Übersicht (mit Schema) über alle markierten Knoten. "
+"Diese Vorlage ist universal für alle möglichen Typen von Zusammenkünften "
+"einsetzbar."
+
+#: ../../source/data/printing-templates.csv:1
+msgid "UNI List A4"
+msgstr "UNI List A4"
+
+#: ../../source/data/printing-templates.csv:1
+msgid "Same as above, but without indents - just a continuous list."
+msgstr ""
+"Wie oben, aber ohne spezielle Einrückungen - also als fortlaufende Liste."
+
+#: ../../source/data/printing-templates.csv:1
+msgid "LMM Assignment sheet A6"
+msgstr "LDZ Aufgabenzettel A6"
+
+#: ../../source/data/printing-templates.csv:1
+msgid "Prints the LMM-Assignment sheets."
+msgstr "Druckt die LDZ-Aufgabenzettel."
+
+#: ../../source/data/printing-templates.csv:1
+msgid "LMM Assignment sheet A6 (extended)"
+msgstr "LDZ Aufgabenzettel A6 (erweitert)"
+
+#: ../../source/data/printing-templates.csv:1
+msgid "Prints the LMM-Assignment sheets with study and schema information."
+msgstr "Druckt die LDZ-Aufgabenzettel mit Lerneinheit und Schema."
+
+#: ../../source/data/printing-templates.csv:1
+msgid "LMM Assignment sheet A6 (S-89 fill out)"
+msgstr "LDZ Aufgabenzettel A6 (S-89 ausfüllen)"
+
+#: ../../source/data/printing-templates.csv:1
+msgid ""
+"Prints the LMM-Assignment sheets according the original ``S-89`` form. It just "
+"fills out the necessary fields. To ensure that this works properly, it is "
+"important to have set the right assignment types."
+msgstr ""
+"Druckt die LDZ-Aufgabenzettel entsprechend des Original-Formulars ``S-89``. Es "
+"werden nur die notwendigen Felder ausgefüllt. Dafür ist es wichtig "
+"sicherzustellen, dass die korrekten Aufgabentypen gesetzt sind."
+
+#: ../../source/data/printing-templates.csv:1
+msgid "LMM Agenda A4"
+msgstr "LDZ Agenda A4"
+
+#: ../../source/data/printing-templates.csv:1
+msgid ""
+"Prints an agenda to the selected nodes (with scheme). The chairman is set "
+"automatically for the first prayer, if no name is assigned there."
+msgstr ""
+"Druckt jeweils eine Agenda für die markierten Knoten (mit Schema). Der "
+"Vorsitzende wird automatisch beim ersten Gebet eingetragen, falls dort der "
+"Name fehlt."
+
+#: ../../source/data/printing-templates.csv:1
+msgid "LMM Program A4"
+msgstr "LDZ Programm A4\tDr"
+
+#: ../../source/data/printing-templates.csv:1
+msgid ""
+"Prints a program to the selected nodes. The chairman is set automatically for "
+"the first prayer, if no name is assigned there."
+msgstr ""
+"Druckt ein Programm für die markierten Knoten. Der Vorsitzende wird "
+"automatisch beim ersten Gebet eingetragen, falls dort der Name fehlt."
+
+#: ../../source/pages/configuration/printing.rst:85
+msgid "Using of variables in the XSL-FO-Stylesheets"
+msgstr "Verwendung von Variablen in den XSL-FO-Stylesheets"
+
+#: ../../source/pages/configuration/printing.rst:87
+msgid ""
+"Variables can be used according to the outputted XML-structure. For that, "
+"necessarily certain XSL-FO expertise are required. In the following you will "
+"find a brief overview to the XML-structure."
+msgstr ""
+"Variablen können entsprechend der vom TMOrganizer ausgegebenen XML-Struktur "
+"eingesetzt werden. Dazu sind notwendigerweise gewisse XSL-FO-Kenntnisse "
+"erforderlich. Nachfolgend eine Kurzübersicht über die XML-Struktur."
+
+#: ../../source/pages/configuration/printing.rst:122
+msgid "Variables"
+msgstr "Variablen"
+
+#: ../../source/pages/configuration/printing.rst:124
+msgid ""
+"In the following you will find all variables listed, that are available in the "
+"TMOrganizer. You have to use the variables in the `XSL-FO-Stylesheets <https://"
+"en.wikipedia.org/wiki/XSL_Formatting_Objects>`_ according to the conditions of "
+"the XML-structure above. The variables are also applicable within the "
+"definition of the `/pages/configuration/mailing`."
+msgstr ""
+"Nachfolgend sind die im TMOrganizer verfügbaren Variablen aufgelistet. Die "
+"Variablen sind entsprechend der oben geschilderten XML-Struktur in den `XSL-FO-"
+"Stylesheets <https://en.wikipedia.org/wiki/XSL_Formatting_Objects>`_ "
+"einzusetzen. Die Variablen können auch innerhalb der Definition der `/pages/"
+"configuration/mailing` verwendet werden."
+
+#: ../../source/pages/configuration/printing.rst:131
+msgid "Project-specific variables"
+msgstr "Projekt-spezifische Variablen"
+
+#: ../../source/data/printing-variables-project.csv:1
+msgid "p_version"
+msgstr "p_version"
+
+#: ../../source/data/printing-variables-project.csv:1
+msgid "Version of the TMOrganizer."
+msgstr "Version des TMOrganizer."
+
+#: ../../source/data/printing-variables-project.csv:1
+msgid "p_db_version"
+msgstr "p_db_version"
+
+#: ../../source/data/printing-variables-project.csv:1
+msgid "Version of the internal database."
+msgstr "Version der internen Datenbank."
+
+#: ../../source/data/printing-variables-project.csv:1
+msgid "p_appid"
+msgstr "p_appid"
+
+#: ../../source/data/printing-variables-project.csv:1
+msgid "Unique UUID of the current TMOrganizer installation."
+msgstr "Eindeutige UUID der aktuellen TMOrganizer Installation."
+
+#: ../../source/data/printing-variables-project.csv:1
+msgid "p_lang"
+msgstr "p_lang"
+
+#: ../../source/data/printing-variables-project.csv:1
+msgid "Current active GUI-language of the TMOrganizer."
+msgstr "Aktuell aktive GUI-Sprache des TMOrganizer."
+
+#: ../../source/data/printing-variables-project.csv:1
+msgid "p_lang_templates"
+msgstr "p_lang_templates"
+
+#: ../../source/data/printing-variables-project.csv:1
+msgid "Current active language for Print templates."
+msgstr "Aktuell aktive Sprache für die Druckvorlagen."
+
+#: ../../source/data/printing-variables-project.csv:1
+msgid "p_cdt_iso"
+msgstr "p_cdt_iso"
+
+#: ../../source/data/printing-variables-project.csv:1
+msgid "Printout date in ISO 8601 format (YYYY-MM-DDTHH:MM:SS)."
+msgstr "Ausgabedatum des Drucks im ISO 8601-Format (YYYY-MM-DDTHH:MM:SS)."
+
+#: ../../source/data/printing-variables-project.csv:1
+msgid "p_cdt_str"
+msgstr "p_cdt_str"
+
+#: ../../source/data/printing-variables-project.csv:1
+msgid "Printout date (Weekday + Date + Time); format is language specific."
+msgstr ""
+"Ausgabedatum des Drucks (Wochentag + Datum + Zeit); Format ist sprachabhängig."
+
+#: ../../source/data/printing-variables-project.csv:1
+msgid "p_cdate_str"
+msgstr "p_cdate_str"
+
+#: ../../source/data/printing-variables-project.csv:1
+msgid "Printout date (YYYY-MM-DD); format is language specific."
+msgstr "Ausgabedatum des Drucks (YYYY-MM-DD); Format ist sprachabhängig."
+
+#: ../../source/data/printing-variables-project.csv:1
+msgid "p_ctime_str"
+msgstr "p_ctime_str"
+
+#: ../../source/data/printing-variables-project.csv:1
+msgid "Printout time (HH:MM:SS); format is language specific."
+msgstr "Ausgabezeit des Drucks (HH:MM:SS); Format ist sprachabhängig."
+
+#: ../../source/data/printing-variables-project.csv:1
+msgid "p_congregation"
+msgstr "p_congregation"
+
+#: ../../source/data/printing-variables-project.csv:1
+msgid "Name of the congregation."
+msgstr "Der Name der Versammlung."
+
+#: ../../source/data/printing-variables-project.csv:1
+msgid "p_description"
+msgstr "p_description"
+
+#: ../../source/data/printing-variables-project.csv:1
+msgid "Project description"
+msgstr "Projektbeschreibung"
+
+#: ../../source/data/printing-variables-project.csv:1
+msgid "p_notes"
+msgstr "p_notes"
+
+#: ../../source/data/printing-variables-project.csv:1
+msgid "Additional note to the project."
+msgstr "Weitere Notizen zum Projekt."
+
+#: ../../source/data/printing-variables-project.csv:1
+msgid "p_cuser"
+msgstr "p_cuser"
+
+#: ../../source/data/printing-variables-project.csv:1
+msgid ""
+"Current user name, as it is shown in the Toolbar, respectively set from the "
+"user."
+msgstr ""
+"Aktueller Benutzer, wie in der Toolbar angezeigt, bzw. vom Benutzer vergeben."
+
+#: ../../source/pages/configuration/printing.rst:139
+msgid "Student-specific variables"
+msgstr "Teilnehmer-spezifische Variablen"
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "s_name"
+msgstr "s_name"
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "Complete name"
+msgstr "Vollständiger Name"
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "s_name_trimmed"
+msgstr "s_name_trimmed"
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "Complete name; with abbreviated first name."
+msgstr "Vollständiger Name, aber mit abgekürztem Vornamen."
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "s_familyname"
+msgstr "s_familyname"
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "Family name"
+msgstr "Nachname"
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "s_firstname"
+msgstr "s_firstname"
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "First name"
+msgstr "Vorname"
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "s_firstname_abbr"
+msgstr "s_firstname_abbr"
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "Abbreviated first name."
+msgstr "Abgekürzter Vorname."
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "s_phone_no"
+msgstr "s_phone_no"
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "Phone number"
+msgstr "Telefonnummer"
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "s_mailto"
+msgstr "s_mailto"
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "E-mail address"
+msgstr "E-Mail Adresse"
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "s_mode"
+msgstr "s_mode"
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "Student mode (1|2|3)."
+msgstr "Teilnehmermodus (1|2|3)."
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "s_mode_str"
+msgstr "s_mode_str"
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "Student mode as text (Aktive|Passive|Archived)."
+msgstr "Teilnehmermodus als Text (Aktiv|Passiv|Archiviert)."
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "s_groups"
+msgstr "s_groups"
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "Student groups (the default groups here as ascending number)."
+msgstr "Teilnehmergruppen (Standardgruppen hier als aufsteigende Nummer)."
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "s_groups_str"
+msgstr "s_groups_str"
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "Student groups (all as text)."
+msgstr "Teilnehmergruppen (alles als Text)."
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "s_aprio"
+msgstr "s_aprio"
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "Allocation priority (Standard|%)."
+msgstr "Zuweisungspriorität (Standard|%)."
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "s_amsg"
+msgstr "s_amsg"
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "Current allocation note."
+msgstr "Aktueller Zuweisungshinweis."
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "s_comment"
+msgstr "s_comment"
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "Additional comment"
+msgstr "Zusätzlicher Kommentar"
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "s_absences"
+msgstr "s_absences"
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "Student absences"
+msgstr "Abwesenheiten des Teilnehmers"
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "s_male"
+msgstr "s_male"
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "1 if the student is male, else 0."
+msgstr "1 falls der Teilnehmer männlich ist, ansonsten 0."
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "s_female"
+msgstr "s_female"
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "1 if the student is female, else 0."
+msgstr "1 falls der Teilnehmer weiblich ist, ansonsten 0."
+
+#: ../../source/pages/configuration/printing.rst:147
+msgid "Variables for meeting nodes, folder nodes and assignment nodes"
+msgstr "Variablen für Zusammenkunfts-, Ordner- und Aufgabenknoten"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_mdt_iso"
+msgstr "n_mdt_iso"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Meeting date in ISO 8601 format (YYYY-MM-DDTHH:MM:SS)."
+msgstr "Zusammenkunftsdatum im ISO 8601-Format (YYYY-MM-DDTHH:MM:SS)."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_mdt_str"
+msgstr "n_mdt_str"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Meeting date (Weekday + Date + Time); format is language specific."
+msgstr ""
+"Zusammenkunftsdatum (Wochentag + Datum + Zeit); Format ist sprachabhängig."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_mdate_str"
+msgstr "n_mdate_str"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Meeting date (YYYY-MM-DD); format is language specific."
+msgstr "Zusammenkunftsdatum (YYYY-MM-DD); Format ist sprachabhängig."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_mtime_str"
+msgstr "n_mtime_str"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Meeting time (HH:MM:SS); format is language specific."
+msgstr "Zusammenkunftszeit (HH:MM:SS); Format ist sprachabhängig."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_mweekday"
+msgstr "n_mweekday"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Weekday of the meeting."
+msgstr "Wochentag der Zusammenkunft."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_mshortweekday"
+msgstr "n_mshortweekday"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Weekday of the meeting; abbreviation."
+msgstr "Wochentag der Zusammenkunft; Abkürzung."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_mweekdaynum"
+msgstr "n_mweekdaynum"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Weekday of the meeting; number (0=Monday, ..., 6=Sunday)."
+msgstr "Wochentag der Zusammenkunft; Nummer (0=Montag, ..., 6=Sonntag)."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_mweek_of_month"
+msgstr "n_mweek_of_month"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Month week of the meeting; number (1-5)."
+msgstr "Monatswoche der Zusammenkunft; Nummer (1-5)."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_mtyp"
+msgstr "n_mtyp"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Type of the meeting (the default types here as ascending number)."
+msgstr "Typ der Zusammenkunft (Standardtyp hier als aufsteigende Nummer)."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_mtyp_str"
+msgstr "n_mtyp_str"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Type of the meeting (all as text)."
+msgstr "Typ der Zusammenkunft (alles als Text)."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_mblocker"
+msgstr "n_mblocker"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "1 if the meeting is blocked, else 0."
+msgstr "1 falls die Zusammenkunft geblockt ist, ansonsten 0."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_mblocker_comment"
+msgstr "n_mblocker_comment"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Meeting blocker comment."
+msgstr "Kommentar zum Zusammenkunftsblocker."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "\\-\\-\\-"
+msgstr "\\-\\-\\-"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_dt_iso"
+msgstr "n_dt_iso"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Exact date of the current node in ISO 8601 format (YYYY-MM-DDTHH:MM:SS)."
+msgstr ""
+"Exaktes Datum des aktuellen Knoten im ISO 8601-Format (YYYY-MM-DDTHH:MM:SS)."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_dt_str"
+msgstr "n_dt_str"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid ""
+"Exact date of the current node (Weekday + Date + Time); format is language "
+"specific."
+msgstr ""
+"Exaktes Datum des aktuellen Knoten (Wochentag + Datum + Zeit); Format ist "
+"sprachabhängig."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_date_str"
+msgstr "n_date_str"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Exact date of the current node (YYYY-MM-DD); format is language specific."
+msgstr ""
+"Exaktes Datum des aktuellen Knoten (YYYY-MM-DD); Format ist sprachabhängig."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_time_str"
+msgstr "n_time_str"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Exact time of the current node (HH:MM:SS); format is language specific."
+msgstr "Exakte Zeit des aktuellen Knoten (HH:MM:SS); Format ist sprachabhängig."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_weekday"
+msgstr "n_weekday"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Exact weekday of the current node."
+msgstr "Exakter Wochentag des aktuellen Knoten."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_shortweekday"
+msgstr "n_shortweekday"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Exact weekday of the current node; abbreviation."
+msgstr "Exakter Wochentag des aktuellen Knoten; Abkürzung."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_weekdaynum"
+msgstr "n_weekdaynum"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Exact weekday of the current node; number (0=Monday, ..., 6=Sunday)."
+msgstr ""
+"Exakter Wochentag des aktuellen Knoten; Nummer (0=Montag, ..., 6=Sonntag)."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_week_of_month"
+msgstr "n_week_of_month"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Month week of the current node; number (1-5)."
+msgstr "Monatswoche des aktuellen Knoten; Nummer (1-5)."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_length"
+msgstr "n_length"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Length/duration of the assignment (in minutes)."
+msgstr "Länge/Dauer der Aufgabe (in Minuten)."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_length_str"
+msgstr "n_length_str"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid ""
+"Length/duration of the assignment (all as text, as well as set from the user)."
+msgstr "Länge/Dauer der Aufgabe (alles als Text, wie vom Anwender eingegeben)."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_gap"
+msgstr "n_gap"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Additional distance/buffer to the next assignment (in minutes)."
+msgstr "Zusätzlicher Abstand/Puffer zur nächsten Aufgabe (in Minuten)."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_index"
+msgstr "n_index"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Assignment index referring to the exact position inside the meeting node."
+msgstr "Index der Aufgabe innerhalb des Zusammenkunftsknoten."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_pos"
+msgstr "n_pos"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Assignment position inside its parent node."
+msgstr "Position der Aufgabe innerhalb des Parent-Knoten."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_room"
+msgstr "n_room"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Class room (1|2|3)."
+msgstr "Klassenraum (1|2|3)."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_room_str"
+msgstr "n_room_str"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Class room as text (Main hall|Auxiliary classroom|Auxiliary classroom 2)."
+msgstr "Klassenraum als Text (Hauptsaal|Nebenraum 1|Nebenraum 2)."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_typ"
+msgstr "n_typ"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Assignment type (the default types here as ascending number)."
+msgstr "Aufgabentyp (Standardtyp hier als aufsteigende Nummer)."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_typ_str"
+msgstr "n_typ_str"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Assignment type (all as text)."
+msgstr "Aufgabentyp (alles als Text)."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_title"
+msgstr "n_title"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Assignment title"
+msgstr "Titel der Aufgabe"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_title_trimmed"
+msgstr "n_title_trimmed"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Assignment title, as well as displayed in the meeting node."
+msgstr "Titel der Aufgabe, so wie im Zusammenkunftsbaum angezeigt."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_name"
+msgstr "n_name"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Complete name of the student in the assignment."
+msgstr "Vollständiger Name des Teilnehmers in der Aufgabe."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_name_trimmed"
+msgstr "n_name_trimmed"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid ""
+"Complete name of the student in the assignment; with abbreviated first name."
+msgstr ""
+"Vollständiger Name des Teilnehmers in der Aufgabe, aber mit abgekürztem "
+"Vornamen."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_familyname"
+msgstr "n_familyname"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Family name of the student in the assignment."
+msgstr "Nachname des Teilnehmers in der Aufgabe."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_firstname"
+msgstr "n_firstname"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "First name of the student in the assignment."
+msgstr "Vorname des Teilnehmers in der Aufgabe."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_firstname_abbr"
+msgstr "n_firstname_abbr"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Abbreviated first name of the student in the assignment."
+msgstr "Abgekürzter Vorname des Teilnehmers in der Aufgabe."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_assistants"
+msgstr "n_assistants"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Assistants of the assignment; several are separated with a semicolon."
+msgstr "Assistenten der Aufgabe; mehrere getrennt durch ein Semikolon."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_assistants_full"
+msgstr "n_assistants_full"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid ""
+"Assistants of the assignment (with type definition); several are separated "
+"with a semicolon."
+msgstr ""
+"Assistenten der Aufgabe (mit Typangabe) ; mehrere getrennt durch ein Semikolon."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_assistants_trimmed"
+msgstr "n_assistants_trimmed"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid ""
+"Assistants of the assignment (with abbreviated first name); several are "
+"separated with a semicolon."
+msgstr ""
+"Assistenten der Aufgabe (mit abgekürztem Vornamen); mehrere getrennt durch ein "
+"Semikolon."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_scheme"
+msgstr "n_scheme"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Assignment scheme"
+msgstr "Schema der Aufgabe"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_comment"
+msgstr "n_comment"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Assignment comment"
+msgstr "Kommentar zur Aufgabe"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_notified"
+msgstr "n_notified"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid ""
+"Notification date (Weekday + Date + Time); several are separated with a "
+"semicolon."
+msgstr ""
+"Benachrichtigungsdatum (Wochentag + Datum + Zeit); mehrere getrennt durch ein "
+"Semikolon."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_notified_iso"
+msgstr "n_notified_iso"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid ""
+"Notification date in ISO 8601 format (YYYY-MM-DDTHH:MM:SS); several are "
+"separated with a semicolon."
+msgstr ""
+"Benachrichtigungsdatum im ISO 8601-Format (YYYY-MM-DDTHH:MM:SS); mehrere "
+"getrennt durch ein Semikolon."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_study"
+msgstr "n_study"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Study as a number."
+msgstr "Lerneinheit als Nummer."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_study_str"
+msgstr "n_study_str"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Study as text."
+msgstr "Lerneinheit als Text."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_study_src"
+msgstr "n_study_src"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "The source of the study."
+msgstr "Die Quelle der Lerneinheit."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_study_id"
+msgstr "n_study_id"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "The combination of study source and number."
+msgstr "Die Kombination aus Quelle und Nummer der Lerneinheit."

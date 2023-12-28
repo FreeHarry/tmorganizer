@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -10,8 +10,8 @@ project separated into years and allows modifiying, creating, ... node objects.
 
 import wx
 
-import aclib.etc
-import aclib.ui.msgdialog
+import ablib.etc
+import ablib.ui.msgdialog
 
 from tmorganizer import conf, printing, mailing
 from tmorganizer.core import units
@@ -509,7 +509,7 @@ class SchedulePanel(wx.Panel):
             len(nodes)).format(num=len(nodes))
         msg += "\n" + _("It resets all student dependent attributes.")
         cbox = _("Delete completely")
-        msgdlg = aclib.ui.msgdialog.MsgDlg(
+        msgdlg = ablib.ui.msgdialog.MsgDlg(
             self.parent, msg, _("Clear/Delete?"),
             checks=[(cbox, 0)],
             style=wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION)

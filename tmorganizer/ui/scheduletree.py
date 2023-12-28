@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -11,7 +11,7 @@ import datetime
 
 import wx
 
-import aclib.etc
+import ablib.etc
 
 from tmorganizer import conf
 from tmorganizer.core import units, agents
@@ -113,7 +113,7 @@ class ScheduleTree(basetree.BaseTree):
 
     #==========#
 
-    # @aclib.etc.timeit_decorator
+    # @ablib.etc.timeit_decorator
     def UpdateTree(self, meetings):
         # Fill function
         def fill_levels(level, datalist):
@@ -271,7 +271,7 @@ class ScheduleTree(basetree.BaseTree):
 
         item = wx.MenuItem(popupmenu, -1, _("Swap"))
         popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, aclib.etc.ffunc(
+        self.Bind(wx.EVT_MENU, ablib.etc.ffunc(
             self.ApplyDropData, *args), item)
 
         # Collect allocation agents and build other menu items
@@ -285,7 +285,7 @@ class ScheduleTree(basetree.BaseTree):
                     popupmenu, -1,
                     _("Allocate '{name}' new").format(name=a.s.get_name_str()))
                 popupmenu.Append(item)
-                self.Bind(wx.EVT_MENU, aclib.etc.ffunc(
+                self.Bind(wx.EVT_MENU, ablib.etc.ffunc(
                     self.ApplyDropData, *(args + (a, True))), item)
 
         self.PopupMenu(popupmenu, point)

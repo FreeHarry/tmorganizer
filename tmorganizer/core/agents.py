@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -11,7 +11,7 @@ import datetime
 
 from tmorganizer import conf
 from tmorganizer.core import units
-from tmorganizer.utils import basic
+from tmorganizer.utils import ubase
 
 
 #=============================================================================#
@@ -101,13 +101,13 @@ class Allocator:
         if self.estimated_next_alloc >= conf.MIN_DATE:
             if self.estimated_next_alloc < datetime.datetime.today():
                 return _("Overdue")
-            return basic.uts(self.estimated_next_alloc, conf.DATE_FORM_STD)
+            return ubase.uts(self.estimated_next_alloc, conf.DATE_FORM_STD)
         return ""
 
     def get_last_common_alloc_str(self):
         """Returns the last common allocation as datetime as string"""
         if self.last_common_alloc >= conf.MIN_DATE:
-            return basic.uts(self.last_common_alloc, conf.DATE_FORM_STD)
+            return ubase.uts(self.last_common_alloc, conf.DATE_FORM_STD)
         return ""
 
 #=============================================================================#

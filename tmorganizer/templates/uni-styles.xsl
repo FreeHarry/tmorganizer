@@ -2,7 +2,7 @@
 <!-- *********************************************************************** -->
 <!-- XSL template for TMOrganizer -->
 <!-- Usage: Styling for Universal Meeting printout -->
-<!-- Author: Hanöfner Harald -->
+<!-- Author: Harald Hanöfner -->
 <!-- *********************************************************************** -->
 
 <xsl:stylesheet version="1.0"

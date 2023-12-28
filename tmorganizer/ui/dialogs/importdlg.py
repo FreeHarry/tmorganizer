@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -14,7 +14,7 @@ from wx.lib import masked
 
 from tmorganizer import conf, imglib
 from tmorganizer.core import units
-from tmorganizer.utils import basic
+from tmorganizer.utils import ubase
 from tmorganizer.ui import baselist
 
 
@@ -60,7 +60,7 @@ class ImportData:
             return _("Existing, unequal!")
 
     def get_dt_str(self):
-        return basic.uts(self.meeting.get_dt(), conf.DT_FORM_NODE)
+        return ubase.uts(self.meeting.get_dt(), conf.DT_FORM_NODE)
 
 
 class ImportList(baselist.BaseList):

@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -9,8 +9,10 @@ Stores global environment options, settings, variables and constants.
 
 import os
 import re
+import sys
 import datetime
 import calendar
+import logging
 
 import wx
 import wx.dataview
@@ -18,17 +20,17 @@ import wx.html
 import wx.lib.scrolledpanel as scrollPanel
 from wx.lib.embeddedimage import PyEmbeddedImage
 
-import aclib.ui.dim
+import ablib.ui.dim
 
 from tmorganizer import PKG_INFO, i18n
-from tmorganizer.utils import basic
+from tmorganizer.utils import ubase
 
 #=============================================================================#
 
 # Default paths
 APPDIR = os.path.dirname(PKG_INFO["initfile"])
 CONFIGDIR = os.path.join(APPDIR, "config")
-CONFIGDIR_USER = basic.get_user_config_dir()
+CONFIGDIR_USER = ubase.get_user_config_dir()
 CONFIGFILE = os.path.join(CONFIGDIR_USER, "options.cfg")
 TEMPLDIR = os.path.join(APPDIR, "templates")
 TEMPLDIR_USER = os.path.join(CONFIGDIR_USER, "templates")
@@ -43,6 +45,18 @@ UPDICON = os.path.join(APPDIR, "resources", "update.ico")
 for path in [CONFIGDIR_USER, TEMPLDIR_USER]:
     if not os.path.exists(path):
         os.makedirs(path)
+
+# Create logging base configuration
+# If sys.stdout doesn't exist, the python logging mechanism use sys.stderr by
+# default. In this case we will increase the level to ERROR.
+loghdl = []
+logfrm = logging.Formatter(
+    "[%(asctime)s | %(filename)s:%(lineno)d | %(levelname)-8s] %(message)s",
+    "%Y-%m-%d %H:%M:%S")
+loghdl.append(logging.StreamHandler(stream=sys.stdout))
+for h in loghdl: h.setFormatter(logfrm)
+loglevel = logging.DEBUG if sys.stdout else logging.ERROR
+logging.basicConfig(level=loglevel, handlers=loghdl)
 
 # Language, locale and translation settings
 LOCALEDIR = os.path.join(APPDIR, "locale")
@@ -187,8 +201,8 @@ OPT_DEFAULT = dict([
 #=============================================================================#
 
 # Set current options
-opt = basic.load_options(CONFIGFILE, OPT_DEFAULT, PKG_INFO["version"])
-opt["dimensions"] = aclib.ui.dim.Dimension(opt["dimensions"])  # initialize it
+opt = ubase.load_options(CONFIGFILE, OPT_DEFAULT, PKG_INFO["version"])
+opt["dimensions"] = ablib.ui.dim.Dimension(opt["dimensions"])  # initialize it
 
 # Active project; will be set later after a projectfile is loaded
 p = None
@@ -201,8 +215,8 @@ def set_activ_project(project):
 #=============================================================================#
 
 # Web access paths
-WEB_URL = "http://www.tmorganizer.4hy.de"
-WEB_VERSION_CHECK_URL = "http://www.tmorganizer.4hy.de/builds/latestversion"
+WEB_URL = "https://www.tmorganizer.4hy.de"
+WEB_VERSION_CHECK_URL = "https://www.tmorganizer.4hy.de/builds/latestversion"
 
 # Wxpython specific
 MAX_COL_WIDTH = 500
@@ -265,7 +279,7 @@ FG_COLOR_NODATA = wx.Colour(80, 80, 80)
 FG_COLOR_FUTURE = wx.Colour(50, 93, 129)
 FG_COLOR_PAST = wx.Colour(128, 128, 128)
 FG_COLOR_INVALID = wx.Colour(255, 0, 0)
-FG_COLOR_STD = wx.Colour(178, 34, 34)
+FG_COLOR_STD = wx.Colour(0, 89, 179)
 FG_COLOR_IMPORTANT = wx.Colour(255, 0, 0)
 FG_COLOR_FNODE = wx.Colour(112, 77, 67)
 FG_COLOR_TITLE = wx.Colour(0, 0, 205)

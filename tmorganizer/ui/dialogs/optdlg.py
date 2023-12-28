@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -12,11 +12,11 @@ import os
 import wx
 import wx.lib.intctrl as intctrl
 
-import aclib.ui.scrollmsgdialog
-import aclib.ui.pwddialog
+import ablib.ui.scrollmsgdialog
+import ablib.ui.pwddialog
 
 from tmorganizer import conf, i18n, mailing
-from tmorganizer.utils import admin, basic
+from tmorganizer.utils import admin, ubase
 from tmorganizer.ui.dialogs import mailformatdlg
 
 _lastpage = [0]
@@ -255,17 +255,18 @@ class Display(wx.Panel):
         self.Bind(wx.EVT_CHECKBOX, self.OnCheckBox5, self.cb11)
 
         self.sc1 = wx.SpinCtrl(
-            self, -1,
-            str(conf.opt["display/foldExpiredMtg"][1]), size=(50, -1))
+            self, -1, str(conf.opt["display/foldExpiredMtg"][1]))
         self.sc1.SetRange(0, 999)
+        self.sc1.SetMinSize(self.sc1.GetSizeFromTextSize(
+                            self.sc1.GetTextExtent('0' * 3)))
         self.sc1.Enable(conf.opt["display/foldExpiredMtg"][0])
         self.st1 = wx.StaticText(self, -1, _("days"))
 
         self.st2 = wx.StaticText(self, -1, _("Scope extension:"))
-        self.sc2 = wx.SpinCtrl(
-            self, -1,
-            str(conf.opt["display/scopeExtn"]), size=(70, -1))
+        self.sc2 = wx.SpinCtrl(self, -1, str(conf.opt["display/scopeExtn"]))
         self.sc2.SetRange(0, 99999)
+        self.sc2.SetMinSize(self.sc2.GetSizeFromTextSize(
+                            self.sc2.GetTextExtent('0' * 5)))
         self.st3 = wx.StaticText(
             self, -1,
             _("days, before and after the activated year"))
@@ -438,9 +439,10 @@ class Warnings(wx.Panel):
         self.cb20.SetValue(conf.opt["warning/ignAllocMsgForNew"])
 
         self.st1 = wx.StaticText(self, -1, _("Warning period:"))
-        self.sc1 = wx.SpinCtrl(self, -1,
-                               str(conf.opt["warning/period"]), size=(60, -1))
+        self.sc1 = wx.SpinCtrl(self, -1, str(conf.opt["warning/period"]))
         self.sc1.SetRange(0, 1000)
+        self.sc1.SetMinSize(self.sc1.GetSizeFromTextSize(
+                            self.sc1.GetTextExtent('0' * 4)))
         self.st2 = wx.StaticText(self, -1,
                                  _("days, before and after allocation"))
 
@@ -528,16 +530,17 @@ class Email(wx.Panel):
 
         pwdfile = admin.PwdFile(conf.opt["email/pwdFile"])
         self.st5 = wx.StaticText(self, -1, _("Password:"))
-        self.pwdField = aclib.ui.pwddialog.PwdField(self, pwdfile.get_pwd())
+        self.pwdField = ablib.ui.pwddialog.PwdField(self, pwdfile.get_pwd())
         self.pwdField.pwdView1.SetToolTip(_("The password (stored encrypted "
                                             "in the local user directory)"))
 
         self.st6 = wx.StaticText(self, -1,
                                  _("Check period for pending notifications:"))
         self.st7 = wx.StaticText(self, -1, _("Maximal"))
-        self.sc1 = wx.SpinCtrl(self, -1,
-                               str(conf.opt["email/period"]), size=(50, -1))
+        self.sc1 = wx.SpinCtrl(self, -1, str(conf.opt["email/period"]))
         self.sc1.SetRange(1, 365)
+        self.sc1.SetMinSize(self.sc1.GetSizeFromTextSize(
+                            self.sc1.GetTextExtent('0' * 3)))
         self.st8 = wx.StaticText(self, -1, _("days, before assignment"))
 
         self.cb1 = wx.CheckBox(
@@ -545,7 +548,7 @@ class Email(wx.Panel):
         self.cb1.SetValue(conf.opt["email/signalize"])
 
         self.cb2 = wx.CheckBox(self, -1,
-                               _("Attach an iCalendar (*.ics) information"))
+                               _("Attach an iCalendar (.ics) information"))
         self.cb2.SetValue(conf.opt["email/attachIcs"])
 
         self.b1 = wx.Button(self, -1, _("Edit message"))
@@ -627,9 +630,9 @@ class Email(wx.Panel):
             except OSError:
                 pass
 
-        dlg = aclib.ui.scrollmsgdialog.ScrolledMessageDialog(
+        dlg = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
             self, _("E-mail notification report"), logmsg, size=(850, 500))
-        dlg.SetFont(basic.get_mono_font())
+        dlg.SetFont(ubase.get_mono_font())
         dlg.ShowModal()
 
     def ResetVars(self):
@@ -671,9 +674,10 @@ class Backup(wx.Panel):
         self.st1.Wrap(400)
 
         self.st2 = wx.StaticText(self, -1, _("Maximum backups per file:"))
-        self.sc1 = wx.SpinCtrl(self, -1, str(conf.opt["backup/maxnum"]),
-                               size=(50, -1))
+        self.sc1 = wx.SpinCtrl(self, -1, str(conf.opt["backup/maxnum"]))
         self.sc1.SetRange(0, 100)
+        self.sc1.SetMinSize(self.sc1.GetSizeFromTextSize(
+                            self.sc1.GetTextExtent('0' * 3)))
 
         self.cb1 = wx.CheckBox(self, -1, _("Create backup also at closing"))
         self.cb1.SetValue(conf.opt["backup/atClosing"])

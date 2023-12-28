@@ -44,11 +44,11 @@ some details. In case of obscurities ask/mail the author.
 ## Building the windows installer
 
 ### Before start building check the following ...
-- Are there no PNG-Files with 'Warning: iCCP: known incorrect sRGB profile'?
+- Are there no png-files with 'Warning: iCCP: known incorrect sRGB profile'?
 - Are there any enabled print/debug messages? Switch it off.
 - Is flag 'DEBUG' in 'parsing.py' off?
 - Is the following up to date?
-  - Version and release date
+  - Version info and release date
   - Copyright info
   - Handling of new/updated settings in options-file
   - Translation files (locale, schemes, messages.xml)

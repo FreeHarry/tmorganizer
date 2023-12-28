@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -10,7 +10,9 @@ epub-files on jw.org.
 
 import re
 import os
+import time
 import calendar
+import logging
 import urllib.parse
 import zipfile
 import posixpath
@@ -18,8 +20,11 @@ import html.parser
 import html.entities
 import xml.etree.ElementTree
 
+from tmorganizer import conf
 from tmorganizer.core import units
 from tmorganizer.parsing import models, treeparser
+
+logger = logging.getLogger(__name__)
 
 # Debug switcher for this module; it should be off before distributing
 DEBUG = False
@@ -36,6 +41,14 @@ LANGUAGE_SYNONYMS = {
     "jw-tpo": "pt",
 }
 
+LANGUAGE_SYNONYMS_FILENAME = {  # not implemented yet
+    "_e_": "en",
+    "_x_": "de",
+    "_t_": "pt",
+    "_tpo_": "pt",
+    "_tk_": "tr",
+}
+
 #=============================================================================#
 # Debug logging; should be off in default application mode!
 
@@ -47,13 +60,14 @@ def debug(msg, truncate=False):
     """
     if not DEBUG or (not msg and not truncate):
         return
-    debugfile = __file__ + ".debug"
-    mode = (os.path.exists(debugfile) and not truncate) and "a+" or "w"
+    debugfile = os.path.join(conf.CONFIGDIR_USER, "epubparser.log")
+    exist = os.path.exists(debugfile)
+    mode = (exist and not truncate) and "a+" or "w"
     with open(debugfile, mode, encoding="utf-8") as f:
         if not msg:
             return
         f.write(msg)
-        f.write("\n{}\n".format("="*100))
+        f.write("\n{}\n".format("="*120))
 
 
 #=============================================================================#
@@ -244,7 +258,7 @@ class EpubImporter:
 
     def __get_page_str(self, page):
         """Returns the given page as text string depend to its encoding"""
-        find_xml_encoding = models.base.get_compiled_pattern(
+        find_xml_encoding = models.mbase.get_compiled_pattern(
             b'\<\? *xml +version.+?encoding *= *"(?P<enc>.+?)".*?\?\>',
             re.I | re.S)
 
@@ -261,7 +275,7 @@ class EpubImporter:
         stopper = (lambda p, t, a: dict(a).get("id") == "section4")
 
         # Mark first-order <li> elements with a bullet
-        marker = (lambda p, t, a: models.base.BULLET
+        marker = (lambda p, t, a: models.mbase.BULLET
                   if t == "li" and p._tagpath.count("li") == 1 else None)
 
         parser = EpubPageParser(stopper, marker)
@@ -357,7 +371,7 @@ class EpubImporter:
 
     def __load(self):
         """Load the given epub file and fill metadata and pages"""
-        debug("[EPUB FILE]\n{}".format(self.fname))
+        debug("[EPUB FILE - Read at {}]\n{}".format(time.asctime(), self.fname))
         self.pages = []  # holds the founded relevant pages
         self.metadata = {}  # a dict like {tag:[values], ..}
 
@@ -368,6 +382,28 @@ class EpubImporter:
         """Returns the metadata of the epubfile"""
         return self.metadata
 
+    def get_lang(self, lang=""):
+        """Returns the correct language id. If missing try to detect it."""
+        if lang:
+            return LANGUAGE_SYNONYMS.get(lang, lang)
+
+        # Auto detect it from the epub file and optimize it
+        lang = self.metadata.get("language", ["en"])[0]  # default is en
+        lang = LANGUAGE_SYNONYMS.get(lang, lang)
+
+        # If language synonym exist within the filename and is different to
+        # metadata language, prefer it.
+        fbase = os.path.basename(self.fname).lower()
+        for s, l in LANGUAGE_SYNONYMS_FILENAME.items():
+            if s in fbase and l != lang:
+                logger.warning(
+                    "Language '{}' in epub file is different to language '{}' "
+                    "in file name. File name language is used.".format(lang, l))
+                lang = l
+                break
+
+        return lang
+
     def get_meetings(self, lang="", study_src=""):
         """
         Gets the meetings from epub file in dependence to the detected
@@ -377,12 +413,8 @@ class EpubImporter:
         """
         fbase = os.path.basename(self.fname)
 
-        # If no language given, auto detect it from the epub file
-        if not lang:
-            lang = self.metadata.get("language", ["en"])[0]  # default is en
-
-        # Choose/detect tree model to language
-        lang = LANGUAGE_SYNONYMS.get(lang, lang)
+        # Choose the right tree model according the detected language
+        lang = self.get_lang(lang)
         treemodel_cls = REGISTERED_TP_MODELS.get(lang)
         debug("[CHOOSEN PARSER LANG]\n{}".format(lang))
         if treemodel_cls is None:
@@ -404,7 +436,7 @@ class EpubImporter:
             for tm in (treemodel, treemodel2):
                 if tm:
                     regex = getattr(tm, tm_attr)
-                    match = models.base.re_search(regex, name)
+                    match = models.mbase.re_search(regex, name)
                     if match:
                         return match
 
@@ -440,7 +472,7 @@ class EpubImporter:
                 year = year_publication or year_metadata
                 text = self.__get_text2page(page)
                 lines = text.splitlines()
-                debug("[PAGE TEXT]\n{}".format(text))
+                debug("[PAGE TEXT]\n{}".format(text.strip()))
                 for meeting in parser.parse(lines, year, study_src):
                     if not isinstance(meeting, units.MNode):
                         raise EpubImporterError("Root object must be an "
@@ -454,8 +486,10 @@ class EpubImporter:
 
         weeks = get_weeks2month(meetings[0].dt.year, meetings[0].dt.month)
         if len(meetings) != len(weeks):
-            print("Incorrect number of weeks in file '{}': "
-                  "Only {} of {} weeks could be verified!".format(
-                    fbase, len(meetings), len(weeks)))
+            # This is not really an error, because in the months of the memorial
+            # the weeks in the working book can be less.
+            logger.warning("Incorrect number of weeks in file '{}': "
+                           "Only {} of {} weeks could be verified!".format(
+                           fbase, len(meetings), len(weeks)))
 
         return meetings

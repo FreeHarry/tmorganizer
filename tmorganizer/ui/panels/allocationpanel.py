@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -12,12 +12,12 @@ import re
 
 import wx
 
-import aclib.etc
-import aclib.lrtscheduler
+import ablib.etc
+import ablib.lrtscheduler
 
 from tmorganizer import conf, imglib
 from tmorganizer.core import agents
-from tmorganizer.utils import basic
+from tmorganizer.utils import ubase
 from tmorganizer.ui import allocationlist, searchctrl
 from tmorganizer.ui.manager import studentmanager
 
@@ -30,7 +30,7 @@ class AllocationPanel(wx.Panel):
         self.parent = parent  # mainwin; must be instance of mainwin.BaseFrame
 
         # Create lrt scheduler
-        self.lrt_scheduler = aclib.lrtscheduler.LrtScheduler()
+        self.lrt_scheduler = ablib.lrtscheduler.LrtScheduler()
 
         # Build widgets
         self.allocationlist = allocationlist.AllocationList(self)
@@ -146,7 +146,7 @@ class AllocationPanel(wx.Panel):
                 return True
         else:
             regex = re.compile(
-                basic.get_enhanced_findstr(findstr), re.I)
+                ubase.get_enhanced_findstr(findstr), re.I)
 
             def name_filter(x):
                 return regex.match(x.get_name_str())

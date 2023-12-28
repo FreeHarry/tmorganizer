@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -9,11 +9,11 @@ Shows a dialog for managing meeting templates.
 
 import wx
 
-import aclib.ui.scrollmsgdialog
+import ablib.ui.scrollmsgdialog
 
 from tmorganizer import conf, imglib
 from tmorganizer.core import units
-from tmorganizer.utils import basic
+from tmorganizer.utils import ubase
 from tmorganizer.ui import baselist
 from tmorganizer.ui.dialogs import renamedlg
 
@@ -136,10 +136,10 @@ class MModelManager(wx.Dialog):
 
     def ShowInfo(self, event):
         title = _("Information")
-        dlg = aclib.ui.scrollmsgdialog.ScrolledMessageDialog(
+        dlg = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
             self, title, conf.MMANANGER_INFO_TEMPLATE,
             msgmode="WEBVIEW", size=(350, 300))
-        dlg.SetFont(basic.get_font())
+        dlg.SetFont(ubase.get_font())
         dlg.CenterOnParent()
         dlg.ShowModal()
 

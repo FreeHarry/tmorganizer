@@ -3,222 +3,186 @@
       xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
       xmlns:xhtml="http://www.w3.org/1999/xhtml">
 
-
-  <!--GERMAN-->
+  <!-- GLOBAL -->
   <url>
-    <loc>http://www.tmorganizer.4hy.de/home.html</loc>
-    <lastmod>2019-07-31T20:00:00+00:00</lastmod>
+    <loc>https://www.tmorganizer.4hy.de/home.html</loc>
+    <lastmod>2020-04-06T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
-      hreflang="de"
-      href="http://www.tmorganizer.4hy.de/home.html"
-    />
-  </url>
-  <url>
-    <loc>http://www.tmorganizer.4hy.de/de</loc>
-    <lastmod>2019-07-31T20:00:00+00:00</lastmod>
-    <xhtml:link
-      rel="alternate"
-      hreflang="en"
-      href="http://www.tmorganizer.4hy.de/en/home.html"
-    />
-    <xhtml:link
-      rel="alternate"
-      hreflang="de"
-      href="http://www.tmorganizer.4hy.de/de/home.html"
-    />
-  </url>
-  <url>
-    <loc>http://www.tmorganizer.4hy.de/de/home.html</loc>
-    <lastmod>2019-07-31T20:00:00+00:00</lastmod>
-    <xhtml:link
-      rel="alternate"
-      hreflang="en"
-      href="http://www.tmorganizer.4hy.de/en/home.html"
-    />
-    <xhtml:link
-      rel="alternate"
-      hreflang="de"
-      href="http://www.tmorganizer.4hy.de/de/home.html"
-    />
-  </url>
-  <url>
-    <loc>http://www.tmorganizer.4hy.de/de/screenshots.html</loc>
-    <lastmod>2019-07-31T20:00:00+00:00</lastmod>
-    <xhtml:link
-      rel="alternate"
-      hreflang="en"
-      href="http://www.tmorganizer.4hy.de/en/screenshots.html"
-    />
-    <xhtml:link
-      rel="alternate"
-      hreflang="de"
-      href="http://www.tmorganizer.4hy.de/de/screenshots.html"
-    />
-  </url>
-  <url>
-    <loc>http://www.tmorganizer.4hy.de/de/features.html</loc>
-    <lastmod>2019-07-31T20:00:00+00:00</lastmod>
-    <xhtml:link
-      rel="alternate"
-      hreflang="en"
-      href="http://www.tmorganizer.4hy.de/en/features.html"
-    />
-    <xhtml:link
-      rel="alternate"
-      hreflang="de"
-      href="http://www.tmorganizer.4hy.de/de/features.html"
-    />
-  </url>
-  <url>
-    <loc>http://www.tmorganizer.4hy.de/de/history.html</loc>
-    <lastmod>2019-07-31T20:00:00+00:00</lastmod>
-    <xhtml:link
-      rel="alternate"
-      hreflang="en"
-      href="http://www.tmorganizer.4hy.de/en/history.html"
-    />
-    <xhtml:link
-      rel="alternate"
-      hreflang="de"
-      href="http://www.tmorganizer.4hy.de/de/history.html"
-    />
-  </url>
-  <url>
-    <loc>http://www.tmorganizer.4hy.de/de/download.html</loc>
-    <lastmod>2019-07-31T20:00:00+00:00</lastmod>
-    <xhtml:link
-      rel="alternate"
-      hreflang="en"
-      href="http://www.tmorganizer.4hy.de/en/download.html"
-    />
-    <xhtml:link
-      rel="alternate"
-      hreflang="de"
-      href="http://www.tmorganizer.4hy.de/de/download.html"
-    />
-  </url>
-  <url>
-    <loc>http://www.tmorganizer.4hy.de/de/about.html</loc>
-    <lastmod>2019-07-31T20:00:00+00:00</lastmod>
-    <xhtml:link
-      rel="alternate"
-      hreflang="en"
-      href="http://www.tmorganizer.4hy.de/en/about.html"
-    />
-    <xhtml:link
-      rel="alternate"
-      hreflang="de"
-      href="http://www.tmorganizer.4hy.de/de/about.html"
+      hreflang="x-default"
+      href="https://www.tmorganizer.4hy.de/home.html"
     />
   </url>
 
-  <!--ENGLISH-->
+  <!-- GERMAN -->
   <url>
-    <loc>http://www.tmorganizer.4hy.de/home.html</loc>
-    <lastmod>2019-07-31T20:00:00+00:00</lastmod>
+    <loc>https://www.tmorganizer.4hy.de/de/home.html</loc>
+    <lastmod>2020-04-06T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="en"
-      href="http://www.tmorganizer.4hy.de/home.html"
+      href="https://www.tmorganizer.4hy.de/en/home.html"
     />
-  </url>
-  <url>
-    <loc>http://www.tmorganizer.4hy.de/en</loc>
-    <lastmod>2019-07-31T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="de"
-      href="http://www.tmorganizer.4hy.de/de/home.html"
-    />
-    <xhtml:link
-      rel="alternate"
-      hreflang="en"
-      href="http://www.tmorganizer.4hy.de/en/home.html"
+      href="https://www.tmorganizer.4hy.de/de/home.html"
     />
   </url>
   <url>
-    <loc>http://www.tmorganizer.4hy.de/en/home.html</loc>
-    <lastmod>2019-07-31T20:00:00+00:00</lastmod>
-    <xhtml:link
-      rel="alternate"
-      hreflang="de"
-      href="http://www.tmorganizer.4hy.de/de/home.html"
-    />
+    <loc>https://www.tmorganizer.4hy.de/de/screenshots.html</loc>
+    <lastmod>2020-04-06T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="en"
-      href="http://www.tmorganizer.4hy.de/en/home.html"
+      href="https://www.tmorganizer.4hy.de/en/screenshots.html"
+    />
+    <xhtml:link
+      rel="alternate"
+      hreflang="de"
+      href="https://www.tmorganizer.4hy.de/de/screenshots.html"
     />
   </url>
   <url>
-    <loc>http://www.tmorganizer.4hy.de/en/screenshots.html</loc>
-    <lastmod>2019-07-31T20:00:00+00:00</lastmod>
-    <xhtml:link
-      rel="alternate"
-      hreflang="de"
-      href="http://www.tmorganizer.4hy.de/de/screenshots.html"
-    />
+    <loc>https://www.tmorganizer.4hy.de/de/features.html</loc>
+    <lastmod>2020-04-06T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="en"
-      href="http://www.tmorganizer.4hy.de/en/screenshots.html"
+      href="https://www.tmorganizer.4hy.de/en/features.html"
+    />
+    <xhtml:link
+      rel="alternate"
+      hreflang="de"
+      href="https://www.tmorganizer.4hy.de/de/features.html"
     />
   </url>
   <url>
-    <loc>http://www.tmorganizer.4hy.de/en/features.html</loc>
-    <lastmod>2019-07-31T20:00:00+00:00</lastmod>
-    <xhtml:link
-      rel="alternate"
-      hreflang="de"
-      href="http://www.tmorganizer.4hy.de/de/features.html"
-    />
+    <loc>https://www.tmorganizer.4hy.de/de/history.html</loc>
+    <lastmod>2020-04-06T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="en"
-      href="http://www.tmorganizer.4hy.de/en/features.html"
+      href="https://www.tmorganizer.4hy.de/en/history.html"
+    />
+    <xhtml:link
+      rel="alternate"
+      hreflang="de"
+      href="https://www.tmorganizer.4hy.de/de/history.html"
     />
   </url>
   <url>
-    <loc>http://www.tmorganizer.4hy.de/en/history.html</loc>
-    <lastmod>2019-07-31T20:00:00+00:00</lastmod>
-    <xhtml:link
-      rel="alternate"
-      hreflang="de"
-      href="http://www.tmorganizer.4hy.de/de/history.html"
-    />
+    <loc>https://www.tmorganizer.4hy.de/de/download.html</loc>
+    <lastmod>2020-04-06T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="en"
-      href="http://www.tmorganizer.4hy.de/en/history.html"
+      href="https://www.tmorganizer.4hy.de/en/download.html"
+    />
+    <xhtml:link
+      rel="alternate"
+      hreflang="de"
+      href="https://www.tmorganizer.4hy.de/de/download.html"
     />
   </url>
   <url>
-    <loc>http://www.tmorganizer.4hy.de/en/download.html</loc>
-    <lastmod>2019-07-31T20:00:00+00:00</lastmod>
-    <xhtml:link
-      rel="alternate"
-      hreflang="de"
-      href="http://www.tmorganizer.4hy.de/de/download.html"
-    />
+    <loc>https://www.tmorganizer.4hy.de/de/about.html</loc>
+    <lastmod>2020-04-06T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="en"
-      href="http://www.tmorganizer.4hy.de/en/download.html"
+      href="https://www.tmorganizer.4hy.de/en/about.html"
+    />
+    <xhtml:link
+      rel="alternate"
+      hreflang="de"
+      href="https://www.tmorganizer.4hy.de/de/about.html"
+    />
+  </url>
+
+  <!-- ENGLISH -->
+  <url>
+    <loc>https://www.tmorganizer.4hy.de/en/home.html</loc>
+    <lastmod>2020-04-06T20:00:00+00:00</lastmod>
+    <xhtml:link
+      rel="alternate"
+      hreflang="en"
+      href="https://www.tmorganizer.4hy.de/en/home.html"
+    />
+    <xhtml:link
+      rel="alternate"
+      hreflang="de"
+      href="https://www.tmorganizer.4hy.de/de/home.html"
     />
   </url>
   <url>
-    <loc>http://www.tmorganizer.4hy.de/en/about.html</loc>
-    <lastmod>2019-07-31T20:00:00+00:00</lastmod>
-    <xhtml:link
-      rel="alternate"
-      hreflang="de"
-      href="http://www.tmorganizer.4hy.de/de/about.html"
-    />
+    <loc>https://www.tmorganizer.4hy.de/en/screenshots.html</loc>
+    <lastmod>2020-04-06T20:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="en"
-      href="http://www.tmorganizer.4hy.de/en/about.html"
+      href="https://www.tmorganizer.4hy.de/en/screenshots.html"
+    />
+    <xhtml:link
+      rel="alternate"
+      hreflang="de"
+      href="https://www.tmorganizer.4hy.de/de/screenshots.html"
+    />
+  </url>
+  <url>
+    <loc>https://www.tmorganizer.4hy.de/en/features.html</loc>
+    <lastmod>2020-04-06T20:00:00+00:00</lastmod>
+    <xhtml:link
+      rel="alternate"
+      hreflang="en"
+      href="https://www.tmorganizer.4hy.de/en/features.html"
+    />
+    <xhtml:link
+      rel="alternate"
+      hreflang="de"
+      href="https://www.tmorganizer.4hy.de/de/features.html"
+    />
+  </url>
+  <url>
+    <loc>https://www.tmorganizer.4hy.de/en/history.html</loc>
+    <lastmod>2020-04-06T20:00:00+00:00</lastmod>
+    <xhtml:link
+      rel="alternate"
+      hreflang="en"
+      href="https://www.tmorganizer.4hy.de/en/history.html"
+    />
+    <xhtml:link
+      rel="alternate"
+      hreflang="de"
+      href="https://www.tmorganizer.4hy.de/de/history.html"
+    />
+  </url>
+  <url>
+    <loc>https://www.tmorganizer.4hy.de/en/download.html</loc>
+    <lastmod>2020-04-06T20:00:00+00:00</lastmod>
+    <xhtml:link
+      rel="alternate"
+      hreflang="en"
+      href="https://www.tmorganizer.4hy.de/en/download.html"
+    />
+    <xhtml:link
+      rel="alternate"
+      hreflang="de"
+      href="https://www.tmorganizer.4hy.de/de/download.html"
+    />
+  </url>
+  <url>
+    <loc>https://www.tmorganizer.4hy.de/en/about.html</loc>
+    <lastmod>2020-04-06T20:00:00+00:00</lastmod>
+    <xhtml:link
+      rel="alternate"
+      hreflang="en"
+      href="https://www.tmorganizer.4hy.de/en/about.html"
+    />
+    <xhtml:link
+      rel="alternate"
+      hreflang="de"
+      href="https://www.tmorganizer.4hy.de/de/about.html"
     />
   </url>
 </urlset>

@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -9,9 +9,9 @@ A replace engine for variables.
 
 import re
 
-import aclib.etc
+import ablib.etc
 
-from tmorganizer.utils import basic
+from tmorganizer.utils import ubase
 
 
 DEFAULT_REPLACE_LEVELS = [
@@ -76,14 +76,14 @@ class Replacer:
                 value = self.__used_vars[var] = self.mapping.get(var, "")
 
             if self.escape_var_chars:
-                value = basic.escape_html(value, self.additional_esc_seq)
+                value = ubase.escape_html(value, self.additional_esc_seq)
         else:
             # Open new level
             value = matchobj.group()
             if value:
                 level += 1
                 value = self.replace_levels[level].sub(
-                    aclib.etc.rfunc(self.__replacer, level), value)
+                    ablib.etc.rfunc(self.__replacer, level), value)
 
         return value
 
@@ -102,5 +102,5 @@ class Replacer:
         """
         self.__used_vars = {}  # clear before new replacing
         newtext = self.replace_levels[self.level].sub(
-            aclib.etc.rfunc(self.__replacer, self.level), text)
+            ablib.etc.rfunc(self.__replacer, self.level), text)
         return newtext, self.__used_vars

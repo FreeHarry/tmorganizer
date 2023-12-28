@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -18,15 +18,15 @@ PKG_INFO = dict(
     label="TMOrganizer",
     title="TMOrganizer",
     description="Organizer for theocratic meetings of Jehovah's Witnesses.",
-    version="2.2.post2",
-    date="2019-08-03",
-    author="Hanöfner Harald",
-    maintainer="Hanöfner Harald",
-    copyright="(C) 2016-2019",
+    version="2.3",
+    date="2020-04-06",
+    author="Harald Hanöfner",
+    maintainer="Harald Hanöfner",
+    copyright="Copyright © 2016-2020 Harald Hanöfner",
     license="MIT License",
     author_email="support@tmorganizer.4hy.de",
-    url="http=//www.tmorganizer.4hy.de",
-    brand="HarryH-Software",
+    url="https://www.tmorganizer.4hy.de",
+    brand="HCodeXX",
     trademarks="",
     keywords="theocratic ministry jw meeting",
     python_requires='>=3.6',

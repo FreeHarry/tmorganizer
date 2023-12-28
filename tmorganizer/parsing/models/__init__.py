@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -20,4 +20,4 @@ Remarks:
 """
 
 # Load all sub modules in the namespace
-from . import base, en, de, pt, tr
+from . import mbase, en, de, pt, tr

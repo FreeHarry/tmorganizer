@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -13,6 +13,7 @@ import re
 import time
 import datetime
 import glob
+import logging
 import shutil
 import tempfile
 import threading
@@ -22,18 +23,18 @@ import webbrowser
 import wx
 import wx.lib.agw.aui as aui
 
-import aclib.ui.statusbar
-import aclib.progressbar
-import aclib.ui.scrollmsgdialog
-import aclib.ui.msgdialog
-import aclib.etc
-import aclib.ospath
-import aclib.pkginfo
+import ablib.ui.statusbar
+import ablib.progressbar
+import ablib.ui.scrollmsgdialog
+import ablib.ui.msgdialog
+import ablib.etc
+import ablib.ospath
+import ablib.pkginfo
 
 from tmorganizer import PKG_INFO, conf, i18n, imglib, mailing
 from tmorganizer.core import units, agents, project
 from tmorganizer.parsing import epubparser
-from tmorganizer.utils import basic, admin, replagent, asynchro
+from tmorganizer.utils import ubase, admin, replagent, asynchro
 from tmorganizer.ui import scheduletree, searchctrl, dragging, nodelist
 from tmorganizer.ui.panels import schedulepanel, detailspanel, allocationpanel
 from tmorganizer.ui.manager import (
@@ -41,6 +42,10 @@ from tmorganizer.ui.manager import (
 from tmorganizer.ui.dialogs import (
     optdlg, propdlg, importdlg, checkdlg, allocdlg, renamedlg, allocfilterdlg,
     conflictdlg)
+
+logger = logging.getLogger(__name__)
+
+#=============================================================================#
 
 
 class BaseFrame(wx.Frame):
@@ -287,7 +292,7 @@ class BaseFrame(wx.Frame):
         self.SetMenuBar(self.menuBar)
 
         # Set status bar
-        self.sb = aclib.ui.statusbar.Statusbar(self, 3)
+        self.sb = ablib.ui.statusbar.Statusbar(self, 3)
         self.SetStatusBar(self.sb)
         self.SetStatusBarPane(-1)
 
@@ -295,7 +300,7 @@ class BaseFrame(wx.Frame):
         self.g1 = wx.Gauge(self.sb, -1)
         self.sb.SetChild(0, self.g1)
         self.sb.ShowChildren(0, state=False)
-        self.progressbar = aclib.progressbar.GuiBar(wxgauge=self.g1)
+        self.progressbar = ablib.progressbar.GuiBar(wxgauge=self.g1)
 
         # Set statusbar timer
         self.timer = wx.PyTimer(self.NotifyTime)
@@ -438,10 +443,12 @@ class BaseFrame(wx.Frame):
         label = _("Year:")
         self.tb1.AddLabel(idn, label, self.tb1.GetTextExtent(label).width)
 
-        self.sc1 = wx.SpinCtrl(self.tb1, -1, "", size=(60, -1),
+        self.sc1 = wx.SpinCtrl(self.tb1, -1, "",
                                style=wx.SP_ARROW_KEYS | wx.TE_PROCESS_ENTER)
         self.sc1.SetRange(2016, 2099)
         self.sc1.SetValue(self.cur_year)
+        self.sc1.SetMinSize(self.sc1.GetSizeFromTextSize(
+                            self.sc1.GetTextExtent('0' * 4)))
         self.sc1.Bind(wx.EVT_SPINCTRL, self.OnSpinButton)
         self.sc1.Bind(wx.EVT_TEXT_ENTER, self.OnSpinButton)
         self.tb1.AddControl(self.sc1)
@@ -455,15 +462,17 @@ class BaseFrame(wx.Frame):
         self.tbar_items["project"].append(idn)
 
         self.tb1.AddSeparator()
-        self.searchc1 = searchctrl.SearchCtrl(self.tb1, size=(200, -1))
+        self.searchc1 = searchctrl.SearchCtrl(self.tb1)
         self.searchc1.SetToolTip(_("Apply with ENTER for searching"))
         self.searchc1.SetDescriptiveText(
             conf.MW_SEARCH_MODES[conf.opt["tree/searchOpt"]["mode"]])
+        self.searchc1.SetMinSize((self.sc1.GetTextExtent('0' * 40).x, -1))
         self.searchc1.SetMenu(wx.Menu())
         self.searchc1.Bind(wx.EVT_SEARCHCTRL_SEARCH_BTN, self.OnSetSearchMenu)
         self.searchc1.Bind(wx.EVT_TEXT_ENTER, self.MarkAllMatches)
         self.searchc1.Bind(wx.EVT_SEARCHCTRL_CANCEL_BTN, self.ClearAllMatches)
         self.tb1.AddControl(self.searchc1, _("Search:"))
+
 
         idn = wx.NewId()
         bmp = imglib.bmp(r"sel-columns")
@@ -504,7 +513,7 @@ class BaseFrame(wx.Frame):
 
         idn = wx.NewId()
         bmp = imglib.bmp(r"user")
-        self.tb1.AddTool(idn, basic.get_user(), bmp, bmp.ConvertToDisabled(),
+        self.tb1.AddTool(idn, ubase.get_user(), bmp, bmp.ConvertToDisabled(),
                          wx.ITEM_NORMAL, _("The current user"))
         self.Bind(wx.EVT_TOOL, self.SetUserName, id=idn)
         self.tbar_items["user"].append(idn)
@@ -695,7 +704,7 @@ class BaseFrame(wx.Frame):
         # Year doesn't exist; detect next available year in selected direction
         yearlist = sorted(conf.p.meetings.get2years().keys())
         if year not in yearlist:
-            year = basic.get_neighbor_value(yearlist, year,
+            year = ubase.get_neighbor_value(yearlist, year,
                                             (year > self.cur_year))
 
         # Year exist; set it
@@ -761,7 +770,7 @@ class BaseFrame(wx.Frame):
             thread.daemon = True
             thread.start()
             self.threads[thread.name] = thread
-            #print("Thread '{}' started.".format(thread.name))
+            logger.debug("Thread '{}' started.".format(thread.name))
 
     def TerminateThreads(self):
         while self.threads:
@@ -769,12 +778,12 @@ class BaseFrame(wx.Frame):
             if thread:
                 thread.terminate()
                 thread.join()
-                #print("Thread '{}' terminated.".format(name))
+                logger.debug("Thread '{}' terminated.".format(name))
 
     #==========#
 
     def NotifyTime(self):
-        st = basic.uts(time, conf.DT_FORM_STD_LONG)
+        st = ubase.uts(time, conf.DT_FORM_STD_LONG)
         self.sb.SetStatusText(st, 2)
 
     def GetCurWorkDir(self):
@@ -804,7 +813,7 @@ class BaseFrame(wx.Frame):
         for n, p in sorted(tparser, key=lambda x: x[0]):
             item = wx.MenuItem(submenu, -1, "{}...".format(n))
             submenu.Append(item)
-            self.Bind(wx.EVT_MENU, aclib.etc.rfunc(self.ImportLMMeetings, p),
+            self.Bind(wx.EVT_MENU, ablib.etc.rfunc(self.ImportLMMeetings, p),
                       item)
 
         return submenu
@@ -818,7 +827,7 @@ class BaseFrame(wx.Frame):
             for backupdir in conf.opt["backup/dirs"]:
                 if not backupdir or backupdir.startswith("#"):
                     continue
-                backupdir = basic.get_abs_dir(backupdir,
+                backupdir = ubase.get_abs_dir(backupdir,
                                               cwd=conf.CONFIGDIR_USER)
                 if fpath.lower().startswith(backupdir.lower()):
                     return  # file is already a backup!
@@ -827,7 +836,7 @@ class BaseFrame(wx.Frame):
 
             # Save file to backupdirs
             maxnum = conf.opt["backup/maxnum"]
-            dtstr = basic.uts(time, "%Y-%m-%d-%H-%M-%S")
+            dtstr = ubase.uts(time, "%Y-%m-%d-%H-%M-%S")
             for backupdir in backupdirs:
                 # Create backup root
                 if maxnum and not os.path.exists(backupdir):
@@ -842,7 +851,7 @@ class BaseFrame(wx.Frame):
 
                     # Ensure the backup path will be no longer than 260 chars
                     max_subdir_len = 260 - len(backupdir) - len(name) - 2
-                    subdir = aclib.ospath.trimname(
+                    subdir = ablib.ospath.trimname(
                         subdir, max_subdir_len, side="C")
 
                     # Extend backup dir with subdir and create it
@@ -866,7 +875,7 @@ class BaseFrame(wx.Frame):
 
                     # Delete existing files until max num; start by the oldest
                     while backups and len(backups) > maxnum:
-                        basic.remove_path(backups.pop(0))
+                        ubase.remove_path(backups.pop(0))
 
         except Exception as err:
             msgdlg = wx.MessageDialog(
@@ -879,11 +888,11 @@ class BaseFrame(wx.Frame):
 
     def SetUserName(self, event):
         toolid = event.GetId()
-        dlg = renamedlg.NameDialog(self, _("Set user name"), basic.get_user())
+        dlg = renamedlg.NameDialog(self, _("Set user name"), ubase.get_user())
         dlg.SetAllowEmptyValue()
         if dlg.ShowModal() == wx.ID_OK:
             conf.opt["user"] = dlg.GetValue()
-            self.tb1.SetToolLabel(toolid, basic.get_user())
+            self.tb1.SetToolLabel(toolid, ubase.get_user())
             self.UpdateToolbar()
             if conf.p:
                 conf.p.lock(upd_mode=2)
@@ -901,7 +910,7 @@ class BaseFrame(wx.Frame):
             extra_buttons.append(None)
         extra_buttons.append([ids[2], _("Close")])
 
-        dlg = aclib.ui.msgdialog.MsgDlg(
+        dlg = ablib.ui.msgdialog.MsgDlg(
             self, self.permissions.msg, _("Information"),
             extra_buttons=extra_buttons, style=wx.CENTRE | wx.ICON_INFORMATION)
         dlg.SetButtonsStyle(wx.BU_EXACTFIT)
@@ -975,7 +984,7 @@ class BaseFrame(wx.Frame):
         last_user = conf.p.revision.user or _("Unknown")
         last_modification = conf.p.revision.date
         if last_modification:
-            last_modification = basic.uts(basic.iso2dt(last_modification),
+            last_modification = ubase.uts(ubase.iso2dt(last_modification),
                                           conf.DT_FORM_STD_LONG)
         else:
             last_modification = _("Unknown")
@@ -1011,9 +1020,9 @@ class BaseFrame(wx.Frame):
 
         # Show message
         title = _("Project info")
-        dlg = aclib.ui.scrollmsgdialog.ScrolledMessageDialog(
+        dlg = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
             self, title, htmlmsg, msgmode="WEBVIEW", size=(400, 400))
-        dlg.SetFont(basic.get_font())
+        dlg.SetFont(ubase.get_font())
         dlg.CenterOnParent()
         dlg.ShowModal()
 
@@ -1372,7 +1381,7 @@ class BaseFrame(wx.Frame):
             nodeset.update(conf.p.meetings.get_nodes2assistant(name))
             self.nodelist.SetAssistantChecker(name)
             caption = _("Assignments [{num}, {name}]").format(
-                num=len(nodeset), name=basic.joinname(name))
+                num=len(nodeset), name=ubase.joinname(name))
         else:
             self.nodelist.SetAssistantChecker(None)
             nodeset = []
@@ -1435,7 +1444,7 @@ class BaseFrame(wx.Frame):
                     msg, used_vars = replacer.replace(
                         conf.DETAILS_N_TEMPLATE)
 
-                dtstr = basic.uts(combi.n.get_exact_dt(),
+                dtstr = ubase.uts(combi.n.get_exact_dt(),
                                   conf.DT_FORM_NODE)
                 room = combi.n.get_room_str()
                 typ = combi.n.get_type_str() or _("No type")
@@ -1683,7 +1692,7 @@ class BaseFrame(wx.Frame):
         self.StartThreads()
 
     def OpenProjectDirect(self, path):
-        path = basic.get_abs_dir(path)
+        path = ubase.get_abs_dir(path)
         if not os.path.exists(path):
             return
 
@@ -1732,7 +1741,7 @@ class BaseFrame(wx.Frame):
         # Open new
         opendir = self.GetCurWorkDir()
         fdlg = wx.FileDialog(self, _("Open TMO-Project"), opendir,
-                             wildcard=basic.get_fd_wildcards(1,),
+                             wildcard=ubase.get_fd_wildcards(1,),
                              style=wx.FD_OPEN | wx.FD_FILE_MUST_EXIST)
         if fdlg.ShowModal() != wx.ID_OK:
             return
@@ -1760,7 +1769,7 @@ class BaseFrame(wx.Frame):
     def SaveProjectAs(self, event, called_at_closing=False):
         opendir = self.GetCurWorkDir()
         fdlg = wx.FileDialog(self, _("Save TMO-Project as"), opendir,
-                             wildcard=basic.get_fd_wildcards(1,),
+                             wildcard=ubase.get_fd_wildcards(1,),
                              style=wx.FD_SAVE)
         if fdlg.ShowModal() != wx.ID_OK:
             return
@@ -1922,7 +1931,7 @@ class BaseFrame(wx.Frame):
                                _("Select all open, occupied weeks"))
             popupmenu.Append(item)
             self.Bind(wx.EVT_MENU,
-                      aclib.etc.rfunc(self.SelectNodes2OpenWeeks, True), item)
+                      ablib.etc.rfunc(self.SelectNodes2OpenWeeks, True), item)
 
             # Line up our menu with the button
             rect = tb.GetToolRect(event.GetId())
@@ -1983,8 +1992,8 @@ class BaseFrame(wx.Frame):
             self.UpdateMainView()
 
         # Find start and end of current week
-        start = basic.conv_dt(today-datetime.timedelta(today.weekday()))
-        end = basic.conv_dt(start+datetime.timedelta(6), 23, 59, 59)
+        start = ubase.conv_dt(today-datetime.timedelta(today.weekday()))
+        end = ubase.conv_dt(start+datetime.timedelta(6), 23, 59, 59)
 
         # Detect the nearest date to today (if possible in future)
         selitem = None
@@ -2034,7 +2043,7 @@ class BaseFrame(wx.Frame):
 
         # Find start of current week
         today = datetime.datetime.today()
-        start = basic.conv_dt(today-datetime.timedelta(today.weekday()))
+        start = ubase.conv_dt(today-datetime.timedelta(today.weekday()))
 
         # Select all open or all open occupied weeks, depending on the calling
         # mode (occupied = weeks that have at least one name allocated)
@@ -2069,7 +2078,7 @@ class BaseFrame(wx.Frame):
         self.searchc1.SetMenu(self.CreateSearchMenu(wx.Menu()))
 
     def CreateSearchMenu(self, popupmenu):
-        call = aclib.etc.rfunc
+        call = ablib.etc.rfunc
 
         def setmode(event, mode):
             conf.opt["tree/searchOpt"]["mode"] = mode
@@ -2185,7 +2194,7 @@ class BaseFrame(wx.Frame):
         inverse = conf.opt["tree/searchOpt"]["inverse"]
         flags = (0 if conf.opt["tree/searchOpt"]["matchcase"]
                  else re.I)
-        regex = re.compile(basic.get_enhanced_findstr(findstr), flags)
+        regex = re.compile(ubase.get_enhanced_findstr(findstr), flags)
         search_filter = (lambda x: regex.match(x))
 
         # Detect current selection
@@ -2285,7 +2294,7 @@ class BaseFrame(wx.Frame):
 
         opendir = self.GetCurWorkDir()
         fdlg = wx.FileDialog(self, _("Import students from TMO-Project"),
-                             opendir, wildcard=basic.get_fd_wildcards(1,),
+                             opendir, wildcard=ubase.get_fd_wildcards(1,),
                              style=wx.FD_OPEN | wx.FD_FILE_MUST_EXIST)
         if fdlg.ShowModal() != wx.ID_OK:
             return
@@ -2321,7 +2330,7 @@ class BaseFrame(wx.Frame):
                              "overwrite {num} existing",
                              len(upd_students)).format(num=len(upd_students))
 
-            msgdlg = aclib.ui.msgdialog.MsgDlg(
+            msgdlg = ablib.ui.msgdialog.MsgDlg(
                 self,
                 _("Select, which students you want to import ..."),
                 _("Import choice"),
@@ -2371,7 +2380,7 @@ class BaseFrame(wx.Frame):
         opendir = os.path.expanduser("~")
         fdlg = wx.FileDialog(
             self, _("Import Life and Ministry Meetings"),
-            opendir, wildcard=basic.get_fd_wildcards(4,),
+            opendir, wildcard=ubase.get_fd_wildcards(4,),
             style=wx.FD_OPEN | wx.FD_MULTIPLE | wx.FD_FILE_MUST_EXIST)
         if fdlg.ShowModal() == wx.ID_OK:
             paths = fdlg.GetPaths()
@@ -2471,7 +2480,7 @@ class BaseFrame(wx.Frame):
                 thread.wait(1)
 
         except Exception as err:
-            print("NotifyAutomaticError: {}".format(err))
+            logger.error("NotifyAutomaticError: {}".format(err))
 
     def CloudChecker(self, bmp_on, bmp_off, bmp_refresh):
         thread = threading.current_thread()
@@ -2492,7 +2501,7 @@ class BaseFrame(wx.Frame):
                 "\n \n",
                 _("The TMO-Project is opened only in read mode.\n"
                   "Subsequent modifications cannot be saved!"))
-            dlg = aclib.ui.msgdialog.MsgDlg(
+            dlg = ablib.ui.msgdialog.MsgDlg(
                 self, self.permissions.msg,
                 _("Information"),
                 style=wx.OK | wx.CENTRE | wx.STAY_ON_TOP | wx.ICON_INFORMATION)
@@ -2528,7 +2537,7 @@ class BaseFrame(wx.Frame):
                         in_progress=True)
                     wx.CallAfter(change_bmp, 0)
 
-                elif not basic.is_cloud_dir(conf.p.fname):
+                elif not ubase.is_cloud_dir(conf.p.fname):
                     conf.p.unlock()
                     self.permissions.update(
                         True,
@@ -2537,7 +2546,7 @@ class BaseFrame(wx.Frame):
                         in_progress=True)
                     wx.CallAfter(change_bmp, 0)
 
-                elif not basic.is_cloud_accessible(conf.p.fname):
+                elif not ubase.is_cloud_accessible(conf.p.fname):
                     if not conf.p or not conf.opt["general/cloudCheck"]:
                         # If project was closed or cloud check was disabled
                         # during the running cloud check!
@@ -2572,7 +2581,7 @@ class BaseFrame(wx.Frame):
                 thread.wait()
 
         except Exception as err:
-            print("CloudCheckerError: {}".format(err))
+            logger.error("CloudCheckerError: {}".format(err))
 
     def NotifyPendingStudents(self, event):
         pending_nodes = self.GetPendingNotifyNodes()
@@ -2613,8 +2622,8 @@ class BaseFrame(wx.Frame):
 
         try:
             temp = os.path.join(tempfile.gettempdir(), chm)
-            shutil.copy(chmfile, temp)
-            aclib.ospath.startfile(temp)
+            ablib.ospath.copyfile(chmfile, temp)
+            ablib.ospath.startfile(temp)
         except OSError:
             dlg = wx.MessageDialog(
                 self, _("Help is already opened!"),
@@ -2627,10 +2636,10 @@ class BaseFrame(wx.Frame):
         with open(conf.CHANGELOGFILE, "r", encoding="utf-8") as f, \
                 open(temp, "w", encoding=f.encoding) as f_temp:
             f_temp.write(f.read())
-            aclib.ospath.startfile(f_temp.name)
+            ablib.ospath.startfile(f_temp.name)
 
     def OnOpenHomepage(self, event):
-        webbrowser.open_new_tab(basic.get_web_url_lang_domain())
+        webbrowser.open_new_tab(ubase.get_web_url_lang_domain())
 
     def OnOpenJwOrg(self, event):
         webbrowser.open_new_tab("https://www.jw.org")
@@ -2655,7 +2664,7 @@ class BaseFrame(wx.Frame):
         while keepGoing:
             wx.GetApp().Yield()
             updater.join(0.1)
-            if not updater.isAlive():
+            if not updater.is_alive():
                 break
 
             if not pdlg:
@@ -2681,12 +2690,12 @@ class BaseFrame(wx.Frame):
             msgdlg.ShowModal()
             return
         elif updater.upd_version:
-            latestversion = aclib.pkginfo.Version(updater.upd_version)
+            latestversion = ablib.pkginfo.Version(updater.upd_version)
         else:
             return
 
         # Show results and reset version dependent options if necassary
-        curversion = aclib.pkginfo.Version(PKG_INFO["version"])
+        curversion = ablib.pkginfo.Version(PKG_INFO["version"])
         is_upd = latestversion > curversion
         conf.opt["newUpdAvailable"] = is_upd
         if not is_upd and not event:
@@ -2700,42 +2709,42 @@ class BaseFrame(wx.Frame):
                         app=PKG_INFO["title"])
 
         # Show update-message
-        msg = basic.escape_html(msg, {ord("\n"): "<br>"})
+        msg = ubase.escape_html(msg, {ord("\n"): "<br>"})
         htmlmsg = conf.UPDATE_INFO_TEMPLATE.format(
             message=msg,
             newversion=str(latestversion),
-            downloadurl=basic.get_web_url_lang_domain("download.html"),
+            downloadurl=ubase.get_web_url_lang_domain("download.html"),
             iconfile=conf.UPDICON,
         )
 
         title = _("Update info")
-        dlg = aclib.ui.scrollmsgdialog.ScrolledMessageDialog(
+        dlg = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
             self, title, htmlmsg,
             msgmode="HTML", size=(500, 220), style=wx.DEFAULT_DIALOG_STYLE)
-        dlg.SetFont(basic.get_font())
+        dlg.SetFont(ubase.get_font())
         dlg.ShowViewPosButton(False)
         dlg.CenterOnParent()
         dlg.ShowModal()
 
     def OnOpenUserConfigDir(self, event):
-        aclib.ospath.startfile(conf.CONFIGDIR_USER)
+        ablib.ospath.startfile(conf.CONFIGDIR_USER)
 
     def OnInfo(self, event):
         htmlmsg = conf.ABOUT_INFO_TEMPLATE.format(
             name=PKG_INFO["title"],
             changedate=PKG_INFO["date"],
             version=PKG_INFO["version"],
-            web_url=basic.get_web_url_lang_domain(),
+            web_url=ubase.get_web_url_lang_domain(),
             email="mailto:{}".format(PKG_INFO["author_email"]),
             licfile=conf.LICENSEFILE,
             iconfile=conf.APPICON,
         )
 
         title = _("About {app}").format(app=PKG_INFO["title"])
-        dlg = aclib.ui.scrollmsgdialog.ScrolledMessageDialog(
+        dlg = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
             self, title, htmlmsg,
             msgmode="HTML", size=(400, 320), style=wx.DEFAULT_DIALOG_STYLE)
-        dlg.SetFont(basic.get_font())
+        dlg.SetFont(ubase.get_font())
         dlg.ShowViewPosButton(False)
         dlg.CenterOnParent()
         dlg.ShowModal()
@@ -2745,7 +2754,7 @@ class BaseFrame(wx.Frame):
     def OnClose(self, event, restart=False):
         # Check user intervention
         if not self.CloseProject(None):
-            if not restart:  # do restart at Cancel, too!
+            if not restart:  # do restart anyhow at Cancel!
                 return
 
         # Terminate allocation list lrt scheduler

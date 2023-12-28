@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -12,11 +12,11 @@ import copy
 import wx
 from wx.adv import BitmapComboBox
 
-import aclib.ui.scrollmsgdialog
+import ablib.ui.scrollmsgdialog
 
 from tmorganizer import conf, imglib
 from tmorganizer.core import units
-from tmorganizer.utils import basic
+from tmorganizer.utils import ubase
 from tmorganizer.ui.dialogs import nameeditdlg, studyeditdlg, conflictdlg
 
 #=============================================================================#
@@ -231,19 +231,19 @@ class AllocDialog(wx.Dialog):
         item = wx.MenuItem(popupmenu, -1, _("Ignore warnings"),
                            kind=wx.ITEM_CHECK)
         popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, aclib.etc.ffunc(switch_mode, 0), item)
+        self.Bind(wx.EVT_MENU, ablib.etc.ffunc(switch_mode, 0), item)
         item.Check(conf.opt["adlg/warnMode"] == 0)
 
         item = wx.MenuItem(popupmenu, -1, _("Respect warnings"),
                            kind=wx.ITEM_CHECK)
         popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, aclib.etc.ffunc(switch_mode, 1), item)
+        self.Bind(wx.EVT_MENU, ablib.etc.ffunc(switch_mode, 1), item)
         item.Check(conf.opt["adlg/warnMode"] == 1)
 
         item = wx.MenuItem(popupmenu, -1, _("Show warnings (Manual mode)"),
                            kind=wx.ITEM_CHECK)
         popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, aclib.etc.ffunc(switch_mode, 2), item)
+        self.Bind(wx.EVT_MENU, ablib.etc.ffunc(switch_mode, 2), item)
         item.Check(conf.opt["adlg/warnMode"] == 2)
 
         rect = self.tb1.GetRect()
@@ -290,11 +290,11 @@ class AllocDialog(wx.Dialog):
 
     def ShowMultiAllocateInfo(self, event):
         title = _("Information")
-        dlg = aclib.ui.scrollmsgdialog.ScrolledMessageDialog(
+        dlg = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
             self, title,
             conf.MULTI_ALLOCATE_INFO_TEMPLATE, msgmode="WEBVIEW",
             size=(400, 350))
-        dlg.SetFont(basic.get_font())
+        dlg.SetFont(ubase.get_font())
         dlg.CenterOnParent()
         dlg.ShowModal()
 
@@ -427,7 +427,7 @@ class AllocDialog(wx.Dialog):
 
         # Set combobox items
         bmp = imglib.bmp(r"atype")
-        basic.SetComboBoxItems(self.cb1, items, sel, bmp)
+        ubase.SetComboBoxItems(self.cb1, items, sel, bmp)
 
     def BuildAModeList(self):
         sname = self.student.name
@@ -500,7 +500,7 @@ class AllocDialog(wx.Dialog):
                 if max(nname):
                     sel = len(items) - 2
 
-        basic.SetComboBoxItems(self.cb2, items, sel, bitmaps)
+        ubase.SetComboBoxItems(self.cb2, items, sel, bitmaps)
 
     #==========#
 

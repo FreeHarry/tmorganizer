@@ -1,10 +1,10 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
-Shows a dialog for pasting copyied/cut nodes within schedule panel.
+Shows a dialog for pasting copied/cut nodes within schedule panel.
 """
 
 import wx
@@ -35,8 +35,10 @@ class PasteDialog(wx.Dialog):
 
         self.st2 = wx.StaticText(self, -1, message)
 
-        self.sc1 = wx.SpinCtrl(self, -1, "1", size=(50, -1))
+        self.sc1 = wx.SpinCtrl(self, -1, "1")
         self.sc1.SetRange(1, 100)
+        self.sc1.SetMinSize(self.sc1.GetSizeFromTextSize(
+                            self.sc1.GetTextExtent('0' * 3)))
         self.sc1.SetToolTip(_("Amount of nodes"))
 
         ntypes = [_("Folder node"), _("Assignment node")]

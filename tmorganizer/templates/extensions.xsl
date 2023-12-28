@@ -2,7 +2,7 @@
 <!-- *********************************************************************** -->
 <!-- Collection of extended xslt functions usable in XSL-Templates -->
 <!-- Usage: The current state loads the translation messages into scope -->
-<!-- Author: Hanöfner Harald -->
+<!-- Author: Harald Hanöfner -->
 <!-- *********************************************************************** -->
 
 <xsl:stylesheet version="1.0"

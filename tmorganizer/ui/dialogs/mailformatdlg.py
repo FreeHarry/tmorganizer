@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -15,7 +15,7 @@ import wx
 import wx.stc as stc
 
 from tmorganizer import conf, i18n
-from tmorganizer.utils import basic
+from tmorganizer.utils import ubase
 
 
 #=============================================================================#
@@ -30,7 +30,7 @@ class StcHtmlTextCtrl(stc.StyledTextCtrl):
         self.SetUseHorizontalScrollBar(False)
         self.SetIndent(2)
         self.SetUseTabs(False)
-        self.SetFont(basic.get_font())
+        self.SetFont(ubase.get_font())
 
     def setLexHtml(self):
         self.SetLexer(stc.STC_LEX_HTML)

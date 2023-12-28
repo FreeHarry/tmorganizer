@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -14,7 +14,7 @@ from wx.adv import BitmapComboBox
 
 from tmorganizer import conf, imglib
 from tmorganizer.core import units
-from tmorganizer.utils import basic
+from tmorganizer.utils import ubase
 from tmorganizer.ui import baselist
 
 COLUMNS = (
@@ -28,7 +28,7 @@ COLUMNS = (
                     sorter=lambda d: d.number,
                     ),
     baselist.Column(_("Last date"), 90, wx.LIST_FORMAT_RIGHT,
-                    getter=lambda d: basic.uts(d.dt, conf.DATE_FORM_STD),
+                    getter=lambda d: ubase.uts(d.dt, conf.DATE_FORM_STD),
                     sorter=lambda d: d.dt or conf.EPOCHE_DATE,
                     ),
 )

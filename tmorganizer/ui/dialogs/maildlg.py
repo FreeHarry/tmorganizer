@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -12,7 +12,7 @@ import wx
 from tmorganizer import conf
 from tmorganizer.ui import baselist
 
-import aclib.ui.pwddialog
+import ablib.ui.pwddialog
 
 COLUMNS = (
     baselist.Column(_("Date"), 150, wx.LIST_FORMAT_LEFT,
@@ -87,7 +87,7 @@ class MailDialog(wx.Dialog):
 
         # The first control hide the pwd, second shows it
         self.st2 = wx.StaticText(self, -1, _("Password:"))
-        self.pwdField = aclib.ui.pwddialog.PwdField(
+        self.pwdField = ablib.ui.pwddialog.PwdField(
             self, password, size=(250, -1))
 
         self.cb1 = wx.CheckBox(self, -1, _("Mail 'Cc' to assistants, too"))

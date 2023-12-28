@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -11,7 +11,7 @@ import wx
 from wx.adv import BitmapComboBox, DatePickerCtrl
 
 from tmorganizer import conf, imglib
-from tmorganizer.utils import basic
+from tmorganizer.utils import ubase
 
 
 class BlockerEditDialog(wx.Dialog):
@@ -41,10 +41,10 @@ class BlockerEditDialog(wx.Dialog):
         self.dpc1 = DatePickerCtrl(
             self, -1, style=(self.start and wx.adv.DP_DROPDOWN or
                              wx.adv.DP_DROPDOWN | wx.adv.DP_ALLOWNONE))
-        self.dpc1.SetRange(basic.conv_pydt2wxdt(conf.MIN_DATE),
-                           basic.conv_pydt2wxdt(conf.MAX_DATE))
+        self.dpc1.SetRange(ubase.conv_pydt2wxdt(conf.MIN_DATE),
+                           ubase.conv_pydt2wxdt(conf.MAX_DATE))
         if self.start:
-            self.dpc1.SetValue(basic.conv_pydt2wxdt(self.start))
+            self.dpc1.SetValue(ubase.conv_pydt2wxdt(self.start))
         self.dpc1.Bind(wx.adv.EVT_DATE_CHANGED, self.OnStartDateChanged)
         self.dpc1.Enable(self.dates_enabled)
 
@@ -53,10 +53,10 @@ class BlockerEditDialog(wx.Dialog):
         self.dpc2 = DatePickerCtrl(
             self, -1, style=(self.end and wx.adv.DP_DROPDOWN or
                              wx.adv.DP_DROPDOWN | wx.adv.DP_ALLOWNONE))
-        self.dpc2.SetRange(basic.conv_pydt2wxdt(conf.MIN_DATE),
-                           basic.conv_pydt2wxdt(conf.MAX_DATE))
+        self.dpc2.SetRange(ubase.conv_pydt2wxdt(conf.MIN_DATE),
+                           ubase.conv_pydt2wxdt(conf.MAX_DATE))
         if self.end:
-            self.dpc2.SetValue(basic.conv_pydt2wxdt(self.end))
+            self.dpc2.SetValue(ubase.conv_pydt2wxdt(self.end))
         self.dpc2.Enable(self.dates_enabled)
 
         stbox2 = wx.StaticBox(self, -1, _("Comment"))
@@ -137,7 +137,7 @@ class BlockerEditDialog(wx.Dialog):
 
         # Set combobox items
         bmp = imglib.bmp(r"mnode")
-        basic.SetComboBoxItems(self.cb1, items, sel, bmp)
+        ubase.SetComboBoxItems(self.cb1, items, sel, bmp)
 
     def DisableMtypAndDatesEdit(self):
         self.cb1.Enable(False)
@@ -153,13 +153,13 @@ class BlockerEditDialog(wx.Dialog):
         wxdt1 = self.dpc1.GetValue()
         if not wxdt1.IsValid():
             return None
-        return basic.conv_wxdt2pydt(wxdt1).date()
+        return ubase.conv_wxdt2pydt(wxdt1).date()
 
     def GetEndDate(self):
         wxdt2 = self.dpc2.GetValue()
         if not wxdt2.IsValid():
             return None
-        return basic.conv_wxdt2pydt(wxdt2).date()
+        return ubase.conv_wxdt2pydt(wxdt2).date()
 
     def GetComment(self):
         return self.tc2.GetValue().strip()

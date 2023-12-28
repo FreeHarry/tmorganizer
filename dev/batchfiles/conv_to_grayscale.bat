@@ -1,4 +1,10 @@
+:: Author and Copyright © 2011-2020 Harald Hanöfner
+:: MIT License
+::
+:: Convert png-files to grayscale.
+
 @echo off
+chcp 65001 >nul
 title Convert png-files to grayscale
 
 REM set images root

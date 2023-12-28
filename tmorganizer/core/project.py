@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -71,6 +71,7 @@ import os
 import glob
 import zipfile
 import pickle
+import logging
 import time
 import datetime
 import io
@@ -84,7 +85,10 @@ if os.name == "nt":
 from tmorganizer import PKG_INFO, conf
 from tmorganizer.core import units, sets
 from tmorganizer.parsing import epubparser
-from tmorganizer.utils import basic
+from tmorganizer.utils import ubase
+
+
+logger = logging.getLogger(__name__)
 
 DATA_VERSION = (1, 8, 0)
 _Revision = namedtuple("Revision", ["date", "appid", "user"])
@@ -148,7 +152,7 @@ class Project:
         msgdlg = wx.MessageDialog(None, str(err), title, wx.OK | wx.ICON_ERROR)
         msgdlg.ShowModal()
 
-    def __get_project_info(self, mode="PInfo"):
+    def __get_project_info(self, mode, duration):
         """Returns a project info message string"""
         meetings = len(self.meetings)
         students = len(self.students)
@@ -158,10 +162,11 @@ class Project:
         studytables = len(self.properties["studies"])
         mmodels = len(self.mmodels.models)
         mblocker = len(self.mblocker.blockers)
-        msg = ("{}: {} meetings, {} students, {} sgroups, {} atypes, "
-               "{} asstypes, {} study tables, {} mmodels, {} mblocker").format(
+        msg = ("{} {} meetings, {} students, {} sgroups, {} atypes, "
+               "{} asstypes, {} study tables, {} mmodels, {} mblocker"
+               ", in {:.3f} sec").format(
                mode, meetings, students, sgroups, atypes, asstypes,
-               studytables, mmodels, mblocker)
+               studytables, mmodels, mblocker, duration)
         return msg
 
     def __verify_version_updates(self, data, typ=None):
@@ -343,7 +348,7 @@ class Project:
 
             # Simple status output
             duration = time.perf_counter() - tstart
-            print(self.__get_project_info("Read [{:.3f}s]".format(duration)))
+            logger.info(self.__get_project_info("Read", duration))
 
             self.__is_read = True
             return True
@@ -385,7 +390,7 @@ class Project:
 
             # Simple status output
             duration = time.perf_counter() - tstart
-            print(self.__get_project_info("Save [{:.3f}s]".format(duration)))
+            logger.info(self.__get_project_info("Saved", duration))
 
             return True
 
@@ -431,7 +436,7 @@ class Project:
                     user = f.readline().strip()
                     access[path] = _Revision(date, appid, user)
             except Exception as err:
-                print("AccessFileReadError: {}".format(err))  # only logging
+                logger.error("AccessFileReadError: {}".format(err))
         return access
 
     def lock(self, upd_mode=0, attempts=10, interval=0.1):
@@ -448,7 +453,7 @@ class Project:
             return
 
         # Purge existing, obsolete access files
-        self.purge(appid_pattern=basic.get_appid())
+        self.purge(appid_pattern=ubase.get_appid())
 
         # Try to write the accessfile with the given number of attempts
         for i in range(attempts):
@@ -468,14 +473,14 @@ class Project:
                     win32file.SetFileAttributesW(self.access_file, 2)
                 return True
             except Exception as err:
-                print("AccessFileWriteError: {}".format(err))  # only logging
+                logger.error("AccessFileWriteError: {}".format(err))
                 time.sleep(interval)
 
     def unlock(self):
         """Unlock the current project (it removes the access file)"""
         if not self.fname:
             return
-        basic.remove_path(self.access_file)
+        ubase.remove_path(self.access_file)
 
     def purge(self, appid_pattern=None, user_pattern=None, exclude_self=True):
         """
@@ -491,7 +496,7 @@ class Project:
         for path, info in self.get_access_info(exclude_self).items():
             if appid_pattern and fnmatch.fnmatch(info.appid, appid_pattern) or \
                     user_pattern and fnmatch.fnmatch(info.user, user_pattern):
-                basic.remove_path(path)
+                ubase.remove_path(path)
 
     #==========#
 
@@ -589,7 +594,7 @@ class Project:
         pobj_stream = io.BytesIO()
         subdata = getattr(self, typ)
         for obj in subdata:
-            pickle.dump(obj, pobj_stream, -1)
+            pickle.dump(obj, pobj_stream, 4)
             self.progress_func(1)
 
         zfile_obj.writestr(typ, pobj_stream.getvalue())
@@ -632,7 +637,7 @@ class Project:
         Write attributes to zipfile.
         zfile_obj = the open zipfile.ZipFile instance
         """
-        pobj = pickle.dumps(self.attributes, -1)
+        pobj = pickle.dumps(self.attributes, 4)
         zfile_obj.writestr("attributes", pobj)
 
     def write_properties(self, zfile_obj):
@@ -640,7 +645,7 @@ class Project:
         Write properties to zipfile.
         zfile_obj = the open zipfile.ZipFile instance
         """
-        pobj = pickle.dumps(self.properties, -1)
+        pobj = pickle.dumps(self.properties, 4)
         zfile_obj.writestr("properties", pobj)
 
     def write_mmodels(self, zfile_obj):
@@ -648,7 +653,7 @@ class Project:
         Write mmodels to zipfile.
         zfile_obj = the open zipfile.ZipFile instance
         """
-        pobj = pickle.dumps(self.mmodels, -1)
+        pobj = pickle.dumps(self.mmodels, 4)
         zfile_obj.writestr("mmodels", pobj)
 
     def write_mblocker(self, zfile_obj):
@@ -656,7 +661,7 @@ class Project:
         Write mblocker to zipfile.
         zfile_obj = the open zipfile.ZipFile instance
         """
-        pobj = pickle.dumps(self.mblocker, -1)
+        pobj = pickle.dumps(self.mblocker, 4)
         zfile_obj.writestr("mblocker", pobj)
 
     #==========#
@@ -678,7 +683,7 @@ class Project:
                 return
 
         self.fname = os.path.abspath(fname)
-        uuid = basic.get_uuid().hex
+        uuid = ubase.get_uuid().hex
         fdir, fbase = os.path.split(self.fname)
         self.access_file = os.path.join(
             fdir, self.access_file_templ.format(fbase, uuid))
@@ -726,8 +731,8 @@ class Project:
     def get_new_revision(self, as_string=False):
         """Return a new revision info for the database"""
         date = datetime.datetime.today().isoformat()
-        appid = basic.get_appid()
-        user = basic.get_user()
+        appid = ubase.get_appid()
+        user = ubase.get_user()
         revision = _Revision(date, appid, user)
         if as_string:
             return "\n".join(revision)
@@ -750,17 +755,17 @@ class Project:
         unique_attr = [
             (r"p_version", conf.opt["version"]),
             (r"p_db_version", self.get_version(True)),
-            (r"p_appid", basic.get_appid()),
+            (r"p_appid", ubase.get_appid()),
             (r"p_lang", conf.transl.language),
             (r"p_lang_templates", conf.opt["print/language"]),
             (r"p_cdt_iso", str(dt.isoformat())),
-            (r"p_cdt_str", basic.uts(dt, conf.DT_FORM_MEETING)),
-            (r"p_cdate_str", basic.uts(dt, conf.DATE_FORM_STD)),
-            (r"p_ctime_str", basic.uts(dt, conf.TIME_FORM_STD)),
+            (r"p_cdt_str", ubase.uts(dt, conf.DT_FORM_MEETING)),
+            (r"p_cdate_str", ubase.uts(dt, conf.DATE_FORM_STD)),
+            (r"p_ctime_str", ubase.uts(dt, conf.TIME_FORM_STD)),
             (r"p_congregation", self.properties.get(r"congregation", "")),
             (r"p_description", self.properties.get(r"description", "")),
             (r"p_notes", self.properties.get(r"notes", "")),
-            (r"p_cuser", basic.get_user()),
+            (r"p_cuser", ubase.get_user()),
         ]
 
         if as_dict:

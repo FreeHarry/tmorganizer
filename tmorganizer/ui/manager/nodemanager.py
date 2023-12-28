@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -13,13 +13,13 @@ import datetime
 
 import wx
 
-import aclib.etc
-import aclib.ui.msgdialog
-import aclib.lrtscheduler
+import ablib.etc
+import ablib.ui.msgdialog
+import ablib.lrtscheduler
 
 from tmorganizer import conf, imglib, printing, mailing
 from tmorganizer.core import units
-from tmorganizer.utils import basic
+from tmorganizer.utils import ubase
 from tmorganizer.ui import nodelist, searchctrl
 from tmorganizer.ui.dialogs import nodeeditdlg, checkdlg
 from tmorganizer.ui.manager import studentmanager
@@ -56,7 +56,7 @@ class NodeManager(wx.Dialog):
         self.is_modify = False
 
         # Create lrt scheduler
-        self.lrt_scheduler = aclib.lrtscheduler.LrtScheduler()
+        self.lrt_scheduler = ablib.lrtscheduler.LrtScheduler()
 
         # Build widgets
 
@@ -250,7 +250,7 @@ class NodeManager(wx.Dialog):
         self.searchc1.SetMenu(self.CreateFilterMenu(wx.Menu()))
 
     def CreateFilterMenu(self, popupmenu):
-        call = aclib.etc.rfunc
+        call = ablib.etc.rfunc
         curmode = conf.opt["nlist/searchOpt"]["mode"]
 
         for mode in range(len(FILTER_MODES)):
@@ -325,7 +325,7 @@ class NodeManager(wx.Dialog):
         if not filterstr:
             return
         else:
-            regex = re.compile(basic.get_enhanced_findstr(filterstr), flags)
+            regex = re.compile(ubase.get_enhanced_findstr(filterstr), flags)
             return regex.match
 
     #==========#
@@ -465,7 +465,7 @@ class NodeManager(wx.Dialog):
             len(sel)).format(num=len(sel))
         msg += "\n" + _("It resets all student dependent attributes.")
         cbox = _("Delete completely")
-        msgdlg = aclib.ui.msgdialog.MsgDlg(
+        msgdlg = ablib.ui.msgdialog.MsgDlg(
             self, msg, _("Clear/Delete?"), checks=[(cbox, 0)],
             style=wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION)
         msgdlg.SetMinSize((350, -1))

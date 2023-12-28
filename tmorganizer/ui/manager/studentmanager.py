@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -13,13 +13,13 @@ import re
 
 import wx
 
-import aclib.vcard
-import aclib.lrtscheduler
-import aclib.ui.msgdialog
+import ablib.vcard
+import ablib.lrtscheduler
+import ablib.ui.msgdialog
 
 from tmorganizer import conf, imglib, printing
 from tmorganizer.core import units
-from tmorganizer.utils import basic, replagent
+from tmorganizer.utils import ubase, replagent
 from tmorganizer.ui.panels import detailspanel
 from tmorganizer.ui import studentlist, searchctrl
 from tmorganizer.ui.dialogs import studenteditdlg, studentimportdlg, checkdlg
@@ -47,7 +47,7 @@ class StudentManager(wx.Dialog):
         self.is_modify = False
 
         # Create lrt scheduler
-        self.lrt_scheduler = aclib.lrtscheduler.LrtScheduler()
+        self.lrt_scheduler = ablib.lrtscheduler.LrtScheduler()
 
         # Toolbars
         self.tb1 = wx.ToolBar(self, -1, style=wx.TB_FLAT | wx.TB_NODIVIDER)
@@ -64,7 +64,7 @@ class StudentManager(wx.Dialog):
 
         self.tb1.AddSeparator()
 
-        self.searchc1 = searchctrl.SearchCtrl(self, size=(150, -1))
+        self.searchc1 = searchctrl.SearchCtrl(self)
         self.searchc1.Bind(wx.EVT_TEXT, self.OnSearch)
 
         #
@@ -363,7 +363,7 @@ class StudentManager(wx.Dialog):
             search_filter = None
         else:
             regex = re.compile(
-                basic.get_enhanced_findstr(findstr), re.I)
+                ubase.get_enhanced_findstr(findstr), re.I)
             search_filter = (lambda x: regex.match(x))
         # Set search columns
         columns = self.filter_cols
@@ -449,7 +449,7 @@ class StudentManager(wx.Dialog):
         opendir = os.path.expanduser("~")
         fdlg = wx.FileDialog(
             self, _("Import student data from vCard-files"),
-            opendir, wildcard=basic.get_fd_wildcards(3,),
+            opendir, wildcard=ubase.get_fd_wildcards(3,),
             style=wx.FD_OPEN | wx.FD_MULTIPLE | wx.FD_FILE_MUST_EXIST)
         if fdlg.ShowModal() != wx.ID_OK:
             return
@@ -463,7 +463,7 @@ class StudentManager(wx.Dialog):
 
         # Read vcard files and build studentdata
         try:
-            vcardreader = aclib.vcard.LimitedVcardReader()
+            vcardreader = ablib.vcard.LimitedVcardReader()
             vcardreader.read_vcard_files(paths)
 
             studentdata = []
@@ -498,8 +498,8 @@ class StudentManager(wx.Dialog):
                 phone, phone_state = studn[2]
                 email, email_state = studn[3]
 
-                phones = basic.splitname(phone, ",")
-                emails = basic.splitname(email, ",")
+                phones = ubase.splitname(phone, ",")
+                emails = ubase.splitname(email, ",")
 
                 # Build searching name pattern
                 if name_state == COLOR_IGNORE and firstname_state == COLOR_IGNORE:
@@ -509,7 +509,7 @@ class StudentManager(wx.Dialog):
                 elif firstname_state == COLOR_IGNORE:
                     pattern = name+"*"
                 else:
-                    pattern = basic.joinname((name, firstname))
+                    pattern = ubase.joinname((name, firstname))
 
                 # Search existing students
                 students = conf.p.students.filter(
@@ -523,9 +523,9 @@ class StudentManager(wx.Dialog):
                         else:
                             newstudent = units.Student((name, firstname))
                         if phone_state != COLOR_IGNORE:
-                            newstudent.phone_no = basic.joinname(phones, ", ")
+                            newstudent.phone_no = ubase.joinname(phones, ", ")
                         if email_state != COLOR_IGNORE:
-                            newstudent.mailto = basic.joinname(emails, ", ")
+                            newstudent.mailto = ubase.joinname(emails, ", ")
                         new_students.add(newstudent)
                     continue
 
@@ -535,27 +535,27 @@ class StudentManager(wx.Dialog):
 
                     # Update phone
                     if phone_state == COLOR_ALLOCATE and not student.phone_no:
-                        updstudent.phone_no = basic.joinname(phones, ", ")
+                        updstudent.phone_no = ubase.joinname(phones, ", ")
                     elif phone_state == COLOR_REPLACE:
-                        updstudent.phone_no = basic.joinname(phones, ", ")
+                        updstudent.phone_no = ubase.joinname(phones, ", ")
                     elif phone_state == COLOR_COMBINE:
-                        updphones = basic.splitname(updstudent.phone_no, ",")
+                        updphones = ubase.splitname(updstudent.phone_no, ",")
                         for p in phones:
                             if p not in updphones:
                                 updphones.append(p)
-                        updstudent.phone_no = basic.joinname(updphones, ", ")
+                        updstudent.phone_no = ubase.joinname(updphones, ", ")
 
                     # Update email
                     if email_state == COLOR_ALLOCATE and not student.mailto:
-                        updstudent.mailto = basic.joinname(emails, ", ")
+                        updstudent.mailto = ubase.joinname(emails, ", ")
                     elif email_state == COLOR_REPLACE:
-                        updstudent.mailto = basic.joinname(emails, ", ")
+                        updstudent.mailto = ubase.joinname(emails, ", ")
                     elif email_state == COLOR_COMBINE:
-                        updmails = basic.splitname(updstudent.mailto, ",")
+                        updmails = ubase.splitname(updstudent.mailto, ",")
                         for e in emails:
                             if e not in updmails:
                                 updmails.append(e)
-                        updstudent.mailto = basic.joinname(updmails, ", ")
+                        updstudent.mailto = ubase.joinname(updmails, ", ")
 
                     # Put to update queue if something changed
                     if updstudent.phone_no != student.phone_no or \
@@ -568,7 +568,7 @@ class StudentManager(wx.Dialog):
             msg_u = ngettext("update one existing", "update {num} existing",
                              len(upd_students)).format(num=len(upd_students))
 
-            msgdlg = aclib.ui.msgdialog.MsgDlg(
+            msgdlg = ablib.ui.msgdialog.MsgDlg(
                 self,
                 _("Select, which students you want to import ..."),
                 _("Import choice"),
@@ -702,7 +702,7 @@ class StudentManager(wx.Dialog):
             len(students)).format(num=len(students))
         msg += "\n" + _("(Generated from the firstname)")
         cbox = _("Reset also existing abbreviations")
-        msgdlg = aclib.ui.msgdialog.MsgDlg(
+        msgdlg = ablib.ui.msgdialog.MsgDlg(
             self, msg,
             _("Generate abbreviations?"), checks=[(cbox, 0)],
             style=wx.YES_NO | wx.ICON_INFORMATION)
@@ -731,7 +731,7 @@ class StudentManager(wx.Dialog):
 
             firstname = student.name[1]
             exclude = conf.p.students.get_abbreviations(student)
-            student.afname = basic.abbrevname(firstname, exclude)
+            student.afname = ubase.abbrevname(firstname, exclude)
             self.is_modify = True
 
         self.studentlist.Thaw()

@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -11,7 +11,7 @@ import wx
 import wx.html
 import wx.html2 as webview
 
-from tmorganizer.utils import basic
+from tmorganizer.utils import ubase
 
 
 #=============================================================================#
@@ -29,7 +29,7 @@ class DetailsPanel(wx.Panel):
             self.webview.EnableContextMenu(False)
         else:
             self.webview = wx.html.HtmlWindow(self)
-            font = basic.get_font()
+            font = ubase.get_font()
             self.webview.SetStandardFonts(font.GetPointSize(),
                                           font.GetFaceName())
             self.webview.SetBorders(5)
@@ -47,7 +47,7 @@ class DetailsPanel(wx.Panel):
         if event.ControlDown():
             if key == ord("C"):
                 text = self.webview.SelectionToText()
-                basic.set_clipbrd_text(text)
+                ubase.set_clipbrd_text(text)
         event.Skip()
 
     def SetPage(self, html):

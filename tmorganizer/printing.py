@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -16,16 +16,16 @@ import codecs
 
 import wx
 
-import aclib.ui.console
+import ablib.ui.console
 
 from tmorganizer import conf
 from tmorganizer.core import units
-from tmorganizer.utils import basic
+from tmorganizer.utils import ubase
 from tmorganizer.ui.dialogs import printdlg
 
 
 # Some definitions
-XMLNS = r"http://4hy.de/tmorganizer/printing"
+XMLNS = "http://4hy.de/tmorganizer/printing"
 XMLHEAD = """
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <!-- *********************************************************************** -->
@@ -60,7 +60,7 @@ _temporary_paths = []
 def _remove_temp():
     """Delete temporary files or dirs"""
     for tempf in _temporary_paths:
-        basic.remove_path(tempf)
+        ubase.remove_path(tempf)
 
 
 atexit.register(_remove_temp)
@@ -112,7 +112,7 @@ class XMLBase:
             return ""
         sl = []
         for a, value in sorted(attr.items()):
-            sl.append('{}="{}"'.format(a, basic.escape_html(value)))
+            sl.append('{}="{}"'.format(a, ubase.escape_html(value)))
         return " " + " ".join(sl)
 
     #==========#
@@ -129,7 +129,7 @@ class XMLBase:
             line = "<{}{}>".format(tag, sattr)
         else:
             sattr = self.__conv_attr_dict2str(attr)
-            etext = basic.escape_html(text)
+            etext = ubase.escape_html(text)
             line = "<{}{}>{}</{}>".format(tag, sattr, etext, tag)
 
         # Reduce level
@@ -178,7 +178,7 @@ class PrintBase:
     def _print_xsl2pdf(self, templatepath, template_name, xmltext):
         # Print/save xml
         if not templatepath:
-            fdlg = wx.FileDialog(self.parent, _("Save XML-file"),
+            fdlg = wx.FileDialog(self.parent, _("Save xml-file"),
                                  "", template_name,
                                  wildcard="XML file (*.xml)|*.xml",
                                  style=wx.FD_SAVE)
@@ -204,7 +204,7 @@ class PrintBase:
 
         # Detect the converter
         for searchpath in [conf.CONFIGDIR_USER, conf.CONFIGDIR]:
-            converter = basic.get_abs_dir(conf.opt["print/convCmd"],
+            converter = ubase.get_abs_dir(conf.opt["print/convCmd"],
                                           cwd=searchpath)
             if os.path.exists(converter):
                 break
@@ -231,9 +231,9 @@ class PrintBase:
             pdfpath += ".pdf"
 
         if self.save_pdf2path:
-            fdlg = wx.FileDialog(self.parent, _("Save PDF-file"),
+            fdlg = wx.FileDialog(self.parent, _("Save pdf-file"),
                                  *os.path.split(pdfpath),
-                                 wildcard=basic.get_fd_wildcards(5),
+                                 wildcard=ubase.get_fd_wildcards(5),
                                  style=wx.FD_SAVE)
             if fdlg.ShowModal() != wx.ID_OK:
                 return
@@ -244,7 +244,7 @@ class PrintBase:
             raise PrintError("Pdf output dir '{}' does not exist!".format(
                 pdfdir))
         elif os.path.exists(pdfpath):
-            basic.remove_path(pdfpath, silent=False)
+            ubase.remove_path(pdfpath, silent=False)
 
         # Write xml file
         xmlpath = os.path.join(tempdir, template_name + ".xml")
@@ -271,7 +271,7 @@ class PrintBase:
             dlg.Update()
             self.parent.Update()
 
-            textout = aclib.ui.console.RedirectTextOut(dlg.console)
+            textout = ablib.ui.console.RedirectTextOut(dlg.console)
 
             def echo(s): return textout.write(s+"\n")
 
@@ -410,7 +410,7 @@ class PrintTemplate(PrintBase):
     #==========#
 
     def print_it(self, template="", whole_weeks=False, xml_output=False):
-        usertempdir = basic.get_abs_dir(conf.opt["print/userTempDir"],
+        usertempdir = ubase.get_abs_dir(conf.opt["print/userTempDir"],
                                         cwd=conf.CONFIGDIR_USER)
         selprio = 0
         atypes = set()
@@ -440,7 +440,7 @@ class PrintTemplate(PrintBase):
             for templ, name in conf.STD_TEMPLATES:
                 path = os.path.join(conf.TEMPLDIR, templ)
                 templates.append((path, name, True))
-            for templ in basic.get_files2dir(usertempdir, 1, r".*\.(xsl)$"):
+            for templ in ubase.get_files2dir(usertempdir, 1, r".*\.(xsl)$"):
                 path = os.path.join(usertempdir, templ)
                 templates.append((path, os.path.splitext(templ)[0], False))
 

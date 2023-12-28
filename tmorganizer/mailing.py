@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -21,10 +21,10 @@ from email.mime.multipart import MIMEMultipart
 
 import wx
 
-import aclib.ui.scrollmsgdialog
+import ablib.ui.scrollmsgdialog
 
 from tmorganizer import PKG_INFO, conf, i18n
-from tmorganizer.utils import basic, admin, replagent
+from tmorganizer.utils import ubase, admin, replagent
 from tmorganizer.ui.dialogs import maildlg
 
 
@@ -118,15 +118,18 @@ def log(logfunc, msg):
     logfunc("\n".join(msglines)[LOG_INDENT:])
 
 
-# Create the logger
-logger = logging.getLogger('email_notification')
-logger.setLevel(logging.DEBUG)
+# Create the logger. This logger is isolated and will not propagate to its
+# parent. Only writes to the message dialog and the specific logfile.
+logfrm = logging.Formatter("%(asctime)s [%(levelname)-8s] %(message)s",
+                           "%Y-%m-%d %H:%M:%S")
+
+logger = logging.getLogger(__name__)
+logger.setLevel(logging.INFO)
+logger.propagate = False
 
 msg_stream = MsgStream()
 sh = logging.StreamHandler(msg_stream)
-frm = logging.Formatter("%(asctime)s [%(levelname)-8s] %(message)s",
-                        "%d.%m.%Y %H:%M:%S")
-sh.setFormatter(frm)
+sh.setFormatter(logfrm)
 logger.addHandler(sh)
 
 #=============================================================================#
@@ -159,13 +162,13 @@ class Email:
         log(logger.info, "Quit server connection")
 
     def send(self, fromaddr, toaddr, ccaddr, subject, msg_part, ics_part=None):
-        toaddr_list = basic.splitname(toaddr, ",")
+        toaddr_list = ubase.splitname(toaddr, ",")
         outer = MIMEMultipart("mixed")
         outer['Subject'] = subject.strip()
         outer['From'] = formataddr((self.username, fromaddr))
         outer['To'] = ", ".join(toaddr_list)
         if ccaddr:
-            ccaddr_list = basic.splitname(ccaddr, ",")
+            ccaddr_list = ubase.splitname(ccaddr, ",")
             outer['cc'] = ", ".join(ccaddr_list)
             toaddr_list.extend(ccaddr_list)  # add cc adresses to recipients
 
@@ -298,7 +301,7 @@ class EmailNotification(Email):
 
         # Build text
         if return_html:
-            font = basic.get_font()  # as default font in html
+            font = ubase.get_font()  # as default font in html
             code = ["    <span>{}</span><br>".format(l) for l in tidylines]
             text = HTML_WRAPPER.format(facename=font.GetFaceName(),
                                        size=font.GetPointSize(),
@@ -320,18 +323,18 @@ class EmailNotification(Email):
         utcnow = datetime.datetime.utcnow()
         utcstart = combi.n.get_exact_dt().astimezone(tz=datetime.timezone.utc)
 
-        dtinit = basic.uts(combi.n.get_dt(), dtform)
-        dtstart = basic.uts(utcstart, dtform)
+        dtinit = ubase.uts(combi.n.get_dt(), dtform)
+        dtstart = ubase.uts(utcstart, dtform)
         dlength = datetime.timedelta(minutes=combi.n.length[0])
-        dtend = basic.uts(utcstart + dlength, dtform)
-        dtstamp = basic.uts(utcnow, dtform)
+        dtend = ubase.uts(utcstart + dlength, dtform)
+        dtstamp = ubase.uts(utcnow, dtform)
         dtmodified = dtstamp
 
         uid = "{}@{}".format(str(dtinit+mapping["n_index"]), PKG_INFO["label"])
         uid = hashlib.md5(uid.encode("utf-8")).hexdigest()
 
         sender = self.username
-        curuser = basic.get_user("")
+        curuser = ubase.get_user("")
         if curuser and curuser != sender:
             sender = "{} ({})".format(curuser, sender)
         location = mapping["p_congregation"]
@@ -392,9 +395,9 @@ class EmailNotification(Email):
 
         # Show message view
         msgtitle = _("Wait for sending e-mail notifications ...")
-        msgview = aclib.ui.scrollmsgdialog.ScrolledMessageDialog(
+        msgview = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
             self.parent, msgtitle, "", size=(850, 500))
-        msgview.SetFont(basic.get_mono_font())
+        msgview.SetFont(ubase.get_mono_font())
         msgview.CenterOnParent()
         msgview.Disable()
         msgview.Show()

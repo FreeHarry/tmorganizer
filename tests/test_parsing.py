@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2004-2019
-# License:    MIT License
+# Author and Copyright © 2004-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -26,12 +26,12 @@ class BaseTests(unittest.TestCase):
             if os.path.isdir(subpath):
                 pattern = os.path.join(subpath, "*.epub")
                 for fname in sorted(glob.glob(pattern)):
-                    # 1: Remove all images from epub file, if necessary, to
+                    # Remove all images from epub file, if necessary, to
                     # store the epub file only with a minimized size.
                     epub_simplifier = epubsimplifier.EpubSimplifier(fname)
                     epub_simplifier.squeeze(["OEBPS/images/*"])
 
-                    # 2: Check the parsing of the epub file and output it
+                    # Check the parsing of the epub file and output it
                     print(epubparser.EpubImporter(fname))
                     print("="*79)
 

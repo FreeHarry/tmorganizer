@@ -2,6 +2,21 @@
 All notable changes to TMOrganizer will be documented in this file.
 
 ---
+## [2.3] - 2020-04-06
+
+### Changed
+- The website is now available via 'https'. Also the links within the
+  TMOrganizer are changed to 'https'.
+- Implement improved logging and debug mode internally.
+- Help manual updated and optimized.
+
+### Fixed
+- Failing language detection when importing epub files if the internal language
+  in the epub file is wrong.
+- LM-Meeting import fails because of a inadequate determination/recognition of
+  single weeks in epub files.
+
+---
 ## [2.2.post2] - 2019-08-03
 
 ### Fixed
@@ -483,5 +498,5 @@ Happy to announce this release ...
 Initial release. The birth.
 
 ---
-The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
-and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).

@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -11,12 +11,12 @@ import copy
 import datetime
 import fnmatch
 
-import aclib.etc
-import aclib.ospath
+import ablib.etc
+import ablib.ospath
 
 from tmorganizer import conf, imglib
 from tmorganizer.core import agents
-from tmorganizer.utils import basic
+from tmorganizer.utils import ubase
 
 #=============================================================================#
 
@@ -118,7 +118,7 @@ class NoProjectError(Exception):
 #=============================================================================#
 
 
-class Base(aclib.etc.Comparable):
+class Base(ablib.etc.Comparable):
     """
     This class holds basic methods for higher level data classes in
     this modul. It is only usable with higher classes and not alone!
@@ -142,7 +142,7 @@ class Base(aclib.etc.Comparable):
     #==========#
 
     def _cmpkey(self):
-        """Comparable key; used in aclib.etc.Comparable"""
+        """Comparable key; used in ablib.etc.Comparable"""
         return self.get_id()
 
     #==========#
@@ -186,7 +186,7 @@ class Base(aclib.etc.Comparable):
         Returns the full name; familyname and firstname separated with
         one space
         """
-        return basic.joinname(self.name)
+        return ubase.joinname(self.name)
 
     def get_name_lower(self):
         """
@@ -302,7 +302,7 @@ class Student(Base):
         parts are separated with one space
         """
         if self.afname:
-            return basic.joinname((self.name[0], self.afname))
+            return ubase.joinname((self.name[0], self.afname))
         return self.get_name_str()
 
     def get_gender_str(self):
@@ -399,8 +399,8 @@ class Student(Base):
         for start, end in self.absences:
             if today and end < today:
                 continue
-            date1 = basic.uts(start, conf.DATE_FORM_STD)
-            date2 = basic.uts(end, conf.DATE_FORM_STD)
+            date1 = ubase.uts(start, conf.DATE_FORM_STD)
+            date2 = ubase.uts(end, conf.DATE_FORM_STD)
             if date1 == date2:
                 dates.append(date1)
             else:
@@ -580,7 +580,7 @@ class Node(Base):
         try:
             self.length = (int(str_or_int or 0), "")
         except ValueError:
-            minutes = basic.get_minutes2str(str_or_int)
+            minutes = ubase.get_minutes2str(str_or_int)
             self.length = (minutes, str_or_int)
 
     #==========#
@@ -598,9 +598,9 @@ class Node(Base):
         unique_attr = [
             # Special mnode attributes =>
             (r"n_mdt_iso", str(dt.isoformat())),
-            (r"n_mdt_str", basic.uts(dt, conf.DT_FORM_MEETING)),
-            (r"n_mdate_str", basic.uts(dt, conf.DATE_FORM_STD)),
-            (r"n_mtime_str", basic.uts(dt, conf.TIME_FORM_STD)),
+            (r"n_mdt_str", ubase.uts(dt, conf.DT_FORM_MEETING)),
+            (r"n_mdate_str", ubase.uts(dt, conf.DATE_FORM_STD)),
+            (r"n_mtime_str", ubase.uts(dt, conf.TIME_FORM_STD)),
             (r"n_mweekday", self.get_dt_weekday_str()),
             (r"n_mshortweekday", self.get_dt_weekday_str_short()),
             (r"n_mweekdaynum", str(dt.weekday())),
@@ -611,9 +611,9 @@ class Node(Base):
             (r"n_mblocker_comment", self.get_blocker_comment()),
             # General node attributes =>
             (r"n_dt_iso", str(exact_dt.isoformat())),
-            (r"n_dt_str", basic.uts(exact_dt, conf.DT_FORM_MEETING)),
-            (r"n_date_str", basic.uts(exact_dt, conf.DATE_FORM_STD)),
-            (r"n_time_str", basic.uts(exact_dt, conf.TIME_FORM_STD)),
+            (r"n_dt_str", ubase.uts(exact_dt, conf.DT_FORM_MEETING)),
+            (r"n_date_str", ubase.uts(exact_dt, conf.DATE_FORM_STD)),
+            (r"n_time_str", ubase.uts(exact_dt, conf.TIME_FORM_STD)),
             (r"n_weekday", self.get_exact_dt_weekday_str()),
             (r"n_shortweekday", self.get_exact_dt_weekday_str_short()),
             (r"n_weekdaynum", str(exact_dt.weekday())),
@@ -792,21 +792,21 @@ class Node(Base):
         Returns dt as wx.DateTime object.
         to_fwd = see self.get_dt()
         """
-        return basic.conv_pydt2wxdt(self.get_dt(to_fwd))
+        return ubase.conv_pydt2wxdt(self.get_dt(to_fwd))
 
     def get_exact_wx_dt(self):
         """Returns exact dt as wx.DateTime object"""
-        return basic.conv_pydt2wxdt(self.get_exact_dt())
+        return ubase.conv_pydt2wxdt(self.get_exact_dt())
 
     def get_dt_str(self, form, to_fwd=False):
         """
         Returns dt as string formed with given format.
         to_fwd = see self.get_dt()"""
-        return basic.uts(self.get_dt(to_fwd), form)
+        return ubase.uts(self.get_dt(to_fwd), form)
 
     def get_exact_dt_str(self, form):
         """Returns the exact dt as string formed with given format"""
-        return basic.uts(self.get_exact_dt(), form)
+        return ubase.uts(self.get_exact_dt(), form)
 
     def get_dt_weekday(self):
         """Returns the weekday as a number starting from zero"""
@@ -892,12 +892,12 @@ class Node(Base):
             if dt_mode == 1:
                 title.append(self.get_dt_str(conf.DT_FORM_MEETING))
             elif t_mode == 1:
-                title.append(basic.uts(self.get_exact_dt(),
+                title.append(ubase.uts(self.get_exact_dt(),
                                        conf.TIME_FORM_HM))
             title.append(self.get_mtyp_str())
 
         elif t_mode == 1:
-            title.append(basic.uts(self.get_exact_dt(),
+            title.append(ubase.uts(self.get_exact_dt(),
                                    conf.TIME_FORM_HM))
 
         if self.title and not hide_title:
@@ -913,7 +913,7 @@ class Node(Base):
         """Returns the assistant names separated with semicolons"""
         if not self.assistants:
             return ""
-        return "; ".join(basic.joinname(a) for a in self.assistants)
+        return "; ".join(ubase.joinname(a) for a in self.assistants)
 
     def get_assistants_str_full(self):
         """Returns the full assistant names separated with semicolons"""
@@ -921,7 +921,7 @@ class Node(Base):
             return ""
         items = []
         for name, typ in self.assistants.items():
-            s = basic.joinname(name)
+            s = ubase.joinname(name)
             if typ and typ != 1:
                 typ = conf.ASSISTANT_TYPES.get(typ, typ)
                 items.append("{}: {}".format(typ, s))
@@ -940,12 +940,12 @@ class Node(Base):
         """Returns a list of assistant names"""
         if not self.assistants:
             return []
-        return [basic.joinname(a) for a in self.assistants]
+        return [ubase.joinname(a) for a in self.assistants]
 
     def get_snapshot(self, extended=False):
         """Returns a pretty printed snapshot of the object itself"""
         def shorten(s, maxlen=40):
-            return aclib.ospath.trimname(s, maxlen, side="C").replace("\n", " ")
+            return ablib.ospath.trimname(s, maxlen, side="C").replace("\n", " ")
 
         def iter_object(parent, level=1):
             indent = (level*2) * " "
@@ -1094,7 +1094,7 @@ class Node(Base):
         is mailed, else an empty string.
         """
         if self.notified:
-            return "; ".join(basic.uts(dt, form) for dt in self.notified)
+            return "; ".join(ubase.uts(dt, form) for dt in self.notified)
         return ""
 
     def is_notified_isostr(self):

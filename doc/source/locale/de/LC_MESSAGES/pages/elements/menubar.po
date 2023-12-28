@@ -1,0 +1,769 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2016-2020 Harald Hanöfner
+# This file is distributed under the same license as the TMOrganizer
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2020.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TMOrganizer 2.3\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2020-04-06 12:43+0200\n"
+"PO-Revision-Date: 2020-04-06 12:48+0200\n"
+"Last-Translator: Harald Hanöfner\n"
+"Language: de\n"
+"Language-Team: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.8.0\n"
+"X-Generator: Poedit 2.3\n"
+
+#: ../../source/pages/elements/menubar.rst:9
+msgid "IE=edge"
+msgstr ""
+
+#: ../../source/pages/elements/menubar.rst:3
+msgid "Menubar"
+msgstr "Menübar"
+
+#: ../../source/pages/elements/menubar.rst:5
+msgid ""
+"The Menubar offers a fast and clearly arranged access to many important "
+"functions of the TMOrganizer."
+msgstr ""
+"Die Menübar bietet schnellen und übersichtlichen Zugriff auf viele wichtige "
+"Funktionen des TMOrganizer."
+
+#: ../../source/pages/elements/menubar.rst:9
+msgid "File"
+msgstr "Datei"
+
+#: ../../source/pages/elements/menubar.rst:12
+#: ../../source/pages/elements/menubar.rst:233
+msgid "New"
+msgstr "Neu"
+
+#: ../../source/pages/elements/menubar.rst:14
+msgid ""
+"Opens a new project. An already opened project will be closed during this "
+"process - including a user query for potential changes."
+msgstr ""
+"Öffnet ein neues Projekt. Ein eventuell geöffnetes Projekt wird dabei "
+"geschlossen. Wurden Änderungen vorgenommen, wird vor dem Schließen zum Speichern "
+"nachgefragt."
+
+#: ../../source/pages/elements/menubar.rst:18
+msgid "Open"
+msgstr "Öffnen"
+
+#: ../../source/pages/elements/menubar.rst:20
+msgid ""
+"Opens an already existing project from a data storage device with a file-open-"
+"dialog."
+msgstr "Öffnet ein schon vorhandenes Projekt über einen Datei-Auswahl-Dialog."
+
+#: ../../source/pages/elements/menubar.rst:24
+msgid "Close"
+msgstr "Schließen"
+
+#: ../../source/pages/elements/menubar.rst:26
+msgid "Closes the current project and asks to save changes - if there are any."
+msgstr ""
+"Schließt das aktuell geöffnete Projekt. Wurden Änderungen vorgenommen, wird vor "
+"dem Schließen zum Speichern nachgefragt."
+
+#: ../../source/pages/elements/menubar.rst:29
+msgid "Save"
+msgstr "Speichern"
+
+#: ../../source/pages/elements/menubar.rst:31
+msgid ""
+"Saves the opened project and its changes to its current data storage device "
+"path. The file extension (``.tmo``) is added automatically."
+msgstr ""
+"Speichert das aktuell geöffnete Projekt über einen Datei-Speichern-Dialog. Die "
+"Dateiendung (.tmo) wird automatisch angehängt."
+
+#: ../../source/pages/elements/menubar.rst:35
+msgid "Save as"
+msgstr "Speichern unter"
+
+#: ../../source/pages/elements/menubar.rst:37
+msgid ""
+"Allows to save the opened project on a specific data storage device path. It "
+"shows a file-save-dialog, and you can give it a new name and path. The file "
+"extension (``.tmo``) is added automatically."
+msgstr ""
+"Speichert das aktuell geöffnete Projekt über einen Datei-Speichern-Dialog unter "
+"einem neuen Namen. Ist das Projekt bereits vorhanden wird es dabei an den neuen "
+"Speicherort kopiert. Die Dateiendung (``.tmo``) wird automatisch angehängt."
+
+#: ../../source/pages/elements/menubar.rst:44
+#: ../../source/pages/elements/menubar.rst:53
+msgid "Print"
+msgstr "Drucken"
+
+#: ../../source/pages/elements/menubar.rst:46
+msgid ""
+"Prints the selected objects. For the representation `Print templates </pages/"
+"configuration/printing>` are used, which you can choose in the opening Print "
+"dialog."
+msgstr ""
+"Druckt die markierten Objekte. Für die Darstellung der Objekte werden "
+"`Druckvorlagen </pages/configuration/printing>` verwendet."
+
+#: ../../source/pages/elements/menubar.rst:54
+msgid ""
+"Opens the Print dialog for selecting a print template. Here you can select the "
+"print template and it is possible to define a specific output path (right mouse "
+"click on the template). With the filter line you can determine, whether whole "
+"meetings or only single nodes (in accordance with the selection) to be printed "
+"with the chosen Print template. It is also supported to narrow down the printed "
+"assignment types. After it the printing starts."
+msgstr ""
+"Öffnet den Druckdialog zum Auswählen der Druckvorlage. Hier lassen sich unter "
+"anderem die gewünschte Druckvorlage auswählen und es ist möglich einen "
+"Ausgabepfad als Standard festzulegen (rechter Mausklick auf die Vorlage). Über "
+"die Filterzeile kann man zusätzlich eingrenzen, ob mit der gewählten Vorlage "
+"komplette Zusammenkünfte oder nur einzelne Konten (entsprechend Selektion) "
+"gedruckt werden sollen. Auch das Eingrenzen der zu druckenden Aufgabentypen ist "
+"möglich. Anschließend wird der Druck gestartet."
+
+#: ../../source/pages/elements/menubar.rst:61
+msgid "Print range"
+msgstr "Druckbereich"
+
+#: ../../source/pages/elements/menubar.rst:62
+msgid ""
+"Allows to limit the print range by selecting a start and end date. If you "
+"haven't selected any object yet, this option will automatically be executed. "
+"Afterwards the same happens as in option 1."
+msgstr ""
+"Über diese Funktion lässt sich der Druckbereich direkt über ein Start- und "
+"Enddatum eingrenzen. Wurde kein Objekt zum Drucken ausgewählt, erscheint sie "
+"automatisch. Danach geschieht dasselbe wie in Option 1."
+
+#: ../../source/pages/elements/menubar.rst:65
+msgid "Save as XML file"
+msgstr "Als XML-Datei speichern"
+
+#: ../../source/pages/elements/menubar.rst:66
+msgid ""
+"Saves the selected data directly into a xml-file. The Print dialog isn't opened."
+msgstr ""
+"Erlaubt es die selektierten Daten direkt als XML-Datei abzuspeichern. Der "
+"Druckdialog wird nicht geöffnet."
+
+#: ../../source/pages/elements/menubar.rst:70
+msgid "Project info"
+msgstr "Projektinformation"
+
+#: ../../source/pages/elements/menubar.rst:72
+msgid "Shows a detailed summary about the current project and its contents."
+msgstr ""
+"Zeigt eine detaillierte Zusammenfassung über das Projekt und dessen Inhalt."
+
+#: ../../source/pages/elements/menubar.rst:77
+msgid "Project properties"
+msgstr "Projekteigenschaften"
+
+#: ../../source/pages/elements/menubar.rst:79
+msgid ""
+"Opens the Project properties. Here you can view and edit the global project "
+"information. The data or information is stored together with the current opened "
+"project."
+msgstr ""
+"Öffnet die Projekteigenschaften. Diese globale Informationen werden direkt zum "
+"aktuell geöffneten TMO-Projekt abgespeichert."
+
+#: ../../source/pages/elements/menubar.rst:84
+msgid "General"
+msgstr "Allgemein"
+
+#: ../../source/pages/elements/menubar.rst:86
+msgid "Set general information about the current TMO-Project."
+msgstr "Gib hier die allgemeinen Informationen zum aktuellen TMO-Projekt ein."
+
+#: ../../source/pages/elements/menubar.rst:89
+msgid "Categories"
+msgstr "Kategorien"
+
+#: ../../source/pages/elements/menubar.rst:91
+msgid ""
+"This tab contains the student groups, assignment types and assistant types (for "
+"a brief description see below). Some defaults exist already; identifiable by the "
+"defaults-marker. You can't remove or edit them, but you have the possibility to "
+"create your own. When you edit or remove some of its self-created groups or "
+"types all corresponding data is updated as well."
+msgstr ""
+"Enthält die Teilnehmergruppen, Aufgabentypen und Assistenttypen des TMO-"
+"Projekts. Dabei existieren schon einige als Standard; sie sind mit einem Marker "
+"zur Unterscheidung gekennzeichnet und können nicht gelöscht oder umbenannt "
+"werden. Man kann jedoch beliebig viele weitere Gruppen und Typen anlegen, "
+"verändern und wieder entfernen. Wird eine Gruppe oder ein Typ geändert oder "
+"gelöscht werden alle bestehenden Daten entsprechend automatisch angepasst."
+
+#: ../../source/pages/elements/menubar.rst:97
+msgid ""
+"By removing the check mark you can switch off a group or type if you don't want "
+"to use it currently. The group or type will be hidden in all corresponding "
+"dialogs and windows. Of course you can switch it on at any time."
+msgstr ""
+"Es ist auch möglich gewissen Gruppen oder Typen auszuschalten, falls man sie "
+"[aktuell] nicht benötigt. Dazu einfach den Haken abwählen. Die Gruppe oder der "
+"Typ erscheint dann nicht mehr in den entsprechenden Dialogen. Man kann sie "
+"natürlich jederzeit wieder dazu schalten."
+
+#: ../../source/pages/elements/menubar.rst:102
+msgid "Student groups"
+msgstr "Teilnehmergruppen"
+
+#: ../../source/pages/elements/menubar.rst:104
+msgid ""
+"Defines the groups you can allocate to a student in the `/pages/administration/"
+"students`. This will make the allocation process later on easier, because you "
+"can filter groups in the student list of the `/pages/elements/mainview`."
+msgstr ""
+"Definiert die Gruppen denen die Teilnehmer in der `/pages/administration/"
+"students` zugeordnet werden können. Diese Kategorisierung erleichtert das "
+"spätere Zuweisen der Aufgaben erheblich. In der Teilnehmerliste der `/pages/"
+"elements/mainview` hat man die Möglichkeit nach diesen Gruppen zu filtern."
+
+#: ../../source/pages/elements/menubar.rst:110
+msgid "Assignment types"
+msgstr "Aufgabentypen"
+
+#: ../../source/pages/elements/menubar.rst:112
+msgid ""
+"Defines the types you can set when allocating assignments. It makes it possible "
+"to categorize the assignments. It is convenient for many operations later in the "
+"process, e.g. filtering within the Student list of the `/pages/elements/"
+"mainview` or when printing."
+msgstr ""
+"Definiert die Typen, die beim Zuweisen einer Aufgabe vergeben werden können. Das "
+"ermöglicht eine bessere Kategorisierung der Aufgaben und macht die Folgeprozesse "
+"praktikabler, z.B. beim Filtern in der Teilnehmerliste der `/pages/elements/"
+"mainview` oder beim Drucken."
+
+#: ../../source/pages/elements/menubar.rst:118
+msgid "Assistant types"
+msgstr "Assistenttypen"
+
+#: ../../source/pages/elements/menubar.rst:120
+msgid ""
+"Defines the types you can set for an assistant. It is also possible to filter "
+"for it in the Student list of the `/pages/elements/mainview`."
+msgstr ""
+"Definiert die Typen, die einem Assistenten vergeben werden können. Auch nach "
+"diesen kann in der Teilnehmerliste der `/pages/elements/mainview` gefiltert "
+"werden."
+
+#: ../../source/pages/elements/menubar.rst:124
+msgid "Studies"
+msgstr "Lerneinheiten"
+
+#: ../../source/pages/elements/menubar.rst:126
+msgid ""
+"Here you can record the titles/themes of the single studies in dependency to its "
+"source. Define one study per line. These will be used later in the program or at "
+"printing. If you let all empty it will be operated just with the numbers of the "
+"studies."
+msgstr ""
+"Hier lassen sich die Titel/Themen der einzelnen Lerneinheiten in Abhängigkeit zu "
+"ihren Quelle eintragen. Pro Zeile muss eine Lerneinheit definiert werden. Diese "
+"werden dann im Programm und beim Drucken verwendet. Bleibt alles leer wird nur "
+"mit den Nummern der Lerneinheiten gearbeitet."
+
+#: ../../source/pages/elements/menubar.rst:131
+msgid ""
+"Tip: Copy/Paste the studies from the browser to the TMOrganizer. Go to the "
+"appropriate publication in the Watchtower-Online-Library and open its contents. "
+"Mark all lines which including studies and copy them. Back in the TMOrganizer, "
+"paste all. Afterwards click on the button ``Tidy up and trim pasted studies`` "
+"and everything unnecessary is eliminated."
+msgstr ""
+"Tip: Man kann die Lerneinheiten auch mit Kopieren/Einfügen aus dem Browser "
+"heraus eintragen. Dazu geht man in der Watchtower-Online-Library zu der "
+"jeweiligen Publikation und öffnet das Inhaltsverzeichnis. Hier markiert man alle "
+"Zeilen mit Lerneinheiten und kopiert sie. Zurück im TMOrganizer fügt man sie "
+"ein. Danach klickt man auf den Button ``Eingefügte Lerneinheiten bereinigen und "
+"trimmen``, wodurch alles Überflüssige entfernt wird."
+
+#: ../../source/pages/elements/menubar.rst:138
+msgid "Notes"
+msgstr "Notizen"
+
+#: ../../source/pages/elements/menubar.rst:140
+msgid ""
+"Additionally notes for the current TMO-Project. Set the check mark in the option "
+"below the text field if you want to see your notes when opening this project."
+msgstr ""
+"Zusätzliche Notizen zum aktuellen TMO-Projekt. Man hat hier auch die "
+"Möglichkeit, die Notizen bei jedem Öffnen des Projekts anzeigen zu lassen. Dies "
+"geschieht nur in dem Fall, das sie nicht leer sind."
+
+#: ../../source/pages/elements/menubar.rst:144
+msgid "Exit"
+msgstr "Beenden"
+
+#: ../../source/pages/elements/menubar.rst:146
+msgid ""
+"Exits and closes the program completely. If you have any unsaved changes you "
+"will be asked to save before closing."
+msgstr ""
+"Beendet das Programm vollständig. Ist ein TMO-Projekt aktiv und existieren "
+"ungespeicherte Modifikationen wird zum Beenden nachgefragt."
+
+#: ../../source/pages/elements/menubar.rst:152
+msgid "Meetings"
+msgstr "Zusammenkünfte"
+
+#: ../../source/pages/elements/menubar.rst:155
+msgid "Models"
+msgstr "Vorlagen"
+
+#: ../../source/pages/elements/menubar.rst:157
+msgid ""
+"Opens the Meeting manager, with it you can manage already saved meeting "
+"templates of the `meeting_tree`. If you delete or rename a template, the meeting "
+"type and all corresponding assignments are updated as well."
+msgstr ""
+"Öffnet den Manager für Zusammenkunftsvorlagen. Hier kann man aus dem "
+"`meeting_tree` abgespeicherten Vorlagen verwalten und neue Vorlagen erstellen. "
+"Werden Vorlagen umbenannt oder gelöscht wird gleichzeitig der Zusammenkunftstyp "
+"aller betroffenen Aufgaben im TMOrganizer entsprechend aktualisiert."
+
+#: ../../source/pages/elements/menubar.rst:162
+msgid "To modify an existing meeting template the following steps are necessary:"
+msgstr ""
+"Möchte man eine bereits abgespeicherte Vorlage abändern sind folgende Schritte "
+"nötig:"
+
+#: ../../source/pages/elements/menubar.rst:164
+msgid "Add the model to the meeting tree."
+msgstr "Füge die Vorlage in den Zusammenkunftsbaum ein."
+
+#: ../../source/pages/elements/menubar.rst:165
+msgid "Change the model there."
+msgstr "Ändere die Vorlage dort."
+
+#: ../../source/pages/elements/menubar.rst:166
+msgid "Save the model back to the model manager."
+msgstr "Speichere die Vorlage zurück in den Vorlagenmanager."
+
+#: ../../source/pages/elements/menubar.rst:167
+msgid "Remove the model from the meeting tree."
+msgstr "Lösche die Vorlage wieder vom Zusammenkunftsbaum."
+
+#: ../../source/pages/elements/menubar.rst:170
+msgid "Blockers"
+msgstr "Blocker"
+
+#: ../../source/pages/elements/menubar.rst:172
+msgid "Opens the `/pages/administration/blockers`."
+msgstr "Öffnet die `/pages/administration/blockers`."
+
+#: ../../source/pages/elements/menubar.rst:175
+msgid "Add new meetings"
+msgstr "Neue Zusammenkünfte hinzufügen"
+
+#: ../../source/pages/elements/menubar.rst:177
+msgid ""
+"Facilitates the adding of new meetings based on meeting templates. It opens the "
+"Meeting generator where you can define exactly (with the criteria ``Start``, "
+"``Pattern`` and ``End``), when and how often the new meetings should be added to "
+"the `meeting_tree`."
+msgstr ""
+"Erlaubt das Hinzufügen neuer Zusammenkünfte anhand von Zusammenkunftsvorlagen. "
+"Es öffnet sich der Zusammenkunftsgenerator. Damit lässt sich exakt (über die "
+"Kriterien ``Start``, ``Muster`` und ``Ende``) festlegen, wann und wie oft die "
+"neuen Zusammenkünfte im `meeting_tree` eingetragen werden sollen."
+
+#: ../../source/pages/elements/menubar.rst:182
+msgid ""
+"Meeting templates do offer a fast and efficient possibility to create new, user-"
+"defined meetings."
+msgstr ""
+"In Verbindung mit den Zusammenkunftsvorlagen erhält man hier die Möglichkeit "
+"relativ effizient beliebig viele Typen von Zusammenkünften zu verwalten und "
+"anzulegen."
+
+#: ../../source/pages/elements/menubar.rst:186
+msgid "Import LM-Meetings from .epub"
+msgstr "Importiere LD-Zusammenkünfte von .epub"
+
+#: ../../source/pages/elements/menubar.rst:188
+msgid ""
+"Enables the import of Live-And-Ministry-Meetings from epub-files at `jw.org "
+"<https://www.jw.org>`_. The epub-files are analyzed with the TMOrganizer meeting "
+"parser. It will extract and transform all relevant information like date, title, "
+"theme, source, study ... and import it into the current TMO-Project."
+msgstr ""
+"Ermöglicht den Import von Leben-und-Dienst-Zusammenkünften aus Epub-Dateien von "
+"`jw.org <https://www.jw.org>`_. Der Zusammenkunfts-Parser des TMOrganizer "
+"analysiert die Epub-Dateien. Er extrahiert und transformiert alle relevanten "
+"Informationen wie Datum, Titel, Thema, Quelle, Lerneinheit ... und importiert "
+"sie in das aktuelle TMO-Projekt."
+
+#: ../../source/pages/elements/menubar.rst:195
+msgid "Auto detect language"
+msgstr "Sprache automatisch erkennen"
+
+#: ../../source/pages/elements/menubar.rst:197
+msgid ""
+"Tries to detect the language from the epub-files itself. If a parser exists for "
+"the detected language the meetings are imported into the current TMO-Project."
+msgstr ""
+"Es wird versucht die Sprache aus den Epub-Dateien automatisch zu ermitteln. Der "
+"zu dieser Sprache passenden Parser (falls vorhanden) importiert dann die Dateien "
+"in den TMOrganizer."
+
+#: ../../source/pages/elements/menubar.rst:201
+msgid "Languages"
+msgstr "Sprachen"
+
+#: ../../source/pages/elements/menubar.rst:203
+msgid ""
+"All available and implemented parser languages will be listed in a submenu. If "
+"you encounter a problem with the auto-detect option above, you can also try to "
+"restart the import of an epub-file with the pre-specified language import from "
+"this menu."
+msgstr ""
+"In einem Menü werden alle implementierten Sprachen aufgelistet, für die es "
+"aktuell einen Parser gibt. Gibt es Probleme bei der automatischen "
+"Spracherkennung, kann man hier die Sprache der Epub-Dateien direkt anwählen und "
+"die Dateien mit dieser Einstellung importieren."
+
+#: ../../source/pages/elements/menubar.rst:208
+msgid ""
+"Would you like to import an epub-file and its language, isn't currently "
+"supported in the TMOrganizer, please feel free to contact me, the author. I will "
+"do my best to add an appropriate parser and implement your desired language."
+msgstr ""
+"Wird eine Sprache gewünscht, die noch nicht in dieser Liste erscheint, schreibt "
+"bitte eine entsprechende EMail an mich als Entwickler. Ich kann dann einen "
+"'Parser' für die neue Sprache konstruieren und hinzufügen."
+
+#: ../../source/pages/elements/menubar.rst:213
+msgid "Import process"
+msgstr "Importprozess"
+
+#: ../../source/pages/elements/menubar.rst:215
+msgid ""
+"After the language selection, a file-open-dialog is shown. Select the desired "
+"epub-files. Afterwards you will see the Meeting Import dialog. Here you have to "
+"check - and potentially adapt - the following important options: Week day, time, "
+"assignment length and the length for song/prayer. Only the selected objects are "
+"imported. Be aware of the import status before you start importing (see below)."
+msgstr ""
+"Nach Auswahl der Sprache und der gewünschten Epub-Dateien öffnet sich ein "
+"Dialog, in dem man noch Tag, Zeitpunkt, Standardlänge von Lied/Gebet und Rat der "
+"importierten Zusammenkünfte anpassen kann. Importiert werden nur die markierten "
+"Objekte. Vor dem Start des Imports ist auf den Importstatus zu achten (siehe "
+"unten)."
+
+#: ../../source/pages/elements/menubar.rst:221
+msgid ""
+"During the import the parser will try to determine the best fitting type for "
+"each assignment. It is based on the specific language of the epub file, the "
+"assignment position inside the node structure and the assignment content."
+msgstr ""
+"Während des Imports versucht der Parser für jede Aufgabe den am besten passenden "
+"Aufgabentyp festzulegen. Dies basiert auf der Sprache der Epub-Datei, der "
+"Aufgabenposition innerhalb der Knotenstruktur und des Aufgabeninhalts."
+
+#: ../../source/pages/elements/menubar.rst:225
+msgid ""
+"When finishing the import the meetings appear in the Meeting tree of the `/pages/"
+"elements/mainview`."
+msgstr ""
+"Die Zusammenkünfte erscheinen dann im Zusammenkunftsbaum der `/pages/elements/"
+"mainview`."
+
+#: ../../source/pages/elements/menubar.rst:228
+msgid "The following import status are possible:"
+msgstr "Folgende Importstatus können möglich sein:"
+
+#: ../../source/pages/elements/menubar.rst:234
+msgid "The meeting is new and doesn't exist in the current project."
+msgstr "Die Zusammenkunft ist neu; sie existiert noch nicht im aktuellen Projekt."
+
+#: ../../source/pages/elements/menubar.rst:235
+msgid "Existing"
+msgstr "Existiert"
+
+#: ../../source/pages/elements/menubar.rst:236
+msgid ""
+"The meeting exists already. When importing, then title, scheme and length are "
+"updated."
+msgstr ""
+"Die Zusammenkunft existiert schon im aktuellen Projekt; bei einem Import werden "
+"Titel, Schema und Länge aktualisiert."
+
+#: ../../source/pages/elements/menubar.rst:238
+msgid "Existing, unequal"
+msgstr "Existiert, ungleich"
+
+#: ../../source/pages/elements/menubar.rst:239
+msgid ""
+"The meeting exists already, but has a different node structure. In this case the "
+"import isn't permitted."
+msgstr ""
+"Die Zusammenkunft existiert schon im aktuellen Projekt, hat aber eine "
+"abweichende Knotenstruktur. In diesem Fall ist kein Import möglich."
+
+#: ../../source/pages/elements/menubar.rst:242
+msgid ""
+"If you encounter any problems at importing, please feel free to send me, the "
+"author, an email that explains the problem. Describe the error and the causal "
+"chain (e.g. the chosen language, the epub-file, etc.) as best as you can. That "
+"will help me to eliminate the error."
+msgstr ""
+"Entstehen Probleme während des Imports, schickt bitte eine entsprechende EMail "
+"an mich als Entwickler. Beschreibt dann exakt den Fehler und was dazu geführt "
+"hat. Das hilft mir dabei den Fehler zu eliminieren. Am besten ihr sagt mir, bei "
+"welcher Epub-Datei und Sprache es Probleme gab, oder ihr schickt mir diese."
+
+#: ../../source/pages/elements/menubar.rst:248
+msgid "Assignments"
+msgstr "Aufgaben"
+
+#: ../../source/pages/elements/menubar.rst:251
+#: ../../source/pages/elements/menubar.rst:259
+msgid "Manage"
+msgstr "Verwalten"
+
+#: ../../source/pages/elements/menubar.rst:253
+msgid "Opens the `/pages/administration/assignments`."
+msgstr "Öffnet die `/pages/administration/assignments`."
+
+#: ../../source/pages/elements/menubar.rst:256
+msgid "Students"
+msgstr "Teilnehmer"
+
+#: ../../source/pages/elements/menubar.rst:261
+msgid "Opens the `/pages/configuration/settings`."
+msgstr "Öffnet die `/pages/configuration/settings`."
+
+#: ../../source/pages/elements/menubar.rst:264
+msgid "Absences"
+msgstr "Abwesenheiten"
+
+#: ../../source/pages/elements/menubar.rst:266
+msgid "Opens the `/pages/administration/absences`."
+msgstr "Öffnet die `/pages/administration/absences`."
+
+#: ../../source/pages/elements/menubar.rst:269
+msgid "Import from other project"
+msgstr "Importiere aus einem anderen Projekt"
+
+#: ../../source/pages/elements/menubar.rst:271
+msgid ""
+"Shows a file-open-dialog for selecting another project. The students from this "
+"project will be imported. During the import a user query is shown, whether the "
+"process should be started or not. Existing students are overwritten after an "
+"affirmation."
+msgstr ""
+"Es öffnet sich ein Datei-Auswahldialog zur Selektion des anderen Projekts. Die "
+"Teilnehmer des anderen Projekts werden dann in das aktuelle Projekt übernommen. "
+"Während des Import erscheint eine Benutzerabfrage ob der Vorgang auch gestartet "
+"werden soll. Existierende Teilnehmer werden nach Bestätigung überschrieben."
+
+#: ../../source/pages/elements/menubar.rst:277
+msgid "View"
+msgstr "Ansicht"
+
+#: ../../source/pages/elements/menubar.rst:280
+msgid "Layout 1-7"
+msgstr "Layout 1-7"
+
+#: ../../source/pages/elements/menubar.rst:282
+msgid ""
+"Switch between different layouts for the `/pages/elements/mainview`. The Meeting "
+"tree, the Student list and the Assignments/Details will be arranged accordingly "
+"to each other."
+msgstr ""
+"Schaltet die `/pages/elements/mainview` auf verschiedene Layouts um. Der "
+"Zusammenkunftsbaum, die Teilnehmerliste und die Aufgaben/Details werden "
+"entsprechend zueinander angeordnet."
+
+#: ../../source/pages/elements/menubar.rst:287
+msgid "Layout free configurable"
+msgstr "Layout frei konfigurierbar"
+
+#: ../../source/pages/elements/menubar.rst:289
+msgid ""
+"Allows to make the layout free configurable. You can move the single views/"
+"panels by clicking left mouse key on the caption."
+msgstr ""
+"Das Layout kann frei konfiguriert werden. Verschiebe die einzelnen Fenster "
+"einfach mit gedrückter linker Maustaste auf der Titelleiste an die gewünschte "
+"Position."
+
+#: ../../source/pages/elements/menubar.rst:293
+msgid "Show details"
+msgstr "Details anzeigen"
+
+#: ../../source/pages/elements/menubar.rst:295
+msgid ""
+"Shows an additional window in the `/pages/elements/mainview`, containing details "
+"to the current selection from one of the current active views. For instance, if "
+"you select an object within the Meeting tree, the details to exactly this "
+"selection will be shown. The same will happen for a selection in one of the "
+"other views of the Main view."
+msgstr ""
+"Zeigt ein zusätzliches Fenster in der `/pages/elements/mainview`, in dem Details "
+"zur aktuellen Selektion des jeweilig aktiven Fenster der Hauptansicht "
+"eingeblendet werden. Selektiert man z.B. einen Teilnehmer in der "
+"Teilnehmeransicht, werden die entsprechenden Details dazu angezeigt. Genauso "
+"verhält es sich wenn man eine Aufgabe im Zusammenkunftsbaum selektiert; dann "
+"erscheinen die Details zu dieser Aufgabe."
+
+#: ../../source/pages/elements/menubar.rst:302
+msgid "Show grid style"
+msgstr "Gitter anzeigen"
+
+#: ../../source/pages/elements/menubar.rst:304
+msgid ""
+"Shows the Meeting tree and all other list controls with grid styling (horizontal "
+"and vertical lines between rows and columns)."
+msgstr ""
+"Zeigt beim Zusammenkunftsbaum und allen Listen horizontale und vertikale Linien "
+"zur Trennung der einzelnen Zeilen und Spalten."
+
+#: ../../source/pages/elements/menubar.rst:308
+msgid "Show zebra style"
+msgstr "Zebra Design"
+
+#: ../../source/pages/elements/menubar.rst:310
+msgid ""
+"Shows the rows within the Meeting tree and all other list controls in a zebra "
+"like styling. That is an alternating color between white and lite grey. The "
+"advantage can be a better visualization."
+msgstr ""
+"Zeigt die Zeilen beim Zusammenkunftsbaum und allen Listen abwechselnd in weißen "
+"und hellgrauen Hintergrund. Dies kann die Visualisierung verbessern."
+
+#: ../../source/pages/elements/menubar.rst:315
+msgid "Extras"
+msgstr "Extras"
+
+#: ../../source/pages/elements/menubar.rst:318
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: ../../source/pages/elements/menubar.rst:320
+msgid "Opens the TMOrganizer `/pages/configuration/settings`."
+msgstr "Öffnet den Dialog für die `/pages/configuration/settings` des TMOrganizer."
+
+#: ../../source/pages/elements/menubar.rst:323
+msgid "Info"
+msgstr "Info"
+
+#: ../../source/pages/elements/menubar.rst:326
+msgid "Help"
+msgstr "Hilfe"
+
+#: ../../source/pages/elements/menubar.rst:328
+msgid "Opens the user manual."
+msgstr "Öffnet diese Hilfe."
+
+#: ../../source/pages/elements/menubar.rst:331
+msgid "Changelog"
+msgstr "Changelog"
+
+#: ../../source/pages/elements/menubar.rst:333
+msgid "Shows the complete changelog of TMOrganizer."
+msgstr "Zeigt die vollständige Änderungshistorie des TMOrganizer."
+
+#: ../../source/pages/elements/menubar.rst:338
+msgid "User directory"
+msgstr "Benutzerverzeichnis"
+
+#: ../../source/pages/elements/menubar.rst:340
+msgid ""
+"Opens the user directory of the TMOrganizer in the file manager of the operating "
+"system. Into this directory the user-specific files are saved, e.g. the `/pages/"
+"configuration/settings` and self-made `Print templates </pages/configuration/"
+"printing>`."
+msgstr ""
+"Öffnet das Benutzerverzeichnis des TMOrganizer im Dateimanager des "
+"Betriebssystems. In diesem Verzeichnis werden die benutzer-spezifischen Dateien "
+"gespeichert, z.B. die `/pages/configuration/settings` und selbst erstellte "
+"`Druckvorlagen </pages/configuration/printing>`."
+
+#: ../../source/pages/elements/menubar.rst:346
+msgid "Homepage"
+msgstr "Homepage"
+
+#: ../../source/pages/elements/menubar.rst:348
+msgid ""
+"Opens the Homepage of the TMOrganizer in the current browser of the operating "
+"system."
+msgstr "Öffnet die Homepage des TMOrganizer im Browser des Betriebssystems."
+
+#: ../../source/pages/elements/menubar.rst:352
+msgid "Check for updates"
+msgstr "Prüfe auf Updates"
+
+#: ../../source/pages/elements/menubar.rst:354
+msgid ""
+"Check for updates of the TMOrganizer. New updates will be shown. The newest "
+"version can be downloaded and installed from the `Homepage <https://www."
+"tmorganizer.4hy.de/en>`_. It is recommended to work always with the newest "
+"version."
+msgstr ""
+"Prüft direkt auf Updates des TMOrganizer. Wird ein Update auf der Homepage "
+"gefunden erscheint eine entsprechende Meldung. Die neueste Version kann dann von "
+"der `Homepage <https://www.tmorganizer.4hy.de/de>`_ heruntergeladen und "
+"installiert werden. Es wird empfohlen immer mit der aktuellsten Version zu "
+"arbeiten."
+
+#: ../../source/pages/elements/menubar.rst:360
+msgid "Jw.org"
+msgstr "Jw.org"
+
+#: ../../source/pages/elements/menubar.rst:362
+msgid ""
+"Opens the website `jw.org <https://www.jw.org>`_ in the current browser of the "
+"operating system."
+msgstr ""
+"Öffnet die Seite `jw.org <https://www.jw.org>`_ im aktuellen Browser des "
+"Betriebssystems."
+
+#: ../../source/pages/elements/menubar.rst:366
+msgid "About TMOrganizer"
+msgstr "Über den TMOrganizer"
+
+#: ../../source/pages/elements/menubar.rst:368
+msgid ""
+"Shows the current version number, the author, the license and some other "
+"important information about the TMOrganizer."
+msgstr ""
+"Zeigt die aktuelle Version, den Autor, die Lizenz und einige andere wichtige "
+"Informationen über den TMOrganizer."
+
+#~ msgid ""
+#~ "After the language selection, a file-open-dialog is shown. Select the desired "
+#~ "epub-files. Afterwards you will see the Meeting Import dialog. Here you have "
+#~ "to check - and potentially adapt - the following important options: Week day, "
+#~ "time, assignment length and the length for song/prayer. After finishing the "
+#~ "import the meetings appear in the Meeting tree of the `/pages/elements/"
+#~ "mainview`."
+#~ msgstr ""
+#~ "Nach Auswahl der Sprache und der gewünschten Epub-Dateien öffnet sich ein "
+#~ "Dialog, in dem man noch Tag, Zeitpunkt, Standardlänge von Lied/Gebet und Rat "
+#~ "der importierten Zusammenkünfte anpassen kann. Dabei ist auf den Importstatus "
+#~ "zu achten (siehe unten). Importiert werden nur die markierten Objekte!"
+
+#~ msgid ""
+#~ "Defines the groups you can allocate to a student in the `/pages/configuration/"
+#~ "settings`. This will make the allocation process later on easier, because you "
+#~ "can filter groups in the student list of the `/pages/elements/mainview`."
+#~ msgstr ""
+#~ "Definiert die Gruppen denen die Teilnehmer in der `/pages/configuration/"
+#~ "settings` zugeordnet werden können. Diese Kategorisierung erleichtert das "
+#~ "spätere Zuweisen der Aufgaben erheblich. In der Teilnehmerliste der `/pages/"
+#~ "elements/mainview` hat man die Möglichkeit nach diesen Gruppen zu filtern."

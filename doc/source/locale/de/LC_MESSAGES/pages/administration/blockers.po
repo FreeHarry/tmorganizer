@@ -1,0 +1,115 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2016-2020 Harald Hanöfner
+# This file is distributed under the same license as the TMOrganizer
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2020.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TMOrganizer 2.3\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2020-04-06 10:45+0200\n"
+"PO-Revision-Date: 2020-04-06 10:59+0200\n"
+"Last-Translator: Harald Hanöfner\n"
+"Language: de\n"
+"Language-Team: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.8.0\n"
+"X-Generator: Poedit 2.3\n"
+
+#: ../../source/pages/administration/blockers.rst:9
+msgid "IE=edge"
+msgstr ""
+
+#: ../../source/pages/administration/blockers.rst:3
+msgid "Blocker manager"
+msgstr "Blockerverwaltung"
+
+#: ../../source/pages/administration/blockers.rst:5
+msgid "The Blocker manager lists all blocked meetings and allows to edit these."
+msgstr ""
+"Die Blockerverwaltung listet alle Zusammenkunftsblocker auf und ermöglicht "
+"diese zu bearbeiten."
+
+#: ../../source/pages/administration/blockers.rst:8
+msgid "Procedure"
+msgstr "Vorgehensweise"
+
+#: ../../source/pages/administration/blockers.rst:10
+msgid ""
+"With the buttons below the blocker list you can create, edit and remove the "
+"meeting blockers. For that an Edit-dialog is opened and it allows to multi-"
+"editing of several blockers at once. Applied blockers appear in the blocker "
+"list and will be blocked in the `meeting_tree`."
+msgstr ""
+"Über die Buttons unterhalb der Blockerliste lassen sich Blocker erzeugen, "
+"bearbeiten und löschen. Dazu öffnet sich ein Bearbeitungsdialog und man kann "
+"dort mehrere Blocker auf einmal editieren. In die Liste übernommene Blocker "
+"werden dann im `meeting_tree` geblockt."
+
+#: ../../source/pages/administration/blockers.rst:15
+msgid ""
+"Via the context menu of the Meeting tree single meetings can be blocked "
+"directly."
+msgstr ""
+"Über das Kontextmenü des Zusammenkunftsbaumes lassen sich einzelne "
+"Zusammenkünfte direkt blocken."
+
+#: ../../source/pages/administration/blockers.rst:18
+msgid ""
+"It is possible to create blockers for future meeting, they do not already "
+"exist in the Meeting tree. And you can specify a date range there."
+msgstr ""
+"Blocker können auch für zukünftige Zusammenkünfte erstellt werden, die sich "
+"aktuell noch nicht im Zusammenkunftsbaum befinden. Dabei ist es möglich ein "
+"Datumsbereich anzugeben."
+
+#: ../../source/pages/administration/blockers.rst:22
+msgid "Symbolism and colors"
+msgstr "Symbolik und Farben"
+
+#: ../../source/pages/administration/blockers.rst:24
+msgid ""
+"The following symbols and colors are used to provide a better overview and "
+"visualization in the blocker list."
+msgstr ""
+"Die folgende Symbolik und die verwendeten Farben kommen in der Blockerliste "
+"zur Geltung. Sie geben dem Benutzer eine besserer Übersicht und Transparenz."
+
+#: ../../source/pages/administration/blockers.rst:28
+msgid "Symbols"
+msgstr "Symbole"
+
+#: ../../source/pages/administration/blockers.rst:33
+msgid "|mnode-block.png|"
+msgstr "|mnode-block.png|"
+
+#: ../../source/pages/administration/blockers.rst:34
+msgid "Blocked meeting"
+msgstr "Geblockte Zusammenkunft"
+
+#: ../../source/pages/administration/blockers.rst:37
+msgid "Colors"
+msgstr "Farben"
+
+#: ../../source/pages/administration/blockers.rst:42
+msgid "Grey"
+msgstr "Grau"
+
+#: ../../source/pages/administration/blockers.rst:43
+msgid "Blocker is already in past."
+msgstr "Blocker liegt bereits in der Vergangenheit."
+
+#: ../../source/pages/administration/blockers.rst:44
+msgid "Black"
+msgstr "Schwarz"
+
+#: ../../source/pages/administration/blockers.rst:45
+msgid "Blocker still present."
+msgstr "Blocker noch gegenwärtig."
+
+#~ msgid "Schwarz"
+#~ msgstr "Schwarz"

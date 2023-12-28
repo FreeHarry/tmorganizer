@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -14,10 +14,10 @@ import wx
 import wx.stc as stc
 from wx.adv import BitmapComboBox
 
-import aclib.etc
+import ablib.etc
 
 from tmorganizer import conf, imglib
-from tmorganizer.utils import basic
+from tmorganizer.utils import ubase
 from tmorganizer.ui.dialogs import renamedlg
 from tmorganizer.ui import categorylist
 
@@ -86,7 +86,7 @@ class PropertiesDialog(wx.Dialog):
         self.win4.ResetNotes()
 
         # Set update state
-        if not basic.is_equal(self.properties, self.org_properties):
+        if not ubase.is_equal(self.properties, self.org_properties):
             self.is_modify = True
 
         self.OnClose(event)
@@ -162,7 +162,7 @@ class Categories(wx.Panel):
         self.categorylist.SetItemStateImages(
             [imglib.pos("box-empty"), imglib.pos("box-check")])
         self.categorylist.Bind(wx.EVT_LIST_ITEM_ACTIVATED,
-                                aclib.etc.ffunc(self.RenameItem))
+                                ablib.etc.ffunc(self.RenameItem))
 
         self.st1 = wx.StaticText(self, -1,
             _("Items in red color are standard values!"))
@@ -176,13 +176,13 @@ class Categories(wx.Panel):
 
         bmp = imglib.bmp(r"rename")
         item = self.tb1.AddTool(-1, "", bmp, _("Rename item"))
-        self.Bind(wx.EVT_TOOL, aclib.etc.ffunc(self.RenameItem), item)
+        self.Bind(wx.EVT_TOOL, ablib.etc.ffunc(self.RenameItem), item)
 
         self.tb1.AddSeparator()
 
         bmp = imglib.bmp(r"delete")
         item = self.tb1.AddTool(-1, "", bmp, _("Delete items"))
-        self.Bind(wx.EVT_TOOL, aclib.etc.ffunc(self.DeleteItems), item)
+        self.Bind(wx.EVT_TOOL, ablib.etc.ffunc(self.DeleteItems), item)
 
         self.tb1.Realize()
         self.tb1.SetBackgroundColour(
@@ -224,15 +224,15 @@ class Categories(wx.Panel):
 
         item = wx.MenuItem(popupmenu, -1, _("Add student group"))
         popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, aclib.etc.ffunc(self.AddStudentGroup), item)
+        self.Bind(wx.EVT_MENU, ablib.etc.ffunc(self.AddStudentGroup), item)
 
         item = wx.MenuItem(popupmenu, -1, _("Add assignment type"))
         popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, aclib.etc.ffunc(self.AddAssignmentType), item)
+        self.Bind(wx.EVT_MENU, ablib.etc.ffunc(self.AddAssignmentType), item)
 
         item = wx.MenuItem(popupmenu, -1, _("Add assistant type"))
         popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, aclib.etc.ffunc(self.AddAssistantType), item)
+        self.Bind(wx.EVT_MENU, ablib.etc.ffunc(self.AddAssistantType), item)
 
         button = event.GetEventObject()
         button.PopupMenu(popupmenu, (0, button.GetSize().height))
@@ -517,7 +517,7 @@ class Studies(wx.Panel):
         self.tview = stc.StyledTextCtrl(self,)
         self.tview.SetUseHorizontalScrollBar(False)
         self.tview.SetMarginType(1, stc.STC_MARGIN_NUMBER)
-        self.tview.SetFont(basic.get_font())
+        self.tview.SetFont(ubase.get_font())
         self.tview.SetFocus()
 
         self.st1 = wx.StaticText(self, -1,

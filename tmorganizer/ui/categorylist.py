@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -11,7 +11,7 @@ properties.
 import wx
 
 from tmorganizer import conf, imglib
-from tmorganizer.utils import basic
+from tmorganizer.utils import ubase
 from tmorganizer.ui import baselist
 from tmorganizer.ui.baselist import EVT_LIST_ITEM_STATE_IMG_CHANGED
 
@@ -69,7 +69,7 @@ class CategoryList(baselist.BaseList):
                          size=size, style=wx.LC_NO_HEADER)
 
         self.SetAutoResizeColumns(0)
-        self.font_bold = basic.get_font().Bold()
+        self.font_bold = ubase.get_font().Bold()
 
     #==========#
 

@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -12,7 +12,7 @@ import wx.lib.scrolledpanel as scrollPanel
 
 from tmorganizer import conf, imglib
 from tmorganizer.core import units
-from tmorganizer.utils import basic
+from tmorganizer.utils import ubase
 
 # Button return values
 ID_CANCEL = 0
@@ -95,7 +95,7 @@ class StudentEditDialog(wx.Dialog):
 
         # Set title
         self.title_base = title
-        self.ResetTitle(basic.joinname(self.students[0].name))
+        self.ResetTitle(ubase.joinname(self.students[0].name))
 
         # Build a combined student; it reset with defaults if necessary
         self.student = build_combined_student(students)
@@ -163,7 +163,7 @@ class StudentEditDialog(wx.Dialog):
     def ResetStudents(self):
         # Get values from pages
         name, afname, male, female, phone_no, mailto, comment = self.win1.GetValues()
-        name = tuple([basic.validname(n) for n in name])
+        name = tuple([ubase.validname(n) for n in name])
         groups = self.win2.GetValues()
         mode, aprio, amsg = self.win3.GetValues()
 
@@ -415,7 +415,7 @@ class Student(wx.Panel):
         event.Skip()
 
     def OnName(self, event):
-        name = basic.joinname((self.tc1.GetValue(), self.tc2.GetValue()))
+        name = ubase.joinname((self.tc1.GetValue(), self.tc2.GetValue()))
         self.parent.GetParent().ResetTitle(name)
         event.Skip()
 
@@ -435,7 +435,7 @@ class Student(wx.Panel):
         familyname = self.tc1.GetValue().strip()
         firstname = self.tc2.GetValue().strip()
         exclude = conf.p.students.get_abbreviations(self.student, familyname)
-        abbrevname = basic.abbrevname(firstname, exclude)
+        abbrevname = ubase.abbrevname(firstname, exclude)
         self.tc3.SetValue(abbrevname)
 
     def GetValues(self):

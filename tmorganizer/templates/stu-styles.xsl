@@ -2,7 +2,7 @@
 <!-- *********************************************************************** -->
 <!-- XSL template for TMOrganizer -->
 <!-- Usage: Styling for Student manager printout -->
-<!-- Author: Hanöfner Harald -->
+<!-- Author: Harald Hanöfner -->
 <!-- *********************************************************************** -->
 
 <xsl:stylesheet version="1.0"

@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -11,11 +11,11 @@ import wx
 import wx.lib.scrolledpanel as scrollPanel
 from wx.adv import BitmapComboBox
 
-import aclib.etc
+import ablib.etc
 
 from tmorganizer import conf, imglib
 from tmorganizer.core import units, agents
-from tmorganizer.utils import basic
+from tmorganizer.utils import ubase
 from tmorganizer.ui import baselist
 
 COLUMNS = (
@@ -132,17 +132,17 @@ class NameEditPanel(wx.Panel):
 
         item = wx.MenuItem(popupmenu, -1, _("Edit"))
         popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, aclib.etc.ffunc(self.EditName, num), item)
+        self.Bind(wx.EVT_MENU, ablib.etc.ffunc(self.EditName, num), item)
 
         item = wx.MenuItem(popupmenu, -1, _("Remove"))
         popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, aclib.etc.ffunc(self.RemoveName, num), item)
+        self.Bind(wx.EVT_MENU, ablib.etc.ffunc(self.RemoveName, num), item)
 
         popupmenu.AppendSeparator()
         submenu = wx.Menu()
         for n, name in enumerate(self.GetNameList()):
             if n != num:
-                namestr = basic.joinname(name)
+                namestr = ubase.joinname(name)
                 if not namestr:
                     if n == 0:
                         namestr = _("Student")
@@ -152,7 +152,7 @@ class NameEditPanel(wx.Panel):
                         continue
                 item = wx.MenuItem(submenu, -1, namestr)
                 submenu.Append(item)
-                self.Bind(wx.EVT_MENU, aclib.etc.ffunc(self.SwapNames,
+                self.Bind(wx.EVT_MENU, ablib.etc.ffunc(self.SwapNames,
                                                        num, n), item)
 
         item = wx.MenuItem(popupmenu, -1, _("Swap with"), subMenu=submenu)
@@ -180,7 +180,7 @@ class NameEditPanel(wx.Panel):
 
         # Set combobox items
         bmp = imglib.bmp(r"asstype")
-        basic.SetComboBoxItems(cbox, items, sel, bmp)
+        ubase.SetComboBoxItems(cbox, items, sel, bmp)
 
     def AddStudentLine(self):
         self.tc1 = wx.TextCtrl(self.spanel, -1, self.node.get_name_str(),
@@ -192,12 +192,12 @@ class NameEditPanel(wx.Panel):
         self.butedit = wx.Button(self.spanel, -1, style=wx.BU_EXACTFIT)
         self.butedit.SetToolTip(_("Select name"))
         self.butedit.SetBitmap(bmp)
-        self.Bind(wx.EVT_BUTTON, aclib.etc.ffunc(self.EditName, 0), self.butedit)
+        self.Bind(wx.EVT_BUTTON, ablib.etc.ffunc(self.EditName, 0), self.butedit)
 
         self.butmenu = wx.Button(self.spanel, -1, style=wx.BU_EXACTFIT)
         self.butmenu.SetToolTip(_("Other operations"))
         self.butmenu.SetBitmap(conf.ARROW_DN_IMG.GetBitmap())
-        self.Bind(wx.EVT_BUTTON, aclib.etc.rfunc(self.OnPopupMenu, 0),
+        self.Bind(wx.EVT_BUTTON, ablib.etc.rfunc(self.OnPopupMenu, 0),
                   self.butmenu)
 
         self.box1.Add(self.tc1, 1, wx.EXPAND | wx.RIGHT, 2)
@@ -205,7 +205,7 @@ class NameEditPanel(wx.Panel):
         self.box1.Add(self.butmenu, 0, wx.EXPAND | wx.RIGHT, 0)
 
     def AddAssistantLine(self, name=("", "")):
-        namestr = basic.joinname(name)
+        namestr = ubase.joinname(name)
         asstyp = self.node.assistants.get(name, 0)
         num = len(self.assistant_lines) + 1
 
@@ -215,20 +215,20 @@ class NameEditPanel(wx.Panel):
             tc1.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
 
         cb1 = BitmapComboBox(self.spanel, -1, "",  style=wx.CB_READONLY)
-        cb1.Bind(wx.EVT_COMBOBOX, aclib.etc.rfunc(self.OnComboBox, num))
+        cb1.Bind(wx.EVT_COMBOBOX, ablib.etc.rfunc(self.OnComboBox, num))
         self.BuildAssTypeList(asstyp, cb1, num)
 
         bmp = imglib.bmp(r"assistant")
         butedit = wx.Button(self.spanel, -1, style=wx.BU_EXACTFIT)
         butedit.SetToolTip(_("Select name"))
         butedit.SetBitmap(bmp)
-        self.Bind(wx.EVT_BUTTON, aclib.etc.ffunc(self.EditName, num),
+        self.Bind(wx.EVT_BUTTON, ablib.etc.ffunc(self.EditName, num),
                   butedit)
 
         butmenu = wx.Button(self.spanel, -1, style=wx.BU_EXACTFIT)
         butmenu.SetToolTip(_("Other operations"))
         butmenu.SetBitmap(conf.ARROW_DN_IMG.GetBitmap())
-        self.Bind(wx.EVT_BUTTON, aclib.etc.rfunc(self.OnPopupMenu, num),
+        self.Bind(wx.EVT_BUTTON, ablib.etc.rfunc(self.OnPopupMenu, num),
                   butmenu)
 
         linebox = wx.BoxSizer(wx.HORIZONTAL)
@@ -308,7 +308,7 @@ class NameEditPanel(wx.Panel):
                 dlg.ShowModal()
             elif num == 0:
                 self.node.name = newname
-                self.tc1.SetValue(basic.joinname(newname))
+                self.tc1.SetValue(ubase.joinname(newname))
             elif newname not in self.node.assistants:
                 self.node.replace_assistant(name, newname)
                 self.node.assistants[newname] = 1
@@ -497,7 +497,7 @@ class NameChoiceDialog(wx.Dialog):
         self.namelist.SetFocus()
 
     def SelectNames(self, names):
-        names = [basic.joinname(a) for a in names]
+        names = [ubase.joinname(a) for a in names]
         self.namelist.SelectNames(*names)
         self.namelist.EnsureSelectionVisible()
         self.namelist.SetFocus()

@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -47,8 +47,10 @@ class TreeParserNode:
         return self.iter_nextnodes()
 
     def __repr__(self):
+        typ = self.typ.__name__ if self.typ is not None else None
+        regex = self.regex.pattern if self.regex is not None else None
         s = "TreeParserNode(typ={}, pos={}, pattern={!r})".format(
-            self.typ.__name__, self.pos, self.regex.pattern)
+            typ, self.pos, regex)
         return s
 
     def iter_childnodes(self):
@@ -144,7 +146,7 @@ class TreeParserNode:
 
     def is_match(self, text):
         """Returns True if the given text match this node"""
-        return models.base.re_search(self.regex, text)
+        return models.mbase.re_search(self.regex, text)
 
 
 class TreeParser:
@@ -189,7 +191,7 @@ class TreeParser:
             elif level == curlevel:
                 for copy in range(copies[1]):
                     node = TreeParserNode(
-                        typ, models.base.get_compiled_pattern(pattern),
+                        typ, models.mbase.get_compiled_pattern(pattern),
                         copy >= copies[0], greedy)
                     parent.add_child(node)
 
@@ -229,6 +231,7 @@ class TreeParser:
         """
         precedingnode = None
         while node:
+
             # Walk throughout the given lines and try matching
             for lineno, line in enumerate(lines):
 
@@ -300,17 +303,19 @@ class TreeParser:
         Extract and returns the datetime from the given text and
         year definition.
         """
-        match = models.base.re_search(self.treemodel.dt, text)
+        match = models.mbase.re_search(self.treemodel.dt, text)
         if not match:
             return datetime.datetime.today()
 
-        # Detect month
+        # Detect the month number between 1 and 12
+        month = None
         monthname = match.group("month")
-        for i, m in enumerate(self.treemodel.months):
-            if models.base.re_search(m, monthname):
-                month = i+1
-                break
-        else:
+        if monthname:
+            for i, m in enumerate(self.treemodel.months):
+                if models.mbase.re_search(m, monthname):
+                    month = i+1
+                    break
+        if month is None:
             raise TreeParserError("Couldn't detect month!")
 
         # Detect day
@@ -323,14 +328,14 @@ class TreeParser:
 
     def __extract_title(self, text):
         """Extract and returns the title from the given text"""
-        match = models.base.re_search(self.treemodel.title, text)
+        match = models.mbase.re_search(self.treemodel.title, text)
         if match:
             title = match.group("title")
         else:
             title = text
 
         # Remove and reject bullet, length and study definition
-        title = title.lstrip(models.base.BULLET)  # remove possible bullet
+        title = title.lstrip(models.mbase.BULLET)  # remove possible bullet
         length = self.__extract_length(text)
         title = title.replace(length, "").strip()
         study = self.__extract_study(text)
@@ -339,7 +344,7 @@ class TreeParser:
 
     def __extract_scheme(self, text):
         """Extract and returns the scheme from the given text"""
-        match = models.base.re_search(self.treemodel.scheme, text)
+        match = models.mbase.re_search(self.treemodel.scheme, text)
         if not match:
             return ""
         scheme = match.group("scheme")
@@ -359,7 +364,7 @@ class TreeParser:
                 can be int, string or list.
         """
         as_list = isinstance(group, list)
-        match = models.base.re_search(self.treemodel.length, text)
+        match = models.mbase.re_search(self.treemodel.length, text)
         if not match:
             if as_list:
                 return [""] * len(group)
@@ -377,7 +382,7 @@ class TreeParser:
                 can be int, string or list.
         """
         as_list = isinstance(group, list)
-        match = models.base.re_search(self.treemodel.study, text)
+        match = models.mbase.re_search(self.treemodel.study, text)
         if not match:
             if as_list:
                 return [""] * len(group)

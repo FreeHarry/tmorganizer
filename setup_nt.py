@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -16,8 +16,8 @@ import subprocess
 
 from cx_Freeze import setup, Executable
 
-import aclib
-import aclib.pkginfo
+import ablib
+import ablib.pkginfo
 
 from tmorganizer import PKG_INFO
 
@@ -53,27 +53,27 @@ setup_args = {
         "build_exe": {
             "build_exe": "build",
             "includes": [],
-            "excludes": [],
+            "excludes": ["tkinter"],
             "packages": [],
             "replace_paths": [("*", "")],
             "path": [],
             "optimize": 1,  # keep docstrings!
-            "include_files": aclib.pkginfo.find_pkg_data_files(PKG_DATA_MAP),
+            "include_files": ablib.pkginfo.find_pkg_data_files(PKG_DATA_MAP),
             "zip_include_packages": ["*"],
             "zip_exclude_packages": [],
             "include_msvcr": True,
+            "bin_path_excludes": [os.path.join("C:\\", "Program Files")],
             "silent": True,
         },
     },
     "executables": [
         Executable(
             script=os.path.join(PKG_INFO["name"], "launcher.py"),
-            initScript=os.path.join(os.path.dirname(
-                aclib.__file__), "cxfreezeboot.py"),
+            initScript="Console",
             base='Win32GUI',
             targetName="{}.exe".format(PKG_INFO["name"]),
             icon=os.path.join(PKG_INFO["name"], "resources", "app.ico"),
-            copyright="{copyright} {author}".format(**PKG_INFO),
+            copyright="{copyright}".format(**PKG_INFO),
             trademarks=PKG_INFO["trademarks"],
         ),
     ],

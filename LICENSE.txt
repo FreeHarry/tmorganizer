@@ -2,9 +2,9 @@
 ===================
 
 Except where otherwise noted, all of the documentation and software included
-in the TMOrganizer package is copyrighted by Hanöfner Harald.
+in the TMOrganizer package is copyrighted by Harald Hanöfner.
 
-Copyright (C) 2016-2019 Hanöfner Harald. All rights reserved.
+Author and Copyright © 2016-2020 Harald Hanöfner
 
 This software is provided as "as-is" without any express or implied warranty
 and only for non-commercial use. In no event shall the author be held liable
@@ -31,13 +31,13 @@ de-compile, disassemble or reverse engineer the Software.
 
 4. The enclosed Apache FOP (Formatting Objects Processor) package is under
 the Apache License, Version 2.0. The license is included in this package (or
-optional at http://www.apache.org/licenses/) and have to be accepted apart
+optional at https://www.apache.org/licenses/) and have to be accepted apart
 from the TMOrganizer License.
 
-5. The enclosed Microsoft Visual C++ 2015 Redistributable Package is under
+5. The enclosed Microsoft Visual C++ 2017 Redistributable Package is under
 the appropriate Microsoft license.
 
 
-Hanöfner Harald
+Harald Hanöfner
 mailto:support@tmorganizer.4hy.de
-http://www.tmorganizer.4hy.de
+https://www.tmorganizer.4hy.de

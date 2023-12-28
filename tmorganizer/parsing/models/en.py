@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -8,7 +8,7 @@ Contains the language specific LMM-model for ENGLISH.
 """
 
 from tmorganizer.core import units
-from tmorganizer.parsing.models.base import TPM_LMM_Base, BULLET, re_search
+from tmorganizer.parsing.models.mbase import TPM_LMM_Base, BULLET, re_search
 
 
 class TPM_LMM(TPM_LMM_Base):
@@ -22,28 +22,36 @@ class TPM_LMM(TPM_LMM_Base):
                        "December"]
         monthstr = "|".join(self.months)
 
+        # Common pattern for page name, datetime and main heading
+        common = [s.format(MONTHS=monthstr) for s in [
+            "^(?P<month>{MONTHS}) *(?P<firstweekday>[0-9]{{1,2}}) *[–-] *[0-9]{{1,2}}.*",
+            "^(?P<month>{MONTHS}).*?(?P<firstweekday>[0-9]{{1,2}}).*?({MONTHS}).*?[0-9]{{1,2}}.*",
+        ]]
+
         # Epub-page initial-regex searchers
-        self.name = "^(%s) +([0-9]{1,2})(, *[0-9]{4})* *[–-].*" % monthstr
+        self.name = common.copy()
 
         # Epub-page initial-regex extractors
         self.year = "(?P<month>%s) +(?P<year>[0-9]{4})$" % monthstr
 
         # Treenode-data-regex extractors
-        self.dt = "^(?P<month>%s) +(?P<firstweekday>[0-9]{1,2})(, *[0-9]{4})* *[–-].*" % monthstr
+        self.dt = common.copy()
         self.title = [
             "(?P<title>.+?)(: *\(.*?[0-9]+ +min.*?\)|\([^\(]*?[0-9]+ +min.*?\): *|:$)",
-            "(?P<title>.+?): +"]
+            "(?P<title>.+?): +",
+        ]
         self.scheme = [
             "(: *\(.*?[0-9]+ +min.*?\)|\([^\(]*?[0-9]+ +min.*?\): *)(?P<scheme>.+)",
-            ": +(?P<scheme>.+)"]
+            ": +(?P<scheme>.+)",
+        ]
         self.length = "\((?P<length>[0-9]+ +min[^\)]*)\)"
         self.study = "\( *(th) *study *(?P<num>\d{1,2}) *\)"
 
         # Proper tree model representation with treenode-title-regex searchers
-        # format: [(level, typ, copies, parse regex, [greedy]), ..]
+        # format: [(level, typ, copies, parsing_regex, is_greedy), ..]
         self.tree = [
             (0, units.MNode, 1,
-                "^(%s) +([0-9]{1,2})(, *[0-9]{4})* *[–-].*" % monthstr),
+                common.copy()),
             (1, units.JNode, 2,
                 "^"+BULLET),
             (1, units.FNode, 3,

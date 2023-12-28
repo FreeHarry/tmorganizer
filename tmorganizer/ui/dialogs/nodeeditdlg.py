@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -15,7 +15,7 @@ from wx.adv import BitmapComboBox, DatePickerCtrl
 
 from tmorganizer import conf, imglib
 from tmorganizer.core import units
-from tmorganizer.utils import basic
+from tmorganizer.utils import ubase
 from tmorganizer.ui.dialogs import nameeditdlg, studyeditdlg, conflictdlg
 
 # Button return values
@@ -257,7 +257,7 @@ class NodeEditDialog(wx.Dialog):
                                 # Handle assistants attribute specified
                                 assistants = {}
                                 for name, typ in newvalue.items():
-                                    if basic.joinname(name) == conf.JOKER:
+                                    if ubase.joinname(name) == conf.JOKER:
                                         assistants.update(node.assistants)
                                         if typ != conf.JOKER:
                                             for a in node.assistants:
@@ -344,7 +344,7 @@ class Description(wx.Panel):
         self.timectrl = masked.TimeCtrl(
             self, -1, fmt24hr=True, spinButton=self.spinb1,
             displaySeconds=False)
-        self.timectrl.SetValue(basic.uts(common_time, conf.TIME_FORM_HM))
+        self.timectrl.SetValue(ubase.uts(common_time, conf.TIME_FORM_HM))
         self.timectrl.SetFont(wx.NORMAL_FONT)
         self.OnDateChanged(None)
 
@@ -377,11 +377,12 @@ class Description(wx.Panel):
             self.tc3.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
 
         self.st_gap = wx.StaticText(self, -1, _("Extra:"))
-        self.sc1 = wx.SpinCtrl(self, -1, str(self.node.gap),
-                               size=(40, -1))
+        self.sc1 = wx.SpinCtrl(self, -1, str(self.node.gap))
         self.sc1.SetToolTip(
             _("Extra distance to the next assignment (in minutes)"))
         self.sc1.SetRange(self.node.gap == -1 and -1 or 0, 60)
+        self.sc1.SetMinSize(self.sc1.GetSizeFromTextSize(
+                            self.sc1.GetTextExtent('0' * 2)))
         if self.node.gap == -1:
             self.sc1.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
 
@@ -470,7 +471,7 @@ class Description(wx.Panel):
             event.Skip()
 
     def OnDateChanged(self, event):
-        self.st1.SetLabel(basic.uts(self.GetFullDt(), "%a"))
+        self.st1.SetLabel(ubase.uts(self.GetFullDt(), "%a"))
         event and event.Skip()
 
     def OnSpinButton2Down(self, event):
@@ -486,7 +487,7 @@ class Description(wx.Panel):
         try:
             minutes = int(lstring)
         except ValueError:
-            minutes = basic.get_minutes2str(lstring)
+            minutes = ubase.get_minutes2str(lstring)
 
         # Set new length with increment (+/-)
         newminutes = minutes + inc
@@ -530,7 +531,7 @@ class Description(wx.Panel):
 
         # Set combobox items
         bmp = imglib.bmp(r"mnode")
-        basic.SetComboBoxItems(self.cb1, items, sel, bmp)
+        ubase.SetComboBoxItems(self.cb1, items, sel, bmp)
 
     def BuildATypeList(self):
         # Build atype buffer
@@ -547,14 +548,14 @@ class Description(wx.Panel):
 
         # Set combobox items
         bmp = imglib.bmp(r"atype")
-        basic.SetComboBoxItems(self.cb2, items, sel, bmp)
+        ubase.SetComboBoxItems(self.cb2, items, sel, bmp)
 
     def GetHMTuple(self):
         return [int(v) for v in self.timectrl.GetValue().split(":")]
 
     def GetFullDt(self, dt=None):
         if dt is None:
-            dt = basic.conv_wxdt2pydt(self.dpc1.GetValue())
+            dt = ubase.conv_wxdt2pydt(self.dpc1.GetValue())
         h, m = self.GetHMTuple()
         return dt.replace(hour=h, minute=m)
 

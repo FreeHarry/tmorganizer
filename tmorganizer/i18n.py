@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -10,7 +10,7 @@ Supports i18n for this package.
 import os
 import xml.etree.ElementTree
 
-from aclib.intloc import Translation, get_wx_language_info
+from ablib.intlloc import Translation, get_wx_language_info
 
 from tmorganizer import conf
 

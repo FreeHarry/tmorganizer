@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -15,7 +15,7 @@ from wx.lib import masked
 
 from tmorganizer import conf, imglib
 from tmorganizer.core import units
-from tmorganizer.utils import basic
+from tmorganizer.utils import ubase
 from tmorganizer.ui.dialogs import checkdlg
 
 
@@ -36,7 +36,7 @@ class AddMeetingDialog(wx.Dialog):
         else:
             pydt_start = pydt_start.replace(
                 hour=today.hour, minute=today.minute, second=today.second)
-        wxdt_start = basic.conv_pydt2wxdt(pydt_start)
+        wxdt_start = ubase.conv_pydt2wxdt(pydt_start)
 
         # Build end
         if not pydt_end:
@@ -44,7 +44,7 @@ class AddMeetingDialog(wx.Dialog):
         else:
             pydt_end = pydt_end.replace(
                 hour=today.hour, minute=today.minute, second=today.second)
-        wxdt_end = basic.conv_pydt2wxdt(pydt_end)
+        wxdt_end = ubase.conv_pydt2wxdt(pydt_end)
 
         # Build buffer for currently selected weeks (month mode) and days
         self.cur_mweeks = [0]
@@ -78,7 +78,7 @@ class AddMeetingDialog(wx.Dialog):
         self.timectrl = masked.TimeCtrl(
             self, -1, fmt24hr=True, spinButton=self.spinb,
             displaySeconds=False)
-        self.timectrl.SetValue(basic.uts(pydt_start, conf.TIME_FORM_HM))
+        self.timectrl.SetValue(ubase.uts(pydt_start, conf.TIME_FORM_HM))
         self.timectrl.SetFont(wx.NORMAL_FONT)
         self.timectrl.Bind(masked.EVT_TIMEUPDATE, self.OnUpdateSummary)
 
@@ -113,8 +113,10 @@ class AddMeetingDialog(wx.Dialog):
         self.cb1 = wx.CheckBox(self, -1, _("After"))
         self.cb1.Bind(wx.EVT_CHECKBOX, self.OnCheckBox)
         self.cb1.SetValue(pydt_start == pydt_end)
-        self.sc2 = wx.SpinCtrl(self, -1, "1", size=(50, -1))
+        self.sc2 = wx.SpinCtrl(self, -1, "1")
         self.sc2.SetRange(0, 999)
+        self.sc2.SetMinSize(self.sc2.GetSizeFromTextSize(
+                            self.sc2.GetTextExtent('0' * 3)))
         self.sc2.Bind(wx.EVT_SPINCTRL, self.OnUpdateSummary)
 
         self.st4 = wx.StaticText(self, -1, _("meetings"))
@@ -277,8 +279,8 @@ class AddMeetingDialog(wx.Dialog):
             summary = _("0 meetings")
         else:
             timestr = self.timectrl.GetValue()
-            date1 = basic.uts(dates[0], "%a,%x")
-            date2 = basic.uts(dates[-1], "%a,%x")
+            date1 = ubase.uts(dates[0], "%a,%x")
+            date2 = ubase.uts(dates[-1], "%a,%x")
             msg = ngettext(
                 "{num} meeting at {time} on {date1}",
                 "{num} meetings at {time} between {date1} and {date2}",
@@ -287,8 +289,8 @@ class AddMeetingDialog(wx.Dialog):
                                  date2=date2)
 
         # Do update summary label
-        self.st1.SetLabel(basic.uts(self.GetStart(), "%a"))
-        self.st5.SetLabel(basic.uts(self.GetEnd(), "%a"))
+        self.st1.SetLabel(ubase.uts(self.GetStart(), "%a"))
+        self.st5.SetLabel(ubase.uts(self.GetEnd(), "%a"))
         self.st6.SetLabel(summary)
         self.st6.Wrap(self.Box70.GetSize().width-10)
 
@@ -332,7 +334,7 @@ class AddMeetingDialog(wx.Dialog):
     def GetStart(self):
         h, m = self.GetHMTuple()
         wxdt1 = self.dpc1.GetValue()
-        return basic.conv_wxdt2pydt(wxdt1, h, m)
+        return ubase.conv_wxdt2pydt(wxdt1, h, m)
 
     def GetHMTuple(self):
         return [int(v) for v in self.timectrl.GetValue().split(":")]
@@ -352,7 +354,7 @@ class AddMeetingDialog(wx.Dialog):
     def GetEnd(self):
         h, m = self.GetHMTuple()
         wxdt2 = self.dpc2.GetValue()
-        return basic.conv_wxdt2pydt(wxdt2, h, m)
+        return ubase.conv_wxdt2pydt(wxdt2, h, m)
 
     def GetIterations(self):
         return int(self.sc2.GetValue())
@@ -425,7 +427,7 @@ class AddMeetingDialog(wx.Dialog):
                                 return dates
                             dates.append(weekdt)
 
-                curdt = basic.add_month2dt(curdt, months=interval, day=1)
+                curdt = ubase.add_month2dt(curdt, months=interval, day=1)
 
         return dates
 

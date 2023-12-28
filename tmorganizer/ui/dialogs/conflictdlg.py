@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -12,7 +12,7 @@ import datetime
 import wx
 
 from tmorganizer import conf, imglib
-from tmorganizer.utils import basic
+from tmorganizer.utils import ubase
 from tmorganizer.ui import baselist
 
 
@@ -55,15 +55,15 @@ class ConflictData:
         if self.ctyp == 2:
             return "[{}] {}".format(*self.name)
         else:
-            return basic.joinname(self.name)
+            return ubase.joinname(self.name)
 
     def get_conflict_msg(self):
         if self.ctyp < 3:
             return conf.CONFLICT_TYPES[self.ctyp]
         elif self.ctyp == 3:
             start, end, comment = self.student.get_absence(self.n.get_dt())
-            date1 = basic.uts(start, conf.DATE_FORM_STD)
-            date2 = basic.uts(end, conf.DATE_FORM_STD)
+            date1 = ubase.uts(start, conf.DATE_FORM_STD)
+            date2 = ubase.uts(end, conf.DATE_FORM_STD)
             msg = comment or _("Student absent")
             if date1 == date2:
                 msg += " ({})".format(date1)

@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -10,7 +10,7 @@ implementations in this package.
 
 import wx
 
-from aclib.ui.listctrl import *
+from ablib.ui.listctrl import *
 
 from tmorganizer import conf, imglib
 
@@ -26,7 +26,7 @@ class BaseList(VListCtrl):
         self.SetSortImages(imglib.pos(r"arrow-up-small"),
                            imglib.pos(r"arrow-dn-small"))
 
-        # Possible instance of aclib.lrtscheduler.lrtscheduler
+        # Possible instance of ablib.lrtscheduler.lrtscheduler
         self.lrt_scheduler = None
 
         # Events

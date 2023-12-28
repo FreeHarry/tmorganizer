@@ -1,6 +1,6 @@
 #=============================================================================#
-# Author:     Hanöfner Harald (C) Copyright 2016-2019
-# License:    MIT License
+# Author and Copyright © 2016-2020 Harald Hanöfner
+# MIT License
 #=============================================================================#
 
 """
@@ -12,7 +12,7 @@ import datetime
 import wx
 
 from tmorganizer import conf, imglib
-from tmorganizer.utils import basic
+from tmorganizer.utils import ubase
 from tmorganizer.ui import baselist
 from tmorganizer.ui.dialogs import blockereditdlg
 
@@ -36,7 +36,7 @@ COLUMNS = (
 
 
 def get_date_str(dt):
-    return basic.uts(dt, conf.DATE_FORM_STD)
+    return ubase.uts(dt, conf.DATE_FORM_STD)
 
 
 def get_mtyp_str(mtyp):
