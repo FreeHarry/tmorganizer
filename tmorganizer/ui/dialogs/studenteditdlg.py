@@ -425,7 +425,7 @@ class Student(wx.Panel):
 
         abrev = self.tc3.GetValue()
         if abrev in exclude:
-            self.tc3.SetForegroundColour("RED")
+            self.tc3.SetForegroundColour(conf.FG_COLOR_IMPORTANT)
         else:
             self.tc3.SetForegroundColour(self.tc2.GetForegroundColour())
 

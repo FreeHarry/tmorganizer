@@ -16,17 +16,11 @@ from tmorganizer.ui.dialogs import nameeditdlg
 
 
 class AbsenceEditDialog(wx.Dialog):
-    def __init__(self, parent, start=None, end=None, comment="", students=[]):
-        super().__init__(parent, -1, "", (-1, -1), (450, 350),
+    def __init__(self, parent, title, start=None, end=None, comment="",
+                 students=[]):
+        super().__init__(parent, -1, title, (-1, -1), (450, 350),
                          style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
         self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
-
-        # Set title
-        if students:
-            self.SetTitle(ngettext("Edit absence", "Edit {num} absences",
-                                   len(students)).format(num=len(students)))
-        else:
-            self.SetTitle(_("Add absences"))
 
         # Set variables
         self.parent = parent

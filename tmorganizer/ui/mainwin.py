@@ -30,8 +30,9 @@ import aclib.etc
 import aclib.ospath
 import aclib.pkginfo
 
-from tmorganizer import PKG_INFO, conf, i18n, imglib, parsing, mailing
+from tmorganizer import PKG_INFO, conf, i18n, imglib, mailing
 from tmorganizer.core import units, agents, project
+from tmorganizer.parsing import epubparser
 from tmorganizer.utils import basic, admin, replagent, asynchro
 from tmorganizer.ui import scheduletree, searchctrl, dragging, nodelist
 from tmorganizer.ui.panels import schedulepanel, detailspanel, allocationpanel
@@ -799,7 +800,7 @@ class BaseFrame(wx.Frame):
         submenu.AppendSeparator()
         tparser = [
             (i18n.get_lang_name(p), p)
-            for p in parsing.REGD_TREE_PARSER_MODELS]
+            for p in epubparser.REGISTERED_TP_MODELS]
         for n, p in sorted(tparser, key=lambda x: x[0]):
             item = wx.MenuItem(submenu, -1, "{}...".format(n))
             submenu.Append(item)
@@ -2376,7 +2377,7 @@ class BaseFrame(wx.Frame):
             try:
                 epubdata = []  # list of tuples => [(meeting, metadata), ..]
                 for path in paths:
-                    epub = parsing.EpubImporter(path)
+                    epub = epubparser.EpubImporter(path)
                     metadata = epub.get_metadata()
                     study_src = (conf.opt["props/activeStudySrc"] or
                                  conf.STUDY_SOURCES_LIST[0])

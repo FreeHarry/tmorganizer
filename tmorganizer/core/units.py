@@ -368,7 +368,7 @@ class Student(Base):
             name += "-archive"
         return getter(name, not self.is_active())
 
-    def get_textcolor(self):
+    def get_fgcolor(self):
         """Returns the text color for gui lists, depended on the student"""
         if not self.is_active():
             return conf.FG_COLOR_PASSIVE
@@ -464,7 +464,7 @@ class Node(Base):
         self.reset_length(length)
 
         self.gap = 0  # the gap to the next assignment (in minutes)
-        self.typ = 0  # 0 means unspecific; see conf.ALLOC_TYPES
+        self.typ = 0  # 0 means unspecific; see conf.ASSIGNMENT_TYPES
         self.pos = 0  # the position of itself in children
         self.parent = None  # the parent object
         self.children = []  # list of child objects
@@ -851,7 +851,7 @@ class Node(Base):
         """Returns the assignment type as string"""
         if not self.typ:
             return ""
-        return conf.ALLOC_TYPES.get(self.typ, self.typ)
+        return conf.ASSIGNMENT_TYPES.get(self.typ, self.typ)
 
     def get_name_str_trimmed(self):
         """
@@ -985,15 +985,16 @@ class Node(Base):
             return imglib.pos(r"jnode-room3"+mnemonic)
         return imglib.pos(r"jnode-std"+mnemonic)
 
-    def get_textcolor(self):
-        """Returns the text color for gui lists, depended on the node state"""
+    def get_fgcolor(self):
+        """Returns the gui foreground color, depended on the node state"""
         if self.is_blocked():
             return conf.FG_COLOR_BLOCKED
+        elif isinstance(self, FNode):
+            return conf.FG_COLOR_FNODE
         elif self.is_dt_in_future():
             return conf.FG_COLOR_FUTURE
-        elif self.is_empty():
-            return conf.FG_COLOR_NODATA
-
+        # elif self.is_empty():
+        #     return conf.FG_COLOR_NODATA
         return conf.FG_COLOR_DEFAULT
 
     #==========#
@@ -1030,8 +1031,7 @@ class Node(Base):
         Checks whether object is empty; returns True if node has no name and
         assistants.
         """
-        return not ((self.name[0] or self.name[1])
-                    or self.assistants)
+        return not ((self.name[0] or self.name[1]) or self.assistants)
 
     def is_blocked(self):
         """Return True if the object is blocked"""

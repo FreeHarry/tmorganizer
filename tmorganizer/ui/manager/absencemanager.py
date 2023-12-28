@@ -191,8 +191,12 @@ class AbsenceManager(wx.Dialog):
     #==========#
 
     def InsertAbsences(self, event):
+        sel = self.absencelist.GetSelectionsData()
+        students = [data.student for data in sel]
         today = datetime.date.today()
-        dlg = absenceeditdlg.AbsenceEditDialog(self, start=today, end=today)
+
+        dlg = absenceeditdlg.AbsenceEditDialog(
+            self, _("Add absences"), start=today, end=today, students=students)
         if dlg.ShowModal() != wx.ID_OK:
             return
 
@@ -237,7 +241,9 @@ class AbsenceManager(wx.Dialog):
                     break
 
         # Show edit dialog
-        dlg = absenceeditdlg.AbsenceEditDialog(self, **attrs,
+        title = ngettext("Edit absence", "Edit {num} absences",
+                         len(sel)).format(num=len(sel))
+        dlg = absenceeditdlg.AbsenceEditDialog(self, title, **attrs,
                                                students=students)
         if dlg.ShowModal() != wx.ID_OK:
             return

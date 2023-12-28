@@ -269,7 +269,7 @@ def FindConflicts(parent, *newnodes, **kwargs):
             name = student.name
 
             # Do collect student absences
-            if conf.opt["warning/absences"] and student.get_absence(dt):
+            if student.get_absence(dt):
                 if name == newnode.name:
                     conflicts3.add((newnode, name, False, student))
                 if name in newnode.assistants:

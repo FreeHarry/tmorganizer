@@ -72,7 +72,7 @@ class NamesList(baselist.BaseList):
 
     def OnGetItemAttr(self, item_id):
         data = self.GetDataFromIndex(item_id)
-        color = data.s.get_textcolor()
+        color = data.s.get_fgcolor()
         return self.GetItemAttr(item_id, fgcolor=color)
 
 
@@ -298,8 +298,14 @@ class NameEditPanel(wx.Panel):
         if dlg.ShowModal() == wx.ID_OK:
             selnames = dlg.GetSelectedNames()
             newname = selnames and selnames[0] or ("", "")
+            student = units.get_student2node(newname)
             if name == newname:
                 pass
+            elif student.get_absence(self.node.get_dt()):
+                msg = _("Student is not available at this date!")
+                dlg = wx.MessageDialog(
+                    self, msg, _("Information"), wx.OK | wx.ICON_WARNING)
+                dlg.ShowModal()
             elif num == 0:
                 self.node.name = newname
                 self.tc1.SetValue(basic.joinname(newname))

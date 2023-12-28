@@ -49,7 +49,7 @@ Project database version history:
   - Remove student attributes 'smode', 'lstudies', 'nstudy' and 'estudies'.
   - Change datetime to date objects in student attribute 'absences'.
   - Remove node attributes 'sdone' and 'edone'.
-  - Remove allocation type 0 ('Other').
+  - Remove assignment type 0 ('Other').
   - Remove 'Chairman', 'Prayer', 'Reader' and 'Assistant' from student default
     groups.
   - Change the assistant type outside of teaching assignments to 'Reader'.
@@ -61,6 +61,10 @@ Project database version history:
     imported before switching to this data version.
   - Add mblockers to initdata.
   - Move the message from node attribute 'block' to mblockers.
+
+1.8.0
+- Try to correct the right type for all existing assignments.
+- Correct wrong meeting model attribute 'mtyp'.
 """
 
 import os
@@ -79,9 +83,10 @@ if os.name == "nt":
 
 from tmorganizer import PKG_INFO, conf
 from tmorganizer.core import units, sets
+from tmorganizer.parsing import epubparser
 from tmorganizer.utils import basic
 
-DATA_VERSION = (1, 7, 0)
+DATA_VERSION = (1, 8, 0)
 _Revision = namedtuple("Revision", ["date", "appid", "user"])
 
 #=============================================================================#
@@ -225,7 +230,7 @@ class Project:
             elif isinstance(data, units.MNode) or typ == "mmodels":
                 # Structure changes because of new study settings, adding
                 # of new name attributes and changes on some other points.
-                if not typ == "mmodels":
+                if typ != "mmodels":
                     data.assistants = dict((a, 1) for a in data.assistants)
                     if data.typ == 13:
                         data.typ = 0
@@ -260,6 +265,22 @@ class Project:
                             setattr(subdata, "study_src", "be")
                     elif isinstance(subdata, units.MNode):
                         delattr(subdata, "block")
+        if self.version < (1, 8, 0):
+            if isinstance(data, units.MNode) or typ == "mmodels":
+                # Try to correct the right type for all existing assignments
+                lang = conf.opt["print/language"]
+                lang = epubparser.LANGUAGE_SYNONYMS.get(lang, lang)
+                treemodel_cls = epubparser.REGISTERED_TP_MODELS.get(lang)
+                if treemodel_cls is not None:
+                    treemodel = treemodel_cls()
+                    if typ != "mmodels":
+                        if data.get_mtyp() == 1:
+                            treemodel.determine_atype(data)
+                # Correct wrong meeting model mtyp
+                if typ == "mmodels":
+                    for name, mnode in data.models.items():
+                        mnode.mtyp = name
+
         return data
 
     #==========#
@@ -820,7 +841,7 @@ class Categories:
         ensure to have the necassary buffers available.
         """
         for attr, typ, default in (("sgroups", {}, conf.STUDENT_GROUPS),
-                              ("atypes", {}, conf.ALLOC_TYPES),
+                              ("atypes", {}, conf.ASSIGNMENT_TYPES),
                               ("asstypes", {}, conf.ASSISTANT_TYPES),
                               ):
             # Ensure the buffer exist

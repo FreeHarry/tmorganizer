@@ -1,21 +1,17 @@
 ﻿; Author: Hanöfner Harald (C) Copyright 2016-2019
 ; License: MIT License
 ;
-; Inno Setup Script for building the windows installer for this project.
+; Inno Setup installer script
 
-; Global variables
-#define MyAppPublisher "Hanöfner Harald"
 #define MyAppName "TMOrganizer"
 #define MyAppExeName "tmorganizer.exe"
-#define MyAppVersion "2.0.0"
+#define MyAppVersion "2.1.0"
+#define MyAppPublisher "Hanöfner Harald"
 #define MyAppSourceDir "build"
+#define MyAppOutputDir "build"
 #define MyAppLicense "LICENSE.txt"
 
-#define MyAppNameLowerCase LowerCase(MyAppName)
-
 [Setup]
-; NOTE: The value of AppId uniquely identifies this application.
-; Do not use the same AppId value in installers for other applications.
 AppId={{1F396DA5-B3D1-4031-BB7D-9C412A4A6A39}
 AppName={#MyAppName}
 AppVerName={#MyAppName}
@@ -23,14 +19,16 @@ AppPublisher={#MyAppPublisher}
 DefaultDirName={pf64}\{#MyAppName}
 DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=no
-OutputDir=.
-OutputBaseFilename={#MyAppNameLowerCase}-{#MyAppVersion}-setup-x64
+OutputDir={#MyAppOutputDir}
+OutputBaseFilename={#LowerCase(MyAppName)}-{#MyAppVersion}-setup-x64
 LicenseFile={#MyAppLicense}
 SetupIconFile={#MyAppSourceDir}\resources\app.ico
 Compression=lzma
 SolidCompression=yes
 VersionInfoVersion={#MyAppVersion}
 UsePreviousAppDir=no
+ArchitecturesAllowed=x64
+ArchitecturesInstallIn64BitMode=x64
 
 [Languages]
 Name: "en"; MessagesFile: "compiler:Default.isl"
@@ -52,7 +50,7 @@ Name: "quicklaunchicon"; Description: "{cm:CreateQuickLaunchIcon}"; GroupDescrip
 
 [Files]
 Source: "{#MyAppSourceDir}\*"; DestDir: "{app}"; Excludes: "config\options"; Flags: ignoreversion recursesubdirs createallsubdirs;
-Source: "dev\extra\vc_redist.x64.exe"; DestDir: {tmp}; Flags: deleteafterinstall
+Source: "extra\vc_redist.x64.exe"; DestDir: {tmp}; Flags: deleteafterinstall
 
 [Dirs]
 Name: "{app}"; Permissions: users-modify
@@ -64,8 +62,8 @@ Name: "{commondesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: 
 Name: "{commonappdata}\Microsoft\Internet Explorer\Quick Launch\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: quicklaunchicon
 
 [Registry]
-Root: HKCR; Subkey: ".tmo"; ValueType:  string; ValueData: "{#MyAppName}.tmofile"
-Root: HKCR; Subkey: "{#MyAppName}.tmofile"; ValueType:  string; ValueData: "{#MyAppName}-File"
+Root: HKCR; Subkey: ".tmo"; ValueType:  string; ValueData: "{#MyAppName}.tmofile"; Flags: uninsdeletekey
+Root: HKCR; Subkey: "{#MyAppName}.tmofile"; ValueType:  string; ValueData: "{#MyAppName}-File"; Flags: uninsdeletekey
 Root: HKCR; Subkey: "{#MyAppName}.tmofile\DefaultIcon"; ValueType:  string; ValueData: "{app}\resources\app-file.ico"
 Root: HKCR; Subkey: "{#MyAppName}.tmofile\shell"; ValueType:  string; ValueData: "Open"
 Root: HKCR; Subkey: "{#MyAppName}.tmofile\shell\open\command"; ValueType:  string; ValueData: """{app}\{#MyAppExeName}"" ""%1"""
@@ -74,7 +72,10 @@ Root: HKCR; Subkey: "{#MyAppName}.tmofile\shell\open\command"; ValueType:  strin
 Filename: "{tmp}\vc_redist.x64.exe"; Parameters: "/quiet /norestart"; StatusMsg: "{cm:VcRedistInstallMsg}"
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
 
+; =============================================================================
 ; Extra code for more specific things ...
+; =============================================================================
+
 [Code]
 var
   UninstPath: string;

@@ -434,21 +434,17 @@ class Warnings(wx.Panel):
                                _(r"Allocation note for assistant"))
         self.cb6.SetValue(conf.opt["warning/assistAllocMsg"])
 
-        self.cb7 = wx.CheckBox(self, -1,
-                               _(r"Student absences"))
-        self.cb7.SetValue(conf.opt["warning/absences"])
-
-        self.cb8 = wx.CheckBox(
-            self, -1, _(r"Ignore warnings for already allocated names"))
-        self.cb8.SetValue(conf.opt["warning/ignAssigned"])
-
-        self.cb9 = wx.CheckBox(
-            self, -1, _(r"Ignore allocation notes at new-allocating"))
-        self.cb9.SetValue(conf.opt["warning/ignAllocMsgForNew"])
-
         self.cb10 = wx.CheckBox(
+            self, -1, _(r"Ignore warnings for already allocated names"))
+        self.cb10.SetValue(conf.opt["warning/ignAssigned"])
+
+        self.cb11 = wx.CheckBox(
+            self, -1, _(r"Ignore allocation notes at new-allocating"))
+        self.cb11.SetValue(conf.opt["warning/ignAllocMsgForNew"])
+
+        self.cb12 = wx.CheckBox(
             self, -1, _(r"Show warnings also at Assignment-Edit-Dialog"))
-        self.cb10.SetValue(conf.opt["warning/atNodeDlg"])
+        self.cb12.SetValue(conf.opt["warning/atNodeDlg"])
 
         self.st1 = wx.StaticText(self, -1, _("Warning period:"))
         self.sc1 = wx.SpinCtrl(self, -1,
@@ -477,12 +473,11 @@ class Warnings(wx.Panel):
         self.Box50.Add(self.cb4, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
         self.Box50.Add(self.cb5, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
         self.Box50.Add(self.cb6, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
-        self.Box50.Add(self.cb7, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
         self.Box50.Add(wx.StaticLine(stbox1), 0,
                        wx.EXPAND | wx.TOP | wx.BOTTOM, 5)
-        self.Box50.Add(self.cb8, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
-        self.Box50.Add(self.cb9, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
         self.Box50.Add(self.cb10, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
+        self.Box50.Add(self.cb11, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
+        self.Box50.Add(self.cb12, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 2)
         self.Box50.Add(wx.Size(-1, -1), 1, wx.EXPAND | wx.ALL, 2)
         self.Box50.Add(wx.StaticLine(stbox1), 0,
                        wx.EXPAND | wx.TOP | wx.BOTTOM, 5)
@@ -500,10 +495,9 @@ class Warnings(wx.Panel):
         conf.opt["warning/familyNameToAssist"] = self.cb4.GetValue()
         conf.opt["warning/stdntAllocMsg"] = self.cb5.GetValue()
         conf.opt["warning/assistAllocMsg"] = self.cb6.GetValue()
-        conf.opt["warning/absences"] = self.cb7.GetValue()
-        conf.opt["warning/ignAssigned"] = self.cb8.GetValue()
-        conf.opt["warning/ignAllocMsgForNew"] = self.cb9.GetValue()
-        conf.opt["warning/atNodeDlg"] = self.cb10.GetValue()
+        conf.opt["warning/ignAssigned"] = self.cb10.GetValue()
+        conf.opt["warning/ignAllocMsgForNew"] = self.cb11.GetValue()
+        conf.opt["warning/atNodeDlg"] = self.cb12.GetValue()
         conf.opt["warning/period"] = int(self.sc1.GetValue())
 
 

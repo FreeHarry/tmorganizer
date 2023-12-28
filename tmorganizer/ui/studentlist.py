@@ -75,5 +75,5 @@ class StudentList(baselist.BaseList):
 
     def OnGetItemAttr(self, item_id):
         data = self.GetDataFromIndex(item_id)
-        color = data.get_textcolor()
+        color = data.get_fgcolor()
         return self.GetItemAttr(item_id, fgcolor=color)

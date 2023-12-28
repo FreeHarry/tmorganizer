@@ -194,8 +194,9 @@ class MModelManager(wx.Dialog):
 
             mmodels = conf.p.mmodels.models
             if newmtyp != oldmtyp and not self.IsNameExisting(newmtyp):
-                mnode = mmodels[newmtyp] = mmodels.pop(oldmtyp)
-                data = (newmtyp, mnode)
+                mmodels[newmtyp] = mmodels.pop(oldmtyp)
+                mmodels[newmtyp].mtyp = newmtyp
+                data = (newmtyp, mmodels[newmtyp])
                 self.modellist.SetDataToIndex(item_id, data)
                 self.modellist.RefreshItem(item_id)
 

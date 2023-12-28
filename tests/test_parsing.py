@@ -11,14 +11,14 @@ import os
 import unittest
 import glob
 
-from tmorganizer import parsing
+from tmorganizer.parsing import epubparser, epubsimplifier
 
 
 class BaseTests(unittest.TestCase):
 
     def test_epub_parsing(self):
-        # parsing.DEBUG = True
-        # parsing.debug("", truncate=True)
+        # epubparser.DEBUG = True
+        # epubparser.debug("", truncate=True)
 
         path = os.path.join(os.path.dirname(__file__), "epub")
         for name in os.listdir(path):
@@ -28,11 +28,11 @@ class BaseTests(unittest.TestCase):
                 for fname in glob.glob(pattern):
                     # 1: Remove all images from epub file, if necessary, to
                     # store the epub file only with a minimized size.
-                    epub_simplifier = parsing.EpubSimplifier(fname)
+                    epub_simplifier = epubsimplifier.EpubSimplifier(fname)
                     epub_simplifier.squeeze(["OEBPS/images/*"])
 
                     # 2: Check the parsing of the epub file and output it
-                    print(parsing.EpubImporter(fname))
+                    print(epubparser.EpubImporter(fname))
                     print("="*79)
 
 

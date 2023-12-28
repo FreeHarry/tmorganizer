@@ -58,7 +58,7 @@ class CategoryData:
         elif self.category == 0:
             return conf.STUDENT_GROUPS.get(self.value, self.value)
         elif self.category == 1:
-            return conf.ALLOC_TYPES.get(self.value, self.value)
+            return conf.ASSIGNMENT_TYPES.get(self.value, self.value)
         else:
             return conf.ASSISTANT_TYPES.get(self.value, self.value)
 

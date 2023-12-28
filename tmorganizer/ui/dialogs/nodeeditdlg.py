@@ -535,7 +535,7 @@ class Description(wx.Panel):
     def BuildATypeList(self):
         # Build atype buffer
         curtyp = self.node.typ
-        defaults = conf.ALLOC_TYPES
+        defaults = conf.ASSIGNMENT_TYPES
         projecttypes = conf.p.properties["categories"].atypes
         self.atypes = [0] + [k for k, v in projecttypes.items() if v]
         if curtyp not in self.atypes:

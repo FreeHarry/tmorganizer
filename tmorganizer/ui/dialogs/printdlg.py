@@ -38,7 +38,7 @@ class TemplateListCtrl(baselist.BaseList):
         super().__init__(parent, COLUMNS, style=wx.LC_SINGLE_SEL)
 
         self.SetAutoResizeColumns(0)
-        self.std_color = wx.Colour(conf.FG_COLOR_TITLE)
+        self.std_color = wx.Colour(conf.FG_COLOR_STD)
 
     #==========#
 
@@ -229,7 +229,7 @@ class ChoiceTemplateDialog(wx.Dialog):
         # Find current active assignment types
         categories = conf.p.properties["categories"]
         active_atypes = list(categories.get_active_atypes())
-        active_atypes_str = [conf.ALLOC_TYPES.get(t, t)
+        active_atypes_str = [conf.ASSIGNMENT_TYPES.get(t, t)
                              for t in active_atypes]
 
         # Find current cbox selection
@@ -279,7 +279,7 @@ class ChoiceTemplateDialog(wx.Dialog):
         # Build combo list items
         items = [""]  # <= always at start!
         for atypes in clean_atypes:
-            items.append(", ".join(conf.ALLOC_TYPES.get(t, t)
+            items.append(", ".join(conf.ASSIGNMENT_TYPES.get(t, t)
                                    for t in atypes))
 
         # Update combobox items

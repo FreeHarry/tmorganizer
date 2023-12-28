@@ -85,7 +85,7 @@ class AllocDialog(wx.Dialog):
         stbox4 = wx.StaticBox(self, -1, _("Allocation note"))
         self.tc2 = wx.TextCtrl(self, -1, "", size=(-1, 60),
                                style=wx.TE_MULTILINE | wx.TE_RICH2)
-        self.tc2.SetForegroundColour("Red")
+        self.tc2.SetForegroundColour(conf.FG_COLOR_IMPORTANT)
         self.tc2.SetToolTip(
             _("This field is not only for information. You "
               "can also modify the note for the next allocation if you want."))
@@ -395,7 +395,7 @@ class AllocDialog(wx.Dialog):
 
         # Update label
         if common_alloc:
-            self.st2.SetForegroundColour("Red")
+            self.st2.SetForegroundColour(conf.FG_COLOR_IMPORTANT)
         else:
             self.st2.SetForegroundColour(wx.NullColour)
         self.st2.SetLabel(str(common_alloc))
@@ -415,7 +415,7 @@ class AllocDialog(wx.Dialog):
     def BuildATypeList(self):
         # Build atype buffer
         curtyp = self.node.typ
-        defaults = conf.ALLOC_TYPES
+        defaults = conf.ASSIGNMENT_TYPES
         projecttypes = conf.p.properties["categories"].atypes
         self.atypes = [0] + [k for k, v in projecttypes.items() if v]
         if curtyp not in self.atypes:

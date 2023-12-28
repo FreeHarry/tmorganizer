@@ -47,7 +47,7 @@
               <fo:table-body>
 
                 <!-- assignment footnote -->
-                <fo:table-row font-size="10pt">
+                <fo:table-row font-size="9.5pt">
                   <fo:table-cell xsl:use-attribute-sets="td" number-columns-spanned="3" padding-bottom="0.3cm">
                     <fo:block text-align="justify">
                       <fo:inline font-weight="bold">

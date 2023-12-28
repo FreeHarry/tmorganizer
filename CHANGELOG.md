@@ -2,6 +2,39 @@
 All notable changes to TMOrganizer will be documented in this file.
 
 ---
+## [2.1] - 2018-12-22
+
+### Added
+- When inserting new absences in the Absence list already selected names are
+  taken as preset into the Edit-Dialog.
+- Implement a new automatic for allocating the assignment type during the import
+  of L&M meetings from epub files. It is based on the specific language of the
+  epub file, the assignment position inside the node structure and the
+  assignment content.
+  When opening an project first time with this version the existing types of all
+  assignments will be re-determined and updated according this automatic.
+- New Print template 'LMM Assignment sheet A6 (S-89 fill out)'. It can be used
+  to fill out the original form sheet S-89. To ensure that this works properly,
+  it is important to have set the right assignment types.
+- Three new standard assignment types: 'Prolog', 'Epilog', 'Song'.
+
+### Changed
+- Absent students are now permanently blocked for allocating.
+- Output of study from Print template 'LMM Assignment sheet A6' removed. It
+  follows now the convention from the original sheet.
+- The installer does check if the system architecture is 64-bit. Otherwise it
+  will cancel the installing process.
+- The installer removes created registry entries properly during uninstall.
+- Some gui enhancements.
+
+### Removed
+- Checkbox 'Student absences' in tab 'Warnings' of application settings. Student
+  absences are now permanently blocked for allocating.
+
+### Fixed
+- Other minor bugfixes and improvements
+
+---
 ## [2.0] - 2018-12-12
 This release will support also the changes of the Live-And-Ministry-Meetings for
 the year 2019. Please note, that already imported meetings from year 2019 have
@@ -40,9 +73,7 @@ to be imported again.
 - Adaptation of Print templates to the LMM-changes.
 - The node-specific variable for querying blockers at printing is now split
   into two variables 'n_mblocker' and 'n_mblocker_comment'.
-- The student groups 'Chairman', 'Prayer', 'Reader' and 'Assistant' are now
-  non-default.
-- Various gui optimizations.
+- Various gui enhancements.
 - Extensive code refactoring and improving.
 - Starting from this version only 64-bit is supported.
 - Update to database version 1.7.0
@@ -53,7 +84,8 @@ to be imported again.
 - Automatic study allocation.
 - Automatic assignment type allocation.
 - Definition of Simple-Text-Messages for email-notifications.
-- Standard assignment types 'Chairman', 'Prayer', 'Reader' and 'Assistant'.
+- Standard assignment types 'Chairman', 'Prayer', 'Reader' and 'Assistant'. They
+  are now non-default.
 - Student-specific variables 's_smode', 's_smode_str', 's_lstudies' for
   printing.
 - Node-specific variables 'n_sdone', 'n_edone' for printing.

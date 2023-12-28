@@ -432,6 +432,7 @@ class SchedulePanel(wx.Panel):
             # Add/overwrite new meeting model
             newmnode = node.get_deepcopy()
             newmnode.dt = conf.MIN_OUT_DATE
+            newmnode.mtyp = mtyp
 
             # Do clearing student dependent attributes, if on
             if clearnames:

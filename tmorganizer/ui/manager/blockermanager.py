@@ -251,10 +251,9 @@ class BlockerManager(wx.Dialog):
                     attrs[attr] = default
                     break
 
+        # Show edit dialog
         title = (ngettext("Edit blocker", "Edit {num} blockers",
                  len(sel)).format(num=len(sel)))
-
-        # Show edit dialog
         dlg = blockereditdlg.BlockerEditDialog(self, title, **attrs)
         if dlg.ShowModal() != wx.ID_OK:
             return

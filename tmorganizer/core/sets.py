@@ -221,8 +221,8 @@ class Meetings:
     def update(self, newmeeting, check_equality=False):
         """
         Update a meeting with the given new meeting. If the meeting doesn't
-        exist set it new. The updating process affects only title, scheme,
-        length and gap values and adds new child nodes.
+        exist set it new. The updating process affects the following attributes
+        of each node: typ, title, scheme, length, study, study_src and gap.
         newmeeting = instance of class MNode()
         check_equality = if True, checks the equality of existing and new
                          structure. Update and return True if they are equal.
@@ -245,9 +245,8 @@ class Meetings:
             existmeeting.mtyp = newmeeting.mtyp
 
         # Do updating:
-        # Only title, scheme, length, study, study_src and gap values.
-        # They must exist in both meetings at same position. New child nodes are
-        # added as well.
+        # Node positions of the existing and new node must be identical. New
+        # child nodes are added as well.
         def do_update(edata, ndata):
             for i, nnode in enumerate(ndata.children):
                 try:
@@ -257,6 +256,8 @@ class Meetings:
                         continue
                     is_jnode = isinstance(nnode, units.JNode)
 
+                    if nnode.typ:
+                        enode.typ = nnode.typ
                     enode.title = nnode.title
                     enode.scheme = nnode.scheme
                     enode.length = nnode.length
@@ -268,6 +269,8 @@ class Meetings:
                     # Update duplicate nodes, too!
                     if isinstance(enode, units.JNode) and enode.children:
                         for dnode in enode.children:
+                            if nnode.typ:
+                                dnode.typ = nnode.typ
                             dnode.title = nnode.title
                             dnode.scheme = nnode.scheme
                             dnode.length = nnode.length
@@ -280,6 +283,8 @@ class Meetings:
                 except IndexError:
                     edata.add_child(nnode)  # add new nodes
 
+        if newmeeting.typ:
+            existmeeting.typ = newmeeting.typ
         existmeeting.title = newmeeting.title
         existmeeting.scheme = newmeeting.scheme
         existmeeting.length = newmeeting.length

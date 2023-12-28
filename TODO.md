@@ -2,17 +2,11 @@
 If you have any suggestions or comments, feel free to contact me per mail.
 
 ## Roadmap
-- Automatically take selected names from the Absence list to the
-  Absence-Edit-Dialog when adding new absences.
-- Check displaying of absence warnings when allocating/editing etc. Is the
-  current behavior properly? What is best default setting in the settings?
-- Add a reminder function for important, upcoming events.
-- Check removing the registry entries after uninstalling.
+- 
 
 ## Potential features or ideas
+- Add a reminder function for important, upcoming events.
 - Allow dynamically time points (weekly, monthly, ...) in Absences.
-- Automatic setting of the allocation type based on the existing node
-  information and node structure
 - Support flexible, user-configurable node parameters with respect to the 
   meeting type. This would be also need the possibility of showing/hiding 
   columns in the the Meeting tree and Node list

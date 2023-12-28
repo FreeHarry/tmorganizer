@@ -163,10 +163,11 @@
       verwalten und anzulegen.</p>
     <h3>Importiere LD-Zusammenkünfte von .epub</h3>
     <p>Ermöglicht den Import von Leben-und-Dienst-Zusammenkünften aus
-      Epub-Dateien von <a target="_blank" href="http://www.jw.org">jw.org</a>.
-      Ein 'Parser' analysiert die Epub-Dateien auf die relevante Information
-      (Datum, Titel, Thema, Quelle, ...) und transformiert/importiert sie in das
-      aktuelle TMO-Projekt. </p>
+    Epub-Dateien von <a target="_blank" href="http://www.jw.org">jw.org</a>. Der
+    Zusammenkunfts-Parser des TMOrganizer analysiert die Epub-Dateien. Er
+    extrahiert und transformiert alle relevanten Informationen wie Datum, Titel,
+    Thema, Quelle, Lerneinheit ... und importiert sie in das aktuelle
+    TMO-Projekt.</p>
     <h4>Sprache automatisch erkennen</h4>
     <p>Es wird versucht die Sprache aus den Epub-Dateien automatisch zu
       ermitteln. Der zu dieser Sprache passenden Parser (falls vorhanden)
@@ -185,6 +186,10 @@
       Rat der importierten Zusammenkünfte anpassen kann. Dabei ist auf den
       Importstatus zu achten (siehe unten). Importiert werden nur die markierten
       Objekte!</p>
+    <p>Während des Imports versucht der Parser für jede Aufgabe den am besten
+      passenden Aufgabentyp festzulegen. Dies basiert auf der Sprache der
+      Epub-Datei, der Aufgabenposition innerhalb der Knotenstruktur und des
+      Aufgabeninhalts.</p>
     <p>Die Zusammenkünfte erscheinen dann im Zusammenkunftsbaum der <a href="mainview.html">Hauptansicht</a>.</p>
     <p>Folgende Importstatus können möglich sein:</p>
     <table>
@@ -208,12 +213,12 @@
         </tr>
       </tbody>
     </table>
-    <p><span style="text-decoration: underline;"></span>Entstehen beim
-      Importieren Fehler, schickt eine entsprechende EMail an mich als
-      Entwickler. Beschreibt dann bitte exakt den Fehler und was dazu geführt
-      hat. Das hilft mir dabei den Fehler zu eliminieren. Am Besten ihr sagt
-      mir, bei welcher Epub-Datei und Sprache es Probleme gab, oder ihr schickt
-      mir diese.</p>
+    <p><span style="text-decoration: underline;"></span>Entstehen Probleme
+      während des Imports, schickt bitte eine entsprechende EMail an mich als
+      Entwickler. Beschreibt dann exakt den Fehler und was dazu geführt hat. Das
+      hilft mir dabei den Fehler zu eliminieren. Am besten ihr sagt mir, bei
+      welcher Epub-Datei und Sprache es Probleme gab, oder ihr schickt mir
+      diese.</p>
     <p> </p>
     <h2> </h2>
     <h2>Aufgaben<br>

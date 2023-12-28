@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- *********************************************************************** -->
+<!-- XML s-89-positioning file for TMOrganizer XSL-Templates -->
+<!-- Author: Hanöfner Harald -->
+<!-- *********************************************************************** -->
+
+<!-- 
+This data file holds the top-left corner of the different text fields and check
+boxes of the original S-89 assignment sheet. The defined positions are used to
+fill out this form sheet at the right locations.
+-->
+
+<positioning>
+  <sheet lang="en">
+    <!-- Text fields -->
+    <NameField>
+      <pos top="15mm" left="19mm"></pos>
+    </NameField>
+    <AssistantField>
+      <pos top="23mm" left="26mm"></pos>
+    </AssistantField>
+    <DateField>
+      <pos top="31mm" left="17mm"></pos>
+    </DateField>
+    <OtherField>
+      <pos top="57mm" left="64mm" width="16mm"></pos>
+    </OtherField>
+    <!-- Assignment types checkboxes-->
+    <TypeBibelReading>
+      <pos top="50mm" left="10mm"></pos>
+    </TypeBibelReading>
+    <TypeInitialCall>
+      <pos top="54mm" left="10mm"></pos>
+    </TypeInitialCall>
+    <TypeReturnVisit>
+      <pos top="58mm" left="10mm" numeral="First"></pos>
+      <pos top="62mm" left="10mm" numeral="Second"></pos>
+    </TypeReturnVisit>
+    <TypeBibelStudy>
+      <pos top="50mm" left="50mm"></pos>
+    </TypeBibelStudy>
+    <TypeTalk>
+      <pos top="54mm" left="50mm"></pos>
+    </TypeTalk>
+    <TypeOther>
+      <pos top="58mm" left="50mm"></pos>
+    </TypeOther>
+    <!-- Rooms checkboxes -->
+    <MainHall>
+      <pos top="70mm" left="10mm"></pos>
+    </MainHall>
+    <AuxiliaryClassroom1>
+      <pos top="74mm" left="10mm"></pos>
+    </AuxiliaryClassroom1>
+    <AuxiliaryClassroom2>
+      <pos top="78mm" left="10mm"></pos>
+    </AuxiliaryClassroom2>
+  </sheet>
+  <sheet lang="de">
+    <!-- Text fields -->
+    <NameField>
+      <pos top="15mm" left="17mm"></pos>
+    </NameField>
+    <AssistantField>
+      <pos top="23mm" left="21mm"></pos>
+    </AssistantField>
+    <DateField>
+      <pos top="31mm" left="19mm"></pos>
+    </DateField>
+    <OtherField>
+      <pos top="53mm" left="67mm" width="13mm"></pos>
+    </OtherField>
+    <!-- Assignment types checkboxes -->
+    <TypeBibelReading>
+      <pos top="46mm" left="10mm"></pos>
+    </TypeBibelReading>
+    <TypeInitialCall>
+      <pos top="50mm" left="10mm"></pos>
+    </TypeInitialCall>
+    <TypeReturnVisit>
+      <pos top="54mm" left="10mm" numeral="Erster"></pos>
+      <pos top="58mm" left="10mm" numeral="Zweiter"></pos>
+    </TypeReturnVisit>
+    <TypeBibelStudy>
+      <pos top="46mm" left="50mm"></pos>
+    </TypeBibelStudy>
+    <TypeTalk>
+      <pos top="50mm" left="50mm"></pos>
+    </TypeTalk>
+    <TypeOther>
+      <pos top="54mm" left="50mm"></pos>
+    </TypeOther>
+    <!-- Rooms checkboxes -->
+    <MainHall>
+      <pos top="66mm" left="10mm"></pos>
+    </MainHall>
+    <AuxiliaryClassroom1>
+      <pos top="70mm" left="10mm"></pos>
+    </AuxiliaryClassroom1>
+    <AuxiliaryClassroom2>
+      <pos top="74mm" left="10mm"></pos>
+    </AuxiliaryClassroom2>
+  </sheet>
+  <sheet lang="pt_PT">
+    <!-- Text fields -->
+    <NameField>
+      <pos top="15mm" left="19mm"></pos>
+    </NameField>
+    <AssistantField>
+      <pos top="23mm" left="26mm"></pos>
+    </AssistantField>
+    <DateField>
+      <pos top="31mm" left="17mm"></pos>
+    </DateField>
+    <OtherField>
+      <pos top="57mm" left="64mm" width="16mm"></pos>
+    </OtherField>
+    <!-- Assignment types checkboxes -->
+    <TypeBibelReading>
+      <pos top="50mm" left="10mm"></pos>
+    </TypeBibelReading>
+    <TypeInitialCall>
+      <pos top="54mm" left="10mm"></pos>
+    </TypeInitialCall>
+    <TypeReturnVisit>
+      <pos top="58mm" left="10mm" numeral="Primeira"></pos>
+      <pos top="62mm" left="10mm" numeral="Segunda"></pos>
+    </TypeReturnVisit>
+    <TypeBibelStudy>
+      <pos top="50mm" left="50mm"></pos>
+    </TypeBibelStudy>
+    <TypeTalk>
+      <pos top="54mm" left="50mm"></pos>
+    </TypeTalk>
+    <TypeOther>
+      <pos top="58mm" left="50mm"></pos>
+    </TypeOther>
+    <!-- Rooms checkboxes -->
+    <MainHall>
+      <pos top="70mm" left="10mm"></pos>
+    </MainHall>
+    <AuxiliaryClassroom1>
+      <pos top="74mm" left="10mm"></pos>
+    </AuxiliaryClassroom1>
+    <AuxiliaryClassroom2>
+      <pos top="78mm" left="10mm"></pos>
+    </AuxiliaryClassroom2>
+  </sheet>
+  <sheet lang="tr">
+    <!-- Text fields -->
+    <NameField>
+      <pos top="15mm" left="19mm"></pos>
+    </NameField>
+    <AssistantField>
+      <pos top="23mm" left="26mm"></pos>
+    </AssistantField>
+    <DateField>
+      <pos top="31mm" left="17mm"></pos>
+    </DateField>
+    <OtherField>
+      <pos top="57mm" left="64mm" width="16mm"></pos>
+    </OtherField>
+    <!-- Assignment types checkboxes -->
+    <TypeBibelReading>
+      <pos top="50mm" left="10mm"></pos>
+    </TypeBibelReading>
+    <TypeInitialCall>
+      <pos top="54mm" left="10mm"></pos>
+    </TypeInitialCall>
+    <TypeReturnVisit>
+      <pos top="58mm" left="10mm" numeral="İlk"></pos>
+      <pos top="62mm" left="10mm" numeral="İkinci"></pos>
+    </TypeReturnVisit>
+    <TypeBibelStudy>
+      <pos top="50mm" left="50mm"></pos>
+    </TypeBibelStudy>
+    <TypeTalk>
+      <pos top="54mm" left="50mm"></pos>
+    </TypeTalk>
+    <TypeOther>
+      <pos top="58mm" left="50mm"></pos>
+    </TypeOther>
+    <!-- Rooms checkboxes -->
+    <MainHall>
+      <pos top="70mm" left="10mm"></pos>
+    </MainHall>
+    <AuxiliaryClassroom1>
+      <pos top="74mm" left="10mm"></pos>
+    </AuxiliaryClassroom1>
+    <AuxiliaryClassroom2>
+      <pos top="78mm" left="10mm"></pos>
+    </AuxiliaryClassroom2>
+  </sheet>
+</positioning>

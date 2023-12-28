@@ -40,8 +40,41 @@
         einen vollständigen und detaillierten Report siehe die Changelog im
         TMOrganizer.</p>
       <hr>
-      
-	    <h2>2.0 (12.12.2018)<br>
+      <h2>2.1 (2018-12-22)<br>
+      </h2>
+	    <ul>
+        <li>Beim Einfügen neuer Abwesenheiten in der Abwesenheitsverwaltung
+        werden aktuell selektierte Namen als Voreinstellung in den
+        Bearbeiten-Dialog übernommen.</li>
+        <li>Implementierung einer neuen Automatik zum Zuweisen der Aufgabentypen
+        während des Imports von Leben-Und-Dienst-Zusammenkünften aus
+        Epub-Dateien. Dies basiert auf der Sprache der Epub-Datei, der
+        Aufgabenposition innerhalb der Knotenstruktur und des Aufgabeninhalts.<br>
+        Beim ersten Öffnen eines Projekts mit dieser Version werden die Typen
+        aller existierender Aufgaben entsprechend der Automatik neu bestimmt und
+        aktualisiert.</li>      
+        <li>Drei neue Standard-Aufgabentypen: 'Prolog', 'Epilog', 'Lied'.</li>
+        <li>Abwesende Teilnehmer sind nun permanent zum Zuweisen gesperrt.</li>
+        <li>Neue Druckvorlage 'LDZ Aufgabenzettel A6 (S-89 ausfüllen)'. Sie kann
+        zum Ausfüllen des Originalformulars S-89 benutzt werden. Dafür ist es
+        wichtig sicherzustellen, dass die korrekten Aufgabentypen gesetzt
+        sind.</li>
+        <li>Die Ausgabe der Lerneinheit auf der Druckvorlage 'LDZ Aufgabenzettel
+        A6' wurde entfernt. Dies folgt der Konvention der Original-Vorlage.</li>
+        <li>Entfernt ...</li>
+        <ul>          
+          <li>Checkbox 'Teilnehmerabwesenheiten' im Tab 'Warnungen' der
+          Programmeinstellungen. Abwesende Teilnehmer sind nun permanent zum
+          Zuweisen gesperrt.</li>
+        </ul>
+        <li>Der Installer prüft nun ob die Systemarchitektur 64-bit ist. Falls
+        dem nicht so ist, wird die Installation abgebrochen.</li>
+        <li>Bei der Deinstallation werden erstellte Registry-Einträge korrekt
+        entfernt.</li>
+        <li>Einige Gui-Verbesserungen.</li>
+        <li>Other minor bugfixes and improvements.</li>          
+	    </ul>      
+	    <h2>2.0 (2018-12-12)<br>
       </h2>
 	    <ul>
         <li>Dieses Release unterstützt die Änderungen in der
@@ -71,7 +104,6 @@
           bereits angelegter Abwesenheiten können editiert werden.</li>
         <li>Schnell-Zuweisen umbenannt in Multi-Zuweisen.</li>
         <li>Anpassung der Druckvorlagen an die LDZ-Änderungen.</li>
-        <li>Diverse Gui-Optimierungen.</li>
         <li>Entfernt ...</li>
         <ul> 
           <li>Ansicht mit Lerneinheiten in der Teilnehmerverwaltung.</li>
@@ -81,9 +113,10 @@
             Email-Benachrichtigungen.</li>
         </ul>
         <li>Ab dieser Version wird nur noch 64-bit unterstützt.</li>
+        <li>Diverse Gui-Verbesserungen.</li>
         <li>Bugfixes und Optimierungen.</li>             
 	    </ul>  
-	    <h2>1.7.4 (03.12.2017)<br>
+	    <h2>1.7.4 (2017-12-03)<br>
 	    </h2>
 	    <ul>
 	      <li>Der Druckdialog wurde um die Zeile 'Filter' erweitert. Damit lässt
@@ -95,12 +128,12 @@
 	      <li>Standarddruckvorlagen nun auch in Türkisch verwendbar</li>
 	      <li>Bugfixes und kleinere Verbesserungen</li>
 	    </ul>
-      <h2>1.7.3 (19.11.2017)<br>
+      <h2>1.7.3 (2017-11-19)<br>
       </h2>
       <ul>
         <li>Bugfixes und kleinere Verbesserungen</li>
       </ul>
-      <h2>1.7.2 (30.07.2017)<br>
+      <h2>1.7.2 (2017-07-23)<br>
       </h2>
       <ul>
         <li>Vor einer erneuten Prüfung auf Schreibberechtigungen wird das Projekt
@@ -109,7 +142,7 @@
           Auswählen von Lerneinheiten (Normal, Gesperrt, Offen, Vorgemerkt) </li>
         <li>Bugfixes</li>
       </ul>
-      <h2>1.7.1 (23.07.2017)<br>
+      <h2>1.7.1 (2017-07-17)<br>
       </h2>
       <ul>
         <li>In der Teilnehmerverwaltung besteht nun die Möglichkeit explizit eine

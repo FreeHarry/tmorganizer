@@ -7,14 +7,13 @@
 Constructs the specific schedule treectrl for displaying a project tree.
 """
 
-import time
 import datetime
 
 import wx
 
 import aclib.etc
 
-from tmorganizer import conf, imglib
+from tmorganizer import conf
 from tmorganizer.core import units, agents
 from tmorganizer.ui import basetree, dragging
 from tmorganizer.ui.dialogs import allocdlg, conflictdlg
@@ -70,9 +69,9 @@ class TreeModel(basetree.BaseTreeModel):
 
     def GetAttr(self, item, col, attr):
         level = self.ItemToLevel(item)
-        color = level.data.get_textcolor()
+        color = level.data.get_fgcolor()
         attr.SetColour(color)
-        if level.pos == 1:
+        if isinstance(level.data, units.MNode):
             attr.SetBackgroundColour(conf.BG_COLOR_MEETING)
             attr.SetBold(True)
         return True
@@ -393,7 +392,7 @@ class ScheduleTree(basetree.BaseTree):
 
         if not self.dragimage.from_outside and dragdata.n == dropdata.n:
             return False
-        elif self.dragimage.from_outside and not conf.opt["warning/absences"] \
+        elif self.dragimage.from_outside \
                 and dragstudent.get_absence(dropdata.n.get_dt()):
             return False
 

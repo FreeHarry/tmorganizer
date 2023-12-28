@@ -128,10 +128,10 @@ class DragImage(wx.DragImage):
         self.item = item  # from ListCtrl or DataViewCtrl
 
         self.from_outside = isinstance(self.parent, wx.ListCtrl)
-        self.textcolor = wx.Colour("Black")
-        self.textcolor_msg = wx.Colour(225, 0, 0)
+        self.fgcolor = wx.Colour("Black")
+        self.fgcolor_msg = wx.Colour(225, 0, 0)
         self.bordercolor = wx.Colour(conf.FG_COLOR_TITLE)
-        self.backcolor = wx.Colour(255, 215, 0)
+        self.bgcolor = wx.Colour(255, 215, 0)
 
         self.font = self.parent.GetFont().Bold()
         self.pen = wx.Pen(self.bordercolor)
@@ -224,10 +224,10 @@ class DragImage(wx.DragImage):
         dragbitmap = wx.Bitmap(w, h)
         memdc.SelectObject(dragbitmap)
 
-        memdc.SetBackground(wx.Brush(self.backcolor))
+        memdc.SetBackground(wx.Brush(self.bgcolor))
         memdc.SetBackgroundMode(wx.TRANSPARENT)
-        memdc.SetTextForeground(self.textcolor)
-        memdc.SetTextBackground(self.backcolor)
+        memdc.SetTextForeground(self.fgcolor)
+        memdc.SetTextBackground(self.bgcolor)
         memdc.SetPen(self.pen)
         memdc.Clear()
 
@@ -235,7 +235,7 @@ class DragImage(wx.DragImage):
         memdc.DrawLabel(text, wx.Rect(bmpw+2*space, space, textw, texth))
         memdc.DrawLines([(0, 0), (w-1, 0), (w-1, h-1), (0, h-1), (0, 0)])
         if details and allocmsg:
-            memdc.SetTextForeground(self.textcolor_msg)
+            memdc.SetTextForeground(self.fgcolor_msg)
             memdc.DrawLabel(allocmsg_multi, wx.Rect(bmpw+2*space, space+texth,
                                                     text2w, text2h))
         memdc.SelectObject(wx.NullBitmap)

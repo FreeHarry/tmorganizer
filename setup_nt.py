@@ -12,43 +12,34 @@ https://cx-freeze.readthedocs.io/en/latest/index.html
 """
 
 import os
-import sys
-import glob
+import subprocess
 
 from cx_Freeze import setup, Executable
 
 import aclib
+import aclib.pkginfo
+
 from tmorganizer import PKG_INFO
 
 HERE = os.path.abspath(os.path.dirname(__file__))
-
-#=============================================================================#
-# Define package data files
-
-
-def get_include_files(data):
-    files = []
-    for pkg_name, patternlist in data.items():
-        root = os.path.abspath(pkg_name)
-        for pattern in patternlist:
-            for path in glob.glob(os.path.join(root, pattern), recursive=True):
-                subroot = os.path.relpath(path, start=root)
-                files.append((path, subroot))
-    return files
-
-
-PKG_DATA = {
+FOP_DIR = os.path.expandvars(os.path.join("%ProgramFiles(x86)%", "fop"))
+INNO_SETUP_EXE = os.path.expandvars(
+    os.path.join("%ProgramFiles(x86)%", "Inno Setup 5", "iscc.exe"))
+PKG_DATA_MAP = {
     "": [
-        "CHANGELOG.md",
-        "LICENSE.txt",
+        "include CHANGELOG.md LICENSE.txt",
     ],
     PKG_INFO["name"]: [
-        os.path.join("config", "**"),
-        os.path.join("doc", "**"),
-        os.path.join("locale", "**", "*.mo"),
-        os.path.join("resources", "**"),
-        os.path.join("templates", "**"),
+        "recursive-include config *",
+        "recursive-include doc *",
+        "recursive-include locale *.mo",
+        "recursive-include resources *",
+        "recursive-include templates *",
     ],
+    (FOP_DIR, "fop"): [
+        "global-include *",
+        "prune examples",
+    ]
 }
 
 #=============================================================================#
@@ -67,7 +58,7 @@ setup_args = {
             "replace_paths": [("*", "")],
             "path": [],
             "optimize": 1,  # keep docstrings!
-            "include_files": get_include_files(PKG_DATA),
+            "include_files": aclib.pkginfo.find_pkg_data_files(PKG_DATA_MAP),
             "zip_include_packages": ["*"],
             "zip_exclude_packages": [],
             "include_msvcr": True,
@@ -88,3 +79,8 @@ setup_args = {
     ],
 }
 setup(**setup_args)
+
+# Build windows installer with 'Inno Setup'
+print("** Build the installer ...")
+argv = [INNO_SETUP_EXE, os.path.join(HERE, "setup.iss")]
+subprocess.run(argv)

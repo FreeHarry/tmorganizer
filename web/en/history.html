@@ -39,7 +39,40 @@
         represents only the recent releases and its focal points. For a complete
         and detailed report see the Changelog in the TMOrganizer.</p>
       <hr>
-	    <h2>2.0 (12.12.2018)<br>
+      <h2>2.1 (2018-12-22)<br>
+      </h2>
+	    <ul>
+        <li>When inserting new absences in the Absence list already selected
+        names are taken as preset into the Edit-Dialog.</li>
+        <li>Implement a new automatic for allocating the assignment type during
+        the import of L&M meetings from epub files. It is based on the specific
+        language of the epub file, the assignment position inside the node
+        structure and the assignment content.<br>
+        When opening an project first time with this version the existing
+        types of all assignments will be re-determined and updated according
+        this automatic.</li>
+        <li>Three new standard assignment types: 'Prolog', 'Epilog', 'Song'.</li>
+        <li>Absent students are now permanently blocked for allocating.</li>
+        <li>New Print template 'LMM Assignment sheet A6 (S-89 fill out)'. It can
+        be used to fill out the original form sheet S-89. To ensure that this
+        works properly, it is important to have set the right assignment
+        types.</li>
+        <li>Output of study from Print template 'LMM Assignment sheet A6'
+        removed. It follows now the convention from the original sheet.</li>
+        <li>Removed ...</li>
+        <ul>
+          <li>Checkbox 'Student absences' in tab 'Warnings' of application
+          settings. Student absences are now permanently blocked for
+          allocating.</li>
+        </ul>
+        <li>The installer does check if the system architecture is 64-bit.
+        Otherwise it will cancel the installing process.</li>
+        <li>The installer removes created registry entries properly during
+        uninstall.</li>
+        <li>Some gui enhancements.</li>
+        <li>Other minor bugfixes and improvements.</li>
+	    </ul>
+	    <h2>2.0 (2018-12-12)<br>
       </h2>
 	    <ul>
         <li>This release will support the changes of the
@@ -56,7 +89,7 @@
             'Ignore/Respect/Show warnings'.</li>
         <li>The last selection priority in the Print dialog ('Single nodes' or
         'Meetings') is saved per chosen print template.</li>
-        <li>Additional print template for the assignment card that prints also 
+        <li>Additional print template for the assignment card that prints also
             the scheme info.</li>
         <li>Redesign of the Assignment-Edit-Dialog for improving the
           accessibility and handling.</li>
@@ -68,18 +101,18 @@
             modified too.</li>
         <li>Quick-Allocate renamed to Multi-Allocate.</li>
         <li>Adaptation of Print templates to the LMM-changes.</li>
-        <li>Various gui optimizations.</li>
         <li>Removed ...</li>
-        <ul>          
+        <ul>
           <li>Side panel with Studies from Student manager.</li>
           <li>Automatic study allocation.</li>
           <li>Automatic assignment type allocation.</li>
           <li>Definition of Simple-Text-Messages for email-notifications.</li>
         </ul>
         <li>Starting from this version only 64-bit is supported.</li>
-        <li>Bugfixes and optimizations.</li>          
+        <li>Various gui enhancements.</li>
+        <li>Bugfixes and optimizations.</li>
 	    </ul>
-	    <h2>1.7.4 (03.12.2017)<br>
+	    <h2>1.7.4 (2017-12-03)<br>
 	    </h2>
 	    <ul>
 	      <li>The Print dialog is now enhanced with the line 'Filter'. With it you
@@ -91,12 +124,12 @@
 	      <li>Default Print templates available in Turkish language</li>
 	      <li>Bugfixes and minor improvements</li>
 	    </ul>
-      <h2>1.7.3 (19.11.2017)<br>
+      <h2>1.7.3 (2017-11-19)<br>
       </h2>
       <ul>
         <li>Bugfixes and minor improvements</li>
       </ul>
-      <h2>1.7.2 (30.07.2017)<br>
+      <h2>1.7.2 (2017-07-30)<br>
       </h2>
       <ul>
         <li>Before retrying the checking for write permissions, the project will
@@ -105,14 +138,14 @@
           (Normal, Locked, Open, Reserved)</li>
         <li>Bugfixes</li>
       </ul>
-      <h2>1.7.1 (23.07.2017)<br>
+      <h2>1.7.1 (2017-07-23)<br>
       </h2>
       <ul>
         <li>In the Student manager it is now possible to reserve a specific study
           explicit for the next allocation</li>
         <li>Bugfixes</li>
       </ul>
-      <h2>1.7.0 (17.07.2017)<br>
+      <h2>1.7.0 (2017-07-17)<br>
       </h2>
       <ul>
         <li>New function for checking the write permissions when working inside a

@@ -1,0 +1,90 @@
+#=============================================================================#
+# Author:     Hanöfner Harald (C) Copyright 2016-2019
+# License:    MIT License
+#=============================================================================#
+
+"""
+Contains the language specific LMM-model for GERMAN.
+"""
+
+from tmorganizer.core import units
+from tmorganizer.parsing.models.base import TPM_LMM_Base, BULLET, re_search
+
+
+class TPM_LMM(TPM_LMM_Base):
+    """Tree model parser"""
+
+    def __init__(self):
+        # Define language specific months; the list must be exakt 12 items
+        # long! These strings are also treated as regular expressions.
+        self.months = ["Januar", "Februar", "März", "April", "Mai", "Juni",
+                       "Juli", "August", "September", "Oktober", "November",
+                       "Dezember"]
+        monthstr = "|".join(self.months)
+
+        # Epub-page initial-regex searchers
+        self.name = "^([0-9]{1,2})\.( *[–-] *[0-9]{1,2}\.)? +?(%s).*" % monthstr
+
+        # Epub-page initial-regex extractors
+        self.year = "(?P<month>%s) +(?P<year>[0-9]{4})$" % monthstr
+
+        # Treenode-data-regex extractors
+        self.dt = "^(?P<firstweekday>[0-9]{1,2})\.( *[–-] *[0-9]{1,2}\.)? +?(?P<month>%s).*" % monthstr
+        self.title = [
+            "(?P<title>.+?)(: *\(.*?[0-9]+ +Min.*?\)|\([^\(]*?[0-9]+ +Min.*?\): *|:$)",
+            "(?P<title>.+?): +"]
+        self.scheme = [
+            "(: *\(.*?[0-9]+ +Min.*?\)|\([^\(]*?[0-9]+ +Min.*?\): *)(?P<scheme>.+)",
+            ": +(?P<scheme>.+)"]
+        self.length = "\((?P<length>[^\)]*?[0-9]+ +Min[^\)]*)\)"
+        self.study = "\( *(th) *Lektion *(?P<num>\d{1,2}) *\)"
+
+        # Proper tree model representation with treenode-title-regex searchers
+        # format: [(level, typ, copies, parse regex, [greedy]), ..]
+        self.tree = [
+            (0, units.MNode, 1,
+                "^([0-9]{1,2})\.( *[–-] *[0-9]{1,2}\.)? +?(%s).*" % monthstr),
+            (1, units.JNode, 2,
+                "^"+BULLET),
+            (1, units.FNode, 3,
+                "^(SCHÄTZE AUS GOTTES WORT|"
+                "UNS IM DIENST VERBESSERN|"
+                "UNSER LEBEN ALS CHRIST)$"),
+            (2, units.JNode, (1, 5),
+                "^"+BULLET, True),
+            (1, units.JNode, 2,
+                "^"+BULLET),
+        ]
+
+    def determine_atype(self, topnode):
+        """Language specific determination of the assignment type"""
+        remaining = super().determine_atype(topnode)
+        for nindex, node in remaining:
+            # Field ministry
+            if nindex[0] == 3:
+                if re_search("Video", node.title):
+                    node.typ = 4
+                elif re_search("Besprechung", node.scheme):
+                    node.typ = 4
+                elif re_search("Erstes Gespräch", node.title):
+                    node.typ = 10
+                elif re_search("Rückbesuch", node.title):
+                    node.typ = 11
+                elif re_search("Bibelstudium", node.title):
+                    node.typ = 12
+                elif re_search("Vortrag", node.title):
+                    node.typ = 6
+            # Christian living
+            elif nindex[0] == 4:
+                if re_search("Versammlungsbibelstudium", node.title):
+                    node.typ = 5
+                elif re_search("Besprechung|^Besprich", node.scheme):
+                    node.typ = 4
+                elif re_search("Fragen und Antworten", node.scheme):
+                    node.typ = 5
+                elif re_search("Vortrag", node.scheme):
+                    node.typ = 6
+                elif re_search("^Aktuelles", node.title):
+                    node.typ = 6
+                elif re_search("Video", node.scheme):
+                    node.typ = 4

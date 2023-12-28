@@ -165,7 +165,7 @@ class Categories(wx.Panel):
                                 aclib.etc.ffunc(self.RenameItem))
 
         self.st1 = wx.StaticText(self, -1,
-            _("Items in orange color are standard values!"))
+            _("Items in red color are standard values!"))
 
         self.tb1 = wx.ToolBar(self, -1, style=wx.TB_FLAT | wx.TB_NODIVIDER)
         self.tb1.SetToolBitmapSize((16, 16))

@@ -127,7 +127,6 @@ OPT_DEFAULT = dict([
     ("warning/familyNameToAssist", True),
     ("warning/stdntAllocMsg", True),
     ("warning/assistAllocMsg", True),
-    ("warning/absences", True),
     ("warning/ignAssigned", False),
     ("warning/ignAllocMsgForNew", False),
     ("warning/atNodeDlg", False),
@@ -227,6 +226,7 @@ STD_TEMPLATES = [  # related to the path => TEMPLDIR
     (r"uni-list-a4.xsl", _("UNI List A4")),
     (r"lmm-assignment-a6.xsl", _("LMM Assignment sheet A6")),
     (r"lmm-assignment-extended-a6.xsl", _("LMM Assignment sheet A6 (extended)")),
+    (r"lmm-assignment-s89-fill-a6.xsl", _("LMM Assignment sheet A6 (S-89 fill out)")),
     (r"lmm-agenda-a4.xsl", _("LMM Agenda A4")),
     (r"lmm-program-a4.xsl", _("LMM Program A4")),
 ]
@@ -262,12 +262,14 @@ FG_COLOR_DEFAULT = wx.Colour(0, 0, 0)
 FG_COLOR_BLOCKED = wx.Colour(190, 190, 190)
 FG_COLOR_PASSIVE = wx.Colour(105, 105, 105)
 FG_COLOR_NODATA = wx.Colour(80, 80, 80)
-FG_COLOR_FUTURE = wx.Colour(0, 117, 205)
+FG_COLOR_FUTURE = wx.Colour(50, 93, 129)
 FG_COLOR_PAST = wx.Colour(128, 128, 128)
 FG_COLOR_INVALID = wx.Colour(255, 0, 0)
-FG_COLOR_STD = wx.Colour(255, 69, 0)
+FG_COLOR_STD = wx.Colour(178, 34, 34)
+FG_COLOR_IMPORTANT = wx.Colour(255, 0, 0)
+FG_COLOR_FNODE = wx.Colour(112, 77, 67)
 FG_COLOR_TITLE = wx.Colour(0, 0, 205)
-FG_COLOR_SPEC_VAL = wx.Colour(65, 105, 225)
+FG_COLOR_SPEC_VAL = wx.Colour(0, 128, 128)
 BG_COLOR_MULTI_VALUES = wx.Colour(255, 206, 157)
 BG_COLOR_MEETING = wx.Colour(224, 224, 224)
 
@@ -304,20 +306,23 @@ CONFLICT_TYPES = {
     4: "{msg}",  # allocation message; filled dynamically
 }
 
-# Standard types for allocations
-ALLOC_TYPES = {
+# Standard types for assignments
+ASSIGNMENT_TYPES = {
     1: _("Song and Prayer"),
     2: _("Chair"),
-    3: _("Talk"),
+    3: _("Public talk"),
     4: _("Discussion"),
     5: _("Questions and answers"),
-    6: _("Discourse"),
+    6: _("Talk"),
     7: _("Demonstration"),
     8: _("Reading"),
     9: _("Bible Reading"),
     10: _("Initial Call"),
     11: _("Return Visit"),
     12: _("Bible Study"),
+    13: _("Prolog"),
+    14: _("Epilog"),
+    15: _("Song"),
 }
 
 # Standard types for meetings

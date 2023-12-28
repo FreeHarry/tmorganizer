@@ -47,7 +47,7 @@
               <fo:table-body>
 
                 <!-- assignment footnote -->
-                <fo:table-row font-size="10pt">
+                <fo:table-row font-size="9.5pt">
                   <fo:table-cell xsl:use-attribute-sets="td" number-columns-spanned="3" padding-bottom="0.3cm">
                     <fo:block text-align="justify">
                       <fo:inline font-weight="bold">
@@ -223,36 +223,6 @@
                         </xsl:if>
                         <xsl:if test="tmo:n_comment!=''">
                           <xsl:value-of select="tmo:n_comment"/>
-                        </xsl:if>
-                      </fo:block>
-                    </fo:table-cell>
-                  </fo:table-row>
-
-                  <!-- empty row -->
-                  <fo:table-row>
-                    <fo:table-cell xsl:use-attribute-sets="td" number-columns-spanned="2" display-align="before"  padding-bottom="0.8cm">
-                      <fo:block font-weight="bold">
-                      </fo:block>
-                    </fo:table-cell>
-                  </fo:table-row>
-
-                  <!-- counsel point -->
-                  <fo:table-row>
-                    <fo:table-cell xsl:use-attribute-sets="td2" display-align="before" number-columns-spanned="2">
-                      <fo:block font-weight="bold">
-                        <xsl:value-of select="$messages/CounselPoint/tmsg[@lang=$lang]"/>
-                      </fo:block>
-                      <fo:block font-size="9pt">
-                        <xsl:if test="tmo:n_study!='0'">
-                          <fo:inline>
-                            <xsl:value-of select="tmo:n_study_id"/>
-                            <xsl:if test="tmo:n_study_str!=tmo:n_study_id">                    
-                              &#160;<xsl:value-of select="tmo:n_study_str"/>
-                            </xsl:if>
-                          </fo:inline>
-                        </xsl:if>
-                        <xsl:if test="tmo:n_study='0'">
-                          <xsl:value-of select="$messages/None/tmsg[@lang=$lang]"/>
                         </xsl:if>
                       </fo:block>
                     </fo:table-cell>

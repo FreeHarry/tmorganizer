@@ -216,7 +216,7 @@ class AllocationPanel(wx.Panel):
                 and name_filter(s)
                 )
 
-        # Build allocation type filter function
+        # Build assignment type filter function
         atypes = conf.opt["alist/atypesSel"]
         active_atypes = set(categories.get_active_atypes()).union([0])
 

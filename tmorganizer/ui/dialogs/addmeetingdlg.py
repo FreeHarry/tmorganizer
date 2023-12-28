@@ -133,7 +133,7 @@ class AddMeetingDialog(wx.Dialog):
         stbox5.SetForegroundColour(conf.FG_COLOR_TITLE)
 
         self.st6 = wx.StaticText(self, -1, "")
-        self.st6.SetForegroundColour("Red")
+        self.st6.SetForegroundColour(conf.FG_COLOR_IMPORTANT)
 
         # Ok and cancel buttons
         self.buttonOk = wx.Button(self, wx.ID_OK, _("Ok"))
