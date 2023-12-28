@@ -20,7 +20,11 @@
   <!-- get language from given parameter and load messages file -->
   <!-- Using example: "$messages/Name/tmsg[@lang=$lang]" -->
   <xsl:param name="lang" />
-  <xsl:variable name="messages" select="document('messages.xml')/messages"/>
+  <xsl:variable name="messages" select="document('messages.xml')/messages"/>   
+
+  <!-- set the mode for filling empty name fields with the chairman's name -->
+  <!-- 0=No filling | 1=fill only at first prayer | 2=fill always -->
+  <xsl:variable name="fill_with_chairman_mode" select="'1'"/>
 
   <xsl:template match="/">
     <fo:root>
@@ -344,7 +348,7 @@
                 <xsl:value-of select="tmo:n_name_trimmed"/>
               </fo:inline>
             </xsl:if>
-            <xsl:if test="tmo:n_name_trimmed=''">
+            <xsl:if test="($fill_with_chairman_mode='1' and tmo:n_index='0' or $fill_with_chairman_mode='2') and tmo:n_name_trimmed=''">
               <fo:inline>
                 <xsl:value-of select="ancestor::tmo:node[@typ='MNode']/tmo:n_name_trimmed"/>
               </fo:inline>

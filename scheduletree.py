@@ -673,7 +673,7 @@ class ScheduleTree(basetree.BaseTree):
 
         # swap inside the schedule tree
         else:
-            if not self.SwapNodes(dragdata.n, dropdata.n):
+            if not self.SwapNodes(dragdata.n, dropdata.n, dropmode):
                 return
             self.RefreshItem(self.dragimage.item)
 

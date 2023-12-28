@@ -17,8 +17,8 @@ Jehovahs Witnesses.
 
 """
 
-__version__ =  "1.5.1"
-__date__ = "15.03.2017"
+__version__ =  "1.5.2"
+__date__ = "17.04.2017"
 __author__ = "Hanöfner Harald"
 
 import wx
