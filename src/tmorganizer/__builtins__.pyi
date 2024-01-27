@@ -1,5 +1,5 @@
 # ============================================================================ #
-# Author and Copyright © 2023-2023 Harald Hanöfner
+# Author and Copyright © 2023-2024 Harald Hanöfner
 # MIT License
 #
 # Offer the ability to add new symbols to builtins by simply adding this type

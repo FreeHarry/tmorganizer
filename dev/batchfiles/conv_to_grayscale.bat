@@ -1,4 +1,4 @@
-:: Author and Copyright © 2011-2023 Harald Hanöfner
+:: Author and Copyright © 2011-2024 Harald Hanöfner
 :: MIT License
 ::
 :: Convert png-files to grayscale.

@@ -1,4 +1,4 @@
-﻿; Author and Copyright © 2016-2023 Harald Hanöfner
+﻿; Author and Copyright © 2016-2024 Harald Hanöfner
 ; MIT License
 ;
 ; Inno Setup installer script
