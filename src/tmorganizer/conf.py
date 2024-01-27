@@ -175,6 +175,7 @@ OPT_DEFAULT = dict(
         ("alist/sgroupsLogicOp", 0),  # (values: 0=or, 1=and)
         ("alist/gender", 0),  # (values: 0=all, 1=males, 2=females)
         ("alist/studentMode", 0),  # (values: 0=actives, 1=passives)
+        ("alist/studentScope", 0),  # (values: 0=all, 1=intern, 2=extern)
         # Allocation dialog
         ("adlg/warnMode", 2),  # (values: 0=None, 1=passive, 2=active)
         # Student list
@@ -316,6 +317,7 @@ CONFLICT_TYPES = {
 }
 
 # Standard types for assignments
+# Default values are stored as integers, while User values as strings.
 ASSIGNMENT_TYPES = {
     1: _("Song and Prayer"),
     2: _("Chair"),
@@ -336,11 +338,13 @@ ASSIGNMENT_TYPES = {
 }
 
 # Standard types for meetings
+# Default values are stored as integers, while User values as strings.
 MEETING_TYPES = {
     1: _("Life and Ministry Meeting"),
 }
 
 # Standard groups for organizing students inside groups
+# Default values are stored as integers, while User values as strings.
 STUDENT_GROUPS = {
     1: _("Elder"),
     2: _("Ministerial servant"),

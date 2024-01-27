@@ -24,6 +24,12 @@ If you have any suggestions or comments, feel free to contact me per mail.
   extern students.
 - Scheme catalog support in project properties as a pre-selection for assignment
   scheme (e.g. for public talks). Preselected by meeting type.
+- Node Manager
+  - Check search pattern applied to whole line in node list, not limited by
+    single fields.
+  - Check selection of columns if all are selected, why selection is removed
+    afterwards?
+- Use a general name if no meeting is set (`mtyp=0`) on a `MNode`.
 
 ## Potential features or ideas
 - Add a reminder function for important, upcoming events.

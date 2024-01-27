@@ -7,6 +7,8 @@
 "s_mailto",         "E-mail address"
 "s_mode",           "Student mode (1|2|3)."
 "s_mode_str",       "Student mode as text (Aktive|Passive|Archived)."
+"s_extern",         "Student <extern> status (0|1)."
+"s_extern_str",     "Student <extern> status as text (Yes|No)."
 "s_groups",         "Student groups (the default groups here as ascending number)."
 "s_groups_str",     "Student groups (all as text)."
 "s_aprio",          "Allocation priority (Standard|%)."

@@ -100,7 +100,7 @@ if os.name == "nt":
 
 logger = logging.getLogger(__name__)
 
-DATA_VERSION = (1, 11, 0)
+DATA_VERSION = (1, 12, 0)
 PICKLE_PROTOCOL = 5
 _Revision = namedtuple("Revision", ["date", "appid", "user"])
 
@@ -318,6 +318,11 @@ class Project:
                 for subdata in data:
                     if isinstance(subdata, units.JNode):
                         setattr(subdata, "study_point", 0)
+        if self.version < (1, 12, 0):
+            if isinstance(data, units.Student):
+                # Add new attribute 'extern' for differ between intern and
+                # extern students.
+                data.extern = False
 
         return data
 

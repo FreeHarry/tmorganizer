@@ -43,6 +43,7 @@ def build_combined_student(students):
         ("afname", conf.JOKER),
         ("male", wx.CHK_UNDETERMINED),
         ("female", wx.CHK_UNDETERMINED),
+        ("extern", wx.CHK_UNDETERMINED),
         ("phone_no", conf.JOKER),
         ("mailto", conf.JOKER),
         ("mode", conf.JOKER),
@@ -172,6 +173,7 @@ class StudentEditDialog(wx.Dialog):
             afname,
             male,
             female,
+            extern,
             phone_no,
             mailto,
             comment,
@@ -213,6 +215,7 @@ class StudentEditDialog(wx.Dialog):
             self.student.afname = afname
             self.student.male = male
             self.student.female = female
+            self.student.extern = extern
             self.student.phone_no = phone_no
             self.student.mailto = mailto
             self.student.mode = mode
@@ -256,6 +259,8 @@ class StudentEditDialog(wx.Dialog):
                     student.male = male
                 if female != wx.CHK_UNDETERMINED:
                     student.female = female
+                if extern != wx.CHK_UNDETERMINED:
+                    student.extern = extern
                 if phone_no != conf.JOKER:
                     student.phone_no = phone_no
                 if mailto != conf.JOKER:
@@ -361,6 +366,13 @@ class Student(wx.Panel):
         self.cb2.Set3StateValue(self.student.female)
         self.Bind(wx.EVT_CHECKBOX, self.check_box, self.cb2)
 
+        stbox3 = wx.StaticBox(self, -1, "")
+        style = wx.CHK_3STATE
+        if self.student.extern == wx.CHK_UNDETERMINED:
+            style = style | wx.CHK_ALLOW_3RD_STATE_FOR_USER
+        self.cb3 = wx.CheckBox(self, -1, _("Extern"), style=style)
+        self.cb3.Set3StateValue(self.student.extern)
+
         self.st4 = wx.StaticText(self, -1, _("Phone no.:"))
         self.tc4 = wx.TextCtrl(
             self, -1, self.student.phone_no, size=(-1, -1), style=wx.TE_RICH2
@@ -391,37 +403,45 @@ class Student(wx.Panel):
         sizer.Add(self.cb1, 0, wx.EXPAND | wx.RIGHT, 15)
         sizer.Add(self.cb2, 0, wx.EXPAND | wx.LEFT, 0)
 
-        sizer2 = wx.BoxSizer(wx.HORIZONTAL)
-        sizer2.Add(self.tc2, 1, wx.EXPAND | wx.RIGHT, 5)
-        sizer2.Add(self.st3, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 2)
-        sizer2.Add(self.tc3, 0, wx.EXPAND | wx.RIGHT, 2)
-        sizer2.Add(self.btn_gen_af, 0, wx.EXPAND | wx.RIGHT, 0)
+        sizer2 = wx.StaticBoxSizer(stbox3, wx.HORIZONTAL)
+        sizer2.Add(self.cb3, 0, wx.EXPAND, 0)
 
-        sizer3 = wx.FlexGridSizer(cols=2, vgap=2, hgap=2)
-        sizer3.Add(self.st1, 1, wx.ALIGN_CENTER_VERTICAL)
-        sizer3.Add(self.tc1, 1, wx.EXPAND)
-        sizer3.Add(self.st2, 1, wx.ALIGN_CENTER_VERTICAL)
-        sizer3.Add(sizer2, 1, wx.EXPAND)
+        sizer3 = wx.BoxSizer(wx.HORIZONTAL)
+        sizer3.Add(sizer, 0, wx.ALIGN_CENTER_VERTICAL)
         sizer3.Add(wx.Size(-1, -1), 1, wx.ALIGN_CENTER_VERTICAL)
-        sizer3.Add(sizer, 0, wx.ALIGN_LEFT)
-        sizer3.Add(wx.StaticLine(self), 1, wx.EXPAND | wx.ALL, 4)
-        sizer3.Add(wx.Size(-1, -1), 1, wx.EXPAND | wx.ALL, 4)
-        sizer3.Add(self.st4, 1, wx.ALIGN_CENTER_VERTICAL)
-        sizer3.Add(self.tc4, 1, wx.EXPAND)
-        sizer3.Add(self.st5, 1, wx.ALIGN_CENTER_VERTICAL)
-        sizer3.Add(self.tc5, 1, wx.EXPAND)
+        sizer3.Add(sizer2, 0, wx.ALIGN_CENTER_VERTICAL)
 
-        sizer3.AddGrowableCol(1, 0)
+        sizer4 = wx.BoxSizer(wx.HORIZONTAL)
+        sizer4.Add(self.tc2, 1, wx.EXPAND | wx.RIGHT, 5)
+        sizer4.Add(self.st3, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 2)
+        sizer4.Add(self.tc3, 0, wx.EXPAND | wx.RIGHT, 2)
+        sizer4.Add(self.btn_gen_af, 0, wx.EXPAND | wx.RIGHT, 0)
 
-        sizer4 = wx.BoxSizer(wx.VERTICAL)
-        sizer4.Add(self.st6, 0, wx.EXPAND | wx.BOTTOM, 2)
-        sizer4.Add(self.tc6, 1, wx.EXPAND | wx.BOTTOM, 2)
+        sizer5 = wx.FlexGridSizer(cols=2, vgap=2, hgap=2)
+        sizer5.Add(self.st1, 1, wx.ALIGN_CENTER_VERTICAL)
+        sizer5.Add(self.tc1, 1, wx.EXPAND)
+        sizer5.Add(self.st2, 1, wx.ALIGN_CENTER_VERTICAL)
+        sizer5.Add(sizer4, 1, wx.EXPAND)
+        sizer5.Add(wx.Size(-1, -1), 1, wx.ALIGN_CENTER_VERTICAL)
+        sizer5.Add(sizer3, 0, wx.EXPAND)
+        sizer5.Add(wx.StaticLine(self), 1, wx.EXPAND | wx.ALL, 4)
+        sizer5.Add(wx.Size(-1, -1), 1, wx.EXPAND | wx.ALL, 4)
+        sizer5.Add(self.st4, 1, wx.ALIGN_CENTER_VERTICAL)
+        sizer5.Add(self.tc4, 1, wx.EXPAND)
+        sizer5.Add(self.st5, 1, wx.ALIGN_CENTER_VERTICAL)
+        sizer5.Add(self.tc5, 1, wx.EXPAND)
 
-        sizer5 = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
-        sizer5.Add(sizer3, 0, wx.EXPAND | wx.ALL, 2)
-        sizer5.Add(sizer4, 1, wx.EXPAND | wx.ALL, 2)
+        sizer5.AddGrowableCol(1, 0)
 
-        self.SetSizer(sizer5)
+        sizer6 = wx.BoxSizer(wx.VERTICAL)
+        sizer6.Add(self.st6, 0, wx.EXPAND | wx.BOTTOM, 2)
+        sizer6.Add(self.tc6, 1, wx.EXPAND | wx.BOTTOM, 2)
+
+        sizer7 = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
+        sizer7.Add(sizer5, 0, wx.EXPAND | wx.ALL, 2)
+        sizer7.Add(sizer6, 1, wx.EXPAND | wx.ALL, 2)
+
+        self.SetSizer(sizer7)
 
     # ========== #
 
@@ -473,10 +493,11 @@ class Student(wx.Panel):
         afname = self.tc3.GetValue().strip()
         male = int(self.cb1.Get3StateValue())
         female = int(self.cb2.Get3StateValue())
+        extern = int(self.cb3.Get3StateValue())
         phone_num = self.tc4.GetValue().strip()
         mailto = self.tc5.GetValue().strip()
         comment = self.tc6.GetValue().rstrip()
-        return name, afname, male, female, phone_num, mailto, comment
+        return name, afname, male, female, extern, phone_num, mailto, comment
 
 
 class StudentGroups(wx.Panel):

@@ -59,6 +59,14 @@ class AllocFilterDialog(wx.Dialog):
         self.btn_logic_op.SetBitmap(bmp)
         self.btn_logic_op.Bind(wx.EVT_BUTTON, self.toggle_op_mode)
 
+        bmp = self.get_student_scope_bmp(conf.opt["alist/studentScope"])
+        self.btn_student_scope = wx.Button(self, -1, style=wx.BU_EXACTFIT)
+        self.btn_student_scope.SetToolTip(
+            _("Toggle between intern and extern students")
+        )
+        self.btn_student_scope.SetBitmap(bmp)
+        self.btn_student_scope.Bind(wx.EVT_BUTTON, self.toggle_student_scope)
+
         bmp = self.get_gender_bmp(conf.opt["alist/gender"])
         self.btn_gender = wx.Button(self, -1, style=wx.BU_EXACTFIT)
         self.btn_gender.SetToolTip(
@@ -69,7 +77,7 @@ class AllocFilterDialog(wx.Dialog):
 
         bmp = self.get_student_mode_bmp(conf.opt["alist/studentMode"])
         self.btn_student_mode = wx.Button(self, -1, style=wx.BU_EXACTFIT)
-        self.btn_student_mode.SetToolTip(_("Show/hide passive students"))
+        self.btn_student_mode.SetToolTip(_("Show passive students"))
         self.btn_student_mode.SetBitmap(bmp)
         self.btn_student_mode.Bind(wx.EVT_BUTTON, self.toggle_student_mode)
 
@@ -86,6 +94,9 @@ class AllocFilterDialog(wx.Dialog):
         # Sizing
         sizer = wx.BoxSizer(wx.HORIZONTAL)
         sizer.Add(self.btn_logic_op, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 2)
+        sizer.Add(
+            self.btn_student_scope, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 2
+        )
         sizer.Add(self.btn_gender, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 2)
         sizer.Add(
             self.btn_student_mode, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 20
@@ -237,6 +248,12 @@ class AllocFilterDialog(wx.Dialog):
         else:
             return imglib.bmp(r"logical-or")
 
+    def get_student_scope_bmp(self, state):
+        if state == 1:
+            return imglib.bmp(r"extern")
+        else:
+            return imglib.bmp(r"intern")
+
     def get_gender_bmp(self, state):
         if state == 1:
             return imglib.bmp(r"student-male")
@@ -263,6 +280,16 @@ class AllocFilterDialog(wx.Dialog):
         self.update_allocation_list()
         evt.Skip()
 
+    def toggle_student_scope(self, evt):
+        state = conf.opt["alist/studentScope"] + 1
+        if state == 2:
+            state = 0
+        conf.opt["alist/studentScope"] = state
+        bmp = self.get_student_scope_bmp(state)
+        self.btn_student_scope.SetBitmap(bmp)
+        self.update_allocation_list()
+        evt.Skip()
+
     def toggle_gender_mode(self, evt):
         state = conf.opt["alist/gender"] + 1
         if state == 3:
@@ -282,11 +309,16 @@ class AllocFilterDialog(wx.Dialog):
         self.btn_student_mode.SetBitmap(bmp)
         self.update_allocation_list()
         evt.Skip()
+        evt.Skip()
 
     def reset_all(self, evt):
         state = conf.opt["alist/sgroupsLogicOp"] = 0
         bmp = self.get_logical_op_bmp(state)
         self.btn_logic_op.SetBitmap(bmp)
+
+        state = conf.opt["alist/studentScope"] = 0
+        bmp = self.get_student_scope_bmp(state)
+        self.btn_student_scope.SetBitmap(bmp)
 
         state = conf.opt["alist/gender"] = 0
         bmp = self.get_gender_bmp(state)

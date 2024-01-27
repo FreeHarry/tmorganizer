@@ -41,12 +41,8 @@ version = {attr = "tmorganizer.VERSION"}
 [tool.setuptools.packages.find]
 where = ["src"]
 
-[tool.black]
-line_length = 80
+[tool.ruff]
+line-length = 80
 
-[tool.isort]
-known_first_party = ["tmorganizer", "tests"]
-line_length = 80
-no_lines_before = "LOCALFOLDER"
-profile = "black"
-sections = ["FUTURE", "STDLIB", "THIRDPARTY", "FIRSTPARTY", "LOCALFOLDER"]
+[tool.ruff.lint]
+select = ["I"]

@@ -18,18 +18,18 @@ from tmorganizer.utils import ubase
 
 COLUMNS = (
     baselist.Column(
-        _("Meeting type"),
-        200,
-        wx.LIST_FORMAT_LEFT,
-        getter=lambda d: get_mtyp_str(d.mtyp),
-        sorter=[lambda d: get_mtyp_str(d.mtyp), lambda d: (d.end, d.start)],
-    ),
-    baselist.Column(
         _("Date"),
         170,
         wx.LIST_FORMAT_LEFT,
         getter=lambda d: d.get_dtrange_str(),
         sorter=[lambda d: (d.end, d.start), lambda d: get_mtyp_str(d.mtyp)],
+    ),
+    baselist.Column(
+        _("Meeting type"),
+        200,
+        wx.LIST_FORMAT_LEFT,
+        getter=lambda d: get_mtyp_str(d.mtyp),
+        sorter=[lambda d: get_mtyp_str(d.mtyp), lambda d: (d.end, d.start)],
     ),
     baselist.Column(
         _("Comment"),
@@ -133,7 +133,7 @@ class BlockerManager(wx.Dialog):
 
         bmp = imglib.bmp(r"clock-history")
         item = self.tb1.AddTool(
-            -1, "", bmp, _("Show/hide expired blockers"), kind=wx.ITEM_CHECK
+            -1, "", bmp, _("Show expired blockers"), kind=wx.ITEM_CHECK
         )
         item.Toggle(conf.opt["blist/showExpired"])
         self.Bind(wx.EVT_TOOL, self.show_expired_blocker, item)

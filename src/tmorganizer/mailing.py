@@ -64,9 +64,7 @@ TRIGGER:-P3D
 END:VALARM
 END:VEVENT
 END:VCALENDAR
-""".format(
-    **PKG_INFO
-)
+""".format(**PKG_INFO)
 
 # Logging options
 LOG_WIDTH = 111

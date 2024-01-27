@@ -15,7 +15,6 @@ import re
 import shutil
 import subprocess
 import sys
-import tempfile
 import threading
 import time
 
@@ -72,9 +71,7 @@ class BaseFrame(wx.Frame):
         self.threads = []  # buffer for active threads
         self.permissions = admin.Permissions()  # current permissions
         self.search_cols = []  # buffer for choosen filter columns in searchbar
-        self.mtypes = (
-            []
-        )  # Contains current available meetings in opened project.
+        self.mtypes = []  # Contains current available meetings in opened project.
 
         # Menu and toolbar item buffers; offers separated access to specific
         #  item classes
@@ -1631,12 +1628,14 @@ class BaseFrame(wx.Frame):
         # Update caption afterwards; because of correct indication of
         # student number
         num = self.allocationlist.GetItemCount()
+        scope = conf.opt["alist/studentScope"]
         gender = conf.opt["alist/gender"]
         log_op = conf.opt["alist/sgroupsLogicOp"]
         op_sep = " {} ".format(log_op and _("and") or _("or"))
         sel_sgroups = conf.opt["alist/sgroupsSel"]
         std_sgroups = conf.STUDENT_GROUPS
         sgroups = set(g for g, v in sel_sgroups.items() if v)
+        scope_str = _("extern") if scope == 1 else _("intern")
 
         if conf.p:
             # Remove potential obsolete sgroups; clear up
@@ -1652,14 +1651,14 @@ class BaseFrame(wx.Frame):
                 sgroupnames.append("'{}'".format(gname))
             sgroupstr = op_sep.join(sgroupnames)
         else:
-            sgroupstr = _("All")
+            sgroupstr = _("All groups")
 
         caption = _("Students")
         if gender == 1:
             caption = _("Male students")
         elif gender == 2:
             caption = _("Female students")
-        caption += " [{}, {}]".format(num, sgroupstr)
+        caption += ", {} [{}, {}]".format(scope_str, num, sgroupstr)
 
         self.mgr.GetPane(self.allocationpanel).Caption(caption)
 

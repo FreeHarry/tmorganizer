@@ -91,7 +91,7 @@ class StudentManager(wx.Dialog):
             -1,
             "",
             bmp,
-            _("Show/hide passive and archived students"),
+            _("Show passive and archived students"),
             kind=wx.ITEM_CHECK,
         )
         self.Bind(wx.EVT_TOOL, self.show_passive_students, item)
@@ -101,7 +101,7 @@ class StudentManager(wx.Dialog):
 
         bmp = imglib.bmp(r"details")
         item = self.tb3.AddTool(
-            -1, "", bmp, _("Show/Hide details"), kind=wx.ITEM_CHECK
+            -1, "", bmp, _("Show details"), kind=wx.ITEM_CHECK
         )
         self.Bind(wx.EVT_TOOL, self.toggle_details, item)
         self.show_details = item

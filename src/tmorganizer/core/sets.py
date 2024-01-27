@@ -659,4 +659,10 @@ class MeetingBlocker:
         """Return the blocker comment to the given mtyp and date"""
         if not self._flat_blockers and self.blockers:
             self.update_core_buffers()
-        return self._flat_blockers.get((mtyp, date))
+
+        blocker = self._flat_blockers.get((mtyp, date))
+        if blocker is None:
+            # Check for a general blocker, where the meeting type is
+            # unspecified.
+            blocker = self._flat_blockers.get((0, date))
+        return blocker

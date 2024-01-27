@@ -64,6 +64,7 @@ class BlockerEditDialog(wx.Dialog):
         self.dpc1.Enable(self.dates_enabled)
 
         self.st1 = wx.StaticText(self, -1, conf.SYM_ARROW_RIGHT)
+        self.st1.Bind(wx.EVT_LEFT_DCLICK, self.duplicate_date)
 
         self.dpc2 = DatePickerCtrl(
             self,
@@ -146,6 +147,11 @@ class BlockerEditDialog(wx.Dialog):
         if value1.IsValid() and value2.IsValid():
             if value1 > value2:
                 self.dpc2.SetValue(value1)
+        evt.Skip()
+
+    def duplicate_date(self, evt):
+        wxdt1 = self.dpc1.GetValue()
+        self.dpc2.SetValue(wxdt1)
         evt.Skip()
 
     def build_mtype_list(self):

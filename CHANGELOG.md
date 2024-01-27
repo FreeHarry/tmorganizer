@@ -1,6 +1,24 @@
 # Changelog
 All notable changes to TMOrganizer will be documented in this file.
 
+## [2.7] - 2023-12-??
+
+### Added
+- Unspecific meeting type blocker is sensitive to all types of meetings.
+- Double click on the arrow between the dates in the Blocker-Edit-Dialog and
+  Absence-Edit-Dialog will copy the start date to the end date field.
+- Add Student attribute 'extern' to differ between intern and extern students
+  (from another congregation).
+- Allow to switch between intern and extern students in the Allocation list of
+  the Main view.
+- New student-specific variable 's_extern' and 's_extern_str' for printing.
+
+### Changed
+- Update project database to version 1.12.0.
+
+### Fixed
+- Minor bugfixes and stability improvements.
+
 ## [2.6] - 2023-12-17
 
 ### Added

@@ -92,7 +92,7 @@ class AllocationPanel(wx.Panel):
 
             popupmenu.AppendSeparator()
             item = wx.MenuItem(
-                popupmenu, -1, _("Passive students"), kind=wx.ITEM_CHECK
+                popupmenu, -1, _("Show passive students"), kind=wx.ITEM_CHECK
             )
             popupmenu.Append(item)
             item.Check(conf.opt["alist/studentMode"])
@@ -127,7 +127,7 @@ class AllocationPanel(wx.Panel):
 
         popupmenu.AppendSeparator()
         item = wx.MenuItem(
-            popupmenu, -1, _("Passive students"), kind=wx.ITEM_CHECK
+            popupmenu, -1, _("Show passive students"), kind=wx.ITEM_CHECK
         )
         popupmenu.Append(item)
         item.Check(conf.opt["alist/studentMode"])
@@ -177,6 +177,14 @@ class AllocationPanel(wx.Panel):
 
         def mode_filter(x):
             return x.is_active() or (mode and not x.is_archived())
+
+        # Build student extern status filter function
+        extern_status = conf.opt["alist/studentScope"]
+
+        def extern_filter(x):
+            return (extern_status and x.extern) or (
+                not extern_status and not x.extern
+            )
 
         # Build group filter function and set student searcher
         sgroups = conf.opt["alist/sgroupsSel"]
@@ -231,6 +239,7 @@ class AllocationPanel(wx.Panel):
             return (
                 gender_filter(s)
                 and mode_filter(s)
+                and extern_filter(s)
                 and group_filter(s)
                 and name_filter(s)
             )
