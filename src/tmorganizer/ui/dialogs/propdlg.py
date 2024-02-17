@@ -52,8 +52,11 @@ class PropertiesDialog(wx.Dialog):
         self.win3 = Studies(self.nb, properties)
         self.nb.AddPage(self.win3, _("Studies"))
 
-        self.win4 = Notes(self.nb, properties)
-        self.nb.AddPage(self.win4, _("Notes"))
+        self.win4 = Topics(self.nb, properties)
+        self.nb.AddPage(self.win4, _("Topics"))
+
+        self.win5 = Notes(self.nb, properties)
+        self.nb.AddPage(self.win5, _("Notes"))
 
         self.b1 = wx.Button(self, wx.ID_OK, _("Ok"))
         self.Bind(wx.EVT_BUTTON, self.commit, self.b1)
@@ -83,7 +86,8 @@ class PropertiesDialog(wx.Dialog):
         self.win1.reset_general()
         self.win2.reset_categories()
         self.win3.reset_studies()
-        self.win4.reset_notes()
+        self.win4.reset_topics()
+        self.win5.reset_notes()
 
         # Set update state
         if not ubase.is_equal(self.properties, self.org_properties):
@@ -146,7 +150,15 @@ class General(wx.Panel):
         self.SetSizer(sizer3)
 
     def reset_general(self):
-        self.properties["congregation"] = self.tc1.GetValue().strip()
+        congregation_old = self.properties.get("congregation", "")
+        congregation_new = self.tc1.GetValue().strip()
+        if congregation_new != congregation_old:
+            self.properties["congregation"] = congregation_new
+            # Ensure congregation is also corrected properly for students.
+            for student in conf.p.students:
+                if student.congregation == congregation_old:
+                    student.congregation = congregation_new
+
         self.properties["description"] = self.tc2.GetValue()
 
 
@@ -175,7 +187,7 @@ class Categories(wx.Panel):
         )
 
         self.st1 = wx.StaticText(
-            self, -1, _("Items in red color are standard values!")
+            self, -1, _("Items in blue color are standard values!")
         )
 
         self.tb1 = wx.ToolBar(self, -1, style=wx.TB_FLAT | wx.TB_NODIVIDER)
@@ -439,7 +451,7 @@ class Categories(wx.Panel):
 
         # Do modify student groups
         for oldvalue, newvalue in self.mod_queue[0]:
-            if newvalue == None:
+            if newvalue is None:
                 delvalue = oldvalue.difference(sgroups)
                 if delvalue:
                     for student in conf.p.students:
@@ -452,7 +464,7 @@ class Categories(wx.Panel):
 
         # Do modify assignment types
         for oldvalue, newvalue in self.mod_queue[1]:
-            if newvalue == None:
+            if newvalue is None:
                 delvalue = oldvalue.difference(atypes)
                 if delvalue:
                     for node in conf.p.meetings.sorted(True):
@@ -471,7 +483,7 @@ class Categories(wx.Panel):
 
         # Do modify assistant types
         for oldvalue, newvalue in self.mod_queue[2]:
-            if newvalue == None:
+            if newvalue is None:
                 delvalue = oldvalue.difference(asstypes)
                 if delvalue:
                     for node in conf.p.meetings.sorted(True):
@@ -540,7 +552,6 @@ class Studies(wx.Panel):
         self.tview.SetUseHorizontalScrollBar(False)
         self.tview.SetMarginType(1, stc.STC_MARGIN_NUMBER)
         self.tview.SetFont(ubase.get_font())
-        self.tview.SetFocus()
 
         self.st1 = wx.StaticText(self, -1, _("Define one study per line!"))
 
@@ -580,6 +591,7 @@ class Studies(wx.Panel):
         # Do apply initial states
         self.fill_combo_box1()
         self.load_studies(self.cursel)
+        wx.CallAfter(self.tview.SetFocus)
 
     def combo_box1(self, evt):
         cursel = self.cursel
@@ -600,18 +612,6 @@ class Studies(wx.Panel):
         self.active_study_src = state
         evt.Skip()
 
-    def load_studies(self, selindex):
-        study_src = conf.STUDY_SOURCES_LIST[selindex]
-        linebuf = self.studies[study_src]
-        self.tview.SetValue("\n".join(linebuf))
-
-    def save_studies(self, selindex):
-        study_src = conf.STUDY_SOURCES_LIST[selindex]
-        linebuf = self.studies[study_src]
-        linebuf.clear()
-        for line in self.tview.GetValue().splitlines():
-            linebuf.append(line)
-
     def fill_combo_box1(self):
         bmp = imglib.bmp("study-src")
         self.cmb1.Freeze()
@@ -626,6 +626,18 @@ class Studies(wx.Panel):
             self.cursel = 0
         self.cmb1.SetSelection(self.cursel)
         self.cmb1.Thaw()
+
+    def load_studies(self, selindex):
+        study_src = conf.STUDY_SOURCES_LIST[selindex]
+        linebuf = self.studies[study_src]
+        self.tview.SetValue("\n".join(linebuf))
+
+    def save_studies(self, selindex):
+        study_src = conf.STUDY_SOURCES_LIST[selindex]
+        linebuf = self.studies[study_src]
+        linebuf.clear()
+        for line in self.tview.GetValue().splitlines():
+            linebuf.append(line)
 
     def trim_studies(self, evt):
         lines = []
@@ -645,6 +657,202 @@ class Studies(wx.Panel):
         self.save_studies(self.cursel)
         self.properties["studies"].update(self.studies)
         conf.opt["props/activeStudySrc"] = self.active_study_src
+
+
+class Topics(wx.Panel):
+    def __init__(self, parent, properties):
+        super().__init__(parent, -1)
+
+        # Variables
+        self.parent = parent
+        self.properties = properties
+
+        # Working buffers
+        self.cursel = ""
+        self.topics = copy.deepcopy(self.properties["topics"])
+
+        #
+        stbox0 = wx.StaticBox(self)
+
+        self.cmb1 = BitmapComboBox(self, -1, "", style=wx.CB_READONLY)
+        self.cmb1.Bind(wx.EVT_COMBOBOX, self.combo_box1)
+
+        self.tb1 = wx.ToolBar(self, -1, style=wx.TB_FLAT | wx.TB_NODIVIDER)
+        self.tb1.SetToolBitmapSize((16, 16))
+
+        bmp = imglib.bmp(r"add")
+        item = self.tb1.AddTool(-1, "", bmp, _("Add new category"))
+        self.Bind(wx.EVT_TOOL, ablib.etc.ffunc(self.add_category), item)
+
+        bmp = imglib.bmp(r"rename")
+        item = self.tb1.AddTool(-1, "", bmp, _("Rename category"))
+        self.Bind(wx.EVT_TOOL, ablib.etc.ffunc(self.rename_category), item)
+
+        self.tb1.AddSeparator()
+
+        bmp = imglib.bmp(r"delete")
+        item = self.tb1.AddTool(-1, "", bmp, _("Delete category"))
+        self.Bind(wx.EVT_TOOL, ablib.etc.ffunc(self.delete_category), item)
+
+        self.tb1.Realize()
+        self.tb1.SetBackgroundColour(
+            wx.SystemSettings.GetColour(wx.SYS_COLOUR_WINDOW)
+        )
+
+        self.tview = stc.StyledTextCtrl(self)
+        self.tview.SetUseHorizontalScrollBar(False)
+        self.tview.SetMarginType(1, stc.STC_MARGIN_NUMBER)
+        self.tview.SetFont(ubase.get_font())
+
+        self.st1 = wx.StaticText(self, -1, _("Define one topic per line!"))
+
+        self.tb2 = wx.ToolBar(self, -1, style=wx.TB_FLAT | wx.TB_NODIVIDER)
+        self.tb2.SetToolBitmapSize((16, 16))
+
+        bmp = imglib.bmp(r"trim")
+        item = self.tb2.AddTool(
+            -1, "", bmp, _("Tidy up and trim pasted topics")
+        )
+        self.Bind(wx.EVT_TOOL, self.trim_topics, item)
+
+        self.tb2.Realize()
+        self.tb2.SetBackgroundColour(
+            wx.SystemSettings.GetColour(wx.SYS_COLOUR_WINDOW)
+        )
+
+        # Sizing
+        sizer = wx.BoxSizer(wx.HORIZONTAL)
+        sizer.Add(self.cmb1, 1, wx.EXPAND | wx.RIGHT, 5)
+        sizer.Add(self.tb1, 0, wx.EXPAND | wx.RIGHT, 0)
+
+        sizer2 = wx.BoxSizer(wx.HORIZONTAL)
+        sizer2.Add(self.st1, 1, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 25)
+        sizer2.Add(self.tb2, 0, wx.EXPAND | wx.RIGHT, 0)
+
+        sizer3 = wx.StaticBoxSizer(stbox0, wx.VERTICAL)
+        sizer3.Add(sizer, 0, wx.EXPAND | wx.BOTTOM, 5)
+        sizer3.Add(self.tview, 1, wx.EXPAND | wx.BOTTOM, 5)
+        sizer3.Add(sizer2, 0, wx.EXPAND)
+
+        sizer4 = wx.BoxSizer(wx.VERTICAL)
+        sizer4.Add(sizer3, 1, wx.EXPAND | wx.ALL, 5)
+
+        self.SetSizer(sizer4)
+
+        # Do apply initial states
+        self.update_view()
+        wx.CallAfter(self.tview.SetFocus)
+
+    def combo_box1(self, evt):
+        cursel = self.cursel
+        newsel = evt.GetString()
+        self.cursel = newsel
+
+        self.save_topics(cursel)
+        self.load_topics(newsel)
+
+        evt.Skip()
+
+    def update_view(self, category=None):
+        bmp = imglib.bmp("topic-catalog")
+        self.cmb1.Freeze()
+        self.cmb1.Clear()
+        categories = sorted(self.topics.keys())
+        for item in categories:
+            self.cmb1.Append(item, bmp)
+        if categories:
+            self.cursel = category if category in categories else categories[0]
+            self.load_topics(self.cursel)
+        else:
+            self.cursel = ""
+            self.cmb1.Append(self.cursel, bmp)
+        self.cmb1.SetStringSelection(self.cursel)
+        self.cmb1.Thaw()
+
+    def is_category_existing(self, category):
+        if category not in self.topics:
+            return False
+        msgdlg = wx.MessageDialog(
+            self,
+            _("The category exist already!"),
+            _("Error"),
+            wx.OK | wx.ICON_ERROR,
+        )
+        msgdlg.ShowModal()
+        return True
+
+    def add_category(self):
+        dlg = renamedlg.NameDialog(self, _("Add new category"))
+        dlg.set_allow_empty_value()
+        dlg.set_name_collision_func(self.is_category_existing)
+        if dlg.ShowModal() == wx.ID_OK:
+            newname = dlg.get_value()
+            if not self.tview.IsEmpty():
+                self.save_topics(self.cursel)
+            self.topics.setdefault(newname, [])
+            self.update_view(newname)
+        dlg.Destroy()
+
+    def rename_category(self):
+        oldname = self.cursel
+        dlg = renamedlg.NameDialog(self, _("Rename category"), oldname)
+        dlg.set_allow_empty_value()
+        dlg.set_name_collision_func(self.is_category_existing)
+        if dlg.ShowModal() == wx.ID_OK:
+            newname = dlg.get_value()
+            if newname != oldname:
+                # Do rename
+                self.save_topics(oldname)
+                self.topics[newname] = self.topics.pop(oldname)
+                self.update_view(newname)
+        dlg.Destroy()
+
+    def delete_category(self):
+        if self.cursel not in self.topics and self.tview.IsEmpty():
+            return
+        # Show dialog
+        msgdlg = wx.MessageDialog(
+            self,
+            _("Really delete the category?"),
+            _("Delete category?"),
+            wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION,
+        )
+        if msgdlg.ShowModal() != wx.ID_YES:
+            return
+        self.tview.SetValue("")
+        if self.cursel in self.topics:
+            self.topics.pop(self.cursel)
+            self.update_view()
+
+    def load_topics(self, category):
+        linebuf = self.topics.setdefault(category, [])
+        self.tview.SetValue("\n".join(linebuf))
+
+    def save_topics(self, category):
+        linebuf = self.topics.setdefault(category, [])
+        linebuf.clear()
+        for line in self.tview.GetValue().splitlines():
+            linebuf.append(line)
+
+    def trim_topics(self, evt):
+        lines = []
+        for line in self.tview.GetValue().splitlines():
+            line = line.strip()
+            while line:
+                if not line[0].isalpha():
+                    line = line[1:]
+                else:
+                    break
+            if line:
+                line = re.sub(r"\s+", " ", line)
+                lines.append(line)
+        self.tview.SetValue("\n".join(lines))
+
+    def reset_topics(self):
+        if self.topics or not self.tview.IsEmpty():
+            self.save_topics(self.cursel)
+        self.properties["topics"].clear()
+        self.properties["topics"].update(self.topics)
 
 
 class Notes(wx.Panel):

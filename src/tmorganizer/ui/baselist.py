@@ -9,7 +9,11 @@ implementations in this package.
 """
 
 import wx
-from ablib.ui.listctrl import *
+from ablib.ui.listctrl import (  # noqa: F401
+    EVT_LIST_ITEM_STATE_IMG_CHANGED,
+    Column,
+    VListCtrl,
+)
 
 from tmorganizer import conf, imglib
 
@@ -42,7 +46,6 @@ class BaseList(VListCtrl):
 
     def OnGetItemAttr(self, item_id):
         """Overwrites original wx-method"""
-        data = self.get_data_from_index(item_id)
         color = conf.FG_COLOR_DEFAULT
         return self.get_item_attr(item_id, fgcolor=color)
 

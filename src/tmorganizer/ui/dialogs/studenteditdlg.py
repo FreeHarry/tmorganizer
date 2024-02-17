@@ -44,6 +44,7 @@ def build_combined_student(students):
         ("male", wx.CHK_UNDETERMINED),
         ("female", wx.CHK_UNDETERMINED),
         ("extern", wx.CHK_UNDETERMINED),
+        ("congregation", conf.JOKER),
         ("phone_no", conf.JOKER),
         ("mailto", conf.JOKER),
         ("mode", conf.JOKER),
@@ -174,6 +175,7 @@ class StudentEditDialog(wx.Dialog):
             male,
             female,
             extern,
+            congregation,
             phone_no,
             mailto,
             comment,
@@ -216,6 +218,7 @@ class StudentEditDialog(wx.Dialog):
             self.student.male = male
             self.student.female = female
             self.student.extern = extern
+            self.student.congregation = congregation
             self.student.phone_no = phone_no
             self.student.mailto = mailto
             self.student.mode = mode
@@ -261,6 +264,8 @@ class StudentEditDialog(wx.Dialog):
                     student.female = female
                 if extern != wx.CHK_UNDETERMINED:
                     student.extern = extern
+                if congregation != conf.JOKER:
+                    student.congregation = congregation
                 if phone_no != conf.JOKER:
                     student.phone_no = phone_no
                 if mailto != conf.JOKER:
@@ -366,29 +371,52 @@ class Student(wx.Panel):
         self.cb2.Set3StateValue(self.student.female)
         self.Bind(wx.EVT_CHECKBOX, self.check_box, self.cb2)
 
-        stbox3 = wx.StaticBox(self, -1, "")
+        self.st4 = wx.StaticText(self, -1, _("Congregation:"))
+        self.tc4 = wx.TextCtrl(
+            self,
+            -1,
+            self.student.congregation,
+            size=(-1, -1),
+            style=wx.TE_RICH2,
+        )
+        if self.student.congregation == conf.JOKER:
+            self.tc4.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
+
         style = wx.CHK_3STATE
         if self.student.extern == wx.CHK_UNDETERMINED:
             style = style | wx.CHK_ALLOW_3RD_STATE_FOR_USER
         self.cb3 = wx.CheckBox(self, -1, _("Extern"), style=style)
+        self.cb3.SetToolTip(
+            _("Student is considered to be from another congregation.")
+        )
         self.cb3.Set3StateValue(self.student.extern)
 
-        self.st4 = wx.StaticText(self, -1, _("Phone no.:"))
-        self.tc4 = wx.TextCtrl(
+        bmp = imglib.bmp(r"properties-apply")
+        self.btn_apply_fpp = wx.Button(self, -1, style=wx.BU_EXACTFIT)
+        self.btn_apply_fpp.SetToolTip(
+            _("Apply the congregation from project properties")
+        )
+        self.btn_apply_fpp.SetBitmap(bmp)
+        self.Bind(
+            wx.EVT_BUTTON, self.apply_from_proj_properties, self.btn_apply_fpp
+        )
+
+        self.st5 = wx.StaticText(self, -1, _("Phone no.:"))
+        self.tc5 = wx.TextCtrl(
             self, -1, self.student.phone_no, size=(-1, -1), style=wx.TE_RICH2
         )
         if self.student.phone_no == conf.JOKER:
-            self.tc4.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
+            self.tc5.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
 
-        self.st5 = wx.StaticText(self, -1, _("E-Mail:"))
-        self.tc5 = wx.TextCtrl(
+        self.st6 = wx.StaticText(self, -1, _("E-Mail:"))
+        self.tc6 = wx.TextCtrl(
             self, -1, self.student.mailto, size=(-1, -1), style=wx.TE_RICH2
         )
         if self.student.mailto == conf.JOKER:
-            self.tc5.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
+            self.tc6.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
 
-        self.st6 = wx.StaticText(self, -1, _("Comment:"))
-        self.tc6 = wx.TextCtrl(
+        self.st7 = wx.StaticText(self, -1, _("Comment:"))
+        self.tc7 = wx.TextCtrl(
             self,
             -1,
             self.student.comment,
@@ -396,26 +424,28 @@ class Student(wx.Panel):
             style=wx.TE_MULTILINE | wx.TE_RICH2,
         )
         if self.student.comment == conf.JOKER:
-            self.tc6.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
+            self.tc7.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
 
         # Sizing
         sizer = wx.StaticBoxSizer(stbox2, wx.HORIZONTAL)
         sizer.Add(self.cb1, 0, wx.EXPAND | wx.RIGHT, 15)
         sizer.Add(self.cb2, 0, wx.EXPAND | wx.LEFT, 0)
 
-        sizer2 = wx.StaticBoxSizer(stbox3, wx.HORIZONTAL)
-        sizer2.Add(self.cb3, 0, wx.EXPAND, 0)
-
         sizer3 = wx.BoxSizer(wx.HORIZONTAL)
         sizer3.Add(sizer, 0, wx.ALIGN_CENTER_VERTICAL)
-        sizer3.Add(wx.Size(-1, -1), 1, wx.ALIGN_CENTER_VERTICAL)
-        sizer3.Add(sizer2, 0, wx.ALIGN_CENTER_VERTICAL)
 
         sizer4 = wx.BoxSizer(wx.HORIZONTAL)
         sizer4.Add(self.tc2, 1, wx.EXPAND | wx.RIGHT, 5)
         sizer4.Add(self.st3, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 2)
         sizer4.Add(self.tc3, 0, wx.EXPAND | wx.RIGHT, 2)
         sizer4.Add(self.btn_gen_af, 0, wx.EXPAND | wx.RIGHT, 0)
+
+        sizer4_1 = wx.BoxSizer(wx.HORIZONTAL)
+        sizer4_1.Add(self.tc4, 1, wx.EXPAND | wx.RIGHT, 5)
+        sizer4_1.Add(self.cb3, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 5)
+        sizer4_1.Add(
+            self.btn_apply_fpp, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 0
+        )
 
         sizer5 = wx.FlexGridSizer(cols=2, vgap=2, hgap=2)
         sizer5.Add(self.st1, 1, wx.ALIGN_CENTER_VERTICAL)
@@ -427,15 +457,17 @@ class Student(wx.Panel):
         sizer5.Add(wx.StaticLine(self), 1, wx.EXPAND | wx.ALL, 4)
         sizer5.Add(wx.Size(-1, -1), 1, wx.EXPAND | wx.ALL, 4)
         sizer5.Add(self.st4, 1, wx.ALIGN_CENTER_VERTICAL)
-        sizer5.Add(self.tc4, 1, wx.EXPAND)
+        sizer5.Add(sizer4_1, 1, wx.EXPAND)
         sizer5.Add(self.st5, 1, wx.ALIGN_CENTER_VERTICAL)
         sizer5.Add(self.tc5, 1, wx.EXPAND)
+        sizer5.Add(self.st6, 1, wx.ALIGN_CENTER_VERTICAL)
+        sizer5.Add(self.tc6, 1, wx.EXPAND)
 
         sizer5.AddGrowableCol(1, 0)
 
         sizer6 = wx.BoxSizer(wx.VERTICAL)
-        sizer6.Add(self.st6, 0, wx.EXPAND | wx.BOTTOM, 2)
-        sizer6.Add(self.tc6, 1, wx.EXPAND | wx.BOTTOM, 2)
+        sizer6.Add(self.st7, 0, wx.EXPAND | wx.BOTTOM, 2)
+        sizer6.Add(self.tc7, 1, wx.EXPAND | wx.BOTTOM, 2)
 
         sizer7 = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
         sizer7.Add(sizer5, 0, wx.EXPAND | wx.ALL, 2)
@@ -479,8 +511,6 @@ class Student(wx.Panel):
         else:
             self.tc3.SetForegroundColour(self.tc2.GetForegroundColour())
 
-        evt and evt.Skip()
-
     def gen_firstname_abbreviation(self, evt):
         familyname = self.tc1.GetValue().strip()
         firstname = self.tc2.GetValue().strip()
@@ -488,16 +518,32 @@ class Student(wx.Panel):
         abbrevname = ubase.abbrevname(firstname, exclude)
         self.tc3.SetValue(abbrevname)
 
+    def apply_from_proj_properties(self, evt):
+        congregation = conf.p.properties["congregation"]
+        self.cb3.Set3StateValue(False)
+        self.tc4.SetValue(congregation)
+
     def get_values(self):
         name = (self.tc1.GetValue().strip(), self.tc2.GetValue().strip())
         afname = self.tc3.GetValue().strip()
         male = int(self.cb1.Get3StateValue())
         female = int(self.cb2.Get3StateValue())
         extern = int(self.cb3.Get3StateValue())
-        phone_num = self.tc4.GetValue().strip()
-        mailto = self.tc5.GetValue().strip()
-        comment = self.tc6.GetValue().rstrip()
-        return name, afname, male, female, extern, phone_num, mailto, comment
+        congregation = self.tc4.GetValue().strip()
+        phone_num = self.tc5.GetValue().strip()
+        mailto = self.tc6.GetValue().strip()
+        comment = self.tc7.GetValue().rstrip()
+        return (
+            name,
+            afname,
+            male,
+            female,
+            extern,
+            congregation,
+            phone_num,
+            mailto,
+            comment,
+        )
 
 
 class StudentGroups(wx.Panel):

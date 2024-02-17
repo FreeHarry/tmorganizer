@@ -20,4 +20,4 @@ Remarks:
 """
 
 # Load all sub modules in the namespace
-from . import en, de, pt, tr  # isort:skip
+from . import en, de, pt, tr  # isort: skip # noqa: F401

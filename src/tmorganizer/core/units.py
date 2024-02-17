@@ -280,7 +280,11 @@ class Student(Base):
         # Student absences like {(start_date, end_date): comment,..}
         self.absences = {}
 
-        # Congregation membership. Differ between intern and extern students.
+        # Congregation info
+        self.congregation = ""
+
+        # Congregation membership/scope. Differ between intern and extern
+        # students.
         self.extern = False
 
     # ========== #
@@ -298,12 +302,13 @@ class Student(Base):
             (r"s_familyname", self.name[0]),
             (r"s_firstname", self.name[1]),
             (r"s_firstname_abbr", self.afname),
+            (r"s_congregation", self.congregation),
+            (r"s_extern", str(int(self.extern))),
+            (r"s_extern_str", self.get_extern_str()),
             (r"s_phone_no", self.phone_no),
             (r"s_mailto", self.mailto),
             (r"s_mode", str(int(self.mode))),
             (r"s_mode_str", self.get_mode_str()),
-            (r"s_extern", str(int(self.extern))),
-            (r"s_extern_str", self.get_extern_str()),
             (r"s_groups", "; ".join(str(g) for g in self.groups)),
             (r"s_groups_str", self.get_groups_str()),
             (r"s_aprio", self.get_aprio_str()),

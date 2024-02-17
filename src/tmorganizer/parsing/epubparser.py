@@ -317,32 +317,40 @@ class EpubImporter:
         """
         # The stopper and marker functions are taking 3 arguments:
         # => parser, tag, attrs
-        if year < 2024:
-            # Stop after <div> element with id='section4'
-            stopper = (
-                lambda p, t, a: STOP_MODE_AFTER
-                if t == "div" and dict(a).get("id") == "section4"
-                else STOP_MODE_NONE
-            )
-            # Mark first-order <li> elements with a marker symbol
-            marker = (
-                lambda p, t, a: pbase.NODE_MARK
-                if t == "li" and p._tagpath.count("li") == 1
-                else None
-            )
-        else:
-            # Stop before <div> element with class='groupExt'
-            stopper = (
-                lambda p, t, a: STOP_MODE_BEFORE
-                if t == "div" and dict(a).get("class") == "groupExt"
-                else STOP_MODE_NONE
-            )
-            # Mark first-order <h3> elements with a marker symbol
-            marker = (
-                lambda p, t, a: pbase.NODE_MARK
-                if t == "h3" and p._tagpath.count("h3") == 1
-                else None
-            )
+
+        def stopper(p, t, a):
+            if year < 2024:
+                # Stop after <div> element with id='section4'
+                result = (
+                    STOP_MODE_AFTER
+                    if t == "div" and dict(a).get("id") == "section4"
+                    else STOP_MODE_NONE
+                )
+            else:
+                # Stop before <div> element with class='groupExt'
+                result = (
+                    STOP_MODE_BEFORE
+                    if t == "div" and dict(a).get("class") == "groupExt"
+                    else STOP_MODE_NONE
+                )
+            return result
+
+        def marker(p, t, a):
+            if year < 2024:
+                # Mark first-order <li> elements with a marker symbol
+                result = (
+                    pbase.NODE_MARK
+                    if t == "li" and p._tagpath.count("li") == 1
+                    else None
+                )
+            else:
+                # Mark first-order <h3> elements with a marker symbol
+                result = (
+                    pbase.NODE_MARK
+                    if t == "h3" and p._tagpath.count("h3") == 1
+                    else None
+                )
+            return result
 
         parser = EpubPageParser(stopper, marker)
         try:
@@ -483,13 +491,13 @@ class EpubImporter:
         # If language synonym exist within the filename and is different to
         # metadata language, prefer it.
         fbase = os.path.basename(self.fname).lower()
-        for s, l in LANGUAGE_SYNONYMS_FILENAME.items():
-            if s in fbase and l != lang:
+        for s, sl in LANGUAGE_SYNONYMS_FILENAME.items():
+            if s in fbase and sl != lang:
                 logger.warning(
                     "Language '{}' in epub file is different to language '{}' "
-                    "in file name. File name language is used.".format(lang, l)
+                    "in file name. File name language is used.".format(lang, sl)
                 )
-                lang = l
+                lang = sl
                 break
 
         return lang
@@ -546,7 +554,7 @@ class EpubImporter:
         # Choose the right tree model according the detected language
         lang = self.get_lang(lang)
         treemodel_cls = REGISTERED_TP_MODELS.get(lang)
-        debug("[CHOOSEN PARSER LANG]\n{}".format(lang))
+        debug("[CHOSEN PARSER LANG]\n{}".format(lang))
         if treemodel_cls is None:
             raise treeparser.TreeParserError(
                 "No tree model found for language <{}> of file '{}'".format(

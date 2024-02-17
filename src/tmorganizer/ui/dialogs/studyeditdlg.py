@@ -72,7 +72,6 @@ class StudyList(baselist.BaseList):
 
     def OnGetItemImage(self, item_id):
         """Overwrites original wx-method"""
-        data = self.get_data_from_index(item_id)
         return imglib.pos(r"study")
 
     def OnGetItemAttr(self, item_id):
@@ -106,7 +105,6 @@ class StudyEditDialog(wx.Dialog):
         self.parent = parent
         self.student = student
         self.node = node
-        self.study_sources = {}
 
         # Create widgets
         stbox1 = wx.StaticBox(self, -1, _("Study source"))
@@ -127,7 +125,7 @@ class StudyEditDialog(wx.Dialog):
             style=wx.TE_RICH2,
         )
 
-        bmp = imglib.bmp(r"delete")
+        bmp = imglib.bmp(r"unselect")
         self.btn_del1 = wx.Button(self, -1, style=wx.BU_EXACTFIT)
         self.btn_del1.SetToolTip(_("Remove selection"))
         self.btn_del1.SetBitmap(bmp)
@@ -225,7 +223,8 @@ class StudyEditDialog(wx.Dialog):
         datalist = []  # a list of instances StudyData
         for study in studies:
             study_id = (study_src, study, 0)
-            nodes = nodes2studies.get(study_id, [])
+            # When collecting last dates, we ignore the study point.
+            nodes = nodes2studies.get(study_id[:2], [])
             if nodes:
                 lastnode = max(nodes)
                 data = StudyData(lastnode, len(nodes), self.student)

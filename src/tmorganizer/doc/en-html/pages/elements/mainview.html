@@ -7,13 +7,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Main view &#8212; TMOrganizer 2.6.0 documentation</title>
+    <title>Main view &#8212; TMOrganizer 2.7.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
     <link rel="stylesheet" type="text/css" href="../../_static/bizstyle.css?v=532c1bf3" />
-    <link rel="stylesheet" type="text/css" href="../../_static/bizstyle-custom.css?v=2d0cd3b7" />
-    <link rel="stylesheet" type="text/css" href="../../_static/colors.css?v=a66d6bec" />
+    <link rel="stylesheet" type="text/css" href="../../_static/bizstyle-custom.css?v=032b6396" />
+    <link rel="stylesheet" type="text/css" href="../../_static/colors.css?v=5e2afaea" />
     
-    <script src="../../_static/documentation_options.js?v=ae39cb24"></script>
+    <script src="../../_static/documentation_options.js?v=dfec817d"></script>
     <script src="../../_static/doctools.js?v=888ff710"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/bizstyle.js"></script>
@@ -38,7 +38,7 @@
         <li class="right" >
           <a href="index.html" title="Elements"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">TMOrganizer 2.6.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">TMOrganizer 2.7.0 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Elements</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">Main view</a></li> 
       </ul>
@@ -161,10 +161,11 @@ from the list, double click or open it through the context menu. There you can
 also set a student as active or passive.</p>
 <section id="advanced-filter">
 <h3>Advanced filter<a class="headerlink" href="#advanced-filter" title="Link to this heading">¶</a></h3>
-<p>Advanced filter enables a very specific selection in relation to groups, gender,
-... You can furthermore control which assignment and assistant types should be
-used for calculating the next allocation. Both leads to more transparency and
-makes allocating easier.</p>
+<p>Advanced filter enables a very specific selection in relation to groups, gender
+and scope.</p>
+<p>You can furthermore control which assignment and assistant types should be used
+for calculating the next allocation. Both leads to more transparency and makes
+allocating easier.</p>
 <section id="filter-student-groups">
 <h4>Filter student groups<a class="headerlink" href="#filter-student-groups" title="Link to this heading">¶</a></h4>
 <p>Here you can filter students depending to the defined student groups. Using the
@@ -173,12 +174,16 @@ listed groups. Additionally there are two logical operators <code class="docutil
 These influence the kind of combination of the selected groups. For managing
 student groups please see the <a class="reference internal" href="menubar.html#properties"><span class="std std-ref">Project properties</span></a>.</p>
 </section>
-<section id="filter-assignment-and-assistant-types">
-<h4>Filter assignment and assistant types<a class="headerlink" href="#filter-assignment-and-assistant-types" title="Link to this heading">¶</a></h4>
-<p>With it you can control the next allocation with respect to one (or more)
-specific type(s). Thus, after selection, you will see immediately, which
-students could be used next for a specific type. For managing types please see
-the <a class="reference internal" href="menubar.html#properties"><span class="std std-ref">Project properties</span></a>.</p>
+<section id="filter-assignment-types">
+<h4>Filter assignment types<a class="headerlink" href="#filter-assignment-types" title="Link to this heading">¶</a></h4>
+<p>With it you can control the next allocation with respect to one or more specific
+assignment types. Thus, after selection, you will see immediately, which
+students could be used next for a specific assignment type. For managing
+assignment types please see the <a class="reference internal" href="menubar.html#properties"><span class="std std-ref">Project properties</span></a>.</p>
+</section>
+<section id="filter-assistant-types">
+<h4>Filter assistant types<a class="headerlink" href="#filter-assistant-types" title="Link to this heading">¶</a></h4>
+<p>Same as above, but for assistant types.</p>
 </section>
 <section id="selection-mode">
 <h4>Selection mode<a class="headerlink" href="#selection-mode" title="Link to this heading">¶</a></h4>
@@ -215,13 +220,16 @@ clear the mode at once.</p>
 <h4>Additional options<a class="headerlink" href="#additional-options" title="Link to this heading">¶</a></h4>
 <table class="docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><img alt="" src="../../_images/group.png" /></p></td>
+<tr class="row-odd"><td><p><img alt="" src="../../_images/global.png" /> | <img alt="" src="../../_images/intern.png" /> | <img alt="" src="../../_images/extern.png" /></p></td>
+<td><p>Does filter the student scope (All|Intern|Extern).</p></td>
+</tr>
+<tr class="row-even"><td><p><img alt="" src="../../_images/group.png" /> | <img alt="" src="../../_images/student-male.png" /> | <img alt="" src="../../_images/student-female.png" /></p></td>
 <td><p>Does filter the student gender (All|Male|Female).</p></td>
 </tr>
-<tr class="row-even"><td><p><img alt="" src="../../_images/show-hidden.png" /></p></td>
+<tr class="row-odd"><td><p><img alt="" src="../../_images/show-hidden.png" /> | <img alt="" src="../../_images/hide-hidden.png" /></p></td>
 <td><p>Show or hide passive students.</p></td>
 </tr>
-<tr class="row-odd"><td><p><img alt="" src="../../_images/clear.png" /></p></td>
+<tr class="row-even"><td><p><img alt="" src="../../_images/clear.png" /></p></td>
 <td><p>Reset all filters.</p></td>
 </tr>
 </tbody>
@@ -300,6 +308,12 @@ yield the total length of the assignment. It will be used for the calculation of
 the exact assignment time. Inside the field <code class="docutils literal notranslate"><span class="pre">Length</span></code> it is possible to embrace
 the length specification (in minutes) with additional text. If there is no
 assignment length specification set, it will be shown as <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p>
+<p>To choose a default topic as assignment title, just click on the button next to
+the title field and open the Topic-Choice-Dialog. It shows a list of all topics
+by category and indicates for each topic the number and the dates of all
+previous allocations (restricted to the implicit meeting type). Pressing <code class="docutils literal notranslate"><span class="pre">Ok</span></code>
+will apply the selected topic into the assignment. For managing the default
+topics please see the <a class="reference internal" href="menubar.html#properties"><span class="std std-ref">Project properties</span></a>.</p>
 </section>
 <section id="swap-students-in-assignments">
 <h4>4. Swap students in assignments<a class="headerlink" href="#swap-students-in-assignments" title="Link to this heading">¶</a></h4>
@@ -407,7 +421,8 @@ allocation as assistant.</p></td>
 <li><a class="reference internal" href="#student-list">Student list</a><ul>
 <li><a class="reference internal" href="#advanced-filter">Advanced filter</a><ul>
 <li><a class="reference internal" href="#filter-student-groups">Filter student groups</a></li>
-<li><a class="reference internal" href="#filter-assignment-and-assistant-types">Filter assignment and assistant types</a></li>
+<li><a class="reference internal" href="#filter-assignment-types">Filter assignment types</a></li>
+<li><a class="reference internal" href="#filter-assistant-types">Filter assistant types</a></li>
 <li><a class="reference internal" href="#selection-mode">Selection mode</a></li>
 <li><a class="reference internal" href="#logical-operators">Logical operators</a></li>
 <li><a class="reference internal" href="#additional-options">Additional options</a></li>
@@ -489,7 +504,7 @@ allocation as assistant.</p></td>
         <li class="right" >
           <a href="index.html" title="Elements"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">TMOrganizer 2.6.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">TMOrganizer 2.7.0 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Elements</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">Main view</a></li> 
       </ul>

@@ -8,16 +8,17 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-10-29 14:59+0100\n"
-"PO-Revision-Date: 2020-04-06 12:38+0200\n"
+"POT-Creation-Date: 2024-02-13 11:20+0100\n"
+"PO-Revision-Date: 2024-02-13 11:31+0100\n"
 "Last-Translator: Harald Hanöfner\n"
-"Language: de\n"
 "Language-Team: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.13.1\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Generated-By: Babel 2.14.0\n"
+"X-Generator: Poedit 3.4.2\n"
 
 #: ../../source/pages/elements/mainview.rst:3
 msgid "Main view"
@@ -25,18 +26,17 @@ msgstr "Hauptansicht"
 
 #: ../../source/pages/elements/mainview.rst:5
 msgid ""
-"The Main view shows the Meeting tree, the Student list, the Assignment "
-"list and the Details view. Many functions from the "
-"`/pages/elements/toolbar` and the `/pages/elements/menubar` are directly "
-"executed into the Main view. More specifically, the general allocation "
-"and administration process is done in the Main view."
+"The Main view shows the Meeting tree, the Student list, the Assignment list and "
+"the Details view. Many functions from the `/pages/elements/toolbar` and the `/"
+"pages/elements/menubar` are directly executed into the Main view. More "
+"specifically, the general allocation and administration process is done in the "
+"Main view."
 msgstr ""
 "Die Hauptansicht zeigt den Zusammenkunftsbaum, die Teilnehmerliste, die "
-"Aufgabenliste und die Detailansicht. Viele der Funktionen der "
-"`/pages/elements/toolbar` und der `/pages/elements/menubar` finden ihre "
-"direkte Anwendung in der Hauptansicht. Genauer gesagt läuft in der "
-"Hauptansicht normalerweise der gesamte Zuweisungs- und Verwaltungsprozess"
-" ab."
+"Aufgabenliste und die Detailansicht. Viele der Funktionen der `/pages/elements/"
+"toolbar` und der `/pages/elements/menubar` finden ihre direkte Anwendung in der "
+"Hauptansicht. Genauer gesagt läuft in der Hauptansicht normalerweise der gesamte "
+"Zuweisungs- und Verwaltungsprozess ab."
 
 #: ../../source/pages/elements/mainview.rst:11
 msgid "The following describes the functions of the Main view."
@@ -48,78 +48,74 @@ msgstr "Zusammenkunftsbaum"
 
 #: ../../source/pages/elements/mainview.rst:18
 msgid ""
-"The meeting tree shows all assignments within the year selected, via the "
-"`/pages/elements/toolbar`. If there are no current meetings, the tree "
-"remains empty."
+"The meeting tree shows all assignments within the year selected, via the `/pages/"
+"elements/toolbar`. If there are no current meetings, the tree remains empty."
 msgstr ""
-"Im Zusammenkunftsbaum werden alle Aufgaben des in der "
-"`/pages/elements/toolbar` gewählten Jahres angezeigt. Existieren noch "
-"keine Zusammenkünfte für das gewählte Jahr ist der Baum leer."
+"Im Zusammenkunftsbaum werden alle Aufgaben des in der `/pages/elements/toolbar` "
+"gewählten Jahres angezeigt. Existieren noch keine Zusammenkünfte für das "
+"gewählte Jahr ist der Baum leer."
 
 #: ../../source/pages/elements/mainview.rst:22
 msgid ""
-"In the context menu (right-mouse-click on a node selection) are many "
-"operations are available which are usually self-explanatory. Note that "
-"not all operations are enabled for each node selection and/or multi "
-"selection."
+"In the context menu (right-mouse-click on a node selection) are many operations "
+"are available which are usually self-explanatory. Note that not all operations "
+"are enabled for each node selection and/or multi selection."
 msgstr ""
-"Über ein Kontextmenü (klicke mit rechter Maustaste auf einen Knoten) sind"
-" diverse Operationen erreichbar. Sie werden hier nicht weiter erläutert, "
-"da sie sich durch sich selbst hinreichend erklären. Nicht alle "
-"Operationen sind bei jedem Knotentyp und/oder Mehrfachauswahl verfügbar."
+"Über ein Kontextmenü (klicke mit rechter Maustaste auf einen Knoten) sind "
+"diverse Operationen erreichbar. Sie werden hier nicht weiter erläutert, da sie "
+"sich durch sich selbst hinreichend erklären. Nicht alle Operationen sind bei "
+"jedem Knotentyp und/oder Mehrfachauswahl verfügbar."
 
 #: ../../source/pages/elements/mainview.rst:26
 msgid ""
-"You can duplicate the assignments if you have more than one class room. "
-"The TMOrganizer can manage up to 3 different classrooms."
+"You can duplicate the assignments if you have more than one class room. The "
+"TMOrganizer can manage up to 3 different classrooms."
 msgstr ""
-"Möchte man die Schulaufgaben in mehr als einem Klassenraum einteilen, "
-"kann man über das Kontextmenü die entsprechenden Aufgaben duplizieren. "
-"Der TMOrganizer kann bis zur 3 Klassenräume verwalten."
+"Möchte man die Schulaufgaben in mehr als einem Klassenraum einteilen, kann man "
+"über das Kontextmenü die entsprechenden Aufgaben duplizieren. Der TMOrganizer "
+"kann bis zur 3 Klassenräume verwalten."
 
 #: ../../source/pages/elements/mainview.rst:29
 msgid ""
-"Study and exercise can be checked or unchecked accordingly in each "
-"columns check box."
+"Study and exercise can be checked or unchecked accordingly in each columns check "
+"box."
 msgstr ""
-"Lerneinheit und Übung lassen sich direkt über die in den entsprechenden "
-"Spalten liegenden Kästchen abhaken."
+"Lerneinheit und Übung lassen sich direkt über die in den entsprechenden Spalten "
+"liegenden Kästchen abhaken."
 
 #: ../../source/pages/elements/mainview.rst:32
 msgid ""
-"Saving a complete meeting node as template for future meetings is also "
-"possible. Click in the context menu on ``Save as meeting model`` and give"
-" it a unique name. With the `Meeting manager <meetings>` you can later "
-"insert new meetings in regard to the saved template."
+"Saving a complete meeting node as template for future meetings is also possible. "
+"Click in the context menu on ``Save as meeting model`` and give it a unique "
+"name. With the `Meeting manager <meetings>` you can later insert new meetings in "
+"regard to the saved template."
 msgstr ""
-"Das Abspeichern eines kompletten Zusammenkunftsknoten als Vorlage für "
-"zukünftige Zusammenkünfte ist über den Kontextmenüpunkt ``Als "
-"Zusammenkunftsvorlage speichern`` möglich. Über die im `Manager für "
-"Zusammenkunftsvorlagen <meetings>` hinterlegten Vorlagen lassen sich dann"
-" relativ praktisch zukünftige Zusammenkünfte generieren."
+"Das Abspeichern eines kompletten Zusammenkunftsknoten als Vorlage für zukünftige "
+"Zusammenkünfte ist über den Kontextmenüpunkt ``Als Zusammenkunftsvorlage "
+"speichern`` möglich. Über die im `Manager für Zusammenkunftsvorlagen <meetings>` "
+"hinterlegten Vorlagen lassen sich dann relativ praktisch zukünftige "
+"Zusammenkünfte generieren."
 
 #: ../../source/pages/elements/mainview.rst:37
 msgid ""
-"Per drag-and-drop you can set or swap assignments. See below: "
-"`do_allocate`."
+"Per drag-and-drop you can set or swap assignments. See below: `do_allocate`."
 msgstr ""
-"Per Drag-and-Drop können Aufgaben zugewiesen oder untereinander "
-"ausgetauscht werden. Siehe dazu den unten stehenden Punkt: `do_allocate`."
+"Per Drag-and-Drop können Aufgaben zugewiesen oder untereinander ausgetauscht "
+"werden. Siehe dazu den unten stehenden Punkt: `do_allocate`."
 
 #: ../../source/pages/elements/mainview.rst:42
-#: ../../source/pages/elements/mainview.rst:194
+#: ../../source/pages/elements/mainview.rst:203
 msgid "Symbolism and colors"
 msgstr "Symbolik und Farben"
 
 #: ../../source/pages/elements/mainview.rst:44
 msgid ""
-"The following symbols and colors are used throughout all lists "
-"representing assignments. They give the user a better overview and "
-"visualization."
+"The following symbols and colors are used throughout all lists representing "
+"assignments. They give the user a better overview and visualization."
 msgstr ""
-"Die folgende Symbolik und die verwendeten Farben sind in allen Listen, "
-"die Aufgaben darstellen, die selben. Sie geben dem Benutzer eine besserer"
-" Übersicht und Transparenz."
+"Die folgende Symbolik und die verwendeten Farben sind in allen Listen, die "
+"Aufgaben darstellen, die selben. Sie geben dem Benutzer eine besserer Übersicht "
+"und Transparenz."
 
 #: ../../source/pages/elements/mainview.rst:48
 msgid "Symbols"
@@ -155,22 +151,21 @@ msgstr "|jnode-room1.png|"
 
 #: ../../source/pages/elements/mainview.rst:60
 msgid ""
-"Assignment node; duplicated for an additional room (maximum 3 are "
-"permitted)."
+"Assignment node; duplicated for an additional room (maximum 3 are permitted)."
 msgstr "Aufgabenknoten; dupliziert für weiteren Raum (drei sind maximal möglich)."
 
 #: ../../source/pages/elements/mainview.rst:62
-#: ../../source/pages/elements/mainview.rst:359
+#: ../../source/pages/elements/mainview.rst:375
 msgid "|link-symbol.png|"
 msgstr "|link-symbol.png|"
 
 #: ../../source/pages/elements/mainview.rst:63
 msgid ""
-"Shortcut; combined with one of the symbols above, for identifying an "
-"allocation as assistant."
+"Shortcut; combined with one of the symbols above, for identifying an allocation "
+"as assistant."
 msgstr ""
-"Verlinkung; kombiniert mit einem der oberen Symbole, um eine Zuweisung "
-"als Assistent zu kennzeichnen."
+"Verlinkung; kombiniert mit einem der oberen Symbole, um eine Zuweisung als "
+"Assistent zu kennzeichnen."
 
 #: ../../source/pages/elements/mainview.rst:65
 msgid "|block-symbol.png|"
@@ -178,12 +173,11 @@ msgstr "|block-symbol.png|"
 
 #: ../../source/pages/elements/mainview.rst:66
 msgid ""
-"Blocker; combined with one of the symbols above. The current meeting is "
-"locked within the `/pages/administration/blockers`."
+"Blocker; combined with one of the symbols above. The current meeting is locked "
+"within the `/pages/administration/blockers`."
 msgstr ""
 "Blocker; kombiniert mit einem der oberen Symbole. Der aktuelle "
-"Zusammenkunftsknoten wurde in der `/pages/administration/blockers` "
-"gesperrt."
+"Zusammenkunftsknoten wurde in der `/pages/administration/blockers` gesperrt."
 
 #: ../../source/pages/elements/mainview.rst:70
 msgid "Colors"
@@ -227,11 +221,11 @@ msgstr "Statusbar"
 
 #: ../../source/pages/elements/mainview.rst:87
 msgid ""
-"The Statusbar displays some basic information to the selected assignments"
-" within the Meeting tree."
+"The Statusbar displays some basic information to the selected assignments within "
+"the Meeting tree."
 msgstr ""
-"In der Statusbar des TMOrganizer werden einige Basisinformationen zu den "
-"jeweils markierten Aufgaben im Zusammenkunftsbaum angezeigt."
+"In der Statusbar des TMOrganizer werden einige Basisinformationen zu den jeweils "
+"markierten Aufgaben im Zusammenkunftsbaum angezeigt."
 
 #: ../../source/pages/elements/mainview.rst:93
 msgid "Field |~| 1"
@@ -247,15 +241,15 @@ msgstr "Feld |~| 2"
 
 #: ../../source/pages/elements/mainview.rst:96
 msgid ""
-"The ``node id`` of the current selection. It is combined with the meeting"
-" type (root node) and the node path of the object (the path, ascending to"
-" the root node). Every part of the node path corresponds to the current "
-"node position within the parent node."
+"The ``node id`` of the current selection. It is combined with the meeting type "
+"(root node) and the node path of the object (the path, ascending to the root "
+"node). Every part of the node path corresponds to the current node position "
+"within the parent node."
 msgstr ""
-"Die ``Knoten-Id`` der aktuellen Selektion. Sie setzt sich zusammen aus "
-"dem Typ der Zusammenkunft (Wurzelknoten) und dem Knotenpfad des Objekts "
-"(Pfad bis zum Wurzelknoten aufsteigend). Jeder Teil des Knotenpfades "
-"entspricht der aktuellen Knotenposition innerhalb des Elternknoten."
+"Die ``Knoten-Id`` der aktuellen Selektion. Sie setzt sich zusammen aus dem Typ "
+"der Zusammenkunft (Wurzelknoten) und dem Knotenpfad des Objekts (Pfad bis zum "
+"Wurzelknoten aufsteigend). Jeder Teil des Knotenpfades entspricht der aktuellen "
+"Knotenposition innerhalb des Elternknoten."
 
 #: ../../source/pages/elements/mainview.rst:100
 msgid "Field |~| 3"
@@ -271,36 +265,34 @@ msgstr "Teilnehmerliste"
 
 #: ../../source/pages/elements/mainview.rst:106
 msgid ""
-"The Student list shows all active students. They are sorted to its "
-"estimated next allocation (column ``Next allocation``). You can allocate "
-"students to assignments per drag-and-drop from the Student list to the "
-"Meeting tree."
+"The Student list shows all active students. They are sorted to its estimated "
+"next allocation (column ``Next allocation``). You can allocate students to "
+"assignments per drag-and-drop from the Student list to the Meeting tree."
 msgstr ""
-"In der Teilnehmerliste erscheinen alle aktuell aktiven Teilnehmer. Sie "
-"sind standardmäßig nach ihrer voraussichtlich nächsten Zuteilung sortiert"
-" (die Spalte 'Nächste Zuteilung' dient dieser Sortierung). Die Zuweisung "
-"erfolgt per Drag-and-Drop von der Liste in den Zusammenkunftsbaum."
+"In der Teilnehmerliste erscheinen alle aktuell aktiven Teilnehmer. Sie sind "
+"standardmäßig nach ihrer voraussichtlich nächsten Zuteilung sortiert (die Spalte "
+"'Nächste Zuteilung' dient dieser Sortierung). Die Zuweisung erfolgt per Drag-and-"
+"Drop von der Liste in den Zusammenkunftsbaum."
 
 #: ../../source/pages/elements/mainview.rst:110
 msgid ""
-"Below the list you will find a filter engine (it follows the same rules "
-"as the `Toolbar search engine <search_engine>`) and as the name implies, "
-"it allows to filter the names in the list."
+"Below the list you will find a filter engine (it follows the same rules as the "
+"`Toolbar search engine <search_engine>`) and as the name implies, it allows to "
+"filter the names in the list."
 msgstr ""
-"Unterhalb der Liste befindet sich eine Suchfunktionalität (es gelten "
-"dieselben Regeln wie in der `Suchfunktion der Toolbar <search_engine>`). "
-"Hier können die angezeigten Teilnehmer durch Eingabe eines Textes "
-"eingeschränkt werden."
+"Unterhalb der Liste befindet sich eine Suchfunktionalität (es gelten dieselben "
+"Regeln wie in der `Suchfunktion der Toolbar <search_engine>`). Hier können die "
+"angezeigten Teilnehmer durch Eingabe eines Textes eingeschränkt werden."
 
 #: ../../source/pages/elements/mainview.rst:114
 msgid ""
-"If you want to open a student in the `/pages/administration/students` "
-"directly from the list, double click or open it through the context menu."
-" There you can also set a student as active or passive."
+"If you want to open a student in the `/pages/administration/students` directly "
+"from the list, double click or open it through the context menu. There you can "
+"also set a student as active or passive."
 msgstr ""
-"Über ein Kontextmenü in der Liste erhält man die Möglichkeit einen "
-"Teilnehmer direkt in der `/pages/administration/students` zu öffnen. Dort"
-" kann man einen Teilnehmer auch als aktiv oder passiv setzen."
+"Über ein Kontextmenü in der Liste erhält man die Möglichkeit einen Teilnehmer "
+"direkt in der `/pages/administration/students` zu öffnen. Dort kann man einen "
+"Teilnehmer auch als aktiv oder passiv setzen."
 
 #: ../../source/pages/elements/mainview.rst:119
 msgid "Advanced filter"
@@ -308,553 +300,552 @@ msgstr "Erweiterte Filter"
 
 #: ../../source/pages/elements/mainview.rst:121
 msgid ""
-"Advanced filter enables a very specific selection in relation to groups, "
-"gender, ... You can furthermore control which assignment and assistant "
-"types should be used for calculating the next allocation. Both leads to "
-"more transparency and makes allocating easier."
+"Advanced filter enables a very specific selection in relation to groups, gender "
+"and scope."
 msgstr ""
 "Die erweiterten Filter ermöglichen eine sehr spezifische Eingrenzung der "
-"Teilnehmer nach Gruppen, Geschlecht, ... Außerdem lässt sich "
-"kontrollieren nach welchen Aufgaben- und Assistenttypen die nächste "
-"Zuteilung berechnet werden soll. Beides führt zu mehr Transparenz und "
+"Teilnehmer nach Gruppen, Geschlecht, und Bereich."
+
+#: ../../source/pages/elements/mainview.rst:124
+msgid ""
+"You can furthermore control which assignment and assistant types should be used "
+"for calculating the next allocation. Both leads to more transparency and makes "
+"allocating easier."
+msgstr ""
+"Außerdem lässt sich kontrollieren nach welchen Aufgaben- und Assistenttypen die "
+"nächste Zuteilung berechnet werden soll. Beides führt zu mehr Transparenz und "
 "erleichtert das Zuweisen."
 
-#: ../../source/pages/elements/mainview.rst:127
+#: ../../source/pages/elements/mainview.rst:129
 msgid "Filter student groups"
 msgstr "Filtern von Teilnehmergruppen"
 
-#: ../../source/pages/elements/mainview.rst:129
+#: ../../source/pages/elements/mainview.rst:131
 msgid ""
-"Here you can filter students depending to the defined student groups. "
-"Using the selection mode you can include, exclude or ignore students with"
-" respect to the listed groups. Additionally there are two logical "
-"operators ``or`` and ``and``. These influence the kind of combination of "
-"the selected groups. For managing student groups please see the "
-"`properties`."
+"Here you can filter students depending to the defined student groups. Using the "
+"selection mode you can include, exclude or ignore students with respect to the "
+"listed groups. Additionally there are two logical operators ``or`` and ``and``. "
+"These influence the kind of combination of the selected groups. For managing "
+"student groups please see the `properties`."
 msgstr ""
-"Hier kannst du die Teilnehmer in Abhängigkeit zu definierten "
-"Teilnehmergruppen filtern. Über den Selektionsmodus der Gruppen können "
-"Teilnehmer beliebig eingeschlossen, ausgeschlossen oder ignoriert werden."
-" Gleichzeitig kann die Eingrenzung über zwei logische Operatoren ``OR`` "
-"and ``AND`` (je nach Schalterstellung) weiter beeinflusst werden. Zum "
-"Verwalten der Teilnehmergruppen siehe bitte die `properties`."
-
-#: ../../source/pages/elements/mainview.rst:136
-msgid "Filter assignment and assistant types"
-msgstr "Filtern von Aufgaben- und Assistenttypen"
+"Hier kannst du die Teilnehmer in Abhängigkeit zu definierten Teilnehmergruppen "
+"filtern. Über den Selektionsmodus der Gruppen können Teilnehmer beliebig "
+"eingeschlossen, ausgeschlossen oder ignoriert werden. Gleichzeitig kann die "
+"Eingrenzung über zwei logische Operatoren ``OR`` and ``AND`` (je nach "
+"Schalterstellung) weiter beeinflusst werden. Zum Verwalten der Teilnehmergruppen "
+"siehe bitte die `properties`."
 
 #: ../../source/pages/elements/mainview.rst:138
-msgid ""
-"With it you can control the next allocation with respect to one (or more)"
-" specific type(s). Thus, after selection, you will see immediately, which"
-" students could be used next for a specific type. For managing types "
-"please see the `properties`."
-msgstr ""
-"Durch eine entsprechende Selektion kann man die nächste Zuteilung in "
-"Bezug zu einem oder mehreren bestimmten Typen steuern. Dies ermöglicht "
-"einem eine Übersicht darüber, ob ein Typ einem Teilnehmer bereits "
-"zugeteilt wurde und welcher Teilnehmer der nächste ist, der diesem "
-"zugeteilt werden sollte. Zum Verwalten der Typen siehe die `properties`."
+msgid "Filter assignment types"
+msgstr "Filtern von Aufgabentypen"
 
-#: ../../source/pages/elements/mainview.rst:144
+#: ../../source/pages/elements/mainview.rst:140
+msgid ""
+"With it you can control the next allocation with respect to one or more specific "
+"assignment types. Thus, after selection, you will see immediately, which "
+"students could be used next for a specific assignment type. For managing "
+"assignment types please see the `properties`."
+msgstr ""
+"Durch eine entsprechende Selektion kann man die nächste Zuteilung in Bezug zu "
+"einem oder mehreren bestimmten Aufgabentypen steuern. Dies ermöglicht einem eine "
+"Übersicht darüber, ob ein Aufgabentyp einem Teilnehmer bereits zugeteilt wurde "
+"und welcher Teilnehmer der nächste ist, der diesem zugeteilt werden sollte. Zum "
+"Verwalten der Aufgabentypen siehe die `properties`."
+
+#: ../../source/pages/elements/mainview.rst:146
+msgid "Filter assistant types"
+msgstr "Filtern von Assistenttypen"
+
+#: ../../source/pages/elements/mainview.rst:148
+msgid "Same as above, but for assistant types."
+msgstr "Wie oben, aber für Assistenttypen."
+
+#: ../../source/pages/elements/mainview.rst:151
 msgid "Selection mode"
 msgstr "Selektionsmodus"
 
-#: ../../source/pages/elements/mainview.rst:149
+#: ../../source/pages/elements/mainview.rst:156
 msgid "|box-include.png|"
 msgstr "|box-include.png|"
 
-#: ../../source/pages/elements/mainview.rst:150
+#: ../../source/pages/elements/mainview.rst:157
 msgid "The group or type is included."
 msgstr "Die Gruppe oder der Typ wird eingeschlossen."
 
-#: ../../source/pages/elements/mainview.rst:151
+#: ../../source/pages/elements/mainview.rst:158
 msgid "|box-exclude.png|"
 msgstr "|box-exclude.png|"
 
-#: ../../source/pages/elements/mainview.rst:152
+#: ../../source/pages/elements/mainview.rst:159
 msgid "The group or type is excluded."
 msgstr "Die Gruppe oder der Typ wird ausgeschlossen."
 
-#: ../../source/pages/elements/mainview.rst:153
+#: ../../source/pages/elements/mainview.rst:160
 msgid "|box-empty.png|"
 msgstr "|box-empty.png|"
 
-#: ../../source/pages/elements/mainview.rst:154
+#: ../../source/pages/elements/mainview.rst:161
 msgid "The group or type is ignored."
 msgstr "Die Gruppe oder der Typ wird ignoriert."
 
-#: ../../source/pages/elements/mainview.rst:156
+#: ../../source/pages/elements/mainview.rst:163
 msgid ""
-"Pressing the ``CTRL`` key simultaneously while selecting one of the check"
-" boxes will clear the mode at once."
+"Pressing the ``CTRL`` key simultaneously while selecting one of the check boxes "
+"will clear the mode at once."
 msgstr ""
-"Drückt man gleichzeitig die Taste ``CTRL`` während man auf eine Box "
-"klickt wird der Modus sofort zurückgesetzt."
+"Drückt man gleichzeitig die Taste ``CTRL`` während man auf eine Box klickt wird "
+"der Modus sofort zurückgesetzt."
 
-#: ../../source/pages/elements/mainview.rst:160
+#: ../../source/pages/elements/mainview.rst:167
 msgid "Logical operators"
 msgstr "Logische Operatoren"
 
-#: ../../source/pages/elements/mainview.rst:165
+#: ../../source/pages/elements/mainview.rst:172
 msgid "|logical-or.png|"
 msgstr "|logical-or.png|"
 
-#: ../../source/pages/elements/mainview.rst:166
+#: ../../source/pages/elements/mainview.rst:173
 msgid "The selected student groups are combined with the logical ``OR``."
 msgstr "Die selektierten Teilnehmergruppen werden mit logischem ``OR`` kombiniert."
 
-#: ../../source/pages/elements/mainview.rst:167
+#: ../../source/pages/elements/mainview.rst:174
 msgid "|logical-and.png|"
 msgstr "|logical-and.png|"
 
-#: ../../source/pages/elements/mainview.rst:168
+#: ../../source/pages/elements/mainview.rst:175
 msgid "The selected student groups are combined with the logical ``AND``."
 msgstr ""
-"Die selektierten Teilnehmergruppen werden mit logischem ``AND`` "
-"kombiniert."
+"Die selektierten Teilnehmergruppen werden mit logischem ``AND`` kombiniert."
 
-#: ../../source/pages/elements/mainview.rst:171
+#: ../../source/pages/elements/mainview.rst:178
 msgid "Additional options"
 msgstr "Weitere Optionen"
 
-#: ../../source/pages/elements/mainview.rst:176
-msgid "|group.png|"
-msgstr "|group.png|"
+#: ../../source/pages/elements/mainview.rst:183
+msgid "|global.png| \\| |intern.png| \\| |extern.png|"
+msgstr "|global.png| \\| |intern.png| \\| |extern.png|"
 
-#: ../../source/pages/elements/mainview.rst:177
+#: ../../source/pages/elements/mainview.rst:184
+msgid "Does filter the student scope (All|Intern|Extern)."
+msgstr "Filtert den Teilnehmerbereich (Alle|Männlich|Weiblich)."
+
+#: ../../source/pages/elements/mainview.rst:185
+msgid "|group.png| \\| |student-male.png| \\| |student-female.png|"
+msgstr "|group.png| \\| |student-male.png| \\| |student-female.png|"
+
+#: ../../source/pages/elements/mainview.rst:186
 msgid "Does filter the student gender (All|Male|Female)."
 msgstr "Filtert das Geschlecht der Teilnehmer (Alle|Männlich|Weiblich)."
 
-#: ../../source/pages/elements/mainview.rst:178
-msgid "|show-hidden.png|"
-msgstr "|show-hidden.png|"
+#: ../../source/pages/elements/mainview.rst:187
+msgid "|show-hidden.png| \\| |hide-hidden.png|"
+msgstr "|show-hidden.png| \\| |hide-hidden.png|"
 
-#: ../../source/pages/elements/mainview.rst:179
+#: ../../source/pages/elements/mainview.rst:188
 msgid "Show or hide passive students."
 msgstr "Ein- oder Ausblenden passiver Teilnehmer."
 
-#: ../../source/pages/elements/mainview.rst:180
+#: ../../source/pages/elements/mainview.rst:189
 msgid "|clear.png|"
 msgstr "|clear.png|"
 
-#: ../../source/pages/elements/mainview.rst:181
+#: ../../source/pages/elements/mainview.rst:190
 msgid "Reset all filters."
 msgstr "Setzt alle gesetzten Filter zurück."
 
-#: ../../source/pages/elements/mainview.rst:184
+#: ../../source/pages/elements/mainview.rst:193
 msgid "Assignment list"
 msgstr "Aufgabenliste"
 
-#: ../../source/pages/elements/mainview.rst:186
+#: ../../source/pages/elements/mainview.rst:195
 msgid ""
-"This list shows all assignments of the currently selected student - "
-"either in the Student list or in the Meeting tree, depending on the "
-"active view. It gives you a quick overview of the last assignments and "
-"help determine the next allocation."
+"This list shows all assignments of the currently selected student - either in "
+"the Student list or in the Meeting tree, depending on the active view. It gives "
+"you a quick overview of the last assignments and help determine the next "
+"allocation."
 msgstr ""
-"Die zugehörige Liste zeigt alle Aufgaben des aktuell markierten Namens in"
-" der Teilnehmerliste oder dem Zusammenkunftsbaum (je nachdem welche "
-"Ansicht gerade aktiv ist). Sie gestattet eine schnelle Übersicht welches "
-"die zuletzt zugeteilten Aufgaben des Teilnehmers waren und ist eine Hilfe"
-" bei der Bestimmung der nächsten Zuteilung."
+"Die zugehörige Liste zeigt alle Aufgaben des aktuell markierten Namens in der "
+"Teilnehmerliste oder dem Zusammenkunftsbaum (je nachdem welche Ansicht gerade "
+"aktiv ist). Sie gestattet eine schnelle Übersicht welches die zuletzt "
+"zugeteilten Aufgaben des Teilnehmers waren und ist eine Hilfe bei der Bestimmung "
+"der nächsten Zuteilung."
 
-#: ../../source/pages/elements/mainview.rst:191
+#: ../../source/pages/elements/mainview.rst:200
 msgid ""
-"Assignments as assistants are labeled with a shortcut symbol on the list "
-"object."
+"Assignments as assistants are labeled with a shortcut symbol on the list object."
 msgstr ""
-"In der Liste werden auch diejenigen Aufgaben angezeigt, in der der "
-"markierte Teilnehmer als Assistent mitgewirkt hat. Solche Aufgaben sind "
-"dann mit einem Link-Symbol im Icon der Liste gekennzeichnet."
+"In der Liste werden auch diejenigen Aufgaben angezeigt, in der der markierte "
+"Teilnehmer als Assistent mitgewirkt hat. Solche Aufgaben sind dann mit einem "
+"Link-Symbol im Icon der Liste gekennzeichnet."
 
-#: ../../source/pages/elements/mainview.rst:196
+#: ../../source/pages/elements/mainview.rst:205
 msgid "See the analogical description `mainview_symbolism` above."
 msgstr "Siehe die entsprechende Beschreibung `mainview_symbolism` weiter oben."
 
-#: ../../source/pages/elements/mainview.rst:199
+#: ../../source/pages/elements/mainview.rst:208
 msgid "Details view"
 msgstr "Detailansicht"
 
-#: ../../source/pages/elements/mainview.rst:201
+#: ../../source/pages/elements/mainview.rst:210
 msgid ""
-"The Details view offers an overview of the currently selected objects in "
-"one of the other views - the Student list, the Assignment list and the "
-"Meeting tree - depending on chosen focus. It shows you more detailed "
-"information about the selected objects and helps you allocate the next "
-"assignment."
+"The Details view offers an overview of the currently selected objects in one of "
+"the other views - the Student list, the Assignment list and the Meeting tree - "
+"depending on chosen focus. It shows you more detailed information about the "
+"selected objects and helps you allocate the next assignment."
 msgstr ""
-"Die Detailansicht bietet eine Übersicht über die aktuell markierten "
-"Objekte in der Teilnehmerliste, der Aufgabenliste oder dem "
-"Zusammenkunftsbaum (je nachdem welche Ansicht gerade aktiv ist). Dadurch "
-"hat man ein detailliere Info zu dem markierten Objekt, welches beim "
-"Zuweisen sehr hilfreich sein kann."
+"Die Detailansicht bietet eine Übersicht über die aktuell markierten Objekte in "
+"der Teilnehmerliste, der Aufgabenliste oder dem Zusammenkunftsbaum (je nachdem "
+"welche Ansicht gerade aktiv ist). Dadurch hat man ein detailliere Info zu dem "
+"markierten Objekt, welches beim Zuweisen sehr hilfreich sein kann."
 
-#: ../../source/pages/elements/mainview.rst:209
+#: ../../source/pages/elements/mainview.rst:218
 msgid "Setting assignments"
 msgstr "Zuweisung der Aufgaben"
 
-#: ../../source/pages/elements/mainview.rst:211
+#: ../../source/pages/elements/mainview.rst:220
 msgid "There are four ways to allocate or swap students."
 msgstr "Es gibt vier Möglichkeiten um Teilnehmer zuzuweisen oder auszutauschen."
 
-#: ../../source/pages/elements/mainview.rst:214
+#: ../../source/pages/elements/mainview.rst:223
 msgid "Ways to allocate"
 msgstr "Möglichkeiten des Zuweisens"
 
-#: ../../source/pages/elements/mainview.rst:217
+#: ../../source/pages/elements/mainview.rst:226
 msgid "1. Allocating per drag-and-drop"
 msgstr "1. Zuweisen per Drag-and-Drop"
 
-#: ../../source/pages/elements/mainview.rst:219
+#: ../../source/pages/elements/mainview.rst:228
 msgid ""
 "Simply drag the Student from the Student list to the Meeting tree. After "
-"dropping the student, a special dialog is opened - the Allocation dialog."
-" There you can define some specific options to the assignment, the "
-"student and the allocation."
+"dropping the student, a special dialog is opened - the Allocation dialog. There "
+"you can define some specific options to the assignment, the student and the "
+"allocation."
 msgstr ""
-"Man kann ganz einfach per Drag-and-Drop die Teilnehmer von der "
-"Teilnehmerliste in den Zusammenkunftsbaum auf die gewünschte Aufgabe "
-"ziehen. Dabei öffnet sich der Zuweisungsdialog, womit sich gewisse "
-"Optionen zu Aufgabe, Teilnehmer und Zuweisung definieren lassen."
+"Man kann ganz einfach per Drag-and-Drop die Teilnehmer von der Teilnehmerliste "
+"in den Zusammenkunftsbaum auf die gewünschte Aufgabe ziehen. Dabei öffnet sich "
+"der Zuweisungsdialog, womit sich gewisse Optionen zu Aufgabe, Teilnehmer und "
+"Zuweisung definieren lassen."
 
-#: ../../source/pages/elements/mainview.rst:224
+#: ../../source/pages/elements/mainview.rst:233
 msgid ""
-"The drag-and-drop functionality also allows a student exchange within the"
-" Meeting tree. Simply drag an assignment to another. In the process you "
-"will have the option what kind of data you want to swap."
+"The drag-and-drop functionality also allows a student exchange within the "
+"Meeting tree. Simply drag an assignment to another. In the process you will have "
+"the option what kind of data you want to swap."
 msgstr ""
-"Die Drag-and-Drop-Funktionalität unterstützt ebenfalls den "
-"Teilnehmertausch. Dabei zieht man eine Aufgabe im Zusammenkunftsbaum "
-"einfach auf eine andere. Diese beiden werden dann gegeneinander "
-"ausgetauscht. Währenddessen lässt sich Auswählen welche Daten getauscht "
-"werden sollen."
+"Die Drag-and-Drop-Funktionalität unterstützt ebenfalls den Teilnehmertausch. "
+"Dabei zieht man eine Aufgabe im Zusammenkunftsbaum einfach auf eine andere. "
+"Diese beiden werden dann gegeneinander ausgetauscht. Währenddessen lässt sich "
+"Auswählen welche Daten getauscht werden sollen."
 
-#: ../../source/pages/elements/mainview.rst:229
+#: ../../source/pages/elements/mainview.rst:238
 msgid "2. Multi-Allocate"
 msgstr "2. Multi-Zuweisen"
 
-#: ../../source/pages/elements/mainview.rst:231
+#: ../../source/pages/elements/mainview.rst:240
 msgid ""
-"This function is available over the context menu of the Student list. "
-"With it you can allocate manually or automatically a selection of "
-"students to a selection of assignments. For that an Allocation dialog "
-"opens - similar to the allocating per drag-and-drop."
+"This function is available over the context menu of the Student list. With it "
+"you can allocate manually or automatically a selection of students to a "
+"selection of assignments. For that an Allocation dialog opens - similar to the "
+"allocating per drag-and-drop."
 msgstr ""
-"Diese Funktion ist über das Kontextmenü der Teilnehmerliste erreichbar. "
-"Damit kann eine Auswahl an Teilnehmern einer Auswahl an Aufgaben manuell "
-"oder vollautomatisch zugewiesen werden. Es öffnet sich ein "
-"Zuweisungsdialog - ähnlich wie beim Zuweisen per Drag-and-Drop."
+"Diese Funktion ist über das Kontextmenü der Teilnehmerliste erreichbar. Damit "
+"kann eine Auswahl an Teilnehmern einer Auswahl an Aufgaben manuell oder "
+"vollautomatisch zugewiesen werden. Es öffnet sich ein Zuweisungsdialog - ähnlich "
+"wie beim Zuweisen per Drag-and-Drop."
 
-#: ../../source/pages/elements/mainview.rst:236
+#: ../../source/pages/elements/mainview.rst:245
 msgid "For starting Multi-Allocate the following steps are required:"
 msgstr "Zum Multi-Zuweisen sind folgende Schritte notwendig:"
 
-#: ../../source/pages/elements/mainview.rst:238
+#: ../../source/pages/elements/mainview.rst:247
 msgid "Mark the desired assignments in the Meeting tree."
 msgstr "Markiere die gewünschten Aufgaben im Zusammenkunftsbaum."
 
-#: ../../source/pages/elements/mainview.rst:239
+#: ../../source/pages/elements/mainview.rst:248
 msgid ""
-"Set a filter and/or a selection in the Student list for the students you "
-"want to allocate."
+"Set a filter and/or a selection in the Student list for the students you want to "
+"allocate."
 msgstr ""
-"Setzte einen Filter und/oder eine Selektion in der Teilnehmerliste, um "
-"die Teilnehmer für die Zuweisung zu definieren."
+"Setzte einen Filter und/oder eine Selektion in der Teilnehmerliste, um die "
+"Teilnehmer für die Zuweisung zu definieren."
 
-#: ../../source/pages/elements/mainview.rst:241
+#: ../../source/pages/elements/mainview.rst:250
 msgid ""
-"Start ``Multi-Allocate``. A dialog is opened. The menu next to the info "
-"button let you control the warning mode."
+"Start ``Multi-Allocate``. A dialog is opened. The menu next to the info button "
+"let you control the warning mode."
 msgstr ""
-"Starte das ``Multi-Zuweisen``. Dazu öffnet sich ein Dialog. Über das Menü"
-" neben dem Info-Button läßt sich der Warnmodus einstellen."
+"Starte das ``Multi-Zuweisen``. Dazu öffnet sich ein Dialog. Über das Menü neben "
+"dem Info-Button läßt sich der Warnmodus einstellen."
 
-#: ../../source/pages/elements/mainview.rst:243
+#: ../../source/pages/elements/mainview.rst:252
 msgid ""
-"Do allocating with the arrow buttons or run the automatic. Student per "
-"student will allocated into the marked assignments. Absent students are "
-"skipped."
+"Do allocating with the arrow buttons or run the automatic. Student per student "
+"will allocated into the marked assignments. Absent students are skipped."
 msgstr ""
-"Führe das Zuweisen mit den Pfeiltasten aus oder starte die Automatik. "
-"Teilnehmer für Teilnehmer wird nun den markierten Aufgaben zugewiesen. "
-"Abwesende Teilnehmer werden übersprungen."
+"Führe das Zuweisen mit den Pfeiltasten aus oder starte die Automatik. Teilnehmer "
+"für Teilnehmer wird nun den markierten Aufgaben zugewiesen. Abwesende Teilnehmer "
+"werden übersprungen."
 
-#: ../../source/pages/elements/mainview.rst:247
+#: ../../source/pages/elements/mainview.rst:256
 msgid ""
-"With the arrow buttons you can navigate through the selection in the "
-"Meeting tree and/or allocate the students sequentially into the selected "
-"assignments. `Student absences </pages/administration/absences>` are "
-"always observed. Warnings will be considered in dependence to the chosen "
-"warning mode (available via the menu next to the info button)."
+"With the arrow buttons you can navigate through the selection in the Meeting "
+"tree and/or allocate the students sequentially into the selected assignments. "
+"`Student absences </pages/administration/absences>` are always observed. "
+"Warnings will be considered in dependence to the chosen warning mode (available "
+"via the menu next to the info button)."
 msgstr ""
 "Über die Pfeiltasten des Dialog kann man durch die Selektion im "
-"Zusammenkunftsbaum navigieren und/oder die Teilnehmer der Reihe nach auf "
-"die ausgewählten Aufgaben übertragen. `Teilnehmerabwesenheiten "
-"</pages/administration/absences>` werden immer beachtet. Warnungen werden"
-" je nach eingestellten Warnmodus berücksichtigt (erreichbar über das Menü"
-" neben dem Info-Button)."
+"Zusammenkunftsbaum navigieren und/oder die Teilnehmer der Reihe nach auf die "
+"ausgewählten Aufgaben übertragen. `Teilnehmerabwesenheiten </pages/"
+"administration/absences>` werden immer beachtet. Warnungen werden je nach "
+"eingestellten Warnmodus berücksichtigt (erreichbar über das Menü neben dem Info-"
+"Button)."
 
-#: ../../source/pages/elements/mainview.rst:253
+#: ../../source/pages/elements/mainview.rst:262
 msgid ""
-"The automatic mode will do exactly the same as when you walk manually "
-"through the objects. It enables the filling of all assignments at once."
+"The automatic mode will do exactly the same as when you walk manually through "
+"the objects. It enables the filling of all assignments at once."
 msgstr ""
-"Der Automatikmodus macht genau dasselbe als würde man manuell durch die "
-"Objekte gehen. Er ermöglicht es alle Aufgaben mit einem Klick zu "
-"befüllen."
+"Der Automatikmodus macht genau dasselbe als würde man manuell durch die Objekte "
+"gehen. Er ermöglicht es alle Aufgaben mit einem Klick zu befüllen."
 
-#: ../../source/pages/elements/mainview.rst:259
+#: ../../source/pages/elements/mainview.rst:268
 msgid "3. Allocating or modifying with the Assignment-Edit-Dialog"
 msgstr "3. Zuweisen oder Ändern mit dem Aufgaben-Edit-Dialog"
 
-#: ../../source/pages/elements/mainview.rst:261
+#: ../../source/pages/elements/mainview.rst:270
 msgid ""
-"With the Assignment-Edit-Dialog you can edit assignments right away. It "
-"opens with a double-mouse-click on the object in the Meeting tree or over"
-" the corresponding context menu operation. It is possible to edit several"
-" assignments at once. Unmatched entries are highlighted by the marker "
-"``...`` and a different background color."
+"With the Assignment-Edit-Dialog you can edit assignments right away. It opens "
+"with a double-mouse-click on the object in the Meeting tree or over the "
+"corresponding context menu operation. It is possible to edit several assignments "
+"at once. Unmatched entries are highlighted by the marker ``...`` and a different "
+"background color."
 msgstr ""
-"Im Aufgaben-Edit-Dialog können Aufgaben direkt bearbeitet werden. Er "
-"lässt sich mit Doppelklick auf das Objekt oder über das Kontextmenü "
-"öffnen. Dabei ist es möglich mehrere Aufgaben gleichzeitig zu editieren. "
-"Ungleiche Einträge werden durch ``...`` und eine unterschiedliche "
-"Hintergrundfarbe ersichtlich."
-
-#: ../../source/pages/elements/mainview.rst:267
-msgid ""
-"In the dialog you will find the fields ``Length`` and ``Extra``. Together"
-" they yield the total length of the assignment. It will be used for the "
-"calculation of the exact assignment time. Inside the field ``Length`` it "
-"is possible to embrace the length specification (in minutes) with "
-"additional text. If there is no assignment length specification set, it "
-"will be shown as ``0``."
-msgstr ""
-"Aus den Felder ``Länge`` und ``Extra`` ergibt sich die Gesamtlänge der "
-"Aufgabe. Sie wird zur Berechnung des exakten Aufgabenzeitpunkts "
-"verwendet. Im Feld ``Länge`` kann man die Längenangabe (in Minuten) auch "
-"innerhalb zusätzlichen Text einschließen. Enthält der Text keine "
-"Längenangabe wird mit Länge ``0`` gerechnet."
-
-#: ../../source/pages/elements/mainview.rst:274
-msgid "4. Swap students in assignments"
-msgstr "4. Teilnehmer in Aufgaben tauschen"
+"Im Aufgaben-Edit-Dialog können Aufgaben direkt bearbeitet werden. Er lässt sich "
+"mit Doppelklick auf das Objekt oder über das Kontextmenü öffnen. Dabei ist es "
+"möglich mehrere Aufgaben gleichzeitig zu editieren. Ungleiche Einträge werden "
+"durch ``...`` und eine unterschiedliche Hintergrundfarbe ersichtlich."
 
 #: ../../source/pages/elements/mainview.rst:276
 msgid ""
-"Firstly select (with pressed ``CTRL`` key) the two assignments, whose "
-"students should be swapped against each other. Afterwards start the "
-"operation ``Swap`` within the context menu of the Meeting tree (right-"
-"mouse-click on one of the selected nodes)."
+"In the dialog you will find the fields ``Length`` and ``Extra``. Together they "
+"yield the total length of the assignment. It will be used for the calculation of "
+"the exact assignment time. Inside the field ``Length`` it is possible to embrace "
+"the length specification (in minutes) with additional text. If there is no "
+"assignment length specification set, it will be shown as ``0``."
 msgstr ""
-"Selektiere (mit gedrückter Taste ``CTRL``) zuerst die zwei Aufgaben, bei "
-"denen die Teilnehmer gegeneinander ausgetauscht werden sollen. Führe dann"
-" die Operation ``Tauschen`` im Kontextmenü des Zusammenkunftsbaums aus "
-"(klicke mit rechter Maustaste auf einen der selektierten Knoten)."
+"Aus den Felder ``Länge`` und ``Extra`` ergibt sich die Gesamtlänge der Aufgabe. "
+"Sie wird zur Berechnung des exakten Aufgabenzeitpunkts verwendet. Im Feld "
+"``Länge`` kann man die Längenangabe (in Minuten) auch innerhalb zusätzlichen "
+"Text einschließen. Enthält der Text keine Längenangabe wird mit Länge ``0`` "
+"gerechnet."
 
-#: ../../source/pages/elements/mainview.rst:281
+#: ../../source/pages/elements/mainview.rst:282
+msgid ""
+"To choose a default topic as assignment title, just click on the button next to "
+"the title field and open the Topic-Choice-Dialog. It shows a list of all topics "
+"by category and indicates for each topic the number and the dates of all "
+"previous allocations (restricted to the implicit meeting type). Pressing ``Ok`` "
+"will apply the selected topic into the assignment. For managing the default "
+"topics please see the `properties`."
+msgstr ""
+"Um ein Standardthema als Aufgabentitel einzufügen, klicke einfach auf den Button "
+"neben dem Titelfeld und öffne den Themen-Auswahl-Dialog. Es zeigt eine Liste "
+"aller Themen nach Kategorie und indiziert für jedes Thema die Anzahl und die "
+"Daten aller vorherigen Zuteilungen (beschränkt auf den implizierten "
+"Zusammenkunftstyp). Durch Drücken von ``Ok`` wird das ausgewählte Thema in die "
+"Aufgabe übernommen. Zum Verwalten der Standardthemen siehe bitte die "
+"`properties`."
+
+#: ../../source/pages/elements/mainview.rst:290
+msgid "4. Swap students in assignments"
+msgstr "4. Teilnehmer in Aufgaben tauschen"
+
+#: ../../source/pages/elements/mainview.rst:292
+msgid ""
+"Firstly select (with pressed ``CTRL`` key) the two assignments, whose students "
+"should be swapped against each other. Afterwards start the operation ``Swap`` "
+"within the context menu of the Meeting tree (right-mouse-click on one of the "
+"selected nodes)."
+msgstr ""
+"Selektiere (mit gedrückter Taste ``CTRL``) zuerst die zwei Aufgaben, bei denen "
+"die Teilnehmer gegeneinander ausgetauscht werden sollen. Führe dann die "
+"Operation ``Tauschen`` im Kontextmenü des Zusammenkunftsbaums aus (klicke mit "
+"rechter Maustaste auf einen der selektierten Knoten)."
+
+#: ../../source/pages/elements/mainview.rst:297
 msgid ""
 "You can also swap students via drag-and-drop. Please see to `point 1 "
 "<do_allocate>` for more info."
 msgstr ""
-"Teilnehmer können aber auch per Drag-and-Drop getauscht werden. Siehe "
-"bitte unter `Punkt 1 <do_allocate>`."
+"Teilnehmer können aber auch per Drag-and-Drop getauscht werden. Siehe bitte "
+"unter `Punkt 1 <do_allocate>`."
 
-#: ../../source/pages/elements/mainview.rst:287
+#: ../../source/pages/elements/mainview.rst:303
 msgid "How works the allocation process?"
 msgstr "Wie funktioniert der Zuweisungsprozess?"
 
-#: ../../source/pages/elements/mainview.rst:289
+#: ../../source/pages/elements/mainview.rst:305
 msgid ""
-"Additional information on the happenings while allocating and modifying "
-"and what can be configured."
+"Additional information on the happenings while allocating and modifying and what "
+"can be configured."
 msgstr ""
 "Anbei noch einige Erklärungen was während des Zuweisens und Bearbeitens "
 "eingestellt werden kann und wie der Vorgang abläuft."
 
-#: ../../source/pages/elements/mainview.rst:293
+#: ../../source/pages/elements/mainview.rst:309
 msgid "Type"
 msgstr "Typ"
 
-#: ../../source/pages/elements/mainview.rst:295
+#: ../../source/pages/elements/mainview.rst:311
 msgid ""
-"It is highly recommended to allocate the correct type for each "
-"assignment. The type can be needful in the search engine, the Student "
-"list and at printing, e.g. for filter assignments."
+"It is highly recommended to allocate the correct type for each assignment. The "
+"type can be needful in the search engine, the Student list and at printing, e.g. "
+"for filter assignments."
 msgstr ""
-"Es ist sehr empfehlenswert jeder Aufgabe den korrekten Typ zuzuweisen. "
-"Der Typ kann in der Suche, der Teilnehmerliste und beim Drucken nützlich "
-"sein, z.B. zum Filtern von Aufgaben."
+"Es ist sehr empfehlenswert jeder Aufgabe den korrekten Typ zuzuweisen. Der Typ "
+"kann in der Suche, der Teilnehmerliste und beim Drucken nützlich sein, z.B. zum "
+"Filtern von Aufgaben."
 
-#: ../../source/pages/elements/mainview.rst:300
+#: ../../source/pages/elements/mainview.rst:316
 msgid "Mode"
 msgstr "Modus"
 
-#: ../../source/pages/elements/mainview.rst:302
+#: ../../source/pages/elements/mainview.rst:318
 msgid ""
-"Enables the allocation as student, as assistant or as additional "
-"assistant. Only available in the Allocation dialog."
+"Enables the allocation as student, as assistant or as additional assistant. Only "
+"available in the Allocation dialog."
 msgstr ""
-"Erlaubt die Zuweisung als Teilnehmer, Assistent oder weiterer Assistent. "
-"Nur im Zuweisungsdialog verfügbar."
+"Erlaubt die Zuweisung als Teilnehmer, Assistent oder weiterer Assistent. Nur im "
+"Zuweisungsdialog verfügbar."
 
-#: ../../source/pages/elements/mainview.rst:306
+#: ../../source/pages/elements/mainview.rst:322
 msgid "Counter"
 msgstr "Zähler"
 
-#: ../../source/pages/elements/mainview.rst:308
+#: ../../source/pages/elements/mainview.rst:324
 msgid ""
-"A counter right to the mode selection shows how often the current student"
-" and the assistants already had a common allocation. Only available in "
-"the Allocation dialog."
+"A counter right to the mode selection shows how often the current student and "
+"the assistants already had a common allocation. Only available in the Allocation "
+"dialog."
 msgstr ""
 "Ein Zähler rechts neben der Modusauswahl zeigt an, wie oft der aktuelle "
-"Teilnehmer und die Assistenten schon eine gemeinsame Zuweisung hatten. "
-"Nur im Zuweisungsdialog verfügbar."
+"Teilnehmer und die Assistenten schon eine gemeinsame Zuweisung hatten. Nur im "
+"Zuweisungsdialog verfügbar."
 
-#: ../../source/pages/elements/mainview.rst:313
+#: ../../source/pages/elements/mainview.rst:329
 msgid "Student and assistants"
 msgstr "Teilnehmer und Assistenten"
 
-#: ../../source/pages/elements/mainview.rst:315
+#: ../../source/pages/elements/mainview.rst:331
 msgid ""
-"You can rework the student and assistants in the subordinated Edit-"
-"Dialog. This dialog offers additional information to the allocation of "
-"student and assistants."
+"You can rework the student and assistants in the subordinated Edit-Dialog. This "
+"dialog offers additional information to the allocation of student and assistants."
 msgstr ""
-"Teilnehmer und Assistenten lassen sich über den untergeordneten Edit-"
-"Dialog nochmal spezifisch ändern. Dieser Dialog bietet zusätzliche "
-"Informationen zur Zuweisung des Teilnehmers und der Assistenten."
+"Teilnehmer und Assistenten lassen sich über den untergeordneten Edit-Dialog "
+"nochmal spezifisch ändern. Dieser Dialog bietet zusätzliche Informationen zur "
+"Zuweisung des Teilnehmers und der Assistenten."
 
-#: ../../source/pages/elements/mainview.rst:320
+#: ../../source/pages/elements/mainview.rst:336
 msgid "Study"
 msgstr "Lerneinheit"
 
-#: ../../source/pages/elements/mainview.rst:322
+#: ../../source/pages/elements/mainview.rst:338
 msgid "The study can be changed in the subordinated Edit-Dialog if required."
 msgstr ""
-"Über den untergeordneten Edit-Dialog kann bei Bedarf die Lerneinheit "
-"getauscht werden."
+"Über den untergeordneten Edit-Dialog kann bei Bedarf die Lerneinheit getauscht "
+"werden."
 
-#: ../../source/pages/elements/mainview.rst:325
+#: ../../source/pages/elements/mainview.rst:341
 msgid "Allocation note"
 msgstr "Zuweisungshinweis"
 
-#: ../../source/pages/elements/mainview.rst:327
+#: ../../source/pages/elements/mainview.rst:343
 msgid ""
-"This field shows the allocation note for the student. You can even remove"
-" or modify it here, e.g. if the note is already obsolete or no longer "
-"applicable. Only available in the Allocation dialog."
+"This field shows the allocation note for the student. You can even remove or "
+"modify it here, e.g. if the note is already obsolete or no longer applicable. "
+"Only available in the Allocation dialog."
 msgstr ""
-"Dieses Feld zeigt den Zuweisungshinweis des Teilnehmers. Er kann hier "
-"auch für die nächste Zuweisung verändert oder entfernt werden. Nur im "
-"Zuweisungsdialog verfügbar."
+"Dieses Feld zeigt den Zuweisungshinweis des Teilnehmers. Er kann hier auch für "
+"die nächste Zuweisung verändert oder entfernt werden. Nur im Zuweisungsdialog "
+"verfügbar."
 
-#: ../../source/pages/elements/mainview.rst:332
+#: ../../source/pages/elements/mainview.rst:348
 msgid "Warnings"
 msgstr "Warnungen"
 
-#: ../../source/pages/elements/mainview.rst:334
+#: ../../source/pages/elements/mainview.rst:350
 msgid "Warnings while allocating are shown in the `warn_list` (see below)."
 msgstr ""
-"Warnungen während des Zuweisens werden in der `warn_list` angezeigt "
-"(siehe unten)."
+"Warnungen während des Zuweisens werden in der `warn_list` angezeigt (siehe "
+"unten)."
 
-#: ../../source/pages/elements/mainview.rst:339
+#: ../../source/pages/elements/mainview.rst:355
 msgid "Warning list"
 msgstr "Warnliste"
 
-#: ../../source/pages/elements/mainview.rst:341
+#: ../../source/pages/elements/mainview.rst:357
 msgid ""
-"The Warning list shows warnings while allocating. That offers a certain "
-"control over potential conflicts at allocating students. In the `Settings"
-" <warnings>` you can determine which kinds of warnings you need to "
-"consider."
+"The Warning list shows warnings while allocating. That offers a certain control "
+"over potential conflicts at allocating students. In the `Settings <warnings>` "
+"you can determine which kinds of warnings you need to consider."
 msgstr ""
-"Die Warnliste zeigt Warnungen während des Zuweisens. Dies bietet eine "
-"gewisse Kontrolle über potentielle Konflikte beim Zuteilen der "
-"Teilnehmer. In den `Einstellungen <warnings>` lässt sich festlegen welche"
-" Art von Warnungen zu berücksichtigen sind."
+"Die Warnliste zeigt Warnungen während des Zuweisens. Dies bietet eine gewisse "
+"Kontrolle über potentielle Konflikte beim Zuteilen der Teilnehmer. In den "
+"`Einstellungen <warnings>` lässt sich festlegen welche Art von Warnungen zu "
+"berücksichtigen sind."
 
-#: ../../source/pages/elements/mainview.rst:346
+#: ../../source/pages/elements/mainview.rst:362
 msgid "The Warning list have a specific differentiation. Here is the symbolism:"
 msgstr ""
-"Die Warnliste verfügt über eine gewisse Differenzierung der Warnungen. "
-"Hier die Symbolik:"
+"Die Warnliste verfügt über eine gewisse Differenzierung der Warnungen. Hier die "
+"Symbolik:"
 
-#: ../../source/pages/elements/mainview.rst:351
+#: ../../source/pages/elements/mainview.rst:367
 msgid "|warn-period.png|"
 msgstr "|warn-period.png|"
 
-#: ../../source/pages/elements/mainview.rst:352
+#: ../../source/pages/elements/mainview.rst:368
 msgid "Name is within the warning period."
 msgstr "Name existiert innerhalb des Warnzeitraums."
 
-#: ../../source/pages/elements/mainview.rst:353
+#: ../../source/pages/elements/mainview.rst:369
 msgid "|warn-family.png|"
 msgstr "|warn-family.png|"
 
-#: ../../source/pages/elements/mainview.rst:354
+#: ../../source/pages/elements/mainview.rst:370
 msgid "Family name is already allocated at the same day."
 msgstr "Familienname existiert bereits am selben Tag."
 
-#: ../../source/pages/elements/mainview.rst:355
+#: ../../source/pages/elements/mainview.rst:371
 msgid "|warn-absence.png|"
 msgstr "|warn-absence.png|"
 
-#: ../../source/pages/elements/mainview.rst:356
+#: ../../source/pages/elements/mainview.rst:372
 msgid "Student is absent."
 msgstr "Teilnehmer ist abwesend."
 
-#: ../../source/pages/elements/mainview.rst:357
+#: ../../source/pages/elements/mainview.rst:373
 msgid "|alloc-hint.png|"
 msgstr "|alloc-hint.png|"
 
-#: ../../source/pages/elements/mainview.rst:358
+#: ../../source/pages/elements/mainview.rst:374
 msgid "Allocation note for the student."
 msgstr "Zuweisungshinweis des Teilnehmers."
 
-#: ../../source/pages/elements/mainview.rst:360
+#: ../../source/pages/elements/mainview.rst:376
 msgid ""
-"Link; combined with one of the symbols above, for identifying an "
-"allocation as assistant."
+"Link; combined with one of the symbols above, for identifying an allocation as "
+"assistant."
 msgstr ""
-"Verlinkung; kombiniert mit einem der oberen Symbole, um eine Zuweisung "
-"als Assistent zu kennzeichnen."
-
-#~ msgid "assistant.png"
-#~ msgstr ""
+"Verlinkung; kombiniert mit einem der oberen Symbole, um eine Zuweisung als "
+"Assistent zu kennzeichnen."
 
 #~ msgid "mnode-block.png"
 #~ msgstr "|mnode.png|"
 
-#~ msgid "smiley.png"
-#~ msgstr ""
-
-#~ msgid "student-archived.png"
-#~ msgstr ""
-
-#~ msgid "student-female.png"
-#~ msgstr ""
-
-#~ msgid "student-male.png"
-#~ msgstr ""
-
-#~ msgid "student-passive.png"
-#~ msgstr ""
-
 #~ msgid "student.png"
 #~ msgstr "Teilnehmerliste"
-
-#~ msgid "write-off.png"
-#~ msgstr ""
-
-#~ msgid "write-on.png"
-#~ msgstr ""
-
-#~ msgid "write-refresh.png"
-#~ msgstr ""
 
 #~ msgid "mnode.png"
 #~ msgstr "|mnode.png|"
@@ -910,6 +901,5 @@ msgstr ""
 #~ msgid "alloc-hint.png"
 #~ msgstr "|alloc-hint.png|"
 
-#~ msgid "IE=edge"
-#~ msgstr ""
-
+#~ msgid "|group.png|"
+#~ msgstr "|group.png|"

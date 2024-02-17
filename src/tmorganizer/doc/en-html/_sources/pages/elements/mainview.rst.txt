@@ -118,10 +118,12 @@ also set a student as active or passive.
 Advanced filter
 ---------------
 
-Advanced filter enables a very specific selection in relation to groups, gender,
-... You can furthermore control which assignment and assistant types should be
-used for calculating the next allocation. Both leads to more transparency and
-makes allocating easier.
+Advanced filter enables a very specific selection in relation to groups, gender
+and scope.
+
+You can furthermore control which assignment and assistant types should be used
+for calculating the next allocation. Both leads to more transparency and makes
+allocating easier.
 
 Filter student groups
 ^^^^^^^^^^^^^^^^^^^^^
@@ -132,13 +134,18 @@ listed groups. Additionally there are two logical operators ``or`` and ``and``.
 These influence the kind of combination of the selected groups. For managing
 student groups please see the `properties`.
 
-Filter assignment and assistant types
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Filter assignment types
+^^^^^^^^^^^^^^^^^^^^^^^
 
-With it you can control the next allocation with respect to one (or more)
-specific type(s). Thus, after selection, you will see immediately, which
-students could be used next for a specific type. For managing types please see
-the `properties`.
+With it you can control the next allocation with respect to one or more specific
+assignment types. Thus, after selection, you will see immediately, which
+students could be used next for a specific assignment type. For managing
+assignment types please see the `properties`.
+
+Filter assistant types
+^^^^^^^^^^^^^^^^^^^^^^
+
+Same as above, but for assistant types.
 
 Selection mode
 ^^^^^^^^^^^^^^
@@ -173,9 +180,11 @@ Additional options
 .. list-table::
    :widths: auto
 
-   * - |group.png|
+   * - |global.png| \| |intern.png| \| |extern.png|
+     - Does filter the student scope (All|Intern|Extern).
+   * - |group.png| \| |student-male.png| \| |student-female.png|
      - Does filter the student gender (All|Male|Female).
-   * - |show-hidden.png|
+   * - |show-hidden.png| \| |hide-hidden.png|
      - Show or hide passive students.
    * - |clear.png|
      - Reset all filters.
@@ -269,6 +278,13 @@ yield the total length of the assignment. It will be used for the calculation of
 the exact assignment time. Inside the field ``Length`` it is possible to embrace
 the length specification (in minutes) with additional text. If there is no
 assignment length specification set, it will be shown as ``0``.
+
+To choose a default topic as assignment title, just click on the button next to
+the title field and open the Topic-Choice-Dialog. It shows a list of all topics
+by category and indicates for each topic the number and the dates of all
+previous allocations (restricted to the implicit meeting type). Pressing ``Ok``
+will apply the selected topic into the assignment. For managing the default
+topics please see the `properties`.
 
 4. Swap students in assignments
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

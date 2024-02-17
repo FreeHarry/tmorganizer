@@ -295,11 +295,11 @@ class AbsenceManager(wx.Dialog):
                 continue
 
             # Change existing absence
-            if data.start != start != None and data.end != end != None:
+            if data.start != start is not None and data.end != end is not None:
                 dt_range = (start, end)
-            elif data.start != start != None:
+            elif data.start != start is not None:
                 dt_range = (start, max(data.end, start))  # avoid end < start
-            elif data.end != end != None:
+            elif data.end != end is not None:
                 # avoid end < start
                 dt_range = (data.start, max(end, data.start))
             else:

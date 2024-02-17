@@ -134,6 +134,20 @@ Mark all lines which including studies and copy them. Back in the TMOrganizer,
 paste all. Afterwards click on the button ``Tidy up and trim pasted studies``
 and everything unnecessary is eliminated.
 
+Topics
+^^^^^^
+
+This allows you to build a topic catalog. You can define default topics by
+categories, which will be available later on when you create or edit
+assignments.
+
+Topic categories can be added, renamed or deleted - just as you need them. After
+adding a category, define one topic per line in the text field below.
+
+The button ``Tidy up and trim pasted topics`` can be used to eliminated bad
+formatting after pasting something from the clipboard. It will remove empty
+lines, leading numbers and blanks before and after a topic.
+
 Notes
 ^^^^^
 

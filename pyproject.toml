@@ -42,7 +42,10 @@ version = {attr = "tmorganizer.VERSION"}
 where = ["src"]
 
 [tool.ruff]
+builtins = ["_", "ngettext", "pgettext"]
 line-length = 80
+show-fixes = true
 
 [tool.ruff.lint]
-select = ["I"]
+fixable = ["I"]
+select = ["I", "E4", "E7", "E9", "F"]

@@ -201,7 +201,6 @@ class MailDialog(wx.Dialog):
             self.tc1.SetFocus()
         self.Layout()
         self.Refresh()
-        evt and evt.Skip()
 
     def get_password(self):
         return self.pwd_field.get_password()

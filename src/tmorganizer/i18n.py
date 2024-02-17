@@ -11,7 +11,7 @@ import os
 import xml.etree.ElementTree
 
 # We also import ``Translation`` for implicit use.
-from ablib.g11n import Translation, get_wx_language_info
+from ablib.g11n import Translation, get_wx_language_info  # noqa: F401
 
 from tmorganizer import conf
 

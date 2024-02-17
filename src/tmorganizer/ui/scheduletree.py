@@ -229,9 +229,7 @@ class ScheduleTree(basetree.BaseTree):
         # Show is done automatical within DragImage. Move, because of a bug,
         # that flicker the window at top-left screen corner when start dragging
         # self.dragimage.Show()
-
-        result = dragsrc.DoDragDrop(flags=wx.Drag_AllowMove)
-
+        dragsrc.DoDragDrop(flags=wx.Drag_AllowMove)
         self.dragimage.Hide()
         try:
             self.dragimage.EndDrag()
@@ -440,8 +438,6 @@ class ScheduleTree(basetree.BaseTree):
     def is_valid_drop_data(self, dropdata):
         dragdata = self.dragimage.data
         dragstudent = dragdata.s
-        dropstudent = dropdata.s
-
         if not self.dragimage.from_outside and dragdata.n == dropdata.n:
             return False
         elif self.dragimage.from_outside and dragstudent.get_absence(

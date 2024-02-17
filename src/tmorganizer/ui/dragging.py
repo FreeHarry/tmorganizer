@@ -271,9 +271,6 @@ class DragImage(wx.DragImage):
             img.InitAlpha()
         for y in range(img.GetHeight()):
             for x in range(img.GetWidth()):
-                pix = wx.Colour(
-                    img.GetRed(x, y), img.GetGreen(x, y), img.GetBlue(x, y)
-                )
                 img.SetAlpha(x, y, self.alpha)
 
         return img.ConvertToBitmap()
@@ -284,7 +281,7 @@ class DragImage(wx.DragImage):
         th, descent = memdc.GetFullTextExtent("W")[1:3]  # font height
         y = -(descent // 2)  # text start drawing pos
         height = th * (maxlines or 1)  # maximal string height (-1 means all)
-        curline = p = wp = 0  # current line number; current point; wrap point
+        p = wp = 0  # current point; wrap point
         word_seps = tuple(word_seps)  # reform words seps to tuple
 
         # Build the lines and calculate the text heigth

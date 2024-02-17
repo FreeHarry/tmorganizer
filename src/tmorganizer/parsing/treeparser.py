@@ -540,7 +540,7 @@ class TreeParser:
         node = self.__tree.nextnode()
         while node:
             index = node.get_index()
-            print(node.get_index(), node.typ, node.optional, node.greedy)
+            print(index, node.typ, node.optional, node.greedy)
             node = node.nextnode()
             c += 1
         print("Finish {} objects!".format(c))

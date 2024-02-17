@@ -14,7 +14,12 @@ from wx.adv import BitmapComboBox, DatePickerCtrl, TimePickerCtrl
 
 from tmorganizer import conf, imglib
 from tmorganizer.core import units
-from tmorganizer.ui.dialogs import conflictdlg, nameeditdlg, studyeditdlg
+from tmorganizer.ui.dialogs import (
+    conflictdlg,
+    nameeditdlg,
+    studyeditdlg,
+    topicdlg,
+)
 from tmorganizer.utils import ubase
 
 # Button return values
@@ -418,6 +423,12 @@ class Description(wx.Panel):
         if length == conf.JOKER:
             self.tc3.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
 
+        bmp = imglib.bmp(r"topic-catalog")
+        self.btn_title = wx.Button(self, -1, style=wx.BU_EXACTFIT)
+        self.btn_title.SetToolTip(_("Choose title from topic library"))
+        self.btn_title.SetBitmap(bmp)
+        self.Bind(wx.EVT_BUTTON, self.choose_title, self.btn_title)
+
         self.st_gap = wx.StaticText(self, -1, _("Extra:"))
         self.sc1 = wx.SpinCtrl(self, -1, str(self.node.gap))
         self.sc1.SetToolTip(
@@ -476,20 +487,22 @@ class Description(wx.Panel):
                 win.Enable(False)
 
         sizer2 = wx.BoxSizer(wx.HORIZONTAL)
-        sizer2.Add(self.sb1, 0, wx.EXPAND | wx.ALL, 0)
+        sizer2.Add(self.sb1, 0, wx.EXPAND | wx.LEFT | wx.RIGHT, 2)
         sizer2.Add(self.tc3, 0, wx.EXPAND | wx.LEFT, 2)
         sizer2.Add(self.spinb2, 0, wx.EXPAND | wx.LEFT, 1)
 
         sizer3 = wx.BoxSizer(wx.HORIZONTAL)
-        sizer3.Add(self.st_gap, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 5)
+        sizer3.Add(self.btn_title, 0, wx.EXPAND | wx.RIGHT, 2)
+        sizer3.Add(wx.Size(), 1, wx.EXPAND | wx.ALL, 0)
+        sizer3.Add(self.st_gap, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 2)
         sizer3.Add(self.sc1, 0, wx.EXPAND | wx.ALL, 0)
 
         sizer4 = wx.BoxSizer(wx.VERTICAL)
         sizer4.Add(sizer2, 0, wx.EXPAND | wx.BOTTOM, 2)
-        sizer4.Add(sizer3, 0, wx.ALIGN_RIGHT | wx.ALL, 0)
+        sizer4.Add(sizer3, 0, wx.EXPAND | wx.ALL, 0)
 
         sizer5 = wx.BoxSizer(wx.HORIZONTAL)
-        sizer5.Add(self.tc2, 1, wx.EXPAND | wx.RIGHT, 5)
+        sizer5.Add(self.tc2, 1, wx.EXPAND | wx.RIGHT, 2)
         sizer5.Add(sizer4, 0, wx.EXPAND | wx.RIGHT, 0)
 
         sizer6 = wx.StaticBoxSizer(stbox2, wx.VERTICAL)
@@ -558,6 +571,14 @@ class Description(wx.Panel):
                     ins_point = self.tc3.GetInsertionPoint()
                     self.tc3.SetValue(newlstring)
                     self.tc3.SetInsertionPoint(ins_point)
+
+    def choose_title(self, evt):
+        # Show topic choice dialog
+        dlg = topicdlg.TopicChoiceDialog(self, self.node)
+        if dlg.ShowModal() == wx.ID_OK:
+            self.node.title = dlg.get_selected_topic()
+            self.tc2.SetValue(self.node.title)
+        dlg.Destroy()
 
     def edit_study(self, evt):
         # Update the node.typ from temporary working node

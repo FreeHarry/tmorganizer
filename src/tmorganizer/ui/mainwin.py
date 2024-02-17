@@ -70,7 +70,7 @@ class BaseFrame(wx.Frame):
         self.globsel = {}  # buffer for current selections
         self.threads = []  # buffer for active threads
         self.permissions = admin.Permissions()  # current permissions
-        self.search_cols = []  # buffer for choosen filter columns in searchbar
+        self.search_cols = []  # buffer for chosen filter columns in searchbar
         self.mtypes = []  # Contains current available meetings in opened project.
 
         # Menu and toolbar item buffers; offers separated access to specific
@@ -594,7 +594,7 @@ class BaseFrame(wx.Frame):
 
         # Meeting selection
         self.cmb1 = wx.ComboBox(self.tb1, -1, "", style=wx.CB_READONLY)
-        self.cmb1.SetToolTip(_("Meeting filter"))
+        self.cmb1.SetToolTip(_("Meeting selector"))
         self.cmb1.SetValue("")
         self.cmb1.Bind(wx.EVT_COMBOBOX, self.meeting_sel_changed)
         self.cmb1.SetMinSize((self.cmb1.GetTextExtent("0" * 40).x, -1))
@@ -603,17 +603,6 @@ class BaseFrame(wx.Frame):
         self.tb1.AddSeparator()
 
         # Search field and controls
-        self.searchc1 = searchctrl.SearchCtrl(self.tb1)
-        self.searchc1.SetToolTip(_("Apply with ENTER for searching"))
-        self.searchc1.SetDescriptiveText(
-            conf.MW_SEARCH_MODES[conf.opt["tree/searchOpt"]["mode"]]
-        )
-        self.searchc1.init_search_menu(self.update_search_menu)
-        self.searchc1.Bind(wx.EVT_SEARCH, self.mark_all_matches)
-        self.searchc1.Bind(wx.EVT_SEARCHCTRL_CANCEL_BTN, self.clear_all_matches)
-        item = self.tb1.AddControl(self.searchc1, _("Search:"))
-        item.SetProportion(1)
-
         idn = wx.NewIdRef()
         bmp = imglib.bmp(r"sel-columns")
         self.tb1.AddTool(
@@ -627,7 +616,21 @@ class BaseFrame(wx.Frame):
         self.set_filter_columns(None, init_id=idn)  # initialize state
         self.tbar_items["project"].append(idn)
 
-        self.tb1.AddSeparator()
+        self.searchc1 = searchctrl.SearchCtrl(self.tb1)
+        self.searchc1.SetToolTip(
+            _("Meeting filter (apply with ENTER for searching)")
+        )
+        self.searchc1.SetDescriptiveText(
+            conf.MW_SEARCH_MODES[conf.opt["tree/searchOpt"]["mode"]]
+        )
+        self.searchc1.init_search_menu(self.update_search_menu)
+        self.searchc1.Bind(wx.EVT_KEY_UP, self.search)
+        self.searchc1.Bind(wx.EVT_SEARCHCTRL_CANCEL_BTN, self.clear_all_matches)
+        item = self.tb1.AddControl(self.searchc1, _("Search:"))
+        item.SetProportion(1)
+
+        idn = wx.NewIdRef()
+        self.match_num_label = self.tb1.AddLabel(idn, "")
 
         idn = wx.NewIdRef()
         bmp = imglib.bmp(r"mark-all")
@@ -664,10 +667,6 @@ class BaseFrame(wx.Frame):
         )
         self.Bind(wx.EVT_TOOL, self.goto_next_match, id=idn)
         self.tbar_items["project"].append(idn)
-
-        idn = wx.NewIdRef()
-        label = ""
-        self.match_num_label = self.tb1.AddLabel(idn, label)
 
         self.tb1.AddSeparator()
 
@@ -943,6 +942,15 @@ class BaseFrame(wx.Frame):
                 self.update_main_view(tree=False, alist=False, nlist=False)
 
         wx.CallAfter(_reset)
+
+    def search(self, evt):
+        key = evt.GetKeyCode()
+        is_enter = key in (wx.WXK_RETURN, wx.WXK_NUMPAD_ENTER)
+        if is_enter or not self.searchc1.GetValue():
+            # We trigger a search only if we got a return or enter key, or if
+            # the search control is empty.
+            self.search_in_schedule()
+        evt.Skip()
 
     # ========== #
 
@@ -1240,6 +1248,7 @@ class BaseFrame(wx.Frame):
             "atypes": str(len(categories.atypes)),
             "asstypes": str(len(categories.asstypes)),
             "study_tables": str(len(conf.p.properties["studies"])),
+            "topic_categories": str(len(conf.p.properties["topics"])),
             "models": str(len(conf.p.mmodels.models)),
             "blocker": str(len(conf.p.mblocker.blockers)),
             #
@@ -1598,12 +1607,12 @@ class BaseFrame(wx.Frame):
         self.mtypes.extend(sorted(conf.p.mmodels.models))
 
         # Build item list
-        items = [defaults.get(t, t) or "" for t in self.mtypes]
+        items = [defaults.get(t, t) or _("All") for t in self.mtypes]
 
         # Ensure correct selection
         sel = conf.opt["lastMeetingSel"] if sel is None else sel
         if sel not in items:
-            sel = ""
+            sel = _("All")
         conf.opt["lastMeetingSel"] = sel
 
         # Set combobox items
@@ -1635,7 +1644,12 @@ class BaseFrame(wx.Frame):
         sel_sgroups = conf.opt["alist/sgroupsSel"]
         std_sgroups = conf.STUDENT_GROUPS
         sgroups = set(g for g, v in sel_sgroups.items() if v)
-        scope_str = _("extern") if scope == 1 else _("intern")
+        if scope == 1:
+            scope_str = ", {}".format(_("intern"))
+        elif scope == 2:
+            scope_str = ", {}".format(_("extern"))
+        else:
+            scope_str = ""
 
         if conf.p:
             # Remove potential obsolete sgroups; clear up
@@ -1658,7 +1672,7 @@ class BaseFrame(wx.Frame):
             caption = _("Male students")
         elif gender == 2:
             caption = _("Female students")
-        caption += ", {} [{}, {}]".format(scope_str, num, sgroupstr)
+        caption += "{} [{}, {}]".format(scope_str, num, sgroupstr)
 
         self.mgr.GetPane(self.allocationpanel).Caption(caption)
 
@@ -1788,7 +1802,7 @@ class BaseFrame(wx.Frame):
                 else:
                     self.reset_global_selection_buffer()
                     self.update_schedule_tree()
-                self.match_num_label.SetLabel("")  # clear match number label
+                self.reset_match_num_label()
             if alist:
                 self.update_allocation_list()
             if nlist:
@@ -2102,7 +2116,6 @@ class BaseFrame(wx.Frame):
         if fdlg.ShowModal() != wx.ID_OK:
             return
 
-        oldpath = conf.p.fname
         path = fdlg.GetPath()
         path = os.path.splitext(path)[0] + ".tmo"
         fdlg.Destroy()
@@ -2181,9 +2194,6 @@ class BaseFrame(wx.Frame):
         return True
 
     def flush_project(self):
-        # Terminate allocation list lrt scheduler
-        self.allocationpanel.lrt_scheduler.terminate()
-
         # Close running threads
         self.terminate_threads()
 
@@ -2199,7 +2209,7 @@ class BaseFrame(wx.Frame):
 
         # Clear search field and match number label
         self.searchc1.ChangeValue("")
-        self.match_num_label.SetLabel("")
+        self.reset_match_num_label()
 
         # Reset notify item
         self.tb1.SetToolBitmap(
@@ -2425,12 +2435,12 @@ class BaseFrame(wx.Frame):
             conf.opt["tree/searchOpt"]["mode"] = mode
             self.searchc1.SetDescriptiveText(conf.MW_SEARCH_MODES[mode])
             if self.searchc1.GetValue():
-                self.mark_all_matches()
+                self.search_in_schedule()
 
         def setoption(evt, opt):
             conf.opt["tree/searchOpt"][opt] = evt.IsChecked()
             if self.searchc1.GetValue():
-                self.mark_all_matches()
+                self.search_in_schedule()
 
         for mode in range(len(conf.MW_SEARCH_MODES)):
             item = wx.MenuItem(
@@ -2482,25 +2492,29 @@ class BaseFrame(wx.Frame):
         if init_id is None:
             self.update_toolbar()
             if self.searchc1.GetValue():
-                self.mark_all_matches()
+                self.search_in_schedule()
 
     # ========== #
 
     def mark_all_matches(self, evt=None):
-        self.search_in_schedule(default=(evt and "*"))
+        self.search_in_schedule(default="*")
+        self.scheduletree.SetFocus()
         evt and evt.Skip()
 
     def clear_all_matches(self, evt=None):
         self.reset_match_num_label()  # clear label
         self.scheduletree.UnselectAll()
-        self.scheduletree.SetFocus()
+        if evt:
+            self.scheduletree.SetFocus()
         evt and evt.Skip()
 
     def goto_prev_match(self, evt=None):
-        self.search_in_schedule(-1, default=(evt and "*"))
+        self.search_in_schedule(-1, default="*")
+        self.scheduletree.SetFocus()
 
     def goto_next_match(self, evt=None):
-        self.search_in_schedule(1, default=(evt and "*"))
+        self.search_in_schedule(1, default="*")
+        self.scheduletree.SetFocus()
 
     def search_in_schedule(self, direction=0, default=""):
         if not conf.p:
@@ -2523,7 +2537,7 @@ class BaseFrame(wx.Frame):
             findstr = default
             self.searchc1.ChangeValue(findstr)
         elif not findstr and markall:
-            self.clear_all_matches(None)
+            self.clear_all_matches()
             return
         elif not findstr:
             return
@@ -2531,7 +2545,6 @@ class BaseFrame(wx.Frame):
         inverse = conf.opt["tree/searchOpt"]["inverse"]
         flags = 0 if conf.opt["tree/searchOpt"]["matchcase"] else re.I
         regex = re.compile(ubase.get_enhanced_findstr(findstr), flags)
-        search_filter = lambda x: regex.match(x)
 
         # Detect current selection
         cursel = self.scheduletree.GetSelections()
@@ -2558,15 +2571,14 @@ class BaseFrame(wx.Frame):
             if item == curitem:
                 searchbuf = area2
 
-            anymatch = False
-            for col in columns:
-                value = self.scheduletree.pymodel.get_str_value(item, col)
-                if search_filter(value):
-                    if not inverse:
-                        searchbuf.append(item)
-                        break
-                    anymatch = True
-            if inverse and not anymatch:
+            # Combine the values of the selected columns, separated by one
+            # blank, to one single search value.
+            value = " ".join(
+                self.scheduletree.pymodel.get_str_value(item, col)
+                for col in columns
+            )
+            match = regex.match(value)
+            if match and not inverse or not match and inverse:
                 searchbuf.append(item)
 
         # Limit search buffer according to the searchmode
@@ -2622,7 +2634,6 @@ class BaseFrame(wx.Frame):
             )
 
         self.reset_match_num_label(label)
-        self.scheduletree.SetFocus()
 
     # ========== #
 
@@ -3124,6 +3135,9 @@ class BaseFrame(wx.Frame):
         if not self.close_project(None):
             if not restart:  # do restart anyhow at Cancel!
                 return
+
+        # Terminate allocation list lrt scheduler
+        self.allocationpanel.lrt_scheduler.terminate()
 
         # Stop the timer
         self.timer.Stop()

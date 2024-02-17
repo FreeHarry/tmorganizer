@@ -178,12 +178,14 @@ class AllocationPanel(wx.Panel):
         def mode_filter(x):
             return x.is_active() or (mode and not x.is_archived())
 
-        # Build student extern status filter function
-        extern_status = conf.opt["alist/studentScope"]
+        # Build student scope filter function
+        scope = conf.opt["alist/studentScope"]
 
-        def extern_filter(x):
-            return (extern_status and x.extern) or (
-                not extern_status and not x.extern
+        def scope_filter(x):
+            return (
+                (scope == 1 and not x.extern)
+                or (scope == 2 and x.extern)
+                or not scope
             )
 
         # Build group filter function and set student searcher
@@ -239,7 +241,7 @@ class AllocationPanel(wx.Panel):
             return (
                 gender_filter(s)
                 and mode_filter(s)
-                and extern_filter(s)
+                and scope_filter(s)
                 and group_filter(s)
                 and name_filter(s)
             )

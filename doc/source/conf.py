@@ -13,7 +13,7 @@ from pathlib import Path
 pkgdir = Path("..", "..", "src").resolve()
 sys.path.insert(0, str(pkgdir))
 
-from tmorganizer import VERSION  # isort:skip
+from tmorganizer import VERSION  # isort: skip # noqa: E402
 
 # ============================================================================ #
 # Project information

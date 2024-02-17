@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-10-30 12:07+0100\n"
-"PO-Revision-Date: 2023-10-30 12:11+0100\n"
+"POT-Creation-Date: 2024-02-12 16:31+0100\n"
+"PO-Revision-Date: 2024-02-12 16:32+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language-Team: \n"
 "Language: de\n"
@@ -17,8 +17,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"Generated-By: Babel 2.13.1\n"
-"X-Generator: Poedit 3.3.2\n"
+"Generated-By: Babel 2.14.0\n"
+"X-Generator: Poedit 3.4.2\n"
 
 #: ../../source/pages/elements/menubar.rst:3
 msgid "Menubar"
@@ -37,7 +37,7 @@ msgid "File"
 msgstr "Datei"
 
 #: ../../source/pages/elements/menubar.rst:12
-#: ../../source/pages/elements/menubar.rst:233
+#: ../../source/pages/elements/menubar.rst:247
 msgid "New"
 msgstr "Neu"
 
@@ -288,10 +288,43 @@ msgstr ""
 "trimmen``, wodurch alles Überflüssige entfernt wird."
 
 #: ../../source/pages/elements/menubar.rst:138
+msgid "Topics"
+msgstr "Themen"
+
+#: ../../source/pages/elements/menubar.rst:140
+msgid ""
+"This allows you to build a topic catalog. You can define default topics by "
+"categories, which will be available later on when you create or edit assignments."
+msgstr ""
+"Dies ermöglicht das Anlegen eines Themenkatalogs. Damit lassen sich "
+"kategorisierte Standardthemen definieren, die dann später beim Erzeugen oder "
+"Editieren von Aufgaben verwendet werden können."
+
+#: ../../source/pages/elements/menubar.rst:144
+msgid ""
+"Topic categories can be added, renamed or deleted - just as you need them. After "
+"adding a category, define one topic per line in the text field below."
+msgstr ""
+"Themenkategorien können hinzugefügt, umbenannt oder gelöscht werden - ganz wie "
+"man sie braucht. Nachdem eine Kategorie erstellt wurde, füge die Themen "
+"zeilenweise hinzu."
+
+#: ../../source/pages/elements/menubar.rst:147
+msgid ""
+"The button ``Tidy up and trim pasted topics`` can be used to eliminated bad "
+"formatting after pasting something from the clipboard. It will remove empty "
+"lines, leading numbers and blanks before and after a topic."
+msgstr ""
+"Der Button ``Eingefügte Themen bereinigen und trimmen`` lässt sich benutzen, um "
+"eine schlechte Formatierung des Textes nach dem Einfügen aus der Zwischenablage "
+"zu korrigieren. Die Funktion entfernt unnötige Leerzeilen, anführende Nummern, "
+"sowie Leerzeichen am Anfang und Ende eines Themas."
+
+#: ../../source/pages/elements/menubar.rst:152
 msgid "Notes"
 msgstr "Notizen"
 
-#: ../../source/pages/elements/menubar.rst:140
+#: ../../source/pages/elements/menubar.rst:154
 msgid ""
 "Additionally notes for the current TMO-Project. Set the check mark in the option "
 "below the text field if you want to see your notes when opening this project."
@@ -300,11 +333,11 @@ msgstr ""
 "Möglichkeit, die Notizen bei jedem Öffnen des Projekts anzeigen zu lassen. Dies "
 "geschieht nur in dem Fall, das sie nicht leer sind."
 
-#: ../../source/pages/elements/menubar.rst:144
+#: ../../source/pages/elements/menubar.rst:158
 msgid "Exit"
 msgstr "Beenden"
 
-#: ../../source/pages/elements/menubar.rst:146
+#: ../../source/pages/elements/menubar.rst:160
 msgid ""
 "Exits and closes the program completely. If you have any unsaved changes you "
 "will be asked to save before closing."
@@ -312,15 +345,23 @@ msgstr ""
 "Beendet das Programm vollständig. Ist ein TMO-Projekt aktiv und existieren "
 "ungespeicherte Modifikationen wird zum Beenden nachgefragt."
 
-#: ../../source/pages/elements/menubar.rst:152
+#: ../../source/pages/elements/menubar.rst:166
 msgid "Meetings"
 msgstr "Zusammenkünfte"
 
-#: ../../source/pages/elements/menubar.rst:155
+#: ../../source/pages/elements/menubar.rst:169
+msgid "Blockers"
+msgstr "Blocker"
+
+#: ../../source/pages/elements/menubar.rst:171
+msgid "Opens the `/pages/administration/blockers`."
+msgstr "Öffnet die `/pages/administration/blockers`."
+
+#: ../../source/pages/elements/menubar.rst:174
 msgid "Models"
 msgstr "Vorlagen"
 
-#: ../../source/pages/elements/menubar.rst:157
+#: ../../source/pages/elements/menubar.rst:176
 msgid ""
 "Opens the Meeting manager, with it you can manage already saved meeting "
 "templates of the `meeting_tree`. If you delete or rename a template, the meeting "
@@ -331,41 +372,33 @@ msgstr ""
 "Werden Vorlagen umbenannt oder gelöscht wird gleichzeitig der Zusammenkunftstyp "
 "aller betroffenen Aufgaben im TMOrganizer entsprechend aktualisiert."
 
-#: ../../source/pages/elements/menubar.rst:162
+#: ../../source/pages/elements/menubar.rst:181
 msgid "To modify an existing meeting template the following steps are necessary:"
 msgstr ""
 "Möchte man eine bereits abgespeicherte Vorlage abändern sind folgende Schritte "
 "nötig:"
 
-#: ../../source/pages/elements/menubar.rst:164
+#: ../../source/pages/elements/menubar.rst:183
 msgid "Add the model to the meeting tree."
 msgstr "Füge die Vorlage in den Zusammenkunftsbaum ein."
 
-#: ../../source/pages/elements/menubar.rst:165
+#: ../../source/pages/elements/menubar.rst:184
 msgid "Change the model there."
 msgstr "Ändere die Vorlage dort."
 
-#: ../../source/pages/elements/menubar.rst:166
+#: ../../source/pages/elements/menubar.rst:185
 msgid "Save the model back to the model manager."
 msgstr "Speichere die Vorlage zurück in den Vorlagenmanager."
 
-#: ../../source/pages/elements/menubar.rst:167
+#: ../../source/pages/elements/menubar.rst:186
 msgid "Remove the model from the meeting tree."
 msgstr "Lösche die Vorlage wieder vom Zusammenkunftsbaum."
 
-#: ../../source/pages/elements/menubar.rst:170
-msgid "Blockers"
-msgstr "Blocker"
-
-#: ../../source/pages/elements/menubar.rst:172
-msgid "Opens the `/pages/administration/blockers`."
-msgstr "Öffnet die `/pages/administration/blockers`."
-
-#: ../../source/pages/elements/menubar.rst:175
+#: ../../source/pages/elements/menubar.rst:189
 msgid "Add new meetings"
 msgstr "Neue Zusammenkünfte hinzufügen"
 
-#: ../../source/pages/elements/menubar.rst:177
+#: ../../source/pages/elements/menubar.rst:191
 msgid ""
 "Facilitates the adding of new meetings based on meeting templates. It opens the "
 "Meeting generator where you can define exactly (with the criteria ``Start``, "
@@ -377,7 +410,7 @@ msgstr ""
 "Kriterien ``Start``, ``Muster`` und ``Ende``) festlegen, wann und wie oft die "
 "neuen Zusammenkünfte im `meeting_tree` eingetragen werden sollen."
 
-#: ../../source/pages/elements/menubar.rst:182
+#: ../../source/pages/elements/menubar.rst:196
 msgid ""
 "Meeting templates do offer a fast and efficient possibility to create new, user-"
 "defined meetings."
@@ -386,11 +419,11 @@ msgstr ""
 "relativ effizient beliebig viele Typen von Zusammenkünften zu verwalten und "
 "anzulegen."
 
-#: ../../source/pages/elements/menubar.rst:186
+#: ../../source/pages/elements/menubar.rst:200
 msgid "Import LM-Meetings from .epub"
 msgstr "Importiere LD-Zusammenkünfte von .epub"
 
-#: ../../source/pages/elements/menubar.rst:188
+#: ../../source/pages/elements/menubar.rst:202
 msgid ""
 "Enables the import of Live-And-Ministry-Meetings from epub-files at `jw.org "
 "<https://www.jw.org>`_. The epub-files are analyzed with the TMOrganizer meeting "
@@ -403,11 +436,11 @@ msgstr ""
 "Informationen wie Datum, Titel, Thema, Quelle, Lerneinheit ... und importiert "
 "sie in das aktuelle TMO-Projekt."
 
-#: ../../source/pages/elements/menubar.rst:195
+#: ../../source/pages/elements/menubar.rst:209
 msgid "Auto detect language"
 msgstr "Sprache automatisch erkennen"
 
-#: ../../source/pages/elements/menubar.rst:197
+#: ../../source/pages/elements/menubar.rst:211
 msgid ""
 "Tries to detect the language from the epub-files itself. If a parser exists for "
 "the detected language the meetings are imported into the current TMO-Project."
@@ -416,11 +449,11 @@ msgstr ""
 "zu dieser Sprache passenden Parser (falls vorhanden) importiert dann die Dateien "
 "in den TMOrganizer."
 
-#: ../../source/pages/elements/menubar.rst:201
+#: ../../source/pages/elements/menubar.rst:215
 msgid "Languages"
 msgstr "Sprachen"
 
-#: ../../source/pages/elements/menubar.rst:203
+#: ../../source/pages/elements/menubar.rst:217
 msgid ""
 "All available and implemented parser languages will be listed in a submenu. If "
 "you encounter a problem with the auto-detect option above, you can also try to "
@@ -432,7 +465,7 @@ msgstr ""
 "Spracherkennung, kann man hier die Sprache der Epub-Dateien direkt anwählen und "
 "die Dateien mit dieser Einstellung importieren."
 
-#: ../../source/pages/elements/menubar.rst:208
+#: ../../source/pages/elements/menubar.rst:222
 msgid ""
 "Would you like to import an epub-file and its language, isn't currently "
 "supported in the TMOrganizer, please feel free to contact me, the author. I will "
@@ -442,11 +475,11 @@ msgstr ""
 "bitte eine entsprechende EMail an mich als Entwickler. Ich kann dann einen "
 "'Parser' für die neue Sprache konstruieren und hinzufügen."
 
-#: ../../source/pages/elements/menubar.rst:213
+#: ../../source/pages/elements/menubar.rst:227
 msgid "Import process"
 msgstr "Importprozess"
 
-#: ../../source/pages/elements/menubar.rst:215
+#: ../../source/pages/elements/menubar.rst:229
 msgid ""
 "After the language selection, a file-open-dialog is shown. Select the desired "
 "epub-files. Afterwards you will see the Meeting Import dialog. Here you have to "
@@ -460,7 +493,7 @@ msgstr ""
 "Objekte. Vor dem Start des Imports ist auf den Importstatus zu achten (siehe "
 "unten)."
 
-#: ../../source/pages/elements/menubar.rst:221
+#: ../../source/pages/elements/menubar.rst:235
 msgid ""
 "During the import the parser will try to determine the best fitting type for "
 "each assignment. It is based on the specific language of the epub file, the "
@@ -470,7 +503,7 @@ msgstr ""
 "Aufgabentyp festzulegen. Dies basiert auf der Sprache der Epub-Datei, der "
 "Aufgabenposition innerhalb der Knotenstruktur und des Aufgabeninhalts."
 
-#: ../../source/pages/elements/menubar.rst:225
+#: ../../source/pages/elements/menubar.rst:239
 msgid ""
 "When finishing the import the meetings appear in the Meeting tree of the `/pages/"
 "elements/mainview`."
@@ -478,19 +511,19 @@ msgstr ""
 "Die Zusammenkünfte erscheinen dann im Zusammenkunftsbaum der `/pages/elements/"
 "mainview`."
 
-#: ../../source/pages/elements/menubar.rst:228
+#: ../../source/pages/elements/menubar.rst:242
 msgid "The following import status are possible:"
 msgstr "Folgende Importstatus können möglich sein:"
 
-#: ../../source/pages/elements/menubar.rst:234
+#: ../../source/pages/elements/menubar.rst:248
 msgid "The meeting is new and doesn't exist in the current project."
 msgstr "Die Zusammenkunft ist neu; sie existiert noch nicht im aktuellen Projekt."
 
-#: ../../source/pages/elements/menubar.rst:235
+#: ../../source/pages/elements/menubar.rst:249
 msgid "Existing"
 msgstr "Existiert"
 
-#: ../../source/pages/elements/menubar.rst:236
+#: ../../source/pages/elements/menubar.rst:250
 msgid ""
 "The meeting exists already. When importing, then title, scheme and length are "
 "updated."
@@ -498,11 +531,11 @@ msgstr ""
 "Die Zusammenkunft existiert schon im aktuellen Projekt; bei einem Import werden "
 "Titel, Schema und Länge aktualisiert."
 
-#: ../../source/pages/elements/menubar.rst:238
+#: ../../source/pages/elements/menubar.rst:252
 msgid "Existing, unequal"
 msgstr "Existiert, ungleich"
 
-#: ../../source/pages/elements/menubar.rst:239
+#: ../../source/pages/elements/menubar.rst:253
 msgid ""
 "The meeting exists already, but has a different node structure. In this case the "
 "import isn't permitted."
@@ -510,7 +543,7 @@ msgstr ""
 "Die Zusammenkunft existiert schon im aktuellen Projekt, hat aber eine "
 "abweichende Knotenstruktur. In diesem Fall ist kein Import möglich."
 
-#: ../../source/pages/elements/menubar.rst:242
+#: ../../source/pages/elements/menubar.rst:256
 msgid ""
 "If you encounter any problems at importing, please feel free to send me, the "
 "author, an email that explains the problem. Describe the error and the causal "
@@ -522,40 +555,40 @@ msgstr ""
 "hat. Das hilft mir dabei den Fehler zu eliminieren. Am besten ihr sagt mir, bei "
 "welcher Epub-Datei und Sprache es Probleme gab, oder ihr schickt mir diese."
 
-#: ../../source/pages/elements/menubar.rst:248
+#: ../../source/pages/elements/menubar.rst:262
 msgid "Assignments"
 msgstr "Aufgaben"
 
-#: ../../source/pages/elements/menubar.rst:251
-#: ../../source/pages/elements/menubar.rst:259
+#: ../../source/pages/elements/menubar.rst:265
+#: ../../source/pages/elements/menubar.rst:273
 msgid "Manage"
 msgstr "Verwalten"
 
-#: ../../source/pages/elements/menubar.rst:253
+#: ../../source/pages/elements/menubar.rst:267
 msgid "Opens the `/pages/administration/assignments`."
 msgstr "Öffnet die `/pages/administration/assignments`."
 
-#: ../../source/pages/elements/menubar.rst:256
+#: ../../source/pages/elements/menubar.rst:270
 msgid "Students"
 msgstr "Teilnehmer"
 
-#: ../../source/pages/elements/menubar.rst:261
+#: ../../source/pages/elements/menubar.rst:275
 msgid "Opens the `/pages/configuration/settings`."
 msgstr "Öffnet die `/pages/configuration/settings`."
 
-#: ../../source/pages/elements/menubar.rst:264
+#: ../../source/pages/elements/menubar.rst:278
 msgid "Absences"
 msgstr "Abwesenheiten"
 
-#: ../../source/pages/elements/menubar.rst:266
+#: ../../source/pages/elements/menubar.rst:280
 msgid "Opens the `/pages/administration/absences`."
 msgstr "Öffnet die `/pages/administration/absences`."
 
-#: ../../source/pages/elements/menubar.rst:269
+#: ../../source/pages/elements/menubar.rst:283
 msgid "Import from other project"
 msgstr "Importiere aus einem anderen Projekt"
 
-#: ../../source/pages/elements/menubar.rst:271
+#: ../../source/pages/elements/menubar.rst:285
 msgid ""
 "Shows a file-open-dialog for selecting another project. The students from this "
 "project will be imported. During the import a user query is shown, whether the "
@@ -567,15 +600,15 @@ msgstr ""
 "Während des Import erscheint eine Benutzerabfrage ob der Vorgang auch gestartet "
 "werden soll. Existierende Teilnehmer werden nach Bestätigung überschrieben."
 
-#: ../../source/pages/elements/menubar.rst:277
+#: ../../source/pages/elements/menubar.rst:291
 msgid "View"
 msgstr "Ansicht"
 
-#: ../../source/pages/elements/menubar.rst:280
+#: ../../source/pages/elements/menubar.rst:294
 msgid "Layout 1-7"
 msgstr "Layout 1-7"
 
-#: ../../source/pages/elements/menubar.rst:282
+#: ../../source/pages/elements/menubar.rst:296
 msgid ""
 "Switch between different layouts for the `/pages/elements/mainview`. The Meeting "
 "tree, the Student list and the Assignments/Details will be arranged accordingly "
@@ -585,11 +618,11 @@ msgstr ""
 "Zusammenkunftsbaum, die Teilnehmerliste und die Aufgaben/Details werden "
 "entsprechend zueinander angeordnet."
 
-#: ../../source/pages/elements/menubar.rst:287
+#: ../../source/pages/elements/menubar.rst:301
 msgid "Layout free configurable"
 msgstr "Layout frei konfigurierbar"
 
-#: ../../source/pages/elements/menubar.rst:289
+#: ../../source/pages/elements/menubar.rst:303
 msgid ""
 "Allows to make the layout free configurable. You can move the single views/"
 "panels by clicking left mouse key on the caption."
@@ -598,11 +631,11 @@ msgstr ""
 "einfach mit gedrückter linker Maustaste auf der Titelleiste an die gewünschte "
 "Position."
 
-#: ../../source/pages/elements/menubar.rst:293
+#: ../../source/pages/elements/menubar.rst:307
 msgid "Show details"
 msgstr "Details anzeigen"
 
-#: ../../source/pages/elements/menubar.rst:295
+#: ../../source/pages/elements/menubar.rst:309
 msgid ""
 "Shows an additional window in the `/pages/elements/mainview`, containing details "
 "to the current selection from one of the current active views. For instance, if "
@@ -617,11 +650,11 @@ msgstr ""
 "verhält es sich wenn man eine Aufgabe im Zusammenkunftsbaum selektiert; dann "
 "erscheinen die Details zu dieser Aufgabe."
 
-#: ../../source/pages/elements/menubar.rst:302
+#: ../../source/pages/elements/menubar.rst:316
 msgid "Show grid style"
 msgstr "Gitter anzeigen"
 
-#: ../../source/pages/elements/menubar.rst:304
+#: ../../source/pages/elements/menubar.rst:318
 msgid ""
 "Shows the Meeting tree and all other list controls with grid styling (horizontal "
 "and vertical lines between rows and columns)."
@@ -629,11 +662,11 @@ msgstr ""
 "Zeigt beim Zusammenkunftsbaum und allen Listen horizontale und vertikale Linien "
 "zur Trennung der einzelnen Zeilen und Spalten."
 
-#: ../../source/pages/elements/menubar.rst:308
+#: ../../source/pages/elements/menubar.rst:322
 msgid "Show zebra style"
 msgstr "Zebra Design"
 
-#: ../../source/pages/elements/menubar.rst:310
+#: ../../source/pages/elements/menubar.rst:324
 msgid ""
 "Shows the rows within the Meeting tree and all other list controls in a zebra "
 "like styling. That is an alternating color between white and lite grey. The "
@@ -642,43 +675,43 @@ msgstr ""
 "Zeigt die Zeilen beim Zusammenkunftsbaum und allen Listen abwechselnd in weißen "
 "und hellgrauen Hintergrund. Dies kann die Visualisierung verbessern."
 
-#: ../../source/pages/elements/menubar.rst:315
+#: ../../source/pages/elements/menubar.rst:329
 msgid "Extras"
 msgstr "Extras"
 
-#: ../../source/pages/elements/menubar.rst:318
+#: ../../source/pages/elements/menubar.rst:332
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: ../../source/pages/elements/menubar.rst:320
+#: ../../source/pages/elements/menubar.rst:334
 msgid "Opens the TMOrganizer `/pages/configuration/settings`."
 msgstr "Öffnet den Dialog für die `/pages/configuration/settings` des TMOrganizer."
 
-#: ../../source/pages/elements/menubar.rst:323
+#: ../../source/pages/elements/menubar.rst:337
 msgid "Info"
 msgstr "Info"
 
-#: ../../source/pages/elements/menubar.rst:326
+#: ../../source/pages/elements/menubar.rst:340
 msgid "Help"
 msgstr "Hilfe"
 
-#: ../../source/pages/elements/menubar.rst:328
+#: ../../source/pages/elements/menubar.rst:342
 msgid "Opens the user manual in the webbrowser."
 msgstr "Öffnet das Handbuch im Webbrowser."
 
-#: ../../source/pages/elements/menubar.rst:331
+#: ../../source/pages/elements/menubar.rst:345
 msgid "Changelog"
 msgstr "Changelog"
 
-#: ../../source/pages/elements/menubar.rst:333
+#: ../../source/pages/elements/menubar.rst:347
 msgid "Shows the complete changelog of TMOrganizer in the webbrowser."
 msgstr "Zeigt die vollständige Änderungshistorie des TMOrganizer im Webbrowser."
 
-#: ../../source/pages/elements/menubar.rst:338
+#: ../../source/pages/elements/menubar.rst:352
 msgid "User directory"
 msgstr "Benutzerverzeichnis"
 
-#: ../../source/pages/elements/menubar.rst:340
+#: ../../source/pages/elements/menubar.rst:354
 msgid ""
 "Opens the user directory of the TMOrganizer in the file manager of the operating "
 "system. Into this directory the user-specific files are saved, e.g. the `/pages/"
@@ -690,11 +723,11 @@ msgstr ""
 "gespeichert, z.B. die `/pages/configuration/settings` und selbst erstellte "
 "`Druckvorlagen </pages/configuration/printing>`."
 
-#: ../../source/pages/elements/menubar.rst:346
+#: ../../source/pages/elements/menubar.rst:360
 msgid "Application directory"
 msgstr "Anwendungsverzeichnis"
 
-#: ../../source/pages/elements/menubar.rst:348
+#: ../../source/pages/elements/menubar.rst:362
 msgid ""
 "Opens the application directory of the TMOrganizer in the file manager of the "
 "operating system. Do not change anything here. It is just for informational "
@@ -704,21 +737,21 @@ msgstr ""
 "Betriebssystems. Hier soll nichts verändert werden. Es dient nur zu "
 "Informationszwecken."
 
-#: ../../source/pages/elements/menubar.rst:353
+#: ../../source/pages/elements/menubar.rst:367
 msgid "Homepage"
 msgstr "Homepage"
 
-#: ../../source/pages/elements/menubar.rst:355
+#: ../../source/pages/elements/menubar.rst:369
 msgid ""
 "Opens the Homepage of the TMOrganizer in the current browser of the operating "
 "system."
 msgstr "Öffnet die Homepage des TMOrganizer im Browser des Betriebssystems."
 
-#: ../../source/pages/elements/menubar.rst:359
+#: ../../source/pages/elements/menubar.rst:373
 msgid "Check for updates"
 msgstr "Prüfe auf Updates"
 
-#: ../../source/pages/elements/menubar.rst:361
+#: ../../source/pages/elements/menubar.rst:375
 msgid ""
 "Check for updates of the TMOrganizer. New updates will be shown. The newest "
 "version can be downloaded and installed from the `Homepage <https://www."
@@ -731,11 +764,11 @@ msgstr ""
 "installiert werden. Es wird empfohlen immer mit der aktuellsten Version zu "
 "arbeiten."
 
-#: ../../source/pages/elements/menubar.rst:367
+#: ../../source/pages/elements/menubar.rst:381
 msgid "Jw.org"
 msgstr "Jw.org"
 
-#: ../../source/pages/elements/menubar.rst:369
+#: ../../source/pages/elements/menubar.rst:383
 msgid ""
 "Opens the website `jw.org <https://www.jw.org>`_ in the current browser of the "
 "operating system."
@@ -743,11 +776,11 @@ msgstr ""
 "Öffnet die Seite `jw.org <https://www.jw.org>`_ im aktuellen Browser des "
 "Betriebssystems."
 
-#: ../../source/pages/elements/menubar.rst:373
+#: ../../source/pages/elements/menubar.rst:387
 msgid "About TMOrganizer"
 msgstr "Über den TMOrganizer"
 
-#: ../../source/pages/elements/menubar.rst:375
+#: ../../source/pages/elements/menubar.rst:389
 msgid ""
 "Shows the current version number, the author, the license and some other "
 "important information about the TMOrganizer."

@@ -22,6 +22,13 @@ COLUMNS = (
         sorter=[lambda d: d.get_exact_dt(), lambda d: d.get_index()],
     ),
     baselist.Column(
+        _("Meeting"),
+        100,
+        wx.LIST_FORMAT_LEFT,
+        getter=lambda d: d.get_mtyp_str(),
+        sorter=lambda d: d.get_mtyp_str(),
+    ),
+    baselist.Column(
         _("Room"),
         25,
         wx.LIST_FORMAT_CENTRE,

@@ -19,8 +19,19 @@ Filter
 
 With the filter engine you can search for specific students or attributes. The
 search reacts instantly when inputting. The rules are the same as for the 
-`Toolbar search engine <search_engine>`. Passive students can be
-shown or hidden with the button to the right of the search field.
+`Toolbar search engine <search_engine>`.
+
+The buttons to the right of the search field allow further filtering.
+
+.. list-table::
+   :widths: auto
+
+   * - |sel-columns.png|
+     - Opens a dialog where you can choose specifc filter columns.
+   * - |global.png| \| |intern.png| \| |extern.png|
+     - Does filter the student scope (All|Intern|Extern).
+   * - |show-hidden.png| \| |hide-hidden.png|
+     - Show or hide passive students.
 
 Context menu
 ------------

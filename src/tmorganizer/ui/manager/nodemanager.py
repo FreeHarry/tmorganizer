@@ -31,10 +31,10 @@ _filter_cols = []
 FILTER_MODES = {
     0: _("Filter all"),
     1: _("Filter all open"),
-    2: _("Filter last week"),
+    2: _("Filter past week"),
     3: _("Filter current week"),
     4: _("Filter next week"),
-    5: _("Filter last year"),
+    5: _("Filter past year"),
     6: _("Filter current year"),
     7: _("Filter last 3 years"),
 }
@@ -56,6 +56,7 @@ class NodeManager(wx.Dialog):
         self.parent = parent
         self.stdtitle = title
         self.filter_cols = _filter_cols
+        self.mtypes = []
 
         self.is_modify = False
 
@@ -63,16 +64,32 @@ class NodeManager(wx.Dialog):
         self.lrt_scheduler = ablib.lrtscheduler.LrtScheduler()
 
         # Build widgets
+        self.tb1 = wx.ToolBar(
+            self, -1, style=wx.TB_FLAT | wx.TB_NODIVIDER | wx.TB_HORZ_TEXT
+        )
+        self.tb1.SetToolBitmapSize((16, 16))
+
+        # Meeting selection
+        self.cmb1 = wx.ComboBox(self.tb1, -1, "", style=wx.CB_READONLY)
+        self.cmb1.SetToolTip(_("Meeting selector"))
+        self.cmb1.SetValue("")
+        self.cmb1.Bind(wx.EVT_COMBOBOX, self.meeting_sel_changed)
+        self.cmb1.SetSize((self.cmb1.GetTextExtent("0" * 40).x, -1))
+        item = self.tb1.AddControl(self.cmb1)
+
+        self.tb1.AddSeparator()
+
+        bmp = imglib.bmp(r"sel-columns")
+        item = self.tb1.AddTool(-1, "", bmp, _("Choose filter columns"))
+        self.Bind(wx.EVT_TOOL, self.set_filter_columns, item)
+        self.choose_filter_cols_item = item
+
+        self.tb1.Realize()
+
         self.searchc1 = searchctrl.SearchCtrl(self)
         self.searchc1.SetMenu(wx.Menu())
         self.searchc1.init_search_menu(self.update_filter_menu)
         self.searchc1.Bind(wx.EVT_TEXT, self.search)
-
-        bmp = imglib.bmp(r"sel-columns")
-        self.column_but = wx.Button(self, -1, " ", style=wx.BU_EXACTFIT)
-        self.column_but.SetToolTip(_("Choose filter columns"))
-        self.column_but.SetBitmap(bmp)
-        self.Bind(wx.EVT_BUTTON, self.set_filter_columns, self.column_but)
 
         self.nodelist = nodelist.NodeList(self)
         self.nodelist.Bind(wx.EVT_RIGHT_DOWN, self.popup_node_list)
@@ -91,8 +108,8 @@ class NodeManager(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.close_window, self.b1)
 
         sizer = wx.BoxSizer(wx.HORIZONTAL)
-        sizer.Add(self.searchc1, 1, wx.EXPAND | wx.LEFT, 0)
-        sizer.Add(self.column_but, 0, wx.ALIGN_CENTER_VERTICAL | wx.LEFT, 2)
+        sizer.Add(self.tb1, 0, wx.EXPAND | wx.LEFT, 0)
+        sizer.Add(self.searchc1, 1, wx.EXPAND | wx.RIGHT, 0)
 
         sizer2 = wx.BoxSizer(wx.HORIZONTAL)
         sizer2.Add(self.st2, 1, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 0)
@@ -118,6 +135,9 @@ class NodeManager(wx.Dialog):
 
         # Additional events
         self.Bind(wx.EVT_CHAR_HOOK, self.key_stroke)
+
+        # Reset/Update the meeting selector
+        self.update_meeting_selector()
 
         # Initialize search column state
         self.set_filter_columns(None, init=True)
@@ -145,6 +165,11 @@ class NodeManager(wx.Dialog):
             self.edit_nodes(None)
         evt.Skip()
 
+    def meeting_sel_changed(self, evt):
+        conf.opt["nlist/lastMeetingSel"] = evt.GetString()
+        self.update_list()
+        evt.Skip()
+
     def set_filter_columns(self, evt, init=False):
         choices = [c.label for c in self.nodelist.columns]
         if not init:
@@ -167,12 +192,31 @@ class NodeManager(wx.Dialog):
             label = "'{}'".format(choices[self.filter_cols[0]])
             if len(self.filter_cols) > 1:
                 label += " + {} ...".format(len(self.filter_cols) - 1)
-        self.column_but.SetLabel(label)
+        self.choose_filter_cols_item.SetLabel(label)
+        self.tb1.Realize()
         self.Layout()
 
         # Update list
         if not init:
             self.update_list()
+
+    def update_meeting_selector(self, sel=None):
+        defaults = conf.MEETING_TYPES
+        self.mtypes = [0] + [k for k in sorted(defaults)]
+        self.mtypes.extend(sorted(conf.p.mmodels.models))
+
+        # Build item list
+        items = [defaults.get(t, t) or _("All") for t in self.mtypes]
+
+        # Ensure correct selection
+        sel = conf.opt["nlist/lastMeetingSel"] if sel is None else sel
+        if sel not in items:
+            sel = _("All")
+        conf.opt["nlist/lastMeetingSel"] = sel
+
+        # Set combobox items
+        bmp = imglib.bmp(r"mnode")
+        ubase.set_combo_box_items(self.cmb1, items, sel, bmp=bmp)
 
     # ========== #
 
@@ -193,9 +237,6 @@ class NodeManager(wx.Dialog):
             self.Update()
 
     def popup_node_list_item(self, evt):
-        sel = self.nodelist.get_selections()
-        selcount = len(sel)
-
         popupmenu = wx.Menu()
 
         item = wx.MenuItem(popupmenu, -1, _("Edit") + "\tF2")
@@ -318,7 +359,7 @@ class NodeManager(wx.Dialog):
         if conf.opt["nlist/searchOpt"]["re"]:
             try:
                 regex = re.compile(filterstr, flags)
-            except Exception as err:
+            except Exception:
                 return
             return regex.search
 
@@ -407,16 +448,21 @@ class NodeManager(wx.Dialog):
         filterstr = self.searchc1.GetValue()
         filter_func = self.get_filter_func(conf.opt["nlist/searchOpt"]["mode"])
         showempty = conf.opt["nlist/searchOpt"]["showempty"]
+        try:
+            mtyp = self.mtypes[self.cmb1.GetSelection()]
+        except IndexError:
+            mtyp = 0
 
         nodes = []
         if not filterstr:
             # Search without filter string
             for node in conf.p.meetings.sorted(True):
                 self.lrt_scheduler.interrupt(wx_yield=True)
+                if mtyp and node.get_mtyp() != mtyp:
+                    continue
                 if showempty or not node.is_empty():
                     if not filter_func or filter_func(node):
                         nodes.append(node)
-
         else:
             # Search with filter string
             inverse = conf.opt["nlist/searchOpt"]["inverse"]
@@ -430,19 +476,19 @@ class NodeManager(wx.Dialog):
                 # Filter
                 for node in conf.p.meetings.sorted(True):
                     self.lrt_scheduler.interrupt(wx_yield=True)
+                    if mtyp and node.get_mtyp() != mtyp:
+                        continue
                     if showempty or not node.is_empty():
                         if not filter_func or filter_func(node):
-                            anymatch = False
-                            for col in columns:
-                                value = self.nodelist.get_item_text_from_data(
-                                    node, col
-                                )
-                                if search_func(value):
-                                    if not inverse:
-                                        nodes.append(node)
-                                        break
-                                    anymatch = True
-                            if inverse and not anymatch:
+                            # Combine the values of the selected columns,
+                            # separated by one blank, to one single search
+                            # value.
+                            value = " ".join(
+                                self.nodelist.get_item_text_from_data(node, col)
+                                for col in columns
+                            )
+                            match = search_func(value)
+                            if match and not inverse or not match and inverse:
                                 nodes.append(node)
 
         self.nodelist.update_list(nodes)

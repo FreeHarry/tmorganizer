@@ -107,10 +107,10 @@ Current year
 Select the desired year in the `/pages/elements/mainview` - if exist. The
 permitted range are the years from 2016 to 2099.
 
-Meeting filter
-==============
+Meeting selector
+================
 
-Filter the meetings by its classification. A classification corresponds to the
+Select the meetings by its classification. A classification corresponds to the
 meetings founded on `Meeting templates <meetings>` according to which they were
 created. If nothing is selected here, all meetings will be show in the
 `meeting_tree`.
@@ -128,7 +128,8 @@ How works searching?
 --------------------
 
 Write your search text in the input field and choose the search options and
-search columns. Each cell object of the Meeting tree is searched separately.
+search columns. The filter engine checks the pattern against the combined value,
+which is built out of the cell objects content, related to the selected columns.
 
 The input field works with `wildcards`, too. The asterisk sign (``*``) matches
 zero or more characters and the question mark (``?``) matches one single

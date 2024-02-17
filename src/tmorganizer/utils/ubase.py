@@ -141,7 +141,7 @@ def is_web_accessible(host, port=80, timeout=3):
     try:
         sock = socket.create_connection((host, port), timeout=timeout)
         return True
-    except Exception as err:
+    except Exception:
         pass
     finally:
         if sock:
@@ -335,11 +335,13 @@ def get_enhanced_findstr(findstr, tolerant=True):
     complete regex pattern.
     tolerant = if True, make it more tolerant, when useful
     """
-    l = findstr.split("|")
+    parts = findstr.split("|")
     if tolerant:
-        return "|".join(fnmatch.translate(get_tolerant_findstr(s)) for s in l)
+        return "|".join(
+            fnmatch.translate(get_tolerant_findstr(s)) for s in parts
+        )
     else:
-        return "|".join(fnmatch.translate(s) for s in l)
+        return "|".join(fnmatch.translate(s) for s in parts)
 
 
 def get_minutes2str(minutes_str):
@@ -613,13 +615,13 @@ def is_equal(obj1, obj2, _memo=None):
 
 def flatten(nested_elem):
     """Return a nested list/tuple/set as a one single flatten list"""
-    l = []
+    flatten_list = []
     for elem in nested_elem:
         if isinstance(elem, (list, tuple, set)):
-            l.extend(flatten(elem))
+            flatten_list.extend(flatten(elem))
         else:
-            l.append(elem)
-    return l
+            flatten_list.append(elem)
+    return flatten_list
 
 
 def tol_sorted(items, reverse=False):
@@ -645,16 +647,16 @@ def tol_sorted(items, reverse=False):
     return sorted(items, key=_sort, reverse=reverse)
 
 
-def get_neighbor_value(l, v, higher=True):
+def get_neighbor_value(elements, v, higher=True):
     """
     Returns the neighbor value to a list value.
-    l = list or tuple
+    elements = list or tuple
     v = current value
     higher = if True returns the higher neighbor value, else the lower one. If
              the current value doesn't exist, returns None.
     """
     down, up = None, None
-    for nv in l:
+    for nv in elements:
         if nv > v:
             up = nv
             break
@@ -669,10 +671,10 @@ def get_neighbor_value(l, v, higher=True):
 # Mixed other operations
 
 
-def get_fd_wildcards(*l):
+def get_fd_wildcards(*ids):
     """Return the given id's as a wx.FileDialog wildcard string"""
     s = ""
-    for i in l:
+    for i in ids:
         s += conf.WILDCARDS[i] + "|"
     return s.rstrip("|")
 

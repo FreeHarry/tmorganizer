@@ -12,8 +12,8 @@ import wx
 
 from tmorganizer import conf, imglib
 from tmorganizer.ui import baselist
-from tmorganizer.ui.baselist import (  # We also import this for implicit use.
-    EVT_LIST_ITEM_STATE_IMG_CHANGED,
+from tmorganizer.ui.baselist import (
+    EVT_LIST_ITEM_STATE_IMG_CHANGED,  # noqa: F401
 )
 from tmorganizer.utils import ubase
 

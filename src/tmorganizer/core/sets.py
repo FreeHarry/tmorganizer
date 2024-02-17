@@ -309,7 +309,7 @@ class Meetings:
         self.__core_buf_upd_queue.update((0, 1, 2))
         return True
 
-    def sorted(self, subnodes=False):
+    def sorted(self, subnodes=False, reverse=False):
         """
         Returns a sorted list of all meetings.
         subnodes = if True, returns all subnodes of meetings, too
@@ -321,7 +321,9 @@ class Meetings:
                 allnodes.append(meeting)
                 for node in meeting:
                     allnodes.append(node)
-            return allnodes
+            nodes = allnodes
+        if reverse:
+            nodes.reverse()
         return nodes
 
     def reproduce_for_testing(self, years=10, minutes=10):
@@ -420,7 +422,10 @@ class Meetings:
         meeting_types = list of meeting types which should be considered. If
                         empty, all meetings are take into account.
         """
-        mfilter = lambda m: not meeting_types or m.mtyp in meeting_types
+
+        def mfilter(m):
+            return not meeting_types or m.mtyp in meeting_types
+
         mind, maxd = get_min_max_dt2year(int(year), scope_extension)
         meetings_per_year = [
             m

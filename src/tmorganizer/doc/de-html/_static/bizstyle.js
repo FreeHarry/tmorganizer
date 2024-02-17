@@ -23,7 +23,7 @@ const initialiseBizStyle = () => {
 }
 
 window.addEventListener("resize",
-  () => (document.querySelector("li.nav-item-0 a").innerText = (window.innerWidth <= 776) ? "Top" : "TMOrganizer 2.6.0 Dokumentation")
+  () => (document.querySelector("li.nav-item-0 a").innerText = (window.innerWidth <= 776) ? "Top" : "TMOrganizer 2.7.0 Dokumentation")
 )
 
 if (document.readyState !== "loading") initialiseBizStyle()

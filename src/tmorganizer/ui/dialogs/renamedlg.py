@@ -28,6 +28,7 @@ class NameDialog(wx.Dialog):
 
         self.parent = parent
         self.allow_empty_value = False
+        self.name_collision_func = None
 
         # Widgets
         stbox1 = wx.StaticBox(self, -1, "")
@@ -84,6 +85,11 @@ class NameDialog(wx.Dialog):
     def set_allow_empty_value(self, state=True):
         self.allow_empty_value = state
 
+    def set_name_collision_func(self, func=None):
+        # The functions takes the new name as parameter and returns 'True' for a
+        # name collision.
+        self.name_collision_func = func
+
     def get_value(self):
         return self.tc1.GetValue().strip()
 
@@ -93,6 +99,8 @@ class NameDialog(wx.Dialog):
     def commit(self, evt):
         newname = self.get_value()
         if not self.allow_empty_value and not newname:
+            return
+        elif self.name_collision_func and self.name_collision_func(newname):
             return
         self.close_window(evt)
 

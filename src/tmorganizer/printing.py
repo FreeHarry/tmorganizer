@@ -598,9 +598,6 @@ class PrintTemplate(PrintBase):
     ### TESTING NEW PRINT FUNCTIONALITY ###
 
     def print_it_new(self, template="", whole_weeks=False, xml_output=False):
-        usertempdir = ubase.get_abs_dir(
-            conf.opt["print/userTempDir"], cwd=conf.CONFIGDIR_USER
-        )
         selprio = 0
         atypes = set()
 

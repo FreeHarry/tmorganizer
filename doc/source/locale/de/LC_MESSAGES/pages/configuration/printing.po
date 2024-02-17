@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-01-21 13:50+0100\n"
-"PO-Revision-Date: 2024-01-21 13:50+0100\n"
+"POT-Creation-Date: 2024-02-13 16:50+0100\n"
+"PO-Revision-Date: 2024-02-13 16:51+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language-Team: \n"
 "Language: de\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.14.0\n"
-"X-Generator: Poedit 3.4.1\n"
+"X-Generator: Poedit 3.4.2\n"
 
 #: ../../source/pages/configuration/printing.rst:3
 msgid "Printing and Print templates"
@@ -445,6 +445,30 @@ msgid "Abbreviated first name."
 msgstr "Abgekürzter Vorname."
 
 #: ../../source/data/printing-variables-students.csv:1
+msgid "s_congregation"
+msgstr "s_congregation"
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "Congregation"
+msgstr "Versammlung"
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "s_extern"
+msgstr "s_extern"
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "Student <extern> status (0|1)."
+msgstr "Teilnehmer <extern> Status (0|1)."
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "s_extern_str"
+msgstr "s_extern_str"
+
+#: ../../source/data/printing-variables-students.csv:1
+msgid "Student <extern> status as text (Yes|No)."
+msgstr "Teilnehmer <extern> Status als Text (Ja|Nein)."
+
+#: ../../source/data/printing-variables-students.csv:1
 msgid "s_phone_no"
 msgstr "s_phone_no"
 
@@ -475,22 +499,6 @@ msgstr "s_mode_str"
 #: ../../source/data/printing-variables-students.csv:1
 msgid "Student mode as text (Aktive|Passive|Archived)."
 msgstr "Teilnehmermodus als Text (Aktiv|Passiv|Archiviert)."
-
-#: ../../source/data/printing-variables-students.csv:1
-msgid "s_extern"
-msgstr "s_extern"
-
-#: ../../source/data/printing-variables-students.csv:1
-msgid "Student <extern> status (0|1)."
-msgstr "Teilnehmer <extern> Status (0|1)."
-
-#: ../../source/data/printing-variables-students.csv:1
-msgid "s_extern_str"
-msgstr "s_extern_str"
-
-#: ../../source/data/printing-variables-students.csv:1
-msgid "Student <extern> status as text (Yes|No)."
-msgstr "Teilnehmer <extern> Status als Text (Ja|Nein)."
 
 #: ../../source/data/printing-variables-students.csv:1
 msgid "s_groups"

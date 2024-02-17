@@ -7,13 +7,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Toolbar &#8212; TMOrganizer 2.6.0 Dokumentation</title>
+    <title>Toolbar &#8212; TMOrganizer 2.7.0 Dokumentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
     <link rel="stylesheet" type="text/css" href="../../_static/bizstyle.css?v=532c1bf3" />
-    <link rel="stylesheet" type="text/css" href="../../_static/bizstyle-custom.css?v=2d0cd3b7" />
-    <link rel="stylesheet" type="text/css" href="../../_static/colors.css?v=a66d6bec" />
+    <link rel="stylesheet" type="text/css" href="../../_static/bizstyle-custom.css?v=032b6396" />
+    <link rel="stylesheet" type="text/css" href="../../_static/colors.css?v=5e2afaea" />
     
-    <script src="../../_static/documentation_options.js?v=d346102e"></script>
+    <script src="../../_static/documentation_options.js?v=a2935a77"></script>
     <script src="../../_static/doctools.js?v=888ff710"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/translations.js?v=70a09b52"></script>
@@ -39,7 +39,7 @@
         <li class="right" >
           <a href="menubar.html" title="Menübar"
              accesskey="P">zurück</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">TMOrganizer 2.6.0 Dokumentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">TMOrganizer 2.7.0 Dokumentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Elemente</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">Toolbar</a></li> 
       </ul>
@@ -125,16 +125,16 @@
 <h2>Aktuelles Jahr<a class="headerlink" href="#current-year" title="Link to this heading">¶</a></h2>
 <p>Öffnet das gewünschte Jahr in der <a class="reference internal" href="mainview.html"><span class="doc">Hauptansicht</span></a>. Es sind die Jahre von 2016 bis 2099 erlaubt.</p>
 </section>
-<section id="meeting-filter">
-<h2>Zusammenkunftsfilter<a class="headerlink" href="#meeting-filter" title="Link to this heading">¶</a></h2>
-<p>Filtert die Zusammenkünfte nach ihrer Klassifikation. Eine Klassifikation entspricht den Zusammenkünften basierend auf der <a class="reference internal" href="menubar.html#meetings"><span class="std std-ref">Zusammenkunfsvorlage</span></a> nach der sie erstellt wurde. Wird hier nichts ausgewählt, so werden alle Zusammenkünfte im <a class="reference internal" href="mainview.html#meeting-tree"><span class="std std-ref">Zusammenkunftsbaum</span></a> angezeigt.</p>
+<section id="meeting-selector">
+<h2>Zusammenkunftsauswahl<a class="headerlink" href="#meeting-selector" title="Link to this heading">¶</a></h2>
+<p>Selektiert die Zusammenkünfte nach ihrer Klassifikation. Eine Klassifikation entspricht den Zusammenkünften basierend auf der <a class="reference internal" href="menubar.html#meetings"><span class="std std-ref">Zusammenkunfsvorlage</span></a> nach der sie erstellt wurde. Wird hier nichts ausgewählt, so werden alle Zusammenkünfte im <a class="reference internal" href="mainview.html#meeting-tree"><span class="std std-ref">Zusammenkunftsbaum</span></a> angezeigt.</p>
 </section>
 <section id="search">
 <span id="search-engine"></span><h2>Suchen<a class="headerlink" href="#search" title="Link to this heading">¶</a></h2>
-<p>Ermöglicht das Suchen gewisser Informationen im Zusammenkunftsbaum der <a class="reference internal" href="mainview.html"><span class="doc">Hauptansicht</span></a>. Die Anzahl der Übereinstimmungen sowie die aktuelle Position werden rechts des Suchfensters angezeigt.</p>
+<p>Ermöglicht das Suchen gewisser Informationen im Zusammenkunftsbaum der <a class="reference internal" href="mainview.html"><span class="doc">Hauptansicht</span></a>. Die Anzahl der Fundstellen sowie die aktuelle Position werden rechts des Suchfensters angezeigt.</p>
 <section id="how-works-searching">
 <h3>Wie wird gesucht?<a class="headerlink" href="#how-works-searching" title="Link to this heading">¶</a></h3>
-<p>Gib im Textfenster der Suche den Suchtext ein und wähle die Suchoptionen und Suchspalten. Jede Zelle des Zusammenkunftsbaumes wird jeweils getrennt durchsucht.</p>
+<p>Gib im Textfenster der Suche den Suchtext ein und wähle die Suchoptionen und Suchspalten. Die Filter-Engine vergleicht das Muster mit dem kombinierten Wert, der aus dem Inhalt der Zellobjekte in Bezug auf die ausgewählten Spalten erstellt wird.</p>
 <p>Innerhalb der Suche sind <a class="reference internal" href="../annotations.html#wildcards"><span class="std std-ref">Wildcards</span></a> erlaubt (<code class="docutils literal notranslate"><span class="pre">*</span></code> und <code class="docutils literal notranslate"><span class="pre">?</span></code>). Dabei steht das Sternchen für eine beliebige Anzahl beliebiger Zeichen. Das Fragezeichen sucht nur nach einem einzelnen beliebigen Zeichen. Möchte man z.B. nach einem Nachnamen suchen, dann gibt man in das Suchtextfenster folgenden Text ein: <code class="docutils literal notranslate"><span class="pre">Nachname*</span></code>.</p>
 <p>Durch einen senkrechten Strich (<code class="docutils literal notranslate"><span class="pre">|</span></code>) können Suchtexte im Suchtextfenster separiert werden. Es wird dann nach jedem Suchtext getrennt gesucht. Beispielsweise bewirkt der folgende Suchtext die Suche nach zwei unterschiedlichen Nachnamen: <code class="docutils literal notranslate"><span class="pre">Nachname1*|Nachname2*</span></code>.</p>
 <p>Sobald man die Enter-Taste drückt oder einen der Buttons rechts des Suchfeldes bestätigt, wird der Suchvorgang ausgeführt.</p>
@@ -157,18 +157,18 @@
 <p>Die verbliebenen Optionen sollten selbstverständlich sein.</p>
 </section>
 <section id="jump-to-matches">
-<h3>Übereinstimmungen anspringen<a class="headerlink" href="#jump-to-matches" title="Link to this heading">¶</a></h3>
+<h3>Fundstellen anspringen<a class="headerlink" href="#jump-to-matches" title="Link to this heading">¶</a></h3>
 <section id="mark-all-matches">
-<h4>Markiere alle Übereinstimmungen<a class="headerlink" href="#mark-all-matches" title="Link to this heading">¶</a></h4>
-<p>Dies erreicht man durch Klick auf das nächste Tool nach dem Suchtextfenster. Jede Zeile im Zusammenkunftsbaum, in der eine Übereinstimmung zum Suchtext gefunden wurde, wird markiert. Das selbe Resultat erhält man durch Drücken der Enter-Taste im Suchtextfenster.</p>
+<h4>Markiere alle Fundstellen<a class="headerlink" href="#mark-all-matches" title="Link to this heading">¶</a></h4>
+<p>Dies erreicht man durch Klick auf das nächste Tool nach dem Suchtextfenster. Jede Zeile im Zusammenkunftsbaum, in der eine Fundstelle zum Suchtext gefunden wurde, wird markiert. Das selbe Resultat erhält man durch Drücken der Enter-Taste im Suchtextfenster.</p>
 </section>
 <section id="previous-match">
-<h4>Vorherige Übereinstimmung<a class="headerlink" href="#previous-match" title="Link to this heading">¶</a></h4>
-<p>Klicke auf die Pfeil-Links-Taste neben dem Suchtextfenster. Es wird die vorherige Übereinstimmung angesprungen und die Zeile markiert.</p>
+<h4>Vorherige Fundstelle<a class="headerlink" href="#previous-match" title="Link to this heading">¶</a></h4>
+<p>Klicke auf die Pfeil-Links-Taste neben dem Suchtextfenster. Es wird die vorherige Fundstelle angesprungen und die Zeile markiert.</p>
 </section>
 <section id="next-match">
-<h4>Nächste Übereinstimmung<a class="headerlink" href="#next-match" title="Link to this heading">¶</a></h4>
-<p>Klicke auf die Pfeil-Rechts-Taste neben dem Suchtextfenster. Es wird die nächste Übereinstimmung angesprungen und die Zeile markiert.</p>
+<h4>Nächste Fundstelle<a class="headerlink" href="#next-match" title="Link to this heading">¶</a></h4>
+<p>Klicke auf die Pfeil-Rechts-Taste neben dem Suchtextfenster. Es wird die nächste Fundstelle angesprungen und die Zeile markiert.</p>
 </section>
 </section>
 </section>
@@ -223,14 +223,14 @@
 <li><a class="reference internal" href="#fold-unfold-tree">Baum einklappen/aufklappen</a></li>
 <li><a class="reference internal" href="#select-the-current-week">Markiere die aktuelle Woche</a></li>
 <li><a class="reference internal" href="#current-year">Aktuelles Jahr</a></li>
-<li><a class="reference internal" href="#meeting-filter">Zusammenkunftsfilter</a></li>
+<li><a class="reference internal" href="#meeting-selector">Zusammenkunftsauswahl</a></li>
 <li><a class="reference internal" href="#search">Suchen</a><ul>
 <li><a class="reference internal" href="#how-works-searching">Wie wird gesucht?</a></li>
 <li><a class="reference internal" href="#search-options">Suchoptionen</a></li>
-<li><a class="reference internal" href="#jump-to-matches">Übereinstimmungen anspringen</a><ul>
-<li><a class="reference internal" href="#mark-all-matches">Markiere alle Übereinstimmungen</a></li>
-<li><a class="reference internal" href="#previous-match">Vorherige Übereinstimmung</a></li>
-<li><a class="reference internal" href="#next-match">Nächste Übereinstimmung</a></li>
+<li><a class="reference internal" href="#jump-to-matches">Fundstellen anspringen</a><ul>
+<li><a class="reference internal" href="#mark-all-matches">Markiere alle Fundstellen</a></li>
+<li><a class="reference internal" href="#previous-match">Vorherige Fundstelle</a></li>
+<li><a class="reference internal" href="#next-match">Nächste Fundstelle</a></li>
 </ul>
 </li>
 </ul>
@@ -288,7 +288,7 @@
         <li class="right" >
           <a href="menubar.html" title="Menübar"
              >zurück</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">TMOrganizer 2.6.0 Dokumentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">TMOrganizer 2.7.0 Dokumentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Elemente</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">Toolbar</a></li> 
       </ul>

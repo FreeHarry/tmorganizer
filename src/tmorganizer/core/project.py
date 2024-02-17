@@ -74,6 +74,10 @@ Project database version history:
 
 1.11.0
 - Add node attribute 'study_point' for JNode.
+
+1.12.0
+- Add attribute 'topics' to project properties.
+- Add student attributes 'extern' and 'congregation'.
 """
 
 import datetime
@@ -146,6 +150,7 @@ class Project:
             r"notes": "",
             r"categories": Categories(),
             r"studies": Studies(),
+            r"topics": Topics(),
         }
         self.mmodels = sets.MeetingModels()
         self.mblocker = sets.MeetingBlocker()
@@ -172,12 +177,13 @@ class Project:
         atypes = len(self.properties["categories"].atypes)
         asstypes = len(self.properties["categories"].asstypes)
         studytables = len(self.properties["studies"])
+        topic_categories = len(self.properties["topics"])
         mmodels = len(self.mmodels.models)
         mblocker = len(self.mblocker.blockers)
         msg = (
             "{} {} meetings, {} students, {} sgroups, {} atypes, "
-            "{} asstypes, {} study tables, {} mmodels, {} mblocker"
-            ", in {:.3f} sec"
+            "{} asstypes, {} study tables, {} topic categories, {} mmodels, "
+            "{} mblocker, in {:.3f} sec"
         ).format(
             mode,
             meetings,
@@ -186,6 +192,7 @@ class Project:
             atypes,
             asstypes,
             studytables,
+            topic_categories,
             mmodels,
             mblocker,
             duration,
@@ -321,8 +328,9 @@ class Project:
         if self.version < (1, 12, 0):
             if isinstance(data, units.Student):
                 # Add new attribute 'extern' for differ between intern and
-                # extern students.
+                # extern students, as well as attribute `congregation`.
                 data.extern = False
+                data.congregation = ""
 
         return data
 
@@ -962,3 +970,23 @@ class Studies(dict):
             if study_src not in state:
                 state[study_src] = []
         self.update(state)
+
+
+class Topics(dict):
+    def __init__(self, *args, **kwargs):
+        """
+        Stores the user defined topics by its category.
+        """
+        super().__init__(*args, **kwargs)
+
+    # ========== #
+
+    def __getstate__(self):
+        """
+        Return the object which should be pickled upon unpickling as the
+        contents for the instance.
+
+        We need using '__getstate__', since by default it will return 'None' for
+        'dict' classes and then '__setstate__' would not be called.
+        """
+        return self

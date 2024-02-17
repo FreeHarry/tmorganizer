@@ -56,9 +56,9 @@ class StudentManager(wx.Dialog):
         self.tb1 = wx.ToolBar(self, -1, style=wx.TB_FLAT | wx.TB_NODIVIDER)
         self.tb1.SetToolBitmapSize((16, 16))
 
-        bmp = imglib.bmp(r"student")
+        bmp = imglib.bmp(r"student-add")
         item = self.tb1.AddTool(-1, "", bmp, _("Add a new student"))
-        self.Bind(wx.EVT_TOOL, self.insert_new_student, item)
+        self.Bind(wx.EVT_TOOL, self.add_new_student, item)
 
         bmp = imglib.bmp(r"vcard")
         item = self.tb1.AddTool(
@@ -67,9 +67,6 @@ class StudentManager(wx.Dialog):
         self.Bind(wx.EVT_TOOL, self.import_student_data, item)
 
         self.tb1.AddSeparator()
-
-        self.searchc1 = searchctrl.SearchCtrl(self)
-        self.searchc1.Bind(wx.EVT_TEXT, self.search)
 
         #
         self.tb2 = wx.ToolBar(
@@ -82,9 +79,19 @@ class StudentManager(wx.Dialog):
         self.Bind(wx.EVT_TOOL, self.set_filter_columns, item)
         self.choose_filter_cols_item = item
 
+        # Search control
+        self.searchc1 = searchctrl.SearchCtrl(self)
+        self.searchc1.Bind(wx.EVT_TEXT, self.search)
+
         #
         self.tb3 = wx.ToolBar(self, -1, style=wx.TB_FLAT | wx.TB_NODIVIDER)
         self.tb3.SetToolBitmapSize((16, 16))
+
+        bmp = self.get_student_scope_bmp(conf.opt["slist/studentScope"])
+        item = self.tb3.AddTool(
+            -1, "", bmp, _("Toggle student scope (All|Intern|Extern)")
+        )
+        self.Bind(wx.EVT_TOOL, self.toggle_student_scope, item)
 
         bmp = imglib.bmp(r"show-hidden")
         item = self.tb3.AddTool(
@@ -144,8 +151,8 @@ class StudentManager(wx.Dialog):
 
         sizer = wx.BoxSizer(wx.HORIZONTAL)
         sizer.Add(self.tb1, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 0)
-        sizer.Add(self.searchc1, 1, wx.EXPAND | wx.RIGHT, 0)
         sizer.Add(self.tb2, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 0)
+        sizer.Add(self.searchc1, 1, wx.EXPAND | wx.RIGHT, 0)
         sizer.Add(self.tb3, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 0)
 
         sizer2 = wx.BoxSizer(wx.HORIZONTAL)
@@ -254,7 +261,7 @@ class StudentManager(wx.Dialog):
 
             item = wx.MenuItem(popupmenu, -1, _("Add new") + "\tCtrl+I")
             popupmenu.Append(item)
-            self.Bind(wx.EVT_MENU, self.insert_new_student, item)
+            self.Bind(wx.EVT_MENU, self.add_new_student, item)
 
             item = wx.MenuItem(popupmenu, -1, _("Import students"))
             popupmenu.Append(item)
@@ -292,7 +299,7 @@ class StudentManager(wx.Dialog):
 
         item = wx.MenuItem(popupmenu, -1, _("Add new") + "\tCtrl+I")
         popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, self.insert_new_student, item)
+        self.Bind(wx.EVT_MENU, self.add_new_student, item)
 
         item = wx.MenuItem(popupmenu, -1, _("Import students"))
         popupmenu.Append(item)
@@ -376,8 +383,6 @@ class StudentManager(wx.Dialog):
     def update_student_list(self, *args):
         self.lrt_scheduler.add_wx(self.search_to_filter, *args)
 
-    # ========== #
-
     def search_to_filter(self, selection=None):
         # Build search filter function; filters can separated with "|"
         findstr = self.searchc1.GetValue()
@@ -385,27 +390,46 @@ class StudentManager(wx.Dialog):
             search_filter = None
         else:
             regex = re.compile(ubase.get_enhanced_findstr(findstr), re.I)
-            search_filter = lambda x: regex.match(x)
+            search_filter = regex.match
         # Set search columns
         columns = self.filter_cols
         if not columns:
             columns = range(self.studentlist.GetColumnCount())
 
+        # Build student scope filter function
+        scope = conf.opt["slist/studentScope"]
+
+        def scope_filter(x):
+            return (
+                (scope == 1 and not x.extern)
+                or (scope == 2 and x.extern)
+                or not scope
+            )
+
         # Searcher
         def _searcher(student):
             # First check global showing state
             if not (conf.opt["slist/showAllStudents"] or student.is_active()):
-                return
+                return False
+
+            # Check  student scope filter
+            if not scope_filter(student):
+                return False
 
             # Second check input filter
             if not search_filter:
                 return True
 
-            for col in columns:
-                self.lrt_scheduler.interrupt(wx_yield=True)
-                value = self.studentlist.get_item_text_from_data(student, col)
-                if search_filter(value):
-                    return True
+            self.lrt_scheduler.interrupt(wx_yield=True)
+
+            # Combine the values of the selected columns, separated by one
+            # blank, to one single search value.
+            value = " ".join(
+                self.studentlist.get_item_text_from_data(student, col)
+                for col in columns
+            )
+            if search_filter(value):
+                return True
 
         # Find last selection, before update the list
         if selection is None:
@@ -443,6 +467,34 @@ class StudentManager(wx.Dialog):
         msg, used_vars = replacer.replace(template)
         self.detailswin.set_page(msg)
 
+    # ========== #
+
+    def get_student_scope_bmp(self, state):
+        if state == 1:
+            return imglib.bmp(r"intern")
+        elif state == 2:
+            return imglib.bmp(r"extern")
+        else:
+            return imglib.bmp(r"global")
+
+    def toggle_student_scope(self, evt):
+        item = self.tb3.GetToolByPos(evt.GetInt())
+        state = conf.opt["slist/studentScope"] + 1
+        if state == 3:
+            state = 0
+        conf.opt["slist/studentScope"] = state
+        bmp = self.get_student_scope_bmp(state)
+        item.SetNormalBitmap(bmp)
+        self.tb3.Realize()
+        self.update_student_list()
+
+    def show_passive_students(self, evt):
+        state = conf.opt["slist/showAllStudents"] ^ 1
+        conf.opt["slist/showAllStudents"] = state
+        self.show_all_item.Toggle(state)
+        self.tb3.Realize()
+        self.update_student_list()
+
     def toggle_details(self, evt):
         sashpos = self.splitwin.GetSashPosition()
         if self.splitwin.IsSplit():
@@ -453,13 +505,6 @@ class StudentManager(wx.Dialog):
                 self.studentlist, self.detailswin, sashpos
             )
             self.cache_changed(None)
-
-    def show_passive_students(self, evt):
-        state = conf.opt["slist/showAllStudents"] ^ 1
-        conf.opt["slist/showAllStudents"] = state
-        self.show_all_item.Toggle(state)
-        self.tb3.Realize()
-        self.update_student_list()
 
     # ========== #
 
@@ -649,7 +694,7 @@ class StudentManager(wx.Dialog):
 
         dlg.Destroy()
 
-    def insert_new_student(self, evt):
+    def add_new_student(self, evt):
         student = units.Student()
         dlg = studenteditdlg.StudentEditDialog(
             self, [student], _("Add new student")

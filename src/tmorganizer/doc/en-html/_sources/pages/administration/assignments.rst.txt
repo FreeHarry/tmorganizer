@@ -76,11 +76,12 @@ The engine reacts instantly, while inputting. Note the following details.
 Default
 ^^^^^^^
 
-By default, the filter engine supports `wildcards`. The asterisk
-sign (``*``) matches zero or more characters and the question mark (``?``)
-matches a single character. In the filter menu you can choose whether you want
-to ignore upper/lower case or not. Each cell object of the Assignment list is
-filtered separately.
+By default, the filter engine supports `wildcards`. The asterisk sign (``*``)
+matches zero or more characters and the question mark (``?``) matches a single
+character. In the filter menu you can choose whether you want to ignore
+upper/lower case or not. The filter engine checks the pattern against the
+combined value, which is built out of the cell objects content, related to the
+selected columns.
 
 Furthermore, with a vertical bar (``|``) you can separate several texts and
 filter for it at once. Then, each text will be treated separately.

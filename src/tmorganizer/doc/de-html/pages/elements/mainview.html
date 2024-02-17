@@ -7,13 +7,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Hauptansicht &#8212; TMOrganizer 2.6.0 Dokumentation</title>
+    <title>Hauptansicht &#8212; TMOrganizer 2.7.0 Dokumentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
     <link rel="stylesheet" type="text/css" href="../../_static/bizstyle.css?v=532c1bf3" />
-    <link rel="stylesheet" type="text/css" href="../../_static/bizstyle-custom.css?v=2d0cd3b7" />
-    <link rel="stylesheet" type="text/css" href="../../_static/colors.css?v=a66d6bec" />
+    <link rel="stylesheet" type="text/css" href="../../_static/bizstyle-custom.css?v=032b6396" />
+    <link rel="stylesheet" type="text/css" href="../../_static/colors.css?v=5e2afaea" />
     
-    <script src="../../_static/documentation_options.js?v=d346102e"></script>
+    <script src="../../_static/documentation_options.js?v=a2935a77"></script>
     <script src="../../_static/doctools.js?v=888ff710"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/translations.js?v=70a09b52"></script>
@@ -39,7 +39,7 @@
         <li class="right" >
           <a href="index.html" title="Elemente"
              accesskey="P">zurück</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">TMOrganizer 2.6.0 Dokumentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">TMOrganizer 2.7.0 Dokumentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Elemente</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">Hauptansicht</a></li> 
       </ul>
@@ -135,14 +135,19 @@
 <p>Über ein Kontextmenü in der Liste erhält man die Möglichkeit einen Teilnehmer direkt in der <a class="reference internal" href="../administration/students.html"><span class="doc">Teilnehmerverwaltung</span></a> zu öffnen. Dort kann man einen Teilnehmer auch als aktiv oder passiv setzen.</p>
 <section id="advanced-filter">
 <h3>Erweiterte Filter<a class="headerlink" href="#advanced-filter" title="Link to this heading">¶</a></h3>
-<p>Die erweiterten Filter ermöglichen eine sehr spezifische Eingrenzung der Teilnehmer nach Gruppen, Geschlecht, ... Außerdem lässt sich kontrollieren nach welchen Aufgaben- und Assistenttypen die nächste Zuteilung berechnet werden soll. Beides führt zu mehr Transparenz und erleichtert das Zuweisen.</p>
+<p>Die erweiterten Filter ermöglichen eine sehr spezifische Eingrenzung der Teilnehmer nach Gruppen, Geschlecht, und Bereich.</p>
+<p>Außerdem lässt sich kontrollieren nach welchen Aufgaben- und Assistenttypen die nächste Zuteilung berechnet werden soll. Beides führt zu mehr Transparenz und erleichtert das Zuweisen.</p>
 <section id="filter-student-groups">
 <h4>Filtern von Teilnehmergruppen<a class="headerlink" href="#filter-student-groups" title="Link to this heading">¶</a></h4>
 <p>Hier kannst du die Teilnehmer in Abhängigkeit zu definierten Teilnehmergruppen filtern. Über den Selektionsmodus der Gruppen können Teilnehmer beliebig eingeschlossen, ausgeschlossen oder ignoriert werden. Gleichzeitig kann die Eingrenzung über zwei logische Operatoren <code class="docutils literal notranslate"><span class="pre">OR</span></code> and <code class="docutils literal notranslate"><span class="pre">AND</span></code> (je nach Schalterstellung) weiter beeinflusst werden. Zum Verwalten der Teilnehmergruppen siehe bitte die <a class="reference internal" href="menubar.html#properties"><span class="std std-ref">Projekteigenschaften</span></a>.</p>
 </section>
-<section id="filter-assignment-and-assistant-types">
-<h4>Filtern von Aufgaben- und Assistenttypen<a class="headerlink" href="#filter-assignment-and-assistant-types" title="Link to this heading">¶</a></h4>
-<p>Durch eine entsprechende Selektion kann man die nächste Zuteilung in Bezug zu einem oder mehreren bestimmten Typen steuern. Dies ermöglicht einem eine Übersicht darüber, ob ein Typ einem Teilnehmer bereits zugeteilt wurde und welcher Teilnehmer der nächste ist, der diesem zugeteilt werden sollte. Zum Verwalten der Typen siehe die <a class="reference internal" href="menubar.html#properties"><span class="std std-ref">Projekteigenschaften</span></a>.</p>
+<section id="filter-assignment-types">
+<h4>Filtern von Aufgabentypen<a class="headerlink" href="#filter-assignment-types" title="Link to this heading">¶</a></h4>
+<p>Durch eine entsprechende Selektion kann man die nächste Zuteilung in Bezug zu einem oder mehreren bestimmten Aufgabentypen steuern. Dies ermöglicht einem eine Übersicht darüber, ob ein Aufgabentyp einem Teilnehmer bereits zugeteilt wurde und welcher Teilnehmer der nächste ist, der diesem zugeteilt werden sollte. Zum Verwalten der Aufgabentypen siehe die <a class="reference internal" href="menubar.html#properties"><span class="std std-ref">Projekteigenschaften</span></a>.</p>
+</section>
+<section id="filter-assistant-types">
+<h4>Filtern von Assistenttypen<a class="headerlink" href="#filter-assistant-types" title="Link to this heading">¶</a></h4>
+<p>Wie oben, aber für Assistenttypen.</p>
 </section>
 <section id="selection-mode">
 <h4>Selektionsmodus<a class="headerlink" href="#selection-mode" title="Link to this heading">¶</a></h4>
@@ -178,13 +183,16 @@
 <h4>Weitere Optionen<a class="headerlink" href="#additional-options" title="Link to this heading">¶</a></h4>
 <table class="docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><img alt="" src="../../_images/group.png" /></p></td>
+<tr class="row-odd"><td><p><img alt="" src="../../_images/global.png" /> | <img alt="" src="../../_images/intern.png" /> | <img alt="" src="../../_images/extern.png" /></p></td>
+<td><p>Filtert den Teilnehmerbereich (Alle|Männlich|Weiblich).</p></td>
+</tr>
+<tr class="row-even"><td><p><img alt="" src="../../_images/group.png" /> | <img alt="" src="../../_images/student-male.png" /> | <img alt="" src="../../_images/student-female.png" /></p></td>
 <td><p>Filtert das Geschlecht der Teilnehmer (Alle|Männlich|Weiblich).</p></td>
 </tr>
-<tr class="row-even"><td><p><img alt="" src="../../_images/show-hidden.png" /></p></td>
+<tr class="row-odd"><td><p><img alt="" src="../../_images/show-hidden.png" /> | <img alt="" src="../../_images/hide-hidden.png" /></p></td>
 <td><p>Ein- oder Ausblenden passiver Teilnehmer.</p></td>
 </tr>
-<tr class="row-odd"><td><p><img alt="" src="../../_images/clear.png" /></p></td>
+<tr class="row-even"><td><p><img alt="" src="../../_images/clear.png" /></p></td>
 <td><p>Setzt alle gesetzten Filter zurück.</p></td>
 </tr>
 </tbody>
@@ -232,6 +240,7 @@
 <span id="assign-edit-dlg"></span><h4>3. Zuweisen oder Ändern mit dem Aufgaben-Edit-Dialog<a class="headerlink" href="#allocating-or-modifying-with-the-assignment-edit-dialog" title="Link to this heading">¶</a></h4>
 <p>Im Aufgaben-Edit-Dialog können Aufgaben direkt bearbeitet werden. Er lässt sich mit Doppelklick auf das Objekt oder über das Kontextmenü öffnen. Dabei ist es möglich mehrere Aufgaben gleichzeitig zu editieren. Ungleiche Einträge werden durch <code class="docutils literal notranslate"><span class="pre">...</span></code> und eine unterschiedliche Hintergrundfarbe ersichtlich.</p>
 <p>Aus den Felder <code class="docutils literal notranslate"><span class="pre">Länge</span></code> und <code class="docutils literal notranslate"><span class="pre">Extra</span></code> ergibt sich die Gesamtlänge der Aufgabe. Sie wird zur Berechnung des exakten Aufgabenzeitpunkts verwendet. Im Feld <code class="docutils literal notranslate"><span class="pre">Länge</span></code> kann man die Längenangabe (in Minuten) auch innerhalb zusätzlichen Text einschließen. Enthält der Text keine Längenangabe wird mit Länge <code class="docutils literal notranslate"><span class="pre">0</span></code> gerechnet.</p>
+<p>Um ein Standardthema als Aufgabentitel einzufügen, klicke einfach auf den Button neben dem Titelfeld und öffne den Themen-Auswahl-Dialog. Es zeigt eine Liste aller Themen nach Kategorie und indiziert für jedes Thema die Anzahl und die Daten aller vorherigen Zuteilungen (beschränkt auf den implizierten Zusammenkunftstyp). Durch Drücken von <code class="docutils literal notranslate"><span class="pre">Ok</span></code> wird das ausgewählte Thema in die Aufgabe übernommen. Zum Verwalten der Standardthemen siehe bitte die <a class="reference internal" href="menubar.html#properties"><span class="std std-ref">Projekteigenschaften</span></a>.</p>
 </section>
 <section id="swap-students-in-assignments">
 <h4>4. Teilnehmer in Aufgaben tauschen<a class="headerlink" href="#swap-students-in-assignments" title="Link to this heading">¶</a></h4>
@@ -321,7 +330,8 @@
 <li><a class="reference internal" href="#student-list">Teilnehmerliste</a><ul>
 <li><a class="reference internal" href="#advanced-filter">Erweiterte Filter</a><ul>
 <li><a class="reference internal" href="#filter-student-groups">Filtern von Teilnehmergruppen</a></li>
-<li><a class="reference internal" href="#filter-assignment-and-assistant-types">Filtern von Aufgaben- und Assistenttypen</a></li>
+<li><a class="reference internal" href="#filter-assignment-types">Filtern von Aufgabentypen</a></li>
+<li><a class="reference internal" href="#filter-assistant-types">Filtern von Assistenttypen</a></li>
 <li><a class="reference internal" href="#selection-mode">Selektionsmodus</a></li>
 <li><a class="reference internal" href="#logical-operators">Logische Operatoren</a></li>
 <li><a class="reference internal" href="#additional-options">Weitere Optionen</a></li>
@@ -403,7 +413,7 @@
         <li class="right" >
           <a href="index.html" title="Elemente"
              >zurück</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">TMOrganizer 2.6.0 Dokumentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">TMOrganizer 2.7.0 Dokumentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Elemente</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">Hauptansicht</a></li> 
       </ul>

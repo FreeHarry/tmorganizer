@@ -86,7 +86,6 @@ class SchedulePanel(wx.Panel):
         if not treeitem:
             return
 
-        studentlist_selcount = self.parent.allocationlist.GetSelectedItemCount()
         selcount = win.GetSelectedItemsCount()
         level = win.item_to_level(treeitem)
 
@@ -268,8 +267,8 @@ class SchedulePanel(wx.Panel):
             if node.parent:
                 reference = node.parent, node.pos + 1
 
-        if show_err_msg and reference[0] == None:
-            msg = _("Choosen paste mode not allowed on this position!")
+        if show_err_msg and reference[0] is None:
+            msg = _("Chosen paste mode not allowed on this position!")
             msgdlg = wx.MessageDialog(
                 self, msg, _("Information"), wx.OK | wx.ICON_INFORMATION
             )

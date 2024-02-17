@@ -1,22 +1,38 @@
 # Changelog
 All notable changes to TMOrganizer will be documented in this file.
 
-## [2.7] - 2023-12-??
+## [2.7] - 2024-02-17
 
 ### Added
-- Unspecific meeting type blocker is sensitive to all types of meetings.
+- Topic catalog implemented (usable e.g. for public talks). It is manageable via
+  the project properties. Defined topics are available when creating and editing
+  assignments.
+- Add Student attributes 'congregation' and 'extern' to distinguish between
+  intern and extern students (from another congregation).
+- Allow to switch between intern and extern students within all relevant views
+  and dialogs.
+- Support adding new students directly from inside the Assignment-Edit-Dialog
+  and Name-Edit-Dialog.
 - Double click on the arrow between the dates in the Blocker-Edit-Dialog and
   Absence-Edit-Dialog will copy the start date to the end date field.
-- Add Student attribute 'extern' to differ between intern and extern students
-  (from another congregation).
-- Allow to switch between intern and extern students in the Allocation list of
-  the Main view.
-- New student-specific variable 's_extern' and 's_extern_str' for printing.
+- Unspecific meeting type blocker is sensitive to all types of meetings.
+- New student-specific variables 's_congregation', 's_extern' and 's_extern_str'
+  for printing.
+- Filter patterns are now verify the combined value of the cell objects content,
+  related to the selected columns. This applies for all filter fields of the
+  application.
+- Meeting selector in the Assignment manager.
 
 ### Changed
+- Column 'Meeting' added into the Assignment manager and Assignment list.
 - Update project database to version 1.12.0.
 
 ### Fixed
+- Unfilled columns for 'Counter' and 'Last date' within the Study-Edit-Dialog.
+- Unexpected search when opening the search menu in the Main view.
+- Filtering in Allocation list stops working, after reopen a project within the
+  same session.
+- Various optimizations and partial code refactoring.
 - Minor bugfixes and stability improvements.
 
 ## [2.6] - 2023-12-17
@@ -45,7 +61,7 @@ All notable changes to TMOrganizer will be documented in this file.
 ## [2.5] - 2023-10-30
 
 ### Added
-- Meeting filter/selector in Main view.
+- Meeting selector in Main view.
 - New checkbox 'Family name first (before the first name)' on the tab 'Display'
   of application settings.
 - Failed Email-Notifications are listed by name at the end of the notification

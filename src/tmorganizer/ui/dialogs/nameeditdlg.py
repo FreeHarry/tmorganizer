@@ -15,6 +15,7 @@ from wx.lib import scrolledpanel as scrollPanel
 from tmorganizer import conf, imglib
 from tmorganizer.core import agents, units
 from tmorganizer.ui import baselist
+from tmorganizer.ui.dialogs import studenteditdlg
 from tmorganizer.utils import ubase
 
 COLUMNS = (
@@ -164,6 +165,11 @@ class NameEditPanel(wx.Panel):
         self.Bind(wx.EVT_MENU, ablib.etc.ffunc(self.remove_name, num), item)
 
         popupmenu.AppendSeparator()
+        item = wx.MenuItem(popupmenu, -1, _("Add new student"))
+        popupmenu.Append(item)
+        self.Bind(wx.EVT_MENU, ablib.etc.ffunc(self.add_new_student, num), item)
+
+        popupmenu.AppendSeparator()
         submenu = wx.Menu()
         for n, name in enumerate(self.get_name_list()):
             if n != num:
@@ -214,9 +220,12 @@ class NameEditPanel(wx.Panel):
             -1,
             self.node.get_name_str(),
             style=wx.TE_RICH2 | wx.TE_READONLY,
+            # style=wx.TE_RICH2,
         )
         if self.node.name[0] == conf.JOKER:
             self.tc1.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
+
+        # self.tc1.AutoComplete([s.get_name_str() for s in conf.p.students])
 
         bmp = imglib.bmp(r"student")
         self.btn_edit = wx.Button(self.spanel, -1, style=wx.BU_EXACTFIT)
@@ -395,6 +404,26 @@ class NameEditPanel(wx.Panel):
 
         self.update_assistant_lines()
 
+    def add_new_student(self, num):
+        student = units.Student()
+        dlg = studenteditdlg.StudentEditDialog(
+            self, [student], _("Add new student")
+        )
+        if dlg.ShowModal() == wx.ID_OK:
+            conf.p.students.set(student)
+            wx.GetApp().GetTopWindow().set_modify(True)
+            newname = student.name
+            if num == 0:
+                self.node.name = newname
+                self.tc1.SetValue(ubase.dispname(newname))
+            else:
+                name = self.get_name_list()[num]
+                self.node.replace_assistant(name, newname)
+                self.node.assistants[newname] = 1
+                self.update_assistant_lines()
+
+        dlg.Destroy()
+
 
 class NameEditDialog(wx.Dialog):
     def __init__(self, parent, node):
@@ -505,7 +534,21 @@ class NameChoiceDialog(wx.Dialog):
             style=wx.ALIGN_LEFT | wx.ST_ELLIPSIZE_END,
         )
 
-        bmp = imglib.bmp(r"delete")
+        bmp = self.get_student_scope_bmp(conf.opt["nedlg/studentScope"])
+        self.btn_student_scope = wx.Button(self, -1, style=wx.BU_EXACTFIT)
+        self.btn_student_scope.SetToolTip(
+            _("Toggle student scope (All|Intern|Extern)")
+        )
+        self.btn_student_scope.SetBitmap(bmp)
+        self.btn_student_scope.Bind(wx.EVT_BUTTON, self.toggle_student_scope)
+
+        bmp = imglib.bmp(r"student-add")
+        self.btn_add = wx.Button(self, -1, style=wx.BU_EXACTFIT)
+        self.btn_add.SetToolTip(_("Add a new student"))
+        self.btn_add.SetBitmap(bmp)
+        self.Bind(wx.EVT_BUTTON, self.add_new_student, self.btn_add)
+
+        bmp = imglib.bmp(r"unselect")
         self.btn_del = wx.Button(self, -1, style=wx.BU_EXACTFIT)
         self.btn_del.SetToolTip(_("Remove selection"))
         self.btn_del.SetBitmap(bmp)
@@ -523,7 +566,14 @@ class NameChoiceDialog(wx.Dialog):
         # Sizing
         sizer = wx.BoxSizer(wx.HORIZONTAL)
         sizer.Add(self.st1, 1, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 30)
-        sizer.Add(self.btn_del, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 0)
+        sizer.Add(
+            self.btn_student_scope, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 2
+        )
+        sizer.Add(
+            wx.StaticLine(self, style=wx.LI_VERTICAL), 0, wx.EXPAND | wx.ALL, 5
+        )
+        sizer.Add(self.btn_add, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 2)
+        sizer.Add(self.btn_del, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 0)
 
         sizer2 = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
         sizer2.Add(self.namelist, 1, wx.EXPAND | wx.ALL, 0)
@@ -575,15 +625,29 @@ class NameChoiceDialog(wx.Dialog):
         self.namelist.ensure_selection_visible()
         self.namelist.SetFocus()
 
-    def update_list(self):
+    def update_list(self, selnames=[]):
         meetings = conf.p.meetings
-        selnames = self.namelist.get_selections_names()
+        if not selnames:
+            selnames = self.namelist.get_selections_names()
+
+        # Build student scope filter function
+        scope = conf.opt["nedlg/studentScope"]
+
+        def scope_filter(x):
+            return (
+                (scope == 1 and not x.extern)
+                or (scope == 2 and x.extern)
+                or not scope
+            )
 
         # Build allocation agents
         allocators = []
         for student in sorted(self.students):
             if not student.has_name():
                 continue
+            if not scope_filter(student):
+                continue
+
             nodes = meetings.get_nodes2name(student.name)
             node = nodes and nodes[-1] or None
 
@@ -595,6 +659,37 @@ class NameChoiceDialog(wx.Dialog):
         self.namelist.update_list(allocators)
         self.namelist.select_names(*selnames)
         self.namelist.ensure_selection_visible()
+
+    # ========== #
+
+    def get_student_scope_bmp(self, state):
+        if state == 1:
+            return imglib.bmp(r"intern")
+        elif state == 2:
+            return imglib.bmp(r"extern")
+        else:
+            return imglib.bmp(r"global")
+
+    def toggle_student_scope(self, evt):
+        state = conf.opt["nedlg/studentScope"] + 1
+        if state == 3:
+            state = 0
+        conf.opt["nedlg/studentScope"] = state
+        bmp = self.get_student_scope_bmp(state)
+        self.btn_student_scope.SetBitmap(bmp)
+        self.update_list()
+
+    def add_new_student(self, evt):
+        student = units.Student()
+        dlg = studenteditdlg.StudentEditDialog(
+            self, [student], _("Add new student")
+        )
+        if dlg.ShowModal() == wx.ID_OK:
+            conf.p.students.set(student)
+            wx.GetApp().GetTopWindow().set_modify(True)
+            self.students.append(student)
+            self.update_list([student.get_name_str()])
+        dlg.Destroy()
 
     # ========== #
 

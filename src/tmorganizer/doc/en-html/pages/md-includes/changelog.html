@@ -7,13 +7,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Changelog &#8212; TMOrganizer 2.6.0 documentation</title>
+    <title>Changelog &#8212; TMOrganizer 2.7.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
     <link rel="stylesheet" type="text/css" href="../../_static/bizstyle.css?v=532c1bf3" />
-    <link rel="stylesheet" type="text/css" href="../../_static/bizstyle-custom.css?v=2d0cd3b7" />
-    <link rel="stylesheet" type="text/css" href="../../_static/colors.css?v=a66d6bec" />
+    <link rel="stylesheet" type="text/css" href="../../_static/bizstyle-custom.css?v=032b6396" />
+    <link rel="stylesheet" type="text/css" href="../../_static/colors.css?v=5e2afaea" />
     
-    <script src="../../_static/documentation_options.js?v=ae39cb24"></script>
+    <script src="../../_static/documentation_options.js?v=dfec817d"></script>
     <script src="../../_static/doctools.js?v=888ff710"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/bizstyle.js"></script>
@@ -34,7 +34,7 @@
         <li class="right" >
           <a href="../annotations.html" title="Annotations"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">TMOrganizer 2.6.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">TMOrganizer 2.7.0 documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">Changelog</a></li> 
       </ul>
     </div>  
@@ -51,9 +51,50 @@
 <!-- -->
 <!-- The first line is skipped to have a different page title -->
 <section id="id1">
-<h2>[2.6] - 2023-12-17<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<h2>[2.7] - 2024-02-17<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <section id="added">
 <h3>Added<a class="headerlink" href="#added" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Topic catalog implemented (usable e.g. for public talks). It is manageable via
+the project properties. Defined topics are available when creating and editing
+assignments.</p></li>
+<li><p>Add Student attributes 'congregation' and 'extern' to distinguish between
+intern and extern students (from another congregation).</p></li>
+<li><p>Allow to switch between intern and extern students within all relevant views
+and dialogs.</p></li>
+<li><p>Support adding new students directly from inside the Assignment-Edit-Dialog
+and Name-Edit-Dialog.</p></li>
+<li><p>Double click on the arrow between the dates in the Blocker-Edit-Dialog and
+Absence-Edit-Dialog will copy the start date to the end date field.</p></li>
+<li><p>Unspecific meeting type blocker is sensitive to all types of meetings.</p></li>
+<li><p>New student-specific variables 's_congregation', 's_extern' and 's_extern_str'
+for printing.</p></li>
+<li><p>Filter patterns are now verify the combined value of the cell objects content,
+related to the selected columns. This applies for all filter fields of the
+application.</p></li>
+</ul>
+</section>
+<section id="changed">
+<h3>Changed<a class="headerlink" href="#changed" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Column 'Meeting' added into the Assignment manager and Assignment list.</p></li>
+<li><p>Update project database to version 1.12.0.</p></li>
+</ul>
+</section>
+<section id="fixed">
+<h3>Fixed<a class="headerlink" href="#fixed" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Unfilled columns for 'Counter' and 'Last date' within the Study-Edit-Dialog.</p></li>
+<li><p>Unexpected search when opening the search menu in the Main view.</p></li>
+<li><p>Various optimizations.</p></li>
+<li><p>Minor bugfixes and stability improvements.</p></li>
+</ul>
+</section>
+</section>
+<section id="id2">
+<h2>[2.6] - 2023-12-17<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<section id="id3">
+<h3>Added<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Support new L&amp;M meeting workbook format for 2024 upwards.</p></li>
 <li><p>Enhanced the Epub-Parser.</p></li>
@@ -65,8 +106,8 @@ properties.</p></li>
 <li><p>New node-specific variable 'n_study_point' and 'n_study_name' for printing.</p></li>
 </ul>
 </section>
-<section id="changed">
-<h3>Changed<a class="headerlink" href="#changed" title="Link to this heading">¶</a></h3>
+<section id="id4">
+<h3>Changed<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Upgrade to Python 3.11.7.</p></li>
 <li><p>Update project database to version 1.11.0.</p></li>
@@ -78,18 +119,18 @@ properties.</p></li>
 <li><p>Outdated Print template &quot;LMM Assignment sheet A6 (S-89 fill out)&quot;.</p></li>
 </ul>
 </section>
-<section id="fixed">
-<h3>Fixed<a class="headerlink" href="#fixed" title="Link to this heading">¶</a></h3>
+<section id="id5">
+<h3>Fixed<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Too big font size in some info dialogs.</p></li>
 <li><p>Minor bugfixes and stability improvements.</p></li>
 </ul>
 </section>
 </section>
-<section id="id2">
-<h2>[2.5] - 2023-10-30<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
-<section id="id3">
-<h3>Added<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<section id="id6">
+<h2>[2.5] - 2023-10-30<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
+<section id="id7">
+<h3>Added<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Meeting filter/selector in Main view.</p></li>
 <li><p>New checkbox 'Family name first (before the first name)' on the tab 'Display'
@@ -100,8 +141,8 @@ report.</p></li>
 the Assignment manager.</p></li>
 </ul>
 </section>
-<section id="id4">
-<h3>Changed<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<section id="id8">
+<h3>Changed<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>The default email password in the application settings is now stored in the
 user config directory instead of the temp-directory. If you use it, be aware
@@ -124,15 +165,15 @@ Package.</p></li>
 <li><p>Update project database to version 1.10.0.</p></li>
 </ul>
 </section>
-<section id="id5">
-<h3>Removed<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<section id="id9">
+<h3>Removed<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Html-Help manual in chm-format. The help manual is now provided as pure Html
 and is shown within the webbrowser.</p></li>
 </ul>
 </section>
-<section id="id6">
-<h3>Fixed<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<section id="id10">
+<h3>Fixed<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Invalid results when filtering the Student list of the Main view via the
 Advanced filter dialog.</p></li>
@@ -147,18 +188,18 @@ behavior.</p></li>
 </ul>
 </section>
 </section>
-<section id="id7">
-<h2>[2.4] - 2020-09-16<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
-<section id="id8">
-<h3>Added<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
+<section id="id11">
+<h2>[2.4] - 2020-09-16<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h2>
+<section id="id12">
+<h3>Added<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Report the version info of the TMOrganizer in the Project info window.</p></li>
 <li><p>Implement 'Yes to All' and 'No to All' confirmation buttons for already
 notified students in Email-Notifications.</p></li>
 </ul>
 </section>
-<section id="id9">
-<h3>Changed<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
+<section id="id13">
+<h3>Changed<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>The Print dialog will now remember all last selection combinations in an
 internal selection history.</p></li>
@@ -170,8 +211,8 @@ Assignment sheets'.</p></li>
 <li><p>Update project database to version 1.9.0.</p></li>
 </ul>
 </section>
-<section id="id10">
-<h3>Fixed<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
+<section id="id14">
+<h3>Fixed<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>LM-Meeting import fails because of breaking tree model matching when parsing
 epub files. Miss-matching weeks now are rejected silently without an error.</p></li>
@@ -183,10 +224,10 @@ when printing via the Default Print templates.</p></li>
 </ul>
 </section>
 </section>
-<section id="id11">
-<h2>[2.3] - 2020-04-06<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h2>
-<section id="id12">
-<h3>Changed<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h3>
+<section id="id15">
+<h2>[2.3] - 2020-04-06<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h2>
+<section id="id16">
+<h3>Changed<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>The website is now available via 'https'. Also the links within the
 TMOrganizer are changed to 'https'.</p></li>
@@ -194,8 +235,8 @@ TMOrganizer are changed to 'https'.</p></li>
 <li><p>Help manual updated and optimized.</p></li>
 </ul>
 </section>
-<section id="id13">
-<h3>Fixed<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
+<section id="id17">
+<h3>Fixed<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Failing language detection when importing epub files if the internal language
 identifier in the epub file is wrong.</p></li>
@@ -206,18 +247,18 @@ single weeks in epub files.</p></li>
 </section>
 <section id="post2-2019-08-03">
 <h2>[2.2.post2] - 2019-08-03<a class="headerlink" href="#post2-2019-08-03" title="Link to this heading">¶</a></h2>
-<section id="id14">
-<h3>Fixed<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h3>
+<section id="id18">
+<h3>Fixed<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Unexceptional cancellation when sending email notifications due a bug in the
 programming language Python 3.7 itself.</p></li>
 </ul>
 </section>
 </section>
-<section id="id15">
-<h2>[2.2] - 2019-07-31<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h2>
-<section id="id16">
-<h3>Added<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h3>
+<section id="id19">
+<h2>[2.2] - 2019-07-31<a class="headerlink" href="#id19" title="Link to this heading">¶</a></h2>
+<section id="id20">
+<h3>Added<a class="headerlink" href="#id20" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>New checkbox 'When swapping assignments' on the tab 'Warnings' of application
 settings.</p></li>
@@ -226,23 +267,23 @@ settings.</p></li>
 positioning-id of the assignment.</p></li>
 </ul>
 </section>
-<section id="id17">
-<h3>Changed<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h3>
+<section id="id21">
+<h3>Changed<a class="headerlink" href="#id21" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Show a dialog instead a menu when swapping assignments and allow the user to
 select which assignment attributes she/he wants to exchange.</p></li>
 <li><p>Some checkboxes on the tab 'Warnings' of application settings were renamed.</p></li>
 </ul>
 </section>
-<section id="id18">
-<h3>Removed<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h3>
+<section id="id22">
+<h3>Removed<a class="headerlink" href="#id22" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Checkbox 'Show always a selection menu after drag and drop swapping' and 'Ask
 while swapping assignments' on the tab 'Display' of application settings.</p></li>
 </ul>
 </section>
-<section id="id19">
-<h3>Fixed<a class="headerlink" href="#id19" title="Link to this heading">¶</a></h3>
+<section id="id23">
+<h3>Fixed<a class="headerlink" href="#id23" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Wrong dialog page opened when auto-showing notes in the project properties at
 application start.</p></li>
@@ -253,20 +294,20 @@ excluding it.</p></li>
 </ul>
 </section>
 </section>
-<section id="id20">
-<h2>[2.1.1] - 2019-02-09<a class="headerlink" href="#id20" title="Link to this heading">¶</a></h2>
-<section id="id21">
-<h3>Changed<a class="headerlink" href="#id21" title="Link to this heading">¶</a></h3>
+<section id="id24">
+<h2>[2.1.1] - 2019-02-09<a class="headerlink" href="#id24" title="Link to this heading">¶</a></h2>
+<section id="id25">
+<h3>Changed<a class="headerlink" href="#id25" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Allow importing meeting books if they have less meetings than weeks of the
 specific month. It can be necessary when the week of the Memorial is omitted.</p></li>
 </ul>
 </section>
 </section>
-<section id="id22">
-<h2>[2.1] - 2018-12-22<a class="headerlink" href="#id22" title="Link to this heading">¶</a></h2>
-<section id="id23">
-<h3>Added<a class="headerlink" href="#id23" title="Link to this heading">¶</a></h3>
+<section id="id26">
+<h2>[2.1] - 2018-12-22<a class="headerlink" href="#id26" title="Link to this heading">¶</a></h2>
+<section id="id27">
+<h3>Added<a class="headerlink" href="#id27" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>When inserting new absences in the Absence list already selected names are
 taken as preset into the Edit-Dialog.</p></li>
@@ -282,8 +323,8 @@ it is important to have set the right assignment types.</p></li>
 <li><p>Three new standard assignment types: 'Prolog', 'Epilog', 'Song'.</p></li>
 </ul>
 </section>
-<section id="id24">
-<h3>Changed<a class="headerlink" href="#id24" title="Link to this heading">¶</a></h3>
+<section id="id28">
+<h3>Changed<a class="headerlink" href="#id28" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Absent students are now permanently blocked for allocating.</p></li>
 <li><p>Output of study from Print template 'LMM Assignment sheet A6' removed. It
@@ -295,27 +336,27 @@ will cancel the installing process.</p></li>
 <li><p>Update project database to version 1.8.0.</p></li>
 </ul>
 </section>
-<section id="id25">
-<h3>Removed<a class="headerlink" href="#id25" title="Link to this heading">¶</a></h3>
+<section id="id29">
+<h3>Removed<a class="headerlink" href="#id29" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Checkbox 'Student absences' on the tab 'Warnings' of application settings.
 Student absences are now permanently blocked for allocating.</p></li>
 </ul>
 </section>
-<section id="id26">
-<h3>Fixed<a class="headerlink" href="#id26" title="Link to this heading">¶</a></h3>
+<section id="id30">
+<h3>Fixed<a class="headerlink" href="#id30" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Other minor bugfixes and improvements.</p></li>
 </ul>
 </section>
 </section>
-<section id="id27">
-<h2>[2.0] - 2018-12-12<a class="headerlink" href="#id27" title="Link to this heading">¶</a></h2>
+<section id="id31">
+<h2>[2.0] - 2018-12-12<a class="headerlink" href="#id31" title="Link to this heading">¶</a></h2>
 <p>This release will support also the changes of the Live-And-Ministry-Meetings for
 the year 2019. Please note, that already imported meetings from year 2019 have
 to be imported again.</p>
-<section id="id28">
-<h3>Added<a class="headerlink" href="#id28" title="Link to this heading">¶</a></h3>
+<section id="id32">
+<h3>Added<a class="headerlink" href="#id32" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Support L&amp;M meeting changes for 2019 and extracting the study from
 Live-And-Ministry-Meetings.</p></li>
@@ -335,8 +376,8 @@ the scheme info.</p></li>
 <li><p>New node-specific variables 'n_study_src', 'n_study_id' for printing.</p></li>
 </ul>
 </section>
-<section id="id29">
-<h3>Changed<a class="headerlink" href="#id29" title="Link to this heading">¶</a></h3>
+<section id="id33">
+<h3>Changed<a class="headerlink" href="#id33" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Adaptions for supporting the L&amp;M meeting changes for 2019.</p></li>
 <li><p>Redesign of the Assignment-Edit-Dialog for improving the accessibility and
@@ -358,8 +399,8 @@ into two variables 'n_mblocker' and 'n_mblocker_comment'.</p></li>
 <li><p>Update project database to version 1.7.0.</p></li>
 </ul>
 </section>
-<section id="id30">
-<h3>Removed<a class="headerlink" href="#id30" title="Link to this heading">¶</a></h3>
+<section id="id34">
+<h3>Removed<a class="headerlink" href="#id34" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Side panel with Studies from Student manager.</p></li>
 <li><p>Automatic study allocation.</p></li>
@@ -372,24 +413,24 @@ printing.</p></li>
 <li><p>Node-specific variables 'n_sdone', 'n_edone' for printing.</p></li>
 </ul>
 </section>
-<section id="id31">
-<h3>Fixed<a class="headerlink" href="#id31" title="Link to this heading">¶</a></h3>
+<section id="id35">
+<h3>Fixed<a class="headerlink" href="#id35" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Fix bug 'unknown encoding: idna' while update check is running.</p></li>
 <li><p>Other minor bugfixes and improvements.</p></li>
 </ul>
 </section>
 </section>
-<section id="id32">
-<h2>[1.7.4] - 2017-12-03<a class="headerlink" href="#id32" title="Link to this heading">¶</a></h2>
-<section id="id33">
-<h3>Added<a class="headerlink" href="#id33" title="Link to this heading">¶</a></h3>
+<section id="id36">
+<h2>[1.7.4] - 2017-12-03<a class="headerlink" href="#id36" title="Link to this heading">¶</a></h2>
+<section id="id37">
+<h3>Added<a class="headerlink" href="#id37" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Default Print templates available in Turkish language.</p></li>
 </ul>
 </section>
-<section id="id34">
-<h3>Changed<a class="headerlink" href="#id34" title="Link to this heading">¶</a></h3>
+<section id="id38">
+<h3>Changed<a class="headerlink" href="#id38" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>The Print dialog is now enhanced with the line 'Filter'. With it you can
 determine, whether whole meetings or only single nodes (in accordance with
@@ -397,26 +438,26 @@ the selection) to be printed with the chosen Print template.</p></li>
 <li><p>Optimizations at the Print templates and one new Print template 'UNI List A4'.</p></li>
 </ul>
 </section>
-<section id="id35">
-<h3>Fixed<a class="headerlink" href="#id35" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p>Bugfixes and minor improvements.</p></li>
-</ul>
-</section>
-</section>
-<section id="id36">
-<h2>[1.7.3] - 2017-11-19<a class="headerlink" href="#id36" title="Link to this heading">¶</a></h2>
-<section id="id37">
-<h3>Fixed<a class="headerlink" href="#id37" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p>Bugfixes and minor improvements.</p></li>
-</ul>
-</section>
-</section>
-<section id="id38">
-<h2>[1.7.2] - 2017-07-30<a class="headerlink" href="#id38" title="Link to this heading">¶</a></h2>
 <section id="id39">
-<h3>Changed<a class="headerlink" href="#id39" title="Link to this heading">¶</a></h3>
+<h3>Fixed<a class="headerlink" href="#id39" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Bugfixes and minor improvements.</p></li>
+</ul>
+</section>
+</section>
+<section id="id40">
+<h2>[1.7.3] - 2017-11-19<a class="headerlink" href="#id40" title="Link to this heading">¶</a></h2>
+<section id="id41">
+<h3>Fixed<a class="headerlink" href="#id41" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Bugfixes and minor improvements.</p></li>
+</ul>
+</section>
+</section>
+<section id="id42">
+<h2>[1.7.2] - 2017-07-30<a class="headerlink" href="#id42" title="Link to this heading">¶</a></h2>
+<section id="id43">
+<h3>Changed<a class="headerlink" href="#id43" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Before retrying the checking for write permissions, the project will be
 reloaded automatically.</p></li>
@@ -424,34 +465,34 @@ reloaded automatically.</p></li>
 (Normal, Locked, Open, Reserved).</p></li>
 </ul>
 </section>
-<section id="id40">
-<h3>Fixed<a class="headerlink" href="#id40" title="Link to this heading">¶</a></h3>
+<section id="id44">
+<h3>Fixed<a class="headerlink" href="#id44" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Minor bugfixes.</p></li>
 </ul>
 </section>
 </section>
-<section id="id41">
-<h2>[1.7.1] - 2017-07-23<a class="headerlink" href="#id41" title="Link to this heading">¶</a></h2>
-<section id="id42">
-<h3>Changed<a class="headerlink" href="#id42" title="Link to this heading">¶</a></h3>
+<section id="id45">
+<h2>[1.7.1] - 2017-07-23<a class="headerlink" href="#id45" title="Link to this heading">¶</a></h2>
+<section id="id46">
+<h3>Changed<a class="headerlink" href="#id46" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>In the Student manager it is now possible to reserve a specific study
 explicit for the next allocation.</p></li>
 <li><p>Update project database to version 1.6.0.</p></li>
 </ul>
 </section>
-<section id="id43">
-<h3>Fixed<a class="headerlink" href="#id43" title="Link to this heading">¶</a></h3>
+<section id="id47">
+<h3>Fixed<a class="headerlink" href="#id47" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Minor bugfixes.</p></li>
 </ul>
 </section>
 </section>
-<section id="id44">
-<h2>[1.7] - 2017-07-17<a class="headerlink" href="#id44" title="Link to this heading">¶</a></h2>
-<section id="id45">
-<h3>Added<a class="headerlink" href="#id45" title="Link to this heading">¶</a></h3>
+<section id="id48">
+<h2>[1.7] - 2017-07-17<a class="headerlink" href="#id48" title="Link to this heading">¶</a></h2>
+<section id="id49">
+<h3>Added<a class="headerlink" href="#id49" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>New function for checking the write permissions when working inside a cloud
 folder.</p>
@@ -474,8 +515,8 @@ is possible to swap the students of two selected assignments against each
 other. Swapping via drag-and-drop is still supported.</p></li>
 </ul>
 </section>
-<section id="id46">
-<h3>Changed<a class="headerlink" href="#id46" title="Link to this heading">¶</a></h3>
+<section id="id50">
+<h3>Changed<a class="headerlink" href="#id50" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Enhanced differentiation of the student mode in the Student Manager: Active,
 Passive, Archived.</p></li>
@@ -501,17 +542,17 @@ subdirectory instead to emulate the whole path into the backup root.</p></li>
 <li><p>Update project database to version 1.5.0.</p></li>
 </ul>
 </section>
-<section id="id47">
-<h3>Fixed<a class="headerlink" href="#id47" title="Link to this heading">¶</a></h3>
+<section id="id51">
+<h3>Fixed<a class="headerlink" href="#id51" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Minor bugfixes and optimizations.</p></li>
 </ul>
 </section>
 </section>
-<section id="id48">
-<h2>[1.6] - 2017-05-30<a class="headerlink" href="#id48" title="Link to this heading">¶</a></h2>
-<section id="id49">
-<h3>Added<a class="headerlink" href="#id49" title="Link to this heading">¶</a></h3>
+<section id="id52">
+<h2>[1.6] - 2017-05-30<a class="headerlink" href="#id52" title="Link to this heading">¶</a></h2>
+<section id="id53">
+<h3>Added<a class="headerlink" href="#id53" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>The correlation between the assignment type and the study category can be set
 explicit by a new dialog. It makes the allocation behavior transparent and
@@ -521,8 +562,8 @@ you start this version, it is recommended to check and maybe correct the
 default of this setting.</p></li>
 </ul>
 </section>
-<section id="id50">
-<h3>Changed<a class="headerlink" href="#id50" title="Link to this heading">¶</a></h3>
+<section id="id54">
+<h3>Changed<a class="headerlink" href="#id54" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Information within the Statusbar are more clearly.</p></li>
 <li><p>Enhanced Update info dialog.</p></li>
@@ -542,17 +583,17 @@ template 'LMM Agenda A4').</p></li>
 version &lt; 1.3.0 is no longer supported.</p></li>
 </ul>
 </section>
-<section id="id51">
-<h3>Fixed<a class="headerlink" href="#id51" title="Link to this heading">¶</a></h3>
+<section id="id55">
+<h3>Fixed<a class="headerlink" href="#id55" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Some important bugfixes, optimizations and GUI enhancements.</p></li>
 </ul>
 </section>
 </section>
-<section id="id52">
-<h2>[1.5.2] - 2017-04-17<a class="headerlink" href="#id52" title="Link to this heading">¶</a></h2>
-<section id="id53">
-<h3>Changed<a class="headerlink" href="#id53" title="Link to this heading">¶</a></h3>
+<section id="id56">
+<h2>[1.5.2] - 2017-04-17<a class="headerlink" href="#id56" title="Link to this heading">¶</a></h2>
+<section id="id57">
+<h3>Changed<a class="headerlink" href="#id57" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Default print templates</p>
 <ul>
@@ -568,33 +609,33 @@ for the inspection and a lot of corrections.</p></li>
 <li><p>Upgrade to Apache FOP 2.2.</p></li>
 </ul>
 </section>
-<section id="id54">
-<h3>Fixed<a class="headerlink" href="#id54" title="Link to this heading">¶</a></h3>
+<section id="id58">
+<h3>Fixed<a class="headerlink" href="#id58" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Minor bugfixes and optimizations.</p></li>
 </ul>
 </section>
 </section>
-<section id="id55">
-<h2>[1.5.1] - 2017-03-15<a class="headerlink" href="#id55" title="Link to this heading">¶</a></h2>
-<section id="id56">
-<h3>Changed<a class="headerlink" href="#id56" title="Link to this heading">¶</a></h3>
+<section id="id59">
+<h2>[1.5.1] - 2017-03-15<a class="headerlink" href="#id59" title="Link to this heading">¶</a></h2>
+<section id="id60">
+<h3>Changed<a class="headerlink" href="#id60" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Minor optimizations at the Epub-Parser and the translation catalogs (GUI
 and Print templates).</p></li>
 </ul>
 </section>
-<section id="id57">
-<h3>Fixed<a class="headerlink" href="#id57" title="Link to this heading">¶</a></h3>
+<section id="id61">
+<h3>Fixed<a class="headerlink" href="#id61" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Minor bugfixes.</p></li>
 </ul>
 </section>
 </section>
-<section id="id58">
-<h2>[1.5] - 2017-02-19<a class="headerlink" href="#id58" title="Link to this heading">¶</a></h2>
-<section id="id59">
-<h3>Added<a class="headerlink" href="#id59" title="Link to this heading">¶</a></h3>
+<section id="id62">
+<h2>[1.5] - 2017-02-19<a class="headerlink" href="#id62" title="Link to this heading">¶</a></h2>
+<section id="id63">
+<h3>Added<a class="headerlink" href="#id63" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Absence manager</p></li>
 <li><p>Quick-Allocate function.</p></li>
@@ -603,8 +644,8 @@ and Print templates).</p></li>
 Package.</p></li>
 </ul>
 </section>
-<section id="id60">
-<h3>Changed<a class="headerlink" href="#id60" title="Link to this heading">¶</a></h3>
+<section id="id64">
+<h3>Changed<a class="headerlink" href="#id64" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Main view</p>
 <ul>
@@ -634,32 +675,32 @@ readable.</p></li>
 <li><p>Upgrade to Python 3 and wxPython 4.</p></li>
 </ul>
 </section>
-<section id="id61">
-<h3>Fixed<a class="headerlink" href="#id61" title="Link to this heading">¶</a></h3>
+<section id="id65">
+<h3>Fixed<a class="headerlink" href="#id65" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Various bugfixes, optimizations and improvements on the GUI and CORE.</p></li>
 </ul>
 </section>
 </section>
-<section id="id62">
-<h2>[1.4.4] - 2016-10-20<a class="headerlink" href="#id62" title="Link to this heading">¶</a></h2>
-<section id="id63">
-<h3>Fixed<a class="headerlink" href="#id63" title="Link to this heading">¶</a></h3>
+<section id="id66">
+<h2>[1.4.4] - 2016-10-20<a class="headerlink" href="#id66" title="Link to this heading">¶</a></h2>
+<section id="id67">
+<h3>Fixed<a class="headerlink" href="#id67" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Minor bugfixes.</p></li>
 </ul>
 </section>
 </section>
-<section id="id64">
-<h2>[1.4.3] - 2016-09-21<a class="headerlink" href="#id64" title="Link to this heading">¶</a></h2>
-<section id="id65">
-<h3>Added<a class="headerlink" href="#id65" title="Link to this heading">¶</a></h3>
+<section id="id68">
+<h2>[1.4.3] - 2016-09-21<a class="headerlink" href="#id68" title="Link to this heading">¶</a></h2>
+<section id="id69">
+<h3>Added<a class="headerlink" href="#id69" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Update check interruption and if applicable show of progress update.</p></li>
 </ul>
 </section>
-<section id="id66">
-<h3>Changed<a class="headerlink" href="#id66" title="Link to this heading">¶</a></h3>
+<section id="id70">
+<h3>Changed<a class="headerlink" href="#id70" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>The homepage and the user manual are now available in two languages: English
 and German.</p></li>
@@ -667,17 +708,17 @@ and German.</p></li>
 in the English epub-files.</p></li>
 </ul>
 </section>
-<section id="id67">
-<h3>Fixed<a class="headerlink" href="#id67" title="Link to this heading">¶</a></h3>
+<section id="id71">
+<h3>Fixed<a class="headerlink" href="#id71" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Some minor bugfixes and optimizations.</p></li>
 </ul>
 </section>
 </section>
-<section id="id68">
-<h2>[1.4] - 2016-09-01<a class="headerlink" href="#id68" title="Link to this heading">¶</a></h2>
-<section id="id69">
-<h3>Added<a class="headerlink" href="#id69" title="Link to this heading">¶</a></h3>
+<section id="id72">
+<h2>[1.4] - 2016-09-01<a class="headerlink" href="#id72" title="Link to this heading">¶</a></h2>
+<section id="id73">
+<h3>Added<a class="headerlink" href="#id73" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>E-Mail notification: Assistants can be notified as 'Cc'.</p></li>
 <li><p>Copy text with CTRL+C in the Details View of the Main View.</p></li>
@@ -695,8 +736,8 @@ number of nodes in the project.</p></li>
 (Region: Portugal).</p></li>
 </ul>
 </section>
-<section id="id70">
-<h3>Changed<a class="headerlink" href="#id70" title="Link to this heading">¶</a></h3>
+<section id="id74">
+<h3>Changed<a class="headerlink" href="#id74" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Support email address changed; see the website.</p></li>
 <li><p>E-Mail notification: Instead setting the meeting time in the *.ics-files, it
@@ -711,23 +752,23 @@ a submenu.</p></li>
 <li><p>Enhanced tree parser; stability improvements.</p></li>
 </ul>
 </section>
-<section id="id71">
-<h3>Removed<a class="headerlink" href="#id71" title="Link to this heading">¶</a></h3>
+<section id="id75">
+<h3>Removed<a class="headerlink" href="#id75" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Package for the USB-installation.</p></li>
 </ul>
 </section>
-<section id="id72">
-<h3>Fixed<a class="headerlink" href="#id72" title="Link to this heading">¶</a></h3>
+<section id="id76">
+<h3>Fixed<a class="headerlink" href="#id76" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Some minor bugfixes and enhancements.</p></li>
 </ul>
 </section>
 </section>
-<section id="id73">
-<h2>[1.3] - 2016-06-30<a class="headerlink" href="#id73" title="Link to this heading">¶</a></h2>
-<section id="id74">
-<h3>Added<a class="headerlink" href="#id74" title="Link to this heading">¶</a></h3>
+<section id="id77">
+<h2>[1.3] - 2016-06-30<a class="headerlink" href="#id77" title="Link to this heading">¶</a></h2>
+<section id="id78">
+<h3>Added<a class="headerlink" href="#id78" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>New function in the Toolbar: 'Fold/unfold tree'.</p></li>
 <li><p>Name and assistant exchange in the Name-Edit-Dialog with one click.</p></li>
@@ -756,8 +797,8 @@ swapping'.</p></li>
 </li>
 </ul>
 </section>
-<section id="id75">
-<h3>Changed<a class="headerlink" href="#id75" title="Link to this heading">¶</a></h3>
+<section id="id79">
+<h3>Changed<a class="headerlink" href="#id79" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Modified, simplified license for the TMOrganizer (callable in the
 installation routine).</p></li>
@@ -776,14 +817,14 @@ on jw.org.</p></li>
 <li><p>Enhancements at the Live-And-Ministry-Meeting parser.</p></li>
 </ul>
 </section>
-<section id="id76">
-<h3>Removed<a class="headerlink" href="#id76" title="Link to this heading">¶</a></h3>
+<section id="id80">
+<h3>Removed<a class="headerlink" href="#id80" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Old, obsolete menu entry 'Import from old TMS-Project'.</p></li>
 </ul>
 </section>
-<section id="id77">
-<h3>Fixed<a class="headerlink" href="#id77" title="Link to this heading">¶</a></h3>
+<section id="id81">
+<h3>Fixed<a class="headerlink" href="#id81" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Many further bugfixes, enhancements and optimizations.</p></li>
 </ul>
@@ -795,60 +836,60 @@ on jw.org.</p></li>
 </ul>
 </section>
 </section>
-<section id="id78">
-<h2>[1.1.3] - 2016-03-06<a class="headerlink" href="#id78" title="Link to this heading">¶</a></h2>
-<section id="id79">
-<h3>Changed<a class="headerlink" href="#id79" title="Link to this heading">¶</a></h3>
+<section id="id82">
+<h2>[1.1.3] - 2016-03-06<a class="headerlink" href="#id82" title="Link to this heading">¶</a></h2>
+<section id="id83">
+<h3>Changed<a class="headerlink" href="#id83" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Enhancements at auto-setting the next study when allocating with
 drag-and-drop.</p></li>
 <li><p>The LMM-Agenda now prints the study, if there is one.</p></li>
 </ul>
 </section>
-<section id="id80">
-<h3>Fixed<a class="headerlink" href="#id80" title="Link to this heading">¶</a></h3>
+<section id="id84">
+<h3>Fixed<a class="headerlink" href="#id84" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Minor bugfixes.</p></li>
 </ul>
 </section>
 </section>
-<section id="id81">
-<h2>[1.1.2] - 2016-02-25<a class="headerlink" href="#id81" title="Link to this heading">¶</a></h2>
-<section id="id82">
-<h3>Added<a class="headerlink" href="#id82" title="Link to this heading">¶</a></h3>
+<section id="id85">
+<h2>[1.1.2] - 2016-02-25<a class="headerlink" href="#id85" title="Link to this heading">¶</a></h2>
+<section id="id86">
+<h3>Added<a class="headerlink" href="#id86" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Own homepage for the TMOrganizer available; see in menu 'Info'.</p></li>
 <li><p>Manually and automatically check for updates of the TMOrganizer; configurable
 in the Settings.</p></li>
 </ul>
 </section>
-<section id="id83">
-<h3>Fixed<a class="headerlink" href="#id83" title="Link to this heading">¶</a></h3>
+<section id="id87">
+<h3>Fixed<a class="headerlink" href="#id87" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Minor bugfixes.</p></li>
 </ul>
 </section>
 </section>
-<section id="id84">
-<h2>[1.1.1] - 2016-02-21<a class="headerlink" href="#id84" title="Link to this heading">¶</a></h2>
-<section id="id85">
-<h3>Changed<a class="headerlink" href="#id85" title="Link to this heading">¶</a></h3>
+<section id="id88">
+<h2>[1.1.1] - 2016-02-21<a class="headerlink" href="#id88" title="Link to this heading">¶</a></h2>
+<section id="id89">
+<h3>Changed<a class="headerlink" href="#id89" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>The LMM-Assignment sheet now prints the assignment comment, if there is one.</p></li>
 </ul>
 </section>
-<section id="id86">
-<h3>Fixed<a class="headerlink" href="#id86" title="Link to this heading">¶</a></h3>
+<section id="id90">
+<h3>Fixed<a class="headerlink" href="#id90" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Bugfix in iCalendar-file (Email notifications).</p></li>
 <li><p>Fix two minor bugs at allocating.</p></li>
 </ul>
 </section>
 </section>
-<section id="id87">
-<h2>[1.1] - 2016-02-20<a class="headerlink" href="#id87" title="Link to this heading">¶</a></h2>
-<section id="id88">
-<h3>Added<a class="headerlink" href="#id88" title="Link to this heading">¶</a></h3>
+<section id="id91">
+<h2>[1.1] - 2016-02-20<a class="headerlink" href="#id91" title="Link to this heading">¶</a></h2>
+<section id="id92">
+<h3>Added<a class="headerlink" href="#id92" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Meeting manager implemented; with it you can manage and organize various
 meeting templates.</p></li>
@@ -863,8 +904,8 @@ from the group definition.</p></li>
 <li><p>Import parser for Live-And-Ministry-Meetings in Turkish language.</p></li>
 </ul>
 </section>
-<section id="id89">
-<h3>Changed<a class="headerlink" href="#id89" title="Link to this heading">¶</a></h3>
+<section id="id93">
+<h3>Changed<a class="headerlink" href="#id93" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Lock the study in the Allocation dialog if no name is active.</p></li>
 <li><p>Display a message if you try to open more than one instance.</p></li>
@@ -872,15 +913,15 @@ from the group definition.</p></li>
 <li><p>Improvements and corrections in the help.</p></li>
 </ul>
 </section>
-<section id="id90">
-<h3>Fixed<a class="headerlink" href="#id90" title="Link to this heading">¶</a></h3>
+<section id="id94">
+<h3>Fixed<a class="headerlink" href="#id94" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Some minor bugfixes and enhancements.</p></li>
 </ul>
 </section>
 </section>
-<section id="id91">
-<h2>[1.0] - 2016-02-08<a class="headerlink" href="#id91" title="Link to this heading">¶</a></h2>
+<section id="id95">
+<h2>[1.0] - 2016-02-08<a class="headerlink" href="#id95" title="Link to this heading">¶</a></h2>
 <p>Initial release. The birth.</p>
 <hr class="docutils" />
 <p>The format is based on <a class="reference external" href="https://keepachangelog.com/en/1.0.0/">Keep a Changelog</a>
@@ -899,156 +940,162 @@ and this project adheres to <a class="reference external" href="https://semver.o
     <h3><a href="../../index.html">Table of Contents</a></h3>
     <ul>
 <li><a class="reference internal" href="#">Changelog</a><ul>
-<li><a class="reference internal" href="#id1">[2.6] - 2023-12-17</a><ul>
+<li><a class="reference internal" href="#id1">[2.7] - 2024-02-17</a><ul>
 <li><a class="reference internal" href="#added">Added</a></li>
 <li><a class="reference internal" href="#changed">Changed</a></li>
-<li><a class="reference internal" href="#removed">Removed</a></li>
 <li><a class="reference internal" href="#fixed">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id2">[2.5] - 2023-10-30</a><ul>
+<li><a class="reference internal" href="#id2">[2.6] - 2023-12-17</a><ul>
 <li><a class="reference internal" href="#id3">Added</a></li>
 <li><a class="reference internal" href="#id4">Changed</a></li>
-<li><a class="reference internal" href="#id5">Removed</a></li>
-<li><a class="reference internal" href="#id6">Fixed</a></li>
+<li><a class="reference internal" href="#removed">Removed</a></li>
+<li><a class="reference internal" href="#id5">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id7">[2.4] - 2020-09-16</a><ul>
-<li><a class="reference internal" href="#id8">Added</a></li>
-<li><a class="reference internal" href="#id9">Changed</a></li>
+<li><a class="reference internal" href="#id6">[2.5] - 2023-10-30</a><ul>
+<li><a class="reference internal" href="#id7">Added</a></li>
+<li><a class="reference internal" href="#id8">Changed</a></li>
+<li><a class="reference internal" href="#id9">Removed</a></li>
 <li><a class="reference internal" href="#id10">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id11">[2.3] - 2020-04-06</a><ul>
-<li><a class="reference internal" href="#id12">Changed</a></li>
-<li><a class="reference internal" href="#id13">Fixed</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#post2-2019-08-03">[2.2.post2] - 2019-08-03</a><ul>
+<li><a class="reference internal" href="#id11">[2.4] - 2020-09-16</a><ul>
+<li><a class="reference internal" href="#id12">Added</a></li>
+<li><a class="reference internal" href="#id13">Changed</a></li>
 <li><a class="reference internal" href="#id14">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id15">[2.2] - 2019-07-31</a><ul>
-<li><a class="reference internal" href="#id16">Added</a></li>
-<li><a class="reference internal" href="#id17">Changed</a></li>
-<li><a class="reference internal" href="#id18">Removed</a></li>
-<li><a class="reference internal" href="#id19">Fixed</a></li>
+<li><a class="reference internal" href="#id15">[2.3] - 2020-04-06</a><ul>
+<li><a class="reference internal" href="#id16">Changed</a></li>
+<li><a class="reference internal" href="#id17">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id20">[2.1.1] - 2019-02-09</a><ul>
+<li><a class="reference internal" href="#post2-2019-08-03">[2.2.post2] - 2019-08-03</a><ul>
+<li><a class="reference internal" href="#id18">Fixed</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id19">[2.2] - 2019-07-31</a><ul>
+<li><a class="reference internal" href="#id20">Added</a></li>
 <li><a class="reference internal" href="#id21">Changed</a></li>
+<li><a class="reference internal" href="#id22">Removed</a></li>
+<li><a class="reference internal" href="#id23">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id22">[2.1] - 2018-12-22</a><ul>
-<li><a class="reference internal" href="#id23">Added</a></li>
-<li><a class="reference internal" href="#id24">Changed</a></li>
-<li><a class="reference internal" href="#id25">Removed</a></li>
-<li><a class="reference internal" href="#id26">Fixed</a></li>
+<li><a class="reference internal" href="#id24">[2.1.1] - 2019-02-09</a><ul>
+<li><a class="reference internal" href="#id25">Changed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id27">[2.0] - 2018-12-12</a><ul>
-<li><a class="reference internal" href="#id28">Added</a></li>
-<li><a class="reference internal" href="#id29">Changed</a></li>
-<li><a class="reference internal" href="#id30">Removed</a></li>
-<li><a class="reference internal" href="#id31">Fixed</a></li>
+<li><a class="reference internal" href="#id26">[2.1] - 2018-12-22</a><ul>
+<li><a class="reference internal" href="#id27">Added</a></li>
+<li><a class="reference internal" href="#id28">Changed</a></li>
+<li><a class="reference internal" href="#id29">Removed</a></li>
+<li><a class="reference internal" href="#id30">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id32">[1.7.4] - 2017-12-03</a><ul>
-<li><a class="reference internal" href="#id33">Added</a></li>
-<li><a class="reference internal" href="#id34">Changed</a></li>
+<li><a class="reference internal" href="#id31">[2.0] - 2018-12-12</a><ul>
+<li><a class="reference internal" href="#id32">Added</a></li>
+<li><a class="reference internal" href="#id33">Changed</a></li>
+<li><a class="reference internal" href="#id34">Removed</a></li>
 <li><a class="reference internal" href="#id35">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id36">[1.7.3] - 2017-11-19</a><ul>
-<li><a class="reference internal" href="#id37">Fixed</a></li>
+<li><a class="reference internal" href="#id36">[1.7.4] - 2017-12-03</a><ul>
+<li><a class="reference internal" href="#id37">Added</a></li>
+<li><a class="reference internal" href="#id38">Changed</a></li>
+<li><a class="reference internal" href="#id39">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id38">[1.7.2] - 2017-07-30</a><ul>
-<li><a class="reference internal" href="#id39">Changed</a></li>
-<li><a class="reference internal" href="#id40">Fixed</a></li>
+<li><a class="reference internal" href="#id40">[1.7.3] - 2017-11-19</a><ul>
+<li><a class="reference internal" href="#id41">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id41">[1.7.1] - 2017-07-23</a><ul>
-<li><a class="reference internal" href="#id42">Changed</a></li>
-<li><a class="reference internal" href="#id43">Fixed</a></li>
+<li><a class="reference internal" href="#id42">[1.7.2] - 2017-07-30</a><ul>
+<li><a class="reference internal" href="#id43">Changed</a></li>
+<li><a class="reference internal" href="#id44">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id44">[1.7] - 2017-07-17</a><ul>
-<li><a class="reference internal" href="#id45">Added</a></li>
+<li><a class="reference internal" href="#id45">[1.7.1] - 2017-07-23</a><ul>
 <li><a class="reference internal" href="#id46">Changed</a></li>
 <li><a class="reference internal" href="#id47">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id48">[1.6] - 2017-05-30</a><ul>
+<li><a class="reference internal" href="#id48">[1.7] - 2017-07-17</a><ul>
 <li><a class="reference internal" href="#id49">Added</a></li>
 <li><a class="reference internal" href="#id50">Changed</a></li>
-<li><a class="reference internal" href="#deprecated">Deprecated</a></li>
 <li><a class="reference internal" href="#id51">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id52">[1.5.2] - 2017-04-17</a><ul>
-<li><a class="reference internal" href="#id53">Changed</a></li>
-<li><a class="reference internal" href="#id54">Fixed</a></li>
+<li><a class="reference internal" href="#id52">[1.6] - 2017-05-30</a><ul>
+<li><a class="reference internal" href="#id53">Added</a></li>
+<li><a class="reference internal" href="#id54">Changed</a></li>
+<li><a class="reference internal" href="#deprecated">Deprecated</a></li>
+<li><a class="reference internal" href="#id55">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id55">[1.5.1] - 2017-03-15</a><ul>
-<li><a class="reference internal" href="#id56">Changed</a></li>
-<li><a class="reference internal" href="#id57">Fixed</a></li>
+<li><a class="reference internal" href="#id56">[1.5.2] - 2017-04-17</a><ul>
+<li><a class="reference internal" href="#id57">Changed</a></li>
+<li><a class="reference internal" href="#id58">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id58">[1.5] - 2017-02-19</a><ul>
-<li><a class="reference internal" href="#id59">Added</a></li>
+<li><a class="reference internal" href="#id59">[1.5.1] - 2017-03-15</a><ul>
 <li><a class="reference internal" href="#id60">Changed</a></li>
 <li><a class="reference internal" href="#id61">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id62">[1.4.4] - 2016-10-20</a><ul>
-<li><a class="reference internal" href="#id63">Fixed</a></li>
+<li><a class="reference internal" href="#id62">[1.5] - 2017-02-19</a><ul>
+<li><a class="reference internal" href="#id63">Added</a></li>
+<li><a class="reference internal" href="#id64">Changed</a></li>
+<li><a class="reference internal" href="#id65">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id64">[1.4.3] - 2016-09-21</a><ul>
-<li><a class="reference internal" href="#id65">Added</a></li>
-<li><a class="reference internal" href="#id66">Changed</a></li>
+<li><a class="reference internal" href="#id66">[1.4.4] - 2016-10-20</a><ul>
 <li><a class="reference internal" href="#id67">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id68">[1.4] - 2016-09-01</a><ul>
+<li><a class="reference internal" href="#id68">[1.4.3] - 2016-09-21</a><ul>
 <li><a class="reference internal" href="#id69">Added</a></li>
 <li><a class="reference internal" href="#id70">Changed</a></li>
-<li><a class="reference internal" href="#id71">Removed</a></li>
-<li><a class="reference internal" href="#id72">Fixed</a></li>
+<li><a class="reference internal" href="#id71">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id73">[1.3] - 2016-06-30</a><ul>
-<li><a class="reference internal" href="#id74">Added</a></li>
-<li><a class="reference internal" href="#id75">Changed</a></li>
-<li><a class="reference internal" href="#id76">Removed</a></li>
-<li><a class="reference internal" href="#id77">Fixed</a></li>
+<li><a class="reference internal" href="#id72">[1.4] - 2016-09-01</a><ul>
+<li><a class="reference internal" href="#id73">Added</a></li>
+<li><a class="reference internal" href="#id74">Changed</a></li>
+<li><a class="reference internal" href="#id75">Removed</a></li>
+<li><a class="reference internal" href="#id76">Fixed</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id77">[1.3] - 2016-06-30</a><ul>
+<li><a class="reference internal" href="#id78">Added</a></li>
+<li><a class="reference internal" href="#id79">Changed</a></li>
+<li><a class="reference internal" href="#id80">Removed</a></li>
+<li><a class="reference internal" href="#id81">Fixed</a></li>
 <li><a class="reference internal" href="#security">Security</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id78">[1.1.3] - 2016-03-06</a><ul>
-<li><a class="reference internal" href="#id79">Changed</a></li>
-<li><a class="reference internal" href="#id80">Fixed</a></li>
+<li><a class="reference internal" href="#id82">[1.1.3] - 2016-03-06</a><ul>
+<li><a class="reference internal" href="#id83">Changed</a></li>
+<li><a class="reference internal" href="#id84">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id81">[1.1.2] - 2016-02-25</a><ul>
-<li><a class="reference internal" href="#id82">Added</a></li>
-<li><a class="reference internal" href="#id83">Fixed</a></li>
+<li><a class="reference internal" href="#id85">[1.1.2] - 2016-02-25</a><ul>
+<li><a class="reference internal" href="#id86">Added</a></li>
+<li><a class="reference internal" href="#id87">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id84">[1.1.1] - 2016-02-21</a><ul>
-<li><a class="reference internal" href="#id85">Changed</a></li>
-<li><a class="reference internal" href="#id86">Fixed</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#id87">[1.1] - 2016-02-20</a><ul>
-<li><a class="reference internal" href="#id88">Added</a></li>
+<li><a class="reference internal" href="#id88">[1.1.1] - 2016-02-21</a><ul>
 <li><a class="reference internal" href="#id89">Changed</a></li>
 <li><a class="reference internal" href="#id90">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id91">[1.0] - 2016-02-08</a></li>
+<li><a class="reference internal" href="#id91">[1.1] - 2016-02-20</a><ul>
+<li><a class="reference internal" href="#id92">Added</a></li>
+<li><a class="reference internal" href="#id93">Changed</a></li>
+<li><a class="reference internal" href="#id94">Fixed</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id95">[1.0] - 2016-02-08</a></li>
 </ul>
 </li>
 </ul>
@@ -1089,7 +1136,7 @@ and this project adheres to <a class="reference external" href="https://semver.o
         <li class="right" >
           <a href="../annotations.html" title="Annotations"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">TMOrganizer 2.6.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">TMOrganizer 2.7.0 documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">Changelog</a></li> 
       </ul>
     </div>

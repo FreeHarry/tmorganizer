@@ -52,7 +52,15 @@
    :alt:
 .. |clear.png|             image:: /images/clear.png
    :alt:
+.. |extern.png|            image:: /images/extern.png
+   :alt:
+.. |global.png|            image:: /images/global.png
+   :alt:
 .. |group.png|             image:: /images/group.png
+   :alt:
+.. |hide-hidden.png|       image:: /images/hide-hidden.png
+   :alt:
+.. |intern.png|            image:: /images/intern.png
    :alt:
 .. |jnode-room1.png|       image:: /images/jnode-room1.png
    :alt:
@@ -69,6 +77,8 @@
 .. |mnode.png|             image:: /images/mnode.png
    :alt:
 .. |node.png|              image:: /images/node.png
+   :alt:
+.. |sel-columns.png|       image:: /images/sel-columns.png
    :alt:
 .. |show-hidden.png|       image:: /images/show-hidden.png
    :alt:

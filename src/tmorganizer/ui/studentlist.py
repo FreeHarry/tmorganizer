@@ -42,6 +42,13 @@ COLUMNS = (
         sorter=lambda d: d.get_groups_str(),
     ),
     baselist.Column(
+        _("Congregation"),
+        100,
+        wx.LIST_FORMAT_CENTRE,
+        getter=lambda d: d.congregation,
+        sorter=lambda d: d.congregation,
+    ),
+    baselist.Column(
         _("Extern"),
         60,
         wx.LIST_FORMAT_CENTRE,

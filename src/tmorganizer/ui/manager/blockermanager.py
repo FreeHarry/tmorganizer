@@ -25,7 +25,7 @@ COLUMNS = (
         sorter=[lambda d: (d.end, d.start), lambda d: get_mtyp_str(d.mtyp)],
     ),
     baselist.Column(
-        _("Meeting type"),
+        _("Meeting"),
         200,
         wx.LIST_FORMAT_LEFT,
         getter=lambda d: get_mtyp_str(d.mtyp),
@@ -46,7 +46,7 @@ def get_date_str(dt):
 
 
 def get_mtyp_str(mtyp):
-    return conf.MEETING_TYPES.get(mtyp, mtyp or "")
+    return conf.MEETING_TYPES.get(mtyp, mtyp or _("All"))
 
 
 # ============================================================================ #

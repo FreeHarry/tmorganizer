@@ -164,7 +164,7 @@ class BlockerEditDialog(wx.Dialog):
 
         # Build item list
         sel = self.mtypes.index(curtyp)
-        items = [defaults.get(t, t) or "" for t in self.mtypes]
+        items = [defaults.get(t, t) or _("All") for t in self.mtypes]
 
         # Set combobox items
         bmp = imglib.bmp(r"mnode")

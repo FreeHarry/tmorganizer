@@ -415,7 +415,6 @@ class ChoiceTemplateDialog(wx.Dialog):
         self.sizer2.ShowItems(state)
         self.Layout()
         self.Refresh()
-        evt.Skip()
         self.printlist.SetFocus()
 
     # ========== #

@@ -158,6 +158,7 @@ OPT_DEFAULT = dict(
             },
         ),
         # Node list
+        ("nlist/lastMeetingSel", ""),
         (
             "nlist/searchOpt",
             {
@@ -180,8 +181,13 @@ OPT_DEFAULT = dict(
         ("adlg/warnMode", 2),  # (values: 0=None, 1=passive, 2=active)
         # Student list
         ("slist/showAllStudents", True),
+        ("slist/studentScope", 0),  # (values: 0=all, 1=intern, 2=extern)
         # Blocker manager
         ("blist/showExpired", True),
+        # Name-Edit dialog
+        ("nedlg/studentScope", 0),  # (values: 0=all, 1=intern, 2=extern)
+        # Topic dialog
+        ("tdlg/categorySel", ""),
     ]
 )
 
@@ -279,7 +285,7 @@ FG_COLOR_STD = wx.Colour(0, 89, 179)
 FG_COLOR_IMPORTANT = wx.Colour(255, 0, 0)
 FG_COLOR_FNODE = wx.Colour(112, 77, 67)
 FG_COLOR_TITLE = wx.Colour(0, 0, 205)
-FG_COLOR_SPEC_VAL = wx.Colour(0, 128, 128)
+FG_COLOR_SPEC_VAL = wx.Colour(32, 96, 59)
 BG_COLOR_MULTI_VALUES = wx.Colour(255, 206, 157)
 BG_COLOR_MEETING = wx.Colour(224, 224, 224)
 

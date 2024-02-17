@@ -321,7 +321,7 @@ class EmailNotification(Email):
         # Build text
         if return_html:
             font = ubase.get_font()  # as default font in html
-            code = ["    <span>{}</span><br>".format(l) for l in tidylines]
+            code = ["    <span>{}</span><br>".format(s) for s in tidylines]
             text = HTML_WRAPPER.format(
                 facename=font.GetFaceName(),
                 size=font.GetPointSize(),
@@ -593,7 +593,7 @@ class EmailNotification(Email):
                     ),
                 )
 
-        except Exception as err:
+        except Exception:
             err = traceback.format_exc(limit=0)
             log(
                 logger.critical,
