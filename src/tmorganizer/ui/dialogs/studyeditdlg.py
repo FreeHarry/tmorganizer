@@ -159,7 +159,7 @@ class StudyEditDialog(wx.Dialog):
         sizer4.Add(self.btn_close, 1, wx.EXPAND | wx.ALL, 5)
 
         sizer5 = wx.BoxSizer(wx.VERTICAL)
-        sizer5.Add(sizer, 0, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.TOP, 2)
+        sizer5.Add(sizer, 0, wx.EXPAND | wx.ALL, 2)
         sizer5.Add(sizer3, 1, wx.EXPAND | wx.ALL, 2)
         sizer5.Add(wx.StaticLine(self), 0, wx.EXPAND | wx.ALL, 2)
         sizer5.Add(sizer4, 0, wx.ALIGN_RIGHT | wx.ALL, 2)

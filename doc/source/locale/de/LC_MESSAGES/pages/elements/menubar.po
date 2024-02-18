@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-02-12 16:31+0100\n"
-"PO-Revision-Date: 2024-02-12 16:32+0100\n"
+"POT-Creation-Date: 2024-02-18 15:24+0100\n"
+"PO-Revision-Date: 2024-02-18 15:25+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language-Team: \n"
 "Language: de\n"
@@ -560,7 +560,7 @@ msgid "Assignments"
 msgstr "Aufgaben"
 
 #: ../../source/pages/elements/menubar.rst:265
-#: ../../source/pages/elements/menubar.rst:273
+#: ../../source/pages/elements/menubar.rst:282
 msgid "Manage"
 msgstr "Verwalten"
 
@@ -569,26 +569,44 @@ msgid "Opens the `/pages/administration/assignments`."
 msgstr "Öffnet die `/pages/administration/assignments`."
 
 #: ../../source/pages/elements/menubar.rst:270
+msgid "Allocated default topics"
+msgstr "Zugewiesene Standardthemen"
+
+#: ../../source/pages/elements/menubar.rst:272
+msgid ""
+"This will open the Topic-Dialog, which shows how often each default topic was "
+"already allocated in the past. The allocations can be restricted by meeting "
+"context and topic category."
+msgstr ""
+"Öffnet den Themen-Dialog, der anzeigt, wie oft jedes Standardthema in der "
+"Vergangenheit bereits zugewiesen wurde. Die Zuordnungen können je nach "
+"Zusammenkunftskontext und Themenkategorie eingegrenzt werden."
+
+#: ../../source/pages/elements/menubar.rst:276
+msgid "For managing the default topics please see the `properties`."
+msgstr "Zum Verwalten der Standardthemen siehe bitte die `properties`."
+
+#: ../../source/pages/elements/menubar.rst:279
 msgid "Students"
 msgstr "Teilnehmer"
 
-#: ../../source/pages/elements/menubar.rst:275
+#: ../../source/pages/elements/menubar.rst:284
 msgid "Opens the `/pages/configuration/settings`."
 msgstr "Öffnet die `/pages/configuration/settings`."
 
-#: ../../source/pages/elements/menubar.rst:278
+#: ../../source/pages/elements/menubar.rst:287
 msgid "Absences"
 msgstr "Abwesenheiten"
 
-#: ../../source/pages/elements/menubar.rst:280
+#: ../../source/pages/elements/menubar.rst:289
 msgid "Opens the `/pages/administration/absences`."
 msgstr "Öffnet die `/pages/administration/absences`."
 
-#: ../../source/pages/elements/menubar.rst:283
+#: ../../source/pages/elements/menubar.rst:292
 msgid "Import from other project"
 msgstr "Importiere aus einem anderen Projekt"
 
-#: ../../source/pages/elements/menubar.rst:285
+#: ../../source/pages/elements/menubar.rst:294
 msgid ""
 "Shows a file-open-dialog for selecting another project. The students from this "
 "project will be imported. During the import a user query is shown, whether the "
@@ -600,15 +618,15 @@ msgstr ""
 "Während des Import erscheint eine Benutzerabfrage ob der Vorgang auch gestartet "
 "werden soll. Existierende Teilnehmer werden nach Bestätigung überschrieben."
 
-#: ../../source/pages/elements/menubar.rst:291
+#: ../../source/pages/elements/menubar.rst:300
 msgid "View"
 msgstr "Ansicht"
 
-#: ../../source/pages/elements/menubar.rst:294
+#: ../../source/pages/elements/menubar.rst:303
 msgid "Layout 1-7"
 msgstr "Layout 1-7"
 
-#: ../../source/pages/elements/menubar.rst:296
+#: ../../source/pages/elements/menubar.rst:305
 msgid ""
 "Switch between different layouts for the `/pages/elements/mainview`. The Meeting "
 "tree, the Student list and the Assignments/Details will be arranged accordingly "
@@ -618,11 +636,11 @@ msgstr ""
 "Zusammenkunftsbaum, die Teilnehmerliste und die Aufgaben/Details werden "
 "entsprechend zueinander angeordnet."
 
-#: ../../source/pages/elements/menubar.rst:301
+#: ../../source/pages/elements/menubar.rst:310
 msgid "Layout free configurable"
 msgstr "Layout frei konfigurierbar"
 
-#: ../../source/pages/elements/menubar.rst:303
+#: ../../source/pages/elements/menubar.rst:312
 msgid ""
 "Allows to make the layout free configurable. You can move the single views/"
 "panels by clicking left mouse key on the caption."
@@ -631,11 +649,11 @@ msgstr ""
 "einfach mit gedrückter linker Maustaste auf der Titelleiste an die gewünschte "
 "Position."
 
-#: ../../source/pages/elements/menubar.rst:307
+#: ../../source/pages/elements/menubar.rst:316
 msgid "Show details"
 msgstr "Details anzeigen"
 
-#: ../../source/pages/elements/menubar.rst:309
+#: ../../source/pages/elements/menubar.rst:318
 msgid ""
 "Shows an additional window in the `/pages/elements/mainview`, containing details "
 "to the current selection from one of the current active views. For instance, if "
@@ -650,11 +668,11 @@ msgstr ""
 "verhält es sich wenn man eine Aufgabe im Zusammenkunftsbaum selektiert; dann "
 "erscheinen die Details zu dieser Aufgabe."
 
-#: ../../source/pages/elements/menubar.rst:316
+#: ../../source/pages/elements/menubar.rst:325
 msgid "Show grid style"
 msgstr "Gitter anzeigen"
 
-#: ../../source/pages/elements/menubar.rst:318
+#: ../../source/pages/elements/menubar.rst:327
 msgid ""
 "Shows the Meeting tree and all other list controls with grid styling (horizontal "
 "and vertical lines between rows and columns)."
@@ -662,11 +680,11 @@ msgstr ""
 "Zeigt beim Zusammenkunftsbaum und allen Listen horizontale und vertikale Linien "
 "zur Trennung der einzelnen Zeilen und Spalten."
 
-#: ../../source/pages/elements/menubar.rst:322
+#: ../../source/pages/elements/menubar.rst:331
 msgid "Show zebra style"
 msgstr "Zebra Design"
 
-#: ../../source/pages/elements/menubar.rst:324
+#: ../../source/pages/elements/menubar.rst:333
 msgid ""
 "Shows the rows within the Meeting tree and all other list controls in a zebra "
 "like styling. That is an alternating color between white and lite grey. The "
@@ -675,43 +693,43 @@ msgstr ""
 "Zeigt die Zeilen beim Zusammenkunftsbaum und allen Listen abwechselnd in weißen "
 "und hellgrauen Hintergrund. Dies kann die Visualisierung verbessern."
 
-#: ../../source/pages/elements/menubar.rst:329
+#: ../../source/pages/elements/menubar.rst:338
 msgid "Extras"
 msgstr "Extras"
 
-#: ../../source/pages/elements/menubar.rst:332
+#: ../../source/pages/elements/menubar.rst:341
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: ../../source/pages/elements/menubar.rst:334
+#: ../../source/pages/elements/menubar.rst:343
 msgid "Opens the TMOrganizer `/pages/configuration/settings`."
 msgstr "Öffnet den Dialog für die `/pages/configuration/settings` des TMOrganizer."
 
-#: ../../source/pages/elements/menubar.rst:337
+#: ../../source/pages/elements/menubar.rst:346
 msgid "Info"
 msgstr "Info"
 
-#: ../../source/pages/elements/menubar.rst:340
+#: ../../source/pages/elements/menubar.rst:349
 msgid "Help"
 msgstr "Hilfe"
 
-#: ../../source/pages/elements/menubar.rst:342
+#: ../../source/pages/elements/menubar.rst:351
 msgid "Opens the user manual in the webbrowser."
 msgstr "Öffnet das Handbuch im Webbrowser."
 
-#: ../../source/pages/elements/menubar.rst:345
+#: ../../source/pages/elements/menubar.rst:354
 msgid "Changelog"
 msgstr "Changelog"
 
-#: ../../source/pages/elements/menubar.rst:347
+#: ../../source/pages/elements/menubar.rst:356
 msgid "Shows the complete changelog of TMOrganizer in the webbrowser."
 msgstr "Zeigt die vollständige Änderungshistorie des TMOrganizer im Webbrowser."
 
-#: ../../source/pages/elements/menubar.rst:352
+#: ../../source/pages/elements/menubar.rst:361
 msgid "User directory"
 msgstr "Benutzerverzeichnis"
 
-#: ../../source/pages/elements/menubar.rst:354
+#: ../../source/pages/elements/menubar.rst:363
 msgid ""
 "Opens the user directory of the TMOrganizer in the file manager of the operating "
 "system. Into this directory the user-specific files are saved, e.g. the `/pages/"
@@ -723,11 +741,11 @@ msgstr ""
 "gespeichert, z.B. die `/pages/configuration/settings` und selbst erstellte "
 "`Druckvorlagen </pages/configuration/printing>`."
 
-#: ../../source/pages/elements/menubar.rst:360
+#: ../../source/pages/elements/menubar.rst:369
 msgid "Application directory"
 msgstr "Anwendungsverzeichnis"
 
-#: ../../source/pages/elements/menubar.rst:362
+#: ../../source/pages/elements/menubar.rst:371
 msgid ""
 "Opens the application directory of the TMOrganizer in the file manager of the "
 "operating system. Do not change anything here. It is just for informational "
@@ -737,21 +755,21 @@ msgstr ""
 "Betriebssystems. Hier soll nichts verändert werden. Es dient nur zu "
 "Informationszwecken."
 
-#: ../../source/pages/elements/menubar.rst:367
+#: ../../source/pages/elements/menubar.rst:376
 msgid "Homepage"
 msgstr "Homepage"
 
-#: ../../source/pages/elements/menubar.rst:369
+#: ../../source/pages/elements/menubar.rst:378
 msgid ""
 "Opens the Homepage of the TMOrganizer in the current browser of the operating "
 "system."
 msgstr "Öffnet die Homepage des TMOrganizer im Browser des Betriebssystems."
 
-#: ../../source/pages/elements/menubar.rst:373
+#: ../../source/pages/elements/menubar.rst:382
 msgid "Check for updates"
 msgstr "Prüfe auf Updates"
 
-#: ../../source/pages/elements/menubar.rst:375
+#: ../../source/pages/elements/menubar.rst:384
 msgid ""
 "Check for updates of the TMOrganizer. New updates will be shown. The newest "
 "version can be downloaded and installed from the `Homepage <https://www."
@@ -764,11 +782,11 @@ msgstr ""
 "installiert werden. Es wird empfohlen immer mit der aktuellsten Version zu "
 "arbeiten."
 
-#: ../../source/pages/elements/menubar.rst:381
+#: ../../source/pages/elements/menubar.rst:390
 msgid "Jw.org"
 msgstr "Jw.org"
 
-#: ../../source/pages/elements/menubar.rst:383
+#: ../../source/pages/elements/menubar.rst:392
 msgid ""
 "Opens the website `jw.org <https://www.jw.org>`_ in the current browser of the "
 "operating system."
@@ -776,11 +794,11 @@ msgstr ""
 "Öffnet die Seite `jw.org <https://www.jw.org>`_ im aktuellen Browser des "
 "Betriebssystems."
 
-#: ../../source/pages/elements/menubar.rst:387
+#: ../../source/pages/elements/menubar.rst:396
 msgid "About TMOrganizer"
 msgstr "Über den TMOrganizer"
 
-#: ../../source/pages/elements/menubar.rst:389
+#: ../../source/pages/elements/menubar.rst:398
 msgid ""
 "Shows the current version number, the author, the license and some other "
 "important information about the TMOrganizer."

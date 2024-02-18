@@ -4,7 +4,7 @@
 # ============================================================================ #
 
 """
-Shows a dialog for choosing a topic from the topic library.
+Shows a dialog for choosing a topic from the topic catalog.
 """
 
 import wx
@@ -98,17 +98,29 @@ class TopicChoiceDialog(wx.Dialog):
         self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
 
         # Set title
-        self.SetTitle(_("Choose a topic"))
+        self.SetTitle(_("Choose a default topic"))
 
         # Set variables
         self.parent = parent
         self.node = node
+        self.mtypes = []
 
         # Create widgets
-        stbox1 = wx.StaticBox(self, -1, _("Topic category"))
-        self.cmb1 = BitmapComboBox(self, -1, "", style=wx.CB_READONLY)
-        self.cmb1.Bind(wx.EVT_COMBOBOX, self.combo_box1)
-        self.fill_combo_box1(conf.opt["tdlg/categorySel"])
+        stbox1 = wx.StaticBox(self, -1, _("Meeting context and Topic category"))
+
+        # Meeting context selection
+        self.cmb1 = wx.ComboBox(self, -1, "", style=wx.CB_READONLY)
+        self.cmb1.SetToolTip(_("Meeting context"))
+        self.cmb1.SetValue("")
+        self.cmb1.Bind(wx.EVT_COMBOBOX, self.meeting_sel_changed)
+        self.cmb1.SetMinSize((self.cmb1.GetTextExtent("0" * 40).x, -1))
+        self.update_meeting_context(self.node.get_mtyp_str())
+
+        # Category selection
+        self.cmb2 = BitmapComboBox(self, -1, "", style=wx.CB_READONLY)
+        self.cmb2.Bind(wx.EVT_COMBOBOX, self.topic_sel_changed)
+        self.cmb2.SetMinSize((self.cmb2.GetTextExtent("0" * 40).x, -1))
+        self.update_topic_list(conf.opt["tdlg/categorySel"])
 
         stbox2 = wx.StaticBox(self, -1, _("Topics"))
         self.topiclist = TopicList(self)
@@ -131,7 +143,8 @@ class TopicChoiceDialog(wx.Dialog):
 
         # Sizing
         sizer = wx.StaticBoxSizer(stbox1, wx.HORIZONTAL)
-        sizer.Add(self.cmb1, 1, wx.EXPAND | wx.RIGHT, 2)
+        sizer.Add(self.cmb1, 0, wx.EXPAND | wx.RIGHT, 2)
+        sizer.Add(self.cmb2, 1, wx.EXPAND | wx.RIGHT, 0)
 
         sizer2 = wx.StaticBoxSizer(stbox2, wx.VERTICAL)
         sizer2.Add(self.topiclist, 1, wx.EXPAND | wx.ALL, 0)
@@ -142,7 +155,7 @@ class TopicChoiceDialog(wx.Dialog):
         sizer3.Add(self.btn_close, 1, wx.EXPAND | wx.ALL, 5)
 
         sizer4 = wx.BoxSizer(wx.VERTICAL)
-        sizer4.Add(sizer, 0, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.TOP, 2)
+        sizer4.Add(sizer, 0, wx.EXPAND | wx.ALL, 2)
         sizer4.Add(sizer2, 1, wx.EXPAND | wx.ALL, 2)
         sizer4.Add(wx.StaticLine(self), 0, wx.EXPAND | wx.ALL, 2)
         sizer4.Add(sizer3, 0, wx.ALIGN_RIGHT | wx.ALL, 2)
@@ -155,45 +168,83 @@ class TopicChoiceDialog(wx.Dialog):
         conf.opt["dimensions"].load_dim(self)
 
         # Update list
-        self.build_title_map()
+        self.build_mtyp_title_map()
         self.update_list([self.node.title])
 
     # ========== #
 
-    def combo_box1(self, evt):
+    def meeting_sel_changed(self, evt):
+        conf.opt["tdlg/meetingContext"] = evt.GetString()
         self.update_list()
         evt.Skip()
 
-    def fill_combo_box1(self, category):
+    def topic_sel_changed(self, evt):
+        self.update_list()
+        evt.Skip()
+
+    def update_meeting_context(self, sel=None):
+        defaults = conf.MEETING_TYPES
+        self.mtypes = [0] + [k for k in sorted(defaults)]
+        self.mtypes.extend(sorted(conf.p.mmodels.models))
+
+        # Build item list
+        items = [defaults.get(t, t) or _("All") for t in self.mtypes]
+
+        # Ensure correct selection
+        sel = conf.opt["tdlg/meetingContext"] if sel is None else sel
+        if sel not in items:
+            sel = _("All")
+        conf.opt["tdlg/meetingContext"] = sel
+
+        # Set combobox items
+        bmp = imglib.bmp(r"mnode")
+        ubase.set_combo_box_items(self.cmb1, items, sel, bmp=bmp)
+
+    def update_topic_list(self, category):
         bmp = imglib.bmp("topic-catalog")
-        self.cmb1.Freeze()
-        self.cmb1.Clear()
+        self.cmb2.Freeze()
+        self.cmb2.Clear()
         categories = sorted(conf.p.properties["topics"].keys())
         for item in categories:
-            self.cmb1.Append(item, bmp)
+            self.cmb2.Append(item, bmp)
         if categories:
             sel = category if category in categories else categories[0]
         else:
             sel = ""
-            self.cmb1.Append(sel, bmp)
-        self.cmb1.SetStringSelection(sel)
-        self.cmb1.Thaw()
+            self.cmb2.Append(sel, bmp)
+        self.cmb2.SetStringSelection(sel)
+        self.cmb2.Thaw()
 
-    def build_title_map(self):
+    def build_mtyp_title_map(self):
         # A dictionary like {mtyp: {title: [node, ..]}}
-        self.title_map = {}
+        self.mtyp_title_map = {}
         for node in conf.p.meetings.sorted(True, reverse=True):
             title = node.title
             if not title:
                 continue
-            meetings = self.title_map.setdefault(node.get_mtyp(), {})
+            meetings = self.mtyp_title_map.setdefault(node.get_mtyp(), {})
             nodes = meetings.setdefault(title, [])
             nodes.append(node)
 
+    def get_nodes_by_title(self):
+        try:
+            mtyp = self.mtypes[self.cmb1.GetSelection()]
+        except IndexError:
+            mtyp = 0
+        if mtyp:
+            nodes_by_title = self.mtyp_title_map.get(mtyp, {})
+        else:
+            nodes_by_title = {}
+            for title_map in self.mtyp_title_map.values():
+                for title in title_map:
+                    nodes = nodes_by_title.setdefault(title, [])
+                    nodes.extend(title_map[title])
+        return nodes_by_title
+
     def update_list(self, selnames=[]):
-        category = self.cmb1.GetStringSelection()
+        category = self.cmb2.GetStringSelection()
         topics = conf.p.properties["topics"].get(category, [])
-        nodes_by_title = self.title_map.get(self.node.get_mtyp(), {})
+        nodes_by_title = self.get_nodes_by_title()
         is_joker = self.node.title == conf.JOKER
         if is_joker:
             topics = topics + [conf.JOKER]
@@ -234,10 +285,19 @@ class TopicChoiceDialog(wx.Dialog):
     def close_window(self, evt, returnid=None):
         # Save last pos, size and topic selection.
         conf.opt["dimensions"].save_dim(self)
-        conf.opt["tdlg/categorySel"] = self.cmb1.GetStringSelection()
+        conf.opt["tdlg/categorySel"] = self.cmb2.GetStringSelection()
 
         # Close
         if self.parent:
             self.EndModal(returnid or evt.GetId())
         else:
             self.Destroy()
+
+
+class TopicListDialog(TopicChoiceDialog):
+    def __init__(self, parent, node):
+        super().__init__(parent, node)
+        # Update title and view
+        self.SetTitle(_("Allocated default topics"))
+        self.btn_ok.Hide()
+        self.btn_close.SetLabelText(_("Close"))

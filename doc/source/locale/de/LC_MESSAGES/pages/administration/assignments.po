@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-02-15 10:38+0100\n"
-"PO-Revision-Date: 2024-02-15 10:39+0100\n"
+"POT-Creation-Date: 2024-02-18 12:21+0100\n"
+"PO-Revision-Date: 2024-02-18 12:23+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language-Team: \n"
 "Language: de\n"
@@ -178,10 +178,25 @@ msgstr ""
 "Siehe die entsprechende Beschreibung in der `Hauptansicht <assign_edit_dlg>`."
 
 #: ../../source/pages/administration/assignments.rst:69
+msgid "Meeting context"
+msgstr "Zusammenkunftskontext"
+
+#: ../../source/pages/administration/assignments.rst:71
+msgid ""
+"Select the context of displayed meetings and show them based on whose meeting "
+"type in the Assignment list. The types correspond to the meetings founded in "
+"`Meeting templates <meetings>`. There you can create meetings as you need them."
+msgstr ""
+"Wählt den Kontext der angezeigten Zusammenkünfte aus und zeigt sie basierend "
+"auf deren Zusammenkunftstyp in der Aufgabenliste an. Die Typen korrespondieren "
+"zu den Zusammenkünften in den `Meeting templates <meetings>`. Dort lassen sich "
+"Zusammenkünfte nach Bedarf erstellen."
+
+#: ../../source/pages/administration/assignments.rst:76
 msgid "Filter engine"
 msgstr "Filterfunktionalität"
 
-#: ../../source/pages/administration/assignments.rst:71
+#: ../../source/pages/administration/assignments.rst:78
 msgid ""
 "Although the filter engine is very similar to the search engine within the `/"
 "pages/elements/toolbar`, there is one significant difference: The support of "
@@ -193,11 +208,11 @@ msgstr ""
 "Unterstützung von `Regulären Ausdrücken <regex>`. Die Filterfunktion reagiert "
 "instantan auf die Eingabe. Im Folgenden einige Details."
 
-#: ../../source/pages/administration/assignments.rst:77
+#: ../../source/pages/administration/assignments.rst:84
 msgid "Default"
 msgstr "Standard"
 
-#: ../../source/pages/administration/assignments.rst:79
+#: ../../source/pages/administration/assignments.rst:86
 msgid ""
 "By default, the filter engine supports `wildcards`. The asterisk sign (``*``) "
 "matches zero or more characters and the question mark (``?``) matches a single "
@@ -213,7 +228,7 @@ msgstr ""
 "vergleicht das Muster mit dem kombinierten Wert, der aus dem Inhalt der "
 "Zellobjekte in Bezug auf die ausgewählten Spalten erstellt wird."
 
-#: ../../source/pages/administration/assignments.rst:86
+#: ../../source/pages/administration/assignments.rst:93
 msgid ""
 "Furthermore, with a vertical bar (``|``) you can separate several texts and "
 "filter for it at once. Then, each text will be treated separately."
@@ -221,11 +236,11 @@ msgstr ""
 "Durch einen senkrechten Strich (``|``) können Filtertexte im Filtertextfenster "
 "separiert werden. Es wird dann nach jedem Filtertext getrennt gefiltert."
 
-#: ../../source/pages/administration/assignments.rst:90
+#: ../../source/pages/administration/assignments.rst:97
 msgid "Filter menu"
 msgstr "Filtermenü"
 
-#: ../../source/pages/administration/assignments.rst:92
+#: ../../source/pages/administration/assignments.rst:99
 msgid ""
 "The filter menu provides some additional options. For instance, you can choose "
 "one of the default filter ranges (e.g. weekly or yearly). The filter range is "
@@ -236,7 +251,7 @@ msgstr ""
 "des aktuellen Jahres. Wird ein Bereich angewählt bleibt er bis zur Anwahl eines "
 "anderen aktiv."
 
-#: ../../source/pages/administration/assignments.rst:96
+#: ../../source/pages/administration/assignments.rst:103
 msgid ""
 "With the option ``Show empty assignments`` you can control whether empty "
 "assignments are shown or hidden. Apart from using regular expressions "
@@ -247,11 +262,11 @@ msgstr ""
 "Erstens, die Beachtung von Groß/Kleinschreibung und zweitens, die Verwendung "
 "von Regulären Ausdrücken. Letzteres wird im nächsten Abschnitt erklärt."
 
-#: ../../source/pages/administration/assignments.rst:101
+#: ../../source/pages/administration/assignments.rst:108
 msgid "Regular expressions"
 msgstr "Reguläre Ausdrücke"
 
-#: ../../source/pages/administration/assignments.rst:103
+#: ../../source/pages/administration/assignments.rst:110
 msgid "Please see `Regular expressions <regex>`."
 msgstr "Bitte siehe hier unter `Reguläre Ausdrücke <regex>`."
 

@@ -266,6 +266,15 @@ Manage
 
 Opens the `/pages/administration/assignments`.
 
+Allocated default topics
+------------------------
+
+This will open the Topic-Dialog, which shows how often each default topic was
+already allocated in the past. The allocations can be restricted by meeting
+context and topic category.
+
+For managing the default topics please see the `properties`.
+
 Students
 ========
 

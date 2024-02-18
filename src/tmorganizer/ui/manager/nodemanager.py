@@ -69,12 +69,13 @@ class NodeManager(wx.Dialog):
         )
         self.tb1.SetToolBitmapSize((16, 16))
 
-        # Meeting selection
+        # Meeting context selection
         self.cmb1 = wx.ComboBox(self.tb1, -1, "", style=wx.CB_READONLY)
-        self.cmb1.SetToolTip(_("Meeting selector"))
+        self.cmb1.SetToolTip(_("Meeting context"))
         self.cmb1.SetValue("")
         self.cmb1.Bind(wx.EVT_COMBOBOX, self.meeting_sel_changed)
         self.cmb1.SetSize((self.cmb1.GetTextExtent("0" * 40).x, -1))
+        self.update_meeting_context()
         item = self.tb1.AddControl(self.cmb1)
 
         self.tb1.AddSeparator()
@@ -136,9 +137,6 @@ class NodeManager(wx.Dialog):
         # Additional events
         self.Bind(wx.EVT_CHAR_HOOK, self.key_stroke)
 
-        # Reset/Update the meeting selector
-        self.update_meeting_selector()
-
         # Initialize search column state
         self.set_filter_columns(None, init=True)
 
@@ -166,7 +164,7 @@ class NodeManager(wx.Dialog):
         evt.Skip()
 
     def meeting_sel_changed(self, evt):
-        conf.opt["nlist/lastMeetingSel"] = evt.GetString()
+        conf.opt["nlist/meetingContext"] = evt.GetString()
         self.update_list()
         evt.Skip()
 
@@ -200,7 +198,7 @@ class NodeManager(wx.Dialog):
         if not init:
             self.update_list()
 
-    def update_meeting_selector(self, sel=None):
+    def update_meeting_context(self, sel=None):
         defaults = conf.MEETING_TYPES
         self.mtypes = [0] + [k for k in sorted(defaults)]
         self.mtypes.extend(sorted(conf.p.mmodels.models))
@@ -209,10 +207,10 @@ class NodeManager(wx.Dialog):
         items = [defaults.get(t, t) or _("All") for t in self.mtypes]
 
         # Ensure correct selection
-        sel = conf.opt["nlist/lastMeetingSel"] if sel is None else sel
+        sel = conf.opt["nlist/meetingContext"] if sel is None else sel
         if sel not in items:
             sel = _("All")
-        conf.opt["nlist/lastMeetingSel"] = sel
+        conf.opt["nlist/meetingContext"] = sel
 
         # Set combobox items
         bmp = imglib.bmp(r"mnode")

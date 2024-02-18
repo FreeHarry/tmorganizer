@@ -41,6 +41,7 @@ from tmorganizer.ui.dialogs import (
     optdlg,
     propdlg,
     renamedlg,
+    topicdlg,
 )
 from tmorganizer.ui.manager import (
     absencemanager,
@@ -186,6 +187,10 @@ class BaseFrame(wx.Frame):
         item = wx.MenuItem(self.menu3, -1, _("Manage..."))
         self.menu3.Append(item)
         self.Bind(wx.EVT_MENU, self.edit_assignments, item)
+
+        item = wx.MenuItem(self.menu3, -1, _("Allocated default topics..."))
+        self.menu3.Append(item)
+        self.Bind(wx.EVT_MENU, self.show_allocated_topics, item)
 
         # Menu 4
         self.menu4 = wx.Menu()
@@ -592,9 +597,9 @@ class BaseFrame(wx.Frame):
         self.sc1.Bind(wx.EVT_TEXT_ENTER, self.spin_button)
         item = self.tb1.AddControl(self.sc1)
 
-        # Meeting selection
+        # Meeting context selection
         self.cmb1 = wx.ComboBox(self.tb1, -1, "", style=wx.CB_READONLY)
-        self.cmb1.SetToolTip(_("Meeting selector"))
+        self.cmb1.SetToolTip(_("Meeting context"))
         self.cmb1.SetValue("")
         self.cmb1.Bind(wx.EVT_COMBOBOX, self.meeting_sel_changed)
         self.cmb1.SetMinSize((self.cmb1.GetTextExtent("0" * 40).x, -1))
@@ -913,7 +918,7 @@ class BaseFrame(wx.Frame):
             wx.CallAfter(self.scheduletree.SetFocus)
 
     def meeting_sel_changed(self, evt):
-        conf.opt["lastMeetingSel"] = evt.GetString()
+        conf.opt["meetingContext"] = evt.GetString()
         self.update_main_view(alist=False)
         evt.Skip()
 
@@ -1321,7 +1326,7 @@ class BaseFrame(wx.Frame):
         dlg = mmodelmanager.MModelManager(self)
         dlg.ShowModal()
         if dlg.is_modify:
-            self.update_meeting_selector()
+            self.update_meeting_context()
             self.update_main_view()
             self.set_modify()
         dlg.Destroy()
@@ -1370,6 +1375,11 @@ class BaseFrame(wx.Frame):
         if dlg.is_modify:
             self.update_main_view(tree_only_refresh=True)
             self.set_modify()
+        dlg.Destroy()
+
+    def show_allocated_topics(self, evt):
+        dlg = topicdlg.TopicListDialog(self, units.Node())
+        dlg.ShowModal()
         dlg.Destroy()
 
     # ========== #
@@ -1601,7 +1611,7 @@ class BaseFrame(wx.Frame):
         if upd_mgr:
             self.mgr.Update()
 
-    def update_meeting_selector(self, sel=None):
+    def update_meeting_context(self, sel=None):
         defaults = conf.MEETING_TYPES
         self.mtypes = [0] + [k for k in sorted(defaults)]
         self.mtypes.extend(sorted(conf.p.mmodels.models))
@@ -1610,10 +1620,10 @@ class BaseFrame(wx.Frame):
         items = [defaults.get(t, t) or _("All") for t in self.mtypes]
 
         # Ensure correct selection
-        sel = conf.opt["lastMeetingSel"] if sel is None else sel
+        sel = conf.opt["meetingContext"] if sel is None else sel
         if sel not in items:
             sel = _("All")
-        conf.opt["lastMeetingSel"] = sel
+        conf.opt["meetingContext"] = sel
 
         # Set combobox items
         bmp = imglib.bmp(r"mnode")
@@ -2052,8 +2062,8 @@ class BaseFrame(wx.Frame):
         # steps
         self.cur_year = None
 
-        # Reset/Update the meeting selector
-        self.update_meeting_selector()
+        # Reset/Update the meeting context
+        self.update_meeting_context()
 
         # Load nodes in tree
         today = datetime.datetime.today()
@@ -2187,10 +2197,12 @@ class BaseFrame(wx.Frame):
             conf.p.unlock()
         else:
             conf.opt["lastFile"] = None
-        conf.p = None
 
         # Reset list and project
         self.flush_project()
+
+        # Clear project linkage.
+        conf.p = None
         return True
 
     def flush_project(self):
@@ -2203,7 +2215,7 @@ class BaseFrame(wx.Frame):
         # Reset global selection buffer
         self.reset_global_selection_buffer()
 
-        # Reset meeting selector in toolbar.
+        # Reset meeting context in toolbar.
         self.mtypes.clear()
         self.cmb1.Clear()
 

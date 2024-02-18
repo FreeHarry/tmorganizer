@@ -7,6 +7,7 @@ All notable changes to TMOrganizer will be documented in this file.
 - Topic catalog implemented (usable e.g. for public talks). It is manageable via
   the project properties. Defined topics are available when creating and editing
   assignments.
+- Allocations of default topics are accessible via Menubar.
 - Add Student attributes 'congregation' and 'extern' to distinguish between
   intern and extern students (from another congregation).
 - Allow to switch between intern and extern students within all relevant views
@@ -21,7 +22,7 @@ All notable changes to TMOrganizer will be documented in this file.
 - Filter patterns are now verify the combined value of the cell objects content,
   related to the selected columns. This applies for all filter fields of the
   application.
-- Meeting selector in the Assignment manager.
+- Meeting context selector in the Assignment manager.
 
 ### Changed
 - Column 'Meeting' added into the Assignment manager and Assignment list.
@@ -61,7 +62,7 @@ All notable changes to TMOrganizer will be documented in this file.
 ## [2.5] - 2023-10-30
 
 ### Added
-- Meeting selector in Main view.
+- Meeting context selector in Main view.
 - New checkbox 'Family name first (before the first name)' on the tab 'Display'
   of application settings.
 - Failed Email-Notifications are listed by name at the end of the notification

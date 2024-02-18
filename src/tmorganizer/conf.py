@@ -38,9 +38,14 @@ EMAIL_LOGFILE = os.path.join(CONFIGDIR_USER, "email-notification.log")
 LICENSEFILE = os.path.join(PKG_INFO["projdir"], "LICENSE.txt")
 CHANGELOGFILE = os.path.join(PKG_INFO["projdir"], "CHANGELOG.md")
 PWD_CACHE = os.path.join(CONFIGDIR_USER, "cache")
-DOC_DIR = os.path.join(APPDIR, "doc")
 APPICON = os.path.join(APPDIR, "resources", "app.ico")
 UPDICON = os.path.join(APPDIR, "resources", "update.ico")
+if hasattr(sys, "frozen"):
+    DOC_DIR = os.path.join(APPDIR, "doc")
+    DOC_SUBDIR = "{lang}-html"
+else:
+    DOC_DIR = os.path.join(PKG_INFO["projdir"], "doc")
+    DOC_SUBDIR = os.path.join("build-{lang}", "html")
 
 # Build user config and template directories
 for path in [CONFIGDIR_USER, TEMPLDIR_USER]:
@@ -86,7 +91,7 @@ OPT_DEFAULT = dict(
         ("newUpdAvailable", False),
         ("lastDir", "data"),
         ("lastFile", None),
-        ("lastMeetingSel", ""),
+        ("meetingContext", ""),
         # Global view
         ("view/showGrid", True),
         ("view/showZebra", True),
@@ -158,7 +163,7 @@ OPT_DEFAULT = dict(
             },
         ),
         # Node list
-        ("nlist/lastMeetingSel", ""),
+        ("nlist/meetingContext", ""),
         (
             "nlist/searchOpt",
             {
@@ -187,6 +192,7 @@ OPT_DEFAULT = dict(
         # Name-Edit dialog
         ("nedlg/studentScope", 0),  # (values: 0=all, 1=intern, 2=extern)
         # Topic dialog
+        ("tdlg/meetingContext", ""),
         ("tdlg/categorySel", ""),
     ]
 )

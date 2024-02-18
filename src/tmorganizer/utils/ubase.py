@@ -755,7 +755,9 @@ def open_docu_path(subpath):
     """Open the given ``subpath`` of the html documentation"""
     htmlfile = None
     for lang in (conf.transl.language, "en"):
-        path = os.path.join(conf.DOC_DIR, "{}-html".format(lang), subpath)
+        path = os.path.join(
+            conf.DOC_DIR, conf.DOC_SUBDIR.format(lang=lang), subpath
+        )
         if os.path.exists(path):
             htmlfile = path
             break

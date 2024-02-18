@@ -61,12 +61,19 @@ Colors
      - Assignment is finished.
 
 Assignment-Edit-Dialog
-----------------------
+======================
 
 Go to the corresponding description in the `Main view <assign_edit_dlg>`.
 
+Meeting context
+===============
+
+Select the context of displayed meetings and show them based on whose meeting
+type in the Assignment list. The types correspond to the meetings founded in
+`Meeting templates <meetings>`. There you can create meetings as you need them.
+
 Filter engine
--------------
+=============
 
 Although the filter engine is very similar to the search engine within the
 `/pages/elements/toolbar`, there is one significant difference: The support of
@@ -74,7 +81,7 @@ Although the filter engine is very similar to the search engine within the
 The engine reacts instantly, while inputting. Note the following details.
 
 Default
-^^^^^^^
+-------
 
 By default, the filter engine supports `wildcards`. The asterisk sign (``*``)
 matches zero or more characters and the question mark (``?``) matches a single
@@ -87,7 +94,7 @@ Furthermore, with a vertical bar (``|``) you can separate several texts and
 filter for it at once. Then, each text will be treated separately.
 
 Filter menu
-^^^^^^^^^^^
+-----------
 
 The filter menu provides some additional options. For instance, you can choose
 one of the default filter ranges (e.g. weekly or yearly). The filter range is
@@ -98,6 +105,6 @@ assignments are shown or hidden. Apart from using regular expressions (explained
 in the next paragraph) all other options should be self explanatory.
 
 Regular expressions
-^^^^^^^^^^^^^^^^^^^
+-------------------
 
 Please see `Regular expressions <regex>`.

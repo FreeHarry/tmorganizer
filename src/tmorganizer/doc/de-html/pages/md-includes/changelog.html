@@ -57,6 +57,7 @@
 <h3>Hinzugefügt<a class="headerlink" href="#added" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Themenkatalog implementiert (verwendbar z.B. für Öffentliche Vorträge). Der Katalog kann in die Projekteigenschaften verwaltet werden. Definierte Themen sind dann beim Erzeugen und Ändern von Aufgaben verfügbar.</p></li>
+<li><p>Zuordnungen von Standardthemen sind über die Menüleiste zugänglich.</p></li>
 <li><p>Teilnehmerattribute 'congregation' und 'extern' hinzugefügt, um zwischen internen und externen Teilnehmer (aus einer anderen Versammlung) zu unterscheiden.</p></li>
 <li><p>Das Umschalten zwischen internen und externen Teilnehmern wird nun in allen relevanten Ansichten und Dialogen unterstützt.</p></li>
 <li><p>Im Aufgaben-Edit-Dialog und im Namen-Edit-Dialog lassen sich nun direkt neue Teilnehmer hinzufügen.</p></li>
@@ -64,6 +65,7 @@
 <li><p>Unspezifische Zusammenkunftsblocker sind sensitiv für alle Typen von Zusammenkünften.</p></li>
 <li><p>Neue teilnehmerspezifische Variablen 's_congregation', 's_extern' und 's_extern_str' beim Drucken.</p></li>
 <li><p>Filtermuster überprüfen nun den kombinierten Wert des Zellobjektinhalts in Bezug auf die ausgewählten Spalten. Dies gilt für alle Filterfelder der Anwendung.</p></li>
+<li><p>Auswahl des Zusammenkunftkontextes in der Aufgabenverwaltung.</p></li>
 </ul>
 </section>
 <section id="changed">
@@ -78,7 +80,8 @@
 <ul class="simple">
 <li><p>Unausgefüllte Spalten für 'Zähler' und 'Letzte am' innerhalb des Lerneinheiten-Dialog.</p></li>
 <li><p>Unerwartete Suche beim Öffnen des Suchmenüs in der Hauptansicht.</p></li>
-<li><p>Diverse Optimierungen.</p></li>
+<li><p>Das Filtern in der Zuordnungsliste funktioniert nicht mehr, nachdem ein Projekt innerhalb derselben Sitzung erneut geöffnet wurde.</p></li>
+<li><p>Diverse Optimierungen und partielles Code-Refactoring.</p></li>
 <li><p>Kleinere andere Bugfixes und Stabilitätsverbesserungen.</p></li>
 </ul>
 </section>
@@ -122,7 +125,7 @@
 <section id="id7">
 <h3>Hinzugefügt<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>Zusammenkunftsauswahl in der Hauptansicht.</p></li>
+<li><p>Auswahl des Zusammenkunftkontextes in der Hauptansicht.</p></li>
 <li><p>Neue Checkbox 'Familienname zuerst (vor dem Vornamen)' im Tab 'Darstellung' der Programmeinstellungen.</p></li>
 <li><p>Fehlgeschlagene E-Mail-Benachrichtigungen werden am Ende des Benachrichtigungs-Reports bei ihrem Namen aufgelistet.</p></li>
 <li><p>Neuer Kontextmenü-Eintrag 'Aufgaben in Zwischenablage kopieren' im Zusammenkunftsbaum und in der Aufgabenverwaltung.</p></li>

@@ -13,7 +13,7 @@ wheels/
 *.egg
 
 # Sphinx documentation
-doc/build/
+doc/build*/
 
 # Environments
 /.venv/

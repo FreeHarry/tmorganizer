@@ -394,7 +394,7 @@ class SchedulePanel(wx.Panel):
                     conf.p.meetings.set(meeting)
 
             # Update views
-            self.parent.update_meeting_selector(mmodel_name)
+            self.parent.update_meeting_context(mmodel_name)
             if new_meetings:
                 self.parent.update_main_view()
                 self.scheduletree.select_to_data(new_meetings)

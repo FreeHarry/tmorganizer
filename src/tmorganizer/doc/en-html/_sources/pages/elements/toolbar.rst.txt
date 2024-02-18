@@ -107,13 +107,12 @@ Current year
 Select the desired year in the `/pages/elements/mainview` - if exist. The
 permitted range are the years from 2016 to 2099.
 
-Meeting selector
-================
+Meeting context
+===============
 
-Select the meetings by its classification. A classification corresponds to the
-meetings founded on `Meeting templates <meetings>` according to which they were
-created. If nothing is selected here, all meetings will be show in the
-`meeting_tree`.
+Select the context of displayed meetings and show them based on whose meeting
+type in the `meeting_tree`. The types correspond to the meetings founded in
+`Meeting templates <meetings>`. There you can create meetings as you need them.
 
 .. _search_engine:
 

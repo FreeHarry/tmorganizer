@@ -34,8 +34,10 @@ _lastpage = [0]
 
 def build_combined_node(nodes):
     # Make a copy of the first node
-    combined_node = nodes[0].get_deepcopy()
-    if len(nodes) <= 1:
+    first_node = nodes[0]
+    remaining_nodes = nodes[1:]
+    combined_node = first_node.get_deepcopy()
+    if not remaining_nodes:
         return combined_node
 
     # Combine the different attributes from all nodes to one node
@@ -53,12 +55,21 @@ def build_combined_node(nodes):
         ("length", (0, conf.JOKER)),
         ("gap", -1),
     ):
-        if hasattr(nodes[0], attr):
-            cur_value = getattr(nodes[0], attr)
+        # Note: The meeting type is set directly for that combined, intermediate
+        # node, even if it is not a meeting node. This ensure a proper handling
+        # of the meeting type later on when editing the nodes.
+        if hasattr(first_node, attr) or attr == "mtyp":
+            if attr == "mtyp":
+                cur_value = first_node.get_mtyp()
+            else:
+                cur_value = getattr(first_node, attr)
             setattr(combined_node, attr, cur_value)
-            for node in nodes[1:]:
-                if hasattr(node, attr):
-                    value = getattr(node, attr)
+            for node in remaining_nodes:
+                if hasattr(node, attr) or attr == "mtyp":
+                    if attr == "mtyp":
+                        value = node.get_mtyp()
+                    else:
+                        value = getattr(node, attr)
                     if value != cur_value:
                         setattr(combined_node, attr, default)
                         break
@@ -68,11 +79,11 @@ def build_combined_node(nodes):
     default_names = list(default.keys())
     default_types = list(default.values())
 
-    names = list(nodes[0].assistants.keys())
-    types = list(nodes[0].assistants.values())
+    names = list(first_node.assistants.keys())
+    types = list(first_node.assistants.values())
 
     # Check the assistant names
-    for node in nodes[1:]:
+    for node in remaining_nodes:
         value = list(node.assistants.keys())
         if value != names:
             names = default_names
@@ -81,7 +92,7 @@ def build_combined_node(nodes):
     # Check the assistant types
     if names == default_names:
         # Names are unequal: Try to find a combined type for all names
-        for node in nodes[1:]:
+        for node in remaining_nodes:
             value = list(node.assistants.values())
             if value != types:
                 types = default_types
@@ -94,7 +105,7 @@ def build_combined_node(nodes):
         # Names are equal: Try to find a combined type for each name
         resets_to_default = 0
         assistants = dict(zip(names, types))
-        for node in nodes[1:]:
+        for node in remaining_nodes:
             for a in node.assistants:
                 if node.assistants[a] != assistants[a]:
                     assistants[a] = default_types[0]
@@ -425,7 +436,7 @@ class Description(wx.Panel):
 
         bmp = imglib.bmp(r"topic-catalog")
         self.btn_title = wx.Button(self, -1, style=wx.BU_EXACTFIT)
-        self.btn_title.SetToolTip(_("Choose title from topic library"))
+        self.btn_title.SetToolTip(_("Choose title from topic catalog"))
         self.btn_title.SetBitmap(bmp)
         self.Bind(wx.EVT_BUTTON, self.choose_title, self.btn_title)
 

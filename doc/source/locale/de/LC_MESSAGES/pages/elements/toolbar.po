@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-02-15 15:37+0100\n"
-"PO-Revision-Date: 2024-02-15 17:06+0100\n"
+"POT-Creation-Date: 2024-02-18 12:21+0100\n"
+"PO-Revision-Date: 2024-02-18 12:22+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language-Team: \n"
 "Language: de\n"
@@ -206,7 +206,7 @@ msgid "Further options are:"
 msgstr "Weitere Optionen sind:"
 
 #: ../../source/pages/elements/toolbar.rst:96
-#: ../../source/pages/elements/toolbar.rst:157
+#: ../../source/pages/elements/toolbar.rst:156
 msgid "Select until end"
 msgstr "Markiere bis zum Ende"
 
@@ -247,26 +247,25 @@ msgstr ""
 "von 2016 bis 2099 erlaubt."
 
 #: ../../source/pages/elements/toolbar.rst:111
-msgid "Meeting selector"
-msgstr "Zusammenkunftsauswahl"
+msgid "Meeting context"
+msgstr "Zusammenkunftskontext"
 
 #: ../../source/pages/elements/toolbar.rst:113
 msgid ""
-"Select the meetings by its classification. A classification corresponds to the "
-"meetings founded on `Meeting templates <meetings>` according to which they were "
-"created. If nothing is selected here, all meetings will be show in the "
-"`meeting_tree`."
+"Select the context of displayed meetings and show them based on whose meeting "
+"type in the `meeting_tree`. The types correspond to the meetings founded in "
+"`Meeting templates <meetings>`. There you can create meetings as you need them."
 msgstr ""
-"Selektiert die Zusammenkünfte nach ihrer Klassifikation. Eine Klassifikation "
-"entspricht den Zusammenkünften basierend auf der `Zusammenkunfsvorlage "
-"<meetings>` nach der sie erstellt wurde. Wird hier nichts ausgewählt, so werden "
-"alle Zusammenkünfte im `meeting_tree` angezeigt."
+"Wählt den Kontext der angezeigten Zusammenkünfte aus und zeigt sie basierend auf "
+"deren Zusammenkunftstyp im `meeting_tree` an. Die Typen korrespondieren zu den "
+"Zusammenkünften in den `Meeting templates <meetings>`. Dort lassen sich "
+"Zusammenkünfte nach Bedarf erstellen."
 
-#: ../../source/pages/elements/toolbar.rst:121
+#: ../../source/pages/elements/toolbar.rst:120
 msgid "Search"
 msgstr "Suchen"
 
-#: ../../source/pages/elements/toolbar.rst:123
+#: ../../source/pages/elements/toolbar.rst:122
 msgid ""
 "The engine offers searching of objects within the Meeting tree in the `/pages/"
 "elements/mainview`. The number of matches and the position of the current "
@@ -276,11 +275,11 @@ msgstr ""
 "elements/mainview`. Die Anzahl der Fundstellen sowie die aktuelle Position "
 "werden rechts des Suchfensters angezeigt."
 
-#: ../../source/pages/elements/toolbar.rst:128
+#: ../../source/pages/elements/toolbar.rst:127
 msgid "How works searching?"
 msgstr "Wie wird gesucht?"
 
-#: ../../source/pages/elements/toolbar.rst:130
+#: ../../source/pages/elements/toolbar.rst:129
 msgid ""
 "Write your search text in the input field and choose the search options and "
 "search columns. The filter engine checks the pattern against the combined value, "
@@ -291,7 +290,7 @@ msgstr ""
 "der aus dem Inhalt der Zellobjekte in Bezug auf die ausgewählten Spalten "
 "erstellt wird."
 
-#: ../../source/pages/elements/toolbar.rst:134
+#: ../../source/pages/elements/toolbar.rst:133
 msgid ""
 "The input field works with `wildcards`, too. The asterisk sign (``*``) matches "
 "zero or more characters and the question mark (``?``) matches one single "
@@ -304,7 +303,7 @@ msgstr ""
 "Nachnamen suchen, dann gibt man in das Suchtextfenster folgenden Text ein: "
 "``Nachname*``."
 
-#: ../../source/pages/elements/toolbar.rst:139
+#: ../../source/pages/elements/toolbar.rst:138
 msgid ""
 "Furthermore, with a vertical bar (``|``) you can separate several text and "
 "search for it at once. Each text will be treated isolated. For instance, the "
@@ -316,7 +315,7 @@ msgstr ""
 "Beispielsweise bewirkt der folgende Suchtext die Suche nach zwei "
 "unterschiedlichen Nachnamen: ``Nachname1*|Nachname2*``."
 
-#: ../../source/pages/elements/toolbar.rst:144
+#: ../../source/pages/elements/toolbar.rst:143
 msgid ""
 "After pressing the Enter key or clicking one of the buttons right next to the "
 "search field, executes the search process."
@@ -324,43 +323,43 @@ msgstr ""
 "Sobald man die Enter-Taste drückt oder einen der Buttons rechts des Suchfeldes "
 "bestätigt, wird der Suchvorgang ausgeführt."
 
-#: ../../source/pages/elements/toolbar.rst:148
+#: ../../source/pages/elements/toolbar.rst:147
 msgid "Search options"
 msgstr "Suchoptionen"
 
-#: ../../source/pages/elements/toolbar.rst:153
+#: ../../source/pages/elements/toolbar.rst:152
 msgid "Select in all"
 msgstr "Suche in allen"
 
-#: ../../source/pages/elements/toolbar.rst:154
+#: ../../source/pages/elements/toolbar.rst:153
 msgid "Does searching in all meetings."
 msgstr "Sucht in allen Zusammenkünften."
 
-#: ../../source/pages/elements/toolbar.rst:155
+#: ../../source/pages/elements/toolbar.rst:154
 msgid "Select in open"
 msgstr "Suche in offenen"
 
-#: ../../source/pages/elements/toolbar.rst:156
+#: ../../source/pages/elements/toolbar.rst:155
 msgid "Does searching only in open meetings."
 msgstr "Sucht nur in den offenen Zusammenkünften."
 
-#: ../../source/pages/elements/toolbar.rst:158
+#: ../../source/pages/elements/toolbar.rst:157
 msgid "Does searching from the current selected meeting until the end."
 msgstr "Sucht von der aktuell markierten Zusammenkunft bis zum Ende."
 
-#: ../../source/pages/elements/toolbar.rst:160
+#: ../../source/pages/elements/toolbar.rst:159
 msgid "The remaining options should be self-evident."
 msgstr "Die verbliebenen Optionen sollten selbstverständlich sein."
 
-#: ../../source/pages/elements/toolbar.rst:163
+#: ../../source/pages/elements/toolbar.rst:162
 msgid "Jump to matches"
 msgstr "Fundstellen anspringen"
 
-#: ../../source/pages/elements/toolbar.rst:166
+#: ../../source/pages/elements/toolbar.rst:165
 msgid "Mark all matches"
 msgstr "Markiere alle Fundstellen"
 
-#: ../../source/pages/elements/toolbar.rst:168
+#: ../../source/pages/elements/toolbar.rst:167
 msgid ""
 "Click on the pencil button close to the search input field. Each row in the "
 "Meeting tree, with at least one match, is selected. You get the same result, if "
@@ -372,11 +371,11 @@ msgstr ""
 "wurde, wird markiert. Das selbe Resultat erhält man durch Drücken der Enter-"
 "Taste im Suchtextfenster."
 
-#: ../../source/pages/elements/toolbar.rst:174
+#: ../../source/pages/elements/toolbar.rst:173
 msgid "Previous match"
 msgstr "Vorherige Fundstelle"
 
-#: ../../source/pages/elements/toolbar.rst:176
+#: ../../source/pages/elements/toolbar.rst:175
 msgid ""
 "Click on the left arrow button close to the search input field. The pointer will "
 "jump to the previous match and the row is selected."
@@ -384,11 +383,11 @@ msgstr ""
 "Klicke auf die Pfeil-Links-Taste neben dem Suchtextfenster. Es wird die "
 "vorherige Fundstelle angesprungen und die Zeile markiert."
 
-#: ../../source/pages/elements/toolbar.rst:180
+#: ../../source/pages/elements/toolbar.rst:179
 msgid "Next match"
 msgstr "Nächste Fundstelle"
 
-#: ../../source/pages/elements/toolbar.rst:182
+#: ../../source/pages/elements/toolbar.rst:181
 msgid ""
 "Click on the right arrow button close to the search input field. The pointer "
 "will jump to the next match and the row is selected."
@@ -396,11 +395,11 @@ msgstr ""
 "Klicke auf die Pfeil-Rechts-Taste neben dem Suchtextfenster. Es wird die nächste "
 "Fundstelle angesprungen und die Zeile markiert."
 
-#: ../../source/pages/elements/toolbar.rst:186
+#: ../../source/pages/elements/toolbar.rst:185
 msgid "Current user"
 msgstr "Aktueller Benutzer"
 
-#: ../../source/pages/elements/toolbar.rst:188
+#: ../../source/pages/elements/toolbar.rst:187
 msgid ""
 "This function allows you to set a project-independent user name. The name is "
 "used on printings, at email-notification and during the checking of write "
@@ -411,11 +410,11 @@ msgstr ""
 "Schreibberechtigungen verwendet. Der Name wird in den Einstellungen im "
 "Benutzerverzeichnis abgespeichert."
 
-#: ../../source/pages/elements/toolbar.rst:193
+#: ../../source/pages/elements/toolbar.rst:192
 msgid "Write permissions"
 msgstr "Schreibberechtigungen"
 
-#: ../../source/pages/elements/toolbar.rst:195
+#: ../../source/pages/elements/toolbar.rst:194
 msgid ""
 "Shows the current write permissions for the opened TMO-Project. If you click on "
 "the button a dialog is opened, that indicates the status and further info to the "
@@ -426,7 +425,7 @@ msgstr ""
 "den aktuellen Berechtigungen zeigt. Die Prüfung lässt sich hier auch manuell "
 "wiederholen."
 
-#: ../../source/pages/elements/toolbar.rst:199
+#: ../../source/pages/elements/toolbar.rst:198
 msgid ""
 "When the write permissions check is running it is automatically locked to save "
 "the file. See also the option `write_perm_check` in the Settings if you want to "
@@ -436,32 +435,32 @@ msgstr ""
 "automatisch gesperrt. Siehe auch die Option `write_perm_check` in den "
 "Einstellungen wenn du die Prüfung der Berechtigungen anpassen möchtest."
 
-#: ../../source/pages/elements/toolbar.rst:204
+#: ../../source/pages/elements/toolbar.rst:203
 msgid "Symbols"
 msgstr "Symbolik"
 
-#: ../../source/pages/elements/toolbar.rst:209
+#: ../../source/pages/elements/toolbar.rst:208
 msgid "|write-refresh.png|"
 msgstr "|write-refresh.png|"
 
-#: ../../source/pages/elements/toolbar.rst:210
+#: ../../source/pages/elements/toolbar.rst:209
 msgid "The permission check is currently running (it needs max. 20 seconds)."
 msgstr ""
 "Die Schreibberechtigungen werden gerade geprüft (benötigt max. 20 Sekunden)."
 
-#: ../../source/pages/elements/toolbar.rst:211
+#: ../../source/pages/elements/toolbar.rst:210
 msgid "|write-off.png|"
 msgstr "|write-off.png|"
 
-#: ../../source/pages/elements/toolbar.rst:212
+#: ../../source/pages/elements/toolbar.rst:211
 msgid "You have only read permissions."
 msgstr "Es besteht nur Lesezugriff."
 
-#: ../../source/pages/elements/toolbar.rst:213
+#: ../../source/pages/elements/toolbar.rst:212
 msgid "|write-on.png|"
 msgstr "|write-on.png|"
 
-#: ../../source/pages/elements/toolbar.rst:214
+#: ../../source/pages/elements/toolbar.rst:213
 msgid "You have write permissions and can modify the project."
 msgstr "Es besteht Schreibzugriff; das Projekt kann verändert werden."
 
@@ -473,3 +472,14 @@ msgstr "Es besteht Schreibzugriff; das Projekt kann verändert werden."
 
 #~ msgid "write-on.png"
 #~ msgstr "|write-on.png|"
+
+#~ msgid ""
+#~ "Select the meetings by its classification. A classification corresponds to "
+#~ "the meetings founded on `Meeting templates <meetings>` according to which "
+#~ "they were created. If nothing is selected here, all meetings will be show in "
+#~ "the `meeting_tree`."
+#~ msgstr ""
+#~ "Selektiert die Zusammenkünfte nach ihrer Klassifikation. Eine Klassifikation "
+#~ "entspricht den Zusammenkünften basierend auf der `Zusammenkunfsvorlage "
+#~ "<meetings>` nach der sie erstellt wurde. Wird hier nichts ausgewählt, so "
+#~ "werden alle Zusammenkünfte im `meeting_tree` angezeigt."

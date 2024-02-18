@@ -784,9 +784,10 @@ class Node(Base):
 
     def get_mtyp(self):
         """Grabs the meeting type from the top level node and returns it"""
-        top = self
-        if self.parent:
+        if not hasattr(self, "mtyp") and self.parent:
             top = self.get_top()
+        else:
+            top = self
         try:
             return top.mtyp
         except AttributeError:
@@ -813,9 +814,10 @@ class Node(Base):
         to_fwd = if True, returns dt reduced to the first weekday
         default = the default returned if no datetime was found
         """
-        top = self
-        if self.parent:
+        if not hasattr(self, "dt") and self.parent:
             top = self.get_top()
+        else:
+            top = self
         try:
             if to_fwd:
                 return top.dt - datetime.timedelta(top.dt.weekday())
