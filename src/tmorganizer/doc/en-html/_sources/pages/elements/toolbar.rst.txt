@@ -78,10 +78,10 @@ Fold/unfold tree
 According to its current state the nodes in the Meeting tree enfold or unfold in
 the following cycle:
 
--  Fold the tree completely.
--  Unfold the tree completely.
--  Unfold the tree according to the options on tab ``Display`` in the
-   `/pages/configuration/settings`.
+- Fold the tree completely.
+- Unfold the tree completely.
+- Unfold the tree according to the options on tab ``Display`` in the
+  `/pages/configuration/settings`.
 
 Select the current week
 =======================

@@ -23,30 +23,30 @@ sufficient encryption and protection.
 Highlights
 ==========
 
--  Organization and administration of meetings.
--  Import Live-And-Ministry-Meetings of epub-files from jw.org.
--  Meeting templates
--  Easy creation of various new meeting forms within any desired pattern.
--  Support of several class rooms.
--  Add, copy, cut and insert within the Meeting tree.
--  Clear and transparent tree structure for easy navigation.
--  Exact time control through import and setting of assignment length and
-   buffer.
--  User-controlled allocation using drag-and-drop.
--  Multi-Allocating of students.
--  Simultaneous editing of any number of assignments or students.
--  Assignment instructions at allocation.
--  Warning list for showing potential conflicts while allocating.
--  Assignment manager with a history and an extensive search engine.
--  Student manager
--  Absence manager
--  Address import from vCard-files.
--  E-Mail notification with reminder.
--  Adaptable print functionality with/and XSL-FO-templates.
--  Each project data is saved into a compact and compressed single file.
--  Control of write permissions when working in cloud folders.
--  Backup functionality for data backup.
--  and some more ...
+- Organization and administration of meetings.
+- Import Live-And-Ministry-Meetings of epub-files from jw.org.
+- Meeting templates
+- Easy creation of various new meeting forms within any desired pattern.
+- Support of several class rooms.
+- Add, copy, cut and insert within the Meeting tree.
+- Clear and transparent tree structure for easy navigation.
+- Exact time control through import and setting of assignment length and buffer.
+- User-controlled allocation using drag-and-drop.
+- Multi-Allocating of students.
+- Simultaneous editing of any number of assignments or students.
+- Assignment instructions at allocation.
+- Warning list for showing potential conflicts while allocating.
+- Assignment manager with a history and an extensive search engine.
+- Student manager
+- Absence manager
+- Default topic catalog
+- Address import from vCard-files.
+- E-Mail notification with reminder.
+- Adaptable print functionality with/and XSL-FO-templates.
+- Each project data is saved into a compact and compressed single file.
+- Control of write permissions when working in cloud folders.
+- Backup functionality for data backup.
+- and some more ...
 
 How does the TMOrganizer work?
 ==============================
@@ -125,9 +125,9 @@ Recommended Minimum System Requirements:
 
 Programs/Packages for the Printing functionality:
 
--  `Java <https://java.com/>`_ for using
-   `Fop <https://xmlgraphics.apache.org/fop/>`_ and
-   `Saxon-HE <https://www.saxonica.com/>`_ (Fop and Saxon-HE packages are
-   included in the TMOrganizer Installation).
--  A PDF-Reader, linked with the file extension ``.pdf``, for viewing
-   PDF-Documents (e.g. `Adobe Reader <https://get.adobe.com/reader/>`_).
+- `Java <https://java.com/>`_ for using `Fop
+  <https://xmlgraphics.apache.org/fop/>`_ and `Saxon-HE
+  <https://www.saxonica.com/>`_ (Fop and Saxon-HE packages are included in the
+  TMOrganizer Installation).
+- A PDF-Reader, linked with the file extension ``.pdf``, for viewing
+  PDF-Documents (e.g. `Adobe Reader <https://get.adobe.com/reader/>`_).

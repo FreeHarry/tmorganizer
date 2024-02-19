@@ -64,6 +64,7 @@ some details. In case of obscurities ask/mail the author.
   - Documentation (html-files)
   - Inno-Setup install script (.iss)
   - web/sitemap.xml
+  - web/images/screenshot*.png
 - Is the version string correct?
   - web/home.html
   - web/history.html

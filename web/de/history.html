@@ -37,9 +37,56 @@
   </header>
   <section>
     <p>Die folgende Auflistung zeigt die Änderungshistorie des TMOrganizer. Die
-    Changelog ist ebenfalls von innerhalb der installierten Applikation
-    einsehbar.</p>
+      Changelog ist ebenfalls von innerhalb der installierten Applikation
+      einsehbar.</p>
     <hr>
+    <h2>[2.7] - 2024-02-19</h2>
+
+    <h3>Hinzugefügt</h3>
+    <ul>
+      <li>Themenkatalog implementiert (verwendbar z.B. für Öffentliche
+      Vorträge). Der Katalog kann in den Projekteigenschaften verwaltet werden.
+      Definierte Themen sind dann beim Erzeugen und Ändern von Aufgaben
+      verfügbar.</li>
+      <li>Zuordnungen von Standardthemen sind über die Menüleiste
+      zugänglich.</li>
+      <li>Teilnehmerattribute 'congregation' und 'extern' hinzugefügt, um
+      zwischen internen und externen Teilnehmer (aus einer anderen Versammlung)
+      zu unterscheiden.</li>
+      <li>Das Umschalten zwischen internen und externen Teilnehmern wird in
+      allen relevanten Ansichten und Dialogen unterstützt.</li>
+      <li>Im Aufgaben-Edit-Dialog und im Namen-Edit-Dialog lassen sich nun
+      direkt neue Teilnehmer hinzufügen.</li>
+      <li>Ein Doppelklick auf den Pfeil zwischen den Datumsbereichen im
+      Blocker-Edit-Dialog und im Abwesenheits-Edit-Dialog, kopiert das
+      Startdatum in das Feld des Enddatums.</li>
+      <li>Unspezifische Zusammenkunftsblocker sind sensitiv für alle Typen von
+      Zusammenkünften.</li>
+      <li>Neue teilnehmerspezifische Variablen 's_congregation', 's_extern' und
+      's_extern_str' beim Drucken.</li>
+      <li>Filtermuster überprüfen nun den kombinierten Wert des
+      Zellobjektinhalts in Bezug auf die ausgewählten Spalten. Dies gilt für
+      alle Filterfelder der Anwendung.</li>
+      <li>Auswahl des Zusammenkunftkontextes in der Aufgabenverwaltung.</li>
+    </ul>
+
+    <h3>Geändert</h3>
+    <ul>
+      <li>Spalte 'Zusammenkunft' in der Aufgabenverwaltung und Aufgabenliste
+      hinzugefügt.</li>
+      <li>Projektdatenbank aktualisiert auf Version 1.12.0.</li>
+    </ul>
+
+    <h3>Behoben</h3>
+    <ul>
+      <li>Unausgefüllte Spalten für 'Zähler' und 'Letzte am' innerhalb des
+      Lerneinheiten-Dialog.</li>
+      <li>Unerwartete Suche beim Öffnen des Suchmenüs in der Hauptansicht.</li>
+      <li>Das Filtern in der Zuordnungsliste funktioniert nicht mehr, nachdem
+      ein Projekt innerhalb derselben Sitzung erneut geöffnet wurde.</li>
+      <li>Diverse Optimierungen und partielles Code-Refactoring.</li>
+      <li>Kleinere andere Bugfixes und Stabilitätsverbesserungen.</li>
+    </ul>
 
     <h2>[2.6] - 2023-12-17</h2>
 

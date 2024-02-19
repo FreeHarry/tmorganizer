@@ -1,7 +1,7 @@
 # Changelog
 All notable changes to TMOrganizer will be documented in this file.
 
-## [2.7] - 2024-02-17
+## [2.7] - 2024-02-19
 
 ### Added
 - Topic catalog implemented (usable e.g. for public talks). It is manageable via

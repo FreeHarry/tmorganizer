@@ -18,4 +18,5 @@ graft src/tmorganizer/resources
 graft src/tmorganizer/templates
 graft tests
 
+prune doc/build*
 prune tests/epub

@@ -10,13 +10,13 @@ Functionality
 
 Three conditions should be fulfilled for a successful electronic notification:
 
--  The data to about your own mailbox has to be set correctly in the
-   `Settings <email>`.
--  Student email addresses have to be registered in the 
-   `/pages/administration/students`. I advise to always ask for the students
-   permission, before saving or adding any email address.
--  No notifications can be sent for past assignments or assignments whose
-   meeting is locked in the `/pages/elements/mainview`.
+- The data to about your own mailbox has to be set correctly in the `Settings
+  <email>`.
+- Student email addresses have to be registered in the
+  `/pages/administration/students`. I advise to always ask for the students
+  permission, before saving or adding any email address.
+- No notifications can be sent for past assignments or assignments whose meeting
+  is locked in the `/pages/elements/mainview`.
 
 The notification itself can be send manually over the context menus of
 `/pages/elements/mainview` and `/pages/administration/assignments`, or by

@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.5.0b1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-02-18 15:24+0100\n"
-"PO-Revision-Date: 2024-02-18 15:25+0100\n"
+"POT-Creation-Date: 2024-02-19 14:52+0100\n"
+"PO-Revision-Date: 2024-02-19 14:52+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language-Team: de <LL@li.org>\n"
 "Language: de\n"
@@ -25,8 +25,8 @@ msgid "Changelog"
 msgstr "Changelog"
 
 #: ../../../CHANGELOG.md:5
-msgid "[2.7] - 2024-02-17"
-msgstr "[2.7] - 2024-02-17"
+msgid "[2.7] - 2024-02-19"
+msgstr "[2.7] - 2024-02-19"
 
 #: ../../../CHANGELOG.md:7 ../../../CHANGELOG.md:42 ../../../CHANGELOG.md:65
 #: ../../../CHANGELOG.md:113 ../../../CHANGELOG.md:159 ../../../CHANGELOG.md:191
@@ -44,7 +44,7 @@ msgid ""
 "assignments."
 msgstr ""
 "Themenkatalog implementiert (verwendbar z.B. für Öffentliche Vorträge). Der "
-"Katalog kann in die Projekteigenschaften verwaltet werden. Definierte Themen "
+"Katalog kann in den Projekteigenschaften verwaltet werden. Definierte Themen "
 "sind dann beim Erzeugen und Ändern von Aufgaben verfügbar."
 
 #: ../../../CHANGELOG.md:11
@@ -65,7 +65,7 @@ msgid ""
 "Allow to switch between intern and extern students within all relevant views and "
 "dialogs."
 msgstr ""
-"Das Umschalten zwischen internen und externen Teilnehmern wird nun in allen "
+"Das Umschalten zwischen internen und externen Teilnehmern wird in allen "
 "relevanten Ansichten und Dialogen unterstützt."
 
 #: ../../../CHANGELOG.md:16

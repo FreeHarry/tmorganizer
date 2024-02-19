@@ -28,6 +28,9 @@ If you have any suggestions or comments, feel free to contact me per mail.
     path `./dev`.
   - Support accessing documentation in dev-mode under path `./doc`.
 - Find and replace in Assignment manager.
+- Auto-update
+  - Download and install automatically.
+  - Show changelog after update was successful.
 
 ## Potential features or ideas
 - Add a reminder function for important, upcoming events.

@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-10-29 15:48+0100\n"
-"PO-Revision-Date: 2023-10-29 15:49+0100\n"
+"POT-Creation-Date: 2024-02-19 14:52+0100\n"
+"PO-Revision-Date: 2024-02-19 14:53+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language-Team: \n"
 "Language: de\n"
@@ -17,8 +17,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"Generated-By: Babel 2.13.1\n"
-"X-Generator: Poedit 3.3.2\n"
+"Generated-By: Babel 2.14.0\n"
+"X-Generator: Poedit 3.4.2\n"
 
 #: ../../source/pages/intro.rst:3
 msgid "Introduction"
@@ -106,37 +106,41 @@ msgid ""
 msgstr ""
 "Exakte Zeitsteuerung durch Import und Kontrolle von Aufgabenlänge und -puffer."
 
-#: ../../source/pages/intro.rst:35
+#: ../../source/pages/intro.rst:34
 msgid "User-controlled allocation using drag-and-drop."
 msgstr "Benutzergesteuertes Zuweisen per Drag-and-Drop."
 
-#: ../../source/pages/intro.rst:36
+#: ../../source/pages/intro.rst:35
 msgid "Multi-Allocating of students."
 msgstr "Multi-Zuweisen von Teilnehmern."
 
-#: ../../source/pages/intro.rst:37
+#: ../../source/pages/intro.rst:36
 msgid "Simultaneous editing of any number of assignments or students."
 msgstr "Gleichzeitiges Bearbeiten von beliebig vielen Aufgaben bzw. Teilnehmern."
 
-#: ../../source/pages/intro.rst:38
+#: ../../source/pages/intro.rst:37
 msgid "Assignment instructions at allocation."
 msgstr "Zuweisungshinweise beim Zuteilen von Aufgaben."
 
-#: ../../source/pages/intro.rst:39
+#: ../../source/pages/intro.rst:38
 msgid "Warning list for showing potential conflicts while allocating."
 msgstr "Warnliste zur Anzeige potentieller Konflikte während des Zuweisens."
 
-#: ../../source/pages/intro.rst:40
+#: ../../source/pages/intro.rst:39
 msgid "Assignment manager with a history and an extensive search engine."
 msgstr "Aufgabenverwaltung mit Historie und umfangreichen Suchmöglichkeiten."
 
-#: ../../source/pages/intro.rst:41
+#: ../../source/pages/intro.rst:40
 msgid "Student manager"
 msgstr "Teilnehmerverwaltung"
 
-#: ../../source/pages/intro.rst:42
+#: ../../source/pages/intro.rst:41
 msgid "Absence manager"
 msgstr "Abwesenheitsverwaltung"
+
+#: ../../source/pages/intro.rst:42
+msgid "Default topic catalog"
+msgstr "Katalog für Standardthemen"
 
 #: ../../source/pages/intro.rst:43
 msgid "Address import from vCard-files."
