@@ -22,6 +22,17 @@ from tmorganizer.utils import ubase
 
 _lastpage = [0]
 
+# ============================================================================ #
+
+
+def set_stc_linenum_margin_width(stc_ctrl, lines):
+    pos = len(str(len(lines) + 1)) + 1
+    width = stc_ctrl.TextWidth(stc.STC_STYLE_LINENUMBER, "_" * pos)
+    stc_ctrl.SetMarginWidth(1, width)
+
+
+# ============================================================================ #
+
 
 class PropertiesDialog(wx.Dialog):
     def __init__(
@@ -631,6 +642,7 @@ class Studies(wx.Panel):
         study_src = conf.STUDY_SOURCES_LIST[selindex]
         linebuf = self.studies[study_src]
         self.tview.SetValue("\n".join(linebuf))
+        set_stc_linenum_margin_width(self.tview, linebuf)
 
     def save_studies(self, selindex):
         study_src = conf.STUDY_SOURCES_LIST[selindex]
@@ -827,6 +839,7 @@ class Topics(wx.Panel):
     def load_topics(self, category):
         linebuf = self.topics.setdefault(category, [])
         self.tview.SetValue("\n".join(linebuf))
+        set_stc_linenum_margin_width(self.tview, linebuf)
 
     def save_topics(self, category):
         linebuf = self.topics.setdefault(category, [])
