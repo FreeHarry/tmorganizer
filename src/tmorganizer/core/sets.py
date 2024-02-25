@@ -235,8 +235,8 @@ class Meetings:
         """
         Update a meeting with the given new meeting. If the meeting doesn't
         exist set it new. The updating process affects the following attributes
-        of each node: typ, title, scheme, length, study, study_src, study_point
-        and gap.
+        of each node: typ, title, title_id, scheme, length, study, study_src,
+        study_point and gap.
         newmeeting = instance of class MNode()
         check_equality = if True, checks the equality of existing and new
                          structure. Update and return True if they are equal.
@@ -273,6 +273,7 @@ class Meetings:
                     if nnode.typ:
                         enode.typ = nnode.typ
                     enode.title = nnode.title
+                    enode.title_id = nnode.title_id
                     enode.scheme = nnode.scheme
                     enode.length = nnode.length
                     enode.gap = nnode.gap
@@ -287,6 +288,7 @@ class Meetings:
                             if nnode.typ:
                                 dnode.typ = nnode.typ
                             dnode.title = nnode.title
+                            dnode.title_id = nnode.title_id
                             dnode.scheme = nnode.scheme
                             dnode.length = nnode.length
                             dnode.gap = nnode.gap
@@ -302,6 +304,7 @@ class Meetings:
         if newmeeting.typ:
             existmeeting.typ = newmeeting.typ
         existmeeting.title = newmeeting.title
+        existmeeting.title_id = newmeeting.title_id
         existmeeting.scheme = newmeeting.scheme
         existmeeting.length = newmeeting.length
         existmeeting.gap = newmeeting.gap

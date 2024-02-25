@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-02-13 16:50+0100\n"
-"PO-Revision-Date: 2024-02-13 16:51+0100\n"
+"POT-Creation-Date: 2024-02-25 13:20+0100\n"
+"PO-Revision-Date: 2024-02-25 13:20+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language-Team: \n"
 "Language: de\n"
@@ -826,6 +826,14 @@ msgstr "n_title_trimmed"
 #: ../../source/data/printing-variables-remain.csv:1
 msgid "Assignment title, as well as displayed in the meeting node."
 msgstr "Titel der Aufgabe, so wie im Zusammenkunftsbaum angezeigt."
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "n_title_id"
+msgstr "n_title_id"
+
+#: ../../source/data/printing-variables-remain.csv:1
+msgid "Title-ID, if the title was assigned from the Topic catalog."
+msgstr "Titel-ID, wenn der Titel aus dem Themenkatalog zugewiesen wurde."
 
 #: ../../source/data/printing-variables-remain.csv:1
 msgid "n_name"

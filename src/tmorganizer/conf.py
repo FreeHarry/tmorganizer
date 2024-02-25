@@ -42,10 +42,8 @@ APPICON = os.path.join(APPDIR, "resources", "app.ico")
 UPDICON = os.path.join(APPDIR, "resources", "update.ico")
 if hasattr(sys, "frozen"):
     DOC_DIR = os.path.join(APPDIR, "doc")
-    DOC_SUBDIR = "{lang}-html"
 else:
-    DOC_DIR = os.path.join(PKG_INFO["projdir"], "doc")
-    DOC_SUBDIR = os.path.join("build-{lang}", "html")
+    DOC_DIR = os.path.join(PKG_INFO["projdir"], "doc", "build")
 
 # Build user config and template directories
 for path in [CONFIGDIR_USER, TEMPLDIR_USER]:
@@ -109,6 +107,7 @@ OPT_DEFAULT = dict(
         # Display
         ("display/hideMtgTitle", False),
         ("display/indicate_exact_time", True),
+        ("display/show_title_id", True),
         ("display/detailsAtDnd", True),
         ("display/familyNameFirst", True),
         ("display/foldBlckMtg", False),
@@ -238,6 +237,7 @@ WILDCARDS = (
     _("Epub file") + " (*.epub)|*.epub",
     _("Pdf file") + " (*.pdf)|*.pdf",
     _("Html file") + " (*.htm;*.html)|*.htm;*.html",
+    _("Csv file") + " (*.csv)|*.csv",
 )
 
 # Standard print templates (file names and gui names)

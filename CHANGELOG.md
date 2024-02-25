@@ -1,6 +1,20 @@
 # Changelog
 All notable changes to TMOrganizer will be documented in this file.
 
+## [2.7.1] - 2024-02-25
+
+### Added
+- The title-id can be shown for assignments, if a title was assigned via the
+  Topic catalog. This is configurable in the Settings.
+- Add assignment attribute 'title_id'.
+- New assignment-specific variable 'n_title_id' for printing.
+
+### Changed
+- Update project database to version 1.12.1.
+
+### Fixed
+- Minor bugfixes and stability improvements.
+
 ## [2.7] - 2024-02-19
 
 ### Added
@@ -8,7 +22,7 @@ All notable changes to TMOrganizer will be documented in this file.
   the project properties. Defined topics are available when creating and editing
   assignments.
 - Allocations of default topics are accessible via Menubar.
-- Add Student attributes 'congregation' and 'extern' to distinguish between
+- Add student attributes 'congregation' and 'extern' to distinguish between
   intern and extern students (from another congregation).
 - Allow to switch between intern and extern students within all relevant views
   and dialogs.
@@ -26,6 +40,7 @@ All notable changes to TMOrganizer will be documented in this file.
 
 ### Changed
 - Column 'Meeting' added into the Assignment manager and Assignment list.
+- Upgrade to Python 3.11.7.
 - Update project database to version 1.12.0.
 
 ### Fixed

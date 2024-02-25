@@ -851,12 +851,8 @@ class Topics(wx.Panel):
         lines = []
         for line in self.tview.GetValue().splitlines():
             line = line.strip()
-            while line:
-                if not line[0].isalpha():
-                    line = line[1:]
-                else:
-                    break
             if line:
+                line = re.sub(r"^[\d\s\.]+", "", line)
                 line = re.sub(r"\s+", " ", line)
                 lines.append(line)
         self.tview.SetValue("\n".join(lines))

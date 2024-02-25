@@ -1,6 +1,7 @@
 # Definition rules for additional files within this package
 
 include .gitignore
+include .gitattributes
 include *.txt *.md
 include MANIFEST.in
 include setup.iss

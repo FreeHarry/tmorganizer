@@ -117,6 +117,13 @@ Time indication in the title of all assignment nodes
 Indicates the exact time of all assignments within the title of all nodes. If
 inactive, you will see the time only in the top node (the meeting node itself).
 
+Show the title-id in all nodes if available
+-------------------------------------------
+
+If the title of an assignment was set via the Topic catalog, the title-id is
+stored in the assignment too. The option here controls, whether the title-id is
+shown or hidden within the title of all assignment.
+
 Details at student or assignment drag and drop
 ----------------------------------------------
 

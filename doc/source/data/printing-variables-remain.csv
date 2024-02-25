@@ -30,6 +30,7 @@
 "n_typ_str",            "Assignment type (all as text)."
 "n_title",              "Assignment title"
 "n_title_trimmed",      "Assignment title, as well as displayed in the meeting node."
+"n_title_id",           "Title-ID, if the title was assigned from the Topic catalog."
 "n_name",               "Complete name of the student in the assignment."
 "n_name_trimmed",       "Complete name of the student in the assignment; with abbreviated first name."
 "n_familyname",         "Family name of the student in the assignment."

@@ -45,6 +45,7 @@ def build_combined_node(nodes):
         ("dt", conf.MAX_OUT_DATE),
         ("mtyp", conf.JOKER),
         ("title", conf.JOKER),
+        ("title_id", conf.JOKER),
         ("typ", conf.JOKER),
         ("name", (conf.JOKER, "")),
         ("scheme", conf.JOKER),
@@ -230,6 +231,7 @@ class NodeEditDialog(wx.Dialog):
             "dt",
             "mtyp",
             "title",
+            # "title_id",  # Skipped; we change this in combination with title
             "typ",
             "name",
             "assistants",
@@ -306,6 +308,10 @@ class NodeEditDialog(wx.Dialog):
                             if attr == "dt":
                                 # Handle dt attribute specified
                                 newvalue = newidns[i][0]
+                            if attr == "title":
+                                # Reset also title_id if title was changed. We
+                                # do this in combination.
+                                setattr(node, "title_id", self.node.title_id)
                             elif attr == "assistants":
                                 # Handle assistants attribute specified
                                 assistants = {}
@@ -417,6 +423,7 @@ class Description(wx.Panel):
         )
         if self.node.title == conf.JOKER:
             self.tc2.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
+        self.tc2.Bind(wx.EVT_TEXT, self.title_changed)
 
         bmp = imglib.bmp(r"stopwatch")
         length = self.node.length[1] or str(self.node.length[0])
@@ -555,6 +562,11 @@ class Description(wx.Panel):
             self.timectrl.SetTime(*value[:2], 0)
         evt.Skip()
 
+    def title_changed(self, evt):
+        # If title was changed directly in field, we will reset the topic id.
+        self.node.title_id = 0
+        evt.Skip()
+
     def spin_button2_down(self, evt):
         self.change_length(-1)
         evt.Skip()
@@ -588,7 +600,8 @@ class Description(wx.Panel):
         dlg = topicdlg.TopicChoiceDialog(self, self.node)
         if dlg.ShowModal() == wx.ID_OK:
             self.node.title = dlg.get_selected_topic()
-            self.tc2.SetValue(self.node.title)
+            self.node.title_id = dlg.get_selected_topic_id()
+            self.tc2.ChangeValue(self.node.title)
         dlg.Destroy()
 
     def edit_study(self, evt):

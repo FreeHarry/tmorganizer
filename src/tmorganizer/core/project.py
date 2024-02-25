@@ -78,6 +78,9 @@ Project database version history:
 1.12.0
 - Add attribute 'topics' to project properties.
 - Add student attributes 'extern' and 'congregation'.
+
+1.12.1
+- Add node attribute 'title_id' for all *Node classes.
 """
 
 import datetime
@@ -104,7 +107,7 @@ if os.name == "nt":
 
 logger = logging.getLogger(__name__)
 
-DATA_VERSION = (1, 12, 0)
+DATA_VERSION = (1, 12, 1)
 PICKLE_PROTOCOL = 5
 _Revision = namedtuple("Revision", ["date", "appid", "user"])
 
@@ -321,7 +324,7 @@ class Project:
                         mnode.mtyp = name
         if self.version < (1, 11, 0):
             if isinstance(data, units.MNode) or typ == "mmodels":
-                # Structure changes because of new study settings
+                # Add new attribute 'study_point' to every JNode.
                 for subdata in data:
                     if isinstance(subdata, units.JNode):
                         setattr(subdata, "study_point", 0)
@@ -331,6 +334,17 @@ class Project:
                 # extern students, as well as attribute `congregation`.
                 data.extern = False
                 data.congregation = ""
+        if self.version < (1, 12, 1):
+            if isinstance(data, units.MNode):
+                # Add new attribute 'title_id' to every JNode.
+                setattr(data, "title_id", 0)
+                for subdata in data:
+                    if isinstance(subdata, units.Node):
+                        setattr(subdata, "title_id", 0)
+            elif typ == "mmodels":
+                # Do the same for all meetings in meeting models.
+                for name, mnode in data.models.items():
+                    self.__verify_version_updates(mnode)
 
         return data
 

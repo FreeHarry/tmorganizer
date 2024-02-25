@@ -282,9 +282,9 @@ assignment length specification set, it will be shown as ``0``.
 To choose a default topic as assignment title, just click on the button next to
 the title field and open the Topic-Choice-Dialog. It shows a list of all topics
 by category and indicates for each topic the number and the dates of all
-previous allocations (restricted to the implicit meeting type). Pressing ``Ok``
-will apply the selected topic into the assignment. For managing the default
-topics please see the `properties`.
+previous allocations (restricted to the implicit meeting type and determined by
+the title and title-id). Pressing ``Ok`` will apply the selected topic into the
+assignment. For managing the default topics please see the `properties`.
 
 4. Swap students in assignments
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

@@ -50,7 +50,22 @@ PKG_DATA_MAP = {
 
 def post_process():
     """Do some necessary post operations."""
-    print("** Build the Windows installer with 'Inno Setup' ...")
+    docdir = HERE / "doc"
+
+    print("** Build html documentation...")
+    argv = ["builddoc", docdir / "make.py"]
+    subprocess.run(argv + ["clean"])  # Ensure a clean build
+    subprocess.run(argv + ["auto"])
+    print()
+
+    print("** Copy html documentation to installers build dir...")
+    for html_path in Path(docdir / "build").glob("html*"):
+        dst = BUILDDIR / "doc" / html_path.name
+        shutil.copytree(html_path, dst, dirs_exist_ok=True)
+    print("Done")
+    print()
+
+    print("** Build the Windows installer with 'Inno Setup'...")
     if shutil.which(INNO_SETUP_EXE):
         argv = [INNO_SETUP_EXE, HERE / "setup.iss"]
         subprocess.run(argv)
@@ -60,7 +75,8 @@ def post_process():
 
 # ============================================================================ #
 
-# Build setup; missing arguments are taken from 'pyproject.toml'.
+# Build setup and run it.
+# Missing arguments are taken from 'pyproject.toml'.
 setup_args = {
     "options": {
         "build_exe": {
@@ -89,4 +105,7 @@ setup_args = {
     ],
 }
 setup(**setup_args)
+
+# Post processing: Build the windows installer.
+print()
 post_process()

@@ -251,7 +251,7 @@ class Student(Base):
         name = tuple of students familyname and firstname
         phone_no = phone number as string
         mailto = mail address (various can be separated with ',')
-        groups = a list of strings that define the groups to that belongs the
+        groups = a set of strings that define the groups to that belongs the
                  student. If the group name is a number, it represents one of
                  the standard groups; see conf.STUDENT_GROUPS.
         """
@@ -500,6 +500,7 @@ class Node(Base):
         length = see method Node.reset_length() for details
         """
         self.title = title
+        self.title_id = 0  # The id of the title if set from topic catalog
         self.name = name
         self.scheme = scheme
         self.comment = comment
@@ -671,6 +672,7 @@ class Node(Base):
             (r"n_typ_str", self.get_type_str()),
             (r"n_title", self.title),
             (r"n_title_trimmed", self.get_trimmed_title(1)),
+            (r"n_title_id", str(self.title_id or "")),
             (r"n_name", self.get_name_str()),
             (r"n_name_trimmed", self.get_name_str_trimmed()),
             (r"n_familyname", self.name[0]),
@@ -964,6 +966,8 @@ class Node(Base):
             if is_mnode and title:
                 title.append("-")
             title.append(self.title)
+            if self.title_id and conf.opt["display/show_title_id"]:
+                title.append(_("[No.{}]").format(self.title_id))
             lstring = self.length[1]
             if lstring:
                 title.append("({})".format(lstring))

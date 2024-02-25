@@ -216,15 +216,17 @@ class TopicChoiceDialog(wx.Dialog):
         self.cmb2.Thaw()
 
     def build_mtyp_title_map(self):
-        # A dictionary like {mtyp: {title: [node, ..]}}
+        # A dictionary like {mtyp: {title: [node, ..], title_id: [node, ..]}}
         self.mtyp_title_map = {}
         for node in conf.p.meetings.sorted(True, reverse=True):
-            title = node.title
-            if not title:
+            if not node.title:
                 continue
             meetings = self.mtyp_title_map.setdefault(node.get_mtyp(), {})
-            nodes = meetings.setdefault(title, [])
+            nodes = meetings.setdefault(node.title, [])
             nodes.append(node)
+            if node.title_id:
+                nodes = meetings.setdefault(node.title_id, [])
+                nodes.append(node)
 
     def get_nodes_by_title(self):
         try:
@@ -251,10 +253,12 @@ class TopicChoiceDialog(wx.Dialog):
 
         datalist = []  # a list of instances TopicData
         for idn, topic in enumerate(topics):
-            nodes = nodes_by_title.get(topic, [])
-            number = len(nodes)
-            dates = [n.get_dt() for n in nodes]
-            data = TopicData(idn + 1, topic, number=number, dates=dates)
+            # We collect assigned dates by 'title' or 'title_id'.
+            nodes = set(nodes_by_title.get(topic, []))
+            nodes.update(nodes_by_title.get(idn + 1, []))
+            dates = sorted((n.get_dt() for n in nodes), reverse=True)
+            # Create topic data.
+            data = TopicData(idn + 1, topic, number=len(dates), dates=dates)
             datalist.append(data)
         if is_joker:
             # Set idn as joker, too.
@@ -275,12 +279,13 @@ class TopicChoiceDialog(wx.Dialog):
 
     def get_selected_topic_id(self):
         if not self.topiclist.GetItemCount():
-            return None
+            return 0
         data = self.topiclist.get_selection_data()
-        return data and data.idn or None
+        return data and data.idn or self.node.title_id
 
     def commit(self, evt):
-        self.close_window(evt, wx.ID_OK)
+        if self.btn_ok.IsShown():
+            self.close_window(evt, wx.ID_OK)
 
     def close_window(self, evt, returnid=None):
         # Save last pos, size and topic selection.

@@ -364,9 +364,9 @@ def validname(name, split=False, lowercase=False):
     """
     Returns the given name as valid name, replacing multiple spaces with
     single one and removing leading and trailing spaces.
-    split = ifTrue, split the name at the first space in two components
+    split = if True, split the name at the first space in two components
             and returns it
-    lowercase = ifTrue, make the name lowercase
+    lowercase = if True, make the name lowercase
     """
     name = re.sub(" +", " ", name.strip())
     if lowercase:
@@ -752,12 +752,14 @@ def set_combo_box_items(cmb, items, sel=None, bmp=None):
 
 
 def open_docu_path(subpath):
-    """Open the given ``subpath`` of the html documentation"""
+    """Open the given ``subpath`` within the html documentation of the current
+    language if available, and as fallback 'English'. It will search for html
+    documentation on all allowed locations, below the 'doc' directory and in the
+    correct order to prioritize the current language.
+    """
     htmlfile = None
-    for lang in (conf.transl.language, "en"):
-        path = os.path.join(
-            conf.DOC_DIR, conf.DOC_SUBDIR.format(lang=lang), subpath
-        )
+    for lang in (f"html-{conf.transl.language}", "html", ""):
+        path = os.path.join(conf.DOC_DIR, lang, subpath)
         if os.path.exists(path):
             htmlfile = path
             break

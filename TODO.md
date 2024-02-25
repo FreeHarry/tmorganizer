@@ -24,13 +24,16 @@ If you have any suggestions or comments, feel free to contact me per mail.
   - See https://wxpython.org/Phoenix/docs/html/wx.TextEntry.html#wx.TextEntry.AutoComplete
 - Adapt development and build process
   - Support relative environment `.venv`.
-  - Add build-scripts `builddoc.py`, `buildimglib.py`, `buildpkg.py` under
-    path `./dev`.
-  - Support accessing documentation in dev-mode under path `./doc`.
+  - Auto-update Inno-setup version string.
+  - Create overall `buildpkg` script?
 - Find and replace in Assignment manager.
 - Auto-update
   - Download and install automatically.
   - Show changelog after update was successful.
+- Make internal `get_fd_wildcards` sensitive to `str` keys (file extension)
+  instead of `int` keys.
+- Check for cloud application in process tasks to avoid connecting inside cloud
+  root if cloud app is not running or was crashed.
 
 ## Potential features or ideas
 - Add a reminder function for important, upcoming events.

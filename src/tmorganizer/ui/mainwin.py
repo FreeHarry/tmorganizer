@@ -7,6 +7,7 @@
 Contains the main window.
 """
 
+import csv
 import datetime
 import glob
 import logging
@@ -170,6 +171,11 @@ class BaseFrame(wx.Frame):
         self.Bind(wx.EVT_MENU, self.add_new_meetings, item)
 
         self.menu2.AppendSeparator()
+
+        # !Just temporary!
+        # item = wx.MenuItem(self.menu2, -1, _("Import from csv..."))
+        # self.menu2.Append(item)
+        # self.Bind(wx.EVT_MENU, self.import_meetings_from_csv, item)
 
         self.m2_submenu_1 = self.build_lmm_import_submenu()
         item = wx.MenuItem(
@@ -2740,6 +2746,104 @@ class BaseFrame(wx.Frame):
         dlg.ShowModal()
 
     # ========== #
+
+    def import_meetings_from_csv(self, evt):
+        # Note: Just a temporary function to import meetings from csv.
+        mmodel_name = "Öffentlicher Vortrag und WT-Studium"
+        mmodel = conf.p.mmodels.models.get(mmodel_name)
+        if mmodel is None:
+            return
+
+        # Read themes
+        themes = conf.p.properties["topics"]["Öffentliche Vorträge"]
+        themes_map = dict((i + 1, t) for i, t in enumerate(themes))
+
+        # Read csv-file.
+        opendir = os.path.expanduser("~/Downloads")
+        fdlg = wx.FileDialog(
+            self,
+            _("Import Meetings from csv-file"),
+            opendir,
+            wildcard=ubase.get_fd_wildcards(7),
+            style=wx.FD_OPEN | wx.FD_FILE_MUST_EXIST,
+        )
+        if fdlg.ShowModal() == wx.ID_OK:
+            path = fdlg.GetPath()
+        else:
+            return
+
+        with open(path, newline="", encoding="utf-8") as csvfile:
+            reader = csv.DictReader(csvfile, delimiter=";")
+            impdata = [row for row in reader]
+
+        # Create meetings for each import row by model data.
+        skip_nums = (34, 47)
+        for row in impdata:
+            dt = datetime.datetime.fromisoformat(row["Date"])
+            num = int(row["Number"] or 0)
+            theme = row["Theme"]
+            song = row["Song"]
+            chair = row["Chair"]
+            speaker = row["Speaker"]
+            congregation = row["Congregation"]
+            time_tuple = (9, 30) if dt.month < 10 and dt.month > 3 else (17, 30)
+            dt = dt.replace(hour=time_tuple[0], minute=time_tuple[1])
+            if num and num not in skip_nums:
+                theme = themes_map[num]
+
+            # Get/Create students
+            chair_id = tuple(ubase.validname(chair, split=True))
+            if chair:
+                chair_student = conf.p.students.get(chair_id)
+                if chair_student is None:
+                    chair_student = units.Student(chair_id)
+                    chair_student.extern = True
+                    chair_student.male = True
+                    chair_student.groups.add(1)
+                    conf.p.students.set(chair_student)
+            speaker_id = tuple(ubase.validname(speaker, split=True))
+            if speaker:
+                speaker_student = conf.p.students.get(speaker_id)
+                if speaker_student is None:
+                    speaker_student = units.Student(speaker_id)
+                    speaker_student.congregation = congregation
+                    speaker_student.extern = True
+                    speaker_student.male = True
+                    speaker_student.groups.add(1)
+                    conf.p.students.set(speaker_student)
+
+            # Meeting => dt: dt, name: chair
+            #  0 => title: Lied <song> und Gebet
+            #  1 => title: theme, name: speaker, scheme: "Essen:"
+            meeting = mmodel.get_deepcopy()
+            meeting.mtyp = mmodel_name
+            meeting.title = mmodel_name
+            meeting.dt = dt
+
+            meeting_exists = False
+            if conf.p.meetings.has(meeting):
+                if meeting.mtyp != mmodel_name:
+                    raise ValueError("Existing meeting has different type.")
+                meeting = conf.p.meetings.get(meeting.get_id())
+                meeting_exists = True
+
+            meeting.name = chair_id
+            node_0 = meeting.children[0]
+            node_0.title = f"Lied {song or '???'} und Gebet"
+            node_1 = meeting.children[1]
+            node_1.title = theme or "Thema"
+            node_1.title_id = num
+            node_1.name = speaker_id
+            node_1.scheme = ""
+
+            if not meeting_exists:
+                conf.p.meetings.set(meeting)
+
+        # Update views
+        conf.p.meetings.update_core_buffers()
+        self.update_meeting_context(mmodel_name)
+        self.update_main_view()
+        self.set_modify(True)
 
     def add_new_meetings(self, evt):
         if not conf.p:

@@ -256,14 +256,19 @@ class Display(wx.Panel):
         self.cb2.SetValue(conf.opt["display/indicate_exact_time"])
 
         self.cb3 = wx.CheckBox(
-            self, -1, _("Details at student or assignment drag and drop")
+            self, -1, _("Show the title-id in all nodes if available")
         )
-        self.cb3.SetValue(conf.opt["display/detailsAtDnd"])
+        self.cb3.SetValue(conf.opt["display/show_title_id"])
 
         self.cb4 = wx.CheckBox(
+            self, -1, _("Details at student or assignment drag and drop")
+        )
+        self.cb4.SetValue(conf.opt["display/detailsAtDnd"])
+
+        self.cb5 = wx.CheckBox(
             self, -1, _("Family name first (before the first name)")
         )
-        self.cb4.SetValue(conf.opt["display/familyNameFirst"])
+        self.cb5.SetValue(conf.opt["display/familyNameFirst"])
 
         self.cb10 = wx.CheckBox(self, -1, _("Fold blocked meetings"))
         self.cb10.SetValue(conf.opt["display/foldBlckMtg"])
@@ -308,6 +313,7 @@ class Display(wx.Panel):
         sizer3.Add(self.cb2, 0, wx.ALL, 2)
         sizer3.Add(self.cb3, 0, wx.ALL, 2)
         sizer3.Add(self.cb4, 0, wx.ALL, 2)
+        sizer3.Add(self.cb5, 0, wx.ALL, 2)
         sizer3.Add(wx.StaticLine(stbox1), 0, wx.EXPAND | wx.TOP | wx.BOTTOM, 5)
         sizer3.Add(self.cb10, 0, wx.ALL, 2)
         sizer3.Add(sizer, 0, wx.ALL, 2)
@@ -328,8 +334,9 @@ class Display(wx.Panel):
     def reset_vars(self):
         conf.opt["display/hideMtgTitle"] = self.cb1.GetValue()
         conf.opt["display/indicate_exact_time"] = self.cb2.GetValue()
-        conf.opt["display/detailsAtDnd"] = self.cb3.GetValue()
-        conf.opt["display/familyNameFirst"] = self.cb4.GetValue()
+        conf.opt["display/show_title_id"] = self.cb3.GetValue()
+        conf.opt["display/detailsAtDnd"] = self.cb4.GetValue()
+        conf.opt["display/familyNameFirst"] = self.cb5.GetValue()
         conf.opt["display/foldBlckMtg"] = self.cb10.GetValue()
         conf.opt["display/foldExpiredMtg"][0] = self.cb11.GetValue()
         conf.opt["display/foldExpiredMtg"][1] = int(self.sc1.GetValue())
