@@ -26,14 +26,20 @@ If you have any suggestions or comments, feel free to contact me per mail.
   - Support relative environment `.venv`.
   - Auto-update Inno-setup version string.
   - Create overall `buildpkg` script?
+  - Improve `README.md`.
+  - Add `ablib` to `dist-pkg` when building the packages.
 - Find and replace in Assignment manager.
 - Auto-update
   - Download and install automatically.
   - Show changelog after update was successful.
-- Make internal `get_fd_wildcards` sensitive to `str` keys (file extension)
-  instead of `int` keys.
 - Check for cloud application in process tasks to avoid connecting inside cloud
   root if cloud app is not running or was crashed.
+- Show the speaker's name of public talks in the Topic catalog.
+- Allow setting topics at Assignment-Dialog.
+- New template for Public talks.
+  - Show the Telefon-Nr. of the speaker on the PDF print.
+- Support multiple selection of Print templates while printing.
+- Add Public talks for year 2025.
 
 ## Potential features or ideas
 - Add a reminder function for important, upcoming events.

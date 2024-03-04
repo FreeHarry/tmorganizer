@@ -1384,7 +1384,9 @@ class BaseFrame(wx.Frame):
         dlg.Destroy()
 
     def show_allocated_topics(self, evt):
-        dlg = topicdlg.TopicListDialog(self, units.Node())
+        mnode = units.MNode()
+        mnode.mtyp = conf.opt["tdlg/meetingContext"]
+        dlg = topicdlg.TopicListDialog(self, mnode)
         dlg.ShowModal()
         dlg.Destroy()
 
@@ -2094,7 +2096,7 @@ class BaseFrame(wx.Frame):
             self,
             _("Open TMO-Project"),
             opendir,
-            wildcard=ubase.get_fd_wildcards(1),
+            wildcard=ubase.get_fd_wildcards("TMO"),
             style=wx.FD_OPEN | wx.FD_FILE_MUST_EXIST,
         )
         if fdlg.ShowModal() != wx.ID_OK:
@@ -2126,7 +2128,7 @@ class BaseFrame(wx.Frame):
             self,
             _("Save TMO-Project as"),
             opendir,
-            wildcard=ubase.get_fd_wildcards(1),
+            wildcard=ubase.get_fd_wildcards("TMO"),
             style=wx.FD_SAVE,
         )
         if fdlg.ShowModal() != wx.ID_OK:
@@ -2664,7 +2666,7 @@ class BaseFrame(wx.Frame):
             self,
             _("Import students from TMO-Project"),
             opendir,
-            wildcard=ubase.get_fd_wildcards(1),
+            wildcard=ubase.get_fd_wildcards("TMO"),
             style=wx.FD_OPEN | wx.FD_FILE_MUST_EXIST,
         )
         if fdlg.ShowModal() != wx.ID_OK:
@@ -2764,7 +2766,7 @@ class BaseFrame(wx.Frame):
             self,
             _("Import Meetings from csv-file"),
             opendir,
-            wildcard=ubase.get_fd_wildcards(7),
+            wildcard=ubase.get_fd_wildcards("CSV"),
             style=wx.FD_OPEN | wx.FD_FILE_MUST_EXIST,
         )
         if fdlg.ShowModal() == wx.ID_OK:
@@ -2856,7 +2858,7 @@ class BaseFrame(wx.Frame):
             self,
             _("Import Life and Ministry Meetings"),
             opendir,
-            wildcard=ubase.get_fd_wildcards(4),
+            wildcard=ubase.get_fd_wildcards("EPUB"),
             style=wx.FD_OPEN | wx.FD_MULTIPLE | wx.FD_FILE_MUST_EXIST,
         )
         if fdlg.ShowModal() == wx.ID_OK:

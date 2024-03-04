@@ -396,7 +396,7 @@ class ChoiceTemplateDialog(wx.Dialog):
             path = os.path.join(os.path.expanduser("~"), name + ".pdf")
 
         dlg = FilePickerDialog(
-            self, _("Edit output path"), path, ubase.get_fd_wildcards(5)
+            self, _("Edit output path"), path, ubase.get_fd_wildcards("PDF")
         )
         if dlg.ShowModal() == wx.ID_OK:
             newpath = dlg.get_path()
@@ -628,9 +628,7 @@ class ConsoleDialog(wx.Dialog):
 
 
 class FilePickerDialog(wx.Dialog):
-    def __init__(
-        self, parent, title, path="", wildcards=ubase.get_fd_wildcards(0)
-    ):
+    def __init__(self, parent, title, path="", wildcards=None):
         super().__init__(
             parent, -1, title, style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER
         )
@@ -647,7 +645,7 @@ class FilePickerDialog(wx.Dialog):
             self,
             -1,
             self.path,
-            wildcard=wildcards,
+            wildcard=wildcards or ubase.get_fd_wildcards("ALL"),
             size=(350, -1),
             style=wx.FLP_USE_TEXTCTRL | wx.FLP_OPEN | wx.FLP_SMALL,
         )

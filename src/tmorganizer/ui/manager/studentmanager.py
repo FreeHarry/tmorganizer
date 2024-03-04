@@ -515,7 +515,7 @@ class StudentManager(wx.Dialog):
             self,
             _("Import student data from vCard-files"),
             opendir,
-            wildcard=ubase.get_fd_wildcards(3),
+            wildcard=ubase.get_fd_wildcards("VCF"),
             style=wx.FD_OPEN | wx.FD_MULTIPLE | wx.FD_FILE_MUST_EXIST,
         )
         if fdlg.ShowModal() != wx.ID_OK:

@@ -174,7 +174,6 @@ class TopicChoiceDialog(wx.Dialog):
     # ========== #
 
     def meeting_sel_changed(self, evt):
-        conf.opt["tdlg/meetingContext"] = evt.GetString()
         self.update_list()
         evt.Skip()
 
@@ -290,6 +289,7 @@ class TopicChoiceDialog(wx.Dialog):
     def close_window(self, evt, returnid=None):
         # Save last pos, size and topic selection.
         conf.opt["dimensions"].save_dim(self)
+        conf.opt["tdlg/meetingContext"] = self.cmb1.GetStringSelection()
         conf.opt["tdlg/categorySel"] = self.cmb2.GetStringSelection()
 
         # Close

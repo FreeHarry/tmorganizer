@@ -442,7 +442,8 @@ class SchedulePanel(wx.Panel):
             clearnames = dlg.get_check_box1_value()
 
             # Name conflict message
-            if mtyp in conf.p.mmodels.models:
+            exist = mtyp in conf.p.mmodels.models
+            if exist:
                 msg = _(
                     "The model '{typ}' exist already.\n" "Overwrite?"
                 ).format(typ=mtyp)
@@ -469,6 +470,10 @@ class SchedulePanel(wx.Panel):
             # Connect and update
             conf.p.mmodels.models[mtyp] = newmnode
             self.parent.set_modify(True)
+
+            # Reset/Update the meeting context
+            if not exist:
+                self.parent.update_meeting_context()
 
         dlg.Destroy()
 

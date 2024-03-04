@@ -229,16 +229,16 @@ EXT_SCROLLING_WINS = (
 )
 
 # Wildcard settings for file choosers
-WILDCARDS = (
-    _("All files") + " (*)|*",
-    _("{app} file").format(app=PKG_INFO["title"]) + " (*.tmo)|*.tmo",
-    _("Text file") + " (*.txt)|*.txt",
-    _("vCard file") + " (*.vcf)|*.vcf",
-    _("Epub file") + " (*.epub)|*.epub",
-    _("Pdf file") + " (*.pdf)|*.pdf",
-    _("Html file") + " (*.htm;*.html)|*.htm;*.html",
-    _("Csv file") + " (*.csv)|*.csv",
-)
+WILDCARDS = {
+    "ALL": _("All files") + " (*)|*",
+    "TMO": _("{app} file").format(app=PKG_INFO["title"]) + " (*.tmo)|*.tmo",
+    "TXT": _("Text file") + " (*.txt)|*.txt",
+    "VCF": _("vCard file") + " (*.vcf)|*.vcf",
+    "EPUB": _("Epub file") + " (*.epub)|*.epub",
+    "PDF": _("Pdf file") + " (*.pdf)|*.pdf",
+    "HTM": _("Html file") + " (*.htm;*.html)|*.htm;*.html",
+    "CSV": _("Csv file") + " (*.csv)|*.csv",
+}
 
 # Standard print templates (file names and gui names)
 STD_TEMPLATES = [  # related to the path => TEMPLDIR

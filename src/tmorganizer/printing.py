@@ -270,7 +270,7 @@ class PrintBase:
                 self.parent,
                 _("Save pdf-file"),
                 *os.path.split(pdfpath),
-                wildcard=ubase.get_fd_wildcards(5),
+                wildcard=ubase.get_fd_wildcards("PDF"),
                 style=wx.FD_SAVE,
             )
             if fdlg.ShowModal() != wx.ID_OK:
