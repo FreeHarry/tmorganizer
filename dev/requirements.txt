@@ -7,15 +7,17 @@ setuptools
 wheel
 
 # General
-click
-lizard
 myst-parser
 psutil
 ruff
-semantic-version
 sphinx
-sphinx-click
-xlsxwriter
+sphinx-intl
+wxPython
 
 # Only on windows machines
 cx_freeze; sys_platform == 'win32'
+pywin32; sys_platform == 'win32'
+
+# Own packages in editable mode
+-e "${HH_PYTHON_PROJECTS}/var/ablib"
+
