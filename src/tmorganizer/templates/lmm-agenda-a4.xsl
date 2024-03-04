@@ -351,7 +351,7 @@
 
         <fo:table-cell xsl:use-attribute-sets="td" display-align="before">
           <fo:block color="#575A5D" font-weight="bold" font-size="9pt" padding-top="1pt">
-            <xsl:value-of select="substring(tmo:n_time_str,1,5)"/>
+            <xsl:value-of select="substring(tmo:n_dt_iso,12,5)"/>
           </fo:block>
         </fo:table-cell>
 
