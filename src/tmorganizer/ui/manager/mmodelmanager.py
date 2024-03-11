@@ -233,9 +233,9 @@ class MModelManager(wx.Dialog):
                         newblock_id = (newmtyp, start, end)
                         if newblock_id in conf.p.mblocker.blockers:
                             continue
-                        conf.p.mblocker.blockers[
-                            newblock_id
-                        ] = conf.p.mblocker.blockers.pop(block_id)
+                        conf.p.mblocker.blockers[newblock_id] = (
+                            conf.p.mblocker.blockers.pop(block_id)
+                        )
                 conf.p.mblocker.update_core_buffers()
 
                 self.is_modify = True  # mark modification

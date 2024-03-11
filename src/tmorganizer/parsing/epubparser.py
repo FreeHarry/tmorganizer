@@ -95,8 +95,8 @@ def correct_whitespaces(text, strip=False):
     """
     Correct whitespaces in text.
      - Sequences of whitespace will collapse into a single whitespace
-     - Replace non-breaking spaces (\u00A0) with normal spaces
-     - Remove Soft hyphens (\u00AD) and Zero Width Space (\u200B)
+     - Replace non-breaking spaces (\u00a0) with normal spaces
+     - Remove Soft hyphens (\u00ad) and Zero Width Space (\u200b)
     strip = if True, remove leading and trailing whitespaces
     """
     text = re.sub(r"\s+", " ", text, flags=re.I)

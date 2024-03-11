@@ -1,12 +1,14 @@
 ﻿; Author and Copyright © 2016-2024 Harald Hanöfner
 ; MIT License
 ;
-; Inno Setup installer script
+; Inno Setup installer script (script encoding must be UTF-8 with BOM)
 
+; Set global definitions. Some of them will be updated in a temporary duplicate
+; while running the 'setup_nt.py'.
 #define MyAppName "TMOrganizer"
 #define MyAppExeName "tmorganizer.exe"
 #define MyAppInstallerMarker "-setup-x64"
-#define MyAppVersion "2.7.1"
+#define MyAppVersion "0.0.0"
 #define MyAppPublisher "Harald Hanöfner"
 #define MyAppSourceDir "build"
 #define MyAppLicense "LICENSE.txt"
@@ -39,11 +41,11 @@ Name: "de"; MessagesFile: "compiler:Languages\German.isl"
 en.MyUninstallCaption=Further preparations
 en.MyUninstallDescription=Uninstall the old version
 en.MyUninstallMsg=Click Next to start the uninstaller of the old %1 version. The user settings remain unchanged.
-en.VcRedistInstallMsg=Install "Microsoft Visual C++ 2022 Redistributable Package" ...
+en.VcRedistInstallMsg=Install "Microsoft Visual C++ Redistributable Package" ...
 de.MyUninstallCaption=Weitere Vorbereitungen
 de.MyUninstallDescription=Deinstallieren der alten Version
 de.MyUninstallMsg=Klicken Sie auf "Weiter" um die Deinstallation der alten %1 Version zu starten. Die Benutzereinstellungen bleiben unverändert.
-de.VcRedistInstallMsg=Installiere "Microsoft Visual C++ 2022 Redistributable Package" ...
+de.VcRedistInstallMsg=Installiere "Microsoft Visual C++ Redistributable Package" ...
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
@@ -51,7 +53,7 @@ Name: "quicklaunchicon"; Description: "{cm:CreateQuickLaunchIcon}"; GroupDescrip
 
 [Files]
 Source: "{#MyAppSourceDir}\*"; DestDir: "{app}"; Excludes: "config\options"; Flags: ignoreversion recursesubdirs createallsubdirs;
-Source: "extra\vc_redist.x64.exe"; DestDir: {tmp}; Flags: deleteafterinstall
+Source: "extra\VC_redist.x64.exe"; DestDir: {tmp}; Flags: deleteafterinstall
 
 [Dirs]
 Name: "{app}"; Permissions: users-modify
@@ -70,7 +72,7 @@ Root: HKA; Subkey: "Software\Classes\{#MyAppName}.tmofile\shell"; ValueType:  st
 Root: HKA; Subkey: "Software\Classes\{#MyAppName}.tmofile\shell\open\command"; ValueType:  string; ValueData: """{app}\{#MyAppExeName}"" ""%1"""
 
 [Run]
-Filename: "{tmp}\vc_redist.x64.exe"; Parameters: "/quiet /norestart"; StatusMsg: "{cm:VcRedistInstallMsg}"
+Filename: "{tmp}\VC_redist.x64.exe"; Parameters: "/quiet /norestart"; StatusMsg: "{cm:VcRedistInstallMsg}"
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
 
 ; =============================================================================

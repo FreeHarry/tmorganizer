@@ -12,19 +12,24 @@ https://cx-freeze.readthedocs.io/en/latest/index.html
 """
 
 import os
+import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
-import ablib.pkginfo
+from ablib import pkginfo
+from ablib.tools import buildpkg
 from cx_Freeze import Executable, setup
 
+# Some constants
 HERE = Path(__file__).resolve().parent
 NAME = "tmorganizer"
 BUILDDIR = HERE / "build"
 SRCDIR = Path("src", NAME)
 INNO_SETUP_EXE = "iscc.exe"
+INNO_SETUP_SCRIPT = HERE / "setup.iss"
 FOP_DIR = Path(os.path.expandvars("%ProgramFiles(x86)%"), "fop")
 
 PKG_DATA_MAP = {
@@ -34,7 +39,6 @@ PKG_DATA_MAP = {
     SRCDIR: [
         "recursive-include bin *",
         "recursive-include config *",
-        "recursive-include doc *",
         "recursive-include locale *.mo",
         "recursive-include resources *",
         "recursive-include templates *",
@@ -48,27 +52,55 @@ PKG_DATA_MAP = {
 # ============================================================================ #
 
 
-def post_process():
+def create_iss_duplicate():
+    """Create and return a duplicate of the original iss-file. It updates
+    some specific definitions while duplicating the file.
+    """
+    pinfo = buildpkg.read_pyproject_toml(HERE)
+    regex = re.compile(
+        '^#define +(?P<key>[a-zA-Z_]\w*) +"(?P<value>[^"]+)"', flags=re.M
+    )
+    repl_map = {
+        "MyAppVersion": pinfo["project"]["version"],
+        "MyAppSourceDir": str(BUILDDIR),
+        "MyAppInstallerMarker": buildpkg.INSTALLER_MARKER,
+    }
+
+    def _replacer(matchobj):
+        """Insert the correct value from the replace-map."""
+        full = matchobj.group(0)
+        key = matchobj.group("key")
+        if key in repl_map:
+            pos = matchobj.start(0)
+            start, end = matchobj.span("value")
+            full = full[: start - pos] + repl_map[key] + full[end - pos :]
+        return full
+
+    with tempfile.NamedTemporaryFile(
+        "w+", encoding="utf-8-sig", dir=INNO_SETUP_SCRIPT.parent, delete=False
+    ) as fobj:
+        content = INNO_SETUP_SCRIPT.read_text(encoding="utf-8-sig")
+        content = regex.sub(_replacer, content)
+        fobj.write(content)
+        return Path(fobj.name)
+
+
+def post_process() -> None:
     """Do some necessary post operations."""
-    docdir = HERE / "doc"
-
-    print("** Build html documentation...")
-    argv = ["builddoc", docdir / "make.py"]
-    subprocess.run(argv + ["clean"])  # Ensure a clean build
-    subprocess.run(argv + ["auto"])
-    print()
-
     print("** Copy html documentation to installers build dir...")
-    for html_path in Path(docdir / "build").glob("html*"):
-        dst = BUILDDIR / "doc" / html_path.name
-        shutil.copytree(html_path, dst, dirs_exist_ok=True)
+    docdir_dst = BUILDDIR / "doc"
+    buildpkg.copy_doc(HERE, docdir_dst)
     print("Done")
     print()
 
     print("** Build the Windows installer with 'Inno Setup'...")
     if shutil.which(INNO_SETUP_EXE):
-        argv = [INNO_SETUP_EXE, HERE / "setup.iss"]
-        subprocess.run(argv)
+        iss_duplicate = create_iss_duplicate()
+        try:
+            argv = [INNO_SETUP_EXE, iss_duplicate]
+            subprocess.run(argv)
+        finally:
+            iss_duplicate.unlink(missing_ok=True)
     else:
         print("Warning: Inno Setup is not on $PATH!")
 
@@ -87,7 +119,7 @@ setup_args = {
             "replace_paths": [("*", "")],
             "path": ["src"] + sys.path,
             "optimize": 1,  # keep docstrings!
-            "include_files": ablib.pkginfo.find_pkg_data_files(PKG_DATA_MAP),
+            "include_files": pkginfo.find_pkg_data_files(PKG_DATA_MAP),
             "zip_include_packages": ["*"],
             "zip_exclude_packages": [],
             "include_msvcr": False,
@@ -106,6 +138,6 @@ setup_args = {
 }
 setup(**setup_args)
 
-# Post processing: Build the windows installer.
+# Post processing: Build html documentation and the windows installer.
 print()
 post_process()

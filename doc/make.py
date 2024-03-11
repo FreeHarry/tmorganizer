@@ -4,7 +4,7 @@
 # ============================================================================ #
 
 """
-Configuration file for builddoc.py.
+Configuration file for ablib.tools.builddoc.
 All relative paths here reference to the path of this configuration file.
 """
 
