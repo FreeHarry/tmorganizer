@@ -25,6 +25,12 @@
     <tmsg lang="pt_PT">Reunião durante a semana</tmsg>
     <tmsg lang="tr">Hafta içi İbadeti Programı</tmsg>
   </MidWeekMeeting>
+  <WeekendMeeting>
+    <tmsg lang="en">Weekend Meeting</tmsg>
+    <tmsg lang="de">Zusammenkunft am Wochenende</tmsg>
+    <tmsg lang="pt_PT">Reunião de fim de semana</tmsg>
+    <tmsg lang="tr">Hafta sonu i̇badeti̇</tmsg>
+  </WeekendMeeting>
   <AssignmentCaption>
     <tmsg lang="en">OUR CHRISTIAN LIFE AND MINISTRY
       MEETING ASSIGNMENT</tmsg>

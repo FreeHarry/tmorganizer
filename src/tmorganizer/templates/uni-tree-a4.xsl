@@ -150,11 +150,6 @@
                           (<xsl:value-of select="tmo:n_length_str"/>)
                         </fo:inline>
                       </xsl:if>
-                      <xsl:if test="@selected='1' and tmo:n_room!='1'">
-                        <fo:inline font-weight="bold" font-size="8pt" color="#575A5D">
-                          (<xsl:value-of select="$msg/Room"/>&#160;<xsl:value-of select="tmo:n_room"/>)
-                        </fo:inline>
-                      </xsl:if>
                     </fo:block>
                     <xsl:if test="@selected='1' and tmo:n_scheme!=''">
                       <fo:block font-size="8pt" color="#303030" line-height="80%" font-weight="bold" linefeed-treatment="preserve">

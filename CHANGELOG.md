@@ -3,6 +3,9 @@ All notable changes to TMOrganizer will be documented in this file.
 
 ## [2.7.2] - 2024-??-??
 
+### Added
+- New default Print template 'Weekend Meeting A4'.
+
 ### Changed
 - Improve development and build process. Update 'README.md'.
 

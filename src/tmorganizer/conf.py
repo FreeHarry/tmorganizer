@@ -251,6 +251,7 @@ STD_TEMPLATES = [  # related to the path => TEMPLDIR
     ),
     (r"lmm-agenda-a4.xsl", _("LMM Agenda A4")),
     (r"lmm-program-a4.xsl", _("LMM Program A4")),
+    (r"wm-a4.xsl", _("Weekend Meeting A4")),
 ]
 
 # Search modes in the main window search engine

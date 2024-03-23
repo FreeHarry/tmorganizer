@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-02-25 13:20+0100\n"
-"PO-Revision-Date: 2024-02-25 13:20+0100\n"
+"POT-Creation-Date: 2024-03-23 18:50+0100\n"
+"PO-Revision-Date: 2024-03-23 18:52+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language-Team: \n"
 "Language: de\n"
@@ -196,7 +196,7 @@ msgstr ""
 
 #: ../../source/data/printing-templates.csv:1
 msgid "UNI List A4"
-msgstr "UNI List A4"
+msgstr "UNI Liste A4"
 
 #: ../../source/data/printing-templates.csv:1
 msgid "Same as above, but without indents - just a continuous list."
@@ -219,20 +219,6 @@ msgid "Prints the LMM-Assignment sheets with study and schema information."
 msgstr "Druckt die LDZ-Aufgabenzettel mit Lerneinheit und Schema."
 
 #: ../../source/data/printing-templates.csv:1
-msgid "LMM Assignment sheet A6 (S-89 fill out)"
-msgstr "LDZ Aufgabenzettel A6 (S-89 ausfüllen)"
-
-#: ../../source/data/printing-templates.csv:1
-msgid ""
-"Prints the LMM-Assignment sheets according the original ``S-89`` form. It just "
-"fills out the necessary fields. To ensure that this works properly, it is "
-"important to have set the right assignment types."
-msgstr ""
-"Druckt die LDZ-Aufgabenzettel entsprechend des Original-Formulars ``S-89``. Es "
-"werden nur die notwendigen Felder ausgefüllt. Dafür ist es wichtig "
-"sicherzustellen, dass die korrekten Aufgabentypen gesetzt sind."
-
-#: ../../source/data/printing-templates.csv:1
 msgid "LMM Agenda A4"
 msgstr "LDZ Agenda A4"
 
@@ -247,7 +233,7 @@ msgstr ""
 
 #: ../../source/data/printing-templates.csv:1
 msgid "LMM Program A4"
-msgstr "LDZ Programm A4\tDr"
+msgstr "LDZ Programm A4"
 
 #: ../../source/data/printing-templates.csv:1
 msgid ""
@@ -256,6 +242,15 @@ msgid ""
 msgstr ""
 "Druckt ein Programm für die markierten Knoten. Der Vorsitzende wird automatisch "
 "beim ersten Gebet eingetragen, falls dort der Name fehlt."
+
+#: ../../source/data/printing-templates.csv:1
+msgid "Weekend Meeting A4"
+msgstr "Zusammenkunft am Wochenende A4"
+
+#: ../../source/data/printing-templates.csv:1
+msgid "Prints a program that is designed for a Weekend Meeting."
+msgstr ""
+"Druckt ein Programm, das für die Zusammenkunft am Wochenende konzipiert ist."
 
 #: ../../source/pages/configuration/printing.rst:85
 msgid "Using of variables in the XSL-FO-Stylesheets"
@@ -1007,3 +1002,15 @@ msgstr "Vollständiger Text der Lerneinheit inklusive aller Infos"
 
 #~ msgid "Study as text."
 #~ msgstr "Lerneinheit als Text."
+
+#~ msgid "LMM Assignment sheet A6 (S-89 fill out)"
+#~ msgstr "LDZ Aufgabenzettel A6 (S-89 ausfüllen)"
+
+#~ msgid ""
+#~ "Prints the LMM-Assignment sheets according the original ``S-89`` form. It "
+#~ "just fills out the necessary fields. To ensure that this works properly, it "
+#~ "is important to have set the right assignment types."
+#~ msgstr ""
+#~ "Druckt die LDZ-Aufgabenzettel entsprechend des Original-Formulars ``S-89``. "
+#~ "Es werden nur die notwendigen Felder ausgefüllt. Dafür ist es wichtig "
+#~ "sicherzustellen, dass die korrekten Aufgabentypen gesetzt sind."

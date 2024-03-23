@@ -2,6 +2,6 @@
 "UNI List A4",                             "Same as above, but without indents - just a continuous list."
 "LMM Assignment sheet A6",                 "Prints the LMM-Assignment sheets."
 "LMM Assignment sheet A6 (extended)",      "Prints the LMM-Assignment sheets with study and schema information."
-"LMM Assignment sheet A6 (S-89 fill out)", "Prints the LMM-Assignment sheets according the original ``S-89`` form. It just fills out the necessary fields. To ensure that this works properly, it is important to have set the right assignment types."
 "LMM Agenda A4",                           "Prints an agenda to the selected nodes (with scheme). The chairman is set automatically for the first prayer, if no name is assigned there."
 "LMM Program A4",                          "Prints a program to the selected nodes. The chairman is set automatically for the first prayer, if no name is assigned there."
+"Weekend Meeting A4",                      "Prints a program that is designed for a Weekend Meeting."
