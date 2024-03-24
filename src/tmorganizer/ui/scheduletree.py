@@ -18,7 +18,7 @@ from tmorganizer.core import agents, units
 from tmorganizer.ui import basetree, dragging
 from tmorganizer.ui.dialogs import allocdlg, checkdlg, conflictdlg
 
-COLUMNS = [
+COLUMNS = (
     basetree.Column(
         _("Title"),
         420,
@@ -77,7 +77,7 @@ COLUMNS = [
         getter=lambda d: d.comment,
         bmp_name="comment",
     ),
-]
+)
 
 
 logger = logging.getLogger(__name__)
@@ -345,12 +345,17 @@ class ScheduleTree(basetree.BaseTree):
 
     # ========== #
 
-    def update_node(self, srcnode, dstnode):
+    def update_node(self, srcnode, dstnode, title=False):
         dstnode.typ = srcnode.typ
         dstnode.name = srcnode.name
         dstnode.assistants = srcnode.assistants
         if isinstance(dstnode, units.JNode):
             dstnode.set_study_id(srcnode.get_study_id(with_point=True))
+
+        # Update title too, if enabled by given arg.
+        if title:
+            dstnode.title = srcnode.title
+            dstnode.title_id = srcnode.title_id
 
         # Reset notify state too, if a future-date is changed
         if dstnode.is_dt_in_future():
@@ -378,6 +383,10 @@ class ScheduleTree(basetree.BaseTree):
         swapmode = []
         for i in sel:
             swapmode.extend(conf.SWAP_NODE_ATTRIBUTES[i][1])
+
+        # Swap also 'title_id' if 'title' is swapped.
+        if "title" in swapmode:
+            swapmode.append("title_id")
 
         # Prepare and preset temporary nodes for correct conflict checking and
         # do it, but only if names are involved in swapping.
@@ -418,7 +427,7 @@ class ScheduleTree(basetree.BaseTree):
                 return
 
             newnode = dlg.get_node()
-            if not self.update_node(newnode, dropdata.n):
+            if not self.update_node(newnode, dropdata.n, title=True):
                 return
 
         # Swap inside the schedule tree

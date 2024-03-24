@@ -25,7 +25,6 @@ If you have any suggestions or comments, feel free to contact me per mail.
   - Show changelog after update was successful.
 - Check for cloud application in process tasks to avoid connecting inside cloud
   root if cloud app is not running or was crashed.
-- Allow setting topics at Assignment-Dialog.
 
 ## Potential features or ideas
 - Add a reminder function for important, upcoming events.

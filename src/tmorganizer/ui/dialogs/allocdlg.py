@@ -15,7 +15,12 @@ from wx.adv import BitmapComboBox
 
 from tmorganizer import conf, imglib
 from tmorganizer.core import units
-from tmorganizer.ui.dialogs import conflictdlg, nameeditdlg, studyeditdlg
+from tmorganizer.ui.dialogs import (
+    conflictdlg,
+    nameeditdlg,
+    studyeditdlg,
+    topicdlg,
+)
 from tmorganizer.utils import ubase
 
 # ============================================================================ #
@@ -159,6 +164,12 @@ class AllocDialog(wx.Dialog):
 
             self.tb1.Realize()
         else:
+            bmp = imglib.bmp(r"topic-catalog")
+            self.btn_title = wx.Button(self, -1, style=wx.BU_EXACTFIT)
+            self.btn_title.SetToolTip(_("Change title from topic catalog"))
+            self.btn_title.SetBitmap(bmp)
+            self.Bind(wx.EVT_BUTTON, self.edit_title, self.btn_title)
+
             self.b_ok = wx.Button(self, wx.ID_OK, _("Ok"))
             self.Bind(wx.EVT_BUTTON, self.commit, self.b_ok)
 
@@ -187,6 +198,8 @@ class AllocDialog(wx.Dialog):
         if self.multimode:
             sizer5.Add(self.tb1, 1, wx.EXPAND | wx.ALL, 5)
         else:
+            sizer5.Add(self.btn_title, 0, wx.ALL, 5)
+            sizer5.Add(wx.Size(-1, -1), 1, wx.ALL, 5)
             sizer5.Add(self.b_ok, 0, wx.ALL, 5)
         sizer5.Add(self.b_cancel, 0, wx.ALL, 5)
 
@@ -195,10 +208,7 @@ class AllocDialog(wx.Dialog):
         sizer6.Add(sizer2, 0, wx.EXPAND | wx.ALL, 2)
         sizer6.Add(sizer3, 0, wx.EXPAND | wx.ALL, 2)
         sizer6.Add(sizer4, 1, wx.EXPAND | wx.ALL, 2)
-        if self.multimode:
-            sizer6.Add(sizer5, 0, wx.EXPAND | wx.ALL, 2)
-        else:
-            sizer6.Add(sizer5, 0, wx.ALIGN_RIGHT | wx.ALL, 2)
+        sizer6.Add(sizer5, 0, wx.EXPAND | wx.ALL, 2)
 
         self.sizer2 = sizer2
         self.sizer3 = sizer3
@@ -386,6 +396,15 @@ class AllocDialog(wx.Dialog):
 
         dlg.Destroy()
 
+    def edit_title(self, evt):
+        # Show topic choice dialog
+        dlg = topicdlg.TopicChoiceDialog(self, self.node)
+        if dlg.ShowModal() == wx.ID_OK:
+            self.node.title = dlg.get_selected_topic()
+            self.node.title_id = dlg.get_selected_topic_id()
+            self.update_names()
+        dlg.Destroy()
+
     # ========== #
 
     def update_gui(self):
@@ -543,6 +562,8 @@ class AllocDialog(wx.Dialog):
         if self.orgnode is None:
             return False
         attr_names = [
+            "title",
+            "title_id",
             "typ",
             "name",
             "assistants",
