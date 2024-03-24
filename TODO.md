@@ -15,9 +15,6 @@ If you have any suggestions or comments, feel free to contact me per mail.
 - Code refactoring
   - Use new `pathlib` instead of `os.path`.
   - Improve doc strings and add type hinting.
-- Check if the generation of the documentation can be automatized/integrated in
-  the main-build process.
-- Add templates for `public talks` and for the `service schedule`.
 - Separated language selection also for schemes and notification messages.
 - Make templates and schemes translatable with gettext, po/mo-files and Poedit.
 - Show autocomplete list when typing on name field inside the Name-Edit-Dialog.
@@ -28,7 +25,6 @@ If you have any suggestions or comments, feel free to contact me per mail.
   - Show changelog after update was successful.
 - Check for cloud application in process tasks to avoid connecting inside cloud
   root if cloud app is not running or was crashed.
-- Show the speaker's name of public talks in the Topic catalog.
 - Allow setting topics at Assignment-Dialog.
 
 ## Potential features or ideas

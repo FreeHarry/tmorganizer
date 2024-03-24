@@ -26,8 +26,11 @@ class BaseList(VListCtrl):
         pos=wx.DefaultPosition,
         size=wx.DefaultSize,
         style=0,
+        **kwargs,
     ):
-        super().__init__(parent, columns, pos=pos, size=size, style=style)
+        super().__init__(
+            parent, columns, pos=pos, size=size, style=style, **kwargs
+        )
 
         self.enable_grid_style(conf.opt["view/showGrid"])
         self.enable_zebra_style(conf.opt["view/showZebra"])

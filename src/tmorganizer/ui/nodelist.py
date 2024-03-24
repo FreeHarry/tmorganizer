@@ -104,12 +104,24 @@ COLUMNS = (
     ),
 )
 
+# NOTE: The minimal column definitions are depending on the number and order of
+# COLUMNS definition. Be aware of this if you change it.
+REDUCED_COLUMNS = (
+    COLUMNS[0],
+    COLUMNS[1],
+    COLUMNS[3],
+    COLUMNS[4],
+    COLUMNS[6],
+    COLUMNS[7],
+    COLUMNS[11],
+)
+
 # ============================================================================ #
 
 
 class NodeList(baselist.BaseList):
-    def __init__(self, parent, columns=COLUMNS):
-        super().__init__(parent, columns)
+    def __init__(self, parent, columns=COLUMNS, **kwargs):
+        super().__init__(parent, columns, **kwargs)
 
         self.set_auto_resize_columns(-1)
         self.set_sort_state(0, reverse=True)

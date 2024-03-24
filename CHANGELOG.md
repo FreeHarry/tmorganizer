@@ -5,6 +5,8 @@ All notable changes to TMOrganizer will be documented in this file.
 
 ### Added
 - New default Print template 'Weekend Meeting A4'.
+- Show a detailed list of assignment info per topic selection in the
+  Topic-Dialog.
 
 ### Changed
 - Improve development and build process. Update 'README.md'.
