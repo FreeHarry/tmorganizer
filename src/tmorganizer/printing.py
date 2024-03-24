@@ -20,7 +20,7 @@ import wx
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from tmorganizer import conf
-from tmorganizer.core import units
+from tmorganizer.core import sets, units
 from tmorganizer.ui.dialogs import printdlg
 from tmorganizer.utils import ubase
 
@@ -453,7 +453,7 @@ class PrintTemplate(PrintBase):
             xml.add(r"/node")
 
         xml.add(r"meetings")
-        for topnode in sorted(topnodes):
+        for topnode in sorted(topnodes, key=sets.msorter):
             walk_node(topnode)
         xml.add(r"/meetings")
 
@@ -514,7 +514,7 @@ class PrintTemplate(PrintBase):
                     walk_node(child, ctxchild, level + 1)
 
         rootctxnode = context["meetings"] = ContextNode()
-        for node in sorted(topnodes):
+        for node in sorted(topnodes, key=sets.msorter):
             ctxnode = ContextNode()
             walk_node(node, ctxnode)
             rootctxnode.children.append(ctxnode)
