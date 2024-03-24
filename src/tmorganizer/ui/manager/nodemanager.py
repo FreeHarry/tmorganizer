@@ -29,14 +29,18 @@ _filter_cols = []
 
 # The possible filter mode
 FILTER_MODES = {
-    0: _("Filter all"),
-    1: _("Filter all open"),
-    2: _("Filter past week"),
-    3: _("Filter current week"),
-    4: _("Filter next week"),
-    5: _("Filter past year"),
-    6: _("Filter current year"),
-    7: _("Filter last 3 years"),
+    0: _("All"),
+    1: _("All open"),
+    1.1: None,  # Separator
+    2: _("Past week"),
+    3: _("Current week"),
+    4: _("Next week"),
+    5: _("Current 3-week range"),
+    5.1: None,  # Separator
+    6: _("Past year"),
+    7: _("Current year"),
+    8: _("Next year"),
+    9: _("Current 3-year range"),
 }
 
 
@@ -295,7 +299,10 @@ class NodeManager(wx.Dialog):
         call = ablib.etc.rfunc
         curmode = conf.opt["nlist/searchOpt"]["mode"]
 
-        for mode in range(len(FILTER_MODES)):
+        for mode in FILTER_MODES:
+            if isinstance(mode, float):
+                popupmenu.AppendSeparator()
+                continue
             item = wx.MenuItem(
                 popupmenu, -1, FILTER_MODES[mode], kind=wx.ITEM_CHECK
             )
@@ -415,31 +422,43 @@ class NodeManager(wx.Dialog):
 
     def get_filter_func(self, func_id):
         today = datetime.date.today()
+        curweek = today - datetime.timedelta(today.weekday())
         if func_id == 0:
+            # Filter all
             return None
         elif func_id == 1:
+            # Filter all open
             return lambda node: node.get_dt().date() >= today
         elif func_id == 2:
-            weekdate = today - datetime.timedelta(today.weekday() + 7)
-            return lambda node: node.get_dt(True).date() == weekdate
+            # Filter past week
+            pastweek = curweek - datetime.timedelta(7)
+            return lambda node: node.get_dt(True).date() == pastweek
         elif func_id == 3:
-            weekdate = today - datetime.timedelta(today.weekday())
-            return lambda node: node.get_dt(True).date() == weekdate
+            # Filter current week
+            return lambda node: node.get_dt(True).date() == curweek
         elif func_id == 4:
-            weekdate = today - datetime.timedelta(today.weekday() - 7)
-            return lambda node: node.get_dt(True).date() == weekdate
+            # Filter next week
+            nextweek = curweek + datetime.timedelta(7)
+            return lambda node: node.get_dt(True).date() == nextweek
         elif func_id == 5:
-            return lambda node: node.get_dt().year == today.year - 1
+            # Filter current 3-week range
+            pastweek = curweek - datetime.timedelta(7)
+            nextweek = curweek + datetime.timedelta(7)
+            weekscope = (pastweek, curweek, nextweek)
+            return lambda node: node.get_dt(True).date() in weekscope
         elif func_id == 6:
-            return lambda node: node.get_dt().year == today.year
+            # Filter past year
+            return lambda node: node.get_dt().year == today.year - 1
         elif func_id == 7:
-            last3years = (
-                today.year - 2,
-                today.year - 1,
-                today.year,
-                today.year + 1,
-            )
-            return lambda node: node.get_dt().year in last3years
+            # Filter current year
+            return lambda node: node.get_dt().year == today.year
+        elif func_id == 8:
+            # Filter next year
+            return lambda node: node.get_dt().year == today.year + 1
+        elif func_id == 9:
+            # Filter current 3-year range
+            yearscope = (today.year - 1, today.year, today.year + 1)
+            return lambda node: node.get_dt().year in yearscope
 
     def search_to_filter(self):
         # Get filter string and filter function

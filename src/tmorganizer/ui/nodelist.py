@@ -67,21 +67,21 @@ COLUMNS = (
     baselist.Column(
         _("Student"),
         120,
-        wx.LIST_FORMAT_RIGHT,
+        wx.LIST_FORMAT_CENTRE,
         getter=lambda d: d.get_name_str(),
         sorter=lambda d: d.get_name_str(),
     ),
     baselist.Column(
         _("Assistants"),
         120,
-        wx.LIST_FORMAT_LEFT,
+        wx.LIST_FORMAT_CENTRE,
         getter=lambda d: d.get_assistants_str_full(),
         sorter=lambda d: d.get_assistants_str_full(),
     ),
     baselist.Column(
         _("Study no."),
         80,
-        wx.LIST_FORMAT_RIGHT,
+        wx.LIST_FORMAT_CENTRE,
         getter=lambda d: isinstance(d, units.JNode)
         and d.get_study_str(mode=1)
         or "",
@@ -108,11 +108,11 @@ COLUMNS = (
 # COLUMNS definition. Be aware of this if you change it.
 REDUCED_COLUMNS = (
     COLUMNS[0],
+    COLUMNS[7],
     COLUMNS[1],
     COLUMNS[3],
     COLUMNS[4],
     COLUMNS[6],
-    COLUMNS[7],
     COLUMNS[11],
 )
 

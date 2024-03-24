@@ -46,19 +46,19 @@ COLUMNS = (
     basetree.Column(
         _("Student"),
         120,
-        wx.ALIGN_RIGHT,
+        wx.ALIGN_CENTER,
         getter=lambda d: d.get_name_str(),
     ),
     basetree.Column(
         _("Assistants"),
         120,
-        wx.ALIGN_LEFT,
+        wx.ALIGN_CENTER,
         getter=lambda d: d.get_assistants_str_full(),
     ),
     basetree.Column(
         _("Study no."),
         80,
-        wx.ALIGN_RIGHT,
+        wx.ALIGN_CENTER,
         getter=lambda d: isinstance(d, units.JNode)
         and d.get_study_str(mode=1)
         or "",

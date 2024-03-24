@@ -11,6 +11,7 @@ All notable changes to TMOrganizer will be documented in this file.
 
 ### Changed
 - Improve development and build process. Update 'README.md'.
+- Refined filter ranges in Assignment manager.
 
 ### Fixed
 - Meeting context is not updated after a meeting model was saved via the Meeting
