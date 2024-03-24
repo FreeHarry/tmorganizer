@@ -266,10 +266,10 @@ Manage
 
 Opens the `/pages/administration/assignments`.
 
-Allocated default topics
-------------------------
+Topic catalog
+-------------
 
-This will open the Topic-Dialog, which shows how often each default topic was
+This will open the Topic catalog, which shows how often each default topic was
 already allocated in the past (determined by the title and title-id). The
 allocations can be restricted by meeting context and topic category.
 

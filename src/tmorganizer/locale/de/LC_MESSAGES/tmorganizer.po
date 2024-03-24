@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer\n"
-"POT-Creation-Date: 2024-03-24 13:56+0100\n"
+"POT-Creation-Date: 2024-03-24 14:46+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Harald Hanöfner\n"
 "Language-Team: Harald Hanöfner <support@tmorganizer.4hy.de>\n"
@@ -784,7 +784,7 @@ msgstr "Gehe zur nächsten Aufgabe"
 
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/allocdlg.py:169
 msgid "Change title from topic catalog"
-msgstr "Ändere den Title über den Themenkatalog"
+msgstr "Ändere den Titel über den Themenkatalog"
 
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/allocdlg.py:263
 msgid "Ignore warnings"
@@ -1244,7 +1244,7 @@ msgstr "Länge (in Minuten)"
 
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:446
 msgid "Choose title from topic catalog"
-msgstr "Wähle einen Title aus dem Themenkatalog"
+msgstr "Wähle einen Titel aus dem Themenkatalog"
 
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:450
 msgid "Extra:"
@@ -2018,8 +2018,8 @@ msgid "Topic"
 msgstr "Thema"
 
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/topicdlg.py:108
-msgid "Choose a default topic"
-msgstr "Standardthema auswählen"
+msgid "Topic catalog - Choose a default topic"
+msgstr "Themenkatalog - Standardthema auswählen"
 
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/topicdlg.py:116
 msgid "Meeting context and Topic category"
@@ -2036,8 +2036,8 @@ msgid "Number and date are based on the selected meeting context."
 msgstr "Zähler und Datum basieren auf dem selektierten Zusammenkunftskontext."
 
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/topicdlg.py:333
-msgid "Allocated default topics"
-msgstr "Zugewiesene Standardthemen"
+msgid "Topic catalog - Allocated default topics"
+msgstr "Themenkatalog - Zugewiesene Standardthemen"
 
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/topicdlg.py:335
 #: var/tmorganizer/src/tmorganizer/ui/mainwin.py:110
@@ -2130,8 +2130,8 @@ msgid "Manage..."
 msgstr "Verwalten..."
 
 #: var/tmorganizer/src/tmorganizer/ui/mainwin.py:197
-msgid "Allocated default topics..."
-msgstr "Zugewiesene Standardthemen..."
+msgid "Topic catalog..."
+msgstr "Themenkatalog..."
 
 #: var/tmorganizer/src/tmorganizer/ui/mainwin.py:209
 msgid "Absences..."
@@ -3279,6 +3279,9 @@ msgstr "Die Prüfung auf Schreibberechtigungen läuft gerade ..."
 msgid "No help manual found!"
 msgstr "Hilfe-Handbuch nicht verfügbar!"
 
+#~ msgid "Allocated default topics..."
+#~ msgstr "Zugewiesene Standardthemen..."
+
 #~ msgid "Filter all"
 #~ msgstr "Filtere alle"
 
@@ -3296,9 +3299,6 @@ msgstr "Hilfe-Handbuch nicht verfügbar!"
 
 #~ msgid "Import from csv..."
 #~ msgstr "Importiere aus Csv-Datei..."
-
-#~ msgid "Topic category"
-#~ msgstr "Themenkategorie"
 
 #~ msgid "Meeting selector"
 #~ msgstr "Zusammenkunftsauswahl"

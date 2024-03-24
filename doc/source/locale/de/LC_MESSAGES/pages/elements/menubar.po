@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-02-25 13:28+0100\n"
-"PO-Revision-Date: 2024-02-25 13:29+0100\n"
+"POT-Creation-Date: 2024-03-24 14:40+0100\n"
+"PO-Revision-Date: 2024-03-24 14:42+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language-Team: \n"
 "Language: de\n"
@@ -569,18 +569,18 @@ msgid "Opens the `/pages/administration/assignments`."
 msgstr "Öffnet die `/pages/administration/assignments`."
 
 #: ../../source/pages/elements/menubar.rst:270
-msgid "Allocated default topics"
-msgstr "Zugewiesene Standardthemen"
+msgid "Topic catalog"
+msgstr "Themenkatalog"
 
 #: ../../source/pages/elements/menubar.rst:272
 msgid ""
-"This will open the Topic-Dialog, which shows how often each default topic was "
+"This will open the Topic catalog, which shows how often each default topic was "
 "already allocated in the past (determined by the title and title-id). The "
 "allocations can be restricted by meeting context and topic category."
 msgstr ""
-"Öffnet den Themen-Dialog, der anzeigt, wie oft jedes Standardthema in der "
+"Öffnet den Themenkatalog. Dieser zeigt wie oft jedes Standardthema in der "
 "Vergangenheit bereits zugewiesen wurde (bestimmt durch den Titel und die Titel-"
-"ID). Die Zuordnungen können je nach Zusammenkunftskontext und Themenkategorie "
+"Id). Die Zuordnungen können je nach Zusammenkunftskontext und Themenkategorie "
 "eingegrenzt werden."
 
 #: ../../source/pages/elements/menubar.rst:276
@@ -841,3 +841,6 @@ msgstr ""
 
 #~ msgid "Help (show in webbrowser)"
 #~ msgstr "Hilfe (im Webbrowser anzeigen)"
+
+#~ msgid "Allocated default topics"
+#~ msgstr "Zugewiesene Standardthemen"

@@ -105,7 +105,7 @@ class TopicChoiceDialog(wx.Dialog):
         self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
 
         # Set title
-        self.SetTitle(_("Choose a default topic"))
+        self.SetTitle(_("Topic catalog - Choose a default topic"))
 
         # Set variables
         self.parent = parent
@@ -330,6 +330,6 @@ class TopicListDialog(TopicChoiceDialog):
     def __init__(self, parent, node):
         super().__init__(parent, node)
         # Update title and view
-        self.SetTitle(_("Allocated default topics"))
+        self.SetTitle(_("Topic catalog - Allocated default topics"))
         self.btn_ok.Hide()
         self.btn_close.SetLabelText(_("Close"))
