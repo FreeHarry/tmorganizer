@@ -30,6 +30,19 @@ COLOR_CELL_IGNORE = "GREY"
 COLOR_SEL_BG = (230, 230, 250)  # (192,255,62)
 COLOR_SEL_FG = "BLACK"
 
+
+# ============================================================================ #
+
+
+class StudentImpData(list):
+    """This class represent imported student data as a 2-dimensional array with
+    four cells per row.
+
+    - The cells are: [0] Family name, [1] First name, [2] Phone, [3] Email
+    - Each cell of a row is a tuple: (Value, BG-Color)
+    """
+
+
 # ============================================================================ #
 
 

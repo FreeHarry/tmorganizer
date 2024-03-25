@@ -84,8 +84,9 @@ Import
 ======
 
 With the import utility you can efficiently add or update the address data of
-the students. The import works with vCard-files (``.vcf``). This format is
-widely used for the address data exchange.
+the students. The import works with Google and Outlook Csv-Files (``.csv``) as
+well as vCard-files (``.vcf``). These formats are widely used for the address
+data exchange.
 
 After the file selection you will see the Import dialog. Here you can choose
 exactly, which data you want to import and in which way (import mode, e.g.

@@ -20,8 +20,14 @@ from tmorganizer import conf, imglib, printing
 from tmorganizer.core import units
 from tmorganizer.ui import searchctrl, studentlist
 from tmorganizer.ui.dialogs import checkdlg, studenteditdlg, studentimportdlg
+from tmorganizer.ui.dialogs.studentimportdlg import (
+    COLOR_ALLOCATE,
+    COLOR_COMBINE,
+    COLOR_IGNORE,
+    COLOR_REPLACE,
+)
 from tmorganizer.ui.panels import detailspanel
-from tmorganizer.utils import replagent, ubase
+from tmorganizer.utils import fileio, replagent, ubase
 
 # Temporary buffer for last column and filer settings
 _column_width = []
@@ -62,9 +68,13 @@ class StudentManager(wx.Dialog):
 
         bmp = imglib.bmp(r"vcard")
         item = self.tb1.AddTool(
-            -1, "", bmp, _("Import student data from vCard-files")
+            -1,
+            "",
+            bmp,
+            _("Import student data from extern files"),
+            kind=wx.ITEM_DROPDOWN,
         )
-        self.Bind(wx.EVT_TOOL, self.import_student_data, item)
+        item.SetDropdownMenu(self.build_import_menu())
 
         self.tb1.AddSeparator()
 
@@ -263,10 +273,6 @@ class StudentManager(wx.Dialog):
             popupmenu.Append(item)
             self.Bind(wx.EVT_MENU, self.add_new_student, item)
 
-            item = wx.MenuItem(popupmenu, -1, _("Import students"))
-            popupmenu.Append(item)
-            self.Bind(wx.EVT_MENU, self.import_student_data, item)
-
             item = wx.MenuItem(popupmenu, -1, _("Generate abbreviation"))
             popupmenu.Append(item)
             self.Bind(wx.EVT_MENU, self.gen_firstname_abbreviations, item)
@@ -300,10 +306,6 @@ class StudentManager(wx.Dialog):
         item = wx.MenuItem(popupmenu, -1, _("Add new") + "\tCtrl+I")
         popupmenu.Append(item)
         self.Bind(wx.EVT_MENU, self.add_new_student, item)
-
-        item = wx.MenuItem(popupmenu, -1, _("Import students"))
-        popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, self.import_student_data, item)
 
         popupmenu.AppendSeparator()
         item = wx.MenuItem(popupmenu, -1, _("Edit") + "\tF2")
@@ -350,6 +352,23 @@ class StudentManager(wx.Dialog):
         item = wx.MenuItem(popupmenu, -1, _("Students A4"))
         popupmenu.Append(item)
         self.Bind(wx.EVT_MENU, self.print_students, item)
+
+    def build_import_menu(self):
+        popupmenu = wx.Menu()
+
+        item = wx.MenuItem(popupmenu, -1, _("Import from Google Csv-files"))
+        popupmenu.Append(item)
+        self.Bind(wx.EVT_MENU, self.import_google_csv_contacts, item)
+
+        item = wx.MenuItem(popupmenu, -1, _("Import from Outlook Csv-files"))
+        popupmenu.Append(item)
+        self.Bind(wx.EVT_MENU, self.import_outlook_csv_contacts, item)
+
+        item = wx.MenuItem(popupmenu, -1, _("Import from vCard-files"))
+        popupmenu.Append(item)
+        self.Bind(wx.EVT_MENU, self.import_vcard_contacts, item)
+
+        return popupmenu
 
     # ========== #
 
@@ -508,46 +527,39 @@ class StudentManager(wx.Dialog):
 
     # ========== #
 
-    def import_student_data(self, evt):
-        # Choose vcard-files
+    def import_google_csv_contacts(self, evt):
+        imp_func = fileio.read_google_csv_contacts
+        self.import_student_data(imp_func, "GOOGLE_CSV")
+
+    def import_outlook_csv_contacts(self, evt):
+        imp_func = fileio.read_outlook_csv_contacts
+        self.import_student_data(imp_func, "OUTLOOK_CSV")
+
+    def import_vcard_contacts(self, evt):
+        imp_func = fileio.read_vcard_contacts
+        self.import_student_data(imp_func, "VCF")
+
+    def import_student_data(self, imp_func, *wildcards):
+        # Choose import files
         opendir = os.path.expanduser("~")
         fdlg = wx.FileDialog(
             self,
-            _("Import student data from vCard-files"),
+            _("Import student data"),
             opendir,
-            wildcard=ubase.get_fd_wildcards("VCF"),
+            wildcard=ubase.get_fd_wildcards(*wildcards),
             style=wx.FD_OPEN | wx.FD_MULTIPLE | wx.FD_FILE_MUST_EXIST,
         )
         if fdlg.ShowModal() != wx.ID_OK:
             return
         paths = fdlg.GetPaths()
 
-        # Updating states
-        COLOR_ALLOCATE = studentimportdlg.COLOR_ALLOCATE
-        COLOR_REPLACE = studentimportdlg.COLOR_REPLACE
-        COLOR_COMBINE = studentimportdlg.COLOR_COMBINE
-        COLOR_IGNORE = studentimportdlg.COLOR_IGNORE
-
-        # Read vcard files and build studentdata
+        # Import student data from files
         try:
-            vcardreader = ablib.vcard.LimitedVcardReader()
-            vcardreader.read_vcard_files(paths)
-
-            studentdata = []
-            for vcard in vcardreader.get_sorted_vcards():
-                studn = [
-                    (vcard.get_name()[0], COLOR_IGNORE),
-                    (vcard.get_name()[1], COLOR_IGNORE),
-                    (vcard.get_phone_str(sep=", "), COLOR_IGNORE),
-                    (vcard.get_email_str(sep=", "), COLOR_IGNORE),
-                ]
-                if studn[0][0] or studn[1][0]:  # ignore empty students
-                    studentdata.append(studn)
+            studentdata = imp_func(*paths)
         except Exception as err:
             msgdlg = wx.MessageDialog(
                 self,
-                _("Couldn't import vCard files. Follow error occurs:")
-                + "\n{}".format(err),
+                _("Import failed with error:") + "\n{}".format(err),
                 _("Import error"),
                 wx.OK | wx.ICON_ERROR,
             )

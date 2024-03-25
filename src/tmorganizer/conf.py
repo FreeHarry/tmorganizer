@@ -231,13 +231,15 @@ EXT_SCROLLING_WINS = (
 # Wildcard settings for file choosers
 WILDCARDS = {
     "ALL": _("All files") + " (*)|*",
+    "CSV": _("Csv file") + " (*.csv)|*.csv",
+    "EPUB": _("Epub file") + " (*.epub)|*.epub",
+    "GOOGLE_CSV": _("Google Csv file") + " (*.csv)|*.csv",
+    "HTM": _("Html file") + " (*.htm;*.html)|*.htm;*.html",
+    "OUTLOOK_CSV": _("Outlook Csv file") + " (*.csv)|*.csv",
+    "PDF": _("Pdf file") + " (*.pdf)|*.pdf",
     "TMO": _("{app} file").format(app=PKG_INFO["title"]) + " (*.tmo)|*.tmo",
     "TXT": _("Text file") + " (*.txt)|*.txt",
     "VCF": _("vCard file") + " (*.vcf)|*.vcf",
-    "EPUB": _("Epub file") + " (*.epub)|*.epub",
-    "PDF": _("Pdf file") + " (*.pdf)|*.pdf",
-    "HTM": _("Html file") + " (*.htm;*.html)|*.htm;*.html",
-    "CSV": _("Csv file") + " (*.csv)|*.csv",
 }
 
 # Standard print templates (file names and gui names)

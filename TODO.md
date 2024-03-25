@@ -5,7 +5,8 @@ If you have any suggestions or comments, feel free to contact me per mail.
 - Rewrite print functionality with jinja2 templates and html/pdf output.
 - Fill Epilog/Prolog automatically with chairman in Print templates.
 - Check Auto-Col-Size function on linux.
-- Add consistency check. No-Problem-Msg could be: `No obvious problems found.`
+- Add a consistency check for already allocated assignments. The resulting
+  message could be: `No obvious problems found.`
 - Improve behavior if there are pending/incomplete events in the loop when they
   were called with `wx.CallAfter`. If we currently open the app and immediately
   close it again, we got errors when accessing objects from CallAfter-Callable's
@@ -32,8 +33,6 @@ If you have any suggestions or comments, feel free to contact me per mail.
 - Support flexible, user-configurable node parameters with respect to the
   meeting type. This would also require the possibility of show/hide columns in
   the Meeting tree and Node list.
-- Meeting type selection in the Toolbar in addition to the year choice.
-- Implement contact-import from csv-files.
 - Allow parsing/import meetings directly from the text of the jw-website.
 - Auto-Write html or pdf
   - Defined over template, range, output path (Sub-Dialog?)
@@ -45,8 +44,6 @@ If you have any suggestions or comments, feel free to contact me per mail.
   absent students.
 - Sortable groups and types.
 - Add an automatic Epub-downloader for testing purpose.
-- Show an quick info about the last common assignments on the counter inside the
-  Allocation-Dialog.
 
 ## Rejected features
 - Undo/redo: Currently not really needed, especially in accordance to its

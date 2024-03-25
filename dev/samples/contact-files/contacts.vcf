@@ -1,0 +1,2856 @@
+BEGIN:VCARD
+VERSION:3.0
+FN:David Demo
+N:Demo;David;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:david.demo208@example.com
+EMAIL;TYPE=INTERNET;TYPE=HOME:david.demo209@example.com
+EMAIL;TYPE=INTERNET;TYPE=HOME:david.demo210@example.com
+EMAIL;TYPE=INTERNET;TYPE=HOME:david.demo211@example.com
+item1.EMAIL;TYPE=INTERNET:david.demo212@example.com
+item1.X-ABLabel:Sonstiges
+EMAIL;TYPE=INTERNET;TYPE=WORK:david.demo213@example.com
+TEL;TYPE=HOME:+49 000 3805013
+item2.TEL:+49 000 0773201
+item2.X-ABLabel:homeFax
+TEL;TYPE=CELL:+49 000 2703896
+TEL;TYPE=WORK:+49 000 3673654
+ADR;TYPE=HOME:;;Beispielweg 10;Musterstadt;;10207;Deutschland
+ADR;TYPE=WORK:;;Beispielweg 10;Musterstadt;;10207;Deutschland
+item3.ORG:Beispiel GmbH
+item3.X-ABLabel:
+CATEGORIES:Familie,myContacts,starred
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Max Demo
+N:Demo;Max;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:max.demo308@example.com
+EMAIL;TYPE=INTERNET;TYPE=HOME:max.demo309@example.com
+TEL;TYPE=HOME:+49 000 4617782
+TEL;TYPE=CELL:+49 000 4298269
+item1.URL:https://example.com
+item1.X-ABLabel:PROFILE
+CATEGORIES:Familie,myContacts,starred
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Mia Testfeld
+N:Testfeld;Mia;;;
+NICKNAME:Mia
+EMAIL;TYPE=INTERNET;TYPE=HOME:mia.testfeld429@example.com
+EMAIL;TYPE=INTERNET;TYPE=HOME:mia.testfeld430@example.com
+TEL;TYPE=CELL:+49 000 1293350
+item1.TEL:+49 000 3671130
+item1.X-ABLabel:Mobile Alt
+TEL;TYPE=MAIN:+49 000 5791802
+CATEGORIES:Familie,myContacts,starred
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Lukas Erfunden
+N:Erfunden;Lukas;;;
+TEL;TYPE=HOME:+49 000 0746233
+item1.ADR:;;Beispielweg 23;Musterstadt;;10814;Deutschland
+item1.X-ABLabel:
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Sören Exempel
+N:Exempel;Sören;;;
+TEL;TYPE=CELL:+49 000 7821259
+item1.ADR:;;Beispielweg 77;Musterstadt;;10868;Deutschland
+item1.X-ABLabel:
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Uwe Fiktiv
+N:Fiktiv;Uwe;;;
+TEL;TYPE=CELL:+49 000 3288378
+TEL;TYPE=HOME:+49 000 0834060
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Vera Lorem
+N:Lorem;Vera;;;
+TEL;TYPE=CELL:+49 000 4800251
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Uwe Fiktiv
+N:Fiktiv;Uwe;;;
+TEL;TYPE=HOME:+49 000 9099988
+CATEGORIES:Services,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Zoë Ipsum
+N:Ipsum;Zoë;;;
+item1.EMAIL;TYPE=INTERNET:zoe.ipsum865@example.com
+item1.X-ABLabel:Sonstiges
+TEL;TYPE=MAIN:+49 000 9942877
+TEL;TYPE=CELL:+49 000 8137273
+ADR;TYPE=HOME:;;Beispielweg 73;Musterstadt;;10864;Deutschland
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Paul Übung
+N:Übung;Paul;;;
+item1.EMAIL;TYPE=INTERNET:paul.uebung813@example.com
+item1.X-ABLabel:
+TEL;TYPE=CELL:+49 000 7972140
+TEL;TYPE=CELL:+49 000 0534178
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Jonas Dummy
+N:Dummy;Jonas;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:jonas.dummy104@example.com
+TEL;TYPE=CELL:+49 000 8139342
+TEL;TYPE=CELL:+49 000 5688352
+TEL;TYPE=CELL:+49 000 1534467
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Nina Mustergültig
+N:Mustergültig;Nina;;;
+item1.EMAIL;TYPE=INTERNET:nina.mustergueltig224@example.com
+item1.X-ABLabel:
+TEL;TYPE=CELL:+49 000 8661597
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Lukas Lorem
+N:Lorem;Lukas;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:lukas.lorem913@example.com
+TEL;TYPE=HOME:+49 000 2366629
+TEL;TYPE=CELL:+49 000 3742124
+TEL;TYPE=CELL:+49 000 5931412
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Zoë Probemann
+N:Probemann;Zoë;;;
+TEL;TYPE=MAIN:+49 000 1541272
+ADR;TYPE=HOME:;;Beispielweg 74;Musterstadt;;10865;Deutschland
+item1.ORG:Beispiel GmbH
+item1.X-ABLabel:unknown
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Uwe Weißmann
+N:Weißmann;Uwe;;;
+TEL;TYPE=WORK:+49 000 3492370
+TEL;TYPE=HOME:+49 000 4702597
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Max Mustermann
+N:Mustermann;Max;;;
+TEL;TYPE=HOME:+49 000 8231728
+CATEGORIES:Services,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Ida Mustermeier
+N:Mustermeier;Ida;;;
+TEL;TYPE=HOME:+49 000 3943711
+CATEGORIES:Services,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Lena Mustermeier
+N:Mustermeier;Lena;;;
+TEL;TYPE=HOME:+49 000 8234725
+URL:https://example.com
+CATEGORIES:Ärzte,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Ida Beispiel
+N:Beispiel;Ida;;;
+TEL;TYPE=HOME:+49 000 9619612
+CATEGORIES:Services,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Simon Böhmke
+N:Böhmke;Simon;;;
+TEL;TYPE=CELL:+49 000 2114552
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Jürgen Mustermeier
+N:Mustermeier;Jürgen;;;
+EMAIL;TYPE=INTERNET:juergen.mustermeier736@example.com
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Greta Vorlage
+N:Vorlage;Greta;;;
+CATEGORIES:KVK,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Olga Mustermeier
+N:Mustermeier;Olga;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:olga.mustermeier714@example.com
+EMAIL;TYPE=INTERNET;TYPE=HOME:olga.mustermeier715@example.com
+CATEGORIES:TMOrganizer,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Noah Platzhalter
+N:Platzhalter;Noah;;;
+item1.TEL:+49 000 6290185
+item1.X-ABLabel:
+CATEGORIES:Kreiskongress Audioabteilung,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Sören Fiktiv
+N:Fiktiv;Sören;;;
+CATEGORIES:KVK,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Paul Dummy
+N:Dummy;Paul;;;
+TEL;TYPE=CELL:+49 000 0076266
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Otto Beispiel
+N:Beispiel;Otto;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:otto.beispiel387@example.com
+TEL;TYPE=CELL:+49 000 1340294
+TEL;TYPE=CELL:+49 000 5776160
+TEL;TYPE=CELL:+49 000 7174307
+TEL;TYPE=CELL:+49 000 0146909
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Lena Schmidtke
+N:Schmidtke;Lena;;;
+item1.TEL:+49 000 1942624
+item1.X-ABLabel:
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Tilda Testfeld
+N:Testfeld;Tilda;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:tilda.testfeld617@example.com
+EMAIL;TYPE=INTERNET;TYPE=WORK:tilda.testfeld618@example.com
+TEL;TYPE=HOME:+49 000 6810774
+TEL;TYPE=CELL:+49 000 6125622
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Mia Platzhalter
+N:Platzhalter;Mia;;;
+TEL;TYPE=HOME:+49 000 1497675
+CATEGORIES:Ärzte,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Käthe Beispiel
+N:Beispiel;Käthe;;;
+item1.TEL:+49 000 6060285
+item1.X-ABLabel:
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Clara Böhmke
+N:Böhmke;Clara;;;
+TEL;TYPE=HOME:+49 000 5841214
+CATEGORIES:Services,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:David Demo
+N:Demo;David;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:david.demo648@example.com
+TEL;TYPE=CELL:+49 000 3769840
+TEL;TYPE=CELL:+49 000 0413858
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Ben Lorem
+N:Lorem;Ben;;;
+TEL;TYPE=HOME:+49 000 7698637
+CATEGORIES:Services,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Otto Böhmke
+N:Böhmke;Otto;;;
+TEL;TYPE=CELL:+49 000 4464904
+item1.X-ABLabel:Familie
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Zoë Ipsum
+N:Ipsum;Zoë;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:zoe.ipsum698@example.com
+CATEGORIES:TMOrganizer,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Noah Weißmann
+N:Weißmann;Noah;;;
+item1.EMAIL;TYPE=INTERNET:noah.weissmann557@example.com
+item1.X-ABLabel:
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Paul Beispiel
+N:Beispiel;Paul;;;
+item1.EMAIL;TYPE=INTERNET:paul.beispiel190@example.com
+item1.X-ABLabel:Andere
+TEL;TYPE=CELL:+49 000 8702029
+TEL;TYPE=CELL:+49 000 8194562
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Pia Fiktiv
+N:Fiktiv;Pia;;;
+TEL;TYPE=HOME:+49 000 1180281
+TEL;TYPE=HOME:+49 000 6200568
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Vera Mustergültig
+N:Mustergültig;Vera;;;
+TEL;TYPE=HOME:+49 000 9161984
+ADR;TYPE=HOME:;;Beispielweg 37;Musterstadt;;10630;Deutschland
+CATEGORIES:Familie,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Uwe Beispiel
+N:Beispiel;Uwe;;;
+TEL;TYPE=CELL:+49 000 8962463
+TEL;TYPE=MAIN:+49 000 8270386
+ADR;TYPE=HOME:;;Beispielweg 79;Musterstadt;;10672;Deutschland
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Max Schmidtke
+N:Schmidtke;Max;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:max.schmidtke715@example.com
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Clara Ipsum
+N:Ipsum;Clara;;;
+TEL;TYPE=CELL:+49 000 4898503
+TEL;TYPE=WORK:+49 000 6546608
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Mia Schmidtke
+N:Schmidtke;Mia;;;
+TEL;TYPE=CELL:+49 000 1005185
+TEL;TYPE=CELL:+49 000 9725860
+TEL;TYPE=HOME:+49 000 3542949
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:David Weißmann
+N:Weißmann;David;;;
+TEL;TYPE=HOME:+49 000 5896079
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Anna Platzhalter
+N:Platzhalter;Anna;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:anna.platzhalter999@example.com
+TEL;TYPE=CELL:+49 000 5204964
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Nina Dummy
+N:Dummy;Nina;;;
+TEL;TYPE=CELL:+49 000 1784965
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Paul Dummy
+N:Dummy;Paul;;;
+item1.EMAIL;TYPE=INTERNET:paul.dummy863@example.com
+item1.X-ABLabel:
+TEL;TYPE=CELL:+49 000 4039888
+TEL;TYPE=CELL:+49 000 8938122
+item2.TEL:+49 000 4018523
+item2.X-ABLabel:
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Ben Platzhalter
+N:Platzhalter;Ben;;;
+TEL;TYPE=HOME:+49 000 2487130
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:David Weißmann
+N:Weißmann;David;;;
+TEL;TYPE=CELL:+49 000 5018781
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Uwe Lorem
+N:Lorem;Uwe;;;
+TEL;TYPE=WORK:+49 000 4555512
+TEL;TYPE=HOME:+49 000 6495104
+CATEGORIES:Familie,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Olga Mustergültig
+N:Mustergültig;Olga;;;
+item1.EMAIL;TYPE=INTERNET:olga.mustergueltig210@example.com
+item1.X-ABLabel:
+TEL;TYPE=HOME:+49 000 1389090
+TEL;TYPE=CELL:+49 000 3542399
+ADR;TYPE=HOME:;;Beispielweg 12;Musterstadt;;10209;Deutschland
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Hannes Mustergültig
+N:Mustergültig;Hannes;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:hannes.mustergueltig47@example.com
+TEL;TYPE=HOME:+49 000 6944013
+TEL;TYPE=CELL:+49 000 5820600
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Noah Testfeld
+N:Testfeld;Noah;;;
+TEL;TYPE=CELL:+49 000 4378713
+item1.ADR:;;Beispielweg 29;Musterstadt;;10919;Deutschland
+item1.X-ABLabel:
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Olga Übung
+N:Übung;Olga;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:olga.uebung342@example.com
+TEL;TYPE=HOME:+49 000 2102017
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Emma Beispiel
+N:Beispiel;Emma;;;
+TEL;TYPE=CELL:+49 000 6049049
+CATEGORIES:Kreiskongress Audioabteilung,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Käthe Musterfrau
+N:Musterfrau;Käthe;;;
+TEL;TYPE=CELL:+49 000 4538101
+TEL;TYPE=CELL:+49 000 3338874
+TEL;TYPE=CELL:+49 000 4882678
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Lukas Beispiel
+N:Beispiel;Lukas;;;
+TEL;TYPE=HOME:+49 000 5485306
+CATEGORIES:Services,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Felix Böhmke
+N:Böhmke;Felix;;;
+TEL;TYPE=WORK:+49 000 7153925
+CATEGORIES:Services,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Ida Platzhalter
+N:Platzhalter;Ida;;;
+item1.EMAIL;TYPE=INTERNET:ida.platzhalter338@example.com
+item1.X-ABLabel:Andere
+TEL;TYPE=WORK:+49 000 2572501
+TEL;TYPE=CELL:+49 000 0620688
+CATEGORIES:Arbeit,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Otto Mustermann
+N:Mustermann;Otto;;;
+TEL;TYPE=CELL:+49 000 4522391
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Lena Lorem
+N:Lorem;Lena;;;
+EMAIL;TYPE=INTERNET:lena.lorem743@example.com
+TEL;TYPE=HOME:+49 000 3796056
+TEL;TYPE=CELL:+49 000 8915543
+ADR;TYPE=HOME:;;Beispielweg 50;Musterstadt;;10742;Deutschland
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Olga Dummy
+N:Dummy;Olga;;;
+CATEGORIES:KVK,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Lena Fiktiv
+N:Fiktiv;Lena;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:lena.fiktiv521@example.com
+item1.TEL:+49 000 4593795
+item1.X-ABLabel:
+CATEGORIES:Familie,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Mia Übung
+N:Übung;Mia;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:mia.uebung694@example.com
+TEL;TYPE=CELL:+49 000 0662251
+item1.ADR:;;Beispielweg 1;Musterstadt;;10693;Deutschland
+item1.X-ABLabel:
+CATEGORIES:Familie,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:David Weißmann
+N:Weißmann;David;;;
+TEL;TYPE=HOME:+49 000 3469046
+TEL;TYPE=CELL:+49 000 5475500
+CATEGORIES:Services,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Max Exempel
+N:Exempel;Max;;;
+TEL;TYPE=HOME:+49 000 9147140
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Käthe Lorem
+N:Lorem;Käthe;;;
+item1.EMAIL;TYPE=INTERNET:kaethe.lorem626@example.com
+item1.X-ABLabel:
+EMAIL;TYPE=INTERNET;TYPE=HOME:kaethe.lorem627@example.com
+item2.EMAIL;TYPE=INTERNET:kaethe.lorem628@example.com
+item2.X-ABLabel:Neu
+TEL;TYPE=CELL:+49 000 2584843
+item3.ADR:;;Beispielweg 32;Musterstadt;;10625;Deutschland
+item3.X-ABLabel:
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Jürgen Demo
+N:Demo;Jürgen;;;
+TEL;TYPE=CELL:+49 000 6995317
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:David Beispiel
+N:Beispiel;David;;;
+TEL;TYPE=HOME:+49 000 7124740
+CATEGORIES:Services,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Ben Beispiel
+N:Beispiel;Ben;;;
+TEL;TYPE=HOME:+49 000 0994822
+TEL;TYPE=CELL:+49 000 6047677
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Lukas Beispiel
+N:Beispiel;Lukas;;;
+CATEGORIES:KVK,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Tilda Mustermeier
+N:Mustermeier;Tilda;;;
+TEL;TYPE=CELL:+49 000 1504585
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Lena Ipsum
+N:Ipsum;Lena;;;
+TEL;TYPE=CELL:+49 000 5272629
+ADR;TYPE=HOME:;;Beispielweg 31;Musterstadt;;10426;Deutschland
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Max Beispiel
+N:Beispiel;Max;;;
+TEL;TYPE=CELL:+49 000 1754337
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Jürgen Lorem
+N:Lorem;Jürgen;;;
+TEL;TYPE=HOME:+49 000 8546379
+TEL;TYPE=CELL:+49 000 7328590
+item1.ADR:;;Beispielweg 91;Musterstadt;;10090;Deutschland
+item1.X-ABLabel:
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Jürgen Fiktiv
+N:Fiktiv;Jürgen;;;
+TEL;TYPE=CELL:+49 000 6767264
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Uwe Ipsum
+N:Ipsum;Uwe;;;
+CATEGORIES:KVK,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Jürgen Beispiel
+N:Beispiel;Jürgen;;;
+NICKNAME:Jürgen
+EMAIL;TYPE=INTERNET;TYPE=HOME:juergen.beispiel932@example.com
+TEL;TYPE=CELL:+49 000 3920410
+TEL;TYPE=MAIN:+49 000 1241754
+item1.TEL:+49 000 8923593
+item1.X-ABLabel:Mobile New
+CATEGORIES:Familie,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Lena Beispiel
+N:Beispiel;Lena;;;
+EMAIL;TYPE=INTERNET:lena.beispiel623@example.com
+EMAIL;TYPE=INTERNET;TYPE=HOME:lena.beispiel624@example.com
+TEL;TYPE=CELL:+49 000 9912178
+TEL;TYPE=CELL:+49 000 3415302
+item1.TEL:+49 000 5648402
+item1.X-ABLabel:Mobile DE
+ADR;TYPE=WORK:;;Beispielweg 29;Musterstadt;;10622;Deutschland
+CATEGORIES:Familie,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Mia Testfeld
+N:Testfeld;Mia;;;
+TEL;TYPE=HOME:+49 000 2737679
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Simon Erfunden
+N:Erfunden;Simon;;;
+TEL;TYPE=HOME:+49 000 1680204
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Anna Mustermeier
+N:Mustermeier;Anna;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:anna.mustermeier756@example.com
+TEL;TYPE=HOME:+49 000 7790421
+TEL;TYPE=MAIN:+49 000 9419257
+item1.ADR:;;Beispielweg 63;Musterstadt;;10755;Deutschland
+item1.X-ABLabel:
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Zoë Übung
+N:Übung;Zoë;;;
+item1.EMAIL;TYPE=INTERNET:zoe.uebung711@example.com
+item1.X-ABLabel:
+TEL;TYPE=CELL:+49 000 2882993
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Max Schmidtke
+N:Schmidtke;Max;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:max.schmidtke484@example.com
+EMAIL;TYPE=INTERNET;TYPE=HOME:max.schmidtke485@example.com
+TEL;TYPE=HOME:+49 000 5733632
+TEL;TYPE=CELL:+49 000 0901848
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Jonas Mustergültig
+N:Mustergültig;Jonas;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:jonas.mustergueltig388@example.com
+TEL;TYPE=CELL:+49 000 5273879
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Mia Lorem
+N:Lorem;Mia;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:mia.lorem98@example.com
+TEL;TYPE=CELL:+49 000 1998640
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Olga Dummy
+N:Dummy;Olga;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:olga.dummy922@example.com
+EMAIL;TYPE=INTERNET;TYPE=WORK:olga.dummy923@example.com
+TEL;TYPE=CELL:+49 000 2564420
+TEL;TYPE=CELL:+49 000 7349342
+ADR;TYPE=HOME:;;Beispielweg 31;Musterstadt;;10921;Deutschland
+item1.URL:https://example.com
+item1.X-ABLabel:PROFILE
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Anna Ipsum
+N:Ipsum;Anna;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:anna.ipsum958@example.com
+TEL;TYPE=HOME:+49 000 0408005
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Olga Lorem
+N:Lorem;Olga;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:olga.lorem317@example.com
+TEL;TYPE=CELL:+49 000 9473067
+TEL;TYPE=MAIN:+49 000 4410433
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Vera Lorem
+N:Lorem;Vera;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:vera.lorem388@example.com
+EMAIL;TYPE=INTERNET;TYPE=WORK:vera.lorem389@example.com
+TEL;TYPE=HOME:+49 000 2604975
+TEL:+49 000 0657848
+item1.TEL:+49 000 8666832
+item1.X-ABLabel:Krankenhaus
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Olga Platzhalter
+N:Platzhalter;Olga;;;
+TEL;TYPE=CELL:+49 000 8541380
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Walter Erfunden
+N:Erfunden;Walter;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:walter.erfunden493@example.com
+TEL;TYPE=CELL:+49 000 6752638
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:David Beispiel
+N:Beispiel;David;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:david.beispiel374@example.com
+TEL;TYPE=CELL:+49 000 0321345
+TEL;TYPE=CELL:+49 000 8637163
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Simon Mustergültig
+N:Mustergültig;Simon;;;
+item1.EMAIL;TYPE=INTERNET:simon.mustergueltig780@example.com
+item1.X-ABLabel:
+item2.TEL:+49 000 2957394
+item2.X-ABLabel:Mobile Alt
+item3.TEL:+49 000 4877202
+item3.X-ABLabel:Mobil Alt 2
+TEL;TYPE=CELL:+49 000 5917558
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Pia Übung
+N:Übung;Pia;;;
+TEL;TYPE=WORK:+49 000 7885107
+CATEGORIES:Services,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Rosa Musterfrau
+N:Musterfrau;Rosa;;;
+TEL;TYPE=WORK:+49 000 6059134
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Rosa Vorlage
+N:Vorlage;Rosa;;;
+TEL;TYPE=HOME:+49 000 7762729
+TEL;TYPE=CELL:+49 000 9941044
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Felix Ipsum
+N:Ipsum;Felix;;;
+EMAIL;TYPE=INTERNET:felix.ipsum493@example.com
+TEL;TYPE=HOME:+49 000 4061018
+TEL;TYPE=CELL:+49 000 9188520
+TEL;TYPE=CELL:+49 000 8994992
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Ben Übung
+N:Übung;Ben;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:ben.uebung776@example.com
+item1.TEL:+49 000 5378406
+item1.X-ABLabel:Mobile Alt
+TEL;TYPE=CELL:+49 000 6048436
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Greta Probemann
+N:Probemann;Greta;;;
+TEL;TYPE=HOME:+49 000 6282836
+item1.ADR:;;Beispielweg 77;Musterstadt;;10274;Deutschland
+item1.X-ABLabel:
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Clara Übung
+N:Übung;Clara;;;
+EMAIL;TYPE=INTERNET:clara.uebung79@example.com
+TEL;TYPE=CELL:+49 000 3749765
+TEL;TYPE=CELL:+49 000 9138337
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Greta Musterfrau
+N:Musterfrau;Greta;;;
+item1.TEL:+49 000 4254397
+item1.X-ABLabel:Innland
+item2.TEL:+49 000 0797362
+item2.X-ABLabel:Ausland
+CATEGORIES:Services,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Nina Musterfrau
+N:Musterfrau;Nina;;;
+EMAIL;TYPE=INTERNET:nina.musterfrau372@example.com
+TEL;TYPE=HOME:+49 000 8084954
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Greta Platzhalter
+N:Platzhalter;Greta;;;
+EMAIL;TYPE=INTERNET:greta.platzhalter840@example.com
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Sören Ipsum
+N:Ipsum;Sören;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:soeren.ipsum294@example.com
+item1.EMAIL;TYPE=INTERNET:soeren.ipsum295@example.com
+item1.X-ABLabel:
+TEL;TYPE=CELL:+49 000 3998781
+TEL;TYPE=CELL:+49 000 5436789
+TEL;TYPE=CELL:+49 000 6938313
+TEL;TYPE=CELL:+49 000 2994037
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Paul Musterfrau
+N:Musterfrau;Paul;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:paul.musterfrau688@example.com
+item1.EMAIL;TYPE=INTERNET:paul.musterfrau689@example.com
+item1.X-ABLabel:
+TEL;TYPE=CELL:+49 000 0977468
+TEL;TYPE=CELL:+49 000 1953564
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Zoë Mustergültig
+N:Mustergültig;Zoë;;;
+TEL;TYPE=HOME:+49 000 3290970
+TEL:+49 000 7054242
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Tilda Beispiel
+N:Beispiel;Tilda;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:tilda.beispiel8@example.com
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Pia Mustermeier
+N:Mustermeier;Pia;;;
+item1.EMAIL;TYPE=INTERNET:pia.mustermeier671@example.com
+item1.X-ABLabel:
+TEL;TYPE=CELL:+49 000 6852950
+TEL;TYPE=CELL:+49 000 9167859
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Walter Mustermeier
+N:Mustermeier;Walter;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:walter.mustermeier463@example.com
+TEL;TYPE=HOME:+49 000 7167046
+TEL;TYPE=HOME:+49 000 9137597
+item1.URL:https://example.com
+item1.X-ABLabel:PROFILE
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Hannes Vorlage
+N:Vorlage;Hannes;;;
+item1.TEL:+49 000 9760486
+item1.X-ABLabel:Mobil
+item2.TEL:+49 000 2435025
+item2.X-ABLabel:Privat
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Otto Probemann
+N:Probemann;Otto;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:otto.probemann824@example.com
+TEL;TYPE=HOME:+49 000 1913801
+item1.ADR:;;Beispielweg 32;Musterstadt;;10823;Deutschland
+item1.X-ABLabel:
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Greta Schmidtke
+N:Schmidtke;Greta;;;
+TEL;TYPE=CELL:+49 000 9966052
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Rosa Dummy
+N:Dummy;Rosa;;;
+EMAIL;TYPE=INTERNET:rosa.dummy9@example.com
+ADR;TYPE=HOME:;;Beispielweg 9;Musterstadt;;10008;Deutschland
+CATEGORIES:Familie,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Tilda Platzhalter
+N:Platzhalter;Tilda;;;
+TEL;TYPE=HOME:+49 000 4873789
+item1.ADR:;;Beispielweg 14;Musterstadt;;10706;Deutschland
+item1.X-ABLabel:
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Olga Vorlage
+N:Vorlage;Olga;;;
+EMAIL;TYPE=INTERNET:olga.vorlage604@example.com
+TEL;TYPE=HOME:+49 000 3822968
+TEL;TYPE=CELL:+49 000 7706663
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Emma Dummy
+N:Dummy;Emma;;;
+TEL;TYPE=HOME:+49 000 3665109
+ADR;TYPE=HOME:;;Beispielweg 71;Musterstadt;;10169;Deutschland
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Jonas Probemann
+N:Probemann;Jonas;;;
+TEL;TYPE=HOME:+49 000 9577465
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Jürgen Testfeld
+N:Testfeld;Jürgen;;;
+TEL;TYPE=HOME:+49 000 4670600
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Hannes Platzhalter
+N:Platzhalter;Hannes;;;
+TEL;TYPE=HOME:+49 000 9519078
+CATEGORIES:Services,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Noah Erfunden
+N:Erfunden;Noah;;;
+TEL;TYPE=HOME:+49 000 8231284
+CATEGORIES:Services,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Sören Erfunden
+N:Erfunden;Sören;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:soeren.erfunden829@example.com
+TEL;TYPE=CELL:+49 000 8836374
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Käthe Demo
+N:Demo;Käthe;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:kaethe.demo502@example.com
+TEL;TYPE=CELL:+49 000 9107500
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Käthe Exempel
+N:Exempel;Käthe;;;
+EMAIL;TYPE=INTERNET:kaethe.exempel904@example.com
+TEL;TYPE=CELL:+49 000 7853810
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Lukas Übung
+N:Übung;Lukas;;;
+EMAIL;TYPE=INTERNET:lukas.uebung875@example.com
+TEL;TYPE=CELL:+49 000 2501526
+TEL;TYPE=HOME:+49 000 6651291
+TEL;TYPE=CELL:+49 000 6419734
+ADR;TYPE=HOME:;;Beispielweg 83;Musterstadt;;10874;Deutschland
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Simon Ipsum
+N:Ipsum;Simon;;;
+TEL;TYPE=HOME:+49 000 4370530
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Max Lorem
+N:Lorem;Max;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:max.lorem359@example.com
+TEL;TYPE=CELL:+49 000 3338699
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Jürgen Exempel
+N:Exempel;Jürgen;;;
+item1.EMAIL;TYPE=INTERNET:juergen.exempel17@example.com
+item1.X-ABLabel:Privat
+item2.TEL:+49 000 4297085
+item2.X-ABLabel:Mobil
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Zoë Übung
+N:Übung;Zoë;;;
+EMAIL;TYPE=INTERNET:zoe.uebung990@example.com
+TEL;TYPE=HOME:+49 000 8005428
+TEL;TYPE=CELL:+49 000 9007893
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Tilda Exempel
+N:Exempel;Tilda;;;
+TEL;TYPE=CELL:+49 000 9774839
+CATEGORIES:Arbeit,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Jürgen Exempel
+N:Exempel;Jürgen;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:juergen.exempel913@example.com
+CATEGORIES:TMOrganizer,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Nina Übung
+N:Übung;Nina;;;
+TEL;TYPE=CELL:+49 000 9573943
+item1.TEL:+49 000 0208385
+item1.X-ABLabel:
+item2.ADR:;;Beispielweg 34;Musterstadt;;10330;Deutschland
+item2.X-ABLabel:
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Zoë Fiktiv
+N:Fiktiv;Zoë;;;
+TEL;TYPE=CELL:+49 000 3720662
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Nina Demo
+N:Demo;Nina;;;
+TEL;TYPE=CELL:+49 000 2732946
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Lena Fiktiv
+N:Fiktiv;Lena;;;
+TEL;TYPE=HOME:+49 000 5154138
+CATEGORIES:Versammlung,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Tilda Musterfrau
+N:Musterfrau;Tilda;;;
+TEL;TYPE=MAIN:+49 000 3953464
+item1.URL:https://example.com
+item1.X-ABLabel:Autologin Link
+CATEGORIES:Versammlung,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Sören Mustermann
+N:Mustermann;Sören;;;
+TEL;TYPE=HOME:+49 000 3816346
+CATEGORIES:Ärzte,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Vera Musterfrau
+N:Musterfrau;Vera;;;
+TEL;TYPE=HOME:+49 000 0412225
+CATEGORIES:Ärzte,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Rosa Mustermeier
+N:Mustermeier;Rosa;;;
+TEL;TYPE=HOME:+49 000 4203678
+CATEGORIES:Ärzte,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Ida Weißmann
+N:Weißmann;Ida;;;
+EMAIL;TYPE=INTERNET:ida.weissmann687@example.com
+EMAIL;TYPE=INTERNET;TYPE=HOME:ida.weissmann688@example.com
+TEL;TYPE=WORK:+49 000 2683609
+TEL;TYPE=HOME:+49 000 6857169
+TEL;TYPE=CELL:+49 000 4549541
+TEL;TYPE=WORK:+49 000 6525659
+CATEGORIES:Arbeit,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Vera Mustermann
+N:Mustermann;Vera;;;
+CATEGORIES:KVK,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Jonas Böhmke
+N:Böhmke;Jonas;;;
+TEL;TYPE=HOME:+49 000 7227379
+CATEGORIES:Ärzte,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Pia Platzhalter
+N:Platzhalter;Pia;;;
+CATEGORIES:KVK,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Käthe Schmidtke
+N:Schmidtke;Käthe;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:kaethe.schmidtke462@example.com
+TEL;TYPE=CELL:+49 000 6106015
+TEL;TYPE=CELL:+49 000 1664203
+TEL;TYPE=MAIN:+49 000 8589169
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Rosa Probemann
+N:Probemann;Rosa;;;
+item1.TEL:+49 000 4052038
+item1.X-ABLabel:Mobil
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Jürgen Lorem
+N:Lorem;Jürgen;;;
+EMAIL;TYPE=INTERNET:juergen.lorem718@example.com
+TEL;TYPE=HOME:+49 000 7509408
+ADR;TYPE=HOME:;;Beispielweg 25;Musterstadt;;10717;Deutschland
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Walter Weißmann
+N:Weißmann;Walter;;;
+TEL;TYPE=HOME:+49 000 4790986
+CATEGORIES:Familie,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Ida Testfeld
+N:Testfeld;Ida;;;
+TEL;TYPE=HOME:+49 000 6239870
+item1.TEL:+49 000 9140907
+item1.X-ABLabel:Mobil
+item2.ADR:;;Beispielweg 8;Musterstadt;;10898;Deutschland
+item2.X-ABLabel:
+CATEGORIES:Familie,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Sören Exempel
+N:Exempel;Sören;;;
+TEL;TYPE=HOME:+49 000 1762496
+CATEGORIES:Familie,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Sören Exempel
+N:Exempel;Sören;;;
+EMAIL;TYPE=INTERNET:soeren.exempel514@example.com
+TEL;TYPE=HOME:+49 000 7133236
+TEL;TYPE=CELL:+49 000 4790132
+ADR;TYPE=HOME:;;Beispielweg 19;Musterstadt;;10513;Deutschland
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Paul Vorlage
+N:Vorlage;Paul;;;
+TEL;TYPE=HOME:+49 000 8523927
+TEL;TYPE=CELL:+49 000 0511843
+TEL;TYPE=MAIN:+49 000 6163140
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Jonas Fiktiv
+N:Fiktiv;Jonas;;;
+TEL;TYPE=CELL:+49 000 9639298
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Käthe Fiktiv
+N:Fiktiv;Käthe;;;
+item1.TEL:+49 000 7043595
+item1.X-ABLabel:
+CATEGORIES:Ärzte,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Hannes Mustergültig
+N:Mustergültig;Hannes;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:hannes.mustergueltig872@example.com
+TEL;TYPE=CELL:+49 000 5489917
+TEL;TYPE=CELL:+49 000 5130167
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Lukas Mustergültig
+N:Mustergültig;Lukas;;;
+TEL;TYPE=CELL:+49 000 4714911
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Max Böhmke
+N:Böhmke;Max;;;
+TEL;TYPE=CELL:+49 000 0883175
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Mia Mustermeier
+N:Mustermeier;Mia;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:mia.mustermeier245@example.com
+TEL;TYPE=HOME:+49 000 8917525
+TEL;TYPE=CELL:+49 000 1786990
+TEL;TYPE=CELL:+49 000 5082587
+item1.ADR:;;Beispielweg 47;Musterstadt;;10244;Deutschland
+item1.X-ABLabel:
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Lena Mustermeier
+N:Mustermeier;Lena;;;
+TEL;TYPE=HOME:+49 000 2186801
+CATEGORIES:Ärzte,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Lena Platzhalter
+N:Platzhalter;Lena;;;
+TEL;TYPE=CELL:+49 000 3046584
+TEL;TYPE=HOME:+49 000 8066507
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Zoë Dummy
+N:Dummy;Zoë;;;
+EMAIL;TYPE=INTERNET:zoe.dummy760@example.com
+TEL;TYPE=MAIN:+49 000 2160945
+TEL;TYPE=CELL:+49 000 5895004
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Noah Demo
+N:Demo;Noah;;;
+item1.EMAIL;TYPE=INTERNET:noah.demo627@example.com
+item1.X-ABLabel:
+TEL;TYPE=WORK:+49 000 4209820
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Vera Fiktiv
+N:Fiktiv;Vera;;;
+item1.EMAIL;TYPE=INTERNET:vera.fiktiv840@example.com
+item1.X-ABLabel:
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Ben Übung
+N:Übung;Ben;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:ben.uebung737@example.com
+item1.EMAIL;TYPE=INTERNET:ben.uebung738@example.com
+item1.X-ABLabel:
+TEL;TYPE=HOME:+49 000 2222432
+TEL;TYPE=CELL:+49 000 9485449
+item2.TEL:+49 000 4146360
+item2.X-ABLabel:Mobile Neu
+item3.ADR:;;Beispielweg 44;Musterstadt;;10736;Deutschland
+item3.X-ABLabel:
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Emma Testfeld
+N:Testfeld;Emma;;;
+TEL;TYPE=CELL:+49 000 2881299
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Vera Ipsum
+N:Ipsum;Vera;;;
+item1.TEL:+49 000 2335326
+item1.X-ABLabel:Mobil 3
+item2.TEL:+49 000 1619319
+item2.X-ABLabel:Mobil 1
+item3.TEL:+49 000 1140283
+item3.X-ABLabel:Mobil 2
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Lena Exempel
+N:Exempel;Lena;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:lena.exempel641@example.com
+TEL;TYPE=CELL:+49 000 5067363
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Simon Mustermann
+N:Mustermann;Simon;;;
+TEL;TYPE=CELL:+49 000 1601652
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Walter Mustergültig
+N:Mustergültig;Walter;;;
+TEL;TYPE=CELL:+49 000 4808712
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Käthe Mustergültig
+N:Mustergültig;Käthe;;;
+item1.EMAIL;TYPE=INTERNET:kaethe.mustergueltig173@example.com
+item1.X-ABLabel:Sonstiges
+EMAIL;TYPE=INTERNET;TYPE=HOME:kaethe.mustergueltig174@example.com
+TEL;TYPE=HOME:+49 000 4293334
+TEL;TYPE=CELL:+49 000 7595986
+CATEGORIES:Familie,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Tilda Mustergültig
+N:Mustergültig;Tilda;;;
+item1.EMAIL;TYPE=INTERNET:tilda.mustergueltig977@example.com
+item1.X-ABLabel:
+TEL;TYPE=CELL:+49 000 8713808
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Nina Dummy
+N:Dummy;Nina;;;
+TEL;TYPE=CELL:+49 000 0486305
+TEL;TYPE=HOME:+49 000 2227679
+CATEGORIES:Familie,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Olga Testfeld
+N:Testfeld;Olga;;;
+item1.TEL:+49 000 4989652
+item1.X-ABLabel:Mobil
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Clara Erfunden
+N:Erfunden;Clara;;;
+TEL;TYPE=HOME:+49 000 4138977
+CATEGORIES:Familie,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Lena Musterfrau
+N:Musterfrau;Lena;;;
+TEL;TYPE=CELL:+49 000 4518206
+CATEGORIES:Familie,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Ben Probemann
+N:Probemann;Ben;;;
+item1.TEL:+49 000 6082758
+item1.X-ABLabel:
+item2.ADR:;;Beispielweg 60;Musterstadt;;10356;Deutschland
+item2.X-ABLabel:
+CATEGORIES:Ärzte,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Paul Platzhalter
+N:Platzhalter;Paul;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:paul.platzhalter648@example.com
+TEL;TYPE=CELL:+49 000 2539855
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Nina Übung
+N:Übung;Nina;;;
+TEL;TYPE=CELL:+49 000 7360292
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Greta Vorlage
+N:Vorlage;Greta;;;
+CATEGORIES:KVK,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Pia Mustermeier
+N:Mustermeier;Pia;;;
+item1.EMAIL;TYPE=INTERNET:pia.mustermeier128@example.com
+item1.X-ABLabel:
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Ben Vorlage
+N:Vorlage;Ben;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:ben.vorlage451@example.com
+EMAIL;TYPE=INTERNET;TYPE=HOME:ben.vorlage452@example.com
+TEL;TYPE=CELL:+49 000 5779867
+TEL;TYPE=CELL:+49 000 2083922
+CATEGORIES:TMOrganizer,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Nina Platzhalter
+N:Platzhalter;Nina;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:nina.platzhalter312@example.com
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Sören Mustergültig
+N:Mustergültig;Sören;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:soeren.mustergueltig91@example.com
+TEL;TYPE=HOME:+49 000 1036253
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Greta Fiktiv
+N:Fiktiv;Greta;;;
+TEL;TYPE=HOME:+49 000 0095847
+CATEGORIES:Ärzte,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Jürgen Beispiel
+N:Beispiel;Jürgen;;;
+TEL;TYPE=HOME:+49 000 9964541
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Felix Testfeld
+N:Testfeld;Felix;;;
+TEL;TYPE=CELL:+49 000 2370722
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Uwe Weißmann
+N:Weißmann;Uwe;;;
+TEL;TYPE=CELL:+49 000 7905462
+TEL;TYPE=CELL:+49 000 9839917
+TEL;TYPE=CELL:+49 000 3903640
+ADR;TYPE=HOME:;;Beispielweg 57;Musterstadt;;10551;Deutschland
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Max Mustermann
+N:Mustermann;Max;;;
+EMAIL;TYPE=INTERNET:max.mustermann440@example.com
+TEL;TYPE=HOME:+49 000 4669320
+TEL;TYPE=CELL:+49 000 3805736
+TEL;TYPE=CELL:+49 000 3088074
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Vera Böhmke
+N:Böhmke;Vera;;;
+TEL;TYPE=HOME:+49 000 7658557
+CATEGORIES:Services,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Simon Beispiel
+N:Beispiel;Simon;;;
+EMAIL;TYPE=INTERNET:simon.beispiel714@example.com
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Simon Ipsum
+N:Ipsum;Simon;;;
+EMAIL;TYPE=INTERNET:simon.ipsum952@example.com
+TEL;TYPE=HOME:+49 000 0006081
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Clara Übung
+N:Übung;Clara;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:clara.uebung775@example.com
+EMAIL;TYPE=INTERNET;TYPE=WORK:clara.uebung776@example.com
+TEL;TYPE=CELL:+49 000 6295012
+item1.TEL:+49 000 2276738
+item1.X-ABLabel:Privat 1
+item2.TEL:+49 000 8769576
+item2.X-ABLabel:Privat 2
+ADR;TYPE=HOME:;;Beispielweg 82;Musterstadt;;10774;Deutschland
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Jürgen Demo
+N:Demo;Jürgen;;;
+TEL;TYPE=CELL:+49 000 0203975
+CATEGORIES:Familie,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Otto Testfeld
+N:Testfeld;Otto;;;
+X-PHONETIC-LAST-NAME:Testfeld
+TEL;TYPE=WORK:+49 000 7109509
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Mia Fiktiv
+N:Fiktiv;Mia;;;
+TEL;TYPE=CELL:+49 000 2312866
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Emma Exempel
+N:Exempel;Emma;;;
+TEL;TYPE=CELL:+49 000 1733639
+CATEGORIES:Arbeit,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Jonas Mustermann
+N:Mustermann;Jonas;;;
+TEL;TYPE=HOME:+49 000 4106635
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Hannes Mustermann
+N:Mustermann;Hannes;;;
+TEL;TYPE=HOME:+49 000 0028612
+CATEGORIES:Services,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Pia Mustermann
+N:Mustermann;Pia;;;
+TEL;TYPE=HOME:+49 000 3271238
+CATEGORIES:Services,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Hannes Musterfrau
+N:Musterfrau;Hannes;;;
+TEL;TYPE=HOME:+49 000 8095334
+CATEGORIES:Services,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Nina Weißmann
+N:Weißmann;Nina;;;
+TEL;TYPE=HOME:+49 000 0623938
+CATEGORIES:Services,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Tilda Mustermann
+N:Mustermann;Tilda;;;
+TEL;TYPE=MAIN:+49 000 1672077
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Rosa Mustermann
+N:Mustermann;Rosa;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:rosa.mustermann328@example.com
+EMAIL;TYPE=INTERNET;TYPE=HOME:rosa.mustermann329@example.com
+TEL;TYPE=CELL:+49 000 9548290
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Jürgen Demo
+N:Demo;Jürgen;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:juergen.demo957@example.com
+TEL;TYPE=HOME:+49 000 9800625
+TEL;TYPE=CELL:+49 000 4559315
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Zoë Übung
+N:Übung;Zoë;;;
+TEL;TYPE=HOME:+49 000 9591727
+item1.ADR:;;Beispielweg 95;Musterstadt;;10094;Deutschland
+item1.X-ABLabel:
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Käthe Böhmke
+N:Böhmke;Käthe;;;
+TEL;TYPE=CELL:+49 000 4447194
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Clara Übung
+N:Übung;Clara;;;
+CATEGORIES:KVK,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Clara Böhmke
+N:Böhmke;Clara;;;
+CATEGORIES:KVK,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Walter Mustergültig
+N:Mustergültig;Walter;;;
+TEL;TYPE=HOME:+49 000 7784992
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Emma Musterfrau
+N:Musterfrau;Emma;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:emma.musterfrau50@example.com
+item1.EMAIL;TYPE=INTERNET:emma.musterfrau51@example.com
+item1.X-ABLabel:Drobbox
+EMAIL;TYPE=INTERNET;TYPE=WORK:emma.musterfrau52@example.com
+TEL;TYPE=HOME:+49 000 7716826
+TEL;TYPE=CELL:+49 000 6741449
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Anna Mustermeier
+N:Mustermeier;Anna;;;
+item1.EMAIL;TYPE=INTERNET:anna.mustermeier21@example.com
+item1.X-ABLabel:
+TEL;TYPE=CELL:+49 000 6043711
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Sören Fiktiv
+N:Fiktiv;Sören;;;
+TEL;TYPE=HOME:+49 000 8009395
+TEL;TYPE=CELL:+49 000 0019911
+item1.TEL:+49 000 2925208
+item1.X-ABLabel:Mobile Neu
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Rosa Exempel
+N:Exempel;Rosa;;;
+TEL;TYPE=HOME:+49 000 2745426
+CATEGORIES:Services,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Sören Beispiel
+N:Beispiel;Sören;;;
+TEL;TYPE=HOME:+49 000 9479687
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Max Musterfrau
+N:Musterfrau;Max;;;
+TEL;TYPE=HOME:+49 000 4142867
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Anna Böhmke
+N:Böhmke;Anna;;;
+TEL;TYPE=CELL:+49 000 6294028
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Tilda Musterfrau
+N:Musterfrau;Tilda;;;
+TEL;TYPE=HOME:+49 000 1327270
+CATEGORIES:Services,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Rosa Fiktiv
+N:Fiktiv;Rosa;;;
+TEL;TYPE=CELL:+49 000 2479708
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Sören Böhmke
+N:Böhmke;Sören;;;
+TEL;TYPE=CELL:+49 000 2953712
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Ida Beispiel
+N:Beispiel;Ida;;;
+TEL;TYPE=HOME:+49 000 6266280
+CATEGORIES:Services,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Rosa Exempel
+N:Exempel;Rosa;;;
+TEL;TYPE=HOME:+49 000 4513231
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Ida Demo
+N:Demo;Ida;;;
+EMAIL;TYPE=INTERNET:ida.demo372@example.com
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Käthe Platzhalter
+N:Platzhalter;Käthe;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:kaethe.platzhalter396@example.com
+TEL;TYPE=CELL:+49 000 0501098
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Sören Böhmke
+N:Böhmke;Sören;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:soeren.boehmke555@example.com
+TEL;TYPE=CELL:+49 000 4047530
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Zoë Demo
+N:Demo;Zoë;;;
+item1.TEL:+49 000 1773248
+item1.X-ABLabel:Mobil
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Greta Mustermeier
+N:Mustermeier;Greta;;;
+TEL;TYPE=CELL:+49 000 0133556
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:David Fiktiv
+N:Fiktiv;David;;;
+TEL;TYPE=CELL:+49 000 9057407
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Greta Weißmann
+N:Weißmann;Greta;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:greta.weissmann454@example.com
+EMAIL;TYPE=INTERNET;TYPE=WORK:greta.weissmann455@example.com
+TEL;TYPE=CELL:+49 000 9160968
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Simon Lorem
+N:Lorem;Simon;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:simon.lorem966@example.com
+TEL;TYPE=HOME:+49 000 9699236
+TEL;TYPE=CELL:+49 000 3580839
+TEL;TYPE=CELL:+49 000 8261253
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Jonas Platzhalter
+N:Platzhalter;Jonas;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:jonas.platzhalter304@example.com
+TEL;TYPE=CELL:+49 000 7132697
+TEL;TYPE=HOME:+49 000 0683989
+item1.TEL:+49 000 1887939
+item1.X-ABLabel:Mobil Alt
+item2.ORG:Beispiel GmbH
+item2.X-ABLabel:unknown
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:David Mustergültig
+N:Mustergültig;David;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:david.mustergueltig40@example.com
+TEL;TYPE=CELL:+49 000 5871544
+TEL;TYPE=CELL:+49 000 4217493
+TEL;TYPE=CELL:+49 000 6486136
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:David Fiktiv
+N:Fiktiv;David;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:david.fiktiv813@example.com
+TEL;TYPE=CELL:+49 000 9683627
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Otto Beispiel
+N:Beispiel;Otto;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:otto.beispiel550@example.com
+TEL;TYPE=CELL:+49 000 0856745
+TEL;TYPE=CELL:+49 000 8892030
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Felix Musterfrau
+N:Musterfrau;Felix;;;
+TEL;TYPE=HOME:+49 000 7218855
+CATEGORIES:Services,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Max Schmidtke
+N:Schmidtke;Max;;;
+TEL;TYPE=HOME:+49 000 9973038
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Greta Musterfrau
+N:Musterfrau;Greta;;;
+TEL;TYPE=CELL:+49 000 0084300
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Simon Testfeld
+N:Testfeld;Simon;;;
+item1.EMAIL;TYPE=INTERNET:simon.testfeld945@example.com
+item1.X-ABLabel:
+TEL;TYPE=CELL:+49 000 9180218
+TEL;TYPE=CELL:+49 000 3834298
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Hannes Erfunden
+N:Erfunden;Hannes;;;
+item1.EMAIL;TYPE=INTERNET:hannes.erfunden119@example.com
+item1.X-ABLabel:
+item2.EMAIL;TYPE=INTERNET:hannes.erfunden120@example.com
+item2.X-ABLabel:
+TEL;TYPE=HOME:+49 000 2125123
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Paul Dummy
+N:Dummy;Paul;;;
+item1.EMAIL;TYPE=INTERNET:paul.dummy431@example.com
+item1.X-ABLabel:
+TEL;TYPE=HOME:+49 000 5195030
+TEL;TYPE=CELL:+49 000 3469988
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Greta Übung
+N:Übung;Greta;;;
+TEL;TYPE=CELL:+49 000 7492750
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Clara Mustergültig
+N:Mustergültig;Clara;;;
+item1.EMAIL;TYPE=INTERNET:clara.mustergueltig149@example.com
+item1.X-ABLabel:
+item2.EMAIL;TYPE=INTERNET:clara.mustergueltig150@example.com
+item2.X-ABLabel:
+TEL;TYPE=CELL:+49 000 6911245
+TEL;TYPE=CELL:+49 000 5783533
+TEL;TYPE=CELL:+49 000 0791223
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Olga Vorlage
+N:Vorlage;Olga;;;
+TEL;TYPE=HOME:+49 000 0048987
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Jonas Probemann
+N:Probemann;Jonas;;;
+CATEGORIES:KVK,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:David Mustermeier
+N:Mustermeier;David;;;
+TEL;TYPE=HOME:+49 000 6918724
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Greta Exempel
+N:Exempel;Greta;;;
+TEL;TYPE=CELL:+49 000 4986014
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Max Demo
+N:Demo;Max;;;
+EMAIL;TYPE=INTERNET:max.demo952@example.com
+TEL;TYPE=HOME:+49 000 2908635
+CATEGORIES:Familie,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Emma Musterfrau
+N:Musterfrau;Emma;;;
+item1.TEL:+49 000 9413220
+item1.X-ABLabel:Mobil
+item2.TEL:+49 000 9665029
+item2.X-ABLabel:Mobil
+item3.TEL:+49 000 9417791
+item3.X-ABLabel:Mobil
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Walter Mustermeier
+N:Mustermeier;Walter;;;
+TEL;TYPE=CELL:+49 000 1453619
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Jürgen Böhmke
+N:Böhmke;Jürgen;;;
+item1.TEL:+49 000 3500743
+item1.X-ABLabel:Mobil
+CATEGORIES:Familie,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Ben Demo
+N:Demo;Ben;;;
+TEL;TYPE=CELL:+49 000 1948362
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Tilda Mustermann
+N:Mustermann;Tilda;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:tilda.mustermann665@example.com
+TEL;TYPE=CELL:+49 000 1133247
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Simon Erfunden
+N:Erfunden;Simon;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:simon.erfunden985@example.com
+item1.EMAIL;TYPE=INTERNET:simon.erfunden986@example.com
+item1.X-ABLabel:Geschäftlich
+item2.EMAIL;TYPE=INTERNET:simon.erfunden987@example.com
+item2.X-ABLabel:Geschäftlich
+item3.TEL:+49 000 3736444
+item3.X-ABLabel:Geschäftlich
+item4.TEL:+49 000 8663886
+item4.X-ABLabel:Privat
+item5.TEL:+49 000 2212239
+item5.X-ABLabel:Tablet
+item6.ADR:;;Beispielweg 94;Musterstadt;;10984;Deutschland
+item6.X-ABLabel:Privat
+item7.ORG:Beispiel GmbH
+item7.X-ABLabel:Other
+item8.URL:https://example.com
+item8.X-ABLabel:PROFILE
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Ben Erfunden
+N:Erfunden;Ben;;;
+TEL;TYPE=CELL:+49 000 8726366
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Olga Mustermeier
+N:Mustermeier;Olga;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:olga.mustermeier474@example.com
+EMAIL;TYPE=INTERNET;TYPE=WORK:olga.mustermeier475@example.com
+TEL;TYPE=HOME:+49 000 0614615
+TEL;TYPE=CELL:+49 000 1180064
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Emma Fiktiv
+N:Fiktiv;Emma;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:emma.fiktiv222@example.com
+EMAIL;TYPE=INTERNET;TYPE=HOME:emma.fiktiv223@example.com
+TEL;TYPE=CELL:+49 000 6526319
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Greta Ipsum
+N:Ipsum;Greta;;;
+item1.TEL:+49 000 2391193
+item1.X-ABLabel:Mobil
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Felix Beispiel
+N:Beispiel;Felix;;;
+EMAIL;TYPE=INTERNET:felix.beispiel984@example.com
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Lena Erfunden
+N:Erfunden;Lena;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:lena.erfunden501@example.com
+TEL;TYPE=HOME:+49 000 9758633
+TEL;TYPE=CELL:+49 000 9170301
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Max Mustermann
+N:Mustermann;Max;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:max.mustermann899@example.com
+TEL;TYPE=CELL:+49 000 9910684
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Greta Übung
+N:Übung;Greta;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:greta.uebung376@example.com
+TEL;TYPE=CELL:+49 000 3472318
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Tilda Beispiel
+N:Beispiel;Tilda;;;
+TEL;TYPE=HOME:+49 000 2619839
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Uwe Musterfrau
+N:Musterfrau;Uwe;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:uwe.musterfrau539@example.com
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Vera Demo
+N:Demo;Vera;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:vera.demo567@example.com
+TEL;TYPE=CELL:+49 000 3141775
+TEL;TYPE=CELL:+49 000 0475266
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:David Erfunden
+N:Erfunden;David;;;
+EMAIL;TYPE=INTERNET:david.erfunden580@example.com
+TEL;TYPE=CELL:+49 000 5274460
+TEL;TYPE=HOME:+49 000 0881899
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Rosa Lorem
+N:Lorem;Rosa;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:rosa.lorem308@example.com
+TEL;TYPE=MAIN:+49 000 0305786
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Ben Platzhalter
+N:Platzhalter;Ben;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:ben.platzhalter794@example.com
+TEL;TYPE=CELL:+49 000 6874430
+TEL;TYPE=HOME:+49 000 9670320
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Rosa Erfunden
+N:Erfunden;Rosa;;;
+CATEGORIES:KVK,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Jürgen Ipsum
+N:Ipsum;Jürgen;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:juergen.ipsum654@example.com
+EMAIL;TYPE=INTERNET;TYPE=WORK:juergen.ipsum655@example.com
+CATEGORIES:Arbeit,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Noah Musterfrau
+N:Musterfrau;Noah;;;
+TEL;TYPE=HOME:+49 000 8971153
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Olga Schmidtke
+N:Schmidtke;Olga;;;
+TEL;TYPE=HOME:+49 000 9522896
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Simon Ipsum
+N:Ipsum;Simon;;;
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Uwe Platzhalter
+N:Platzhalter;Uwe;;;
+EMAIL;TYPE=INTERNET:uwe.platzhalter54@example.com
+EMAIL;TYPE=INTERNET:uwe.platzhalter55@example.com
+EMAIL;TYPE=INTERNET:uwe.platzhalter56@example.com
+TEL;TYPE=WORK:+49 000 8774040
+TEL;TYPE=CELL:+49 000 7046593
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Otto Böhmke
+N:Böhmke;Otto;;;
+TEL;TYPE=CELL:+49 000 3508331
+TEL;TYPE=HOME:+49 000 7101870
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Clara Demo
+N:Demo;Clara;;;
+CATEGORIES:KVK,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Lena Probemann
+N:Probemann;Lena;;;
+TEL;TYPE=CELL:+49 000 9279069
+item1.ADR:;;Beispielweg 82;Musterstadt;;10576;Deutschland
+item1.X-ABLabel:Privat
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Ida Übung
+N:Übung;Ida;;;
+TEL;TYPE=HOME:+49 000 3136802
+CATEGORIES:Ärzte,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Otto Beispiel
+N:Beispiel;Otto;;;
+item1.EMAIL;TYPE=INTERNET:otto.beispiel635@example.com
+item1.X-ABLabel:                
+TEL;TYPE=CELL:+49 000 3733167
+item2.ADR:;;Beispielweg 41;Musterstadt;;10634;Deutschland
+item2.X-ABLabel:
+CATEGORIES:Kreiskongress Audioabteilung,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Emma Beispiel
+N:Beispiel;Emma;;;
+TEL;TYPE=HOME:+49 000 3047428
+TEL;TYPE=CELL:+49 000 5730757
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Zoë Mustergültig
+N:Mustergültig;Zoë;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:zoe.mustergueltig400@example.com
+EMAIL;TYPE=INTERNET;TYPE=WORK:zoe.mustergueltig401@example.com
+item1.EMAIL;TYPE=INTERNET:zoe.mustergueltig402@example.com
+item1.X-ABLabel:Dropbox
+TEL;TYPE=WORK:+49 000 1072418
+item2.TEL:+49 000 5753042
+item2.X-ABLabel:workFax
+TEL;TYPE=HOME:+49 000 2643513
+TEL;TYPE=CELL:+49 000 2385849
+ADR;TYPE=HOME:;;Beispielweg 4;Musterstadt;;10399;Deutschland
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Hannes Probemann
+N:Probemann;Hannes;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:hannes.probemann401@example.com
+TEL;TYPE=CELL:+49 000 5724950
+TEL;TYPE=CELL:+49 000 9213988
+TEL;TYPE=CELL:+49 000 7936624
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Emma Ipsum
+N:Ipsum;Emma;;;
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:David Demo
+N:Demo;David;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:david.demo16@example.com
+TEL;TYPE=HOME:+49 000 8391369
+TEL;TYPE=CELL:+49 000 7362369
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Ben Erfunden
+N:Erfunden;Ben;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:ben.erfunden890@example.com
+TEL;TYPE=CELL:+49 000 4279630
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Nina Musterfrau
+N:Musterfrau;Nina;;;
+item1.EMAIL;TYPE=INTERNET:nina.musterfrau722@example.com
+item1.X-ABLabel:
+TEL;TYPE=CELL:+49 000 1311162
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Lena Weißmann
+N:Weißmann;Lena;;;
+item1.EMAIL;TYPE=INTERNET:lena.weissmann316@example.com
+item1.X-ABLabel:
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Sören Platzhalter
+N:Platzhalter;Sören;;;
+TEL;TYPE=CELL:+49 000 5813323
+TEL;TYPE=CELL:+49 000 0166814
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Greta Mustergültig
+N:Mustergültig;Greta;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:greta.mustergueltig807@example.com
+CATEGORIES:TMOrganizer,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Felix Erfunden
+N:Erfunden;Felix;;;
+TEL;TYPE=CELL:+49 000 0164075
+ADR;TYPE=HOME:;;Beispielweg 35;Musterstadt;;10232;Deutschland
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Clara Übung
+N:Übung;Clara;;;
+item1.EMAIL;TYPE=INTERNET:clara.uebung819@example.com
+item1.X-ABLabel:
+EMAIL;TYPE=INTERNET;TYPE=HOME:clara.uebung820@example.com
+TEL;TYPE=CELL:+49 000 6670627
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Simon Mustermann
+N:Mustermann;Simon;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:simon.mustermann389@example.com
+CATEGORIES:TMOrganizer,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Lena Lorem
+N:Lorem;Lena;;;
+item1.EMAIL;TYPE=INTERNET:lena.lorem139@example.com
+item1.X-ABLabel:
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Paul Schmidtke
+N:Schmidtke;Paul;;;
+item1.EMAIL;TYPE=INTERNET:paul.schmidtke836@example.com
+item1.X-ABLabel:Andere
+TEL;TYPE=CELL:+49 000 5465466
+CATEGORIES:TMOrganizer,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Walter Mustermann
+N:Mustermann;Walter;;;
+TEL;TYPE=CELL:+49 000 5772732
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Otto Übung
+N:Übung;Otto;;;
+TEL;TYPE=CELL:+49 000 7117028
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Jürgen Testfeld
+N:Testfeld;Jürgen;;;
+TEL;TYPE=CELL:+49 000 6198294
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:David Exempel
+N:Exempel;David;;;
+TEL;TYPE=HOME:+49 000 0695336
+CATEGORIES:Services,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Noah Mustermeier
+N:Mustermeier;Noah;;;
+TEL;TYPE=HOME:+49 000 1616206
+TEL;TYPE=CELL:+49 000 0019530
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Sören Probemann
+N:Probemann;Sören;;;
+TEL;TYPE=HOME:+49 000 9835557
+CATEGORIES:Services,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Lukas Ipsum
+N:Ipsum;Lukas;;;
+item1.EMAIL;TYPE=INTERNET:lukas.ipsum771@example.com
+item1.X-ABLabel:Privat
+item2.EMAIL;TYPE=INTERNET:lukas.ipsum772@example.com
+item2.X-ABLabel:Privat
+item3.TEL:+49 000 7311593
+item3.X-ABLabel:Mobil
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Zoë Mustergültig
+N:Mustergültig;Zoë;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:zoe.mustergueltig586@example.com
+TEL;TYPE=HOME:+49 000 2086705
+TEL;TYPE=CELL:+49 000 5804256
+ADR;TYPE=HOME:;;Beispielweg 91;Musterstadt;;10585;Deutschland
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Mia Musterfrau
+N:Musterfrau;Mia;;;
+EMAIL;TYPE=INTERNET:mia.musterfrau335@example.com
+EMAIL;TYPE=INTERNET;TYPE=HOME:mia.musterfrau336@example.com
+TEL;TYPE=HOME:+49 000 8437002
+TEL;TYPE=CELL:+49 000 4328348
+item1.TEL:+49 000 9793115
+item1.X-ABLabel:Mobil
+TEL;TYPE=CELL:+49 000 4445298
+TEL;TYPE=CELL:+49 000 6002874
+CATEGORIES:Familie,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Nina Demo
+N:Demo;Nina;;;
+TEL;TYPE=CELL:+49 000 4434065
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Paul Dummy
+N:Dummy;Paul;;;
+TEL;TYPE=HOME:+49 000 3971083
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Noah Exempel
+N:Exempel;Noah;;;
+TEL;TYPE=CELL:+49 000 7752019
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Anna Demo
+N:Demo;Anna;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:anna.demo320@example.com
+item1.EMAIL;TYPE=INTERNET:anna.demo321@example.com
+item1.X-ABLabel:
+EMAIL;TYPE=INTERNET;TYPE=WORK:anna.demo322@example.com
+TEL;TYPE=CELL:+49 000 9830303
+CATEGORIES:Familie,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Lukas Schmidtke
+N:Schmidtke;Lukas;;;
+item1.EMAIL;TYPE=INTERNET:lukas.schmidtke556@example.com
+item1.X-ABLabel:
+EMAIL;TYPE=INTERNET;TYPE=HOME:lukas.schmidtke557@example.com
+TEL;TYPE=HOME:+49 000 2506665
+TEL;TYPE=CELL:+49 000 9849778
+item2.ADR:;;Beispielweg 61;Musterstadt;;10555;Deutschland
+item2.X-ABLabel:
+CATEGORIES:Familie,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Käthe Exempel
+N:Exempel;Käthe;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:kaethe.exempel28@example.com
+TEL;TYPE=CELL:+49 000 8024139
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Clara Testfeld
+N:Testfeld;Clara;;;
+EMAIL;TYPE=INTERNET:clara.testfeld996@example.com
+item1.TEL:+49 000 9942672
+item1.X-ABLabel:Mobiltelefon Alt
+TEL;TYPE=CELL:+49 000 1606766
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Ida Testfeld
+N:Testfeld;Ida;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:ida.testfeld169@example.com
+TEL;TYPE=CELL:+49 000 3961623
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Paul Erfunden
+N:Erfunden;Paul;;;
+EMAIL;TYPE=INTERNET:paul.erfunden510@example.com
+EMAIL;TYPE=INTERNET;TYPE=HOME:paul.erfunden511@example.com
+TEL;TYPE=CELL:+49 000 7293349
+item1.TEL:+49 000 5801781
+item1.X-ABLabel:Mobil
+ADR;TYPE=HOME:;;Beispielweg 15;Musterstadt;;10509;Deutschland
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Max Fiktiv
+N:Fiktiv;Max;;;
+TEL;TYPE=HOME:+49 000 2612320
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Walter Fiktiv
+N:Fiktiv;Walter;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:walter.fiktiv723@example.com
+TEL;TYPE=CELL:+49 000 0989495
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Clara Dummy
+N:Dummy;Clara;;;
+EMAIL;TYPE=INTERNET;TYPE=WORK:clara.dummy276@example.com
+EMAIL;TYPE=INTERNET;TYPE=HOME:clara.dummy277@example.com
+TEL;TYPE=CELL:+49 000 6037332
+TEL;TYPE=MAIN:+49 000 3218553
+ADR:;;Beispielweg 78;Musterstadt;;10275;Deutschland
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Olga Ipsum
+N:Ipsum;Olga;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:olga.ipsum220@example.com
+item1.EMAIL;TYPE=INTERNET:olga.ipsum221@example.com
+item1.X-ABLabel:
+item2.EMAIL;TYPE=INTERNET:olga.ipsum222@example.com
+item2.X-ABLabel:
+TEL;TYPE=HOME:+49 000 1448643
+TEL;TYPE=CELL:+49 000 1414038
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Käthe Schmidtke
+N:Schmidtke;Käthe;;;
+TEL;TYPE=CELL:+49 000 6934953
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Emma Mustermann
+N:Mustermann;Emma;;;
+TEL;TYPE=HOME:+49 000 6598074
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Tilda Weißmann
+N:Weißmann;Tilda;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:tilda.weissmann622@example.com
+item1.EMAIL;TYPE=INTERNET:tilda.weissmann623@example.com
+item1.X-ABLabel:INTERNET
+item2.EMAIL;TYPE=INTERNET:tilda.weissmann624@example.com
+item2.X-ABLabel:INTERNET
+TEL;TYPE=CELL:+49 000 8354864
+TEL;TYPE=CELL:+49 000 6069128
+TEL;TYPE=HOME:+49 000 7521786
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Clara Ipsum
+N:Ipsum;Clara;;;
+TEL;TYPE=HOME:+49 000 3368525
+CATEGORIES:Services,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Lukas Böhmke
+N:Böhmke;Lukas;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:lukas.boehmke43@example.com
+item1.EMAIL;TYPE=INTERNET:lukas.boehmke44@example.com
+item1.X-ABLabel:Andere
+TEL;TYPE=HOME:+49 000 8731978
+TEL;TYPE=CELL:+49 000 5908236
+TEL;TYPE=CELL:+49 000 1504834
+item2.ADR:;;Beispielweg 43;Musterstadt;;10042;Deutschland
+item2.X-ABLabel:Sonstiges
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Jonas Weißmann
+N:Weißmann;Jonas;;;
+item1.EMAIL;TYPE=INTERNET:jonas.weissmann62@example.com
+item1.X-ABLabel:
+TEL;TYPE=CELL:+49 000 6009528
+TEL;TYPE=CELL:+49 000 6666262
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Jonas Weißmann
+N:Weißmann;Jonas;;;
+TEL;TYPE=HOME:+49 000 2943897
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Paul Mustermeier
+N:Mustermeier;Paul;;;
+item1.EMAIL;TYPE=INTERNET:paul.mustermeier236@example.com
+item1.X-ABLabel:
+TEL;TYPE=CELL:+49 000 3187943
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Walter Platzhalter
+N:Platzhalter;Walter;;;
+CATEGORIES:KVK,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Anna Dummy
+N:Dummy;Anna;;;
+TEL;TYPE=HOME:+49 000 9674540
+CATEGORIES:Ärzte,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Ida Testfeld
+N:Testfeld;Ida;;;
+item1.EMAIL;TYPE=INTERNET:ida.testfeld211@example.com
+item1.X-ABLabel:                
+TEL;TYPE=CELL:+49 000 5865336
+item2.ADR:;;Beispielweg 13;Musterstadt;;10210;Deutschland
+item2.X-ABLabel:
+CATEGORIES:Kreiskongress Audioabteilung,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:David Demo
+N:Demo;David;;;
+item1.TEL:+49 000 3490548
+item1.X-ABLabel:Mobil
+TEL;TYPE=WORK:+49 000 6823030
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Lena Platzhalter
+N:Platzhalter;Lena;;;
+TEL;TYPE=CELL:+49 000 7129125
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Hannes Erfunden
+N:Erfunden;Hannes;;;
+item1.EMAIL;TYPE=INTERNET:hannes.erfunden733@example.com
+item1.X-ABLabel:
+TEL;TYPE=HOME:+49 000 7025596
+TEL;TYPE=CELL:+49 000 8924926
+item2.ADR:;;Beispielweg 40;Musterstadt;;10732;Deutschland
+item2.X-ABLabel:Andere
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Max Platzhalter
+N:Platzhalter;Max;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:max.platzhalter337@example.com
+TEL;TYPE=HOME:+49 000 9492063
+TEL;TYPE=CELL:+49 000 5381962
+item1.TEL:+49 000 6625279
+item1.X-ABLabel:Privat
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Nina Lorem
+N:Lorem;Nina;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:nina.lorem993@example.com
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Jonas Übung
+N:Übung;Jonas;;;
+item1.EMAIL;TYPE=INTERNET:jonas.uebung515@example.com
+item1.X-ABLabel:
+EMAIL;TYPE=INTERNET;TYPE=HOME:jonas.uebung516@example.com
+item2.EMAIL;TYPE=INTERNET:jonas.uebung517@example.com
+item2.X-ABLabel:
+TEL;TYPE=HOME:+49 000 8285710
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Rosa Mustermann
+N:Mustermann;Rosa;;;
+item1.EMAIL;TYPE=INTERNET:rosa.mustermann191@example.com
+item1.X-ABLabel:
+TEL;TYPE=CELL:+49 000 8209045
+TEL;TYPE=HOME:+49 000 3029747
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Lukas Testfeld
+N:Testfeld;Lukas;;;
+EMAIL;TYPE=INTERNET;TYPE=HOME:lukas.testfeld995@example.com
+TEL;TYPE=HOME:+49 000 6360276
+ADR;TYPE=HOME:;;Beispielweg 5;Musterstadt;;10994;Deutschland
+CATEGORIES:myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Felix Lorem
+N:Lorem;Felix;;;
+TEL;TYPE=CELL:+49 000 1737513
+CATEGORIES:Versammlung,myContacts
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+CATEGORIES:KVK,myContacts
+END:VCARD

@@ -8,6 +8,8 @@ All notable changes to TMOrganizer will be documented in this file.
 - Show a detailed list of assignment info per topic selection in the Topic
   catalog.
 - Allow title change via default topics in the Allocation dialog.
+- Add support for the import of student data out of 'Google Csv-files' and
+  'Outlook Csv-files' in the Student manager.
 
 ### Changed
 - Improve development and build process. Update 'README.md'.
