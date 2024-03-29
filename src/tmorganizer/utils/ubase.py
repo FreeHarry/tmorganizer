@@ -22,6 +22,7 @@ import uuid
 import ablib.cfgfile
 import ablib.ospath
 import ablib.pkginfo
+import psutil
 import wx
 
 from tmorganizer import PKG_INFO, conf
@@ -78,6 +79,9 @@ def load_options(fname, default, version):
 
         if savedversion < ablib.pkginfo.Version("2.5"):
             opt.reset(default, "perspective")
+
+        if savedversion < ablib.pkginfo.Version("2.7.2"):
+            opt.reset(default, "general/cloudDirs")
 
     # Tidy orphaned options; do it if all modifications/adaptions done
     opt.tidy(default)
@@ -169,13 +173,41 @@ def is_cloud_accessible(path):
 
 def is_cloud_dir(path):
     """
-    Return True if the given path is a cloud snychronized directory and if this
-    option is activated. The result is dependent to the current settings.
+    Return True if the given path is a cloud synchronized directory and if this
+    option is activated. Otherwise False is returned. The result depends on the
+    current application settings.
     """
     if not conf.opt["general/cloudCheck"]:
         return False
-    pattern = get_enhanced_findstr(conf.opt["general/cloudDirs"], False)
-    return bool(re.match(pattern, path, flags=re.I))
+    return get_cloud_dir_match(path)[0] is not None
+
+
+def is_cloud_app_running(appname):
+    """
+    Return True if the given ``appname`` is running as process. The ``appname``
+    name can contain shell-style wildcards.
+    """
+    _fnmatch = fnmatch.fnmatch if os.name == "nt" else fnmatch.fnmatchcase
+    for p in psutil.process_iter(["name"]):
+        procname = p.info["name"]
+        if _fnmatch(procname, appname):
+            return True
+    return False
+
+
+def get_cloud_dir_match(path):
+    """
+    Return a tuple of (cloud_dir_pattern, cloud_app_name) corresponding to the
+    first match of the specified cloud_dir_patterns (which are specify cloud
+    synchronized directories) against the given path. Otherwise (None, None) is
+    returned. The result depends on the current application settings.
+    """
+    _fnmatch = fnmatch.fnmatch if os.name == "nt" else fnmatch.fnmatchcase
+    for line in conf.opt["general/cloudDirs"]:
+        cloud_dir_pattern, sep, driver = line.partition("|")
+        if _fnmatch(path, cloud_dir_pattern):
+            return cloud_dir_pattern, driver
+    return None, None
 
 
 def get_web_url_lang_domain(page=""):
@@ -322,7 +354,9 @@ def set_clipbrd_text(text):
 
 
 def get_tolerant_findstr(findstr):
-    """Make the given fnmatch string more tolerant, when useful"""
+    """
+    Make the given fnmatch string more tolerant, when required. It embeds the
+    findstr in two ``*`` if that is not already the case."""
     if findstr:
         if not fnmatch.fnmatch(findstr, "*[[?*]*"):
             return "*" + findstr + "*"
@@ -333,7 +367,7 @@ def get_enhanced_findstr(findstr, tolerant=True):
     """
     Return the given multi fnmatch string (can be separated with '|') as one
     complete regex pattern.
-    tolerant = if True, make it more tolerant, when useful
+    tolerant = if True, make it more tolerant (embedded in ``*``), if needed.
     """
     parts = findstr.split("|")
     if tolerant:
@@ -390,8 +424,8 @@ def joinname(names, sep=" "):
 def dispname(name, sep=" "):
     """
     Returns a valid full display name and join all given names correctly. The
-    displayed format depends to the chosen name format in the settings, either
-    as (familyname, firstname) or (firstname, familyname).
+    displayed format depends to the chosen name format in the application
+    settings, either as (familyname, firstname) or (firstname, familyname).
     name = the name tuple in form of (familyname, firstname
     sep = a string of separators. Each char will operate as a separator
     """

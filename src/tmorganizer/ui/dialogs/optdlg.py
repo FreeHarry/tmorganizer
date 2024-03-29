@@ -121,12 +121,21 @@ class General(wx.Panel):
             self, -1, _("Check write permissions in cloud folders")
         )
 
-        self.cb10 = wx.CheckBox(self, -1, "")
+        self.cb10 = wx.CheckBox(self, -1, _("Filter"))
         self.cb10.SetValue(conf.opt["general/cloudCheck"])
         self.Bind(wx.EVT_CHECKBOX, self.check_box10, self.cb10)
-        self.st0 = wx.StaticText(self, -1, _("Filter:"))
         self.tc1 = wx.TextCtrl(
-            self, -1, conf.opt["general/cloudDirs"], style=wx.TE_RICH2
+            self,
+            -1,
+            "\n".join(conf.opt["general/cloudDirs"]),
+            size=(-1, 60),
+            style=wx.TE_MULTILINE | wx.TE_RICH2,
+        )
+        self.tc1.SetToolTip(
+            _(
+                "One definition per line (Path-filter and optional Cloud-App "
+                "filter, separated by '|')"
+            )
         )
         self.check_box10()  # initialize!
 
@@ -158,11 +167,7 @@ class General(wx.Panel):
 
         # Sizing
         sizer = wx.BoxSizer(wx.HORIZONTAL)
-        sizer.Add(self.cb10, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 0)
-        sizer.Add(
-            wx.StaticLine(self, style=wx.LI_VERTICAL), 0, wx.EXPAND | wx.ALL, 5
-        )
-        sizer.Add(self.st0, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 5)
+        sizer.Add(self.cb10, 0, wx.ALIGN_TOP | wx.ALL, 0)
         sizer.Add(self.tc1, 1, wx.EXPAND | wx.ALL, 0)
 
         sizer2 = wx.StaticBoxSizer(stbox2, wx.VERTICAL)
@@ -201,7 +206,6 @@ class General(wx.Panel):
     def check_box10(self, evt=None):
         state = self.cb10.GetValue()
         self.tc1.Enable(state)
-        self.st0.Enable(state)
         if evt and state:
             msg = _(
                 "This function will minimize file modification conflicts if working in\n"
@@ -210,7 +214,8 @@ class General(wx.Panel):
                 "Ensure the following conditions in order to work properly with it:\n"
                 "- Internet connection is available.\n"
                 "- Cloud synchronization is active.\n"
-                "- The folder is registered in this input box."
+                "- The folder is registered in this input box.\n\n"
+                "For more infos see in the help manual."
             )
             msgdlg = wx.MessageDialog(
                 self, msg, _("Information"), wx.OK | wx.ICON_INFORMATION
@@ -237,7 +242,12 @@ class General(wx.Panel):
         conf.opt["general/go2curWeekAtOpen"] = self.cb3.GetValue()
         conf.opt["general/advScroll"] = self.cb4.GetValue()
         conf.opt["general/cloudCheck"] = self.cb10.GetValue()
-        conf.opt["general/cloudDirs"] = self.tc1.GetValue().strip("\t |")
+        could_dirs = []
+        for line in self.tc1.GetValue().splitlines():
+            cline = line.strip("\t |")
+            if cline:
+                could_dirs.append(cline)
+        conf.opt["general/cloudDirs"] = could_dirs
 
 
 class Display(wx.Panel):

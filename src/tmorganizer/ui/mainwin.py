@@ -1143,7 +1143,7 @@ class BaseFrame(wx.Frame):
         ids = [wx.NewIdRef() for i in range(3)]
         if not self.permissions.in_progress and not self.permissions.write:
             extra_buttons.append([ids[0], _("Retry check")])
-            extra_buttons.append([ids[1], _("Release")])
+            extra_buttons.append([ids[1], _("Force release")])
             extra_buttons.append(None)
         extra_buttons.append([ids[2], _("Close")])
 
@@ -3008,21 +3008,26 @@ class BaseFrame(wx.Frame):
         try:
             self.permissions.update(False, in_progress=True)
             wx.CallAfter(change_bmp, 2)
-            thread.wait()
             while not thread.terminated:
+                thread.wait()
+                if thread.terminated:
+                    break
+
                 if not conf.p:
                     self.permissions.update(False, in_progress=True)
                     wx.CallAfter(change_bmp, 1)
+                    continue
 
-                elif not conf.p.fname:
+                if not conf.p.fname:
                     self.permissions.update(
                         True,
                         _("The TMO-Project has not yet been saved."),
                         in_progress=True,
                     )
                     wx.CallAfter(change_bmp, 0)
+                    continue
 
-                elif not conf.opt["general/cloudCheck"]:
+                if not conf.opt["general/cloudCheck"]:
                     conf.p.unlock()
                     self.permissions.update(
                         True,
@@ -3033,8 +3038,9 @@ class BaseFrame(wx.Frame):
                         in_progress=True,
                     )
                     wx.CallAfter(change_bmp, 0)
+                    continue
 
-                elif not ubase.is_cloud_dir(conf.p.fname):
+                if not ubase.is_cloud_dir(conf.p.fname):
                     conf.p.unlock()
                     self.permissions.update(
                         True,
@@ -3045,11 +3051,27 @@ class BaseFrame(wx.Frame):
                         in_progress=True,
                     )
                     wx.CallAfter(change_bmp, 0)
+                    continue
 
-                elif not ubase.is_cloud_accessible(conf.p.fname):
+                cloud_app = ubase.get_cloud_dir_match(conf.p.fname)[1]
+                if cloud_app and not ubase.is_cloud_app_running(cloud_app):
+                    conf.p.unlock()
+                    self.permissions.update(
+                        False,
+                        _(
+                            "No running process does match the filter '{cloud_app}'.\n"
+                            "Please check if the Cloud-App is running."
+                        ).format(cloud_app=cloud_app),
+                    )
+                    wx.CallAfter(change_bmp, 1)
+                    wx.CallAfter(show_read_only_msg)
+                    continue
+
+                if not ubase.is_cloud_accessible(conf.p.fname):
                     if not conf.p or not conf.opt["general/cloudCheck"]:
-                        # If project was closed or cloud check was disabled
-                        # during the running cloud check!
+                        # If project was closed or cloud check was disabled in
+                        # the meantime!
+                        thread.release()  # Do not block next call of '.wait()'
                         continue
                     conf.p.unlock()
                     self.permissions.update(
@@ -3061,30 +3083,29 @@ class BaseFrame(wx.Frame):
                     )
                     wx.CallAfter(change_bmp, 1)
                     wx.CallAfter(show_read_only_msg)
+                    continue
 
-                else:
-                    conf.p.lock(upd_mode=1)
-                    if not thread.wait(timeout=check_interval):
-                        info = conf.p.get_access_info(exclude_self=True)
-                        if info:
-                            conf.p.unlock()
-                            user = [v.user for v in info.values()]
-                            self.permissions.update(
-                                False,
-                                _(
-                                    "This TMO-Project is already opened by:\n"
-                                    "{user}"
-                                ).format(user=", ".join(user)),
-                            )
-                            wx.CallAfter(change_bmp, 1)
-                            wx.CallAfter(show_read_only_msg)
-                        else:
-                            self.permissions.update(True)
-                            wx.CallAfter(change_bmp, 0)
+                # Final check if somebody else has already open the project
+                conf.p.lock(upd_mode=1)
+                if not thread.wait(timeout=check_interval):
+                    info = conf.p.get_access_info(exclude_self=True)
+                    if info:
+                        conf.p.unlock()
+                        user = [v.user for v in info.values()]
+                        self.permissions.update(
+                            False,
+                            _(
+                                "This TMO-Project is already opened by:\n"
+                                "{user}"
+                            ).format(user=", ".join(user)),
+                        )
+                        wx.CallAfter(change_bmp, 1)
+                        wx.CallAfter(show_read_only_msg)
                     else:
+                        self.permissions.update(True)
                         wx.CallAfter(change_bmp, 0)
-
-                thread.wait()
+                else:
+                    wx.CallAfter(change_bmp, 0)
 
         except Exception as err:
             logger.error("CloudCheckerError: {}".format(err))

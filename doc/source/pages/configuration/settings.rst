@@ -72,16 +72,26 @@ In this text field you have to registered the used cloud folder. Otherwise the
 checking of this folder (and the TMO-Project in it) is categorically inactive.
 
 If you want to register a folder you can either enter the whole path or you can
-use `wildcards` (``*`` and ``?``) to specify the folder. In the
-case of the latter, the asterisk sign (``*``) stands for zero or more characters
-and the question mark (``?``) for one single character. For instance, if the
-cloud folder correlates to the path ``C:\Users\MyName\Google Drive\TMOrganizer``
-it is sufficient to enter ``*\Google Drive\*`` in the text field. Then, if there
-a TMO-Project in this folder and it is opened, the checking of write permissions
+use `wildcards` (``*`` and ``?``) to specify the folder. In the case of the
+latter, the asterisk sign (``*``) stands for zero or more characters and the
+question mark (``?``) for one single character. For instance, if the cloud
+folder correlates to the path ``C:\Users\MyName\Dropbox\TMOrganizer`` it is
+sufficient to enter ``*Dropbox*`` in the text field. Then, if there a
+TMO-Project in this folder and it is opened, the checking of write permissions
 is active for this project.
 
-It is possible to enter different cloud folders separated with a vertical bar
-(``|``) into the text field.
+Optionally you can also define an Cloud-App filter after the Path-filter. It
+will check if an application which does match the filter, is running as a
+process. You must separate the Path-filter from the Cloud-App filter, with a
+vertical bar (``|``).
+
+See these examples::
+
+  *Dropbox*
+  *Dropbox*|dropbox*
+
+
+It is possible to enter different filters, each one by a new line.
 
 Localization/Language
 ---------------------

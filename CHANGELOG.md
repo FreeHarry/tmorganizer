@@ -10,6 +10,8 @@ All notable changes to TMOrganizer will be documented in this file.
 - Allow title change via default topics in the Allocation dialog.
 - Add support for the import of student data out of 'Google Csv-files' and
   'Outlook Csv-files' in the Student manager.
+- Improved check for write permissions in cloud folders. It is now possible to
+  specify a Cloud-App filter to check whether the cloud process is running.
 
 ### Changed
 - Improve development and build process. Update 'README.md'.

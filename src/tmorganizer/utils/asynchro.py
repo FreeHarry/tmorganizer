@@ -22,14 +22,14 @@ class MonitorThread(threading.Thread):
         """Monitoring class for running the given target in background"""
         self.terminated = False
         self.stop = threading.Event()
-        self.release()
+        self.release()  # Start with no blocking
         super().__init__(target=target, name=name, args=args, kwargs=kwargs)
 
     def wait(self, timeout=None):
         """
-        Block until another thread calls release() or until the optional
-        timeout occurs. It returns True if and only if the blocking was
-        unlocked after calling release() directly.
+        Block until another thread calls release() or until the optional timeout
+        occurs. It always returns True, except a timeout occurs. The release
+        flag is cleared before returning.
         """
         if self.terminated:
             return True

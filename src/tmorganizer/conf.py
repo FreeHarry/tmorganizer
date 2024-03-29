@@ -103,7 +103,14 @@ OPT_DEFAULT = dict(
         ("general/openLastFile", True),
         ("general/advScroll", False),
         ("general/cloudCheck", False),
-        ("general/cloudDirs", "*Dropbox*|*Google Drive*|*OneDrive*"),
+        (
+            "general/cloudDirs",
+            [
+                "*Dropbox*|dropbox*",
+                "*Google Drive*|GoogleDriveFS.exe",
+                "*OneDrive*|OneDrive.exe",
+            ],
+        ),
         # Display
         ("display/hideMtgTitle", False),
         ("display/indicate_exact_time", True),
