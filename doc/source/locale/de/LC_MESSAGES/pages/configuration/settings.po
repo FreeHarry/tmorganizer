@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-03-29 13:37+0100\n"
-"PO-Revision-Date: 2024-03-29 13:48+0100\n"
+"POT-Creation-Date: 2024-04-01 10:42+0200\n"
+"PO-Revision-Date: 2024-04-01 10:46+0200\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language-Team: \n"
 "Language: de\n"
@@ -130,26 +130,33 @@ msgstr ""
 "sicherzustellen:"
 
 #: ../../source/pages/configuration/settings.rst:54
-msgid ""
-"The cloud folder, which will be synchronized from the cloud client and which "
-"contains the shared TMO-Project, is registered in the text field `cloudfilter`."
-msgstr ""
-"Der Cloudordner, der vom Cloudclient synchronisiert wird und in dem sich das "
-"gemeinsame TMO-Projekt befindet, ist im Textfeld `cloudfilter` registriert."
-
-#: ../../source/pages/configuration/settings.rst:57
-msgid ""
-"The synchronization of the cloud folder by the cloud client (e.g. DropBox, "
-"GoogleDrive, OneDrive ...) is active."
-msgstr ""
-"Die Synchronisierung dieses Cloudordners durch den Cloudclient (z.B. DropBox, "
-"GoogleDrive, ...) ist eingeschaltet."
-
-#: ../../source/pages/configuration/settings.rst:59
 msgid "An existing and working internet connection."
 msgstr "Eine vorhandene und aktive Internetverbindung."
 
-#: ../../source/pages/configuration/settings.rst:61
+#: ../../source/pages/configuration/settings.rst:55
+msgid ""
+"The cloud application (e.g. DropBox, GoogleDrive, OneDrive ...) is running on "
+"the client."
+msgstr ""
+"Die Cloudapplikation (z.B. DropBox, GoogleDrive, ...) läuft auf dem Client."
+
+#: ../../source/pages/configuration/settings.rst:57
+msgid ""
+"The synchronization of the cloud folder by the cloud application is active."
+msgstr ""
+"Die Synchronisierung des Cloudordners durch die Cloudapplikation ist aktiv."
+
+#: ../../source/pages/configuration/settings.rst:58
+msgid ""
+"The cloud folder, which will be synchronized from the cloud application and "
+"which contains the shared TMO-Project, is registered in the text field "
+"`cloudfilter`."
+msgstr ""
+"Der Cloudordner, der von der Cloudapplikation synchronisiert wird und in dem "
+"sich das gemeinsame TMO-Projekt befindet, ist im Textfeld `cloudfilter` "
+"registriert."
+
+#: ../../source/pages/configuration/settings.rst:62
 msgid ""
 "Note: The function is not an absolute protection against data loss due to "
 "simultaneously editing the same file, but it considerable minimizes this risk. "
@@ -162,11 +169,11 @@ msgstr ""
 "oben genannte Bedingungen sicherstellt, falls in einem Cloudordner "
 "zusammengearbeitet wird!"
 
-#: ../../source/pages/configuration/settings.rst:69
+#: ../../source/pages/configuration/settings.rst:70
 msgid "Filter"
 msgstr "Filter"
 
-#: ../../source/pages/configuration/settings.rst:71
+#: ../../source/pages/configuration/settings.rst:72
 msgid ""
 "In this text field you have to registered the used cloud folder. Otherwise the "
 "checking of this folder (and the TMO-Project in it) is categorically inactive."
@@ -175,13 +182,13 @@ msgstr ""
 "nicht der Fall, so ist die Prüfung für diesen Ordner (und das TMO-Projekt "
 "darin) grundsätzlich ausgeschaltet."
 
-#: ../../source/pages/configuration/settings.rst:74
+#: ../../source/pages/configuration/settings.rst:75
 msgid ""
 "If you want to register a folder you can either enter the whole path or you can "
 "use `wildcards` (``*`` and ``?``) to specify the folder. In the case of the "
 "latter, the asterisk sign (``*``) stands for zero or more characters and the "
 "question mark (``?``) for one single character. For instance, if the cloud "
-"folder correlates to the path ``C:\\Users\\MyName\\Dropbox\\TMOrganizer`` it is "
+"folder correlates to the path ``C:\\Users\\...\\Dropbox\\TMOrganizer`` it is "
 "sufficient to enter ``*Dropbox*`` in the text field. Then, if there a TMO-"
 "Project in this folder and it is opened, the checking of write permissions is "
 "active for this project."
@@ -190,24 +197,24 @@ msgstr ""
 "werden oder man verwendet sogenannte `wildcards` (``*`` und ``?``). Dabei steht "
 "ein Sternchen für eine beliebige Anzahl beliebiger Zeichen, wobei ein "
 "Fragezeichen nur für ein einzelnes Zeichen steht. Entspricht der Cloudordner z."
-"B. dem Pfad ``C:\\Users\\MyName\\Dropbox\\TMOrganizer`` genügt es ``*Dropbox*`` "
-"in das Textfeld einzutragen. Befindet sich dann ein TMO-Projekt in diesem "
-"Ordner und wird dieses geöffnet, ist die Prüfung der Schreibberechtigungen für "
-"dieses Projekt aktiv."
+"B. dem Pfad ``C:\\Users\\...\\Dropbox\\TMOrganizer`` genügt es ``*Dropbox*`` in "
+"das Textfeld einzutragen. Befindet sich dann ein TMO-Projekt in diesem Ordner "
+"und wird dieses geöffnet, ist die Prüfung der Schreibberechtigungen für dieses "
+"Projekt aktiv."
 
-#: ../../source/pages/configuration/settings.rst:83
+#: ../../source/pages/configuration/settings.rst:84
 msgid ""
-"Optionally you can also define an Cloud-App filter after the Path-filter. It "
-"will check if an application which does match the filter, is running as a "
-"process. You must separate the Path-filter from the Cloud-App filter, with a "
-"vertical bar (``|``)."
+"Optionally you can also define an cloud application filter after the path "
+"filter. It will check if an application which does match the filter, is running "
+"as a process. You must separate the path filter from the cloud application "
+"filter, with a vertical bar (``|``)."
 msgstr ""
-"Optional kann man nach dem Pfadfilter auch einen Cloud-App-Filter definieren. "
-"Es wird geprüft, ob der Filter auf einen laufenden Prozess passt. Der "
-"Pfadfilter ist vom Cloud-App-Filter durch einen senkrechten Strich (``|``) zu "
-"trennen."
+"Optional kann man nach dem Pfadfilter auch einen Cloudapplikationsfilter "
+"definieren. Es wird geprüft, ob der Filter auf einen laufenden Prozess passt. "
+"Der Pfadfilter ist vom Cloudapplikationsfilter durch einen senkrechten Strich "
+"(``|``) zu trennen."
 
-#: ../../source/pages/configuration/settings.rst:88
+#: ../../source/pages/configuration/settings.rst:89
 msgid "See these examples::"
 msgstr "Siehe folgende Beispiele::"
 

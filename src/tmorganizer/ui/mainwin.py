@@ -3060,7 +3060,7 @@ class BaseFrame(wx.Frame):
                         False,
                         _(
                             "No running process does match the filter '{cloud_app}'.\n"
-                            "Please check if the Cloud-App is running."
+                            "Please check if the cloud application is running."
                         ).format(cloud_app=cloud_app),
                     )
                     wx.CallAfter(change_bmp, 1)

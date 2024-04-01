@@ -51,12 +51,13 @@ will get only read permissions in this case.
 
 Ensure the following conditions in order to work properly with this function:
 
-#. The cloud folder, which will be synchronized from the cloud client and which
-   contains the shared TMO-Project, is registered in the text field
-   `cloudfilter`.
-#. The synchronization of the cloud folder by the cloud client (e.g. DropBox,
-   GoogleDrive, OneDrive ...) is active.
 #. An existing and working internet connection.
+#. The cloud application (e.g. DropBox, GoogleDrive, OneDrive ...) is running on
+   the client.
+#. The synchronization of the cloud folder by the cloud application is active.
+#. The cloud folder, which will be synchronized from the cloud application and
+   which contains the shared TMO-Project, is registered in the text field
+   `cloudfilter`.
 
 Note: The function is not an absolute protection against data loss due to
 simultaneously editing the same file, but it considerable minimizes this risk.
@@ -75,21 +76,20 @@ If you want to register a folder you can either enter the whole path or you can
 use `wildcards` (``*`` and ``?``) to specify the folder. In the case of the
 latter, the asterisk sign (``*``) stands for zero or more characters and the
 question mark (``?``) for one single character. For instance, if the cloud
-folder correlates to the path ``C:\Users\MyName\Dropbox\TMOrganizer`` it is
+folder correlates to the path ``C:\Users\...\Dropbox\TMOrganizer`` it is
 sufficient to enter ``*Dropbox*`` in the text field. Then, if there a
 TMO-Project in this folder and it is opened, the checking of write permissions
 is active for this project.
 
-Optionally you can also define an Cloud-App filter after the Path-filter. It
-will check if an application which does match the filter, is running as a
-process. You must separate the Path-filter from the Cloud-App filter, with a
-vertical bar (``|``).
+Optionally you can also define an cloud application filter after the path
+filter. It will check if an application which does match the filter, is running
+as a process. You must separate the path filter from the cloud application
+filter, with a vertical bar (``|``).
 
 See these examples::
 
   *Dropbox*
   *Dropbox*|dropbox*
-
 
 It is possible to enter different filters, each one by a new line.
 

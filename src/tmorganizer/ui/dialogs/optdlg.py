@@ -133,8 +133,8 @@ class General(wx.Panel):
         )
         self.tc1.SetToolTip(
             _(
-                "One definition per line (Path-filter and optional Cloud-App "
-                "filter, separated by '|')"
+                "One definition per line (path filter and optional cloud "
+                "application filter, separated by '|')"
             )
         )
         self.check_box10()  # initialize!
@@ -166,12 +166,12 @@ class General(wx.Panel):
         )
 
         # Sizing
-        sizer = wx.BoxSizer(wx.HORIZONTAL)
+        sizer = wx.BoxSizer(wx.VERTICAL)
         sizer.Add(self.cb10, 0, wx.ALIGN_TOP | wx.ALL, 0)
-        sizer.Add(self.tc1, 1, wx.EXPAND | wx.ALL, 0)
+        sizer.Add(self.tc1, 1, wx.EXPAND | wx.TOP, 2)
 
         sizer2 = wx.StaticBoxSizer(stbox2, wx.VERTICAL)
-        sizer2.Add(sizer, 0, wx.EXPAND | wx.BOTTOM, 5)
+        sizer2.Add(sizer, 0, wx.EXPAND | wx.TOP, 2)
 
         sizer3 = wx.GridBagSizer(2, 2)
         sizer3.Add(
@@ -193,7 +193,7 @@ class General(wx.Panel):
         sizer5.Add(self.cb2, 0, wx.ALL, 2)
         sizer5.Add(self.cb3, 0, wx.ALL, 2)
         sizer5.Add(self.cb4, 0, wx.ALL, 2)
-        sizer5.Add(wx.Size(-1, -1), 1, wx.EXPAND | wx.ALL, 2)
+        sizer5.Add(wx.StaticLine(stbox1), 0, wx.EXPAND | wx.TOP | wx.BOTTOM, 10)
         sizer5.Add(sizer2, 0, wx.EXPAND | wx.ALL, 2)
         sizer5.Add(wx.StaticLine(stbox1), 0, wx.EXPAND | wx.TOP | wx.BOTTOM, 10)
         sizer5.Add(sizer4, 0, wx.EXPAND | wx.ALL, 2)
@@ -213,6 +213,7 @@ class General(wx.Panel):
                 "the same file at the same time.\n\n"
                 "Ensure the following conditions in order to work properly with it:\n"
                 "- Internet connection is available.\n"
+                "- Cloud application is running.\n"
                 "- Cloud synchronization is active.\n"
                 "- The folder is registered in this input box.\n\n"
                 "For more infos see in the help manual."

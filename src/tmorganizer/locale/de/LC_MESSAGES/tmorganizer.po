@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer\n"
-"POT-Creation-Date: 2024-03-29 13:53+0100\n"
+"POT-Creation-Date: 2024-04-01 10:38+0200\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Harald Hanöfner\n"
 "Language-Team: Harald Hanöfner <support@tmorganizer.4hy.de>\n"
@@ -527,7 +527,7 @@ msgstr ""
 "Nochmals benachrichtigen?"
 
 #: var/tmorganizer/src/tmorganizer/mailing.py:611
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:708
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:709
 msgid "E-mail notification report"
 msgstr "E-Mail Benachrichtigungsreport"
 
@@ -628,7 +628,7 @@ msgstr "Mindestens ein Teilnehmer muss selektiert werden!"
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/importdlg.py:342
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/maildlg.py:224
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/nameeditdlg.py:377
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:221
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:222
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/printdlg.py:479
 #: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1153
 #: var/tmorganizer/src/tmorganizer/ui/mainwin.py:1171
@@ -1046,7 +1046,7 @@ msgid "Notified at"
 msgstr "Benachrichtigt am"
 
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/maildlg.py:123
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:596
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:597
 msgid "Password:"
 msgstr "Passwort:"
 
@@ -1314,11 +1314,11 @@ msgstr "Filter"
 
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:136
 msgid ""
-"One definition per line (Path-filter and optional Cloud-App filter, "
+"One definition per line (path filter and optional cloud application filter, "
 "separated by '|')"
 msgstr ""
-"Eine Definition pro Zeile (Pfadfilter und optionaler Cloud-App-Filter, "
-"getrennt durch '|')"
+"Eine Definition pro Zeile (Pfadfilter und optionaler "
+"Cloudapplikationsfilter, getrennt durch '|')"
 
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:142
 msgid "Localization/Language"
@@ -1340,6 +1340,7 @@ msgid ""
 "\n"
 "Ensure the following conditions in order to work properly with it:\n"
 "- Internet connection is available.\n"
+"- Cloud application is running.\n"
 "- Cloud synchronization is active.\n"
 "- The folder is registered in this input box.\n"
 "\n"
@@ -1351,195 +1352,196 @@ msgstr ""
 "\n"
 "Damit sie korrekt läuft sind folgende Bedingungen sicherzustellen:\n"
 "- Internetverbindung ist vorhanden.\n"
-"- Die Cloudsynchronisation ist aktiviert.\n"
+"- Die Cloudapplikation läuft.\n"
+"- Die Cloudsynchronisation ist aktiv.\n"
 "- Der Ordner ist im Textfeld 'Filter' eingetragen.\n"
 "\n"
 "Weitere Infos findet man im Hilfe-Handbuch."
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:260
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:261
 msgid "Hide the title of meeting nodes"
 msgstr "Titel von Zusammenkunftsknoten verbergen"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:264
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:265
 msgid "Time indication in the title of all assignment nodes"
 msgstr "Zeitangabe im Titel aller Aufgabenknoten"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:269
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:270
 msgid "Show the title-id in all nodes if available"
 msgstr "Zeige die Titel-ID in allen Knoten, falls verfügbar"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:274
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:275
 msgid "Details at student or assignment drag and drop"
 msgstr "Details bei Drag-and-Drop von Teilnehmern oder Aufgaben"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:279
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:280
 msgid "Family name first (before the first name)"
 msgstr "Familienname zuerst (vor dem Vornamen)"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:283
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:284
 msgid "Fold blocked meetings"
 msgstr "Blockierte Zusammenkünfte einklappen"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:286
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:287
 msgid "Fold expired meetings, after"
 msgstr "Abgelaufene Zusammenkünfte einklappen, nach"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:298
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:299
 msgid "days"
 msgstr "Tagen"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:300
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:301
 msgid "Scope extension:"
 msgstr "Bereichserweiterung:"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:307
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:308
 msgid "days, before and after the activated year"
 msgstr "Tage, vor und nach dem aktivierten Jahr"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:363
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:364
 msgid "User templates:"
 msgstr "Benutzervorlagen:"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:368
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:369
 msgid "Converter:"
 msgstr "Konverter:"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:374
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:375
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/printdlg.py:202
 msgid "Ignore foreground and background colors"
 msgstr "Ignoriere Vorder- und Hintergrundfarben"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:379
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:380
 #: var/tmorganizer/src/tmorganizer/ui/dialogs/printdlg.py:207
 msgid "Open 'Save as' dialog before printing"
 msgstr "Öffne den 'Speichern unter' Dialog vor dem Drucken"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:383
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:384
 msgid "Show status while printing"
 msgstr "Zeige eine Statusanzeige während des Druckens"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:390
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:391
 msgid "Close status automatically if the window loose the focus"
 msgstr "Statusanzeige automatisch schließen wenn sie keinen Fokus mehr hat"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:442
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:443
 msgid "Warnings when allocating:"
 msgstr "Warnungen während des Zuweisens:"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:445
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:446
 msgid "Name exist as student within the warning period"
 msgstr "Name existiert als Teilnehmer innerhalb des Warnzeitraums"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:450
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:451
 msgid "Name exist as assistant within the warning period"
 msgstr "Name existiert als Assistent innerhalb des Warnzeitraums"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:455
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:456
 msgid "Family name exist as student at same day"
 msgstr "Familienname existiert als Teilnehmer am selben Tag"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:460
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:461
 msgid "Family name exist as assistant at same day"
 msgstr "Familienname existiert als Assistent am selben Tag"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:464
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:465
 msgid "Allocation note for student"
 msgstr "Zuweisungshinweis für Teilnehmer"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:467
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:468
 msgid "Allocation note for assistant"
 msgstr "Zuweisungshinweis für Assistent"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:470
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:471
 msgid "When swapping assignments"
 msgstr "Beim Tauschen von Aufgaben"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:473
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:474
 msgid "For already allocated names"
 msgstr "Für bereits zugewiesene Namen"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:476
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:477
 msgid "In the Assignment-Edit-Dialog"
 msgstr "Im Aufgaben-Edit-Dialog"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:480
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:481
 msgid "Ignore allocation notes at new-allocating"
 msgstr "Ignoriere Zuweisungshinweise beim Neu-Zuweisen"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:484
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:485
 msgid "Warning period:"
 msgstr "Warnzeitraum:"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:491
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:492
 msgid "days, before and after allocation"
 msgstr "Tage, vor und nach der Zuweisung"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:553
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:554
 msgid "My e-mail account"
 msgstr "Mein E-Mail Konto"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:555
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:556
 msgid "Your name:"
 msgstr "Name:"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:564
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:565
 msgid "E-Mail address:"
 msgstr "E-Mail-Adresse:"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:573
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:574
 msgid "SMTP-server:"
 msgstr "SMTP-Server:"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:581
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:582
 msgid "The Outgoing SMTP-server"
 msgstr "Der ausgehende SMTP-Server"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:583
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:584
 msgid "Port:"
 msgstr "Port:"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:599
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:600
 msgid "The password (stored encrypted in the local user directory)"
 msgstr ""
 "Passwort (wird verschlüsselt im lokalen Benutzerverzeichnis gespeichert)"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:603
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:604
 msgid "Check period for pending notifications:"
 msgstr "Prüfzeitraum für anstehende Benachrichtigungen:"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:605
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:606
 msgid "Maximal"
 msgstr "Maximal"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:611
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:612
 msgid "days, before assignment"
 msgstr "Tage, vor der Aufgabe"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:614
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:615
 msgid "Signalize pending notifications in the toolbar"
 msgstr "Signalisiere anstehende Benachrichtigungen in der Toolbar"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:619
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:620
 msgid "Attach an iCalendar (.ics) information"
 msgstr "Eine iCalendar (.ics) Information anhängen"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:623
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:624
 msgid "Edit message"
 msgstr "Nachricht bearbeiten"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:626
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:627
 msgid "Show report"
 msgstr "Report anzeigen"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:688
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:689
 msgid "Edit e-mail notification format"
 msgstr "E-Mail Benachrichtigungsformat bearbeiten"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:738
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:739
 msgid "Backup directories"
 msgstr "Backupverzeichnisse"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:751
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:752
 msgid ""
 "Info: Each line represents a new backup directory. If you set no "
 "directories, no backup will be created. Relative paths are possible; they "
@@ -1549,11 +1551,11 @@ msgstr ""
 "eingetragen, wird auch kein Backup erstellt. Relative Pfade sind möglich; "
 "sie referenzieren auf den Benutzerordner."
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:759
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:760
 msgid "Maximum backups per file:"
 msgstr "Maximale Anzahl Backups/Datei:"
 
-#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:766
+#: var/tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:767
 msgid "Create backup also at closing"
 msgstr "Backup auch beim Schließen"
 
@@ -2653,10 +2655,10 @@ msgstr ""
 #, python-brace-format
 msgid ""
 "No running process does match the filter '{cloud_app}'.\n"
-"Please check if the Cloud-App is running."
+"Please check if the cloud application is running."
 msgstr ""
 "Kein laufender Prozess entspricht dem Filter '{cloud_app}'.\n"
-"Bitte überprüfe, ob die Cloud-App läuft."
+"Bitte überprüfe, ob die Cloudapplikation läuft."
 
 #: var/tmorganizer/src/tmorganizer/ui/mainwin.py:3080
 msgid ""
@@ -3314,116 +3316,3 @@ msgstr "Die Prüfung auf Schreibberechtigungen läuft gerade ..."
 #: var/tmorganizer/src/tmorganizer/utils/ubase.py:804
 msgid "No help manual found!"
 msgstr "Hilfe-Handbuch nicht verfügbar!"
-
-#, python-brace-format
-#~ msgid ""
-#~ "The Cloud-App '{cloud_app}' is not running.\n"
-#~ "Please check that."
-#~ msgstr ""
-#~ "Die Cloud-App '{cloud_app}' wird nicht ausgeführt.\n"
-#~ "Bitte überprüfe das."
-
-#~ msgid "Filter:"
-#~ msgstr "Filter:"
-
-#~ msgid "Import students"
-#~ msgstr "Teilnehmer importieren"
-
-#~ msgid "Couldn't import vCard files. Follow error occurs:"
-#~ msgstr ""
-#~ "Konnte die vCard-Dateien nicht importieren. Folgender Fehler trat auf:"
-
-#~ msgid "Allocated default topics..."
-#~ msgstr "Zugewiesene Standardthemen..."
-
-#~ msgid "Filter all"
-#~ msgstr "Filtere alle"
-
-#~ msgid "Filter all open"
-#~ msgstr "Filtere alle offenen"
-
-#~ msgid "Filter past week"
-#~ msgstr "Filtere die vergangene Woche"
-
-#~ msgid "Filter past year"
-#~ msgstr "Filtere das vergangene Jahr"
-
-#~ msgid "Filter last 3 years"
-#~ msgstr "Filtere die letzten 3 Jahre"
-
-#~ msgid "Import from csv..."
-#~ msgstr "Importiere aus Csv-Datei..."
-
-#~ msgid "Meeting selector"
-#~ msgstr "Zusammenkunftsauswahl"
-
-#~ msgid "Show/Hide details"
-#~ msgstr "Details ein-/ausblenden"
-
-#~ msgid "Passive students"
-#~ msgstr "Passive Teilnehmer"
-
-#~ msgid "LMM Assignment sheet A6 (S-89 fill out)"
-#~ msgstr "LDZ Aufgabenzettel A6 (S-89 ausfüllen)"
-
-#~ msgid "Meeting classification filter"
-#~ msgstr "Klassifizierungsfilter für Zusammenkünfte"
-
-#~ msgid "No type"
-#~ msgstr "Ohne Typ"
-
-#~ msgid "New, empty model"
-#~ msgstr "Neue, leere Vorlage"
-
-#~ msgid "Year:"
-#~ msgstr "Jahr:"
-
-#~ msgid "Meeting adding report"
-#~ msgstr "Report über neue Zusammenkünfte"
-
-#~ msgctxt "Edit student"
-#~ msgid "Edit student"
-#~ msgstr "Teilnehmer editieren"
-
-#~ msgid "Help (show in webbrowser)"
-#~ msgstr "Hilfe (im Webbrowser anzeigen)"
-
-#~ msgid "Help is already opened!"
-#~ msgstr "Die Hilfe ist bereits geöffnet!"
-
-#~ msgid ""
-#~ "There is no helpfile in the current language!\n"
-#~ "Would you open the English helpfile?"
-#~ msgstr ""
-#~ "Es existiert keine Hilfe für die aktuelle Sprache!\n"
-#~ "Möchtest du die Hilfe in Englisch öffnen?"
-
-#~ msgid "Clear list ..."
-#~ msgstr "Liste bereinigen ..."
-
-#~ msgid "Warnings when swapping '{names1}' with '{names2}'"
-#~ msgstr "Warnungen beim Tauschen von '{names1}' mit '{names2}'"
-
-#~ msgid "Warnings when allocating '{name}'"
-#~ msgstr "Warnungen beim Zuweisen von '{name}'"
-
-#~ msgid "Show always a selection menu after drag and drop swapping"
-#~ msgstr "Nach Drag-and-Drop-Tausch immer ein Auswahlmenü einblenden"
-
-#~ msgid "Students and assistants"
-#~ msgstr "Teilnehmer und Assistent"
-
-#~ msgid "Students only"
-#~ msgstr "Nur Teilnehmer"
-
-#~ msgid "Assistants only"
-#~ msgstr "Nur Assistent"
-
-#~ msgid "Swap students and assistants"
-#~ msgstr "Tausche Teilnehmer und Assistenten"
-
-#~ msgid "Swap students only"
-#~ msgstr "Tausche nur Teilnehmer"
-
-#~ msgid "Swap assistants only"
-#~ msgstr "Tausche nur Assistenten"

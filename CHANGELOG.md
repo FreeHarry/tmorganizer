@@ -1,7 +1,7 @@
 # Changelog
 All notable changes to TMOrganizer will be documented in this file.
 
-## [2.7.2] - 2024-??-??
+## [2.7.2] - 2024-04-01
 
 ### Added
 - New default Print template 'Weekend Meeting A4'.
@@ -11,7 +11,8 @@ All notable changes to TMOrganizer will be documented in this file.
 - Add support for the import of student data out of 'Google Csv-files' and
   'Outlook Csv-files' in the Student manager.
 - Improved check for write permissions in cloud folders. It is now possible to
-  specify a Cloud-App filter to check whether the cloud process is running.
+  specify a cloud application filter to check whether the cloud process is
+  running.
 
 ### Changed
 - Improve development and build process. Update 'README.md'.
