@@ -17,6 +17,7 @@ dependencies = [
   "ablib",
   "psutil",
   "pywin32; os_name == 'nt'",
+  "requests",
   "wxPython",
 ]
 description = "Organizer for theocratic meetings of Jehovah's Witnesses."

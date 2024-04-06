@@ -12,7 +12,8 @@ Some threading classes for asynchronous processes.
 # is in a ZIP, such as in Embedded Python.
 import encodings.idna  # noqa: F401
 import threading
-import urllib.request
+
+import requests
 
 from tmorganizer import conf
 
@@ -62,10 +63,9 @@ class UpdaterThread(MonitorThread):
         """Do checking the version from website"""
         for i in range(5):
             try:
-                f = urllib.request.urlopen(conf.WEB_VERSION_CHECK_URL)
-                version, *info = (
-                    (f.read().strip()).decode("utf-8").split(":", 1)
-                )
+                response = requests.get(conf.WEB_VERSION_CHECK_URL)
+                response.text
+                version, *info = response.text.strip().split(":", 1)
                 self.upd_version = version
                 if info:
                     self.upd_info = info[0]

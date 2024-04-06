@@ -1,7 +1,7 @@
 # Changelog
 All notable changes to TMOrganizer will be documented in this file.
 
-## [2.7.2] - 2024-04-01
+## [2.7.2] - 2024-04-06
 
 ### Added
 - New default Print template 'Weekend Meeting A4'.
@@ -22,6 +22,8 @@ All notable changes to TMOrganizer will be documented in this file.
 - Meeting context is not updated after a meeting model was saved via the Meeting
   tree.
 - Wrong time representation in Print templates for some languages.
+- SSL certificate verification failed at update check with the message: 'Unable
+  to get local issuer certificate'.
 - Minor bugfixes and stability improvements.
 
 ## [2.7.1] - 2024-02-25

@@ -48,7 +48,7 @@ Python version:
 ### Own packages in editable mode
 
 Python packages for running TMOrganizer:
-- Python packages: `ablib, psutil, pywin32, wxPython`
+- Python packages: `ablib, psutil, pywin32, requests, wxPython`
 
 Extra python package:
 - Assorted Base Library: `ablib`. It is included in the distribution collection

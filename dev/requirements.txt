@@ -9,6 +9,7 @@ wheel
 # General
 myst-parser
 psutil
+requests
 ruff
 sphinx
 sphinx-intl
