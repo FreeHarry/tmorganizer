@@ -36,7 +36,7 @@ XMLHEAD = """
 # Map definition for clearing color attributes in xsl data
 XSL_SEARCHER = {
     "enc": re.compile(
-        b'<\? *xml.+?encoding *= *"(?P<enc>.+?)".*\?>', re.I | re.S
+        rb'<\? *xml.+?encoding *= *"(?P<enc>.+?)".*\?>', re.I | re.S
     ),  # search in bytes!
     "sep": re.compile(" *[\r\n]+ *", re.I | re.S),
     "tag": re.compile(
@@ -86,7 +86,7 @@ def clear_colors(xsldata):
         else:
             value = XSL_SEARCHER["color"].sub("", value)
             value = XSL_SEARCHER["border"].sub(
-                '\g<0> border-color="black" ', value, 1
+                r'\g<0> border-color="black" ', value, 1
             )
         return value
 

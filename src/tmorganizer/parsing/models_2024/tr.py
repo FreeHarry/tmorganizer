@@ -38,8 +38,8 @@ class TPM_LMM(TPM_LMM_Base):
         common = [
             s.format(MONTHS=monthstr)
             for s in [
-                "^(?P<firstweekday>[0-9]{{1,2}}) *[–-] *[0-9]{{1,2}} *(?P<month>{MONTHS}).*",
-                "^(?P<firstweekday>[0-9]{{1,2}}).*?(?P<month>{MONTHS}).*?[0-9]{{1,2}}.*?({MONTHS}).*",
+                r"^(?P<firstweekday>[0-9]{{1,2}}) *[–-] *[0-9]{{1,2}} *(?P<month>{MONTHS}).*",
+                r"^(?P<firstweekday>[0-9]{{1,2}}).*?(?P<month>{MONTHS}).*?[0-9]{{1,2}}.*?({MONTHS}).*",
             ]
         ]
 
@@ -48,15 +48,15 @@ class TPM_LMM(TPM_LMM_Base):
 
         # Treenode-data-regex extractors
         self.dt = common.copy()
-        self.title = "(?P<title>.+)( *\(.*?[0-9]+ +dk.*?\))?"
-        self.scheme = "(?s).+?\n( *\(.*?[0-9]+ +dk.*?\))?\s*(?P<scheme>.+)"
+        self.title = r"(?P<title>.+)( *\(.*?[0-9]+ +dk.*?\))?"
+        self.scheme = r"(?s).+?\n( *\(.*?[0-9]+ +dk.*?\))?\s*(?P<scheme>.+)"
         # @: (5 dk.)
-        self.length = "\((?P<length>[^\)]*?[0-9]+ +dk[^\)]*)\)"
+        self.length = r"\((?P<length>[^\)]*?[0-9]+ +dk[^\)]*)\)"
         # @: (th çalışma konusu 1)
         # @: (lmd 1. bölüm 1. nokta)
         self.study = [
-            "\( *(?P<src>th) *çalışma konusu *(?P<num>\d{1,2}) *\)",
-            "\( *(?P<src>lmd) *(?P<num>\d{1,2})[. ]*bölüm([, ]*(?P<point>\d{1,2})[. ]*nokta)? *\)",
+            r"\( *(?P<src>th) *çalışma konusu *(?P<num>\d{1,2}) *\)",
+            r"\( *(?P<src>lmd) *(?P<num>\d{1,2})[. ]*bölüm([, ]*(?P<point>\d{1,2})[. ]*nokta)? *\)",
         ]
 
         # Map of {source: source_repl, ..} for study source correction.
@@ -65,7 +65,7 @@ class TPM_LMM(TPM_LMM_Base):
         # Proper tree model representation with treenode-title-regex searchers
         self.tree = [
             TPM_Pattern(0, MNode, 1, common.copy()),
-            TPM_Pattern(1, JNode, 1, "^" + NODE_MARK, splitter=" *\| *"),
+            TPM_Pattern(1, JNode, 1, "^" + NODE_MARK, splitter=r" *\| *"),
             TPM_Pattern(
                 1,
                 FNode,
@@ -75,7 +75,7 @@ class TPM_LMM(TPM_LMM_Base):
                 "HIRİSTİYANLAR OLARAK YAŞAM TARZIMIZ)$",
             ),
             TPM_Pattern(2, JNode, (1, 5), "^" + NODE_MARK, greedy=True),
-            TPM_Pattern(1, JNode, 1, "^" + NODE_MARK, splitter=" *\| *"),
+            TPM_Pattern(1, JNode, 1, "^" + NODE_MARK, splitter=r" *\| *"),
         ]
 
     def determine_atype(self, topnode):

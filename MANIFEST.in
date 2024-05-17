@@ -6,11 +6,10 @@ include *.txt *.md *.toml
 include MANIFEST.in
 include setup_nt.py
 include setup.iss
-include dev/*
 include extra/*.md
 include src/tmorganizer/*.pyi
 
-graft dev/images
+graft dev
 graft doc
 graft src/tmorganizer/bin
 graft src/tmorganizer/config
@@ -19,6 +18,9 @@ graft src/tmorganizer/resources
 graft src/tmorganizer/templates
 graft tests
 
+prune dev/batchfiles
+prune dev/jw-templates
+prune dev/samples
 prune doc/build
 prune tests/epub
 

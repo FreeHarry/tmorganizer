@@ -300,7 +300,7 @@ class EpubImporter:
     def __get_page_str(self, page):
         """Returns the given page as text string depend to its encoding"""
         find_xml_encoding = pbase.get_compiled_pattern(
-            b'\<\? *xml +version.+?encoding *= *"(?P<enc>.+?)".*?\?\>',
+            rb'\<\? *xml +version.+?encoding *= *"(?P<enc>.+?)".*?\?\>',
             re.I | re.S,
         )
 
@@ -508,14 +508,14 @@ class EpubImporter:
 
         # Find year in metadata.
         year_metadata = None
-        match = pbase.re_search("\d{4}", self.metadata.get("title", "")[0])
+        match = pbase.re_search(r"\d{4}", self.metadata.get("title", "")[0])
         if match:
             year_metadata = int(match.group())
 
         # Find year in pages names.
         year_publication = None
         for name, page, pagefile in self.pages:
-            match = pbase.re_search("20(?P<year>{\d}4){\d}3.xhtml", pagefile)
+            match = pbase.re_search(r"20(?P<year>{\d}4){\d}3.xhtml", pagefile)
             if match:
                 year_publication = int(match.group("year"))
                 break

@@ -31,7 +31,6 @@ SRCDIR = Path("src", NAME)
 INNO_SETUP_EXE = "iscc.exe"
 INNO_SETUP_SCRIPT = HERE / "setup.iss"
 FOP_DIR = Path(os.path.expandvars("%ProgramFiles(x86)%"), "fop")
-
 PKG_DATA_MAP = {
     "": [
         "include CHANGELOG.md LICENSE.txt",
@@ -58,7 +57,7 @@ def create_iss_duplicate():
     """
     pinfo = buildpkg.read_pyproject_toml(HERE)
     regex = re.compile(
-        '^#define +(?P<key>[a-zA-Z_]\w*) +"(?P<value>[^"]+)"', flags=re.M
+        r'^#define +(?P<key>[a-zA-Z_]\w*) +"(?P<value>[^"]+)"', flags=re.M
     )
     repl_map = {
         "MyAppVersion": pinfo["project"]["version"],

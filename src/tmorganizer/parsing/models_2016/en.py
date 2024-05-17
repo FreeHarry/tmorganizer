@@ -38,8 +38,8 @@ class TPM_LMM(TPM_LMM_Base):
         common = [
             s.format(MONTHS=monthstr)
             for s in [
-                "^(?P<month>{MONTHS}) *(?P<firstweekday>[0-9]{{1,2}}) *[–-] *[0-9]{{1,2}}.*",
-                "^(?P<month>{MONTHS}).*?(?P<firstweekday>[0-9]{{1,2}}).*?({MONTHS}).*?[0-9]{{1,2}}.*",
+                r"^(?P<month>{MONTHS}) *(?P<firstweekday>[0-9]{{1,2}}) *[–-] *[0-9]{{1,2}}.*",
+                r"^(?P<month>{MONTHS}).*?(?P<firstweekday>[0-9]{{1,2}}).*?({MONTHS}).*?[0-9]{{1,2}}.*",
             ]
         ]
 
@@ -49,15 +49,15 @@ class TPM_LMM(TPM_LMM_Base):
         # Treenode-data-regex extractors
         self.dt = common.copy()
         self.title = [
-            "(?P<title>.+?)((: *|\n)\(.*?[0-9]+ +min.*?\)|\([^\(]*?[0-9]+ +min.*?\)(: *|\n)|:\n)",
-            "(?P<title>.+?)(: *|\n)",
+            r"(?P<title>.+?)((: *|\n)\(.*?[0-9]+ +min.*?\)|\([^\(]*?[0-9]+ +min.*?\)(: *|\n)|:\n)",
+            r"(?P<title>.+?)(: *|\n)",
         ]
         self.scheme = [
-            "(?s)((: *|\n)\(.*?[0-9]+ +min.*?\)|\([^\(]*?[0-9]+ +min.*?\)(: *|\n))(?P<scheme>.+)",
-            "(?s)(: *|\n)(?P<scheme>.+)",
+            r"(?s)((: *|\n)\(.*?[0-9]+ +min.*?\)|\([^\(]*?[0-9]+ +min.*?\)(: *|\n))(?P<scheme>.+)",
+            r"(?s)(: *|\n)(?P<scheme>.+)",
         ]
-        self.length = "\((?P<length>[0-9]+ +min[^\)]*)\)"
-        self.study = "\( *(?P<src>th) *study *(?P<num>\d{1,2})[^\)]*\)"
+        self.length = r"\((?P<length>[0-9]+ +min[^\)]*)\)"
+        self.study = r"\( *(?P<src>th) *study *(?P<num>\d{1,2})[^\)]*\)"
 
         # Map of {source: source_repl, ..} for study source correction.
         self.study_src_repl = {}

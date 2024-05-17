@@ -64,7 +64,6 @@ class UpdaterThread(MonitorThread):
         for i in range(5):
             try:
                 response = requests.get(conf.WEB_VERSION_CHECK_URL)
-                response.text
                 version, *info = response.text.strip().split(":", 1)
                 self.upd_version = version
                 if info:

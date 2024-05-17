@@ -210,7 +210,7 @@ class Email:
 
 
 class EmailNotification(Email):
-    _find_options = re.compile("(.*)\$([0-9]*)\:?([0-9]*)\??([0-9]*)$")
+    _find_options = re.compile(r"(.*)\$([0-9]*)\:?([0-9]*)\??([0-9]*)$")
 
     def __init__(self, parent):
         super().__init__(
@@ -341,7 +341,7 @@ class EmailNotification(Email):
     def form_ics(self, combi, mailfrom, mapping={}):
         # Build ics keywords
         dtform = "%Y%m%dT%H%M%SZ"
-        utcnow = datetime.datetime.utcnow()
+        utcnow = datetime.datetime.now(tz=datetime.UTC)
         utcstart = combi.n.get_exact_dt().astimezone(tz=datetime.timezone.utc)
 
         dtinit = ubase.uts(combi.n.get_dt(), dtform)

@@ -239,8 +239,8 @@ def get_abs_dir(path, cwd=None):
         cwd = str(conf.APPDIR)
     if os.name == "nt":
         joinpath = os.path.join(
-            os.path.expandvars(cwd.rstrip("\/")),
-            os.path.expandvars(path.lstrip("\/")),
+            os.path.expandvars(cwd.rstrip(r"\/")),
+            os.path.expandvars(path.lstrip(r"\/")),
         )
     else:
         joinpath = os.path.join(

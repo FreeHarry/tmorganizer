@@ -283,7 +283,7 @@ DT_FORM_MEETING = "%a, %d-%b-%Y %H:%M"
 DAYNAMES = list(calendar.day_name)
 DAYABBR = list(calendar.day_abbr)
 
-EPOCHE_DATE = datetime.datetime.utcfromtimestamp(0)
+EPOCHE_DATE = datetime.datetime.fromtimestamp(0, tz=datetime.UTC)
 MIN_DATE = datetime.datetime(2016, 1, 4)  # first day of first full week
 MAX_DATE = datetime.datetime(2099, 12, 31, 23, 59, 59)
 MIN_OUT_DATE = MIN_DATE - datetime.timedelta(seconds=1)

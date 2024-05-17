@@ -1,6 +1,20 @@
 # Changelog
 All notable changes to TMOrganizer will be documented in this file.
 
+## [2.7.3] - 2024-??-?? (Unreleased)
+
+### Changed
+- Improve build process for the package and the documentation.
+- Use `ruff` linter and formatter.
+- Some optimizations in consideration to new Python 3.12.
+- Code refactoring.
+
+### Fixed
+- Invalid escape sequences in string literals in relation to `SyntaxWarning` in
+  new Python 3.12.
+- Linter warnings.
+- Minor bugfixes and stability improvements.
+
 ## [2.7.2] - 2024-04-06
 
 ### Added
@@ -648,5 +662,5 @@ to be imported again.
 Initial release. The birth.
 
 ---
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/)
+and this project adheres to [PEP 440 Versioning](https://peps.python.org/pep-0440/).

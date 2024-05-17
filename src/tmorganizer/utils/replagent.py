@@ -16,7 +16,7 @@ from tmorganizer.utils import ubase
 DEFAULT_REPLACE_LEVELS = [
     re.compile("< *body[^>]*>.+?< */ *body *>", re.S),
     re.compile(">[^<]+<", re.S),
-    re.compile("(?P<esc>\$?)" "(?P<id>\$)" "(?P<var>[a-zA-Z0-9_]+)"),
+    re.compile(r"(?P<esc>\$?)" r"(?P<id>\$)" "(?P<var>[a-zA-Z0-9_]+)"),
 ]
 
 
