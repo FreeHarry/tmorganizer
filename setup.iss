@@ -1,4 +1,4 @@
-﻿; Author and Copyright © 2016-2024 Harald Hanöfner
+; Author and Copyright © 2016-2024 Harald Hanöfner
 ; MIT License
 ;
 ; Inno Setup installer script (script encoding must be UTF-8 with BOM)
@@ -29,8 +29,8 @@ VersionInfoVersion={#MyAppVersion}
 Compression=lzma
 SolidCompression=yes
 DisableDirPage=no
-ArchitecturesAllowed=x64
-ArchitecturesInstallIn64BitMode=x64
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
 WizardStyle=modern
 
 [Languages]
