@@ -434,7 +434,10 @@ class Description(wx.Panel):
         self.tc3.SetToolTip(_("Length (in minutes)"))
         self.tc3.Bind(wx.EVT_KEY_DOWN, self.key_own_spin_ctrl)
         self.spinb2 = wx.SpinButton(
-            self, -1, size=(-1, self.tc3.GetSize().height), style=wx.SP_VERTICAL
+            self,
+            -1,
+            size=(-1, self.tc3.GetSize().height),
+            style=wx.SP_VERTICAL | wx.SP_WRAP,
         )
         self.spinb2.Bind(wx.EVT_SPIN_UP, self.spin_button2_up)
         self.spinb2.Bind(wx.EVT_SPIN_DOWN, self.spin_button2_down)

@@ -12,6 +12,8 @@ All notable changes to TMOrganizer will be documented in this file.
 ### Fixed
 - Invalid escape sequences in string literals in relation to `SyntaxWarning` in
   new Python 3.12.
+- Decreasing minutes in the input field 'Length' of the Assignment-Edit-Dialog
+  does not work properly.
 - Linter warnings.
 - Minor bugfixes and stability improvements.
 
