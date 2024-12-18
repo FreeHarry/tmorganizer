@@ -24,6 +24,8 @@ If you have any suggestions or comments, feel free to contact me per mail.
 - Auto-update
   - Download and install automatically.
   - Show changelog after update was successful.
+- Check why output pdf-print (via java/fop) directly to Dropbox folder on
+  Windows does not work.
 
 ## Potential features or ideas
 - Add a reminder function for important, upcoming events.
