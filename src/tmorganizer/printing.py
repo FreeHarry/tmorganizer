@@ -86,7 +86,7 @@ def clear_colors(xsldata):
         else:
             value = XSL_SEARCHER["color"].sub("", value)
             value = XSL_SEARCHER["border"].sub(
-                r'\g<0> border-color="black" ', value, 1
+                r'\g<0> border-color="black" ', value, count=1
             )
         return value
 
