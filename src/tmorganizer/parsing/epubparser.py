@@ -26,7 +26,8 @@ from tmorganizer.parsing import models_2016, models_2024, pbase, treeparser
 
 logger = logging.getLogger(__name__)
 
-# Debug switcher for this module; it should be off before distributing
+# Debug switcher for this module; it should be off before distributing. If debug
+# is 'True', a logfile is written into 'conf.CONFIGDIR_USER'.
 DEBUG = False
 
 # Registered tree models for year 2016 to 2023 (use correct language codes!)
@@ -344,10 +345,13 @@ class EpubImporter:
                     else None
                 )
             else:
-                # Mark first-order <h3> elements with a marker symbol
+                # Mark first-order <h3> elements with a marker symbol. Tag level
+                # must be lower or equal to '5'.
                 result = (
                     pbase.NODE_MARK
-                    if t == "h3" and p._tagpath.count("h3") == 1
+                    if t == "h3"
+                    and p._tagpath.count("h3") == 1
+                    and p._taglevel <= 5
                     else None
                 )
             return result
