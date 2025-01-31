@@ -1,19 +1,23 @@
 # Changelog
 All notable changes to TMOrganizer will be documented in this file.
 
-## [2.7.3] - 2024-??-?? (Unreleased)
+## [2.7.3] - 2025-01-31
 
 ### Changed
 - Improve build process for the package and the documentation.
-- Use `ruff` linter and formatter.
-- Some optimizations in consideration to new Python 3.12.
+- Use 'ruff' as linter and formatter.
+- Some optimizations in consideration to Python >= 3.12.
+- Upgrade to Python 3.13.1 and wxPython 4.2.2.
 - Code refactoring.
 
 ### Fixed
-- Invalid escape sequences in string literals in relation to `SyntaxWarning` in
-  new Python 3.12.
-- Decreasing minutes in the input field 'Length' of the Assignment-Edit-Dialog
-  does not work properly.
+- Multiline text overflow while printing with Print template 'LMM Agenda A4'.
+- Assignment detection while parsing epub-files is overdetermined in rare
+  situations.
+- Invalid escape sequences in string literals in relation to a SyntaxWarning in
+  Python >= 3.12.
+- Decreasing the minutes in the input field 'Length' of the
+  Assignment-Edit-Dialog does not work properly.
 - Linter warnings.
 - Minor bugfixes and stability improvements.
 

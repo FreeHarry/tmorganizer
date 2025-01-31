@@ -39,6 +39,32 @@
     <p>The following list shows the revision history of the TMOrganizer. The
     Changelog is also visible from inside the installed application.</p>
     <hr>
+
+    <h2>[2.7.3] - 2025-01-31</h2>
+
+    <h3>Changed</h3>
+    <ul>
+    <li>Improve build process for the package and the documentation.</li>
+    <li>Use 'ruff' as linter and formatter.</li>
+    <li>Some optimizations in consideration to Python &gt;= 3.12.</li>
+    <li>Upgrade to Python 3.13.1 and wxPython 4.2.2.</li>
+    <li>Code refactoring.</li>
+    </ul>
+
+    <h3>Fixed</h3>
+    <ul>
+    <li>Multiline text overflow while printing with Print template 'LMM Agenda
+    A4'.</li>
+    <li>Assignment detection while parsing epub-files is overdetermined in rare
+    situations.</li>
+    <li>Invalid escape sequences in string literals in relation to a
+    SyntaxWarning in Python &gt;= 3.12.</li>
+    <li>Decreasing the minutes in the input field 'Length' of the
+    Assignment-Edit-Dialog does not work properly.</li>
+    <li>Linter warnings.</li>
+    <li>Minor bugfixes and stability improvements.</li>
+    </ul>
+
     <h2>[2.7.2] - 2024-04-06</h2>
 
     <h3>Added</h3>

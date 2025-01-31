@@ -146,16 +146,21 @@ The versioning format adheres to [PEP 440](https://peps.python.org/pep-0440/).
 ### Metadata
 
 List of files, which currently contain metadata definitions:
+- `**/*.py`: Author, Copyright
 - `CHANGELOG.md`: Version info, Release date
-- `src/tmorganizer/__init__.py`: Version info, Project name and info
 - `pyproject.toml`: General Project info
+- `setup.iss`: Project name, Executable name, Version info¹, Author, License
+  file
 - `setup_nt.py`: Project name
-- `setup.iss`: Project name, Executable name, Version info, Author, License file
-- `doc/source/conf.py`: Project name, Copyright, Author, Version info
+- `doc/source/conf.py`: Project name, Copyright, Author, Version info¹
+- `doc/source/locale/de/**/*.po`: Project name, Version info, Others
+- `src/tmorganizer/__init__.py`: Version info, Project name and info
 - `src/tmorganizer/config/schemes/*/about_info.html`: Copyright, Author
-- `web/builds/latestversion`: Version info
+- `src/tmorganizer/locale/de/LC_MESSAGES/**/*.po`: Project name, Other
 - `web/**/*.html`: Version info, Release date, Paths, Copyright, Author
-- `*.*`: Author, Copyright
+- `web/builds/latestversion`: Version info
+
+¹Definition is using up-to-date info during the build process.
 
 ### Before start building check the following...
 
@@ -197,7 +202,7 @@ downloaded from its homepage. If it is not installed, building the Windows
 installer will be skipped.
 
 Before start, ensure the [version](#versioning) is correctly specified,
-especially iy you want to publish the distribution collection later.
+especially if you want to publish the distribution collection later.
 
 After all is prepared, run the automatized build with this command:
 
