@@ -110,7 +110,7 @@
           <!-- Iterate through meeting nodes -->
           <xsl:for-each select="$mnodes">
 
-            <fo:block-container xsl:use-attribute-sets="body" page-break-inside="avoid" space-after.minimum="1.0cm">
+            <fo:block-container xsl:use-attribute-sets="body" page-break-inside="avoid" space-after.minimum="0.0cm">
 
               <fo:table xsl:use-attribute-sets="table">
                 <fo:table-column column-width="60%"/>
@@ -174,7 +174,7 @@
               </fo:table>
 
               <!-- Block: song, prayer and opening comments -->
-              <fo:block-container page-break-inside="avoid" height="3cm">
+              <fo:block-container page-break-inside="avoid" height="3cm" overflow="hidden">
 
                 <fo:table xsl:use-attribute-sets="table">
                 <fo:table-column column-width="5%"/>
@@ -194,7 +194,7 @@
               </fo:block-container>
 
               <!-- Block: TREASURES FROM GOD’S WORD -->
-              <fo:block-container page-break-inside="avoid" height="6.9cm">
+              <fo:block-container page-break-inside="avoid" height="7cm" overflow="hidden">
 
                 <fo:table xsl:use-attribute-sets="table">
                   <fo:table-column column-width="5%"/>
@@ -214,7 +214,7 @@
               </fo:block-container>
 
               <!-- Block: APPLY YOURSELF TO THE FIELD MINISTRY -->
-              <fo:block-container page-break-inside="avoid" height="6.9cm">
+              <fo:block-container page-break-inside="avoid" height="7cm" overflow="hidden">
 
                 <fo:table xsl:use-attribute-sets="table">
                   <fo:table-column column-width="5%"/>
@@ -234,7 +234,7 @@
               </fo:block-container>
 
               <!-- Block: LIVING AS CHRISTIANS -->
-              <fo:block-container page-break-inside="avoid" height="6.9cm">
+              <fo:block-container page-break-inside="avoid" height="7.5cm" overflow="hidden">
 
                 <fo:table xsl:use-attribute-sets="table">
                   <fo:table-column column-width="5%"/>
@@ -377,9 +377,15 @@
                   </fo:block>
                   <xsl:if test="tmo:n_scheme!=''">
                     <xsl:choose>
-                      <xsl:when test="starts-with(tmo:n_index, '4') and (string-length(tmo:n_scheme) &gt; 150 or count(tokenize(tmo:n_scheme, '\n')) &gt; 4)">
+                      <xsl:when test="(starts-with(tmo:n_index, '2-0') or starts-with(tmo:n_index, '4')) and (string-length(tmo:n_scheme) &gt; 150 or count(tokenize(tmo:n_scheme, '\n')) &gt; 4)">
+                        <!--
+                        Multiline block with more than 150 chars or more than 4 lines.
+                        Apply for:
+                        - First assignment in TREASURES FROM GOD’S WORD
+                        - All assignments in LIVING AS CHRISTIANS
+                        -->
                         <fo:block-container xsl:use-attribute-sets="max-block-height">
-                          <fo:block color="#303030" font-size="9.5pt" line-height="80%" linefeed-treatment="preserve">
+                          <fo:block color="#303030" font-size="9.5pt" line-height="80%" linefeed-treatment="preserve" start-indent="0pt">
                             <fo:inline>
                               <xsl:value-of select="tmo:n_scheme"/>
                             </fo:inline>
@@ -387,6 +393,11 @@
                         </fo:block-container>
                       </xsl:when>
                       <xsl:otherwise>
+                        <!--
+                        Multiline block with many lines as needed.
+                        Apply for:
+                        - All remaining assignments
+                        -->
                         <fo:block color="#303030" font-size="9.5pt" line-height="80%" linefeed-treatment="preserve">
                           <fo:inline>
                             <xsl:value-of select="tmo:n_scheme"/>
