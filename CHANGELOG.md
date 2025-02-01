@@ -1,6 +1,22 @@
 # Changelog
 All notable changes to TMOrganizer will be documented in this file.
 
+## [2.7.4] - 2025-02-01
+
+### Added
+- Auto-update implemented for MS-Windows. It will automatically download and
+  install the new version if needed.
+- Change update check interval to once per day.
+
+### Changed
+- Processing of Print templates is done fully within a temporary directory,
+  including generated PDF-Files.
+- Upgrade to Apache FOP 2.10.
+- Upgrade to Saxon-HE 12.5.
+
+### Fixed
+- Minor bugfixes and stability improvements.
+
 ## [2.7.3] - 2025-01-31
 
 ### Changed
