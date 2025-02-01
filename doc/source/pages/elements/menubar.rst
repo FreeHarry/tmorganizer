@@ -386,6 +386,9 @@ version can be downloaded and installed from the
 `Homepage <https://www.tmorganizer.4hy.de/en>`_. It is recommended to work
 always with the newest version.
 
+For MS-Windows there is also an Auto-update function integrated, which
+simplifies the update process.
+
 Jw.org
 ------
 

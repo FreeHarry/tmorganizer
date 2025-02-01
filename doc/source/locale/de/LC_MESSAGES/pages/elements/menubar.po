@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-03-24 14:40+0100\n"
-"PO-Revision-Date: 2024-03-24 14:42+0100\n"
+"POT-Creation-Date: 2025-02-01 19:52+0100\n"
+"PO-Revision-Date: 2025-02-01 20:03+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language-Team: \n"
 "Language: de\n"
@@ -17,8 +17,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"Generated-By: Babel 2.14.0\n"
-"X-Generator: Poedit 3.4.2\n"
+"Generated-By: Babel 2.16.0\n"
+"X-Generator: Poedit 3.5\n"
 
 #: ../../source/pages/elements/menubar.rst:3
 msgid "Menubar"
@@ -773,8 +773,8 @@ msgstr "Prüfe auf Updates"
 #: ../../source/pages/elements/menubar.rst:384
 msgid ""
 "Check for updates of the TMOrganizer. New updates will be shown. The newest "
-"version can be downloaded and installed from the `Homepage <https://www."
-"tmorganizer.4hy.de/en>`_. It is recommended to work always with the newest "
+"version can be downloaded and installed from the `Homepage <https://"
+"www.tmorganizer.4hy.de/en>`_. It is recommended to work always with the newest "
 "version."
 msgstr ""
 "Prüft direkt auf Updates des TMOrganizer. Wird ein Update auf der Homepage "
@@ -783,11 +783,19 @@ msgstr ""
 "installiert werden. Es wird empfohlen immer mit der aktuellsten Version zu "
 "arbeiten."
 
-#: ../../source/pages/elements/menubar.rst:390
+#: ../../source/pages/elements/menubar.rst:389
+msgid ""
+"For MS-Windows there is also an Auto-update function integrated, which "
+"simplifies the update process."
+msgstr ""
+"Für MS-Windows ist auch eine Auto-Update-Funktion integriert, die den "
+"Aktualisierungsprozess vereinfacht."
+
+#: ../../source/pages/elements/menubar.rst:393
 msgid "Jw.org"
 msgstr "Jw.org"
 
-#: ../../source/pages/elements/menubar.rst:392
+#: ../../source/pages/elements/menubar.rst:395
 msgid ""
 "Opens the website `jw.org <https://www.jw.org>`_ in the current browser of the "
 "operating system."
@@ -795,11 +803,11 @@ msgstr ""
 "Öffnet die Seite `jw.org <https://www.jw.org>`_ im aktuellen Browser des "
 "Betriebssystems."
 
-#: ../../source/pages/elements/menubar.rst:396
+#: ../../source/pages/elements/menubar.rst:399
 msgid "About TMOrganizer"
 msgstr "Über den TMOrganizer"
 
-#: ../../source/pages/elements/menubar.rst:398
+#: ../../source/pages/elements/menubar.rst:401
 msgid ""
 "Shows the current version number, the author, the license and some other "
 "important information about the TMOrganizer."
