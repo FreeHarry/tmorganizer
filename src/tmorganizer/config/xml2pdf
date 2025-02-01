@@ -41,11 +41,6 @@ export JAVA_TOOL_OPTIONS="-Djavax.xml.transform.TransformerFactory=net.sf.saxon.
 # Convert from XML to PDF with FOP converter
 "$FOP" -c "$CFGFILE" -xml "$XMLFILE" -xsl "$XSLFILE" -pdf "$PDFFILE" -param "lang" "$LANGUAGE"
 
-# Open PDF
-if [ -e "$PDFFILE" ]; then
-  xdg-open "$PDFFILE" > /dev/null 2>&1&
-fi
-
 # Remove XML, except it is switched off
 if [ ! "$KEEPXML" = "TRUE" ] && [ "$XMLFILE" = "*.xml" ] && [ -e "$XMLFILE" ]; then
  rm -f "$XMLFILE"

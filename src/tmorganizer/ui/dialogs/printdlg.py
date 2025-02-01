@@ -30,7 +30,7 @@ COLUMNS = (
         _("Output path"),
         100,
         wx.LIST_FORMAT_LEFT,
-        getter=lambda d: conf.opt["print/outputPaths"].get(d[0].lower(), ""),
+        getter=lambda d: conf.opt["print/outputPaths"].get(d[0], ""),
     ),
 )
 
@@ -390,8 +390,7 @@ class ChoiceTemplateDialog(wx.Dialog):
     def set_output_path(self, evt):
         item_id = self.printlist.GetFirstSelected()
         templpath, name, isstd = self.printlist.get_data_from_index(item_id)
-        key = templpath.lower()
-        path = conf.opt["print/outputPaths"].get(key)
+        path = conf.opt["print/outputPaths"].get(templpath)
         if not path:
             path = os.path.join(os.path.expanduser("~"), name + ".pdf")
 
@@ -401,8 +400,8 @@ class ChoiceTemplateDialog(wx.Dialog):
         if dlg.ShowModal() == wx.ID_OK:
             newpath = dlg.get_path()
             if not newpath:
-                conf.opt["print/outputPaths"].pop(key, None)
-            conf.opt["print/outputPaths"][key] = newpath
+                conf.opt["print/outputPaths"].pop(templpath, None)
+            conf.opt["print/outputPaths"][templpath] = newpath
             self.printlist.Refresh()
         dlg.Destroy()
 

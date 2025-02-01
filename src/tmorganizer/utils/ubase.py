@@ -83,6 +83,9 @@ def load_options(fname, default, version):
         if savedversion < ablib.pkginfo.Version("2.7.2"):
             opt.reset(default, "general/cloudDirs")
 
+        if savedversion < ablib.pkginfo.Version("2.7.4"):
+            opt.reset(default, "print/outputPaths")
+
     # Tidy orphaned options; do it if all modifications/adaptions done
     opt.tidy(default)
     opt["version"] = str(curversion)

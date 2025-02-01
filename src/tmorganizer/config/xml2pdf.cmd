@@ -46,9 +46,6 @@ set JAVA_TOOL_OPTIONS="-Djavax.xml.transform.TransformerFactory=net.sf.saxon.Tra
 :: Convert from XML to PDF with FOP converter
 cmd /s /c " %FOP% -c "%CFGFILE%" -xml "%XMLFILE%" -xsl "%XSLFILE%" -pdf "%PDFFILE%" -param "lang" "%LANGUAGE%" "
 
-:: Open PDF and remove XML file
-if exist "%PDFFILE%" (start "Open pdf" "%PDFFILE%")
-
 :: Remove XML, except it is switched off
 if /I not "%KEEPXML%"=="TRUE" (if exist "%XMLFILE%" (del /q "%XMLFILE%"))
 

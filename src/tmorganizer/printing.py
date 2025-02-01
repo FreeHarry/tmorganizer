@@ -11,10 +11,12 @@ import atexit
 import codecs
 import os
 import re
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
 
+import ablib.ospath
 import ablib.ui.console
 import wx
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -80,8 +82,7 @@ def clear_colors(xsldata):
                 value = "<!-- {} -->".format(value)
             elif XSL_SEARCHER["border_attr"].search(onelinevalue):
                 value += (
-                    '<xsl:attribute name="border-color">'
-                    "black</xsl:attribute>"
+                    '<xsl:attribute name="border-color">black</xsl:attribute>'
                 )
         else:
             value = XSL_SEARCHER["color"].sub("", value)
@@ -257,13 +258,14 @@ class PrintBase:
         _temporary_paths.append(tempdir)
 
         # Detect the pdf output path
-        pdfpath = conf.opt["print/outputPaths"].get(templatepath.lower())
+        pdf_name = template_name + ".pdf"
+        pdfpath = conf.opt["print/outputPaths"].get(templatepath)
+        pdfpath_temp = os.path.join(tempdir, pdf_name)
         if not pdfpath:
             if self.save_pdf2path:
-                pdfpath = os.path.join(os.path.expanduser("~"), template_name)
+                pdfpath = os.path.join(os.path.expanduser("~"), pdf_name)
             else:
-                pdfpath = os.path.join(tempdir, template_name)
-            pdfpath += ".pdf"
+                pdfpath = pdfpath_temp
 
         if self.save_pdf2path:
             fdlg = wx.FileDialog(
@@ -293,7 +295,7 @@ class PrintBase:
         # Open process with args:
         # CONVERTER, XMLFILE, XSLFILE, PDFFILE, LANG
         printlang = conf.opt["print/language"]
-        args = [converter, xmlpath, templatepath, pdfpath, printlang]
+        args = [converter, xmlpath, templatepath, pdfpath_temp, printlang]
 
         # Prevent showing additional command window on WINNT platform.
         creationflags = 0
@@ -332,8 +334,9 @@ class PrintBase:
             echo("")
             echo("Converter: '{}'".format(converter))
             echo("Template : '{}'".format(templatepath))
-            echo("Xml file : '{}'".format(xmlpath))
-            echo("Pdf file : '{}'".format(pdfpath))
+            echo("Xml data : '{}'".format(xmlpath))
+            echo("Pdf temp : '{}'".format(pdfpath_temp))
+            echo("Pdf dest : '{}'".format(pdfpath))
             echo("Language : '{}'".format(printlang))
             echo("")
             echo("=" * 17)
@@ -366,6 +369,13 @@ class PrintBase:
                 wx.CallLater(500, _close)
         else:
             proc = subprocess.Popen(args, creationflags=creationflags)
+
+        # Move pdf-file from tempdir to the target dir and open it with the
+        # default app.
+        if pdfpath_temp != pdfpath:
+            shutil.move(pdfpath_temp, pdfpath)
+        if os.path.exists(pdfpath):
+            ablib.ospath.startfile(pdfpath)
 
 
 class PrintTemplate(PrintBase):
@@ -582,9 +592,9 @@ class PrintTemplate(PrintBase):
                 return
 
         # Detect name (standard name or basename of path)
-        snames = dict((t.lower(), n) for t, n in conf.STD_TEMPLATES)
+        snames = dict((t, n) for t, n in conf.STD_TEMPLATES)
         base = os.path.basename(template)
-        templatename = os.path.splitext(snames.get(base.lower(), base))[0]
+        templatename = os.path.splitext(snames.get(base, base))[0]
 
         # Print template
         try:
