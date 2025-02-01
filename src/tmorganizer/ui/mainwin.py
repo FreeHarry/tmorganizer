@@ -23,6 +23,7 @@ import ablib.etc
 import ablib.ospath
 import ablib.pkginfo
 import ablib.progressbar
+import ablib.ui.busywin
 import ablib.ui.msgdialog
 import ablib.ui.scrollmsgdialog
 import ablib.ui.statusbar
@@ -52,7 +53,7 @@ from tmorganizer.ui.manager import (
     studentmanager,
 )
 from tmorganizer.ui.panels import allocationpanel, detailspanel, schedulepanel
-from tmorganizer.utils import admin, asynchro, replagent, ubase
+from tmorganizer.utils import admin, asynchro, auto_update, replagent, ubase
 
 logger = logging.getLogger(__name__)
 
@@ -1326,7 +1327,7 @@ class BaseFrame(wx.Frame):
             msgdlg.ShowModal()
 
             # Do restart
-            self.close_window(None, True)
+            self.close_window(None, restart=True)
 
     def open_model_manager(self, evt):
         dlg = mmodelmanager.MModelManager(self)
@@ -3095,8 +3096,7 @@ class BaseFrame(wx.Frame):
                         self.permissions.update(
                             False,
                             _(
-                                "This TMO-Project is already opened by:\n"
-                                "{user}"
+                                "This TMO-Project is already opened by:\n{user}"
                             ).format(user=", ".join(user)),
                         )
                         wx.CallAfter(change_bmp, 1)
@@ -3155,7 +3155,7 @@ class BaseFrame(wx.Frame):
         # If consider_interval is true, then do checking only when necessary
         if consider_interval:
             if not conf.opt["newUpdAvailable"]:
-                if conf.opt["lastUpdCheck"] + (3600 * 24 * 7) >= sec2epoche:
+                if conf.opt["lastUpdCheck"] + (3600 * 24 * 1) >= sec2epoche:
                     return
         conf.opt["lastUpdCheck"] = sec2epoche
 
@@ -3208,11 +3208,13 @@ class BaseFrame(wx.Frame):
         is_upd = latestversion > curversion
         conf.opt["newUpdAvailable"] = is_upd
         if not is_upd and not evt:
-            return  # don't show 'no version msg' if method starts without evt
+            # Don't show No-Version-Msg if method starts without 'evt' and no
+            # update is available.
+            return
         elif not is_upd:
-            msg = _(
-                "No new version found!\n" "The {app} is up to date."
-            ).format(app=PKG_INFO["title"])
+            msg = _("No new version found!\nThe {app} is up to date.").format(
+                app=PKG_INFO["title"]
+            )
         else:
             msg = _(
                 "There is an update for the {app} available!\n"
@@ -3234,8 +3236,43 @@ class BaseFrame(wx.Frame):
         )
         dlg.set_font(ubase.get_font())
         dlg.show_view_pos_button(False)
+        if os.name == "nt" and is_upd:
+            # Allow auto-updating for MS-Windows. For other platforms the button
+            # is simply hidden.
+            dlg.show_extra_button(True)
+            dlg.set_extra_button_text(_("Auto-update"))
         dlg.CenterOnParent()
-        dlg.ShowModal()
+        if dlg.ShowModal() != wx.ID_MORE:
+            # Auto-update not selected or not needed.
+            return
+
+        # Trigger auto updating
+        try:
+            msg = _(
+                "The new version will be installed. "
+                "Please wait until it is downloaded..."
+            )
+            busycursor = wx.BusyCursor()
+            busydlg = ablib.ui.busywin.BusyWindow(self, msg)
+            update_func = auto_update.do_update(str(latestversion))
+        except Exception as err:
+            msgdlg = wx.RichMessageDialog(
+                self,
+                _(
+                    "The auto-update process failed!\n"
+                    "Please try to download and install it manually."
+                ),
+                _("Error"),
+                wx.OK | wx.ICON_ERROR,
+            )
+            msgdlg.ShowDetailedText(str(err))
+            msgdlg.ShowModal()
+            return
+        finally:
+            del busycursor
+            busydlg.Destroy()
+
+        self.close_window(None, update_func=update_func)
 
     def open_jw_org(self, evt):
         ablib.ospath.open_default_webbrowser("https://www.jw.org")
@@ -3269,10 +3306,12 @@ class BaseFrame(wx.Frame):
 
     # ========== #
 
-    def close_window(self, evt, restart=False):
+    def close_window(self, evt, restart=False, update_func=None):
         # Check user intervention
         if not self.close_project(None):
-            if not restart:  # do restart anyhow at Cancel!
+            # If user canceled the intervention we skip closing the application,
+            # except 'restart' is True or 'update_func' is given.
+            if not (restart or update_func):
                 return
 
         # Terminate allocation list lrt scheduler
@@ -3305,8 +3344,11 @@ class BaseFrame(wx.Frame):
         # Exit
         self.Destroy()
 
-        # Restart the application
-        if restart:
+        # Update or restart the application. Updating is prioritized, since it
+        # will also allow to restart afterwards.
+        if update_func:
+            update_func()
+        elif restart:
             args = [sys.executable]
             if not hasattr(sys, "frozen"):
                 args.append(sys.argv[0])  # if not freezed with cx_freeze

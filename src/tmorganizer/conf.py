@@ -129,7 +129,7 @@ OPT_DEFAULT = dict(
         ("print/showStatus", True),
         ("print/autoCloseStatus", True),
         ("print/selHistory", {}),  # {template: {prio: [[atype, ..], ..]}}
-        ("print/outputPaths", {}),  # {lowercase templ_path: pdf path, ..}
+        ("print/outputPaths", {}),  # {templ_path: pdf_path, ..}
         # Allocation warnings
         ("warning/stdntInPeriod", True),
         ("warning/assistInPeriod", True),
@@ -222,7 +222,8 @@ def set_activ_project(project):
 
 # Web access and Email url's
 WEB_URL = "https://www.tmorganizer.4hy.de"
-WEB_VERSION_CHECK_URL = "https://www.tmorganizer.4hy.de/builds/latestversion"
+WEB_VERSION_CHECK_URL = f"{WEB_URL}/builds/latestversion"
+WEB_DOWNLOAD_PATTERN = f"{WEB_URL}/builds/tmorganizer-{{version}}-setup-x64.exe"
 SUPPORT_EMAIL = "support@tmorganizer.4hy.de"
 
 # Wxpython specific
