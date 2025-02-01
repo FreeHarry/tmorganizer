@@ -381,8 +381,7 @@ class ImportDialog(wx.Dialog):
     def commit(self, evt):
         if not self.is_student_data():
             msg = _(
-                "No relevant data marked. There is currently nothing "
-                "to import!"
+                "No relevant data marked. There is currently nothing to import!"
             )
             msgdlg = wx.MessageDialog(
                 self, msg, _("Nothing to import"), wx.OK | wx.ICON_INFORMATION

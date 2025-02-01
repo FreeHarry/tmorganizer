@@ -202,8 +202,9 @@ class TreeParser:
             ) = data.get_data()
             if typ != units.JNode and splitter is not None:
                 raise TreeParserError(
-                    "Node splitting not allowed for nodes of type "
-                    "'{}'!".format(typ)
+                    "Node splitting not allowed for nodes of type '{}'!".format(
+                        typ
+                    )
                 )
 
             # Set copies scope; can be (max) or (min, max)

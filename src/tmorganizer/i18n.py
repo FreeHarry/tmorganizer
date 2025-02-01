@@ -96,7 +96,8 @@ def get_studies_from_xml():
     elements = etree.findall(epath)
     if len(elements) != 53:
         raise Exception(
-            "Wrong number of studies in messages.xml for "
-            "language <{}>".format(conf.transl.language)
+            "Wrong number of studies in messages.xml for language <{}>".format(
+                conf.transl.language
+            )
         )
     return dict((i + 1, e.text) for i, e in enumerate(elements))

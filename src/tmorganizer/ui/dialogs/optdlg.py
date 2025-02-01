@@ -597,7 +597,7 @@ class Email(wx.Panel):
         self.st5 = wx.StaticText(self, -1, _("Password:"))
         self.pwd_field = ablib.ui.pwddialog.PwdField(self, pwdfile.get_pwd())
         self.pwd_field.pwd_view1.SetToolTip(
-            _("The password (stored encrypted " "in the local user directory)")
+            _("The password (stored encrypted in the local user directory)")
         )
 
         self.st6 = wx.StaticText(

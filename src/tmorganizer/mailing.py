@@ -477,8 +477,9 @@ class EmailNotification(Email):
                 elif not mailto:
                     log(
                         logger.error,
-                        "Mail to '{}' failed: No existing email "
-                        "address".format(name),
+                        "Mail to '{}' failed: No existing email address".format(
+                            name
+                        ),
                     )
                     mailed_names_problems.append(name)
                     continue

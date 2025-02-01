@@ -444,9 +444,9 @@ class SchedulePanel(wx.Panel):
             # Name conflict message
             exist = mtyp in conf.p.mmodels.models
             if exist:
-                msg = _(
-                    "The model '{typ}' exist already.\n" "Overwrite?"
-                ).format(typ=mtyp)
+                msg = _("The model '{typ}' exist already.\nOverwrite?").format(
+                    typ=mtyp
+                )
                 msgdlg = wx.MessageDialog(
                     self,
                     msg,

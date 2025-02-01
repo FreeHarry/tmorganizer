@@ -200,7 +200,7 @@ class BlockerManager(wx.Dialog):
     def is_overwrite_ok(self, block_id):
         mtyp, start, end = block_id
         date1, date2 = get_date_str(start), get_date_str(end)
-        msg = _("The blocker '{date}, {mtyp}' exist already.\n" "Overwrite?")
+        msg = _("The blocker '{date}, {mtyp}' exist already.\nOverwrite?")
         if date1 == date2:
             msg = msg.format(mtyp=mtyp, date=date1)
         else:
