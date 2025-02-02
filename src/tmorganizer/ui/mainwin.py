@@ -18,6 +18,7 @@ import subprocess
 import sys
 import threading
 import time
+from pathlib import Path
 
 import ablib.etc
 import ablib.ospath
@@ -3290,8 +3291,8 @@ class BaseFrame(wx.Frame):
             version=PKG_INFO["version"],
             build=build,
             web_url=ubase.get_web_url_lang_domain(),
-            email="mailto:{}".format(conf.SUPPORT_EMAIL),
-            licfile=conf.LICENSEFILE,
+            email=f"mailto:{conf.SUPPORT_EMAIL}",
+            licfile=Path(conf.LICENSEFILE).as_uri(),
             iconfile=conf.APPICON,
         )
 
