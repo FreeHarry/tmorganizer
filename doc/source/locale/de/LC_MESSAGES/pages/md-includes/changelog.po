@@ -1,5 +1,5 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) 2016-2024 Harald Hanöfner
+# Author and Copyright © Harald Hanöfner
 # This file is distributed under the same license as the TMOrganizer
 # package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2023.

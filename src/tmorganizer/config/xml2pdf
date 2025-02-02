@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Author and Copyright © 2016-2024 Harald Hanöfner
+# Author and Copyright © Harald Hanöfner
 # MIT License
 #
 # Convert XML to PDF with FOP

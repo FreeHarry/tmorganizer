@@ -1,4 +1,4 @@
-; Author and Copyright © 2016-2024 Harald Hanöfner
+; Author and Copyright © Harald Hanöfner
 ; MIT License
 ;
 ; Inno Setup installer script (script encoding must be UTF-8 with BOM)

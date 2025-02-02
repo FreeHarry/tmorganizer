@@ -1,5 +1,5 @@
 # ============================================================================ #
-# Author and Copyright © 2018-2024 Harald Hanöfner
+# Author and Copyright © Harald Hanöfner
 # MIT License
 # ============================================================================ #
 
@@ -19,7 +19,7 @@ from tmorganizer import VERSION  # isort: skip # noqa: E402
 # Project information
 
 project = "TMOrganizer"
-copyright = "2016-2024 Harald Hanöfner"
+copyright = "2016-2025 Harald Hanöfner"
 author = "Harald Hanöfner"
 version = release = VERSION
 

@@ -1,5 +1,5 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) 2019 Harald Hanöfner
+# Author and Copyright © Harald Hanöfner
 # This file is distributed under the same license as the CadManager package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2019.
 #

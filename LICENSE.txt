@@ -4,7 +4,7 @@
 Except where otherwise noted, all of the documentation and software included
 in the TMOrganizer package is copyrighted by Harald Hanöfner.
 
-Author and Copyright © 2016-2024 Harald Hanöfner
+Author and Copyright © 2016-2025 Harald Hanöfner
 
 This software is provided as "as-is" without any express or implied warranty
 and only for non-commercial use. In no event shall the author be held liable
