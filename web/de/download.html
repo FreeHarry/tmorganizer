@@ -6,8 +6,9 @@
     <meta content="Harald Hanöfner" name="author">
     <meta http-equiv="X-UA-Compatible" content="IE=Edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="../styling.css" type="text/css" rel="stylesheet">
+    <link href="../styling.css?v=1" type="text/css" rel="stylesheet">
     <link rel="shortcut icon" href="../images/app.ico">
+    <script src="../code.js?v=2"></script>
   </head>
   <body>
     <header>
@@ -80,7 +81,7 @@
           </tr>
         </tbody>
       </table>
-      <button type="button" class="collapsible">Older versions...</button>
+      <button type="button" onclick="toggle_collapsible_pane()" class="collapsible">Older versions...</button>
       <div class="collapsible-content">
         <table>
           <tbody>
@@ -166,20 +167,5 @@
     <footer>
       <p>Author and Copyright © 2016-2024 Harald Hanöfner</p>
     </footer>
-    <script>
-      var coll = document.getElementsByClassName("collapsible");
-      var i;
-      for (i = 0; i < coll.length; i++) {
-        coll[i].addEventListener("click", function () {
-          this.classList.toggle("active");
-          var content = this.nextElementSibling;
-          if (content.style.display === "block") {
-            content.style.display = "none";
-          } else {
-            content.style.display = "block";
-          }
-        });
-      }
-    </script>
   </body>
 </html>

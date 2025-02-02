@@ -1,181 +1,237 @@
 ﻿/*
 Author and Copyright © 2016-2024 Harald Hanöfner
 MIT License
-
 */
 
 * {
-  font-family:Calibri, Candara, Segoe, Arial, sans-serif
+  font-family: Calibri, Candara, Segoe, Arial, sans-serif
 }
-html, body {
-  background-image:linear-gradient(to right, #C1C1C1, #D2D2D2, #C1C1C1);
-  background-color:#C1C1C1;
-  margin:0;
-  padding:0;
-  height:100%;
-  font-size:100%;
+
+html,
+body {
+  background-image: linear-gradient(to right, #C1C1C1, #D2D2D2, #C1C1C1);
+  background-color: #C1C1C1;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-size: 100%;
 }
+
 @media only screen and (max-device-width:599px) and (orientation:portrait) {
   body {
-    font-size:70%;
+    font-size: 70%;
   }
 }
-h1 {
-  margin-top:0;
-  margin-bottom:.6em;
-  font-size:200%;
-  font-weight:bold;
-  color:#337D2F;
-}
-h2 {
-  margin-top:.6em;
-  margin-bottom:.6em;
-  font-size:140%;
-  font-weight:bold;
-  color:#337D2F;
-}
-h3 {
-  margin-top:.6em;
-  margin-bottom:.6em;
-  font-size:120%;
-  font-weight:bold;
-  color:#5A2D00;
-}
-h4 {
-  margin-top:.6em;
-  margin-bottom:.6em;
-  font-size:103%;
-  font-weight:bold;
-  color:#7E3F00;
-}
-h5 {
-  margin-top:.6em;
-  margin-bottom:.6em;
-  font-size:93%;
-  font-weight:bold;
-  color:#CD853F
-}
+
 ul {
-  list-style-type:square;
-  padding:0;
-  margin-left:1.5em;
+  list-style-type: square;
+  padding: 0;
+  margin-left: 1.5em;
 }
+
 ol {
-  padding:0;
-  margin-left:1.5em;
-  margin-top:0;
-  margin-bottom:0;
+  padding: 0;
+  margin-left: 1.5em;
+  margin-top: 0;
+  margin-bottom: 0;
 }
+
 li {
-  padding-top:0.1em;
-  padding-bottom:0.1em;
+  padding-top: 0.1em;
+  padding-bottom: 0.1em;
 }
+
+/* -------------------------------------------------------------------------- */
+/* Headings */
+/* -------------------------------------------------------------------------- */
+
+h1 {
+  margin-top: 0;
+  margin-bottom: .6em;
+  font-size: 200%;
+  font-weight: bold;
+  color: #337D2F;
+}
+
+h2 {
+  margin-top: .6em;
+  margin-bottom: .6em;
+  font-size: 140%;
+  font-weight: bold;
+  color: #337D2F;
+}
+
+h3 {
+  margin-top: .6em;
+  margin-bottom: .6em;
+  font-size: 120%;
+  font-weight: bold;
+  color: #5A2D00;
+}
+
+h4 {
+  margin-top: .6em;
+  margin-bottom: .6em;
+  font-size: 103%;
+  font-weight: bold;
+  color: #7E3F00;
+}
+
+h5 {
+  margin-top: .6em;
+  margin-bottom: .6em;
+  font-size: 93%;
+  font-weight: bold;
+  color: #CD853F
+}
+
+/* -------------------------------------------------------------------------- */
+/* This section styles the main content */
+/* Section: Common */
+/* -------------------------------------------------------------------------- */
+
 section {
   width: auto;
   max-width: 800px;
   margin: 0 auto;
   /*margin-left: 15%;*/
-	/*margin-right: 15%;*/
+  /*margin-right: 15%;*/
   margin-bottom: 70px;
   padding: 50px;
   text-align: justify;
   font-weight: bold;
   color: #323232;
-  box-shadow:0px 0px 30px #353535 inset;
-	-moz-box-shadow:0px 0px 30px #353535 inset;
-	-webkit-box-shadow:0px 0px 30px #353535 inset;
+  box-shadow: 0px 0px 30px #353535 inset;
+  -moz-box-shadow: 0px 0px 30px #353535 inset;
+  -webkit-box-shadow: 0px 0px 30px #353535 inset;
   -webkit-hyphens: auto;
   -moz-hyphens: auto;
   -ms-hyphens: auto;
   hyphens: auto;
 }
+
 @media only screen and (max-device-width:599px) and (orientation:portrait) {
   section {
-    max-width:100%;
+    max-width: 100%;
     padding: 25px;
   }
 }
+
 section p {
   margin: 0em auto 1em;
 }
+
 section p.uppercase {
   text-transform: uppercase;
 }
+
 section a {
-    color:#3358E9;
+  color: #3358E9;
 }
+
 section a:hover {
-    color:#FF4A4A;
+  color: #FF4A4A;
 }
+
 section .signlink {
-    color:#000;
-    text-decoration:none;
-    border-style:double;
-    border-width:1px;
+  color: #000;
+  text-decoration: none;
+  border-style: double;
+  border-width: 1px;
 }
+
 section .signlink:hover {
-    color:#FF4A4A;
+  color: #FF4A4A;
 }
+
 section hr {
   margin-top: 1.5em;
   margin-bottom: 1.5em;
   border-top: 1px solid #353535;
 }
+
+/* -------------------------------------------------------------------------- */
+/* Section: Table definitions */
+/* -------------------------------------------------------------------------- */
+
 section table {
   border-collapse: collapse;
   width: 100%;
   padding: 2px;
-  vertical-align:middle;
+  vertical-align: middle;
   border: 2px ridge #337D2F;
   word-break: break-all;
 }
+
 section table th {
   background-color: #999999;
 }
+
 section table tr:nth-child(odd) {
   background-color: #C1C1C1;
 }
-section table th, section table td {
+
+section table th,
+section table td {
   text-align: left;
   padding: 8px;
-  vertical-align:middle;
+  vertical-align: middle;
 }
-section table.tstyle2 th, section table.tstyle2 td {
+
+section table.tstyle2 th,
+section table.tstyle2 td {
   text-align: center;
 }
-section table.tstyle2 th:nth-child(2), section table.tstyle2 td:nth-child(2) {
+
+section table.tstyle2 th:nth-child(2),
+section table.tstyle2 td:nth-child(2) {
   border-right: 2px ridge #337D2F;
 }
-section table.tstyle2 th:first-child, section table.tstyle2 td:first-child {
+
+section table.tstyle2 th:first-child,
+section table.tstyle2 td:first-child {
   text-align: left;
   border-right: 2px ridge #337D2F;
 }
-section table.tstyle2 th:last-child, section table.tstyle2 td:last-child {
+
+section table.tstyle2 th:last-child,
+section table.tstyle2 td:last-child {
   border-left: 2px ridge #337D2F;
   text-align: left;
 }
+
+/* -------------------------------------------------------------------------- */
+/* Section: Home and Screenshots */
+/* -------------------------------------------------------------------------- */
+
 section.home {
   text-align: center;
   font-size: 140%;
   font-weight: bold;
 }
+
 section.home p {
   max-width: 65%;
   margin: 35px auto;
 }
+
 @media only screen and (max-device-width:599px) and (orientation:portrait) {
   section.home p {
-    max-width:100%;
+    max-width: 100%;
   }
 }
-section.home img, section.screenshots img {
+
+section.home img,
+section.screenshots img {
   display: block;
-  max-height:100%;
-  max-width:100%;
+  max-height: 100%;
+  max-width: 100%;
   margin: 0 auto;
   border: 2px ridge #EFB861;
 }
-section.home p.downloadbutton, section.home p.downloadbutton *{
+
+section.home p.downloadbutton,
+section.home p.downloadbutton * {
   margin-bottom: 0;
   border-style: none;
   border-width: 0;
@@ -183,22 +239,21 @@ section.home p.downloadbutton, section.home p.downloadbutton *{
   font-size: 70%;
   font-weight: normal;
 }
-section.screenshots img {
-  width: 99%;
-  border: 2px ridge #337D2F;
-}
+
 section.home ul {
   list-style-type: none;
   margin: 0;
   padding: 0;
   text-align: center;
 }
+
 section.home ul li {
   display: inline-block;
   position: relative;
   margin: 0;
   padding: 0;
 }
+
 section.home span.img-text {
   color: #EFB861;
   display: table;
@@ -208,17 +263,23 @@ section.home span.img-text {
   width: 100%;
   opacity: 1;
 }
+
 section.home span.img-text span {
   display: table-cell;
   padding: 5% 5%;
-  font-size:60%;
+  font-size: 60%;
   text-align: center;
   vertical-align: middle;
 }
+
 section.home ul li:hover span.img-text {
   opacity: 1;
 }
-/* Collapsible pane */
+
+/* -------------------------------------------------------------------------- */
+/* Section: Collapsible pane */
+/* -------------------------------------------------------------------------- */
+
 section .collapsible {
   background-color: #999999;
   border-collapse: collapse;
@@ -233,52 +294,68 @@ section .collapsible {
   text-align: left;
   width: 100%;
 }
+
 section .active,
 section .collapsible:hover {
   background-color: #555;
 }
+
 section .collapsible-content {
   display: none;
   overflow: hidden;
 }
+
+/* -------------------------------------------------------------------------- */
 /* Footer */
+/* -------------------------------------------------------------------------- */
+
 footer {
   width: 100%;
-  text-align:center;
-  background-image:linear-gradient(to top, #353535, #C1C1C1);
-  background-color:#C1C1C1;
+  text-align: center;
+  background-image: linear-gradient(to top, #353535, #C1C1C1);
+  background-color: #C1C1C1;
   position: fixed;
   bottom: 0;
 }
+
 footer p {
-  vertical-align:middle;
-  margin:0.3em;
-  color:black;
+  vertical-align: middle;
+  margin: 0.3em;
+  color: black;
 }
+
+/* -------------------------------------------------------------------------- */
 /* Header */
+/* -------------------------------------------------------------------------- */
+
 header {
-  background-color:#353535;
-  padding:0.5em;
+  background-color: #353535;
+  padding: 0.5em;
 }
+
 header a {
   color: #337D2F;
   text-decoration: none;
   text-align: center;
   font-weight: bold;
-  vertical-align:middle;
+  vertical-align: middle;
 }
+
 header img {
   width: 1em;
 }
-header p, header p * {
-  margin:0 0.1em;
-  vertical-align:middle;
-  font-family:Tahoma, Arial, sans-serif;
-  font-size:180%;
-  font-weight:bold;
-  color:#337D2F;
+
+header p,
+header p * {
+  margin: 0 0.1em;
+  vertical-align: middle;
+  font-family: Tahoma, Arial, sans-serif;
+  font-size: 180%;
+  font-weight: bold;
+  color: #337D2F;
   /*font-style: oblique;*/
 }
+
 header ul {
   margin: 0 auto;
   padding: 0;
@@ -291,50 +368,62 @@ header ul {
   background: #353535;
   border-bottom: 1px solid #353535;
   zoom: 1;
-  z-index:999;
+  z-index: 999;
 }
+
 header ul:before {
-  content:'';
+  content: '';
   display: block;
 }
+
 header ul:after {
-  content:'';
+  content: '';
   display: table;
   clear: both;
 }
+
 header li {
   display: block;
   float: left;
   margin: 0;
   padding: 0.2em;
 }
+
 header li.active a {
   color: #EFB861;
 }
+
 header li a {
   color: #999999;
   text-decoration: none;
   font-weight: bold;
   padding: 0.1em 0.4em 0.1em 0.4em;
 }
+
 header li a:hover {
   color: #FFFFFF;
 }
+
 header .dropdown:hover .dropbtn {
   color: #999999;
 }
-header .dropbtn img { /* that is for the language.svg; change fill color inside the svg file */
+
+header .dropbtn img {
+  /* that is for the language.svg; change fill color inside the svg file */
   vertical-align: bottom;
-  font-size:150%;
+  font-size: 150%;
 }
+
 header li.dropdown {
   display: inline-block;
 }
+
 header .dropdown-content {
   display: none;
   position: absolute;
   background-color: #353535;
 }
+
 header .dropdown-content a {
   display: block;
   color: #999999;
@@ -342,13 +431,15 @@ header .dropdown-content a {
   text-align: center;
   padding: 0.4em 1em 0.4em 1em;
 }
+
 header .dropdown-content a.active {
   color: #EFB861;
 }
+
 header .dropdown-content a:hover {
   color: #FFFFFF;
 }
+
 header .dropdown:hover .dropdown-content {
   display: block;
 }
-
