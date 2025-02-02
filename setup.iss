@@ -49,7 +49,7 @@ de.VcRedistInstallMsg=Installiere "Microsoft Visual C++ Redistributable Package"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
-Name: "quicklaunchicon"; Description: "{cm:CreateQuickLaunchIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked; OnlyBelowVersion: 0,6.1
+Name: "quicklaunchicon"; Description: "{cm:CreateQuickLaunchIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked;
 
 [Files]
 Source: "{#MyAppSourceDir}\*"; DestDir: "{app}"; Excludes: "config\options"; Flags: ignoreversion recursesubdirs createallsubdirs;
