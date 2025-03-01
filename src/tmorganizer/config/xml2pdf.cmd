@@ -34,10 +34,10 @@ set PATH=%FOP_DIR_LOCAL%;%FOP_DIR_GLOBAL%;%PATH%
 :: We will add the CLASSPATH to the SAXON processor via the
 :: FOP_HYPHENATION_PATH, because the content of this environment variable is
 :: added to the CLASSPATH via the command line option '-cp' in fop-starter for
-:: windows.
+:: MS-Windows.
 ::
 :: Saxon-HE can be downloaded from https://github.com/Saxonica/Saxon-HE. We need
-:: the 'SaxonHE<VERSION>J.zip', which have to unpack to './bin/saxon-he'.
+:: the 'SaxonHE<VERSION>J.zip', that must be unpacked into './bin/saxon-he'.
 set FOP_HYPHENATION_PATH=%SAXON_DIR%\*
 
 :: Set the transformer factory to the SAXON processor.

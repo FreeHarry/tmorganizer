@@ -29,10 +29,10 @@ KEEPXML="$KEEPXML" | awk '{print toupper($0)}'
 # Set correct path to JAVA_HOME
 # export JAVA_HOME=/usr/lib/jvm/default
 
-# Add necassary extensions to the java CLASSPATH.
+# Add necessary extensions to the java CLASSPATH.
 #
 # Saxon-HE can be downloaded from https://github.com/Saxonica/Saxon-HE. We need
-# the 'SaxonHE<VERSION>J.zip', which have to unpack to './bin/saxon-he'.
+# the 'SaxonHE<VERSION>J.zip', that must be unpacked into './bin/saxon-he'.
 export CLASSPATH=$CLASSPATH:$SAXON_DIR/*
 
 # Set the transformer factory to the SAXON processor.
