@@ -53,12 +53,13 @@ def read_google_csv_contacts(*paths):
                 # Values may exist separated by ' ::: '
                 email.extend(value.split(" ::: "))
 
-        cells = [
-            row.get("Family Name", ""),
-            row.get("Given Name", ""),
-            ", ".join(phoneno),
-            ", ".join(email),
-        ]
+        if "Family Name" in row and "Given Name" in row:
+            familyname = row.get("Family Name", "")
+            firstname = row.get("Given Name", "")
+        else:
+            familyname = row.get("Last Name", "")
+            firstname = row.get("First Name", "")
+        cells = [familyname, firstname, ", ".join(phoneno), ", ".join(email)]
         if not (cells[0] or cells[1]):
             # Ignore empty students.
             return
@@ -102,12 +103,9 @@ def read_outlook_csv_contacts(*paths):
             elif key.startswith("E-mail"):
                 email.append(value)
 
-        cells = [
-            row.get("Last Name", ""),
-            row.get("First Name", ""),
-            ", ".join(phoneno),
-            ", ".join(email),
-        ]
+        familyname = row.get("Last Name", "")
+        firstname = row.get("First Name", "")
+        cells = [familyname, firstname, ", ".join(phoneno), ", ".join(email)]
         if not (cells[0] or cells[1]):
             # Ignore empty students.
             return
