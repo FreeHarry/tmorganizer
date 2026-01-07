@@ -26,6 +26,7 @@ If you have any suggestions or comments, feel free to contact me per mail.
   - Remove phone number
   - Add info: Zoom yes/no
 - Wait for Dropbox sync at closing the tmo-project; show info-message to user
+- Update documentation format to `furo` Sphinx documentation theme.
 
 ## Potential features or ideas
 - Add a reminder function for important, upcoming events.

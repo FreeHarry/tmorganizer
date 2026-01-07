@@ -22,7 +22,7 @@ IS_WINNT = os.name == "nt"
 # Project information
 
 project = "TMOrganizer"
-copyright = "2016-2025 Harald Hanöfner"
+copyright = "2016-2026 Harald Hanöfner"
 author = "Harald Hanöfner"
 version = release = VERSION
 
