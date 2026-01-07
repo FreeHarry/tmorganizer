@@ -23,9 +23,10 @@ dependencies = [
 description = "Organizer for theocratic meetings of Jehovah's Witnesses."
 dynamic = ["version"]
 keywords = ["theocratic", "ministry", "jw", "meeting"]
-license = {text = "MIT License"}
+license = "MIT"
+license-files = ["LICENSE.txt"]
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.13"
 
 [project.scripts]
 tmorganizer = "tmorganizer.__main__:launch"

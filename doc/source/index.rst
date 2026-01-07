@@ -32,3 +32,4 @@ Table of Contents
    :maxdepth: 1
 
    pages/md-includes/changelog.md
+   pages/md-includes/readme.md

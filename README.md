@@ -43,7 +43,7 @@ create your own dev-branch. Ensure to fullfil the needed
 ### Requirements
 
 Python version:
-- Python >= 3.11
+- Python >= 3.13
 
 ### Own packages in editable mode
 
@@ -55,8 +55,9 @@ Extra python package:
   and is used in the app itself as well as for the development.
 
 Python packages for the development and build process:
-- In general: `build, pip, setuptools, cx_Freeze`
-- For building the documentation: `sphinx, sphinx-intl, myst-parser`
+- In general: `build, cx_Freeze, pip, setuptools`
+- For building the documentation: `furo, myst-parser, sphinx, sphinx-intl,
+  sphinx-copybutton`
 - Code linting and formatting: `ruff`
 
 External software for the build process:
@@ -89,9 +90,9 @@ cd tmorganizer
 python -m venv [--clear] .venv
 
 # Activate the virtual environment.
-.venv/bin/activate
-
-# On Windows, activating is different.
+# Linux
+source .venv/bin/activate
+# Windows
 .venv/Scripts/activate
 
 # Install and upgrade all necessary requirements.

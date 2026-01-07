@@ -7,6 +7,7 @@
 Configuration file for the Sphinx documentation builder.
 """
 
+import os
 import sys
 from pathlib import Path
 
@@ -14,6 +15,8 @@ pkgdir = Path("..", "..", "src").resolve()
 sys.path.insert(0, str(pkgdir))
 
 from tmorganizer import VERSION  # isort: skip # noqa: E402
+
+IS_WINNT = os.name == "nt"
 
 # ============================================================================ #
 # Project information
@@ -31,6 +34,7 @@ version = release = VERSION
 # ones.
 extensions = [
     "myst_parser",
+    "sphinx_copybutton",
 ]
 
 # Global definitions included as prolog of each file.
@@ -64,16 +68,30 @@ gettext_compact = False
 
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
-# This pattern also affects html_static_path and html_extra_path .
+# This patterns also affects html_static_path and html_extra_path .
 exclude_patterns = ["global.rst"]
 
 # The name of the Pygments (syntax highlighting) style to use.
-pygments_style = "sphinx"
+pygments_style = "default"
+pygments_dark_style = "monokai"
 
 # Switch off that Sphinx verifies server certifications. It is necessary to
 # avoid ssl-certificate problems behind a proxy when using the 'intersphinx'
 # extensions.
 tls_verify = False
+
+# For MS-Windows platform we use a different user agent as the default.
+# See here for details...
+# - https://learn.microsoft.com/en-us/microsoft-edge/web-platform/user-agent-guidance
+# - https://stackoverflow.com/questions/30591706/what-is-the-user-agent-string-name-for-microsoft-edge
+if IS_WINNT:
+    user_agent = (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/120.0.0.0 "
+        "Safari/537.36 "
+        "Edg/120.0.0.0"
+    )
 
 # We want suppress the following warnings
 suppress_warnings = ["myst.header"]
@@ -87,7 +105,8 @@ smartquotes = False
 # The theme to use for HTML and HTML Help pages.  See the documentation for
 # a list of builtin themes.
 #
-html_theme = "bizstyle"
+html_theme = "furo"
+html_logo = "tmorganizer-logo.png"
 
 # Add any paths that contain custom static files (such as style sheets) here,
 # relative to this directory. They are copied after the builtin static files,
@@ -96,7 +115,7 @@ html_static_path = ["static"]
 
 # These paths are either relative to html_static_path
 # or fully qualified paths (eg. https://...)
-html_css_files = ["bizstyle-custom.css", "colors.css"]
+html_css_files = ["furo-custom.css", "colors.css"]
 
 # ============================================================================ #
 # Options for extensions

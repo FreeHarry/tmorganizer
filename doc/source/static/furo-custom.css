@@ -1,0 +1,25 @@
+/*
+Author and Copyright © Harald Hanöfner
+MIT License
+
+Some overwrites to the 'furo' theme (https://pradyunsg.me/furo).
+*/
+
+/* Tiny adaptions to make it look more like I want */
+
+table {
+  text-align: left;
+  float: left;
+  padding-left: 0;
+}
+
+th, td {
+  text-align: left;
+}
+
+/* Additional classes for special use-cases */
+
+.table-with-centered-text-at-2nd-col th:nth-child(n+2),
+.table-with-centered-text-at-2nd-col td:nth-child(n+2) {
+  text-align: center;
+}
