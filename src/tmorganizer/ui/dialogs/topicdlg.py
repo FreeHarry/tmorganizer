@@ -7,11 +7,14 @@
 Shows a dialog for choosing a topic from the topic catalog.
 """
 
+import fnmatch
+
+import ablib.lrtscheduler
 import wx
 from wx.adv import BitmapComboBox
 
 from tmorganizer import conf, imglib
-from tmorganizer.ui import baselist, nodelist
+from tmorganizer.ui import baselist, nodelist, searchctrl
 from tmorganizer.utils import ubase
 
 COLUMNS = (
@@ -112,6 +115,9 @@ class TopicChoiceDialog(wx.Dialog):
         self.node = node
         self.mtypes = []
 
+        # Create LRT-Scheduler
+        self.lrt_scheduler = ablib.lrtscheduler.LrtScheduler()
+
         # Create widgets
         stbox1 = wx.StaticBox(self, -1, _("Meeting context and Topic category"))
 
@@ -129,11 +135,18 @@ class TopicChoiceDialog(wx.Dialog):
         self.cmb2.SetMinSize((self.cmb2.GetTextExtent("0" * 40).x, -1))
         self.update_topic_category_list(conf.opt["tdlg/categorySel"])
 
+        # Topic search
+        self.searchc1 = searchctrl.SearchCtrl(self)
+        self.searchc1.Bind(wx.EVT_TEXT, self.search)
+
         # Lists
         stbox2 = wx.StaticBox(self, -1, _("Topics"))
         self.topiclist = TopicList(self)
         self.topiclist.Bind(wx.EVT_LIST_ITEM_ACTIVATED, self.commit)
         self.topiclist.Bind(wx.EVT_LIST_ITEM_SELECTED, self.topic_sel_changed)
+
+        # Bind LRT-Scheduler (see baselist.BaseList for details)
+        self.topiclist.lrt_scheduler = self.lrt_scheduler
 
         self.nodelist = nodelist.NodeList(
             self, columns=nodelist.REDUCED_COLUMNS, size=(50, -1)
@@ -160,6 +173,7 @@ class TopicChoiceDialog(wx.Dialog):
         sizer.Add(self.cmb2, 1, wx.EXPAND | wx.RIGHT, 0)
 
         sizer2 = wx.StaticBoxSizer(stbox2, wx.VERTICAL)
+        sizer2.Add(self.searchc1, 0, wx.EXPAND | wx.BOTTOM, 2)
         sizer2.Add(self.topiclist, 1, wx.EXPAND | wx.ALL, 0)
         sizer2.Add(self.nodelist, 0, wx.EXPAND | wx.TOP, 2)
         sizer2.Add(self.st1, 0, wx.EXPAND | wx.TOP, 5)
@@ -184,15 +198,18 @@ class TopicChoiceDialog(wx.Dialog):
         # Update list
         self.build_mtyp_title_map()
         self.update_topic_list([self.node.title])
+        self.topiclist.SetFocus()
 
     # ========== #
 
     def meeting_context_sel_changed(self, evt):
         self.update_topic_list()
+        self.topiclist.SetFocus()
         evt.Skip()
 
     def topic_category_sel_changed(self, evt):
         self.update_topic_list()
+        self.topiclist.SetFocus()
         evt.Skip()
 
     def topic_sel_changed(self, evt):
@@ -230,6 +247,10 @@ class TopicChoiceDialog(wx.Dialog):
         return nodes_by_title
 
     # ========== #
+
+    def search(self, evt):
+        self.lrt_scheduler.add_wx(self.update_topic_list)
+        evt.Skip()
 
     def update_meeting_context(self, sel=None):
         defaults = conf.MEETING_TYPES
@@ -272,8 +293,13 @@ class TopicChoiceDialog(wx.Dialog):
         if is_joker:
             topics = topics + [conf.JOKER]
 
+        filterstr = self.searchc1.GetValue().lower()
+        if filterstr:
+            filterstr = ubase.get_tolerant_findstr(filterstr)
         datalist = []  # a list of instances TopicData
         for idn, topic in enumerate(topics):
+            if filterstr and not fnmatch.fnmatch(topic.lower(), filterstr):
+                continue
             # We collect assigned nodes by 'title' or 'title_id'.
             nodes = set(nodes_by_title.get(topic, []))
             nodes.update(nodes_by_title.get(idn + 1, []))
@@ -287,7 +313,6 @@ class TopicChoiceDialog(wx.Dialog):
         self.topiclist.update_list(datalist)
         self.topiclist.select_names(*selnames, col=1)
         self.topiclist.ensure_selection_visible()
-        self.topiclist.SetFocus()
         self.update_node_list()
 
     def update_node_list(self):
