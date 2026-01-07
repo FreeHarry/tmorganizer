@@ -264,11 +264,11 @@
                   </xsl:if>
                 </xsl:if>
               </fo:block>
-              <!-- Add phone-number for speaker -->
-              <xsl:if test="tmo:n_index='1' and $student/tmo:s_phone_no!=''">
+              <!-- Add congregation for speaker -->
+              <xsl:if test="tmo:n_index='1' and $student/tmo:s_congregation!=''">
                 <fo:block font-size="8pt" color="#303030" line-height="80%" linefeed-treatment="preserve">
                   <fo:inline>
-                    <xsl:value-of select="$msg/PhoneNo"/>:&#160;<xsl:value-of select="$student/tmo:s_phone_no"/>
+                    <xsl:value-of select="$msg/Congregation"/>:&#160;<xsl:value-of select="$student/tmo:s_congregation"/>
                   </fo:inline>
                 </fo:block>
               </xsl:if>
