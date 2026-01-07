@@ -54,7 +54,14 @@ from tmorganizer.ui.manager import (
     studentmanager,
 )
 from tmorganizer.ui.panels import allocationpanel, detailspanel, schedulepanel
-from tmorganizer.utils import admin, asynchro, auto_update, replagent, ubase
+from tmorganizer.utils import (
+    admin,
+    asynchro,
+    auto_update,
+    fileio,
+    replagent,
+    ubase,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -298,6 +305,13 @@ class BaseFrame(wx.Frame):
         item = wx.MenuItem(self.menu6, -1, _("Settings..."))
         self.menu6.Append(item)
         self.Bind(wx.EVT_MENU, self.open_option_dlg, item)
+
+        self.menu6.AppendSeparator()
+
+        item = wx.MenuItem(self.menu6, -1, _("Export NWScheduler Csv-files..."))
+        self.menu6.Append(item)
+        self.Bind(wx.EVT_MENU, self.export_nwscheduler_csv_files, item)
+        self.menu_items["project"].append(item)
 
         # Menu 7
         self.menu7 = wx.Menu()
@@ -2919,6 +2933,43 @@ class BaseFrame(wx.Frame):
                     wx.OK | wx.ICON_INFORMATION,
                 )
                 msgdlg.ShowModal()
+
+    # ========== #
+
+    def export_nwscheduler_csv_files(self, evt):
+        dname = os.path.expanduser("~")
+        dlg = wx.DirDialog(
+            self,
+            _("Select an export directory for the csv-files"),
+            dname,
+            style=wx.DD_DEFAULT_STYLE,
+        )
+        if dlg.ShowModal() != wx.ID_OK:
+            return
+        outdir = dlg.GetPath()
+
+        # Output students csv-file.
+        name = "{}-persons.csv".format(PKG_INFO["name"])
+        outpath = os.path.join(outdir, name)
+        students = [s for s in conf.p.students if not s.extern]
+        fileio.write_nwscheduler_csv_persons(outpath, students)
+
+        # Output public talk schedule csv-file.
+        name = "{}-public_talk_schedule.csv".format(PKG_INFO["name"])
+        outpath = os.path.join(outdir, name)
+        nodes = conf.p.meetings.sorted(True)
+        fileio.write_nwscheduler_csv_public_talk_schedule(outpath, nodes)
+
+        # Output public speakers csv-file, for each topic category.
+        for category in conf.p.properties["topics"]:
+            suffix = category.lower().replace(" ", "_")
+            name = f"{PKG_INFO['name']}-public_speakers_{suffix}.csv"
+            outpath = os.path.join(outdir, name)
+            nodes = conf.p.meetings.sorted(True)
+            students = conf.p.students
+            fileio.write_nwscheduler_csv_public_speakers(
+                outpath, nodes, students, category
+            )
 
     # ========== #
 
