@@ -128,8 +128,8 @@ setup_args = {
     "executables": [
         Executable(
             script=Path(SRCDIR, "__main__.py"),
-            init_script="Console",
-            base="Win32GUI",
+            init_script="console",
+            base="gui",
             target_name=NAME,
             icon=Path(SRCDIR, "resources", "app.ico"),
         ),

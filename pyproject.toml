@@ -10,7 +10,6 @@ classifiers = [
   "Operating System :: Microsoft :: Windows",
   "Intended Audience :: End Users/Desktop",
   "Topic :: Utilities",
-  "License :: OSI Approved :: MIT License",
   "Programming Language :: Python",
 ]
 dependencies = [
@@ -35,7 +34,6 @@ tmorganizer = "tmorganizer.__main__:launch"
 Homepage = "https://www.tmorganizer.4hy.de"
 
 [tool.setuptools]
-license-files = ["LICENSE.txt"]
 zip-safe = false
 
 [tool.setuptools.dynamic]

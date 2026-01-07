@@ -222,6 +222,8 @@ Finally you will have it structured within the `OUTPUT_PATH` as following:
 - `tmorganizer-$VERSION`
   - `doc`
   - `winnt`
+  - `ablib-<version>-py3-none-any.whl`
+  - `ablib-<version>.tar.gz`
   - `tmorganizer-$VERSION.tar.gz`
   - `tmorganizer-$VERSION-doc.zip`
   - `tmorganizer-$VERSION-py3-none-any.whl`
