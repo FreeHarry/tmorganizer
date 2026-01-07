@@ -231,7 +231,7 @@ class NodeEditDialog(wx.Dialog):
             "dt",
             "mtyp",
             "title",
-            # "title_id",  # Skipped; we change this in combination with title
+            "title_id",
             "typ",
             "name",
             "assistants",
@@ -306,14 +306,10 @@ class NodeEditDialog(wx.Dialog):
                         # Set modified values
                         if not equal:
                             if attr == "dt":
-                                # Handle dt attribute specified
+                                # Handle dt attribute more specific.
                                 newvalue = newidns[i][0]
-                            if attr == "title":
-                                # Reset also title_id if title was changed. We
-                                # do this in combination.
-                                setattr(node, "title_id", self.node.title_id)
-                            elif attr == "assistants":
-                                # Handle assistants attribute specified
+                            if attr == "assistants":
+                                # Handle assistants attribute more specific.
                                 assistants = {}
                                 for name, typ in newvalue.items():
                                     if ubase.joinname(name) == conf.JOKER:

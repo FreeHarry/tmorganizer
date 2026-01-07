@@ -13,7 +13,6 @@ import re
 
 import ablib.lrtscheduler
 import ablib.ui.msgdialog
-import ablib.vcard
 import wx
 
 from tmorganizer import conf, imglib, printing
