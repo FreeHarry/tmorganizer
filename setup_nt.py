@@ -12,11 +12,9 @@ https://cx-freeze.readthedocs.io/en/latest/index.html
 """
 
 import os
-import re
 import shutil
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 from ablib import pkginfo
@@ -51,39 +49,6 @@ PKG_DATA_MAP = {
 # ============================================================================ #
 
 
-def create_iss_duplicate():
-    """Create and return a duplicate of the original iss-file. It updates
-    some specific definitions while duplicating the file.
-    """
-    pinfo = buildpkg.read_pyproject_toml(HERE)
-    regex = re.compile(
-        r'^#define +(?P<key>[a-zA-Z_]\w*) +"(?P<value>[^"]+)"', flags=re.M
-    )
-    repl_map = {
-        "MyAppVersion": pinfo["project"]["version"],
-        "MyAppSourceDir": str(BUILDDIR),
-        "MyAppInstallerMarker": buildpkg.INSTALLER_MARKER,
-    }
-
-    def _replacer(matchobj):
-        """Insert the correct value from the replace-map."""
-        full = matchobj.group(0)
-        key = matchobj.group("key")
-        if key in repl_map:
-            pos = matchobj.start(0)
-            start, end = matchobj.span("value")
-            full = full[: start - pos] + repl_map[key] + full[end - pos :]
-        return full
-
-    with tempfile.NamedTemporaryFile(
-        "w+", encoding="utf-8-sig", dir=INNO_SETUP_SCRIPT.parent, delete=False
-    ) as fobj:
-        content = INNO_SETUP_SCRIPT.read_text(encoding="utf-8-sig")
-        content = regex.sub(_replacer, content)
-        fobj.write(content)
-        return Path(fobj.name)
-
-
 def post_process() -> None:
     """Do some necessary post operations."""
     print("** Copy html documentation to installers build dir...")
@@ -94,7 +59,7 @@ def post_process() -> None:
 
     print("** Build the Windows installer with 'Inno Setup'...")
     if shutil.which(INNO_SETUP_EXE):
-        iss_duplicate = create_iss_duplicate()
+        iss_duplicate = buildpkg.create_iss_duplicate(HERE, INNO_SETUP_SCRIPT)
         try:
             argv = [INNO_SETUP_EXE, iss_duplicate]
             subprocess.run(argv)

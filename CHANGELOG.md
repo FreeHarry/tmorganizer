@@ -1,5 +1,25 @@
 # Changelog
+
 All notable changes to TMOrganizer will be documented in this file.
+
+## [2.7.5] - 2026-01-??
+
+### Added
+- Search field for filtering topics in the Topic catalog.
+- Data export into Csv-files, for importing them later in [NW Scheduler](https://nwscheduler.com/how-to/getting-started/import-from-csv).
+- Print template 'Weekend Meeting A4'
+  - Remove the speaker's phone number.
+  - Add the speaker's congregation info.
+
+### Changed
+- Documentation theme changed to [furo](https://pradyunsg.me/furo).
+- Update documentation and add project logo.
+
+### Fixed
+- Fixed an issue where changes to only the topic number were ignored in the
+  Assignment-Edit-Dialog.
+- Fix broken import of 'Google Csv-files' in Student manager.
+- Minor bugfixes and stability improvements.
 
 ## [2.7.4] - 2025-02-01
 

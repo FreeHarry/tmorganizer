@@ -42,35 +42,13 @@ create your own dev-branch. Ensure to fullfil the needed
 
 ### Requirements
 
-Python version:
-- Python >= 3.13
-
-### Own packages in editable mode
-
-Python packages for running TMOrganizer:
-- Python packages: `ablib, psutil, pywin32, requests, wxPython`
-
-Extra python package:
-- Assorted Base Library: `ablib`. It is included in the distribution collection
-  and is used in the app itself as well as for the development.
-
-Python packages for the development and build process:
-- In general: `build, cx_Freeze, pip, setuptools`
-- For building the documentation: `furo, myst-parser, sphinx, sphinx-intl,
-  sphinx-copybutton`
-- Code linting and formatting: `ruff`
-
-External software for the build process:
-- [Inno Setup](https://jrsoftware.org/isinfo.php) - a free installer for
-  Windows programs.
-
-You can install each python package with `pip` as usual from [PyPI](https://pypi.org).
-It is recommended to do this within a virtual python environment.
-
-**Tip:** There is a file `.dev/requirements.txt`, which lists all necessary
-python packages for installing it with `pip`. Follow the instructions below
-[Development Mode](#development-mode). This will help you to prepare everything
-for development TMOrganizer.
+- Python version
+  - Python >= 3.13.4
+- Python package dependencies
+  - Look into the included `pyproject.toml` file.
+- External software for the build process
+  - [Inno Setup](https://jrsoftware.org/isinfo.php) - a free installer for
+    Windows programs.
 
 ### Development Mode
 
@@ -95,15 +73,14 @@ source .venv/bin/activate
 # Windows
 .venv/Scripts/activate
 
-# Install and upgrade all necessary requirements.
-python -m pip install --upgrade -r dev/requirements.txt
+# Install or upgrade all necessary dependencies.
+python -m pip install --editable . --upgrade --group dev
 
-# Install TMOrganizer in development mode.
-pip install --editable .
-
-# Now you have access and you can test the behavior of TMOrganizer corresponding
-# to your current development state.
+# Now you can develop, test and run the tool as you need.
 python -m tmorganizer
+
+# After finishing everything, deactivate the virtual environment.
+deactivate
 ```
 
 ### Code Styling
@@ -125,13 +102,6 @@ ruff format .
 # Or both at once ...
 echo "[LINT]" && ruff check . --fix; echo "[FORMAT]" && ruff format .
 ```
-
-### Programming hints
-
-- When working with file paths, use module `pathlib` in favour of module
-  `os.path` whenever possible.
-- Use pure python libraries wherever possible. Only use other libraries (e.g
-  from [PyPI](https://pypi.org)) if really necessary and useful.
 
 ### Versioning
 
@@ -199,8 +169,8 @@ packages into a single versioned folder (named as `tmorganizer-$VERSION`).
 
 For building the Windows installer you need
 [Inno Setup](https://jrsoftware.org/isinfo.php) installed before. It can be
-downloaded from its homepage. If it is not installed, building the Windows
-installer will be skipped.
+downloaded from its homepage. If not installed, building the Windows installer
+will be skipped.
 
 Before start, ensure the [version](#versioning) is correctly specified,
 especially if you want to publish the distribution collection later.
@@ -224,11 +194,11 @@ Finally you will have it structured within the `OUTPUT_PATH` as following:
   - `winnt`
   - `ablib-<version>-py3-none-any.whl`
   - `ablib-<version>.tar.gz`
-  - `tmorganizer-$VERSION.tar.gz`
-  - `tmorganizer-$VERSION-doc.zip`
-  - `tmorganizer-$VERSION-py3-none-any.whl`
-  - `tmorganizer-$VERSION-setup-x64.exe`
-  - `tmorganizer-$VERSION-winnt.zip`
+  - `tmorganizer-<version>.tar.gz`
+  - `tmorganizer-<version>-doc.zip`
+  - `tmorganizer-<version>-py3-none-any.whl`
+  - `tmorganizer-<version>-setup-x64.exe`
+  - `tmorganizer-<version>-winnt.zip`
 
 This structure is reflecting the different distribution packages within its
 distribution collection. The `doc` and `winnt` packages are also available as
@@ -279,8 +249,8 @@ The documentation is written in
 and [sphinx](https://www.sphinx-doc.org/en/master/index.html) is used for
 generate it.
 
-Running one of the commands below is generating a specific part of the html
-documentation into the sub directory ``build`` next to the ``make.py``.
+Running one of the commands below, is generating a specific part of the html
+documentation into the sub directory ``build``, next to the ``make.py``.
 
 ``` bash
 builddoc doc/make.py gettext
@@ -301,24 +271,23 @@ the Windows packages and will be added into these packages.
 ## Translation guideline
 
 This guideline give you some short practical rules for the translation process.
-There are three different categories of files to translate: `User interface`,
-`Print templates` and `Schemes`. For each category you will find here a step by
-step list to translate these files.
+There are different categories of files to translate. For each category you will
+find here a step by step list to translate these files.
 
-Please consider especially the important hints at the end of this document!
-
-If you finish the process send the translated files back to the author. He
-will integrate it to the TMOrganizer project. Thank you very much!
-
-Currently, this guideline isn't in a finish state and can be incomplete in some
-details. If anything is unclear, feel free to contact the author.
+First ensure you have `Poedit` downloaded from https://poedit.net and it is
+installed on your client.
 
 ### User interface
 
-1. Download `Poedit` from https://poedit.net/ and install it.
-2. Open the file `TMOrganizer.po` with `Poedit`.
-3. Check/Set file properties via the menu item `Catalogue/Properties...`.
-4. Start translating and don't forget saving.
+1. Open the files `src/tmorganizer/locale/**/TMOrganizer.po` with `Poedit`.
+2. Check/Set properties via the menu item `Catalogue/Properties...`.
+3. Start translating and don't forget saving.
+
+### Documentation
+
+1. Run `builddoc doc/make.py gettext`.
+2. Open each `source/locale/**/*.po` file that was modified.
+3. Start translating and don't forget saving.
 
 ### Print templates
 
@@ -335,12 +304,11 @@ details. If anything is unclear, feel free to contact the author.
 
 ### Important hints
 
-* Never translate words with a leading dollar sign `$`, percent sign `%` or
+- Never translate words with a leading dollar sign `$`, percent sign `%` or
   words inside curly brackets `{}`. These are variables!
-* Use line breaks at the same position and with the same quantity as in the
+- Use line breaks at the same position and with the same quantity as in the
   source language.
-* Consider the text length of the source language as well as possible.
-* And don't forget: You can do it.
+- Consider the text length of the source language as well as possible.
 
 ---
 
