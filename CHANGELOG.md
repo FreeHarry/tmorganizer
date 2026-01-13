@@ -12,8 +12,12 @@ All notable changes to TMOrganizer will be documented in this file.
   - Add the speaker's congregation info.
 
 ### Changed
+- Improve build process for the package and the documentation.
+- Handle the version specifier and the development dependencies also within the
+  `pyproject.toml` file.
 - Documentation theme changed to [furo](https://pradyunsg.me/furo).
 - Update documentation and add project logo.
+- Adapt to Python 3.14.
 
 ### Fixed
 - Fixed an issue where changes to only the topic number were ignored in the

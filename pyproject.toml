@@ -4,6 +4,8 @@ requires = ["setuptools"]
 
 [project]
 name = "tmorganizer"
+version = "2.7.5"
+description = "Organizer for theocratic meetings of Jehovah's Witnesses."
 authors = [{name = "Harald Hanöfner", email = "support@tmorganizer.4hy.de"}]
 classifiers = [
   "Development Status :: 5 - Production/Stable",
@@ -19,8 +21,6 @@ dependencies = [
   "requests",
   "wxPython",
 ]
-description = "Organizer for theocratic meetings of Jehovah's Witnesses."
-dynamic = ["version"]
 keywords = ["theocratic", "ministry", "jw", "meeting"]
 license = "MIT"
 license-files = ["LICENSE.txt"]
@@ -56,9 +56,6 @@ lint = [
 
 [tool.setuptools]
 zip-safe = false
-
-[tool.setuptools.dynamic]
-version = {attr = "tmorganizer.VERSION"}
 
 [tool.setuptools.packages.find]
 where = ["src"]

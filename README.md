@@ -50,6 +50,24 @@ create your own dev-branch. Ensure to fullfil the needed
   - [Inno Setup](https://jrsoftware.org/isinfo.php) - a free installer for
     Windows programs.
 
+### Project metadata and versioning
+
+All project metadata, including the version specifier, must be defined in the
+[pyproject.toml](https://packaging.python.org/en/latest/specifications/pyproject-toml/)
+file, located in the project root.
+
+The project adheres to the [version scheme](https://packaging.python.org/en/latest/specifications/version-specifiers/) used for Python software distributions.
+
+Note: When you changed something in the `pyproject.toml` and you have installed
+the project in development mode, you have to perform a re-installation.
+
+``` bash
+python -m pip install --editable .
+```
+
+This ensures to have all metadata and dependencies up-to-date during
+development.
+
 ### Development Mode
 
 The development mode allows you to implement and test changes iteratively,
@@ -73,7 +91,7 @@ source .venv/bin/activate
 # Windows
 .venv/Scripts/activate
 
-# Install or upgrade all necessary dependencies.
+# Install or upgrade all necessary dependencies and enable development mode.
 python -m pip install --editable . --upgrade --group dev
 
 # Now you can develop, test and run the tool as you need.
@@ -102,17 +120,6 @@ ruff format .
 # Or both at once ...
 echo "[LINT]" && ruff check . --fix; echo "[FORMAT]" && ruff format .
 ```
-
-### Versioning
-
-The versioning of TMOrganizer must be specified only at one single location,
-which is python source file `./src/tmorganizer/__init__.py` of the repo.
-
-``` python
-VERSION = "x.x.x"
-```
-
-The project adheres to the [version scheme](https://packaging.python.org/en/latest/specifications/version-specifiers/) used for Python software distributions.
 
 ### Metadata
 
