@@ -17,6 +17,7 @@ All notable changes to TMOrganizer will be documented in this file.
   `pyproject.toml` file.
 - Documentation theme changed to [furo](https://pradyunsg.me/furo).
 - Update documentation and add project logo.
+- Rename `doc` to `docs`, to follow the python package guidelines.
 - Adapt to Python 3.14.
 
 ### Fixed

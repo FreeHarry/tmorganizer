@@ -791,8 +791,8 @@ def set_combo_box_items(cmb, items, sel=None, bmp=None):
 def open_docu_path(subpath):
     """Open the given ``subpath`` within the html documentation of the current
     language if available, and as fallback 'English'. It will search for html
-    documentation on all allowed locations, below the 'doc' directory and in the
-    correct order to prioritize the current language.
+    documentation on all allowed locations, below the 'docs' directory and in
+    the correct order to prioritize the current language.
     """
     htmlfile = None
     for lang in (f"html-{conf.transl.language}", "html", ""):

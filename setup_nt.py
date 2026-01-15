@@ -52,7 +52,7 @@ PKG_DATA_MAP = {
 def post_process() -> None:
     """Do some necessary post operations."""
     print("** Copy html documentation to installers build dir...")
-    docdir_dst = BUILDDIR / "doc"
+    docdir_dst = BUILDDIR / "docs"
     buildpkg.copy_doc(HERE, docdir_dst)
     print("Done")
     print()

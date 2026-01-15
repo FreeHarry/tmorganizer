@@ -31,5 +31,5 @@ Table of Contents
 .. toctree::
    :maxdepth: 1
 
-   pages/md-includes/changelog.md
-   pages/md-includes/readme.md
+   pages/md-includes/CHANGELOG.md
+   pages/md-includes/README.md

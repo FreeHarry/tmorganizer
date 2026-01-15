@@ -41,9 +41,9 @@ PWD_CACHE = os.path.join(CONFIGDIR_USER, "cache")
 APPICON = os.path.join(APPDIR, "resources", "app.ico")
 UPDICON = os.path.join(APPDIR, "resources", "update.ico")
 if hasattr(sys, "frozen"):
-    DOC_DIR = os.path.join(APPDIR, "doc")
+    DOC_DIR = os.path.join(APPDIR, "docs")
 else:
-    DOC_DIR = os.path.join(PKG_INFO["projdir"], "doc", "build")
+    DOC_DIR = os.path.join(PKG_INFO["projdir"], "docs", "build")
 
 # Build user config and template directories
 for path in [CONFIGDIR_USER, TEMPLDIR_USER]:

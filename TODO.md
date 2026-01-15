@@ -15,7 +15,7 @@ If you have any suggestions or comments, feel free to contact me per mail.
   finishing the app.
 - Code refactoring
   - Use new `pathlib` instead of `os.path`.
-  - Improve doc strings and add type hinting.
+  - Improve doc-strings and add type hinting.
 - Separated language selection also for schemes and notification messages.
 - Make templates and schemes translatable with gettext, po/mo-files and Poedit.
 - Show autocomplete list when typing on name field inside the Name-Edit-Dialog.

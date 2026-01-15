@@ -56,13 +56,28 @@ All project metadata, including the version specifier, must be defined in the
 [pyproject.toml](https://packaging.python.org/en/latest/specifications/pyproject-toml/)
 file, located in the project root.
 
-The project adheres to the [version scheme](https://packaging.python.org/en/latest/specifications/version-specifiers/) used for Python software distributions.
+The project adheres to the [version scheme](https://packaging.python.org/en/latest/specifications/version-specifiers/)
+used for Python software distributions. See some example below:
 
-Note: When you changed something in the `pyproject.toml` and you have installed
-the project in development mode, you have to perform a re-installation.
+```
+1.0.dev0
+1.0a1
+1.0b2
+1.0rc1
+1.0
+1.0.post1
+1.0.1
+```
+When releasing a new version, the version specifier must be updated in the
+`pyproject.toml`, as well as in the corresponding release notes of the
+`CHANGELOG.MD`.
+
+**Note:** When you changed anything in the `pyproject.toml` and you have
+installed the project in development mode, you have to perform a
+re-installation.
 
 ``` bash
-python -m pip install --editable .
+python -m pip install --editable . --group dev
 ```
 
 This ensures to have all metadata and dependencies up-to-date during
@@ -130,8 +145,8 @@ List of files, which currently contain metadata definitions:
 - `setup.iss`: Project name, Executable name, Version info¹, Author, License
   file
 - `setup_nt.py`: Project name
-- `doc/source/conf.py`: Project name, Copyright, Author, Version info¹
-- `doc/source/locale/de/**/*.po`: Project name, Version info, Others
+- `docs/source/conf.py`: Project name, Copyright, Author, Version info¹
+- `docs/source/locale/de/**/*.po`: Project name, Version info, Others
 - `src/tmorganizer/__init__.py`: Version info, Project name and info
 - `src/tmorganizer/config/schemes/*/about_info.html`: Copyright, Author
 - `src/tmorganizer/locale/de/LC_MESSAGES/**/*.po`: Project name, Other
@@ -179,8 +194,9 @@ For building the Windows installer you need
 downloaded from its homepage. If not installed, building the Windows installer
 will be skipped.
 
-Before start, ensure the [version](#versioning) is correctly specified,
-especially if you want to publish the distribution collection later.
+Before start, ensure the [version](#project-metadata-and-versioning) is
+correctly specified, especially if you want to publish the distribution
+collection later.
 
 After all is prepared, run the automatized build with this command:
 
@@ -197,18 +213,18 @@ for Windows.
 
 Finally you will have it structured within the `OUTPUT_PATH` as following:
 - `tmorganizer-$VERSION`
-  - `doc`
+  - `docs`
   - `winnt`
   - `ablib-<version>-py3-none-any.whl`
   - `ablib-<version>.tar.gz`
   - `tmorganizer-<version>.tar.gz`
-  - `tmorganizer-<version>-doc.zip`
+  - `tmorganizer-<version>-docs.zip`
   - `tmorganizer-<version>-py3-none-any.whl`
   - `tmorganizer-<version>-setup-x64.exe`
   - `tmorganizer-<version>-winnt.zip`
 
 This structure is reflecting the different distribution packages within its
-distribution collection. The `doc` and `winnt` packages are also available as
+distribution collection. The `docs` and `winnt` packages are also available as
 duplicates in unpacked folders.
 
 ## Manual Build
@@ -260,16 +276,16 @@ Running one of the commands below, is generating a specific part of the html
 documentation into the sub directory ``build``, next to the ``make.py``.
 
 ``` bash
-builddoc doc/make.py gettext
-builddoc doc/make.py html
-builddoc doc/make.py auto
+builddoc docs/make.py gettext
+builddoc docs/make.py html
+builddoc docs/make.py auto
 ```
 
 With the following command you can clean the ``build`` directory of the html
 documentation again.
 
 ``` bash
-builddoc doc/make.py clean
+builddoc docs/make.py clean
 ```
 
 The generation of the documentation is already included in the build process of
@@ -292,7 +308,7 @@ installed on your client.
 
 ### Documentation
 
-1. Run `builddoc doc/make.py gettext`.
+1. Run `builddoc docs/make.py gettext`.
 2. Open each `source/locale/**/*.po` file that was modified.
 3. Start translating and don't forget saving.
 

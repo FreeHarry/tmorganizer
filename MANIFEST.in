@@ -10,7 +10,7 @@ include extra/*.md
 include src/tmorganizer/*.pyi
 
 graft dev
-graft doc
+graft docs
 graft src/tmorganizer/bin
 graft src/tmorganizer/config
 graft src/tmorganizer/locale
@@ -21,7 +21,7 @@ graft tests
 prune dev/batchfiles
 prune dev/jw-templates
 prune dev/samples
-prune doc/build
+prune docs/build
 prune tests/epub
 
 global-exclude *.py[cod]
