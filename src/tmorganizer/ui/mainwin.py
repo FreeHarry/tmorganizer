@@ -2957,7 +2957,7 @@ class BaseFrame(wx.Frame):
         # Output public talk schedule csv-file.
         name = "{}-public_talk_schedule.csv".format(PKG_INFO["name"])
         outpath = os.path.join(outdir, name)
-        nodes = conf.p.meetings.sorted(True)
+        nodes = conf.p.meetings.sorted(subnodes=True)
         fileio.write_nwscheduler_csv_public_talk_schedule(outpath, nodes)
 
         # Output public speakers csv-file, for each topic category.
@@ -2965,11 +2965,17 @@ class BaseFrame(wx.Frame):
             suffix = category.lower().replace(" ", "_")
             name = f"{PKG_INFO['name']}-public_speakers_{suffix}.csv"
             outpath = os.path.join(outdir, name)
-            nodes = conf.p.meetings.sorted(True)
+            nodes = conf.p.meetings.sorted(subnodes=True)
             students = conf.p.students
             fileio.write_nwscheduler_csv_public_speakers(
                 outpath, nodes, students, category
             )
+
+        # Output LMM schedule csv-file.
+        name = "{}-lmm_schedule.csv".format(PKG_INFO["name"])
+        outpath = os.path.join(outdir, name)
+        mnodes = conf.p.meetings.sorted(subnodes=False)
+        fileio.write_nwscheduler_csv_lmm_schedule(outpath, mnodes)
 
     # ========== #
 

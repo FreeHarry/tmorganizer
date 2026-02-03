@@ -24,6 +24,7 @@ All notable changes to TMOrganizer will be documented in this file.
 - Fixed an issue where changes to only the topic number were ignored in the
   Assignment-Edit-Dialog.
 - Fix broken import of 'Google Csv-files' in Student manager.
+- Fix sorting issue on list views.
 - Minor bugfixes and stability improvements.
 
 ## [2.7.4] - 2025-02-01

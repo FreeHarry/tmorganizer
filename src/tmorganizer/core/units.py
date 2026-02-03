@@ -523,19 +523,26 @@ class Node(Base):
 
     # ========== #
 
-    def iter_all(self):
-        """Iterate through all children and sub children from this object"""
+    def iter_all(self, include_self=False):
+        """Iterate through all children and sub children from this object.
+        include_self = include the current node
+        """
+        if include_self:
+            yield self
         for child in self.children:
             yield child
             for subchild in child.iter_all():
                 yield subchild
 
-    def iter_all2(self, index=tuple()):
+    def iter_all2(self, index=tuple(), include_self=False):
         """
         Iterate through all children and sub children from this object,
-        yielding a tuple like (level, pos, node).
+        yielding a tuple like ((level, pos), node).
         index = the start index; is normally an empty tuple
+        include_self = include the current node
         """
+        if include_self:
+            yield self.get_index(), self
         for child in self.children:
             updindex = index + (child.pos,)
             yield updindex, child

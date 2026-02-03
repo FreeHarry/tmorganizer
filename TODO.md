@@ -21,7 +21,9 @@ If you have any suggestions or comments, feel free to contact me per mail.
 - Show autocomplete list when typing on name field inside the Name-Edit-Dialog.
   - See https://wxpython.org/Phoenix/docs/html/wx.TextEntry.html#wx.TextEntry.AutoComplete
 - Find and replace in Assignment manager.
-- Wait for Dropbox sync at closing the tmo-project; show info-message to user
+- Wait for Dropbox sync at closing the tmo-project; show info-message to user.
+- Install `vc_redist.x64.exe`, `saxon` and `fop` from web-download instead of
+  pack it into the installer.
 
 ## Potential features or ideas
 - Add a reminder function for important, upcoming events.

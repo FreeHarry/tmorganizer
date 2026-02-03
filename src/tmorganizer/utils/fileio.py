@@ -18,7 +18,7 @@ from tmorganizer.ui.dialogs.studentimportdlg import COLOR_IGNORE, StudentImpData
 
 
 def read_csv(path, row_visitor):
-    """Read the given `` csv-file``. The ``row_visitor`` is a function taking a
+    """Read the given ``csv-file``. The ``row_visitor`` is a function taking a
     single row and returning a list of processed cells. Rows can be skipped when
     returning `None` within the function.
 
@@ -185,81 +185,80 @@ def write_nwscheduler_csv_persons(path, students):
         "UseForDuty3",
     ]
 
-    def get_data(student):
+    def get_row(student):
         """Return data row for a specific student."""
-        data = {}
-        data["FirstName"] = student.name[1]
-        data["LastName"] = student.name[0]
-        mailto_addresses = student.mailto.split(",", 1)
-        data["Email"] = mailto_addresses[0]
-        if len(mailto_addresses) > 1:
-            data["Email2"] = mailto_addresses[1]
-        data["PhoneHome"] = student.phone_no
-        data["Gender"] = "Male" if student.male else "Female"
-        data["CustomInformation"] = student.comment
-        data["Notes"] = student.amsg
+        row = {}
+        row["FirstName"] = student.name[1]
+        row["LastName"] = student.name[0]
+        mailto_addresses = list(map(str.strip, student.mailto.split(",")))
+        row["Email"] = mailto_addresses[0]
+        row["Email2"] = ", ".join(mailto_addresses[1:])
+        row["PhoneHome"] = student.phone_no
+        row["Gender"] = "Male" if student.male else "Female"
+        row["CustomInformation"] = student.comment
+        row["Notes"] = student.amsg
         #
         if student.mode == 1:
-            data["CLMStudent"] = "TRUE"
+            row["CLMStudent"] = "TRUE"
         if 1 in student.groups:
-            data["Privilege"] = "Elder"
-            data["UseForTreasuresTalk"] = "TRUE"
-            data["UseForTreasuresGems"] = "TRUE"
-            data["UseForLivingParts"] = "TRUE"
-            data["UseForCBS"] = "TRUE"
-            data["UseForConductFSGroups"] = "TRUE"
+            row["Privilege"] = "Elder"
+            row["UseForTreasuresTalk"] = "TRUE"
+            row["UseForTreasuresGems"] = "TRUE"
+            row["UseForLivingParts"] = "TRUE"
+            row["UseForCBS"] = "TRUE"
+            row["UseForConductFSGroups"] = "TRUE"
         elif 2 in student.groups:
-            data["Privilege"] = "MS"
-            data["UseForTreasuresTalk"] = "TRUE"
-            data["UseForTreasuresGems"] = "TRUE"
-            data["UseForLivingParts"] = "TRUE"
-            data["UseForConductFSGroups"] = "TRUE"
+            row["Privilege"] = "MS"
+            row["UseForTreasuresTalk"] = "TRUE"
+            row["UseForTreasuresGems"] = "TRUE"
+            row["UseForLivingParts"] = "TRUE"
+            row["UseForConductFSGroups"] = "TRUE"
         elif 5 in student.groups or 6 in student.groups:
-            data["Privilege"] = "UBP"
+            row["Privilege"] = "UBP"
         #
         sgroups_str = student.get_groups_str_list()
         if "Vorsitz LDZ" in sgroups_str:
-            data["UseForChairman"] = "TRUE"
-            data["UseForAuxiliaryCounselor"] = "TRUE"
+            row["UseForChairman"] = "TRUE"
+            row["UseForAuxiliaryCounselor"] = "TRUE"
         if "Gebet" in sgroups_str:
-            data["UseForPrayers"] = "TRUE"
-            data["UseForFSPrayers"] = "TRUE"
-            data["UseForCustomPublicTalksLocal1"] = "TRUE"
-            data["UseForCustomPublicTalksLocal2"] = "TRUE"
+            row["UseForPrayers"] = "TRUE"
+            row["UseForFSPrayers"] = "TRUE"
+            row["UseForCustomPublicTalksLocal1"] = "TRUE"
+            row["UseForCustomPublicTalksLocal2"] = "TRUE"
         if "Leser" in sgroups_str:
-            data["UseForCBSReader"] = "TRUE"
-            data["UseForWatchtowerReader"] = "TRUE"
+            row["UseForCBSReader"] = "TRUE"
+            row["UseForWatchtowerReader"] = "TRUE"
         if "Vorsitz ÖV" in sgroups_str:
-            data["UseForWeekendChairman"] = "TRUE"
+            row["UseForWeekendChairman"] = "TRUE"
         if "Bibellesung" in sgroups_str:
-            data["UseForTreasuresBR"] = "TRUE"
+            row["UseForTreasuresBR"] = "TRUE"
         if "Erstbesuch" in sgroups_str:
-            data["UseForApplyIC"] = "TRUE"
-            data["UseForApplyExplaining"] = "TRUE"
+            row["UseForApplyIC"] = "TRUE"
+            row["UseForApplyExplaining"] = "TRUE"
         if "Rückbesuch" in sgroups_str:
-            data["UseForApplyRV"] = "TRUE"
-            data["UseForApplyExplaining"] = "TRUE"
+            row["UseForApplyRV"] = "TRUE"
+            row["UseForApplyExplaining"] = "TRUE"
         if "Bibelstudium" in sgroups_str:
-            data["UseForApplyBS"] = "TRUE"
-            data["UseForApplyExplaining"] = "TRUE"
+            row["UseForApplyBS"] = "TRUE"
+            row["UseForApplyExplaining"] = "TRUE"
         if "Kurzvortrag" in sgroups_str:
-            data["UseForApplyStudentTalk"] = "TRUE"
+            row["UseForApplyStudentTalk"] = "TRUE"
         if "Assistent" in sgroups_str:
-            data["UseForApplyAssistant"] = "TRUE"
+            row["UseForApplyAssistant"] = "TRUE"
         if "Saalordner" in sgroups_str:
-            data["UseForDuty1"] = "TRUE"
+            row["UseForDuty1"] = "TRUE"
         if "Eingangsordner" in sgroups_str:
-            data["UseForDuty2"] = "TRUE"
+            row["UseForDuty2"] = "TRUE"
         if "Tonregie" in sgroups_str:
-            data["UseForDuty3"] = "TRUE"
-        return data
+            row["UseForDuty3"] = "TRUE"
+        return row
 
     # Write csv-file.
     with open(path, "w", newline="", encoding="utf-8") as csvfile:
         writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
         writer.writeheader()
         for student in students:
-            writer.writerow(get_data(student))
+            writer.writerow(get_row(student))
 
 
 def write_nwscheduler_csv_public_talk_schedule(path, nodes):
@@ -276,30 +275,33 @@ def write_nwscheduler_csv_public_talk_schedule(path, nodes):
         "Confirmed",
     ]
 
-    def get_data(node):
+    def get_row(node):
         """Return data row for a specific node."""
-        data = {}
+        row = {}
         if node.typ != 3 or node.is_empty():
-            return data
+            return row
 
         student = node.get_student()
-        data["Date"] = node.get_dt().strftime("%d/%m/%Y")
-        data["Congregation"] = student.congregation or "UNDEFINIERT"
-        data["PublicSpeaker"] = "{} {}".format(node.name[1], node.name[0])
-        data["OutlineNumber"] = str(node.title_id or "")
-        data["OutlineName"] = node.title
-        data["Confirmed"] = "TRUE"
-        return data
+        row["Date"] = node.get_dt().strftime("%d/%m/%Y")
+        row["Congregation"] = student.congregation or "UNDEFINIERT"
+        row["PublicSpeaker"] = "{} {}".format(node.name[1], node.name[0])
+        row["OutlineNumber"] = str(node.title_id or "")
+        row["OutlineName"] = node.title
+        row["Confirmed"] = "TRUE"
+        return row
 
     # Write csv-file.
     with open(path, "w", newline="", encoding="utf-8") as csvfile:
         writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
         writer.writeheader()
         for node in nodes:
-            data = get_data(node)
-            if not data:
+            if node.get_mtyp() == 1:
+                # Skip all meetings that are of type LMM
                 continue
-            writer.writerow(data)
+            row = get_row(node)
+            if not row:
+                continue
+            writer.writerow(row)
 
 
 def write_nwscheduler_csv_public_speakers(path, nodes, students, category):
@@ -315,6 +317,7 @@ def write_nwscheduler_csv_public_speakers(path, nodes, students, category):
         "PhoneHome",
         "Email",
         "PublicTalksCanGive",
+        "PublicNotes",
     ]
 
     # Collect public talks by student.
@@ -334,22 +337,23 @@ def write_nwscheduler_csv_public_speakers(path, nodes, students, category):
             if title_id not in title_ids:
                 title_ids.append(title_id)
 
-    def get_data(student):
+    def get_row(student):
         """Return data row for a specific student."""
-        data = {}
-        data["Congregation"] = student.congregation or "UNDEFINIERT"
-        data["FirstName"] = student.name[1]
-        data["LastName"] = student.name[0]
-        data["PhoneHome"] = student.phone_no
-        data["Email"] = student.mailto
+        row = {}
+        row["Congregation"] = student.congregation or "UNDEFINIERT"
+        row["FirstName"] = student.name[1]
+        row["LastName"] = student.name[0]
+        row["PhoneHome"] = student.phone_no
+        row["Email"] = student.mailto
         talks = map(str, talks_by_student.get(student, []))
-        data["PublicTalksCanGive"] = ",".join(talks)
+        row["PublicTalksCanGive"] = ",".join(talks)
+        row["PublicNotes"] = ""
 
         if 1 in student.groups:
-            data["Privilege"] = "Elder"
+            row["Privilege"] = "E"
         elif 2 in student.groups:
-            data["Privilege"] = "MS"
-        return data
+            row["Privilege"] = "MS"
+        return row
 
     # Write csv-file.
     with open(path, "w", newline="", encoding="utf-8") as csvfile:
@@ -358,6 +362,102 @@ def write_nwscheduler_csv_public_speakers(path, nodes, students, category):
         for student in students:
             if not student.male:
                 continue
-            data = get_data(student)
-            if student.extern or data["PublicTalksCanGive"]:
-                writer.writerow(data)
+            row = get_row(student)
+            if student.extern or row["PublicTalksCanGive"]:
+                writer.writerow(row)
+
+
+def write_nwscheduler_csv_lmm_schedule(path, mnodes):
+    """Write the data of the given ``mnodes`` to a csv-file on ``path``, ready
+    to import in NwScheduler.
+    """
+    # We only set field, that we are really use here.
+    fieldnames = [
+        "Date",
+        "Person",
+        "PartType",
+        "Assignment",
+        "School",
+    ]
+
+    def get_rows(nindex, node):
+        """Return data rows for a specific node."""
+        rows = []
+        if node.is_empty():
+            return rows
+
+        # Detect part types for the node.
+        part_types = []
+        if nindex == ():
+            part_types = ["Chairman"]
+        elif nindex == (2, 0):
+            part_types = ["TreasuresTalk"]
+        elif nindex == (2, 1):
+            part_types = ["SpiritualGems"]
+        elif nindex == (2, 2):
+            part_types = ["BibleReading"]
+        #
+        elif nindex == (3, 0):
+            part_types = ["Apply1", "Apply1Assistant"]
+        elif nindex == (3, 1):
+            part_types = ["Apply2", "Apply2Assistant"]
+        elif nindex == (3, 2):
+            part_types = ["Apply3", "Apply3Assistant"]
+        elif nindex == (3, 3):
+            part_types = ["Apply4", "Apply4Assistant"]
+        #
+        elif nindex == (4, 1):
+            part_types = ["Living1"]
+        elif nindex == (4, 2):
+            part_types = ["Living2"]
+        elif nindex == (4, 3):
+            part_types = ["Living3"]
+        elif nindex == (4, 4):
+            part_types = ["Living4"]
+        elif nindex == (4, 5):
+            part_types = ["Living5"]
+        elif nindex == (4, 6):
+            part_types = ["Living6"]
+
+        # Fill rows
+        for part_type in part_types:
+            if part_type.endswith("Assistant"):
+                if node.assistants:
+                    name = list(node.assistants)[0]
+                    person = "{} {}".format(name[1], name[0])
+                else:
+                    continue
+                assignment = f"Partner: {node.title}"
+            else:
+                person = "{} {}".format(node.name[1], node.name[0])
+                assignment = node.title
+                if part_type.startswith("Living"):
+                    if "Versammlungsbibelstudium" in assignment:
+                        part_type = "CBS"
+                elif part_type.startswith("Chairman"):
+                    assignment = "Vorsitzender"
+
+            row = {}
+            row["Date"] = node.get_dt().strftime("%d/%m/%Y")
+            row["Person"] = person
+            row["PartType"] = part_type
+            row["Assignment"] = assignment
+            row["School"] = "1"
+            rows.append(row)
+        return rows
+
+    # Write csv-file.
+    with open(path, "w", newline="", encoding="utf-8") as csvfile:
+        writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+        writer.writeheader()
+        for mnode in mnodes:
+            if mnode.get_mtyp() != 1:
+                # Skip all meetings that are not of type LMM
+                continue
+
+            for nindex, node in mnode.iter_all2(include_self=True):
+                rows = get_rows(nindex, node)
+                if not rows:
+                    continue
+                for row in rows:
+                    writer.writerow(row)
