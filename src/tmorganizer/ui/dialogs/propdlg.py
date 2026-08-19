@@ -131,7 +131,7 @@ class General(wx.Panel):
 
         stbox1 = wx.StaticBox(self, -1, _("Congregation"))
         self.tc1 = wx.TextCtrl(
-            self,
+            stbox1,
             -1,
             self.properties.get("congregation", ""),
             size=(300, -1),
@@ -140,7 +140,7 @@ class General(wx.Panel):
 
         stbox2 = wx.StaticBox(self, -1, _("Description"))
         self.tc2 = wx.TextCtrl(
-            self,
+            stbox2,
             -1,
             self.properties.get("description", ""),
             size=(-1, -1),
@@ -189,7 +189,7 @@ class Categories(wx.Panel):
         # Widgets
         stbox0 = wx.StaticBox(self)
 
-        self.categorylist = categorylist.CategoryList(self, (380, 200))
+        self.categorylist = categorylist.CategoryList(stbox0, (380, 200))
         self.categorylist.set_item_state_images(
             [imglib.pos("box-empty"), imglib.pos("box-check")]
         )
@@ -198,10 +198,10 @@ class Categories(wx.Panel):
         )
 
         self.st1 = wx.StaticText(
-            self, -1, _("Items in blue color are standard values!")
+            stbox0, -1, _("Items in blue color are standard values!")
         )
 
-        self.tb1 = wx.ToolBar(self, -1, style=wx.TB_FLAT | wx.TB_NODIVIDER)
+        self.tb1 = wx.ToolBar(stbox0, -1, style=wx.TB_FLAT | wx.TB_NODIVIDER)
         self.tb1.SetToolBitmapSize((16, 16))
 
         bmp = imglib.bmp(r"add")
@@ -553,20 +553,20 @@ class Studies(wx.Panel):
         #
         stbox0 = wx.StaticBox(self)
 
-        self.cmb1 = BitmapComboBox(self, -1, "", style=wx.CB_READONLY)
+        self.cmb1 = BitmapComboBox(stbox0, -1, "", style=wx.CB_READONLY)
         self.cmb1.Bind(wx.EVT_COMBOBOX, self.combo_box1)
 
-        self.cb1 = wx.CheckBox(self, -1, _("Active"))
+        self.cb1 = wx.CheckBox(stbox0, -1, _("Active"))
         self.cb1.Bind(wx.EVT_CHECKBOX, self.check_box1)
 
-        self.tview = stc.StyledTextCtrl(self)
+        self.tview = stc.StyledTextCtrl(stbox0)
         self.tview.SetUseHorizontalScrollBar(False)
         self.tview.SetMarginType(1, stc.STC_MARGIN_NUMBER)
         self.tview.SetFont(ubase.get_font())
 
-        self.st1 = wx.StaticText(self, -1, _("Define one study per line!"))
+        self.st1 = wx.StaticText(stbox0, -1, _("Define one study per line!"))
 
-        self.tb1 = wx.ToolBar(self, -1, style=wx.TB_FLAT | wx.TB_NODIVIDER)
+        self.tb1 = wx.ToolBar(stbox0, -1, style=wx.TB_FLAT | wx.TB_NODIVIDER)
         self.tb1.SetToolBitmapSize((16, 16))
 
         bmp = imglib.bmp(r"trim")
@@ -686,10 +686,10 @@ class Topics(wx.Panel):
         #
         stbox0 = wx.StaticBox(self)
 
-        self.cmb1 = BitmapComboBox(self, -1, "", style=wx.CB_READONLY)
+        self.cmb1 = BitmapComboBox(stbox0, -1, "", style=wx.CB_READONLY)
         self.cmb1.Bind(wx.EVT_COMBOBOX, self.combo_box1)
 
-        self.tb1 = wx.ToolBar(self, -1, style=wx.TB_FLAT | wx.TB_NODIVIDER)
+        self.tb1 = wx.ToolBar(stbox0, -1, style=wx.TB_FLAT | wx.TB_NODIVIDER)
         self.tb1.SetToolBitmapSize((16, 16))
 
         bmp = imglib.bmp(r"add")
@@ -711,14 +711,14 @@ class Topics(wx.Panel):
             wx.SystemSettings.GetColour(wx.SYS_COLOUR_WINDOW)
         )
 
-        self.tview = stc.StyledTextCtrl(self)
+        self.tview = stc.StyledTextCtrl(stbox0)
         self.tview.SetUseHorizontalScrollBar(False)
         self.tview.SetMarginType(1, stc.STC_MARGIN_NUMBER)
         self.tview.SetFont(ubase.get_font())
 
-        self.st1 = wx.StaticText(self, -1, _("Define one topic per line!"))
+        self.st1 = wx.StaticText(stbox0, -1, _("Define one topic per line!"))
 
-        self.tb2 = wx.ToolBar(self, -1, style=wx.TB_FLAT | wx.TB_NODIVIDER)
+        self.tb2 = wx.ToolBar(stbox0, -1, style=wx.TB_FLAT | wx.TB_NODIVIDER)
         self.tb2.SetToolBitmapSize((16, 16))
 
         bmp = imglib.bmp(r"trim")
@@ -875,7 +875,7 @@ class Notes(wx.Panel):
         stbox0 = wx.StaticBox(self)
 
         self.tc1 = wx.TextCtrl(
-            self,
+            stbox0,
             -1,
             self.properties.get("notes", ""),
             size=(-1, -1),
@@ -883,7 +883,7 @@ class Notes(wx.Panel):
         )
 
         self.cb1 = wx.CheckBox(
-            self, -1, _("Show existing notes always when the project opens")
+            stbox0, -1, _("Show existing notes always when the project opens")
         )
         self.cb1.SetValue(conf.opt["props/showNotesAtOpen"])
 

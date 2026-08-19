@@ -33,14 +33,14 @@ class NameDialog(wx.Dialog):
         # Widgets
         stbox1 = wx.StaticBox(self, -1, "")
 
-        self.st1 = wx.StaticText(self, -1, _("Name:"))
+        self.st1 = wx.StaticText(stbox1, -1, _("Name:"))
         self.tc1 = wx.TextCtrl(
-            self, -1, value, size=(250, -1), style=wx.TE_RICH2
+            stbox1, -1, value, size=(250, -1), style=wx.TE_RICH2
         )
-        self.cb1 = wx.CheckBox(self, -1, checkbox)
+        self.cb1 = wx.CheckBox(stbox1, -1, checkbox)
         self.cb1.Show(bool(checkbox))
         self.st2 = wx.StaticText(
-            self, -1, msg, style=wx.ALIGN_CENTRE_HORIZONTAL
+            stbox1, -1, msg, style=wx.ALIGN_CENTRE_HORIZONTAL
         )
 
         # Events

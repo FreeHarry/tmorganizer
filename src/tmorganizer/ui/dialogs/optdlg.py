@@ -101,31 +101,31 @@ class General(wx.Panel):
         # Widgets
         stbox1 = wx.StaticBox(self)
 
-        self.cb1 = wx.CheckBox(self, -1, _("Check automatically for updates"))
+        self.cb1 = wx.CheckBox(stbox1, -1, _("Check automatically for updates"))
         self.cb1.SetValue(conf.opt["general/autoUpdCheck"])
 
         self.cb2 = wx.CheckBox(
-            self, -1, _("Open last project at application start")
+            stbox1, -1, _("Open last project at application start")
         )
         self.cb2.SetValue(conf.opt["general/openLastFile"])
 
         self.cb3 = wx.CheckBox(
-            self, -1, _("Go to current week at opening a project")
+            stbox1, -1, _("Go to current week at opening a project")
         )
         self.cb3.SetValue(conf.opt["general/go2curWeekAtOpen"])
 
-        self.cb4 = wx.CheckBox(self, -1, _("Enable advanced scrolling"))
+        self.cb4 = wx.CheckBox(stbox1, -1, _("Enable advanced scrolling"))
         self.cb4.SetValue(conf.opt["general/advScroll"])
 
         stbox2 = wx.StaticBox(
-            self, -1, _("Check write permissions in cloud folders")
+            stbox1, -1, _("Check write permissions in cloud folders")
         )
 
-        self.cb10 = wx.CheckBox(self, -1, _("Filter"))
+        self.cb10 = wx.CheckBox(stbox2, -1, _("Filter"))
         self.cb10.SetValue(conf.opt["general/cloudCheck"])
         self.Bind(wx.EVT_CHECKBOX, self.check_box10, self.cb10)
         self.tc1 = wx.TextCtrl(
-            self,
+            stbox2,
             -1,
             "\n".join(conf.opt["general/cloudDirs"]),
             size=(-1, 60),
@@ -139,11 +139,11 @@ class General(wx.Panel):
         )
         self.check_box10()  # initialize!
 
-        stbox3 = wx.StaticBox(self, -1, _("Localization/Language"))
+        stbox3 = wx.StaticBox(stbox1, -1, _("Localization/Language"))
 
-        self.st1 = wx.StaticText(self, -1, _("User interface:"))
+        self.st1 = wx.StaticText(stbox3, -1, _("User interface:"))
         self.cmb1 = wx.ComboBox(
-            self,
+            stbox3,
             -1,
             "",
             size=(-1, -1),
@@ -152,9 +152,9 @@ class General(wx.Panel):
         )
         self.cmb1.SetStringSelection(i18n.get_lang_name(conf.transl.language))
 
-        self.st2 = wx.StaticText(self, -1, _("Print templates:"))
+        self.st2 = wx.StaticText(stbox3, -1, _("Print templates:"))
         self.cmb2 = wx.ComboBox(
-            self,
+            stbox3,
             -1,
             "",
             size=(-1, -1),
@@ -258,54 +258,54 @@ class Display(wx.Panel):
         # Widgets
         stbox1 = wx.StaticBox(self)
 
-        self.cb1 = wx.CheckBox(self, -1, _("Hide the title of meeting nodes"))
+        self.cb1 = wx.CheckBox(stbox1, -1, _("Hide the title of meeting nodes"))
         self.cb1.SetValue(conf.opt["display/hideMtgTitle"])
 
         self.cb2 = wx.CheckBox(
-            self, -1, _("Time indication in the title of all assignment nodes")
+            stbox1, -1, _("Time indication in the title of all assignment nodes")
         )
         self.cb2.SetValue(conf.opt["display/indicate_exact_time"])
 
         self.cb3 = wx.CheckBox(
-            self, -1, _("Show the title-id in all nodes if available")
+            stbox1, -1, _("Show the title-id in all nodes if available")
         )
         self.cb3.SetValue(conf.opt["display/show_title_id"])
 
         self.cb4 = wx.CheckBox(
-            self, -1, _("Details at student or assignment drag and drop")
+            stbox1, -1, _("Details at student or assignment drag and drop")
         )
         self.cb4.SetValue(conf.opt["display/detailsAtDnd"])
 
         self.cb5 = wx.CheckBox(
-            self, -1, _("Family name first (before the first name)")
+            stbox1, -1, _("Family name first (before the first name)")
         )
         self.cb5.SetValue(conf.opt["display/familyNameFirst"])
 
-        self.cb10 = wx.CheckBox(self, -1, _("Fold blocked meetings"))
+        self.cb10 = wx.CheckBox(stbox1, -1, _("Fold blocked meetings"))
         self.cb10.SetValue(conf.opt["display/foldBlckMtg"])
 
-        self.cb11 = wx.CheckBox(self, -1, _("Fold expired meetings, after"))
+        self.cb11 = wx.CheckBox(stbox1, -1, _("Fold expired meetings, after"))
         self.cb11.SetValue(conf.opt["display/foldExpiredMtg"][0])
         self.Bind(wx.EVT_CHECKBOX, self.check_box5, self.cb11)
 
         self.sc1 = wx.SpinCtrl(
-            self, -1, str(conf.opt["display/foldExpiredMtg"][1])
+            stbox1, -1, str(conf.opt["display/foldExpiredMtg"][1])
         )
         self.sc1.SetRange(0, 999)
         self.sc1.SetMinSize(
             self.sc1.GetSizeFromTextSize(self.sc1.GetTextExtent("0" * 3))
         )
         self.sc1.Enable(conf.opt["display/foldExpiredMtg"][0])
-        self.st1 = wx.StaticText(self, -1, _("days"))
+        self.st1 = wx.StaticText(stbox1, -1, _("days"))
 
-        self.st2 = wx.StaticText(self, -1, _("Scope extension:"))
-        self.sc2 = wx.SpinCtrl(self, -1, str(conf.opt["display/scopeExtn"]))
+        self.st2 = wx.StaticText(stbox1, -1, _("Scope extension:"))
+        self.sc2 = wx.SpinCtrl(stbox1, -1, str(conf.opt["display/scopeExtn"]))
         self.sc2.SetRange(0, 99999)
         self.sc2.SetMinSize(
             self.sc2.GetSizeFromTextSize(self.sc2.GetTextExtent("0" * 5))
         )
         self.st3 = wx.StaticText(
-            self, -1, _("days, before and after the activated year")
+            stbox1, -1, _("days, before and after the activated year")
         )
 
         # Sizing
@@ -361,32 +361,32 @@ class Printing(wx.Panel):
         # Widgets
         stbox1 = wx.StaticBox(self)
 
-        self.st0 = wx.StaticText(self, -1, _("User templates:"))
+        self.st0 = wx.StaticText(stbox1, -1, _("User templates:"))
         self.tc1 = wx.TextCtrl(
-            self, -1, conf.opt["print/userTempDir"], style=wx.TE_RICH2
+            stbox1, -1, conf.opt["print/userTempDir"], style=wx.TE_RICH2
         )
 
-        self.st1 = wx.StaticText(self, -1, _("Converter:"))
+        self.st1 = wx.StaticText(stbox1, -1, _("Converter:"))
         self.tc2 = wx.TextCtrl(
-            self, -1, conf.opt["print/convCmd"], style=wx.TE_RICH2
+            stbox1, -1, conf.opt["print/convCmd"], style=wx.TE_RICH2
         )
 
         self.cb1 = wx.CheckBox(
-            self, -1, _("Ignore foreground and background colors")
+            stbox1, -1, _("Ignore foreground and background colors")
         )
         self.cb1.SetValue(conf.opt["print/ignColors"])
 
         self.cb2 = wx.CheckBox(
-            self, -1, _("Open 'Save as' dialog before printing")
+            stbox1, -1, _("Open 'Save as' dialog before printing")
         )
         self.cb2.SetValue(conf.opt["print/openSaveDlg"])
 
-        self.cb3 = wx.CheckBox(self, -1, _("Show status while printing"))
+        self.cb3 = wx.CheckBox(stbox1, -1, _("Show status while printing"))
         self.cb3.SetValue(conf.opt["print/showStatus"])
         self.Bind(wx.EVT_CHECKBOX, self.check_box3, self.cb3)
 
         self.cb4 = wx.CheckBox(
-            self,
+            stbox1,
             -1,
             _("Close status automatically if the window loose the focus"),
         )
@@ -440,56 +440,56 @@ class Warnings(wx.Panel):
         # Widgets
         stbox1 = wx.StaticBox(self)
 
-        self.st0 = wx.StaticText(self, -1, _("Warnings when allocating:"))
+        self.st0 = wx.StaticText(stbox1, -1, _("Warnings when allocating:"))
 
         self.cb1 = wx.CheckBox(
-            self, -1, _("Name exist as student within the warning period")
+            stbox1, -1, _("Name exist as student within the warning period")
         )
         self.cb1.SetValue(conf.opt["warning/stdntInPeriod"])
 
         self.cb2 = wx.CheckBox(
-            self, -1, _(r"Name exist as assistant within the warning period")
+            stbox1, -1, _(r"Name exist as assistant within the warning period")
         )
         self.cb2.SetValue(conf.opt["warning/assistInPeriod"])
 
         self.cb3 = wx.CheckBox(
-            self, -1, _("Family name exist as student at same day")
+            stbox1, -1, _("Family name exist as student at same day")
         )
         self.cb3.SetValue(conf.opt["warning/familyNameToStdnt"])
 
         self.cb4 = wx.CheckBox(
-            self, -1, _("Family name exist as assistant at same day")
+            stbox1, -1, _("Family name exist as assistant at same day")
         )
         self.cb4.SetValue(conf.opt["warning/familyNameToAssist"])
 
-        self.cb5 = wx.CheckBox(self, -1, _(r"Allocation note for student"))
+        self.cb5 = wx.CheckBox(stbox1, -1, _(r"Allocation note for student"))
         self.cb5.SetValue(conf.opt["warning/stdntAllocMsg"])
 
-        self.cb6 = wx.CheckBox(self, -1, _(r"Allocation note for assistant"))
+        self.cb6 = wx.CheckBox(stbox1, -1, _(r"Allocation note for assistant"))
         self.cb6.SetValue(conf.opt["warning/assistAllocMsg"])
 
-        self.cb10 = wx.CheckBox(self, -1, _(r"When swapping assignments"))
+        self.cb10 = wx.CheckBox(stbox1, -1, _(r"When swapping assignments"))
         self.cb10.SetValue(conf.opt["warning/atSwapping"])
 
-        self.cb11 = wx.CheckBox(self, -1, _(r"For already allocated names"))
+        self.cb11 = wx.CheckBox(stbox1, -1, _(r"For already allocated names"))
         self.cb11.SetValue(conf.opt["warning/forAssigned"])
 
-        self.cb12 = wx.CheckBox(self, -1, _(r"In the Assignment-Edit-Dialog"))
+        self.cb12 = wx.CheckBox(stbox1, -1, _(r"In the Assignment-Edit-Dialog"))
         self.cb12.SetValue(conf.opt["warning/atNodeDlg"])
 
         self.cb20 = wx.CheckBox(
-            self, -1, _(r"Ignore allocation notes at new-allocating")
+            stbox1, -1, _(r"Ignore allocation notes at new-allocating")
         )
         self.cb20.SetValue(conf.opt["warning/ignAllocMsgForNew"])
 
-        self.st1 = wx.StaticText(self, -1, _("Warning period:"))
-        self.sc1 = wx.SpinCtrl(self, -1, str(conf.opt["warning/period"]))
+        self.st1 = wx.StaticText(stbox1, -1, _("Warning period:"))
+        self.sc1 = wx.SpinCtrl(stbox1, -1, str(conf.opt["warning/period"]))
         self.sc1.SetRange(0, 1000)
         self.sc1.SetMinSize(
             self.sc1.GetSizeFromTextSize(self.sc1.GetTextExtent("0" * 4))
         )
         self.st2 = wx.StaticText(
-            self, -1, _("days, before and after allocation")
+            stbox1, -1, _("days, before and after allocation")
         )
 
         # Sizing
@@ -551,29 +551,29 @@ class Email(wx.Panel):
         # Widgets
         stbox1 = wx.StaticBox(self)
 
-        stbox2 = wx.StaticBox(self, -1, _("My e-mail account"))
+        stbox2 = wx.StaticBox(stbox1, -1, _("My e-mail account"))
 
-        self.st1 = wx.StaticText(self, -1, _("Your name:"))
+        self.st1 = wx.StaticText(stbox2, -1, _("Your name:"))
         self.tc1 = wx.TextCtrl(
-            self,
+            stbox2,
             -1,
             conf.opt["email/userName"],
             size=(300, -1),
             style=wx.TE_RICH2,
         )
 
-        self.st2 = wx.StaticText(self, -1, _("E-Mail address:"))
+        self.st2 = wx.StaticText(stbox2, -1, _("E-Mail address:"))
         self.tc2 = wx.TextCtrl(
-            self,
+            stbox2,
             -1,
             conf.opt["email/address"],
             size=(-1, -1),
             style=wx.TE_RICH2,
         )
 
-        self.st3 = wx.StaticText(self, -1, _("SMTP-server:"))
+        self.st3 = wx.StaticText(stbox2, -1, _("SMTP-server:"))
         self.tc3 = wx.TextCtrl(
-            self,
+            stbox2,
             -1,
             conf.opt["email/smtpHost"],
             size=(-1, -1),
@@ -581,9 +581,9 @@ class Email(wx.Panel):
         )
         self.tc3.SetToolTip(_("The Outgoing SMTP-server"))
 
-        self.st4 = wx.StaticText(self, -1, _("Port:"))
+        self.st4 = wx.StaticText(stbox2, -1, _("Port:"))
         self.tc4 = intctrl.IntCtrl(
-            self,
+            stbox2,
             -1,
             conf.opt["email/smtpPort"],
             size=(50, -1),
@@ -594,37 +594,37 @@ class Email(wx.Panel):
         self.tc4.SetLimited(True)
 
         pwdfile = admin.PwdFile(conf.opt["email/pwdFile"])
-        self.st5 = wx.StaticText(self, -1, _("Password:"))
-        self.pwd_field = ablib.ui.pwddialog.PwdField(self, pwdfile.get_pwd())
+        self.st5 = wx.StaticText(stbox2, -1, _("Password:"))
+        self.pwd_field = ablib.ui.pwddialog.PwdField(stbox2, pwdfile.get_pwd())
         self.pwd_field.pwd_view1.SetToolTip(
             _("The password (stored encrypted in the local user directory)")
         )
 
         self.st6 = wx.StaticText(
-            self, -1, _("Check period for pending notifications:")
+            stbox1, -1, _("Check period for pending notifications:")
         )
-        self.st7 = wx.StaticText(self, -1, _("Maximal"))
-        self.sc1 = wx.SpinCtrl(self, -1, str(conf.opt["email/period"]))
+        self.st7 = wx.StaticText(stbox1, -1, _("Maximal"))
+        self.sc1 = wx.SpinCtrl(stbox1, -1, str(conf.opt["email/period"]))
         self.sc1.SetRange(1, 365)
         self.sc1.SetMinSize(
             self.sc1.GetSizeFromTextSize(self.sc1.GetTextExtent("0" * 3))
         )
-        self.st8 = wx.StaticText(self, -1, _("days, before assignment"))
+        self.st8 = wx.StaticText(stbox1, -1, _("days, before assignment"))
 
         self.cb1 = wx.CheckBox(
-            self, -1, _("Signalize pending notifications in the toolbar")
+            stbox1, -1, _("Signalize pending notifications in the toolbar")
         )
         self.cb1.SetValue(conf.opt["email/signalize"])
 
         self.cb2 = wx.CheckBox(
-            self, -1, _("Attach an iCalendar (.ics) information")
+            stbox1, -1, _("Attach an iCalendar (.ics) information")
         )
         self.cb2.SetValue(conf.opt["email/attachIcs"])
 
-        self.b1 = wx.Button(self, -1, _("Edit message"))
+        self.b1 = wx.Button(stbox1, -1, _("Edit message"))
         self.Bind(wx.EVT_BUTTON, self.edit_email_format, self.b1)
 
-        self.b2 = wx.Button(self, -1, _("Show report"))
+        self.b2 = wx.Button(stbox1, -1, _("Show report"))
         self.Bind(wx.EVT_BUTTON, self.open_logfile, self.b2)
 
         # Sizing
@@ -736,9 +736,9 @@ class Backup(wx.Panel):
         # Widgets
         stbox1 = wx.StaticBox(self)
 
-        stbox2 = wx.StaticBox(self, -1, _("Backup directories"))
+        stbox2 = wx.StaticBox(stbox1, -1, _("Backup directories"))
         self.tc1 = wx.TextCtrl(
-            self,
+            stbox2,
             -1,
             "\n".join(conf.opt["backup/dirs"]),
             size=(-1, 60),
@@ -746,7 +746,7 @@ class Backup(wx.Panel):
         )
 
         self.st1 = wx.StaticText(
-            self,
+            stbox2,
             -1,
             _(
                 "Info: Each line represents "
@@ -757,14 +757,14 @@ class Backup(wx.Panel):
         )
         self.st1.Wrap(400)
 
-        self.st2 = wx.StaticText(self, -1, _("Maximum backups per file:"))
-        self.sc1 = wx.SpinCtrl(self, -1, str(conf.opt["backup/maxnum"]))
+        self.st2 = wx.StaticText(stbox1, -1, _("Maximum backups per file:"))
+        self.sc1 = wx.SpinCtrl(stbox1, -1, str(conf.opt["backup/maxnum"]))
         self.sc1.SetRange(0, 100)
         self.sc1.SetMinSize(
             self.sc1.GetSizeFromTextSize(self.sc1.GetTextExtent("0" * 3))
         )
 
-        self.cb1 = wx.CheckBox(self, -1, _("Create backup also at closing"))
+        self.cb1 = wx.CheckBox(stbox1, -1, _("Create backup also at closing"))
         self.cb1.SetValue(conf.opt["backup/atClosing"])
 
         # Sizing

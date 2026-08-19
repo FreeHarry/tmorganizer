@@ -510,13 +510,13 @@ class ChoiceDatesDialog(wx.Dialog):
         # Create widgets
         stbox1 = wx.StaticBox(self)
 
-        self.dpc1 = DatePickerCtrl(self, -1, style=wx.adv.DP_DROPDOWN)
+        self.dpc1 = DatePickerCtrl(stbox1, -1, style=wx.adv.DP_DROPDOWN)
         if wxdtlow:
             self.dpc1.SetValue(wxdtlow)
 
-        self.st1 = wx.StaticText(self, -1, conf.SYM_ARROW_RIGHT)
+        self.st1 = wx.StaticText(stbox1, -1, conf.SYM_ARROW_RIGHT)
 
-        self.dpc2 = DatePickerCtrl(self, -1, style=wx.adv.DP_DROPDOWN)
+        self.dpc2 = DatePickerCtrl(stbox1, -1, style=wx.adv.DP_DROPDOWN)
         if wxdthigh:
             self.dpc2.SetValue(wxdthigh)
 
@@ -639,9 +639,9 @@ class FilePickerDialog(wx.Dialog):
         # Widgets
         stbox1 = wx.StaticBox(self, -1, "")
 
-        self.st1 = wx.StaticText(self, -1, _("Path:"))
+        self.st1 = wx.StaticText(stbox1, -1, _("Path:"))
         self.fbrowse1 = wx.FilePickerCtrl(
-            self,
+            stbox1,
             -1,
             self.path,
             wildcard=wildcards or ubase.get_fd_wildcards("ALL"),

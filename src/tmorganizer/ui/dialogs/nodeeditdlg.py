@@ -377,41 +377,41 @@ class Description(wx.Panel):
         #
         stbox1 = wx.StaticBox(self, -1, _("Date and Meeting type"))
         stbox1.SetForegroundColour(conf.FG_COLOR_TITLE)
-        self.st1 = wx.StaticText(self, -1, "")
+        self.st1 = wx.StaticText(stbox1, -1, "")
         self.st1.SetMinSize(
             (max(self.st1.GetTextExtent(d)[0] for d in conf.DAYABBR), -1)
         )
         self.st1.Show(len(self.nodes) == 1)
         self.dpc1 = DatePickerCtrl(
-            self, -1, self.node.get_wx_dt(), style=wx.adv.DP_DROPDOWN
+            stbox1, -1, self.node.get_wx_dt(), style=wx.adv.DP_DROPDOWN
         )
         self.dpc1.Show(len(self.nodes) == 1)
         self.dpc1.Bind(wx.adv.EVT_DATE_CHANGED, self.date_changed)
 
         self.tc1 = wx.TextCtrl(
-            self, -1, conf.JOKER, style=wx.TE_RICH2 | wx.TE_READONLY
+            stbox1, -1, conf.JOKER, style=wx.TE_RICH2 | wx.TE_READONLY
         )
         self.tc1.Show(len(self.nodes) > 1)
         if len(self.nodes) > 1:
             self.tc1.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
 
         self.timectrl = TimePickerCtrl(
-            self, size=(-1, -1), style=wx.adv.TP_DEFAULT
+            stbox1, size=(-1, -1), style=wx.adv.TP_DEFAULT
         )
         self.timectrl.SetTime(common_time.hour, common_time.minute, 0)
         self.Bind(wx.adv.EVT_TIME_CHANGED, self.time_changed, self.timectrl)
         self.date_changed(None)
 
-        self.cmb1 = BitmapComboBox(self, -1, "", style=wx.CB_READONLY)
+        self.cmb1 = BitmapComboBox(stbox1, -1, "", style=wx.CB_READONLY)
         self.build_mtype_list()
 
         #
         stbox2 = wx.StaticBox(self, -1, _("Type, Title and Length"))
         stbox2.SetForegroundColour(conf.FG_COLOR_TITLE)
-        self.cmb2 = BitmapComboBox(self, -1, "", style=wx.CB_READONLY)
+        self.cmb2 = BitmapComboBox(stbox2, -1, "", style=wx.CB_READONLY)
 
         self.tc2 = wx.TextCtrl(
-            self,
+            stbox2,
             -1,
             self.node.title,
             size=(280, -1),
@@ -423,14 +423,14 @@ class Description(wx.Panel):
 
         bmp = imglib.bmp(r"stopwatch")
         length = self.node.length[1] or str(self.node.length[0])
-        self.sb1 = wx.StaticBitmap(self, -1, bmp)
+        self.sb1 = wx.StaticBitmap(stbox2, -1, bmp)
         self.tc3 = wx.TextCtrl(
-            self, -1, length, size=(100, -1), style=wx.TE_RIGHT
+            stbox2, -1, length, size=(100, -1), style=wx.TE_RIGHT
         )
         self.tc3.SetToolTip(_("Length (in minutes)"))
         self.tc3.Bind(wx.EVT_KEY_DOWN, self.key_own_spin_ctrl)
         self.spinb2 = wx.SpinButton(
-            self,
+            stbox2,
             -1,
             size=(-1, self.tc3.GetSize().height),
             style=wx.SP_VERTICAL | wx.SP_WRAP,
@@ -441,13 +441,13 @@ class Description(wx.Panel):
             self.tc3.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
 
         bmp = imglib.bmp(r"topic-catalog")
-        self.btn_title = wx.Button(self, -1, style=wx.BU_EXACTFIT)
+        self.btn_title = wx.Button(stbox2, -1, style=wx.BU_EXACTFIT)
         self.btn_title.SetToolTip(_("Choose title from topic catalog"))
         self.btn_title.SetBitmap(bmp)
         self.Bind(wx.EVT_BUTTON, self.choose_title, self.btn_title)
 
-        self.st_gap = wx.StaticText(self, -1, _("Extra:"))
-        self.sc1 = wx.SpinCtrl(self, -1, str(self.node.gap))
+        self.st_gap = wx.StaticText(stbox2, -1, _("Extra:"))
+        self.sc1 = wx.SpinCtrl(stbox2, -1, str(self.node.gap))
         self.sc1.SetToolTip(
             _("Extra distance to the next assignment (in minutes)")
         )
@@ -462,7 +462,7 @@ class Description(wx.Panel):
         stbox3 = wx.StaticBox(self, -1, _("Scheme"))
         stbox3.SetForegroundColour(conf.FG_COLOR_TITLE)
         self.tc4 = wx.TextCtrl(
-            self,
+            stbox3,
             -1,
             self.node.scheme,
             size=(-1, 100),
@@ -475,10 +475,10 @@ class Description(wx.Panel):
         stbox4 = wx.StaticBox(self, -1, _("Study"))
         stbox4.SetForegroundColour(conf.FG_COLOR_TITLE)
         self.build_atype_list()
-        self.tc5 = wx.TextCtrl(self, -1, "", style=wx.TE_RICH2 | wx.TE_READONLY)
+        self.tc5 = wx.TextCtrl(stbox4, -1, "", style=wx.TE_RICH2 | wx.TE_READONLY)
 
         bmp = imglib.bmp(r"study-edit")
-        self.btn_study = wx.Button(self, -1, style=wx.BU_EXACTFIT)
+        self.btn_study = wx.Button(stbox4, -1, style=wx.BU_EXACTFIT)
         self.btn_study.SetToolTip(_("Edit study"))
         self.btn_study.SetBitmap(bmp)
         self.Bind(wx.EVT_BUTTON, self.edit_study, self.btn_study)
@@ -708,7 +708,7 @@ class Comment(wx.Panel):
         stbox1 = wx.StaticBox(self)
 
         self.tc1 = wx.TextCtrl(
-            self,
+            stbox1,
             -1,
             self.node.comment,
             size=(-1, 60),

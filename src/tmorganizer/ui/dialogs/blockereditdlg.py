@@ -42,11 +42,11 @@ class BlockerEditDialog(wx.Dialog):
 
         # Create widgets
         stbox1 = wx.StaticBox(self, -1, _("Meeting type and date range"))
-        self.cmb1 = BitmapComboBox(self, -1, "", style=wx.CB_READONLY)
+        self.cmb1 = BitmapComboBox(stbox1, -1, "", style=wx.CB_READONLY)
         self.build_mtype_list()
 
         self.dpc1 = DatePickerCtrl(
-            self,
+            stbox1,
             -1,
             style=(
                 self.start
@@ -63,11 +63,11 @@ class BlockerEditDialog(wx.Dialog):
         self.dpc1.Bind(wx.adv.EVT_DATE_CHANGED, self.start_date_changed)
         self.dpc1.Enable(self.dates_enabled)
 
-        self.st1 = wx.StaticText(self, -1, conf.SYM_ARROW_RIGHT)
+        self.st1 = wx.StaticText(stbox1, -1, conf.SYM_ARROW_RIGHT)
         self.st1.Bind(wx.EVT_LEFT_DCLICK, self.duplicate_date)
 
         self.dpc2 = DatePickerCtrl(
-            self,
+            stbox1,
             -1,
             style=(
                 self.end
@@ -85,7 +85,7 @@ class BlockerEditDialog(wx.Dialog):
 
         stbox2 = wx.StaticBox(self, -1, _("Comment"))
         self.tc2 = wx.TextCtrl(
-            self,
+            stbox2,
             -1,
             self.comment,
             size=(300, 100),

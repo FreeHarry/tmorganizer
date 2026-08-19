@@ -38,17 +38,17 @@ class AbsenceEditDialog(wx.Dialog):
 
         # Create widgets
         stbox1 = wx.StaticBox(self, -1, _("Students and date range"))
-        self.tc1 = wx.TextCtrl(self, -1, "", style=wx.TE_RICH2 | wx.TE_READONLY)
+        self.tc1 = wx.TextCtrl(stbox1, -1, "", style=wx.TE_RICH2 | wx.TE_READONLY)
         self.update_names()
 
         bmp = imglib.bmp(r"group-edit")
-        self.btn_edit = wx.Button(self, -1, style=wx.BU_EXACTFIT)
+        self.btn_edit = wx.Button(stbox1, -1, style=wx.BU_EXACTFIT)
         self.btn_edit.SetToolTip(_("Select names"))
         self.btn_edit.SetBitmap(bmp)
         self.Bind(wx.EVT_BUTTON, self.edit_names, self.btn_edit)
 
         self.dpc1 = DatePickerCtrl(
-            self,
+            stbox1,
             -1,
             style=(
                 self.start
@@ -64,11 +64,11 @@ class AbsenceEditDialog(wx.Dialog):
             self.dpc1.SetValue(ubase.conv_pydt2wxdt(self.start))
         self.dpc1.Bind(wx.adv.EVT_DATE_CHANGED, self.start_date_changed)
 
-        self.st1 = wx.StaticText(self, -1, conf.SYM_ARROW_RIGHT)
+        self.st1 = wx.StaticText(stbox1, -1, conf.SYM_ARROW_RIGHT)
         self.st1.Bind(wx.EVT_LEFT_DCLICK, self.duplicate_date)
 
         self.dpc2 = DatePickerCtrl(
-            self,
+            stbox1,
             -1,
             style=(
                 self.end
@@ -85,7 +85,7 @@ class AbsenceEditDialog(wx.Dialog):
 
         stbox2 = wx.StaticBox(self, -1, _("Comment"))
         self.tc2 = wx.TextCtrl(
-            self,
+            stbox2,
             -1,
             self.comment,
             size=(300, 100),

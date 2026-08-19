@@ -277,7 +277,7 @@ class ImportDialog(wx.Dialog):
         stbox1 = wx.StaticBox(self, -1, "")
 
         self.st1 = wx.StaticText(
-            self, -1, _("Import mode:"), style=wx.ST_NO_AUTORESIZE
+            stbox1, -1, _("Import mode:"), style=wx.ST_NO_AUTORESIZE
         )
         self.st1.SetToolTip(
             _(
@@ -287,26 +287,26 @@ class ImportDialog(wx.Dialog):
         )
         self.st1.SetForegroundColour(conf.FG_COLOR_TITLE)
 
-        self.btn_allocate = wx.Button(self, -1, _("Allocate"))
+        self.btn_allocate = wx.Button(stbox1, -1, _("Allocate"))
         self.btn_allocate.SetBackgroundColour(COLOR_ALLOCATE)
         self.btn_allocate.SetToolTip(_("Allocate the value new if blank"))
         self.Bind(wx.EVT_BUTTON, self.grid.set_alloc_state, self.btn_allocate)
 
-        self.btn_replace = wx.Button(self, -1, _("Replace"))
+        self.btn_replace = wx.Button(stbox1, -1, _("Replace"))
         self.btn_replace.SetBackgroundColour(COLOR_REPLACE)
         self.btn_replace.SetToolTip(
             _("Replace the old value with the new value")
         )
         self.Bind(wx.EVT_BUTTON, self.grid.set_replace_state, self.btn_replace)
 
-        self.btn_combine = wx.Button(self, -1, _("Combine"))
+        self.btn_combine = wx.Button(stbox1, -1, _("Combine"))
         self.btn_combine.SetBackgroundColour(COLOR_COMBINE)
         self.btn_combine.SetToolTip(
             _("Combine the old value with the new value")
         )
         self.Bind(wx.EVT_BUTTON, self.grid.set_combine_state, self.btn_combine)
 
-        self.btn_ignore = wx.Button(self, -1, _("Ignore"))
+        self.btn_ignore = wx.Button(stbox1, -1, _("Ignore"))
         self.btn_ignore.SetBackgroundColour(COLOR_IGNORE)
         self.btn_ignore.SetToolTip(_("Ignore the value"))
         self.Bind(wx.EVT_BUTTON, self.grid.set_ignore_state, self.btn_ignore)

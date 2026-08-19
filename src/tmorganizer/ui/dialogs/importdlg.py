@@ -119,11 +119,11 @@ class ImportDialog(wx.Dialog):
 
         # Create widgets
         stbox1 = wx.StaticBox(self)
-        self.importlist = ImportList(self)
+        self.importlist = ImportList(stbox1)
         self.importlist.Bind(wx.EVT_LIST_CACHE_HINT, self.cache_changed)
 
         self.cmb1 = wx.ComboBox(
-            self,
+            stbox1,
             -1,
             "",
             size=(-1, -1),
@@ -137,7 +137,7 @@ class ImportDialog(wx.Dialog):
         self.cmb1.Bind(wx.EVT_COMBOBOX, self.time_changed)
 
         self.timectrl = TimePickerCtrl(
-            self, size=(-1, -1), style=wx.adv.TP_DEFAULT
+            stbox1, size=(-1, -1), style=wx.adv.TP_DEFAULT
         )
         self.timectrl.SetTime(*map(int, tvalues[1].split(":")), 0)
         self.timectrl.SetToolTip(
@@ -145,10 +145,10 @@ class ImportDialog(wx.Dialog):
         )
         self.Bind(wx.adv.EVT_TIME_CHANGED, self.time_changed, self.timectrl)
 
-        self.st1 = wx.StaticText(self, -1, _("Song/Prayer:"))
+        self.st1 = wx.StaticText(stbox1, -1, _("Song/Prayer:"))
         items = [str(n) for n in range(0, 60)]
         self.cmb2 = wx.ComboBox(
-            self,
+            stbox1,
             -1,
             str(tvalues[2]),
             choices=items,
@@ -156,11 +156,11 @@ class ImportDialog(wx.Dialog):
             style=wx.CB_READONLY,
         )
         self.cmb2.SetToolTip(_("Default length for Song/Prayer"))
-        self.st2 = wx.StaticText(self, -1, _("min"))
-        self.st3 = wx.StaticText(self, -1, _("Counsel:"))
+        self.st2 = wx.StaticText(stbox1, -1, _("min"))
+        self.st3 = wx.StaticText(stbox1, -1, _("Counsel:"))
         items = [str(n) for n in range(0, 60)]
         self.cmb3 = wx.ComboBox(
-            self,
+            stbox1,
             -1,
             str(tvalues[3]),
             choices=items,
@@ -168,7 +168,7 @@ class ImportDialog(wx.Dialog):
             style=wx.CB_READONLY,
         )
         self.cmb3.SetToolTip(_("Default length for the Counsel"))
-        self.st4 = wx.StaticText(self, -1, _("min"))
+        self.st4 = wx.StaticText(stbox1, -1, _("min"))
 
         self.st5 = wx.StaticText(self, -1, "")
 

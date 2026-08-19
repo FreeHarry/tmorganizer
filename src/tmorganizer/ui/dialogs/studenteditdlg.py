@@ -327,21 +327,21 @@ class Student(wx.Panel):
         # Widgets
         stbox1 = wx.StaticBox(self)
 
-        self.st1 = wx.StaticText(self, -1, _("Name:"))
+        self.st1 = wx.StaticText(stbox1, -1, _("Name:"))
         self.tc1 = wx.TextCtrl(
-            self, -1, self.student.name[0], size=(-1, -1), style=wx.TE_RICH2
+            stbox1, -1, self.student.name[0], size=(-1, -1), style=wx.TE_RICH2
         )
         self.tc1.Bind(wx.EVT_TEXT, self.change_name)
 
-        self.st2 = wx.StaticText(self, -1, _("Firstname:"))
+        self.st2 = wx.StaticText(stbox1, -1, _("Firstname:"))
         self.tc2 = wx.TextCtrl(
-            self, -1, self.student.name[1], size=(-1, -1), style=wx.TE_RICH2
+            stbox1, -1, self.student.name[1], size=(-1, -1), style=wx.TE_RICH2
         )
         self.tc2.Bind(wx.EVT_TEXT, self.change_name)
 
-        self.st3 = wx.StaticText(self, -1, _("Abbr.:"))
+        self.st3 = wx.StaticText(stbox1, -1, _("Abbr.:"))
         self.tc3 = wx.TextCtrl(
-            self, -1, self.student.afname, size=(80, -1), style=wx.TE_RICH2
+            stbox1, -1, self.student.afname, size=(80, -1), style=wx.TE_RICH2
         )
         self.tc3.Bind(wx.EVT_TEXT, self.abbrv_fristname)
         self.abbrv_fristname()
@@ -349,31 +349,31 @@ class Student(wx.Panel):
             self.tc3.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
 
         bmp = imglib.bmp(r"abbreviate")
-        self.btn_gen_af = wx.Button(self, -1, style=wx.BU_EXACTFIT)
+        self.btn_gen_af = wx.Button(stbox1, -1, style=wx.BU_EXACTFIT)
         self.btn_gen_af.SetToolTip(_("Auto-generate abbreviated firstname"))
         self.btn_gen_af.SetBitmap(bmp)
         self.Bind(
             wx.EVT_BUTTON, self.gen_firstname_abbreviation, self.btn_gen_af
         )
 
-        stbox2 = wx.StaticBox(self, -1, "")
+        stbox2 = wx.StaticBox(stbox1, -1, "")
         style = wx.CHK_3STATE
         if self.student.male == wx.CHK_UNDETERMINED:
             style = style | wx.CHK_ALLOW_3RD_STATE_FOR_USER
-        self.cb1 = wx.CheckBox(self, -1, _("Male"), style=style)
+        self.cb1 = wx.CheckBox(stbox2, -1, _("Male"), style=style)
         self.cb1.Set3StateValue(self.student.male)
         self.Bind(wx.EVT_CHECKBOX, self.check_box, self.cb1)
 
         style = wx.CHK_3STATE
         if self.student.female == wx.CHK_UNDETERMINED:
             style = style | wx.CHK_ALLOW_3RD_STATE_FOR_USER
-        self.cb2 = wx.CheckBox(self, -1, _("Female"), style=style)
+        self.cb2 = wx.CheckBox(stbox2, -1, _("Female"), style=style)
         self.cb2.Set3StateValue(self.student.female)
         self.Bind(wx.EVT_CHECKBOX, self.check_box, self.cb2)
 
-        self.st4 = wx.StaticText(self, -1, _("Congregation:"))
+        self.st4 = wx.StaticText(stbox1, -1, _("Congregation:"))
         self.tc4 = wx.TextCtrl(
-            self,
+            stbox1,
             -1,
             self.student.congregation,
             size=(-1, -1),
@@ -385,14 +385,14 @@ class Student(wx.Panel):
         style = wx.CHK_3STATE
         if self.student.extern == wx.CHK_UNDETERMINED:
             style = style | wx.CHK_ALLOW_3RD_STATE_FOR_USER
-        self.cb3 = wx.CheckBox(self, -1, _("Extern"), style=style)
+        self.cb3 = wx.CheckBox(stbox1, -1, _("Extern"), style=style)
         self.cb3.SetToolTip(
             _("Student is considered to be from another congregation.")
         )
         self.cb3.Set3StateValue(self.student.extern)
 
         bmp = imglib.bmp(r"properties-apply")
-        self.btn_apply_fpp = wx.Button(self, -1, style=wx.BU_EXACTFIT)
+        self.btn_apply_fpp = wx.Button(stbox1, -1, style=wx.BU_EXACTFIT)
         self.btn_apply_fpp.SetToolTip(
             _("Apply the congregation from project properties")
         )
@@ -401,23 +401,23 @@ class Student(wx.Panel):
             wx.EVT_BUTTON, self.apply_from_proj_properties, self.btn_apply_fpp
         )
 
-        self.st5 = wx.StaticText(self, -1, _("Phone no.:"))
+        self.st5 = wx.StaticText(stbox1, -1, _("Phone no.:"))
         self.tc5 = wx.TextCtrl(
-            self, -1, self.student.phone_no, size=(-1, -1), style=wx.TE_RICH2
+            stbox1, -1, self.student.phone_no, size=(-1, -1), style=wx.TE_RICH2
         )
         if self.student.phone_no == conf.JOKER:
             self.tc5.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
 
-        self.st6 = wx.StaticText(self, -1, _("E-Mail:"))
+        self.st6 = wx.StaticText(stbox1, -1, _("E-Mail:"))
         self.tc6 = wx.TextCtrl(
-            self, -1, self.student.mailto, size=(-1, -1), style=wx.TE_RICH2
+            stbox1, -1, self.student.mailto, size=(-1, -1), style=wx.TE_RICH2
         )
         if self.student.mailto == conf.JOKER:
             self.tc6.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
 
-        self.st7 = wx.StaticText(self, -1, _("Comment:"))
+        self.st7 = wx.StaticText(stbox1, -1, _("Comment:"))
         self.tc7 = wx.TextCtrl(
-            self,
+            stbox1,
             -1,
             self.student.comment,
             size=(400, 80),
@@ -454,7 +454,7 @@ class Student(wx.Panel):
         sizer5.Add(sizer4, 1, wx.EXPAND)
         sizer5.Add(wx.Size(-1, -1), 1, wx.ALIGN_CENTER_VERTICAL)
         sizer5.Add(sizer3, 0, wx.EXPAND)
-        sizer5.Add(wx.StaticLine(self), 1, wx.EXPAND | wx.ALL, 4)
+        sizer5.Add(wx.StaticLine(stbox1), 1, wx.EXPAND | wx.ALL, 4)
         sizer5.Add(wx.Size(-1, -1), 1, wx.EXPAND | wx.ALL, 4)
         sizer5.Add(self.st4, 1, wx.ALIGN_CENTER_VERTICAL)
         sizer5.Add(sizer4_1, 1, wx.EXPAND)
@@ -557,10 +557,10 @@ class StudentGroups(wx.Panel):
 
         # Widgets
         stbox1 = wx.StaticBox(self)
-        self.spanel = scrollPanel.ScrolledPanel(self, -1)
+        self.spanel = scrollPanel.ScrolledPanel(stbox1, -1)
 
         self.st1 = wx.StaticText(
-            self, -1, _("(Note: The selection should not be contradictory!)")
+            stbox1, -1, _("(Note: The selection should not be contradictory!)")
         )
 
         # Box for controls
@@ -575,7 +575,7 @@ class StudentGroups(wx.Panel):
 
         sizer2 = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
         sizer2.Add(self.spanel, 1, wx.EXPAND | wx.ALL, 2)
-        sizer2.Add(wx.StaticLine(self), 0, wx.EXPAND | wx.ALL, 2)
+        sizer2.Add(wx.StaticLine(stbox1), 0, wx.EXPAND | wx.ALL, 2)
         sizer2.Add(self.st1, 0, wx.EXPAND | wx.ALL, 2)
 
         self.SetSizer(sizer2)
@@ -643,13 +643,13 @@ class StudentAllocation(wx.Panel):
         # Widgets
         stbox1 = wx.StaticBox(self)
 
-        self.st1 = wx.StaticText(self, -1, _("Student mode:"))
-        self.cmb1 = wx.ComboBox(self, -1, "", style=wx.CB_READONLY)
+        self.st1 = wx.StaticText(stbox1, -1, _("Student mode:"))
+        self.cmb1 = wx.ComboBox(stbox1, -1, "", style=wx.CB_READONLY)
         self.build_student_mode_list()
 
-        self.st2 = wx.StaticText(self, -1, _("Priority:"))
+        self.st2 = wx.StaticText(stbox1, -1, _("Priority:"))
         self.slider = wx.Slider(
-            self,
+            stbox1,
             -1,
             int(self.student.aprio / 10),
             -31,
@@ -658,7 +658,7 @@ class StudentAllocation(wx.Panel):
         )
         self.slider.Bind(wx.EVT_SCROLL, self.change_priority)
         self.scroll_label = wx.StaticText(
-            self,
+            stbox1,
             -1,
             get_prio_string(0),
             size=(-1, -1),
@@ -666,9 +666,9 @@ class StudentAllocation(wx.Panel):
         )
         self.scroll_label.Bind(wx.EVT_LEFT_DCLICK, self.slider_left_double)
 
-        self.st4 = wx.StaticText(self, -1, _("Allocation note:"))
+        self.st4 = wx.StaticText(stbox1, -1, _("Allocation note:"))
         self.tc1 = wx.TextCtrl(
-            self,
+            stbox1,
             -1,
             self.student.amsg,
             size=(-1, 80),
@@ -683,7 +683,7 @@ class StudentAllocation(wx.Panel):
         sizer = wx.BoxSizer(wx.HORIZONTAL)
         sizer.Add(self.cmb1, 0, wx.EXPAND | wx.RIGHT, 0)
         sizer.Add(
-            wx.StaticLine(self, style=wx.LI_VERTICAL),
+            wx.StaticLine(stbox1, style=wx.LI_VERTICAL),
             0,
             wx.EXPAND | wx.RIGHT | wx.LEFT,
             10,
@@ -703,7 +703,7 @@ class StudentAllocation(wx.Panel):
 
         sizer4 = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
         sizer4.Add(sizer2, 0, wx.EXPAND | wx.ALL, 2)
-        sizer4.Add(wx.StaticLine(self), 0, wx.EXPAND | wx.ALL, 2)
+        sizer4.Add(wx.StaticLine(stbox1), 0, wx.EXPAND | wx.ALL, 2)
         sizer4.Add(sizer3, 1, wx.EXPAND | wx.ALL, 2)
 
         self.SetSizer(sizer4)

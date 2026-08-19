@@ -69,11 +69,11 @@ class MailFormatDialog(wx.Dialog):
 
         # Build widgets now
         stbox1 = wx.StaticBox(self, -1, _("Subject"))
-        self.subject_view = wx.TextCtrl(self, -1, subject, style=wx.TE_RICH)
+        self.subject_view = wx.TextCtrl(stbox1, -1, subject, style=wx.TE_RICH)
 
         #
         stbox2 = wx.StaticBox(self, -1, _("Notification message"))
-        self.textview = StcHtmlTextCtrl(self, style=wx.BORDER_NONE)
+        self.textview = StcHtmlTextCtrl(stbox2, style=wx.BORDER_NONE)
         self.textview.SetText(htmlmessage)
 
         # Buttons

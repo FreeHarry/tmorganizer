@@ -108,17 +108,17 @@ class StudyEditDialog(wx.Dialog):
 
         # Create widgets
         stbox1 = wx.StaticBox(self, -1, _("Study source"))
-        self.cmb1 = BitmapComboBox(self, -1, "", style=wx.CB_READONLY)
+        self.cmb1 = BitmapComboBox(stbox1, -1, "", style=wx.CB_READONLY)
         self.cmb1.Bind(wx.EVT_COMBOBOX, self.combo_box1)
         self.fill_combo_box1()
 
         stbox2 = wx.StaticBox(self, -1, _("Studies"))
-        self.studylist = StudyList(self)
+        self.studylist = StudyList(stbox2)
         self.studylist.Bind(wx.EVT_LIST_ITEM_ACTIVATED, self.commit)
 
-        self.st1 = wx.StaticText(self, -1, _("Point:"))
+        self.st1 = wx.StaticText(stbox2, -1, _("Point:"))
         self.tc1 = wx.TextCtrl(
-            self,
+            stbox2,
             -1,
             str(self.node.study_point or ""),
             size=(50, -1),
@@ -126,7 +126,7 @@ class StudyEditDialog(wx.Dialog):
         )
 
         bmp = imglib.bmp(r"unselect")
-        self.btn_del1 = wx.Button(self, -1, style=wx.BU_EXACTFIT)
+        self.btn_del1 = wx.Button(stbox2, -1, style=wx.BU_EXACTFIT)
         self.btn_del1.SetToolTip(_("Remove selection"))
         self.btn_del1.SetBitmap(bmp)
         self.Bind(wx.EVT_BUTTON, self.clear_study, self.btn_del1)

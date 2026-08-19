@@ -122,7 +122,7 @@ class TopicChoiceDialog(wx.Dialog):
         stbox1 = wx.StaticBox(self, -1, _("Meeting context and Topic category"))
 
         # Meeting context selection
-        self.cmb1 = wx.ComboBox(self, -1, "", style=wx.CB_READONLY)
+        self.cmb1 = wx.ComboBox(stbox1, -1, "", style=wx.CB_READONLY)
         self.cmb1.SetToolTip(_("Meeting context"))
         self.cmb1.SetValue("")
         self.cmb1.Bind(wx.EVT_COMBOBOX, self.meeting_context_sel_changed)
@@ -130,18 +130,18 @@ class TopicChoiceDialog(wx.Dialog):
         self.update_meeting_context(self.node.get_mtyp_str())
 
         # Category selection
-        self.cmb2 = BitmapComboBox(self, -1, "", style=wx.CB_READONLY)
+        self.cmb2 = BitmapComboBox(stbox1, -1, "", style=wx.CB_READONLY)
         self.cmb2.Bind(wx.EVT_COMBOBOX, self.topic_category_sel_changed)
         self.cmb2.SetMinSize((self.cmb2.GetTextExtent("0" * 40).x, -1))
         self.update_topic_category_list(conf.opt["tdlg/categorySel"])
 
         # Topic search
-        self.searchc1 = searchctrl.SearchCtrl(self)
+        stbox2 = wx.StaticBox(self, -1, _("Topics"))
+        self.searchc1 = searchctrl.SearchCtrl(stbox2)
         self.searchc1.Bind(wx.EVT_TEXT, self.search)
 
         # Lists
-        stbox2 = wx.StaticBox(self, -1, _("Topics"))
-        self.topiclist = TopicList(self)
+        self.topiclist = TopicList(stbox2)
         self.topiclist.Bind(wx.EVT_LIST_ITEM_ACTIVATED, self.commit)
         self.topiclist.Bind(wx.EVT_LIST_ITEM_SELECTED, self.topic_sel_changed)
 
@@ -149,11 +149,11 @@ class TopicChoiceDialog(wx.Dialog):
         self.topiclist.lrt_scheduler = self.lrt_scheduler
 
         self.nodelist = nodelist.NodeList(
-            self, columns=nodelist.REDUCED_COLUMNS, size=(50, -1)
+            stbox2, columns=nodelist.REDUCED_COLUMNS, size=(50, -1)
         )
 
         self.st1 = wx.StaticText(
-            self,
+            stbox2,
             -1,
             _("Number and date are based on the selected meeting context."),
         )

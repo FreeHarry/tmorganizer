@@ -58,7 +58,7 @@ class AllocDialog(wx.Dialog):
         #
         stbox1 = wx.StaticBox(self, -1, _("Assignment"))
         self.st1 = wx.StaticText(
-            self,
+            stbox1,
             -1,
             "",
             size=(-1, 32),
@@ -68,36 +68,36 @@ class AllocDialog(wx.Dialog):
 
         stbox2 = wx.StaticBox(self, -1, _("Type and mode"))
         self.cmb1 = BitmapComboBox(
-            self, -1, "", size=(150, -1), style=wx.CB_READONLY
+            stbox2, -1, "", size=(150, -1), style=wx.CB_READONLY
         )
         self.cmb1.Bind(wx.EVT_COMBOBOX, self.combo_box1)
 
         self.cmb2 = BitmapComboBox(
-            self, -1, "", size=(150, -1), style=wx.CB_READONLY
+            stbox2, -1, "", size=(150, -1), style=wx.CB_READONLY
         )
         self.cmb2.Bind(wx.EVT_COMBOBOX, self.combo_box2)
 
-        self.st2 = wx.StaticText(self, -1, "")
+        self.st2 = wx.StaticText(stbox2, -1, "")
         self.st2.SetFont(self.st2.GetFont().Bold())
 
         bmp = imglib.bmp(r"group-edit")
-        self.btn_names = wx.Button(self, -1, style=wx.BU_EXACTFIT)
+        self.btn_names = wx.Button(stbox2, -1, style=wx.BU_EXACTFIT)
         self.btn_names.SetToolTip(_("Edit names"))
         self.btn_names.SetBitmap(bmp)
         self.Bind(wx.EVT_BUTTON, self.edit_names, self.btn_names)
 
         stbox3 = wx.StaticBox(self, -1, _("Study"))
-        self.tc1 = wx.TextCtrl(self, -1, "", style=wx.TE_RICH2 | wx.TE_READONLY)
+        self.tc1 = wx.TextCtrl(stbox3, -1, "", style=wx.TE_RICH2 | wx.TE_READONLY)
 
         bmp = imglib.bmp(r"study-edit")
-        self.btn_study = wx.Button(self, -1, style=wx.BU_EXACTFIT)
+        self.btn_study = wx.Button(stbox3, -1, style=wx.BU_EXACTFIT)
         self.btn_study.SetToolTip(_("Edit study"))
         self.btn_study.SetBitmap(bmp)
         self.Bind(wx.EVT_BUTTON, self.edit_study, self.btn_study)
 
         stbox4 = wx.StaticBox(self, -1, _("Allocation note"))
         self.tc2 = wx.TextCtrl(
-            self, -1, "", size=(-1, 60), style=wx.TE_MULTILINE | wx.TE_RICH2
+            stbox4, -1, "", size=(-1, 60), style=wx.TE_MULTILINE | wx.TE_RICH2
         )
         self.tc2.SetForegroundColour(conf.FG_COLOR_IMPORTANT)
         self.tc2.SetToolTip(

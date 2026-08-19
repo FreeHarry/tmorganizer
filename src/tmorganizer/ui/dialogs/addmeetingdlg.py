@@ -60,7 +60,7 @@ class AddMeetingDialog(wx.Dialog):
         stbox1 = wx.StaticBox(self, -1, _("Model"))
         stbox1.SetForegroundColour(conf.FG_COLOR_TITLE)
 
-        self.cmb1 = BitmapComboBox(self, -1, "")
+        self.cmb1 = BitmapComboBox(stbox1, -1, "")
         bmp = imglib.bmp(r"mnode")
         for name, node in sorted(conf.p.mmodels.models.items()):
             self.cmb1.Append(name, bmp)
@@ -70,17 +70,17 @@ class AddMeetingDialog(wx.Dialog):
         stbox2 = wx.StaticBox(self, -1, _("Start"))
         stbox2.SetForegroundColour(conf.FG_COLOR_TITLE)
 
-        self.st1 = wx.StaticText(self, -1, "")
+        self.st1 = wx.StaticText(stbox2, -1, "")
         self.st1.SetMinSize(
             (max(self.st1.GetTextExtent(d)[0] for d in conf.DAYABBR), -1)
         )
         self.dpc1 = DatePickerCtrl(
-            self, -1, wxdt_start, style=wx.adv.DP_DROPDOWN
+            stbox2, -1, wxdt_start, style=wx.adv.DP_DROPDOWN
         )
         self.dpc1.Bind(wx.adv.EVT_DATE_CHANGED, self.update_summary)
 
         self.timectrl = TimePickerCtrl(
-            self, size=(-1, -1), style=wx.adv.TP_DEFAULT
+            stbox2, size=(-1, -1), style=wx.adv.TP_DEFAULT
         )
         self.timectrl.SetTime(pydt_start.hour, pydt_start.minute, 0)
         self.Bind(wx.adv.EVT_TIME_CHANGED, self.update_summary, self.timectrl)
@@ -89,11 +89,11 @@ class AddMeetingDialog(wx.Dialog):
         stbox3 = wx.StaticBox(self, -1, _("Pattern"))
         stbox3.SetForegroundColour(conf.FG_COLOR_TITLE)
 
-        self.st2 = wx.StaticText(self, -1, _("All"))
+        self.st2 = wx.StaticText(stbox3, -1, _("All"))
 
         items = [str(n) for n in range(1, 31)]
         self.cmb2 = wx.ComboBox(
-            self,
+            stbox3,
             -1,
             items[0],
             choices=items,
@@ -104,7 +104,7 @@ class AddMeetingDialog(wx.Dialog):
 
         items = [_("Weeks"), _("Months")]
         self.cmb3 = wx.ComboBox(
-            self,
+            stbox3,
             -1,
             items[0],
             choices=items,
@@ -113,44 +113,44 @@ class AddMeetingDialog(wx.Dialog):
         )
         self.cmb3.Bind(wx.EVT_COMBOBOX, self.combo_box)
 
-        self.st3 = wx.StaticText(self, -1, _("at"))
+        self.st3 = wx.StaticText(stbox3, -1, _("at"))
 
-        self.btn_mweeks = wx.Button(self, -1, "", style=wx.BU_EXACTFIT)
+        self.btn_mweeks = wx.Button(stbox3, -1, "", style=wx.BU_EXACTFIT)
         self.Bind(wx.EVT_BUTTON, self.button_mweeks, self.btn_mweeks)
 
-        self.btn_wdays = wx.Button(self, -1, "", style=wx.BU_EXACTFIT)
+        self.btn_wdays = wx.Button(stbox3, -1, "", style=wx.BU_EXACTFIT)
         self.Bind(wx.EVT_BUTTON, self.button_wdays, self.btn_wdays)
 
         #
         stbox4 = wx.StaticBox(self, -1, _("End"))
         stbox4.SetForegroundColour(conf.FG_COLOR_TITLE)
 
-        self.cb1 = wx.CheckBox(self, -1, _("After"))
+        self.cb1 = wx.CheckBox(stbox4, -1, _("After"))
         self.cb1.Bind(wx.EVT_CHECKBOX, self.check_box)
         self.cb1.SetValue(pydt_start == pydt_end)
-        self.sc2 = wx.SpinCtrl(self, -1, "1")
+        self.sc2 = wx.SpinCtrl(stbox4, -1, "1")
         self.sc2.SetRange(0, 999)
         self.sc2.SetMinSize(
             self.sc2.GetSizeFromTextSize(self.sc2.GetTextExtent("0" * 3))
         )
         self.sc2.Bind(wx.EVT_SPINCTRL, self.update_summary)
 
-        self.st4 = wx.StaticText(self, -1, _("meetings"))
+        self.st4 = wx.StaticText(stbox4, -1, _("meetings"))
 
-        self.cb2 = wx.CheckBox(self, -1, "")
+        self.cb2 = wx.CheckBox(stbox4, -1, "")
         self.cb2.Bind(wx.EVT_CHECKBOX, self.check_box)
         self.cb2.SetValue(pydt_start != pydt_end)
-        self.st5 = wx.StaticText(self, -1, "", style=wx.ALIGN_RIGHT)
+        self.st5 = wx.StaticText(stbox4, -1, "", style=wx.ALIGN_RIGHT)
         self.st5.SetMinSize(
             (max(self.st5.GetTextExtent(d)[0] for d in conf.DAYABBR), -1)
         )
-        self.dpc2 = DatePickerCtrl(self, -1, wxdt_end, style=wx.adv.DP_DROPDOWN)
+        self.dpc2 = DatePickerCtrl(stbox4, -1, wxdt_end, style=wx.adv.DP_DROPDOWN)
         self.dpc2.Bind(wx.adv.EVT_DATE_CHANGED, self.update_summary)
 
         stbox5 = wx.StaticBox(self, -1, _("Summary"))
         stbox5.SetForegroundColour(conf.FG_COLOR_TITLE)
 
-        self.st6 = wx.StaticText(self, -1, "")
+        self.st6 = wx.StaticText(stbox5, -1, "")
         self.st6.SetForegroundColour(conf.FG_COLOR_IMPORTANT)
 
         # Ok and cancel buttons
@@ -184,7 +184,7 @@ class AddMeetingDialog(wx.Dialog):
         sizer4.Add(self.sc2, 0, wx.EXPAND | wx.RIGHT, 5)
         sizer4.Add(self.st4, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 0)
         sizer4.Add(
-            wx.StaticLine(self, style=wx.LI_VERTICAL),
+            wx.StaticLine(stbox4, style=wx.LI_VERTICAL),
             0,
             wx.EXPAND | wx.RIGHT | wx.LEFT,
             15,
