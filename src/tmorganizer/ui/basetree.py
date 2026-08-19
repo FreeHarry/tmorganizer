@@ -354,12 +354,14 @@ class BaseTree(wx.dataview.DataViewCtrl):
                         yield self.pymodel.level_to_item(sublevel), sublevel
 
     def post_selection_changed_event(self, item=None):
-        evt = wx.dataview.DataViewEvent()
-        evt.SetEventType(wx.dataview.EVT_DATAVIEW_SELECTION_CHANGED.typeId)
+        if not item:
+            item = wx.dataview.DataViewItem()
+        evt = wx.dataview.DataViewEvent(
+            wx.dataview.EVT_DATAVIEW_SELECTION_CHANGED.typeId,
+            self,
+            item,
+        )
         evt.SetId(self.GetId())
-        evt.SetEventObject(self)
-        if item:
-            evt.SetItem(item)
         wx.PostEvent(self.GetEventHandler(), evt)
 
     def get_selected_item_rect(self, to_screen=False):
