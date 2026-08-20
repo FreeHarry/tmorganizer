@@ -82,9 +82,9 @@ COLUMNS = (
         _("Study no."),
         80,
         wx.LIST_FORMAT_CENTRE,
-        getter=lambda d: isinstance(d, units.JNode)
-        and d.get_study_str(mode=1)
-        or "",
+        getter=lambda d: (
+            isinstance(d, units.JNode) and d.get_study_str(mode=1) or ""
+        ),
         image=imglib.pos("study"),
     ),
     baselist.Column(

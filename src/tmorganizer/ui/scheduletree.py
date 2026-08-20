@@ -59,9 +59,9 @@ COLUMNS = (
         _("Study no."),
         80,
         wx.ALIGN_CENTER,
-        getter=lambda d: isinstance(d, units.JNode)
-        and d.get_study_str(mode=1)
-        or "",
+        getter=lambda d: (
+            isinstance(d, units.JNode) and d.get_study_str(mode=1) or ""
+        ),
         bmp_name="study",
     ),
     basetree.Column(

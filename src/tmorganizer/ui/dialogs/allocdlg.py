@@ -87,7 +87,9 @@ class AllocDialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.edit_names, self.btn_names)
 
         stbox3 = wx.StaticBox(self, -1, _("Study"))
-        self.tc1 = wx.TextCtrl(stbox3, -1, "", style=wx.TE_RICH2 | wx.TE_READONLY)
+        self.tc1 = wx.TextCtrl(
+            stbox3, -1, "", style=wx.TE_RICH2 | wx.TE_READONLY
+        )
 
         bmp = imglib.bmp(r"study-edit")
         self.btn_study = wx.Button(stbox3, -1, style=wx.BU_EXACTFIT)

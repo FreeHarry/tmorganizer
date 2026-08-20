@@ -228,14 +228,18 @@ class NameEditPanel(wx.Panel):
         # self.tc1.AutoComplete([s.get_name_str() for s in conf.p.students])
 
         bmp = imglib.bmp(r"student")
-        self.btn_edit = wx.Button(self.sizer.GetStaticBox(), -1, style=wx.BU_EXACTFIT)
+        self.btn_edit = wx.Button(
+            self.sizer.GetStaticBox(), -1, style=wx.BU_EXACTFIT
+        )
         self.btn_edit.SetToolTip(_("Select name"))
         self.btn_edit.SetBitmap(bmp)
         self.Bind(
             wx.EVT_BUTTON, ablib.etc.ffunc(self.edit_name, 0), self.btn_edit
         )
 
-        self.btn_menu = wx.Button(self.sizer.GetStaticBox(), -1, style=wx.BU_EXACTFIT)
+        self.btn_menu = wx.Button(
+            self.sizer.GetStaticBox(), -1, style=wx.BU_EXACTFIT
+        )
         self.btn_menu.SetToolTip(_("Other operations"))
         self.btn_menu.SetBitmap(conf.ARROW_DN_IMG.GetBitmap())
         self.Bind(
@@ -252,12 +256,17 @@ class NameEditPanel(wx.Panel):
         num = len(self.assistant_lines) + 1
 
         tc1 = wx.TextCtrl(
-            self.sizer2.GetStaticBox(), -1, namestr, style=wx.TE_RICH2 | wx.TE_READONLY
+            self.sizer2.GetStaticBox(),
+            -1,
+            namestr,
+            style=wx.TE_RICH2 | wx.TE_READONLY,
         )
         if self.diff_assistants:
             tc1.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
 
-        cmb1 = BitmapComboBox(self.sizer2.GetStaticBox(), -1, "", style=wx.CB_READONLY)
+        cmb1 = BitmapComboBox(
+            self.sizer2.GetStaticBox(), -1, "", style=wx.CB_READONLY
+        )
         cmb1.Bind(wx.EVT_COMBOBOX, ablib.etc.rfunc(self.combo_box, num))
         self.build_asstype_list(asstyp, cmb1, num)
 
@@ -266,12 +275,16 @@ class NameEditPanel(wx.Panel):
         self.update_common_assignment_counter(st1, name)
 
         bmp = imglib.bmp(r"assistant")
-        butedit = wx.Button(self.sizer2.GetStaticBox(), -1, style=wx.BU_EXACTFIT)
+        butedit = wx.Button(
+            self.sizer2.GetStaticBox(), -1, style=wx.BU_EXACTFIT
+        )
         butedit.SetToolTip(_("Select name"))
         butedit.SetBitmap(bmp)
         self.Bind(wx.EVT_BUTTON, ablib.etc.ffunc(self.edit_name, num), butedit)
 
-        butmenu = wx.Button(self.sizer2.GetStaticBox(), -1, style=wx.BU_EXACTFIT)
+        butmenu = wx.Button(
+            self.sizer2.GetStaticBox(), -1, style=wx.BU_EXACTFIT
+        )
         butmenu.SetToolTip(_("Other operations"))
         butmenu.SetBitmap(conf.ARROW_DN_IMG.GetBitmap())
         self.Bind(wx.EVT_BUTTON, ablib.etc.rfunc(self.popup_menu, num), butmenu)

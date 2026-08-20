@@ -475,7 +475,9 @@ class Description(wx.Panel):
         stbox4 = wx.StaticBox(self, -1, _("Study"))
         stbox4.SetForegroundColour(conf.FG_COLOR_TITLE)
         self.build_atype_list()
-        self.tc5 = wx.TextCtrl(stbox4, -1, "", style=wx.TE_RICH2 | wx.TE_READONLY)
+        self.tc5 = wx.TextCtrl(
+            stbox4, -1, "", style=wx.TE_RICH2 | wx.TE_READONLY
+        )
 
         bmp = imglib.bmp(r"study-edit")
         self.btn_study = wx.Button(stbox4, -1, style=wx.BU_EXACTFIT)

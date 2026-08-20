@@ -262,7 +262,9 @@ class Display(wx.Panel):
         self.cb1.SetValue(conf.opt["display/hideMtgTitle"])
 
         self.cb2 = wx.CheckBox(
-            stbox1, -1, _("Time indication in the title of all assignment nodes")
+            stbox1,
+            -1,
+            _("Time indication in the title of all assignment nodes"),
         )
         self.cb2.SetValue(conf.opt["display/indicate_exact_time"])
 

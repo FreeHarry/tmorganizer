@@ -38,7 +38,9 @@ class AbsenceEditDialog(wx.Dialog):
 
         # Create widgets
         stbox1 = wx.StaticBox(self, -1, _("Students and date range"))
-        self.tc1 = wx.TextCtrl(stbox1, -1, "", style=wx.TE_RICH2 | wx.TE_READONLY)
+        self.tc1 = wx.TextCtrl(
+            stbox1, -1, "", style=wx.TE_RICH2 | wx.TE_READONLY
+        )
         self.update_names()
 
         bmp = imglib.bmp(r"group-edit")

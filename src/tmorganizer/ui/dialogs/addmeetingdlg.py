@@ -144,7 +144,9 @@ class AddMeetingDialog(wx.Dialog):
         self.st5.SetMinSize(
             (max(self.st5.GetTextExtent(d)[0] for d in conf.DAYABBR), -1)
         )
-        self.dpc2 = DatePickerCtrl(stbox4, -1, wxdt_end, style=wx.adv.DP_DROPDOWN)
+        self.dpc2 = DatePickerCtrl(
+            stbox4, -1, wxdt_end, style=wx.adv.DP_DROPDOWN
+        )
         self.dpc2.Bind(wx.adv.EVT_DATE_CHANGED, self.update_summary)
 
         stbox5 = wx.StaticBox(self, -1, _("Summary"))
