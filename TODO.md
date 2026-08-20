@@ -24,6 +24,9 @@ If you have any suggestions or comments, feel free to contact me per mail.
 - Wait for Dropbox sync at closing the tmo-project; show info-message to user.
 - Install `vc_redist.x64.exe`, `saxon` and `fop` from web-download instead of
   pack it into the installer.
+  - https://jrsoftware.org/files/is6-whatsnew.htm
+  - https://stackoverflow.com/questions/76169078/how-to-optionally-download-and-install-vs-redistributable-in-inno-setup
+  - https://stackoverflow.com/questions/6887428/install-file-from-internet-in-inno-setup
 
 ## Potential features or ideas
 - Add a reminder function for important, upcoming events.
