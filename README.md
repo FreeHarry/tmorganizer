@@ -81,6 +81,7 @@ used for Python software distributions. See some example below:
 1.0.post1
 1.0.1
 ```
+
 When releasing a new version, the version specifier must be updated in the
 `pyproject.toml`, as well as in the corresponding release notes of the
 `CHANGELOG.MD`.
@@ -89,7 +90,7 @@ When releasing a new version, the version specifier must be updated in the
 installed the project in development mode, you have to perform a
 re-installation.
 
-``` bash
+```bash
 python -m pip install --editable . --group dev
 ```
 
@@ -104,7 +105,7 @@ see here in the [setuptools documentation](https://setuptools.pypa.io/en/latest/
 
 Follow the steps below to ensure the development environment.
 
-``` bash
+```bash
 # Change the directory into the TMOrganizer project on your client.
 cd tmorganizer
 
@@ -141,7 +142,7 @@ default settings for it are stored within the `pyproject.toml`. If you are in
 [Development Mode](#development-mode) as described above and your current
 working directory is pointing to the TMOrganizer directory, just run:
 
-``` bash
+```bash
 ruff check . --fix
 ruff format .
 
@@ -213,7 +214,7 @@ collection later.
 
 After all is prepared, run the automatized build with this command:
 
-``` bash
+```bash
 cd tmorganizer
 buildpkg [$OUTPUT_PATH]
 ```
@@ -249,13 +250,13 @@ explicit and separated.
 Before executing the commands you have to enter inside the package via the
 command line.
 
-``` bash
+```bash
 cd tmorganizer
 ```
 
 ### Build Windows executable package and Windows installer
 
-``` bash
+```bash
 python setup_nt.py build
 ```
 
@@ -271,7 +272,7 @@ only get the Windows executable package.
 
 ### Build Source- and Wheel packages
 
-``` bash
+```bash
 python -m build
 ```
 
@@ -286,18 +287,18 @@ and [sphinx](https://www.sphinx-doc.org/en/master/index.html) is used for
 generate it.
 
 Running one of the commands below, is generating a specific part of the html
-documentation into the sub directory ``build``, next to the ``make.py``.
+documentation into the sub directory `build`, next to the `make.py`.
 
-``` bash
+```bash
 builddoc docs/make.py gettext
 builddoc docs/make.py html
 builddoc docs/make.py auto
 ```
 
-With the following command you can clean the ``build`` directory of the html
+With the following command you can clean the `build` directory of the html
 documentation again.
 
-``` bash
+```bash
 builddoc docs/make.py clean
 ```
 
