@@ -1,7 +1,9 @@
 # Todo
+
 If you have any suggestions or comments, feel free to contact me per mail.
 
 ## Roadmap
+
 - Rewrite print functionality with jinja2 templates and html/pdf output.
 - Fill Epilog/Prolog automatically with chairman in Print templates.
 - Check Auto-Col-Size function on linux.
@@ -29,6 +31,7 @@ If you have any suggestions or comments, feel free to contact me per mail.
   - https://stackoverflow.com/questions/6887428/install-file-from-internet-in-inno-setup
 
 ## Potential features or ideas
+
 - Add a reminder function for important, upcoming events.
 - Allow dynamical time points (weekly, monthly, ...) in Absences.
 - Support flexible, user-configurable node parameters with respect to the
@@ -47,9 +50,11 @@ If you have any suggestions or comments, feel free to contact me per mail.
 - Add an automatic Epub-downloader for testing purpose.
 
 ## Rejected features
+
 - Undo/redo: Currently not really needed, especially in accordance to its
   implementation effort.
 
 ## Other notes
+
 - Remove temporary code from `core.project.RestrictedUnpickler` at next major
   release.
