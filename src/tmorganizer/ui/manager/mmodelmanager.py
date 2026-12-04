@@ -9,35 +9,36 @@ Shows a dialog for managing meeting templates.
 
 import ablib.ui.scrollmsgdialog
 import wx
+from ablib.ui.scaling import dlu
 
 from tmorganizer import conf, imglib
 from tmorganizer.core import units
-from tmorganizer.ui import baselist
+from tmorganizer.ui import baselist, theme
 from tmorganizer.ui.dialogs import renamedlg
 from tmorganizer.utils import ubase
 
 COLUMNS = (
     baselist.Column(
         _("Type"),
-        100,
+        50,
         wx.LIST_FORMAT_LEFT,
         getter=lambda d: d[0],
     ),
     baselist.Column(
         _("Title"),
-        200,
+        100,
         wx.LIST_FORMAT_LEFT,
         getter=lambda d: d[1].title,
     ),
     baselist.Column(
         _("Subnodes"),
-        50,
+        25,
         wx.LIST_FORMAT_CENTRE,
         getter=lambda d: str(len(list(d[1]))),
     ),
     baselist.Column(
         _("Comment"),
-        100,
+        50,
         wx.LIST_FORMAT_CENTRE,
         getter=lambda d: d[1].comment,
     ),
@@ -48,7 +49,7 @@ COLUMNS = (
 
 class MModelList(baselist.BaseList):
     def __init__(self, parent):
-        super().__init__(parent, COLUMNS, size=(500, 250))
+        super().__init__(parent, COLUMNS, size=dlu(parent, (250, 105)))
 
         self.set_auto_resize_columns(0)
 
@@ -84,23 +85,22 @@ class MModelManager(wx.Dialog):
         # Buttons
 
         self.tb1 = wx.ToolBar(self, -1, style=wx.TB_FLAT | wx.TB_NODIVIDER)
-        self.tb1.SetToolBitmapSize((16, 16))
 
-        bmp = imglib.bmp(r"add")
+        bmp = imglib.bundle(r"add")
         item = self.tb1.AddTool(-1, "", bmp, _("Add new meeting model"))
         self.Bind(wx.EVT_TOOL, self.add_item, item)
 
-        bmp = imglib.bmp(r"rename")
+        bmp = imglib.bundle(r"rename")
         item = self.tb1.AddTool(-1, "", bmp, _("Rename meeting model"))
         self.Bind(wx.EVT_TOOL, self.rename_item, item)
 
-        bmp = imglib.bmp(r"edit")
+        bmp = imglib.bundle(r"edit")
         item = self.tb1.AddTool(-1, "", bmp, _("Edit meeting model"))
         self.Bind(wx.EVT_TOOL, self.show_info, item)
 
         self.tb1.AddSeparator()
 
-        bmp = imglib.bmp(r"delete")
+        bmp = imglib.bundle(r"delete")
         item = self.tb1.AddTool(-1, "", bmp, _("Delete meeting models"))
         self.Bind(wx.EVT_TOOL, self.delete_items, item)
 
@@ -154,9 +154,9 @@ class MModelManager(wx.Dialog):
         dlg = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
             self,
             title,
-            conf.MMANANGER_INFO_TEMPLATE,
+            theme.adapt_html(conf.MMANANGER_INFO_TEMPLATE),
             msgmode="WEBVIEW",
-            size=(350, 300),
+            size=dlu(self, (175, 125)),
         )
         dlg.set_font(ubase.get_font())
         dlg.CenterOnParent()

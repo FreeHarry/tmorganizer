@@ -10,6 +10,7 @@ Shows a dialog for finding and selecting assignment studies.
 import datetime
 
 import wx
+from ablib.ui.scaling import dlu
 from wx.adv import BitmapComboBox
 
 from tmorganizer import conf, imglib
@@ -28,14 +29,14 @@ COLUMNS = (
     ),
     baselist.Column(
         _("Counter"),
-        50,
+        25,
         wx.LIST_FORMAT_CENTRE,
         getter=lambda d: str(d.number or ""),
         sorter=lambda d: d.number,
     ),
     baselist.Column(
         _("Last date"),
-        90,
+        45,
         wx.LIST_FORMAT_RIGHT,
         getter=lambda d: ubase.uts(d.dt, conf.DATE_FORM_STD),
         sorter=lambda d: d.dt or conf.EPOCHE_DATE,
@@ -62,7 +63,7 @@ class StudyData:
 class StudyList(baselist.BaseList):
     def __init__(self, parent):
         super().__init__(
-            parent, COLUMNS, size=(430, 200), style=wx.LC_SINGLE_SEL
+            parent, COLUMNS, size=dlu(parent, (215, 85)), style=wx.LC_SINGLE_SEL
         )
 
         self.set_auto_resize_columns(0)
@@ -121,11 +122,11 @@ class StudyEditDialog(wx.Dialog):
             stbox2,
             -1,
             str(self.node.study_point or ""),
-            size=(50, -1),
+            size=dlu(self, (25, -1)),
             style=wx.TE_RICH2,
         )
 
-        bmp = imglib.bmp(r"unselect")
+        bmp = imglib.bundle(r"unselect")
         self.btn_del1 = wx.Button(stbox2, -1, style=wx.BU_EXACTFIT)
         self.btn_del1.SetToolTip(_("Remove selection"))
         self.btn_del1.SetBitmap(bmp)
@@ -181,7 +182,7 @@ class StudyEditDialog(wx.Dialog):
         evt.Skip()
 
     def fill_combo_box1(self):
-        bmp = imglib.bmp(r"study-src")
+        bmp = imglib.bundle(r"study-src")
         self.cmb1.Freeze()
         self.cmb1.Clear()
 

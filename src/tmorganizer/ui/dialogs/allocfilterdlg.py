@@ -79,7 +79,7 @@ class AllocFilterDialog(wx.Dialog):
         self.btn_student_mode.SetBitmap(bmp)
         self.btn_student_mode.Bind(wx.EVT_BUTTON, self.toggle_student_mode)
 
-        bmp = imglib.bmp(r"clear")
+        bmp = imglib.bundle(r"clear")
         self.btn_reset = wx.Button(self, -1, style=wx.BU_EXACTFIT)
         self.btn_reset.SetToolTip(_("Reset all"))
         self.btn_reset.SetBitmap(bmp)
@@ -245,31 +245,31 @@ class AllocFilterDialog(wx.Dialog):
 
     def get_logical_op_bmp(self, state):
         if state == 1:
-            return imglib.bmp(r"logical-and")
+            return imglib.bundle(r"logical-and")
         else:
-            return imglib.bmp(r"logical-or")
+            return imglib.bundle(r"logical-or")
 
     def get_student_scope_bmp(self, state):
         if state == 1:
-            return imglib.bmp(r"intern")
+            return imglib.bundle(r"intern")
         elif state == 2:
-            return imglib.bmp(r"extern")
+            return imglib.bundle(r"extern")
         else:
-            return imglib.bmp(r"global")
+            return imglib.bundle(r"global")
 
     def get_gender_bmp(self, state):
         if state == 1:
-            return imglib.bmp(r"student-male")
+            return imglib.bundle(r"student-male")
         elif state == 2:
-            return imglib.bmp(r"student-female")
+            return imglib.bundle(r"student-female")
         else:
-            return imglib.bmp(r"group-male_female")
+            return imglib.bundle(r"group-male_female")
 
     def get_student_mode_bmp(self, state):
         if state == 1:
-            return imglib.bmp(r"show-hidden")
+            return imglib.bundle(r"show-hidden")
         else:
-            return imglib.bmp(r"show-hidden", True)
+            return imglib.bundle(r"show-hidden", True)
 
     # ========== #
 

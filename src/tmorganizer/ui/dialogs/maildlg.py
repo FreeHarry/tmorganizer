@@ -9,6 +9,7 @@ Shows a dialog for sending student notifications.
 
 import ablib.ui.pwddialog
 import wx
+from ablib.ui.scaling import dlu
 
 from tmorganizer import conf
 from tmorganizer.ui import baselist
@@ -16,42 +17,42 @@ from tmorganizer.ui import baselist
 COLUMNS = (
     baselist.Column(
         _("Date"),
-        150,
+        75,
         wx.LIST_FORMAT_LEFT,
         getter=lambda d: d.n.get_exact_dt_str(conf.DT_FORM_NODE),
         sorter=[lambda d: d.n.get_exact_dt(), lambda d: d.n.get_index()],
     ),
     baselist.Column(
         _("Title"),
-        50,
+        25,
         wx.LIST_FORMAT_LEFT,
         getter=lambda d: d.n.get_trimmed_title(t_mode=2),
         sorter=lambda d: d.n.get_trimmed_title(t_mode=2),
     ),
     baselist.Column(
         _("Type"),
-        50,
+        25,
         wx.LIST_FORMAT_CENTRE,
         getter=lambda d: d.n.get_type_str(),
         sorter=lambda d: d.n.get_type_str(),
     ),
     baselist.Column(
         _("Student"),
-        120,
+        60,
         wx.LIST_FORMAT_RIGHT,
         getter=lambda d: get_students_name_and_email(d),
         sorter=lambda d: d.n.get_name_str(),
     ),
     baselist.Column(
         _("Assistants"),
-        120,
+        60,
         wx.LIST_FORMAT_LEFT,
         getter=lambda d: get_assistant_names_and_emails(d),
         sorter=lambda d: d.n.get_assistants_str(),
     ),
     baselist.Column(
         _("Notified at"),
-        90,
+        45,
         wx.LIST_FORMAT_CENTRE,
         getter=lambda d: d.n.is_notified_str(),
         sorter=lambda d: d.n.is_notified(),
@@ -79,7 +80,7 @@ def get_assistant_names_and_emails(data):
 
 class NotifyList(baselist.BaseList):
     def __init__(self, parent):
-        super().__init__(parent, COLUMNS, size=(340, 270))
+        super().__init__(parent, COLUMNS, size=dlu(parent, (170, 115)))
 
         self.set_auto_resize_columns(1)
         self.set_sort_state(0, reverse=False)
@@ -122,7 +123,7 @@ class MailDialog(wx.Dialog):
         # The first control hide the pwd, second shows it
         self.st2 = wx.StaticText(self, -1, _("Password:"))
         self.pwd_field = ablib.ui.pwddialog.PwdField(
-            self, password, size=(250, -1)
+            self, password, size=dlu(self, (125, -1))
         )
 
         self.cb1 = wx.CheckBox(self, -1, _("Mail 'Cc' to assistants, too"))
@@ -132,7 +133,7 @@ class MailDialog(wx.Dialog):
             self,
             -1,
             globalcomment,
-            size=(-1, 60),
+            size=dlu(self, (-1, 25)),
             style=wx.TE_MULTILINE | wx.TE_RICH2,
         )
         self.tc1.Show(False)

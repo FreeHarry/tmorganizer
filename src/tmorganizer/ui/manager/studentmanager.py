@@ -14,16 +14,17 @@ import re
 import ablib.lrtscheduler
 import ablib.ui.msgdialog
 import wx
+from ablib.ui.scaling import dlu
 
 from tmorganizer import conf, imglib, printing
 from tmorganizer.core import units
 from tmorganizer.ui import searchctrl, studentlist
 from tmorganizer.ui.dialogs import checkdlg, studenteditdlg, studentimportdlg
 from tmorganizer.ui.dialogs.studentimportdlg import (
-    COLOR_ALLOCATE,
-    COLOR_COMBINE,
-    COLOR_IGNORE,
-    COLOR_REPLACE,
+    STATE_ALLOCATE,
+    STATE_COMBINE,
+    STATE_IGNORE,
+    STATE_REPLACE,
 )
 from tmorganizer.ui.panels import detailspanel
 from tmorganizer.utils import fileio, replagent, ubase
@@ -42,7 +43,7 @@ class StudentManager(wx.Dialog):
             -1,
             title,
             (-1, -1),
-            (800, 500),
+            dlu(parent, (400, 210)),
             style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
         )
         self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
@@ -59,13 +60,12 @@ class StudentManager(wx.Dialog):
 
         # Toolbars
         self.tb1 = wx.ToolBar(self, -1, style=wx.TB_FLAT | wx.TB_NODIVIDER)
-        self.tb1.SetToolBitmapSize((16, 16))
 
-        bmp = imglib.bmp(r"student-add")
+        bmp = imglib.bundle(r"student-add")
         item = self.tb1.AddTool(-1, "", bmp, _("Add a new student"))
         self.Bind(wx.EVT_TOOL, self.add_new_student, item)
 
-        bmp = imglib.bmp(r"vcard")
+        bmp = imglib.bundle(r"vcard")
         item = self.tb1.AddTool(
             -1,
             "",
@@ -81,9 +81,8 @@ class StudentManager(wx.Dialog):
         self.tb2 = wx.ToolBar(
             self, -1, style=wx.TB_FLAT | wx.TB_NODIVIDER | wx.TB_HORZ_TEXT
         )
-        self.tb2.SetToolBitmapSize((16, 16))
 
-        bmp = imglib.bmp(r"sel-columns")
+        bmp = imglib.bundle(r"sel-columns")
         item = self.tb2.AddTool(-1, "", bmp, _("Choose filter columns"))
         self.Bind(wx.EVT_TOOL, self.set_filter_columns, item)
         self.choose_filter_cols_item = item
@@ -94,7 +93,6 @@ class StudentManager(wx.Dialog):
 
         #
         self.tb3 = wx.ToolBar(self, -1, style=wx.TB_FLAT | wx.TB_NODIVIDER)
-        self.tb3.SetToolBitmapSize((16, 16))
 
         bmp = self.get_student_scope_bmp(conf.opt["slist/studentScope"])
         item = self.tb3.AddTool(
@@ -102,7 +100,7 @@ class StudentManager(wx.Dialog):
         )
         self.Bind(wx.EVT_TOOL, self.toggle_student_scope, item)
 
-        bmp = imglib.bmp(r"show-hidden")
+        bmp = imglib.bundle(r"show-hidden")
         item = self.tb3.AddTool(
             -1,
             "",
@@ -115,7 +113,7 @@ class StudentManager(wx.Dialog):
 
         self.tb3.AddSeparator()
 
-        bmp = imglib.bmp(r"details")
+        bmp = imglib.bundle(r"details")
         item = self.tb3.AddTool(
             -1, "", bmp, _("Show details"), kind=wx.ITEM_CHECK
         )
@@ -132,7 +130,7 @@ class StudentManager(wx.Dialog):
             self, -1, style=wx.SP_LIVE_UPDATE | wx.SP_3D
         )
         self.splitwin.SetSashGravity(1)
-        self.splitwin.SetMinimumPaneSize(150)
+        self.splitwin.SetMinimumPaneSize(dlu(self, 75))
 
         # Student list
         self.studentlist = studentlist.StudentList(self.splitwin)
@@ -151,7 +149,9 @@ class StudentManager(wx.Dialog):
         self.detailswin = detailspanel.DetailsPanel(self.splitwin)
 
         # Initialize default splitting values
-        self.splitwin.SplitVertically(self.studentlist, self.detailswin, -300)
+        self.splitwin.SplitVertically(
+            self.studentlist, self.detailswin, -dlu(self, 150)
+        )
 
         # Bottom row
         self.st1 = wx.StaticText(self, -1, "", style=wx.ST_NO_AUTORESIZE)
@@ -175,6 +175,9 @@ class StudentManager(wx.Dialog):
 
         self.SetAutoLayout(True)
         self.SetSizer(sizer3)
+        # The best size of splitwin is its whole content; so define the minimum
+        self.splitwin.SetMinSize(dlu(self, (200, 85)))
+        self.SetMinSize(sizer3.ComputeFittingWindowSize(self))
         self.Layout()
 
         # Set events
@@ -489,11 +492,11 @@ class StudentManager(wx.Dialog):
 
     def get_student_scope_bmp(self, state):
         if state == 1:
-            return imglib.bmp(r"intern")
+            return imglib.bundle(r"intern")
         elif state == 2:
-            return imglib.bmp(r"extern")
+            return imglib.bundle(r"extern")
         else:
-            return imglib.bmp(r"global")
+            return imglib.bundle(r"global")
 
     def toggle_student_scope(self, evt):
         item = self.tb3.GetToolByPos(evt.GetInt())
@@ -585,13 +588,13 @@ class StudentManager(wx.Dialog):
 
                 # Build searching name pattern
                 if (
-                    name_state == COLOR_IGNORE
-                    and firstname_state == COLOR_IGNORE
+                    name_state == STATE_IGNORE
+                    and firstname_state == STATE_IGNORE
                 ):
                     continue
-                elif name_state == COLOR_IGNORE:
+                elif name_state == STATE_IGNORE:
                     pattern = "*" + firstname
-                elif firstname_state == COLOR_IGNORE:
+                elif firstname_state == STATE_IGNORE:
                     pattern = name + "*"
                 else:
                     pattern = ubase.joinname((name, firstname))
@@ -601,14 +604,14 @@ class StudentManager(wx.Dialog):
 
                 # Collect new student
                 if not students:
-                    if name and name_state != COLOR_IGNORE:
-                        if firstname_state == COLOR_IGNORE:
+                    if name and name_state != STATE_IGNORE:
+                        if firstname_state == STATE_IGNORE:
                             newstudent = units.Student((name, ""))
                         else:
                             newstudent = units.Student((name, firstname))
-                        if phone_state != COLOR_IGNORE:
+                        if phone_state != STATE_IGNORE:
                             newstudent.phone_no = ubase.joinname(phones, ", ")
-                        if email_state != COLOR_IGNORE:
+                        if email_state != STATE_IGNORE:
                             newstudent.mailto = ubase.joinname(emails, ", ")
                         new_students.add(newstudent)
                     continue
@@ -618,11 +621,11 @@ class StudentManager(wx.Dialog):
                     updstudent = student.get_deepcopy()
 
                     # Update phone
-                    if phone_state == COLOR_ALLOCATE and not student.phone_no:
+                    if phone_state == STATE_ALLOCATE and not student.phone_no:
                         updstudent.phone_no = ubase.joinname(phones, ", ")
-                    elif phone_state == COLOR_REPLACE:
+                    elif phone_state == STATE_REPLACE:
                         updstudent.phone_no = ubase.joinname(phones, ", ")
-                    elif phone_state == COLOR_COMBINE:
+                    elif phone_state == STATE_COMBINE:
                         updphones = ubase.splitname(updstudent.phone_no, ",")
                         for p in phones:
                             if p not in updphones:
@@ -630,11 +633,11 @@ class StudentManager(wx.Dialog):
                         updstudent.phone_no = ubase.joinname(updphones, ", ")
 
                     # Update email
-                    if email_state == COLOR_ALLOCATE and not student.mailto:
+                    if email_state == STATE_ALLOCATE and not student.mailto:
                         updstudent.mailto = ubase.joinname(emails, ", ")
-                    elif email_state == COLOR_REPLACE:
+                    elif email_state == STATE_REPLACE:
                         updstudent.mailto = ubase.joinname(emails, ", ")
-                    elif email_state == COLOR_COMBINE:
+                    elif email_state == STATE_COMBINE:
                         updmails = ubase.splitname(updstudent.mailto, ",")
                         for e in emails:
                             if e not in updmails:
@@ -804,7 +807,7 @@ class StudentManager(wx.Dialog):
             checks=[(cbox, 0)],
             style=wx.YES_NO | wx.ICON_INFORMATION,
         )
-        msgdlg.SetMinSize((350, -1))
+        msgdlg.SetMinSize(dlu(self, (175, -1)))
         msgdlg.Fit()
         msgdlg.CenterOnParent()
         if msgdlg.ShowModal() != wx.ID_YES:

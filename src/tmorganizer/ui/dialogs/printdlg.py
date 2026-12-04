@@ -12,6 +12,7 @@ import os
 import ablib.ui.console
 import ablib.ui.msgdialog
 import wx
+from ablib.ui.scaling import dlu
 from wx.adv import BitmapComboBox, DatePickerCtrl
 
 from tmorganizer import conf, imglib
@@ -22,13 +23,13 @@ from tmorganizer.utils import ubase
 COLUMNS = (
     baselist.Column(
         _("Templates"),
-        200,
+        100,
         wx.LIST_FORMAT_LEFT,
         getter=lambda d: d[1],
     ),
     baselist.Column(
         _("Output path"),
-        100,
+        50,
         wx.LIST_FORMAT_LEFT,
         getter=lambda d: conf.opt["print/outputPaths"].get(d[0], ""),
     ),
@@ -169,29 +170,29 @@ class ChoiceTemplateDialog(wx.Dialog):
 
         # Typ row
         self.cmb1 = BitmapComboBox(
-            self, -1, "", size=(150, -1), style=wx.CB_READONLY
+            self, -1, "", size=dlu(self, (75, -1)), style=wx.CB_READONLY
         )
-        self.cmb1.Append(_("Meetings"), imglib.bmp(r"tree-sel"))
-        self.cmb1.Append(_("Single nodes"), imglib.bmp(r"list-sel"))
+        self.cmb1.Append(_("Meetings"), imglib.bundle(r"tree-sel"))
+        self.cmb1.Append(_("Single nodes"), imglib.bundle(r"list-sel"))
         self.cmb1.SetSelection(self.sel_history.default_prio)
         self.cmb1.SetToolTip(_("Selection priority"))
         self.cmb1.Bind(wx.EVT_COMBOBOX, self.combo_box1)
 
         self.cmb2 = BitmapComboBox(
-            self, -1, _("All"), size=(150, -1), style=wx.CB_READONLY
+            self, -1, _("All"), size=dlu(self, (75, -1)), style=wx.CB_READONLY
         )
-        self.cmb2.Append("", imglib.bmp(r"tree-sel"))
+        self.cmb2.Append("", imglib.bundle(r"tree-sel"))
         self.cmb2.SetSelection(0)
         self.cmb2.SetToolTip(_("Assignment type priority"))
         self.cmb2.Bind(wx.EVT_COMBOBOX, self.combo_box2)
 
-        bmp = imglib.bmp(r"sel-types")
+        bmp = imglib.bundle(r"sel-types")
         self.btn1 = wx.Button(self, -1, style=wx.BU_EXACTFIT)
         self.btn1.SetToolTip(_("Narrow down the printed assignment types"))
         self.btn1.SetBitmap(bmp)
         self.Bind(wx.EVT_BUTTON, self.select_atypes, self.btn1)
 
-        bmp = imglib.bmp(r"clear")
+        bmp = imglib.bundle(r"clear")
         self.btn2 = wx.Button(self, -1, style=wx.BU_EXACTFIT)
         self.btn2.SetToolTip(_("Clear the selection history"))
         self.btn2.SetBitmap(bmp)
@@ -208,7 +209,7 @@ class ChoiceTemplateDialog(wx.Dialog):
         )
         self.cb2.SetValue(conf.opt["print/openSaveDlg"])
 
-        bmp = imglib.bmp(r"options-close")
+        bmp = imglib.bundle(r"options-close")
         self.btn_opt = wx.Button(self, -1, style=wx.BU_EXACTFIT)
         self.btn_opt.SetToolTip(_("Show/hide extra options"))
         self.btn_opt.SetBitmap(bmp)
@@ -370,7 +371,7 @@ class ChoiceTemplateDialog(wx.Dialog):
             style=wx.CENTRE | wx.CANCEL | wx.ICON_INFORMATION,
         )
         msgdlg.set_buttons_style(wx.BU_EXACTFIT)
-        msgdlg.SetMinSize((400, -1))
+        msgdlg.SetMinSize(dlu(self, (200, -1)))
         msgdlg.Fit()
         retcode = msgdlg.ShowModal()
         msgdlg.Destroy()
@@ -408,9 +409,9 @@ class ChoiceTemplateDialog(wx.Dialog):
     def show_options(self, evt):
         state = self.cb1.IsShown() ^ 1
         if state:
-            self.btn_opt.SetBitmap(imglib.bmp(r"options-open"))
+            self.btn_opt.SetBitmap(imglib.bundle(r"options-open"))
         else:
-            self.btn_opt.SetBitmap(imglib.bmp(r"options-close"))
+            self.btn_opt.SetBitmap(imglib.bundle(r"options-close"))
         self.sizer2.ShowItems(state)
         self.Layout()
         self.Refresh()
@@ -439,7 +440,7 @@ class ChoiceTemplateDialog(wx.Dialog):
         self.cmb2.Freeze()
         self.cmb2.Clear()
         for item in items:
-            self.cmb2.Append(item, imglib.bmp(r"atype"))
+            self.cmb2.Append(item, imglib.bundle(r"atype"))
         self.cmb2.Select(sel)
         self.cmb2.Thaw()
         self.printlist.SetFocus()
@@ -579,7 +580,7 @@ class ConsoleDialog(wx.Dialog):
             -1,
             title,
             (-1, -1),
-            (500, 300),
+            dlu(parent, (250, 125)),
             style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
         )
         self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
@@ -597,6 +598,7 @@ class ConsoleDialog(wx.Dialog):
         self.SetEscapeId(wx.ID_NONE)
         self.SetAutoLayout(True)
         self.SetSizer(sizer)
+        self.SetMinSize(dlu(self, (125, 65)))
         self.Layout()
 
         # Set last dimension
@@ -613,7 +615,7 @@ class ConsoleDialog(wx.Dialog):
     def fit_window_to_text(self, charlength):
         diff = self.GetSize().width - self.console.GetSize().width
         width = self.console.GetTextExtent("W" * charlength)[0]
-        w = min(width + diff + 15, 1000)
+        w = min(width + diff + self.FromDIP(15), dlu(self, 500))
         h = int(w * 0.6)
         optsize = wx.Size(w, h)
         if self.GetSize() != optsize:
@@ -645,7 +647,7 @@ class FilePickerDialog(wx.Dialog):
             -1,
             self.path,
             wildcard=wildcards or ubase.get_fd_wildcards("ALL"),
-            size=(350, -1),
+            size=dlu(self, (175, -1)),
             style=wx.FLP_USE_TEXTCTRL | wx.FLP_OPEN | wx.FLP_SMALL,
         )
         self.fbrowse1.GetTextCtrl().SetToolTip(
@@ -676,8 +678,8 @@ class FilePickerDialog(wx.Dialog):
         self.SetSizerAndFit(sizer3)
         self.Layout()
 
-        w, h = self.GetBestSize()
-        self.SetMaxSize((-1, h))
+        # Allow resizing only horizontally
+        self.SetMaxSize((-1, self.GetSize().height))
 
     # ========== #
 

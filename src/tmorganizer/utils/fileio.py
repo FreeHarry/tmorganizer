@@ -12,7 +12,7 @@ import csv
 import ablib.vcard
 
 from tmorganizer import conf
-from tmorganizer.ui.dialogs.studentimportdlg import COLOR_IGNORE, StudentImpData
+from tmorganizer.ui.dialogs.studentimportdlg import STATE_IGNORE, StudentImpData
 
 # ============================================================================ #
 
@@ -69,7 +69,7 @@ def read_google_csv_contacts(*paths):
     studentdata = []
     for path in paths:
         for cells in read_csv(path, row_visitor):
-            studentdata.append(StudentImpData((c, COLOR_IGNORE) for c in cells))
+            studentdata.append(StudentImpData((c, STATE_IGNORE) for c in cells))
 
     return studentdata
 
@@ -115,7 +115,7 @@ def read_outlook_csv_contacts(*paths):
     studentdata = []
     for path in paths:
         for cells in read_csv(path, row_visitor):
-            studentdata.append(StudentImpData((c, COLOR_IGNORE) for c in cells))
+            studentdata.append(StudentImpData((c, STATE_IGNORE) for c in cells))
 
     return studentdata
 
@@ -135,7 +135,7 @@ def read_vcard_contacts(*paths):
         if not (cells[0] or cells[1]):
             # Ignore empty students.
             continue
-        studentdata.append(StudentImpData((c, COLOR_IGNORE) for c in cells))
+        studentdata.append(StudentImpData((c, STATE_IGNORE) for c in cells))
 
     return studentdata
 

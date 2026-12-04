@@ -30,11 +30,12 @@ import ablib.ui.scrollmsgdialog
 import ablib.ui.statusbar
 import wx
 import wx.aui as aui
+from ablib.ui.scaling import dlu
 
 from tmorganizer import PKG_INFO, conf, i18n, imglib, mailing
 from tmorganizer.core import agents, project, units
 from tmorganizer.parsing import epubparser
-from tmorganizer.ui import dragging, nodelist, scheduletree, searchctrl
+from tmorganizer.ui import dragging, nodelist, scheduletree, searchctrl, theme
 from tmorganizer.ui.dialogs import (
     allocdlg,
     allocfilterdlg,
@@ -68,11 +69,38 @@ logger = logging.getLogger(__name__)
 # ============================================================================ #
 
 
+class MainToolBar(aui.AuiToolBar):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.bundles = {}  # the current tool images; they aren't retrievable
+
+    # ========== #
+
+    def AddTool(self, idn, label, bundle, *args, **kwargs):
+        """Overwrites original wx-method"""
+        self.bundles[int(idn)] = bundle
+        return super().AddTool(idn, label, bundle, *args, **kwargs)
+
+    def SetToolBitmap(self, idn, bundle):
+        """Overwrites original wx-method"""
+        self.bundles[int(idn)] = bundle
+        super().SetToolBitmap(idn, bundle)
+
+    # ========== #
+
+    def theme_changed(self):
+        """Adapt the images to the current theme"""
+        for idn, bundle in list(self.bundles.items()):
+            self.SetToolBitmap(idn, imglib.adapt(bundle))
+
+
+# ============================================================================ #
+
+
 class BaseFrame(wx.Frame):
-    def __init__(self, parent, title, pos=(-1, -1), size=(700, 500)):
-        super().__init__(
-            parent, -1, title, pos, size, style=wx.DEFAULT_FRAME_STYLE
-        )
+    def __init__(self, parent, title, pos=(-1, -1), size=(350, 210)):
+        super().__init__(parent, -1, title, pos, style=wx.DEFAULT_FRAME_STYLE)
+        self.SetSize(dlu(self, size))
 
         self.parent = parent
         self.win_title = title  # current name in window titlebar
@@ -371,11 +399,16 @@ class BaseFrame(wx.Frame):
         self.sb.show_children(0, state=False)
         self.progressbar = ablib.progressbar.GuiBar(wxgauge=self.g1)
 
+        # Saves the current system theme to recognize changes
+        self.theme_state = theme.get_state()
+
         # Set statusbar timer
         self.timer = wx.PyTimer(self.notify_time)
         self.timer.Start(1000)
         self.notify_time()
-        self.sb.fit_fields(2)  # initialize the field width for the timer
+        self.sb.fit_fields(
+            2, space=dlu(self, 20)
+        )  # initialize the field width for the timer
 
         # Set window manager
         self.mgr = aui.AuiManager(
@@ -383,6 +416,8 @@ class BaseFrame(wx.Frame):
         )
         self.mgr.SetManagedWindow(self)
         self.mgr.SetDockSizeConstraint(0.5, 0.5)
+
+        self.set_dock_art()
 
         # Tree, list, panel, details
         self.schedulepanel = schedulepanel.SchedulePanel(self)
@@ -420,46 +455,46 @@ class BaseFrame(wx.Frame):
 
         # Set events
         self.Bind(wx.EVT_CLOSE, self.close_window)
+        self.Bind(wx.EVT_SYS_COLOUR_CHANGED, self.sys_colour_changed)
 
         # Add toolbar
-        self.tb1 = aui.AuiToolBar(
+        self.tb1 = MainToolBar(
             self,
             -1,
             wx.DefaultPosition,
             wx.DefaultSize,
             style=aui.AUI_TB_OVERFLOW | aui.AUI_TB_HORZ_TEXT,
         )
-        self.tb1.SetToolBitmapSize(wx.Size(16, 16))
 
         # Various toolbar buttons
         idn = wx.NewIdRef()
-        bmp = imglib.bmp(r"file-new")
+        bmp = imglib.bundle(r"file-new")
         self.tb1.AddTool(
             idn,
             "",
-            wx.BitmapBundle(bmp),
+            bmp,
             _("New...") + " (Ctrl+N)",
             wx.ITEM_NORMAL,
         )
         self.Bind(wx.EVT_TOOL, self.new_project, id=idn)
 
         idn = wx.NewIdRef()
-        bmp = imglib.bmp(r"file-open")
+        bmp = imglib.bundle(r"file-open")
         self.tb1.AddTool(
             idn,
             "",
-            wx.BitmapBundle(bmp),
+            bmp,
             _("Open...") + " (Ctrl+O)",
             wx.ITEM_NORMAL,
         )
         self.Bind(wx.EVT_TOOL, self.open_project, id=idn)
 
         idn = wx.NewIdRef()
-        bmp = imglib.bmp(r"file-save")
+        bmp = imglib.bundle(r"file-save")
         self.tb1.AddTool(
             idn,
             "",
-            wx.BitmapBundle(bmp),
+            bmp,
             _("Save") + " (Ctrl+S)",
             wx.ITEM_NORMAL,
         )
@@ -468,11 +503,11 @@ class BaseFrame(wx.Frame):
         self.tbar_items["save"].append(idn)
 
         idn = wx.NewIdRef()
-        bmp = imglib.bmp(r"file-close")
+        bmp = imglib.bundle(r"file-close")
         self.tb1.AddTool(
             idn,
             "",
-            wx.BitmapBundle(bmp),
+            bmp,
             _("Close") + " (Ctrl+W)",
             wx.ITEM_NORMAL,
         )
@@ -482,11 +517,11 @@ class BaseFrame(wx.Frame):
         self.tb1.AddSeparator()
 
         idn = wx.NewIdRef()
-        bmp = imglib.bmp(r"print")
+        bmp = imglib.bundle(r"print")
         self.tb1.AddTool(
             idn,
             "",
-            wx.BitmapBundle(bmp),
+            bmp,
             _("Print..."),
             wx.ITEM_NORMAL,
         )
@@ -497,11 +532,11 @@ class BaseFrame(wx.Frame):
         ### TESTING NEW PRINT FUNCTIONALITY ###
 
         # idn = wx.NewIdRef()
-        # bmp = imglib.bmp(r"print")
+        # bmp = imglib.bundle(r"print")
         # self.tb1.AddTool(
         #     idn,
         #     "",
-        #     wx.BitmapBundle(bmp),
+        #     bmp,
         #     _("Print with Jinja") + " (Ctrl+W)",
         #     wx.ITEM_NORMAL,
         # )
@@ -515,11 +550,11 @@ class BaseFrame(wx.Frame):
         self.tb1.AddSeparator()
 
         idn = wx.NewIdRef()
-        bmp = imglib.bmp(r"project-info")
+        bmp = imglib.bundle(r"project-info")
         self.tb1.AddTool(
             idn,
             "",
-            wx.BitmapBundle(bmp),
+            bmp,
             _("Project info..."),
             wx.ITEM_NORMAL,
         )
@@ -527,11 +562,11 @@ class BaseFrame(wx.Frame):
         self.tbar_items["project"].append(idn)
 
         idn = wx.NewIdRef()
-        bmp = imglib.bmp(r"properties")
+        bmp = imglib.bundle(r"properties")
         self.tb1.AddTool(
             idn,
             "",
-            wx.BitmapBundle(bmp),
+            bmp,
             _("Project properties...") + " (Ctrl+E)",
             wx.ITEM_NORMAL,
         )
@@ -539,11 +574,11 @@ class BaseFrame(wx.Frame):
         self.tbar_items["project"].append(idn)
 
         idn = wx.NewIdRef()
-        bmp = imglib.bmp(r"preferences")
+        bmp = imglib.bundle(r"preferences")
         self.tb1.AddTool(
             idn,
             "",
-            wx.BitmapBundle(bmp),
+            bmp,
             _("Settings..."),
             wx.ITEM_NORMAL,
         )
@@ -552,11 +587,11 @@ class BaseFrame(wx.Frame):
         self.tb1.AddSeparator()
 
         idn = wx.NewIdRef()
-        bmp = imglib.bmp(r"details")
+        bmp = imglib.bundle(r"details")
         self.tb1.AddTool(
             idn,
             "",
-            wx.BitmapBundle(bmp),
+            bmp,
             _("Show details"),
             wx.ITEM_CHECK,
         )
@@ -568,11 +603,11 @@ class BaseFrame(wx.Frame):
         self.tb1.AddSeparator()
 
         idn = wx.NewIdRef()
-        bmp = imglib.bmp(r"notify")
+        bmp = imglib.bundle(r"notify")
         self.tb1.AddTool(
             idn,
             "",
-            wx.BitmapBundle(bmp),
+            bmp,
             _("Send pending notifications..."),
             wx.ITEM_NORMAL,
         )
@@ -583,11 +618,11 @@ class BaseFrame(wx.Frame):
         self.tb1.AddSeparator()
 
         idn = wx.NewIdRef()
-        bmp = imglib.bmp(r"view-tree")
+        bmp = imglib.bundle(r"view-tree")
         self.tb1.AddTool(
             idn,
             "",
-            wx.BitmapBundle(bmp),
+            bmp,
             _("Fold/unfold tree"),
             wx.ITEM_NORMAL,
         )
@@ -595,11 +630,11 @@ class BaseFrame(wx.Frame):
         self.tbar_items["project"].append(idn)
 
         idn = wx.NewIdRef()
-        bmp = imglib.bmp(r"today")
+        bmp = imglib.bundle(r"today")
         self.tb1.AddTool(
             idn,
             "",
-            wx.BitmapBundle(bmp),
+            bmp,
             _("Select the current week"),
             wx.ITEM_NORMAL,
         )
@@ -631,11 +666,11 @@ class BaseFrame(wx.Frame):
 
         # Search field and controls
         idn = wx.NewIdRef()
-        bmp = imglib.bmp(r"sel-columns")
+        bmp = imglib.bundle(r"sel-columns")
         self.tb1.AddTool(
             idn,
             "",
-            wx.BitmapBundle(bmp),
+            bmp,
             _("Choose search columns"),
             wx.ITEM_NORMAL,
         )
@@ -655,16 +690,19 @@ class BaseFrame(wx.Frame):
         self.searchc1.Bind(wx.EVT_SEARCHCTRL_CANCEL_BTN, self.clear_all_matches)
         item = self.tb1.AddControl(self.searchc1, _("Search:"))
         item.SetProportion(1)
+        item.SetMinSize(
+            wx.Size(dlu(self, 75), self.searchc1.GetBestSize().height)
+        )
 
         idn = wx.NewIdRef()
         self.match_num_label = self.tb1.AddLabel(idn, "")
 
         idn = wx.NewIdRef()
-        bmp = imglib.bmp(r"mark-all")
+        bmp = imglib.bundle(r"mark-all")
         self.tb1.AddTool(
             idn,
             "",
-            wx.BitmapBundle(bmp),
+            bmp,
             _("Mark all matches"),
             wx.ITEM_NORMAL,
         )
@@ -672,11 +710,11 @@ class BaseFrame(wx.Frame):
         self.tbar_items["project"].append(idn)
 
         idn = wx.NewIdRef()
-        bmp = imglib.bmp(r"find-prev")
+        bmp = imglib.bundle(r"find-prev")
         self.tb1.AddTool(
             idn,
             "",
-            wx.BitmapBundle(bmp),
+            bmp,
             _("Previous match"),
             wx.ITEM_NORMAL,
         )
@@ -684,11 +722,11 @@ class BaseFrame(wx.Frame):
         self.tbar_items["project"].append(idn)
 
         idn = wx.NewIdRef()
-        bmp = imglib.bmp(r"find-next")
+        bmp = imglib.bundle(r"find-next")
         self.tb1.AddTool(
             idn,
             "",
-            wx.BitmapBundle(bmp),
+            bmp,
             _("Next match"),
             wx.ITEM_NORMAL,
         )
@@ -699,11 +737,11 @@ class BaseFrame(wx.Frame):
 
         # User and permission display
         idn = wx.NewIdRef()
-        bmp = imglib.bmp(r"user")
+        bmp = imglib.bundle(r"user")
         self.tb1.AddTool(
             idn,
             ubase.get_user(),
-            wx.BitmapBundle(bmp),
+            bmp,
             _("The current user"),
             wx.ITEM_NORMAL,
         )
@@ -713,11 +751,11 @@ class BaseFrame(wx.Frame):
         self.tb1.AddSeparator()
 
         idn = wx.NewIdRef()
-        bmp = imglib.bmp(r"write-off")
+        bmp = imglib.bundle(r"write-off")
         self.tb1.AddTool(
             idn,
             "",
-            wx.BitmapBundle(bmp),
+            bmp,
             _("Write permissions"),
             wx.ITEM_NORMAL,
         )
@@ -755,7 +793,7 @@ class BaseFrame(wx.Frame):
             .CaptionVisible(True)
             .CloseButton(False)
             .MaximizeButton(True)
-            .MinSize((400, 300))
+            .MinSize(dlu(self, (200, 125)))
             .Floatable(False)
             .Dockable(False)
             .BottomDockable(False)
@@ -771,8 +809,8 @@ class BaseFrame(wx.Frame):
             .Position(0)
             .CaptionVisible(True)
             .CloseButton(False)
-            .MinSize((100, 100))
-            .BestSize((300, 150))
+            .MinSize(dlu(self, (50, 40)))
+            .BestSize(dlu(self, (150, 65)))
             .Floatable(False)
             .Dockable(False)
             .BottomDockable(False)
@@ -788,8 +826,8 @@ class BaseFrame(wx.Frame):
             .Position(1)
             .CaptionVisible(True)
             .CloseButton(False)
-            .MinSize((100, 100))
-            .BestSize((300, 150))
+            .MinSize(dlu(self, (50, 40)))
+            .BestSize(dlu(self, (150, 65)))
             .Floatable(False)
             .Dockable(False)
             .BottomDockable(False)
@@ -805,8 +843,8 @@ class BaseFrame(wx.Frame):
             .Position(2)
             .CaptionVisible(True)
             .CloseButton(False)
-            .MinSize((100, 100))
-            .BestSize((300, 150))
+            .MinSize(dlu(self, (50, 40)))
+            .BestSize(dlu(self, (150, 65)))
             .Floatable(False)
             .Dockable(False)
             .BottomDockable(False)
@@ -979,6 +1017,10 @@ class BaseFrame(wx.Frame):
             self.search_in_schedule()
         evt.Skip()
 
+    def sys_colour_changed(self, evt):
+        wx.CallAfter(self.check_theme)
+        evt.Skip()
+
     # ========== #
 
     def start_threads(self):
@@ -991,8 +1033,8 @@ class BaseFrame(wx.Frame):
             "target": self.notify_automatic,
             "name": "NotifyAutomatic",
             "args": (
-                wx.BitmapBundle(imglib.bmp(r"notify")),
-                wx.BitmapBundle(imglib.bmp(r"notify-green")),
+                imglib.bundle(r"notify"),
+                imglib.bundle(r"notify-green"),
             ),
             "kwargs": {},
         }
@@ -1003,9 +1045,9 @@ class BaseFrame(wx.Frame):
             "target": self.cloud_checker,
             "name": "CloudChecker",
             "args": (
-                wx.BitmapBundle(imglib.bmp(r"write-on")),
-                wx.BitmapBundle(imglib.bmp(r"write-off")),
-                wx.BitmapBundle(imglib.bmp(r"write-refresh")),
+                imglib.bundle(r"write-on"),
+                imglib.bundle(r"write-off"),
+                imglib.bundle(r"write-refresh"),
             ),
             "kwargs": {},
         }
@@ -1032,6 +1074,44 @@ class BaseFrame(wx.Frame):
     def notify_time(self):
         st = ubase.uts(time, conf.DT_FORM_STD_LONG)
         self.sb.SetStatusText(st, 2)
+        self.check_theme()  # not all platforms are sending an event for it
+
+    def check_theme(self):
+        """Adapt all windows if the user has switched the system theme"""
+        state = theme.get_state()
+        if self and state != self.theme_state:
+            self.theme_state = state
+            theme.update_windows()
+
+    def theme_changed(self):
+        """Adapt the window manager to the current theme"""
+        self.set_dock_art()
+        self.reset_main_view_pane_icons()
+        self.mgr.Update()
+
+    def set_dock_art(self):
+        """
+        Set a new art provider for the panes, which reads the current system
+        colors. The pane captions get enough space for the icon and the text.
+        """
+        art = aui.AuiDefaultDockArt()
+        art.SetMetric(
+            aui.AUI_DOCKART_CAPTION_SIZE,
+            max(self.FromDIP(imglib.size()).height, self.GetCharHeight()) + 2,
+        )
+        # Some GTK themes give caption text colors, which don't fit to these
+        for bg, fg in (
+            (
+                aui.AUI_DOCKART_ACTIVE_CAPTION_COLOUR,
+                aui.AUI_DOCKART_ACTIVE_CAPTION_TEXT_COLOUR,
+            ),
+            (
+                aui.AUI_DOCKART_INACTIVE_CAPTION_COLOUR,
+                aui.AUI_DOCKART_INACTIVE_CAPTION_TEXT_COLOUR,
+            ),
+        ):
+            art.SetColour(fg, theme.get_contrast_color(art.GetColour(bg)))
+        self.mgr.SetArtProvider(art)
 
     def get_cur_work_dir(self):
         return conf.opt["lastDir"]
@@ -1171,7 +1251,7 @@ class BaseFrame(wx.Frame):
             style=wx.CENTRE | wx.ICON_INFORMATION,
         )
         dlg.set_buttons_style(wx.BU_EXACTFIT)
-        dlg.SetMinSize((400, -1))
+        dlg.SetMinSize(dlu(self, (200, -1)))
         dlg.Fit()
         retcode = dlg.ShowModal()
         dlg.Destroy()
@@ -1212,7 +1292,7 @@ class BaseFrame(wx.Frame):
             if dlg.ShowModal() == wx.ID_YES:
                 self.tb1.SetToolBitmap(
                     self.tbar_items["user"][1],
-                    wx.BitmapBundle(imglib.bmp(r"write-on")),
+                    imglib.bundle(r"write-on"),
                 )
                 self.permissions.update(
                     True, _("You had released the write permissions by hand!")
@@ -1297,13 +1377,18 @@ class BaseFrame(wx.Frame):
         # Show message
         title = _("Project info")
         dlg = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
-            self, title, htmlmsg, msgmode="WEBVIEW", size=(400, 400)
+            self,
+            title,
+            theme.adapt_html(htmlmsg),
+            msgmode="WEBVIEW",
+            size=dlu(self, (200, 170)),
         )
         dlg.CenterOnParent()
         dlg.ShowModal()
 
     def open_option_dlg(self, evt):
         lang = conf.transl.language
+        theme_name = conf.opt["display/theme"]
         cloud_opt = (
             conf.opt["general/cloudCheck"],
             conf.opt["general/cloudDirs"],
@@ -1328,16 +1413,21 @@ class BaseFrame(wx.Frame):
 
         dlg.Destroy()
 
-        # Check language modification
+        # Check language or theme modification
         if lang != conf.transl.language:
+            msg = _(
+                "You have chosen a different language.\n{app} will now restart!"
+            ).format(app=PKG_INFO["title"])
+        elif theme_name != conf.opt["display/theme"]:
+            conf.opt.save()  # the restart needs the new theme
+            msg = _(
+                "You have chosen a different theme.\n{app} will now restart!"
+            ).format(app=PKG_INFO["title"])
+        else:
+            msg = ""
+        if msg:
             msgdlg = wx.MessageDialog(
-                self,
-                _(
-                    "You have chosen a different language.\n"
-                    "{app} will now restart!"
-                ).format(app=PKG_INFO["title"]),
-                _("Information"),
-                wx.OK | wx.ICON_INFORMATION,
+                self, msg, _("Information"), wx.OK | wx.ICON_INFORMATION
             )
             msgdlg.ShowModal()
 
@@ -1650,7 +1740,7 @@ class BaseFrame(wx.Frame):
         conf.opt["meetingContext"] = sel
 
         # Set combobox items
-        bmp = imglib.bmp(r"mnode")
+        bmp = imglib.bundle(r"mnode")
         ubase.set_combo_box_items(self.cmb1, items, sel, bmp=bmp)
 
     def update_schedule_tree(self):
@@ -1885,11 +1975,11 @@ class BaseFrame(wx.Frame):
         self.set_modify(self.is_modify)
 
     def reset_main_view_pane_icons(self):
-        self.mgr.GetPane(self.schedulepanel).Icon(imglib.bmp(r"mnode"))
+        self.mgr.GetPane(self.schedulepanel).Icon(imglib.bundle(r"mnode"))
         self.mgr.GetPane(self.allocationpanel).Icon(
-            imglib.bmp(r"group-male_female")
+            imglib.bundle(r"group-male_female")
         )
-        self.mgr.GetPane(self.nodelist).Icon(imglib.bmp(r"jnode-std"))
+        self.mgr.GetPane(self.nodelist).Icon(imglib.bundle(r"jnode-std"))
 
     def reset_main_view_pane_captions(
         self, tree=True, alist=True, nlist=True, details=True
@@ -2249,7 +2339,7 @@ class BaseFrame(wx.Frame):
 
         # Reset notify item
         self.tb1.SetToolBitmap(
-            self.tbar_items["notify"][0], wx.BitmapBundle(imglib.bmp(r"notify"))
+            self.tbar_items["notify"][0], imglib.bundle(r"notify")
         )
 
         # Reset list and project, ergo flush it
@@ -2999,13 +3089,12 @@ class BaseFrame(wx.Frame):
         thread = threading.current_thread()
         bitmaps = [bmp_red, bmp_green]
         item = self.tbar_items["notify"][0]
-        rect = self.tb1.GetToolRect(item)
 
-        # Signalizing function
+        # Signalizing function; runs in the main thread by wx.CallAfter
         def do_signal(bmp_num):
             if self.tb1.GetToolEnabled(item):
                 self.tb1.SetToolBitmap(item, bitmaps[bmp_num])
-                self.RefreshRect(rect)
+                self.RefreshRect(self.tb1.GetToolRect(item))
 
         # Start observing signalizing
         try:
@@ -3058,7 +3147,7 @@ class BaseFrame(wx.Frame):
                 style=wx.OK | wx.CENTRE | wx.STAY_ON_TOP | wx.ICON_INFORMATION,
             )
             dlg.set_buttons_style(wx.BU_EXACTFIT)
-            dlg.SetMinSize((400, -1))
+            dlg.SetMinSize(dlu(self, (200, -1)))
             dlg.Fit()
             dlg.ShowModal()
             dlg.Destroy()
@@ -3290,7 +3379,11 @@ class BaseFrame(wx.Frame):
 
         title = _("Update info")
         dlg = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
-            self, title, htmlmsg, msgmode="HTML", size=(500, 220)
+            self,
+            title,
+            theme.adapt_html(htmlmsg),
+            msgmode="HTML",
+            size=dlu(self, (250, 95)),
         )
         dlg.set_font(ubase.get_font())
         dlg.show_view_pos_button(False)
@@ -3355,7 +3448,11 @@ class BaseFrame(wx.Frame):
 
         title = _("About {app}").format(app=PKG_INFO["title"])
         dlg = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
-            self, title, htmlmsg, msgmode="HTML", size=(400, 350)
+            self,
+            title,
+            theme.adapt_html(htmlmsg),
+            msgmode="HTML",
+            size=dlu(self, (200, 145)),
         )
         dlg.set_font(ubase.get_font())
         dlg.show_view_pos_button(False)
@@ -3425,6 +3522,10 @@ class BaseApp(wx.App):
         """Overwrites original wx-method"""
         # Piping logging messages
         wx.Log.SetActiveTarget(wx.LogStderr())
+
+        # Set the theme. This must be done before the first window is created.
+        name = conf.opt["display/theme"]
+        self.SetAppearance(theme.THEMES.get(name, theme.THEMES["system"]))
 
         # App naming
         appid = "{}-{}".format(PKG_INFO["name"], wx.GetUserId())

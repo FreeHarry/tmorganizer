@@ -10,6 +10,7 @@ Shows the dialog for importing meetings from epub-files.
 import datetime
 
 import wx
+from ablib.ui.scaling import dlu
 from wx.adv import TimePickerCtrl
 
 from tmorganizer import conf, imglib
@@ -20,25 +21,25 @@ from tmorganizer.utils import ubase
 COLUMNS = (
     baselist.Column(
         _("Title"),
-        80,
+        40,
         wx.LIST_FORMAT_LEFT,
         getter=lambda d: d.meeting.title,
     ),
     baselist.Column(
         _("Date"),
-        130,
+        65,
         wx.LIST_FORMAT_CENTRE,
         getter=lambda d: d.get_dt_str(),
     ),
     baselist.Column(
         _("Language"),
-        50,
+        25,
         wx.LIST_FORMAT_CENTRE,
         getter=lambda d: d.lang,
     ),
     baselist.Column(
         _("State"),
-        120,
+        60,
         wx.LIST_FORMAT_CENTRE,
         getter=lambda d: d.get_state_str(),
     ),
@@ -75,7 +76,7 @@ class ImportData:
 
 class ImportList(baselist.BaseList):
     def __init__(self, parent):
-        super().__init__(parent, COLUMNS, size=(430, 200))
+        super().__init__(parent, COLUMNS, size=dlu(parent, (215, 85)))
 
         self.set_auto_resize_columns(0)
 

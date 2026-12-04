@@ -10,6 +10,7 @@ implementations in this package.
 
 import wx
 import wx.dataview
+from ablib.ui.scaling import dlu
 
 from tmorganizer import conf, imglib
 
@@ -116,7 +117,7 @@ class BaseTreeModel(wx.dataview.PyDataViewModel):
         self.data = data  # instance of Level()
         self.columns = columns  # list of instances of Column()
 
-        self.il = imglib.wximagelist()
+        self.images = imglib.bundles()
         self.UseWeakRefs(True)
 
         self.item_to_level = self.ItemToObject
@@ -181,7 +182,7 @@ class BaseTreeModel(wx.dataview.PyDataViewModel):
                 image = level.data.get_gui_img()
             else:
                 image = level.image
-            return wx.dataview.DataViewIconText(value, self.il.GetIcon(image))
+            return wx.dataview.DataViewIconText(value, self.images[image])
         else:
             value = level.name  # level.name have the priority
             if not value:
@@ -239,6 +240,21 @@ class BaseTree(wx.dataview.DataViewCtrl):
         self._sel = super().GetSelections()
         return self._sel
 
+    def SetCurrentItem(self, item):
+        """Overwrites original wx-method"""
+        if "gtk3" not in wx.PlatformInfo:
+            super().SetCurrentItem(item)
+            return
+        # wxGTK may assert "selection function has changed unexpectedly";
+        # it is only a debug check, so suppress it.
+        app = wx.GetApp()
+        mode = app.GetAssertMode()
+        app.SetAssertMode(wx.APP_ASSERT_SUPPRESS)
+        try:
+            super().SetCurrentItem(item)
+        finally:
+            app.SetAssertMode(mode)
+
     # ========== #
 
     def key_stroke(self, evt):
@@ -279,23 +295,29 @@ class BaseTree(wx.dataview.DataViewCtrl):
         for col, data in enumerate(columns):
             if not col:
                 acol = self.AppendIconTextColumn(
-                    data.label, col, width=data.width, align=data.align
+                    data.label,
+                    col,
+                    width=dlu(self, data.width),
+                    align=data.align,
                 )
             elif data.typ == "bool":
                 acol = self.AppendToggleColumn(
                     data.label,
                     col,
-                    width=data.width,
+                    width=dlu(self, data.width),
                     mode=wx.dataview.DATAVIEW_CELL_ACTIVATABLE,
                     align=data.align,
                 )
             else:
                 acol = self.AppendTextColumn(
-                    data.label, col, width=data.width, align=data.align
+                    data.label,
+                    col,
+                    width=dlu(self, data.width),
+                    align=data.align,
                 )
 
             if data.bmp_name is not None:
-                acol.SetBitmap(imglib.bmp(data.bmp_name))
+                acol.SetBitmap(imglib.bundle(data.bmp_name))
 
     def is_container(self, item):
         return self.pymodel.IsContainer(item)
@@ -525,6 +547,12 @@ class BaseTree(wx.dataview.DataViewCtrl):
 
     # ========== #
 
+    def theme_changed(self):
+        """Adapt the images to the current theme"""
+        if self.pymodel:
+            self.pymodel.images = imglib.bundles()
+            self.refresh_tree()
+
     def enable_grid_style(self, state=True):
         style = self.GetWindowStyleFlag()
         extrastyle = wx.dataview.DV_HORIZ_RULES | wx.dataview.DV_VERT_RULES
@@ -548,4 +576,4 @@ class BaseTree(wx.dataview.DataViewCtrl):
             col.SetWidth(wx.COL_WIDTH_AUTOSIZE)
             # Ensure maxsize isn't exceeded and
             # set real (else EnsureVisible is very slow)
-            col.SetWidth(min(col.GetWidth(), conf.MAX_COL_WIDTH))
+            col.SetWidth(min(col.GetWidth(), dlu(self, conf.MAX_COL_WIDTH)))

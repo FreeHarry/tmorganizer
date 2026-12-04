@@ -9,47 +9,48 @@ Shows a dialog to select student and assistants.
 
 import ablib.etc
 import wx
+from ablib.ui.scaling import dlu
 from wx.adv import BitmapComboBox
 from wx.lib import scrolledpanel as scrollPanel
 
 from tmorganizer import conf, imglib
 from tmorganizer.core import agents, units
-from tmorganizer.ui import baselist
+from tmorganizer.ui import baselist, theme
 from tmorganizer.ui.dialogs import studenteditdlg
 from tmorganizer.utils import ubase
 
 COLUMNS = (
     baselist.Column(
         _("Name"),
-        150,
+        75,
         wx.LIST_FORMAT_LEFT,
         getter=lambda d: d.s.get_name_str(),
         sorter=lambda d: d.s.get_name_str(),
     ),
     baselist.Column(
         _("Last assignment"),
-        90,
+        45,
         wx.LIST_FORMAT_CENTRE,
         getter=lambda d: d.n.get_dt_str(conf.DATE_FORM_STD),
         sorter=[lambda d: d.last_alloc, lambda d: d.last_common_alloc],
     ),
     baselist.Column(
         _("Common assignments"),
-        90,
+        45,
         wx.LIST_FORMAT_CENTRE,
         getter=lambda d: d.get_common_alloc_str(),
         sorter=[lambda d: d.last_common_alloc, lambda d: d.last_alloc],
     ),
     baselist.Column(
         _("Number of common assignments"),
-        30,
+        15,
         wx.LIST_FORMAT_CENTRE,
         getter=lambda d: str(len(d.common_alloc)),
         sorter=lambda d: len(d.common_alloc),
     ),
     baselist.Column(
         _("Group"),
-        30,
+        15,
         wx.LIST_FORMAT_LEFT,
         getter=lambda d: d.s.get_groups_str(),
         sorter=lambda d: d.s.get_groups_str(),
@@ -57,7 +58,7 @@ COLUMNS = (
     ),
     baselist.Column(
         _("Allocation note"),
-        30,
+        15,
         wx.LIST_FORMAT_CENTRE,
         getter=lambda d: d.s.amsg,
         sorter=lambda d: d.s.amsg,
@@ -65,7 +66,7 @@ COLUMNS = (
     ),
     baselist.Column(
         _("Comment"),
-        30,
+        15,
         wx.LIST_FORMAT_CENTRE,
         getter=lambda d: d.s.comment,
         sorter=lambda d: d.s.comment,
@@ -78,7 +79,7 @@ COLUMNS = (
 
 class NamesList(baselist.BaseList):
     def __init__(self, parent):
-        super().__init__(parent, COLUMNS, size=(430, 200))
+        super().__init__(parent, COLUMNS, size=dlu(parent, (215, 85)))
 
         self.set_auto_resize_columns(0)
         self.set_sort_state(0, reverse=False)
@@ -110,14 +111,16 @@ class NameEditPanel(wx.Panel):
         self.asstypes = {}
 
         # Create widgets
-        self.spanel = scrollPanel.ScrolledPanel(self, -1, size=(300, 200))
+        self.spanel = scrollPanel.ScrolledPanel(
+            self, -1, size=dlu(self, (150, 85))
+        )
 
         stbox1 = wx.StaticBox(self.spanel, -1, _("Student"))
-        stbox1.SetForegroundColour(conf.FG_COLOR_TITLE)
+        theme.set_fg(stbox1, "FG_COLOR_TITLE")
         sizer = wx.StaticBoxSizer(stbox1, wx.HORIZONTAL)
 
         stbox2 = wx.StaticBox(self.spanel, -1, _("Assistants (Name/Type)"))
-        stbox2.SetForegroundColour(conf.FG_COLOR_TITLE)
+        theme.set_fg(stbox2, "FG_COLOR_TITLE")
         sizer2 = wx.StaticBoxSizer(stbox2, wx.VERTICAL)
 
         sizer3 = wx.BoxSizer(wx.VERTICAL)
@@ -211,7 +214,7 @@ class NameEditPanel(wx.Panel):
         items = [defaults.get(t, t) or "" for t in self.asstypes[num]]
 
         # Set combobox items
-        bmp = imglib.bmp(r"asstype")
+        bmp = imglib.bundle(r"asstype")
         ubase.set_combo_box_items(cmb, items, sel, bmp)
 
     def add_student_line(self):
@@ -223,11 +226,11 @@ class NameEditPanel(wx.Panel):
             # style=wx.TE_RICH2,
         )
         if self.node.name[0] == conf.JOKER:
-            self.tc1.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
+            theme.set_bg(self.tc1, "BG_COLOR_MULTI_VALUES")
 
         # self.tc1.AutoComplete([s.get_name_str() for s in conf.p.students])
 
-        bmp = imglib.bmp(r"student")
+        bmp = imglib.bundle(r"student")
         self.btn_edit = wx.Button(
             self.sizer.GetStaticBox(), -1, style=wx.BU_EXACTFIT
         )
@@ -241,7 +244,7 @@ class NameEditPanel(wx.Panel):
             self.sizer.GetStaticBox(), -1, style=wx.BU_EXACTFIT
         )
         self.btn_menu.SetToolTip(_("Other operations"))
-        self.btn_menu.SetBitmap(conf.ARROW_DN_IMG.GetBitmap())
+        self.btn_menu.SetBitmap(imglib.bundle(r"arrow-dn-small"))
         self.Bind(
             wx.EVT_BUTTON, ablib.etc.rfunc(self.popup_menu, 0), self.btn_menu
         )
@@ -262,7 +265,7 @@ class NameEditPanel(wx.Panel):
             style=wx.TE_RICH2 | wx.TE_READONLY,
         )
         if self.diff_assistants:
-            tc1.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
+            theme.set_bg(tc1, "BG_COLOR_MULTI_VALUES")
 
         cmb1 = BitmapComboBox(
             self.sizer2.GetStaticBox(), -1, "", style=wx.CB_READONLY
@@ -274,7 +277,7 @@ class NameEditPanel(wx.Panel):
         st1.SetFont(st1.GetFont().Bold())
         self.update_common_assignment_counter(st1, name)
 
-        bmp = imglib.bmp(r"assistant")
+        bmp = imglib.bundle(r"assistant")
         butedit = wx.Button(
             self.sizer2.GetStaticBox(), -1, style=wx.BU_EXACTFIT
         )
@@ -286,7 +289,7 @@ class NameEditPanel(wx.Panel):
             self.sizer2.GetStaticBox(), -1, style=wx.BU_EXACTFIT
         )
         butmenu.SetToolTip(_("Other operations"))
-        butmenu.SetBitmap(conf.ARROW_DN_IMG.GetBitmap())
+        butmenu.SetBitmap(imglib.bundle(r"arrow-dn-small"))
         self.Bind(wx.EVT_BUTTON, ablib.etc.rfunc(self.popup_menu, num), butmenu)
 
         sizer5 = wx.BoxSizer(wx.HORIZONTAL)
@@ -334,9 +337,9 @@ class NameEditPanel(wx.Panel):
 
         # Update label
         if common_alloc_num:
-            st_win.SetForegroundColour(conf.FG_COLOR_IMPORTANT)
+            theme.set_fg(st_win, "FG_COLOR_IMPORTANT")
         else:
-            st_win.SetForegroundColour(wx.NullColour)
+            theme.set_fg(st_win, None)
         st_win.SetLabel(str(common_alloc_num))
 
     def get_name_list(self):
@@ -555,13 +558,13 @@ class NameChoiceDialog(wx.Dialog):
         self.btn_student_scope.SetBitmap(bmp)
         self.btn_student_scope.Bind(wx.EVT_BUTTON, self.toggle_student_scope)
 
-        bmp = imglib.bmp(r"student-add")
+        bmp = imglib.bundle(r"student-add")
         self.btn_add = wx.Button(stbox1, -1, style=wx.BU_EXACTFIT)
         self.btn_add.SetToolTip(_("Add a new student"))
         self.btn_add.SetBitmap(bmp)
         self.Bind(wx.EVT_BUTTON, self.add_new_student, self.btn_add)
 
-        bmp = imglib.bmp(r"unselect")
+        bmp = imglib.bundle(r"unselect")
         self.btn_del = wx.Button(stbox1, -1, style=wx.BU_EXACTFIT)
         self.btn_del.SetToolTip(_("Remove selection"))
         self.btn_del.SetBitmap(bmp)
@@ -677,11 +680,11 @@ class NameChoiceDialog(wx.Dialog):
 
     def get_student_scope_bmp(self, state):
         if state == 1:
-            return imglib.bmp(r"intern")
+            return imglib.bundle(r"intern")
         elif state == 2:
-            return imglib.bmp(r"extern")
+            return imglib.bundle(r"extern")
         else:
-            return imglib.bmp(r"global")
+            return imglib.bundle(r"global")
 
     def toggle_student_scope(self, evt):
         state = conf.opt["nedlg/studentScope"] + 1

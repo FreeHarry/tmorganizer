@@ -11,6 +11,7 @@ project separated into years and allows modifiying, creating, ... node objects.
 import ablib.etc
 import ablib.ui.msgdialog
 import wx
+from ablib.ui.scaling import dlu
 
 from tmorganizer import conf, mailing, printing
 from tmorganizer.core import units
@@ -246,7 +247,7 @@ class SchedulePanel(wx.Panel):
 
         self.parent.sb.SetStatusText(path, 0)
         self.parent.sb.SetStatusText(_("Id: {}").format(ridstr), 1)
-        self.parent.sb.fit_fields(1, maxsize=250)
+        self.parent.sb.fit_fields(1, maxsize=dlu(self, 125))
 
     def reset_copy_buffer(self):
         self.copybuf = None
@@ -567,7 +568,7 @@ class SchedulePanel(wx.Panel):
             checks=[(cbox, 0)],
             style=wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION,
         )
-        msgdlg.SetMinSize((350, -1))
+        msgdlg.SetMinSize(dlu(self, (175, -1)))
         msgdlg.Fit()
         msgdlg.CenterOnParent()
         if msgdlg.ShowModal() == wx.ID_YES:

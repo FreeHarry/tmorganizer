@@ -8,9 +8,11 @@ Shows a dialog for editing student absences.
 """
 
 import wx
+from ablib.ui.scaling import dlu
 from wx.adv import DatePickerCtrl
 
 from tmorganizer import conf, imglib
+from tmorganizer.ui import theme
 from tmorganizer.ui.dialogs import nameeditdlg
 from tmorganizer.utils import ubase
 
@@ -43,7 +45,7 @@ class AbsenceEditDialog(wx.Dialog):
         )
         self.update_names()
 
-        bmp = imglib.bmp(r"group-edit")
+        bmp = imglib.bundle(r"group-edit")
         self.btn_edit = wx.Button(stbox1, -1, style=wx.BU_EXACTFIT)
         self.btn_edit.SetToolTip(_("Select names"))
         self.btn_edit.SetBitmap(bmp)
@@ -90,11 +92,11 @@ class AbsenceEditDialog(wx.Dialog):
             stbox2,
             -1,
             self.comment,
-            size=(300, 100),
+            size=dlu(self, (150, 40)),
             style=wx.TE_MULTILINE | wx.TE_RICH2,
         )
         if self.comment == conf.JOKER:
-            self.tc2.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
+            theme.set_bg(self.tc2, "BG_COLOR_MULTI_VALUES")
 
         # Ok and cancel buttons
         self.btn_ok = wx.Button(self, wx.ID_OK, _("Ok"))

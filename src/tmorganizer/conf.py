@@ -19,9 +19,9 @@ import wx
 import wx.dataview
 import wx.html
 from wx.lib import scrolledpanel as scrollPanel
-from wx.lib.embeddedimage import PyEmbeddedImage
 
 from tmorganizer import PKG_INFO, i18n
+from tmorganizer.ui import theme
 from tmorganizer.utils import ubase
 
 # ============================================================================ #
@@ -120,6 +120,7 @@ OPT_DEFAULT = dict(
         ("display/foldBlckMtg", False),
         ("display/foldExpiredMtg", [False, 0]),
         ("display/scopeExtn", 90),
+        ("display/theme", "system"),  # system, light or dark
         # Printing
         ("print/language", "en"),
         ("print/userTempDir", os.path.join(".", "templates")),
@@ -227,7 +228,7 @@ WEB_DOWNLOAD_PATTERN = f"{WEB_URL}/builds/tmorganizer-{{version}}-setup-x64.exe"
 SUPPORT_EMAIL = "support@tmorganizer.4hy.de"
 
 # Wxpython specific
-MAX_COL_WIDTH = 500
+MAX_COL_WIDTH = 250  # in dialog units
 EXT_SCROLLING_WINS = (
     wx.ListCtrl,
     wx.CheckListBox,
@@ -290,21 +291,16 @@ MAX_DATE = datetime.datetime(2099, 12, 31, 23, 59, 59)
 MIN_OUT_DATE = MIN_DATE - datetime.timedelta(seconds=1)
 MAX_OUT_DATE = MAX_DATE + datetime.timedelta(seconds=1)
 
-# Default colors
-FG_COLOR_DEFAULT = wx.Colour(0, 0, 0)
-FG_COLOR_BLOCKED = wx.Colour(190, 190, 190)
-FG_COLOR_PASSIVE = wx.Colour(105, 105, 105)
-FG_COLOR_NODATA = wx.Colour(80, 80, 80)
-FG_COLOR_FUTURE = wx.Colour(50, 93, 129)
-FG_COLOR_PAST = wx.Colour(128, 128, 128)
-FG_COLOR_INVALID = wx.Colour(255, 0, 0)
-FG_COLOR_STD = wx.Colour(0, 89, 179)
-FG_COLOR_IMPORTANT = wx.Colour(255, 0, 0)
-FG_COLOR_FNODE = wx.Colour(112, 77, 67)
-FG_COLOR_TITLE = wx.Colour(0, 0, 205)
-FG_COLOR_SPEC_VAL = wx.Colour(32, 96, 59)
-BG_COLOR_MULTI_VALUES = wx.Colour(255, 206, 157)
-BG_COLOR_MEETING = wx.Colour(224, 224, 224)
+
+# Default colors like 'FG_COLOR_TITLE' or 'BG_COLOR_MEETING'. They are resolved
+# dynamically, because they depend on the current system theme.
+def __getattr__(name):
+    if name in theme.COLORS:
+        return theme.get_color(name)
+    raise AttributeError(
+        "module {!r} has no attribute {!r}".format(__name__, name)
+    )
+
 
 # Some default special unicode symbols
 SYM_BULLET = "•"  # \u2022
@@ -408,12 +404,3 @@ SWAP_NODE_ATTRIBUTES = [
     (_("Study"), ["study", "study_src", "study_point"]),
     (_("Comment"), ["comment"]),
 ]
-
-# ============================================================================ #
-
-ARROW_DN_IMG = PyEmbeddedImage(
-    b"AAABAAEABwQAAAEAIACoAAAAFgAAACgAAAAHAAAACAAAAAEAIAAAAAAAAAAAAAAAAAAAAAAA"
-    b"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AAAA/wAA"
-    b"AP8AAAAAAAAAAAAAAAAAAAD/AAAA/wAAAP8AAAD/AAAA/wAAAAAAAAD/AAAA/wAAAP8AAAD/"
-    b"AAAA/wAAAP8AAAD/7uCsQcbgrEGC4KxBAOCsQQ=="
-)

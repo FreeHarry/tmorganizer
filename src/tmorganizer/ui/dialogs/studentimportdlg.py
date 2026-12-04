@@ -10,26 +10,16 @@ grid-like sheet.
 
 import wx
 import wx.grid
+from ablib.ui.scaling import dlu
 
 from tmorganizer import conf
+from tmorganizer.ui import theme
 
-# Colors for cell background states
-# This states represents also the import modes when adding new students to
-# the student manager.
-COLOR_ALLOCATE = (205, 170, 125)
-COLOR_REPLACE = (255, 222, 124)  # (188,238,104)
-COLOR_COMBINE = (127, 255, 212)
-COLOR_IGNORE = (255, 255, 255)
-
-# Colors for cell foreground states
-COLOR_CELL = "BLACK"
-COLOR_CELL_CHANGED = "BLUE"
-COLOR_CELL_IGNORE = "GREY"
-
-# Colors for cell selection
-COLOR_SEL_BG = (230, 230, 250)  # (192,255,62)
-COLOR_SEL_FG = "BLACK"
-
+# Cell states, which are defining the import mode
+STATE_ALLOCATE = "ALLOCATE"
+STATE_REPLACE = "REPLACE"
+STATE_COMBINE = "COMBINE"
+STATE_IGNORE = "IGNORE"
 
 # ============================================================================ #
 
@@ -39,7 +29,7 @@ class StudentImpData(list):
     four cells per row.
 
     - The cells are: [0] Family name, [1] First name, [2] Phone, [3] Email
-    - Each cell of a row is a tuple: (Value, BG-Color)
+    - Each cell of a row is a tuple: (Value, State)
     """
 
 
@@ -50,6 +40,10 @@ class DataGrid(wx.grid.Grid):
     def __init__(self, parent, studentdata):
         super().__init__(parent, -1, style=wx.BORDER_THEME)
         self.studentdata = studentdata
+
+        # Buffers the states and the text color names like {(row, col): value}
+        self.states = {}
+        self.fgcolors = {}
 
         # Create grid
         rownum = max(len(self.studentdata) + 5, 25)
@@ -63,8 +57,6 @@ class DataGrid(wx.grid.Grid):
         self.SetDefaultCellAlignment(wx.ALIGN_LEFT, wx.ALIGN_CENTER)
         self.SetRowLabelSize(-1)
         self.SetMargins(1, 1)
-        self.SetSelectionBackground(COLOR_SEL_BG)
-        self.SetSelectionForeground(COLOR_SEL_FG)
         for r in range(rownum):
             self.DisableRowResize(r)
             # self.SetCellAlignment(r, 0, wx.ALIGN_LEFT, wx.ALIGN_CENTER)
@@ -84,20 +76,32 @@ class DataGrid(wx.grid.Grid):
 
     # ========== #
 
+    def __update_cell_colors(self, row, col):
+        state = self.states.get((row, col), STATE_IGNORE)
+        fgcolor = self.fgcolors.get((row, col), "FG_COLOR_CELL")
+        self.SetCellBackgroundColour(
+            row, col, theme.get_color("BG_COLOR_CELL_" + state)
+        )
+        self.SetCellTextColour(row, col, theme.get_color(fgcolor))
+
+    def __set_cell_fgcolor(self, row, col, name):
+        self.fgcolors[(row, col)] = name
+        self.__update_cell_colors(row, col)
+
     def __set_state(self, state):
         sel = self.get_all_selected_cells(True)
         for row, col in sel:
-            self.SetCellBackgroundColour(row, col, state)
+            self.states[(row, col)] = state
             value = self.GetCellValue(row, col)
-            color = COLOR_CELL
+            color = "FG_COLOR_CELL"
             try:
                 if value != self.studentdata[row][col][0]:
-                    color = COLOR_CELL_CHANGED
-                elif state == COLOR_IGNORE:
-                    color = COLOR_CELL_IGNORE
+                    color = "FG_COLOR_CELL_CHANGED"
+                elif state == STATE_IGNORE:
+                    color = "FG_COLOR_CELL_IGNORE"
             except IndexError:
                 pass
-            self.SetCellTextColour(row, col, color)
+            self.__set_cell_fgcolor(row, col, color)
         self.Refresh()
 
     def __get_virtual_width(self):
@@ -138,13 +142,13 @@ class DataGrid(wx.grid.Grid):
     def cell_changing(self, evt):
         row, col = evt.GetRow(), evt.GetCol()
         newvalue = evt.GetString()
-        color = COLOR_CELL_CHANGED
+        color = "FG_COLOR_CELL_CHANGED"
         try:
             if newvalue == self.studentdata[row][col][0]:
-                color = COLOR_CELL
+                color = "FG_COLOR_CELL"
         except IndexError:
             pass
-        wx.CallAfter(self.SetCellTextColour, row, col, color)
+        wx.CallAfter(self.__set_cell_fgcolor, row, col, color)
         evt.Skip()
 
     def label_left_click(self, evt):
@@ -180,6 +184,14 @@ class DataGrid(wx.grid.Grid):
 
     # ========== #
 
+    def theme_changed(self):
+        """Adapt all colors to the current theme"""
+        self.SetSelectionBackground(theme.get_color("BG_COLOR_CELL_SELECTION"))
+        self.SetSelectionForeground(theme.get_color("FG_COLOR_CELL"))
+        for row in range(self.GetNumberRows()):
+            for col in range(self.GetNumberCols()):
+                self.__update_cell_colors(row, col)
+
     def fit_cols2window(self):
         colwidth = self.GetClientSize().width - self.GetRowLabelSize()
         for col, width in enumerate([20, 15, 25, 40]):
@@ -207,15 +219,16 @@ class DataGrid(wx.grid.Grid):
         for row in range(self.GetNumberRows()):
             for col in range(self.GetNumberCols()):
                 try:
-                    value, bgcolor = self.studentdata[row][col]
+                    value, state = self.studentdata[row][col]
                 except IndexError:
-                    value, bgcolor = "", COLOR_IGNORE
-                color = COLOR_CELL
-                if bgcolor == COLOR_IGNORE:
-                    color = COLOR_CELL_IGNORE
+                    value, state = "", STATE_IGNORE
+                color = "FG_COLOR_CELL"
+                if state == STATE_IGNORE:
+                    color = "FG_COLOR_CELL_IGNORE"
                 self.SetCellValue(row, col, value.strip())
-                self.SetCellBackgroundColour(row, col, bgcolor)
-                self.SetCellTextColour(row, col, color)
+                self.states[(row, col)] = state
+                self.fgcolors[(row, col)] = color
+        self.theme_changed()
         self.ClearSelection()
         self.Refresh()
         self.AutoSizeColumns()
@@ -227,8 +240,7 @@ class DataGrid(wx.grid.Grid):
             rowdata = []
             for col in range(self.GetNumberCols()):
                 value = self.GetCellValue(row, col).strip()
-                bgcolor = self.GetCellBackgroundColour(row, col)
-                rowdata.append((value, bgcolor))
+                rowdata.append((value, self.states[(row, col)]))
             if rowdata[0][0]:
                 studentdata.append(rowdata)
         return studentdata
@@ -238,34 +250,34 @@ class DataGrid(wx.grid.Grid):
             self.SetCellValue(row, col, "")
 
     def set_alloc_state(self, evt):
-        self.__set_state(COLOR_ALLOCATE)
+        self.__set_state(STATE_ALLOCATE)
         self.ClearSelection()
 
     def set_replace_state(self, evt):
-        self.__set_state(COLOR_REPLACE)
+        self.__set_state(STATE_REPLACE)
         self.ClearSelection()
 
     def set_combine_state(self, evt):
-        self.__set_state(COLOR_COMBINE)
+        self.__set_state(STATE_COMBINE)
         self.ClearSelection()
 
     def set_ignore_state(self, evt):
-        self.__set_state(COLOR_IGNORE)
+        self.__set_state(STATE_IGNORE)
         self.ClearSelection()
 
 
 class ImportDialog(wx.Dialog):
     def __init__(
-        self, parent, title, studentdata, pos=(-1, -1), size=(650, 450)
+        self, parent, title, studentdata, pos=(-1, -1), size=(325, 190)
     ):
         super().__init__(
             parent,
             -1,
             title,
             pos,
-            size,
             style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
         )
+        self.SetSize(dlu(self, size))
         self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
 
         self.parent = parent
@@ -285,29 +297,33 @@ class ImportDialog(wx.Dialog):
                 "import mode with the buttons"
             )
         )
-        self.st1.SetForegroundColour(conf.FG_COLOR_TITLE)
+        theme.set_fg(self.st1, "FG_COLOR_TITLE")
 
         self.btn_allocate = wx.Button(stbox1, -1, _("Allocate"))
-        self.btn_allocate.SetBackgroundColour(COLOR_ALLOCATE)
+        theme.set_bg(self.btn_allocate, "BG_COLOR_CELL_ALLOCATE")
+        theme.set_fg(self.btn_allocate, "FG_COLOR_CELL")
         self.btn_allocate.SetToolTip(_("Allocate the value new if blank"))
         self.Bind(wx.EVT_BUTTON, self.grid.set_alloc_state, self.btn_allocate)
 
         self.btn_replace = wx.Button(stbox1, -1, _("Replace"))
-        self.btn_replace.SetBackgroundColour(COLOR_REPLACE)
+        theme.set_bg(self.btn_replace, "BG_COLOR_CELL_REPLACE")
+        theme.set_fg(self.btn_replace, "FG_COLOR_CELL")
         self.btn_replace.SetToolTip(
             _("Replace the old value with the new value")
         )
         self.Bind(wx.EVT_BUTTON, self.grid.set_replace_state, self.btn_replace)
 
         self.btn_combine = wx.Button(stbox1, -1, _("Combine"))
-        self.btn_combine.SetBackgroundColour(COLOR_COMBINE)
+        theme.set_bg(self.btn_combine, "BG_COLOR_CELL_COMBINE")
+        theme.set_fg(self.btn_combine, "FG_COLOR_CELL")
         self.btn_combine.SetToolTip(
             _("Combine the old value with the new value")
         )
         self.Bind(wx.EVT_BUTTON, self.grid.set_combine_state, self.btn_combine)
 
         self.btn_ignore = wx.Button(stbox1, -1, _("Ignore"))
-        self.btn_ignore.SetBackgroundColour(COLOR_IGNORE)
+        theme.set_bg(self.btn_ignore, "BG_COLOR_CELL_IGNORE")
+        theme.set_fg(self.btn_ignore, "FG_COLOR_CELL")
         self.btn_ignore.SetToolTip(_("Ignore the value"))
         self.Bind(wx.EVT_BUTTON, self.grid.set_ignore_state, self.btn_ignore)
 
@@ -347,7 +363,11 @@ class ImportDialog(wx.Dialog):
         self.Layout()
 
         # Set best width
-        self.SetMinSize(self.GetSize())
+        # The best size of grid is its whole content; so define the minimum
+        self.grid.SetMinSize(dlu(self, (200, 85)))
+        minsize = self.GetSize()
+        minsize.IncTo(sizer4.ComputeFittingWindowSize(self))
+        self.SetMinSize(minsize)
         conf.opt["dimensions"].load_dim(self)
 
     # ========== #
@@ -375,7 +395,7 @@ class ImportDialog(wx.Dialog):
         for student in self.grid.get_studentdata():
             name, name_state = student[0]
             firstname, firstname_state = student[1]
-            if name_state != COLOR_IGNORE or firstname_state != COLOR_IGNORE:
+            if name_state != STATE_IGNORE or firstname_state != STATE_IGNORE:
                 return True
 
     def commit(self, evt):

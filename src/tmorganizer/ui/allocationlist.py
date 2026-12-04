@@ -16,21 +16,21 @@ from tmorganizer.ui import baselist
 COLUMNS = (
     baselist.Column(
         _("Name"),
-        110,
+        55,
         wx.LIST_FORMAT_LEFT,
         getter=lambda d: d.s.get_name_str(),
         sorter=lambda d: d.s.get_name_str(),
     ),
     baselist.Column(
         _("Next allocation"),
-        80,
+        40,
         wx.LIST_FORMAT_CENTRE,
         getter=lambda d: d.get_dist2next_alloc_str(),
         sorter=lambda d: d.get_estimated_next_alloc(),
     ),
     baselist.Column(
         _("Allocation note"),
-        30,
+        15,
         wx.LIST_FORMAT_CENTRE,
         getter=lambda d: d.s.amsg,
         sorter=lambda d: d.s.amsg,
@@ -38,7 +38,7 @@ COLUMNS = (
     ),
     baselist.Column(
         _("Comment"),
-        30,
+        15,
         wx.LIST_FORMAT_CENTRE,
         getter=lambda d: d.s.comment,
         sorter=lambda d: d.s.comment,

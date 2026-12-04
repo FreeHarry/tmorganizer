@@ -14,6 +14,7 @@ from wx.adv import BitmapComboBox, DatePickerCtrl, TimePickerCtrl
 
 from tmorganizer import conf, imglib
 from tmorganizer.core import units
+from tmorganizer.ui import theme
 from tmorganizer.ui.dialogs import checkdlg
 from tmorganizer.utils import ubase
 
@@ -58,17 +59,17 @@ class AddMeetingDialog(wx.Dialog):
 
         # Create widgets
         stbox1 = wx.StaticBox(self, -1, _("Model"))
-        stbox1.SetForegroundColour(conf.FG_COLOR_TITLE)
+        theme.set_fg(stbox1, "FG_COLOR_TITLE")
 
         self.cmb1 = BitmapComboBox(stbox1, -1, "")
-        bmp = imglib.bmp(r"mnode")
+        bmp = imglib.bundle(r"mnode")
         for name, node in sorted(conf.p.mmodels.models.items()):
             self.cmb1.Append(name, bmp)
         self.cmb1.SetSelection(0)
 
         #
         stbox2 = wx.StaticBox(self, -1, _("Start"))
-        stbox2.SetForegroundColour(conf.FG_COLOR_TITLE)
+        theme.set_fg(stbox2, "FG_COLOR_TITLE")
 
         self.st1 = wx.StaticText(stbox2, -1, "")
         self.st1.SetMinSize(
@@ -87,7 +88,7 @@ class AddMeetingDialog(wx.Dialog):
 
         #
         stbox3 = wx.StaticBox(self, -1, _("Pattern"))
-        stbox3.SetForegroundColour(conf.FG_COLOR_TITLE)
+        theme.set_fg(stbox3, "FG_COLOR_TITLE")
 
         self.st2 = wx.StaticText(stbox3, -1, _("All"))
 
@@ -123,7 +124,7 @@ class AddMeetingDialog(wx.Dialog):
 
         #
         stbox4 = wx.StaticBox(self, -1, _("End"))
-        stbox4.SetForegroundColour(conf.FG_COLOR_TITLE)
+        theme.set_fg(stbox4, "FG_COLOR_TITLE")
 
         self.cb1 = wx.CheckBox(stbox4, -1, _("After"))
         self.cb1.Bind(wx.EVT_CHECKBOX, self.check_box)
@@ -131,7 +132,13 @@ class AddMeetingDialog(wx.Dialog):
         self.sc2 = wx.SpinCtrl(stbox4, -1, "1")
         self.sc2.SetRange(0, 999)
         self.sc2.SetMinSize(
-            self.sc2.GetSizeFromTextSize(self.sc2.GetTextExtent("0" * 3))
+            # Only the width; the height is given by the theme
+            wx.Size(
+                self.sc2.GetSizeFromTextSize(
+                    self.sc2.GetTextExtent("0" * 3).width
+                ).width,
+                -1,
+            )
         )
         self.sc2.Bind(wx.EVT_SPINCTRL, self.update_summary)
 
@@ -150,10 +157,10 @@ class AddMeetingDialog(wx.Dialog):
         self.dpc2.Bind(wx.adv.EVT_DATE_CHANGED, self.update_summary)
 
         stbox5 = wx.StaticBox(self, -1, _("Summary"))
-        stbox5.SetForegroundColour(conf.FG_COLOR_TITLE)
+        theme.set_fg(stbox5, "FG_COLOR_TITLE")
 
         self.st6 = wx.StaticText(stbox5, -1, "")
-        self.st6.SetForegroundColour(conf.FG_COLOR_IMPORTANT)
+        theme.set_fg(self.st6, "FG_COLOR_IMPORTANT")
 
         # Ok and cancel buttons
         self.btn_ok = wx.Button(self, wx.ID_OK, _("Ok"))

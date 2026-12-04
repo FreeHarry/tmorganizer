@@ -8,9 +8,11 @@ Shows a dialog for editing meeting blocker.
 """
 
 import wx
+from ablib.ui.scaling import dlu
 from wx.adv import BitmapComboBox, DatePickerCtrl
 
 from tmorganizer import conf, imglib
+from tmorganizer.ui import theme
 from tmorganizer.utils import ubase
 
 
@@ -88,11 +90,11 @@ class BlockerEditDialog(wx.Dialog):
             stbox2,
             -1,
             self.comment,
-            size=(300, 100),
+            size=dlu(self, (150, 40)),
             style=wx.TE_MULTILINE | wx.TE_RICH2,
         )
         if self.comment == conf.JOKER:
-            self.tc2.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
+            theme.set_bg(self.tc2, "BG_COLOR_MULTI_VALUES")
 
         # Ok and cancel buttons
         self.btn_ok = wx.Button(self, wx.ID_OK, _("Ok"))
@@ -167,7 +169,7 @@ class BlockerEditDialog(wx.Dialog):
         items = [defaults.get(t, t) or _("All") for t in self.mtypes]
 
         # Set combobox items
-        bmp = imglib.bmp(r"mnode")
+        bmp = imglib.bundle(r"mnode")
         ubase.set_combo_box_items(self.cmb1, items, sel, bmp)
 
     def disable_mtyp_and_dates_edit(self):

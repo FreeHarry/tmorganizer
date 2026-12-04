@@ -8,6 +8,8 @@ Contains an checklistbox panel, dialog and popup window.
 """
 
 import wx
+from ablib.ui.checklist import CheckList
+from ablib.ui.scaling import dlu
 
 from tmorganizer import conf, imglib
 
@@ -19,11 +21,11 @@ class CheckPanel(wx.Panel):
         self.parent = parent
 
         # Create widgets
-        self.lcb1 = wx.CheckListBox(self, -1, choices=choices)
-        self.lcb1.Bind(wx.EVT_LEFT_UP, self.list_box_left_up)
+        self.lcb1 = CheckList(self, -1, choices=choices)
+        self.lcb1.get_item_window().Bind(wx.EVT_LEFT_UP, self.list_box_left_up)
         self.lcb1.SetFocus()
 
-        bmp = imglib.bmp(r"box-check-all")
+        bmp = imglib.bundle(r"box-check-all")
         self.checkall = wx.Button(self, -1, style=wx.BU_EXACTFIT)
         self.checkall.SetBitmap(bmp)
         self.Bind(wx.EVT_BUTTON, self.check_all, self.checkall)
@@ -62,15 +64,15 @@ class CheckPanel(wx.Panel):
 
 
 class CheckDialog(wx.Dialog):
-    def __init__(self, parent, title, choices=[], size=(250, 250)):
+    def __init__(self, parent, title, choices=[], size=(125, 105)):
         super().__init__(
             parent,
             -1,
             title,
             pos=(-1, -1),
-            size=size,
             style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
         )
+        self.SetSize(dlu(self, size))
         self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
 
         self.parent = parent

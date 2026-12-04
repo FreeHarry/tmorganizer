@@ -8,10 +8,12 @@ Shows a dialog for editing and creating student objects.
 """
 
 import wx
+from ablib.ui.scaling import dlu, fit_notebook_pages
 from wx.lib import scrolledpanel as scrollPanel
 
 from tmorganizer import conf, imglib
 from tmorganizer.core import units
+from tmorganizer.ui import theme
 from tmorganizer.utils import ubase
 
 # Button return values
@@ -150,6 +152,7 @@ class StudentEditDialog(wx.Dialog):
         self.nb.SetSelection(_lastpage[0])
         self.SetAutoLayout(True)
         self.SetSizerAndFit(sizer2)
+        fit_notebook_pages(self, self.nb)
         self.Layout()
 
         self.CenterOnParent()
@@ -341,14 +344,18 @@ class Student(wx.Panel):
 
         self.st3 = wx.StaticText(stbox1, -1, _("Abbr.:"))
         self.tc3 = wx.TextCtrl(
-            stbox1, -1, self.student.afname, size=(80, -1), style=wx.TE_RICH2
+            stbox1,
+            -1,
+            self.student.afname,
+            size=dlu(self, (40, -1)),
+            style=wx.TE_RICH2,
         )
         self.tc3.Bind(wx.EVT_TEXT, self.abbrv_fristname)
         self.abbrv_fristname()
         if self.student.afname == conf.JOKER:
-            self.tc3.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
+            theme.set_bg(self.tc3, "BG_COLOR_MULTI_VALUES")
 
-        bmp = imglib.bmp(r"abbreviate")
+        bmp = imglib.bundle(r"abbreviate")
         self.btn_gen_af = wx.Button(stbox1, -1, style=wx.BU_EXACTFIT)
         self.btn_gen_af.SetToolTip(_("Auto-generate abbreviated firstname"))
         self.btn_gen_af.SetBitmap(bmp)
@@ -380,7 +387,7 @@ class Student(wx.Panel):
             style=wx.TE_RICH2,
         )
         if self.student.congregation == conf.JOKER:
-            self.tc4.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
+            theme.set_bg(self.tc4, "BG_COLOR_MULTI_VALUES")
 
         style = wx.CHK_3STATE
         if self.student.extern == wx.CHK_UNDETERMINED:
@@ -391,7 +398,7 @@ class Student(wx.Panel):
         )
         self.cb3.Set3StateValue(self.student.extern)
 
-        bmp = imglib.bmp(r"properties-apply")
+        bmp = imglib.bundle(r"properties-apply")
         self.btn_apply_fpp = wx.Button(stbox1, -1, style=wx.BU_EXACTFIT)
         self.btn_apply_fpp.SetToolTip(
             _("Apply the congregation from project properties")
@@ -406,25 +413,25 @@ class Student(wx.Panel):
             stbox1, -1, self.student.phone_no, size=(-1, -1), style=wx.TE_RICH2
         )
         if self.student.phone_no == conf.JOKER:
-            self.tc5.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
+            theme.set_bg(self.tc5, "BG_COLOR_MULTI_VALUES")
 
         self.st6 = wx.StaticText(stbox1, -1, _("E-Mail:"))
         self.tc6 = wx.TextCtrl(
             stbox1, -1, self.student.mailto, size=(-1, -1), style=wx.TE_RICH2
         )
         if self.student.mailto == conf.JOKER:
-            self.tc6.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
+            theme.set_bg(self.tc6, "BG_COLOR_MULTI_VALUES")
 
         self.st7 = wx.StaticText(stbox1, -1, _("Comment:"))
         self.tc7 = wx.TextCtrl(
             stbox1,
             -1,
             self.student.comment,
-            size=(400, 80),
+            size=dlu(self, (200, 35)),
             style=wx.TE_MULTILINE | wx.TE_RICH2,
         )
         if self.student.comment == conf.JOKER:
-            self.tc7.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
+            theme.set_bg(self.tc7, "BG_COLOR_MULTI_VALUES")
 
         # Sizing
         sizer = wx.StaticBoxSizer(stbox2, wx.HORIZONTAL)
@@ -507,9 +514,9 @@ class Student(wx.Panel):
 
         abrev = self.tc3.GetValue()
         if abrev in exclude:
-            self.tc3.SetForegroundColour(conf.FG_COLOR_IMPORTANT)
+            theme.set_fg(self.tc3, "FG_COLOR_IMPORTANT")
         else:
-            self.tc3.SetForegroundColour(self.tc2.GetForegroundColour())
+            theme.set_fg(self.tc3, None)
 
     def gen_firstname_abbreviation(self, evt):
         familyname = self.tc1.GetValue().strip()
@@ -594,7 +601,7 @@ class StudentGroups(wx.Panel):
         cb = wx.CheckBox(self.spanel, -1, group, style=style)
         cb.Set3StateValue(state)
         if not global_state:
-            cb.SetForegroundColour("GREY")
+            theme.set_fg(cb, "FG_COLOR_DISABLED")
         self.sizer2.Add(cb)
         self.ctrls.append(cb)
         if upd_layout:
@@ -605,7 +612,7 @@ class StudentGroups(wx.Panel):
         for n, group in enumerate(self.groups):
             if n == len(conf.STUDENT_GROUPS):
                 self.sizer2.Add(
-                    wx.StaticLine(self.spanel, size=(150, -1)),
+                    wx.StaticLine(self.spanel, size=dlu(self, (75, -1))),
                     0,
                     wx.LEFT | wx.TOP | wx.BOTTOM,
                     5,
@@ -671,11 +678,11 @@ class StudentAllocation(wx.Panel):
             stbox1,
             -1,
             self.student.amsg,
-            size=(-1, 80),
+            size=dlu(self, (-1, 35)),
             style=wx.TE_MULTILINE | wx.TE_RICH2,
         )
         if self.student.amsg == conf.JOKER:
-            self.tc1.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
+            theme.set_bg(self.tc1, "BG_COLOR_MULTI_VALUES")
 
         wx.CallAfter(self.change_priority, None)  # set default state
 

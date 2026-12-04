@@ -2,7 +2,7 @@
 
 All notable changes to TMOrganizer will be documented in this file.
 
-## [2.7.5] - 2026-01-??
+## [Unreleased]
 
 ### Added
 - Search field for filtering topics in the Topic catalog.
@@ -12,6 +12,11 @@ All notable changes to TMOrganizer will be documented in this file.
   - Add the speaker's congregation info.
 
 ### Changed
+- All images are SVG graphics now. Their size follows the system font.
+- Window sizes and column widths follow the system font (dialog units).
+- Colors follow the system theme (light or dark), also on Windows. Switching the
+  theme while the application is running adapts all open windows.
+- New option to use the system, light or dark theme.
 - Improve build process for the package and the documentation.
 - Handle the version specifier and the development dependencies also within the
   `pyproject.toml` file.
@@ -21,6 +26,21 @@ All notable changes to TMOrganizer will be documented in this file.
 - Adapt to Python 3.14.
 
 ### Fixed
+- Fix too small or clipped windows, dialogs, list columns and toolbar controls
+  on Linux with a higher text scaling.
+- Fix an error on Linux when dragging a student onto an assignment.
+- Show the details window while dragging on Linux. It is semi-transparent
+  and follows the theme on all platforms.
+- Dragging doesn't stop, if the mouse is moved fast into the drag window.
+- The drag window shows, if the drop is allowed or blocked. The cursor stays
+  unchanged.
+- Fix a wxGTK assertion when selecting a meeting tree item.
+- Cancel dragging on Linux, if the meeting tree was updated meanwhile.
+- Don't call the GUI from the notify thread.
+- Pane captions use readable text colors with light GTK themes.
+- Drag and drop within the meeting tree works also on Linux (e.g. for swapping
+  assignments).
+- Fix the invisible text cursor in the Project properties on dark themes.
 - Fixed an issue where changes to only the topic number were ignored in the
   Assignment-Edit-Dialog.
 - Fix broken import of 'Google Csv-files' in Student manager.

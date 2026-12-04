@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+<g transform="translate(4 0.5) scale(0.75)">
+<path d="M1 3L4 1H10L7 3Z" fill="#9cc8f5" stroke="#1c4f86" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1 3H7V9H1Z" fill="#3f8ee0" stroke="#1c4f86" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M7 3L10 1V7L7 9Z" fill="#2a6cb5" stroke="#1c4f86" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(0.3 7.3) scale(0.78)">
+<path d="M1 3L4 1H10L7 3Z" fill="#f59c9c" stroke="#7a1515" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1 3H7V9H1Z" fill="#e03a3a" stroke="#7a1515" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M7 3L10 1V7L7 9Z" fill="#b02424" stroke="#7a1515" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(7.8 7.3) scale(0.78)">
+<path d="M1 3L4 1H10L7 3Z" fill="#9cf5a6" stroke="#14601d" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1 3H7V9H1Z" fill="#2fb53f" stroke="#14601d" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M7 3L10 1V7L7 9Z" fill="#1f8a2c" stroke="#14601d" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</svg>

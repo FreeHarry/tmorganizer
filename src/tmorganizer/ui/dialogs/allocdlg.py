@@ -11,10 +11,12 @@ import copy
 
 import ablib.ui.scrollmsgdialog
 import wx
+from ablib.ui.scaling import dlu
 from wx.adv import BitmapComboBox
 
 from tmorganizer import conf, imglib
 from tmorganizer.core import units
+from tmorganizer.ui import theme
 from tmorganizer.ui.dialogs import (
     conflictdlg,
     nameeditdlg,
@@ -61,26 +63,26 @@ class AllocDialog(wx.Dialog):
             stbox1,
             -1,
             "",
-            size=(-1, 32),
+            size=(-1, 2 * self.GetCharHeight()),
             style=wx.ALIGN_LEFT | wx.ST_ELLIPSIZE_MIDDLE,
         )
-        self.st1.SetForegroundColour(conf.FG_COLOR_TITLE)
+        theme.set_fg(self.st1, "FG_COLOR_TITLE")
 
         stbox2 = wx.StaticBox(self, -1, _("Type and mode"))
         self.cmb1 = BitmapComboBox(
-            stbox2, -1, "", size=(150, -1), style=wx.CB_READONLY
+            stbox2, -1, "", size=dlu(self, (75, -1)), style=wx.CB_READONLY
         )
         self.cmb1.Bind(wx.EVT_COMBOBOX, self.combo_box1)
 
         self.cmb2 = BitmapComboBox(
-            stbox2, -1, "", size=(150, -1), style=wx.CB_READONLY
+            stbox2, -1, "", size=dlu(self, (75, -1)), style=wx.CB_READONLY
         )
         self.cmb2.Bind(wx.EVT_COMBOBOX, self.combo_box2)
 
         self.st2 = wx.StaticText(stbox2, -1, "")
         self.st2.SetFont(self.st2.GetFont().Bold())
 
-        bmp = imglib.bmp(r"group-edit")
+        bmp = imglib.bundle(r"group-edit")
         self.btn_names = wx.Button(stbox2, -1, style=wx.BU_EXACTFIT)
         self.btn_names.SetToolTip(_("Edit names"))
         self.btn_names.SetBitmap(bmp)
@@ -91,7 +93,7 @@ class AllocDialog(wx.Dialog):
             stbox3, -1, "", style=wx.TE_RICH2 | wx.TE_READONLY
         )
 
-        bmp = imglib.bmp(r"study-edit")
+        bmp = imglib.bundle(r"study-edit")
         self.btn_study = wx.Button(stbox3, -1, style=wx.BU_EXACTFIT)
         self.btn_study.SetToolTip(_("Edit study"))
         self.btn_study.SetBitmap(bmp)
@@ -99,9 +101,13 @@ class AllocDialog(wx.Dialog):
 
         stbox4 = wx.StaticBox(self, -1, _("Allocation note"))
         self.tc2 = wx.TextCtrl(
-            stbox4, -1, "", size=(-1, 60), style=wx.TE_MULTILINE | wx.TE_RICH2
+            stbox4,
+            -1,
+            "",
+            size=dlu(self, (-1, 25)),
+            style=wx.TE_MULTILINE | wx.TE_RICH2,
         )
-        self.tc2.SetForegroundColour(conf.FG_COLOR_IMPORTANT)
+        theme.set_fg(self.tc2, "FG_COLOR_IMPORTANT")
         self.tc2.SetToolTip(
             _(
                 "This field is not only for information. You "
@@ -112,9 +118,8 @@ class AllocDialog(wx.Dialog):
         # Action buttons and events
         if self.multimode:
             self.tb1 = wx.ToolBar(self, -1, style=wx.TB_FLAT | wx.TB_NODIVIDER)
-            self.tb1.SetToolBitmapSize((16, 16))
 
-            bmp = imglib.bmp(r"state-information")
+            bmp = imglib.bundle(r"state-information")
             item = self.tb1.AddTool(
                 -1,
                 "",
@@ -127,13 +132,13 @@ class AllocDialog(wx.Dialog):
 
             self.tb1.AddSeparator()
 
-            bmp = imglib.bmp(r"prev-job")
+            bmp = imglib.bundle(r"prev-job")
             item = self.tb1.AddTool(
                 ID_PREVIOUS, "", bmp, _("Go to previous assignment")
             )
             self.Bind(wx.EVT_TOOL, self.commit, item)
 
-            bmp = imglib.bmp(r"add-and-prev-job")
+            bmp = imglib.bundle(r"add-and-prev-job")
             item = self.tb1.AddTool(
                 ID_OK_PREVIOUS,
                 "",
@@ -144,7 +149,7 @@ class AllocDialog(wx.Dialog):
 
             self.tb1.AddSeparator()
 
-            bmp = imglib.bmp(r"automatic")
+            bmp = imglib.bundle(r"automatic")
             item = self.tb1.AddTool(
                 ID_AUTO, "", bmp, _("Automatic mode - allocate all at once")
             )
@@ -152,13 +157,13 @@ class AllocDialog(wx.Dialog):
 
             self.tb1.AddSeparator()
 
-            bmp = imglib.bmp(r"add-and-next-job")
+            bmp = imglib.bundle(r"add-and-next-job")
             item = self.tb1.AddTool(
                 ID_OK_NEXT, "", bmp, _("Allocate and go to next assignment")
             )
             self.Bind(wx.EVT_TOOL, self.commit, item)
 
-            bmp = imglib.bmp(r"next-job")
+            bmp = imglib.bundle(r"next-job")
             item = self.tb1.AddTool(
                 ID_NEXT, "", bmp, _("Go to next assignment")
             )
@@ -166,7 +171,7 @@ class AllocDialog(wx.Dialog):
 
             self.tb1.Realize()
         else:
-            bmp = imglib.bmp(r"topic-catalog")
+            bmp = imglib.bundle(r"topic-catalog")
             self.btn_title = wx.Button(self, -1, style=wx.BU_EXACTFIT)
             self.btn_title.SetToolTip(_("Change title from topic catalog"))
             self.btn_title.SetBitmap(bmp)
@@ -331,9 +336,9 @@ class AllocDialog(wx.Dialog):
         dlg = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
             self,
             title,
-            conf.MULTI_ALLOCATE_INFO_TEMPLATE,
+            theme.adapt_html(conf.MULTI_ALLOCATE_INFO_TEMPLATE),
             msgmode="WEBVIEW",
-            size=(400, 350),
+            size=dlu(self, (200, 145)),
         )
         dlg.set_font(ubase.get_font())
         dlg.CenterOnParent()
@@ -454,9 +459,9 @@ class AllocDialog(wx.Dialog):
 
         # Update label
         if common_alloc_num:
-            self.st2.SetForegroundColour(conf.FG_COLOR_IMPORTANT)
+            theme.set_fg(self.st2, "FG_COLOR_IMPORTANT")
         else:
-            self.st2.SetForegroundColour(wx.NullColour)
+            theme.set_fg(self.st2, None)
         self.st2.SetLabel(str(common_alloc_num))
 
     def update_study_str(self):
@@ -485,7 +490,7 @@ class AllocDialog(wx.Dialog):
         items = [defaults.get(t, t) or "" for t in self.atypes]
 
         # Set combobox items
-        bmp = imglib.bmp(r"atype")
+        bmp = imglib.bundle(r"atype")
         ubase.set_combo_box_items(self.cmb1, items, sel, bmp)
 
     def build_amode_list(self):
@@ -541,8 +546,8 @@ class AllocDialog(wx.Dialog):
 
         # Prepare for combobox filling
         items = [m[0] for m in self.amodes]
-        bitmaps = [imglib.bmp(r"student")]
-        bitmaps += [imglib.bmp(r"assistant")] * (len(items) - 1)
+        bitmaps = [imglib.bundle(r"student")]
+        bitmaps += [imglib.bundle(r"assistant")] * (len(items) - 1)
 
         # Find proper selection
         sel = 0

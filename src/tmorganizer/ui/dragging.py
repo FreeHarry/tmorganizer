@@ -8,6 +8,7 @@ Contains operations for drag-n-drop support.
 """
 
 import wx
+from ablib.ui.scaling import dlu
 
 from tmorganizer import conf, imglib
 
@@ -15,6 +16,22 @@ myEVT_DRAG_OVER = wx.NewEventType()
 EVT_DRAG_OVER = wx.PyEventBinder(myEVT_DRAG_OVER, 1)
 myEVT_DROP = wx.NewEventType()
 EVT_DROP = wx.PyEventBinder(myEVT_DROP, 1)
+
+# The data object is not in use for the implemented dnd-support in this modul,
+# but it is necessary to define it for a correct functionality.
+DATA_FORMAT = wx.DataFormat("NotInUse")
+
+# The opacity of the drag window (0-255)
+DRAG_WINDOW_ALPHA = 220
+
+
+def create_data_object():
+    dataobj = wx.CustomDataObject(DATA_FORMAT)
+    dataobj.SetData(b"-")
+    return dataobj
+
+
+# ============================================================================ #
 
 
 class DragAndDropEvent(wx.PyCommandEvent):
@@ -57,11 +74,16 @@ class DragAndDropEvent(wx.PyCommandEvent):
 class TreeDropSource(wx.DropSource):
     def __init__(self, parent):
         super().__init__(parent)
+        if "wxMSW" in wx.PlatformInfo:
+            # The drag window shows, if the drop is allowed; so keep the arrow
+            arrow = wx.CursorBundle(wx.Cursor(wx.CURSOR_ARROW))
+            for result in (wx.DragCopy, wx.DragMove, wx.DragNone):
+                self.SetCursor(result, arrow)
         self.parent = parent
 
         # The data object is not in use for the implemented dnd-support in this
         # modul, but it is necessary to define for a correct functionality
-        self.dataobj = wx.CustomDataObject("NotInUse")
+        self.dataobj = create_data_object()
         self.SetData(self.dataobj)
 
 
@@ -74,7 +96,7 @@ class TreeDropTarget(wx.DropTarget):
 
         # The data object is not in use for the implemented dnd-support in this
         # modul, but it is necessary to define for a correct functionality
-        self.dataobj = wx.CustomDataObject("NotInUse")
+        self.dataobj = create_data_object()
         self.SetDataObject(self.dataobj)
 
     def OnDragOver(self, x, y, defResult):
@@ -134,50 +156,114 @@ class TreeDropTarget(wx.DropTarget):
         return defResult
 
 
+class DragWindowDropTarget(wx.DropTarget):
+    def __init__(self, droptarget):
+        """
+        Passes the dragging over the drag window on to the given drop target,
+        e.g. if the mouse pointer is moved fast into the drag window.
+        """
+        super().__init__()
+        self.droptarget = droptarget
+        self.dataobj = create_data_object()
+        self.SetDataObject(self.dataobj)
+
+    def OnDragOver(self, x, y, defResult):
+        """Overwrites original wx-method"""
+        point = self.get_target_point()
+        return self.droptarget.OnDragOver(point.x, point.y, defResult)
+
+    def OnDrop(self, x, y):
+        """Overwrites original wx-method"""
+        point = self.get_target_point()
+        return self.droptarget.OnDrop(point.x, point.y)
+
+    def OnData(self, x, y, defResult):
+        """Overwrites original wx-method"""
+        return defResult
+
+    # ========== #
+
+    def get_target_point(self):
+        return self.droptarget.parent.ScreenToClient(wx.GetMousePosition())
+
+
 # ============================================================================ #
 
 
-class DragImage(wx.DragImage):
-    def __init__(self, parent, data, item):
-        self.parent = parent
-        self.data = data  # Allocator object
-        self.item = item  # from ListCtrl or DataViewCtrl
+class DragWindow(wx.Frame):
+    def __init__(self, srcwin, data, item, droptarget):
+        """
+        Shows the dragged data next to the mouse pointer.
+        srcwin = the source window of the dragging
+        data = the dragged allocator object
+        item = the dragged item of the ListCtrl or DataViewCtrl
+        droptarget = the drop target, which gets the dragging over this window
+        """
+        super().__init__(
+            wx.GetTopLevelParent(srcwin),
+            style=wx.FRAME_TOOL_WINDOW
+            | wx.FRAME_NO_TASKBAR
+            | wx.FRAME_FLOAT_ON_PARENT
+            | wx.STAY_ON_TOP
+            | wx.BORDER_NONE,
+        )
+        self.srcwin = srcwin
+        self.data = data
+        self.item = item
 
-        self.from_outside = isinstance(self.parent, wx.ListCtrl)
-        self.fgcolor = wx.Colour("Black")
-        self.fgcolor_msg = wx.Colour(225, 0, 0)
-        self.bordercolor = wx.Colour(conf.FG_COLOR_TITLE)
-        self.bgcolor = wx.Colour(255, 215, 0)
+        self.from_outside = isinstance(self.srcwin, wx.ListCtrl)
+        self.fgcolor = conf.FG_COLOR_DRAG
+        self.fgcolor_msg = conf.FG_COLOR_IMPORTANT
+        self.bordercolor = conf.FG_COLOR_TITLE
+        self.bgcolor = conf.BG_COLOR_DRAG
 
-        self.font = self.parent.GetFont().Bold()
+        self.font = self.srcwin.GetFont().Bold()
         self.pen = wx.Pen(self.bordercolor)
 
         self.alpha = 255
-        self.bitmap = self.create_bmp()
-        self.bitmapsize = self.bitmap.GetSize()
+        self.allowed = True
+        self.bitmaps = {
+            allowed: self.create_bmp(allowed) for allowed in (True, False)
+        }
+        self.bitmapsize = self.bitmaps[True].GetSize()
 
-        self.move_calls = 0
+        self.SetClientSize(self.bitmapsize)
+        if self.CanSetTransparent():
+            self.SetTransparent(DRAG_WINDOW_ALPHA)
+        self.SetDropTarget(DragWindowDropTarget(droptarget))
 
-        super().__init__(self.bitmap)  # , wx.Cursor(wx.CURSOR_HAND))
-
-    # ========== #
-    # necessary, because of a flicker bug at top-left screen corner
-
-    def Move(self, *args, **kwargs):
-        """Overwrites original wx-method"""
-        self.move_calls += 1
-        if self.move_calls > 5:
-            self.Show()  # make an automatical, delayed SHOW
-        super().Move(*args, **kwargs)
-
-    def Hide(self):
-        """Overwrites original wx-method"""
-        self.move_calls = 0
-        super().Hide()
+        # Events
+        self.Bind(wx.EVT_PAINT, self.paint)
 
     # ========== #
 
-    def create_bmp(self):
+    def paint(self, evt):
+        dc = wx.PaintDC(self)
+        dc.DrawBitmap(self.bitmaps[self.allowed], 0, 0)
+
+    # ========== #
+
+    def move_to_pointer(self, point):
+        """
+        Move the window above right of the mouse pointer, so it doesn't hide
+        the drop target. It is shown at the first move.
+        point = the pointer position in client coordinates of the source window
+        """
+        offset = self.srcwin.FromDIP(wx.Point(4, 4))
+        pos = self.srcwin.ClientToScreen(wx.Point(point))
+        self.SetPosition(
+            pos + wx.Point(offset.x, -offset.y - self.bitmapsize.height)
+        )
+        if not self.IsShown():
+            self.ShowWithoutActivating()
+
+    def set_allowed(self, allowed):
+        """Show if the drop is allowed at the current position"""
+        if self.allowed != allowed:
+            self.allowed = allowed
+            self.Refresh()
+
+    def create_bmp(self, allowed):
         student = self.data.s
         node = self.data.n
         name = student.get_name_str() or node.get_name_str() or "?"
@@ -219,7 +305,9 @@ class DragImage(wx.DragImage):
             path = r"student-male"
         else:
             path = r"student"
-        bmp = imglib.bmp(path, bool(not student))
+        bmp = imglib.bundle(path, bool(not student)).GetBitmapFor(self.srcwin)
+        path = "drop-allow" if allowed else "drop-block"
+        statusbmp = imglib.bundle(path).GetBitmapFor(self.srcwin)
 
         # Combine all to a bitmap
         memdc = wx.MemoryDC()
@@ -237,8 +325,9 @@ class DragImage(wx.DragImage):
             ]
 
         bmpw, bmph = bmp.GetSize()
+        statusw = statusbmp.GetWidth() + space
         w, h = wx.Size(
-            max(textw, text2w) + bmpw + 3 * space,
+            max(textw, text2w) + statusw + bmpw + 3 * space,
             max(texth + text2h, bmph) + 2 * space,
         )
 
@@ -252,8 +341,10 @@ class DragImage(wx.DragImage):
         memdc.SetPen(self.pen)
         memdc.Clear()
 
-        memdc.DrawBitmap(bmp, space, space, True)
-        memdc.DrawLabel(text, wx.Rect(bmpw + 2 * space, space, textw, texth))
+        memdc.DrawBitmap(statusbmp, space, space, True)
+        memdc.DrawBitmap(bmp, statusw + space, space, True)
+        textx = statusw + bmpw + 2 * space
+        memdc.DrawLabel(text, wx.Rect(textx, space, textw, texth))
         memdc.DrawLines(
             [(0, 0), (w - 1, 0), (w - 1, h - 1), (0, h - 1), (0, 0)]
         )
@@ -261,7 +352,7 @@ class DragImage(wx.DragImage):
             memdc.SetTextForeground(self.fgcolor_msg)
             memdc.DrawLabel(
                 allocmsg_multi,
-                wx.Rect(bmpw + 2 * space, space + texth, text2w, text2h),
+                wx.Rect(textx, space + texth, text2w, text2h),
             )
         memdc.SelectObject(wx.NullBitmap)
 
@@ -276,8 +367,10 @@ class DragImage(wx.DragImage):
         return img.ConvertToBitmap()
 
     def build_multiline(
-        self, memdc, text, width=350, maxlines=5, word_seps=" -;.-~:"
+        self, memdc, text, width=None, maxlines=5, word_seps=" -;.-~:"
     ):
+        if width is None:
+            width = dlu(self.srcwin, 200)
         th, descent = memdc.GetFullTextExtent("W")[1:3]  # font height
         y = -(descent // 2)  # text start drawing pos
         height = th * (maxlines or 1)  # maximal string height (-1 means all)

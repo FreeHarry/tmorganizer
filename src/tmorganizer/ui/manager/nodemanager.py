@@ -15,6 +15,7 @@ import ablib.etc
 import ablib.lrtscheduler
 import ablib.ui.msgdialog
 import wx
+from ablib.ui.scaling import dlu
 
 from tmorganizer import conf, imglib, mailing, printing
 from tmorganizer.core import units
@@ -51,7 +52,7 @@ class NodeManager(wx.Dialog):
             -1,
             title,
             (-1, -1),
-            (800, 500),
+            dlu(parent, (400, 210)),
             style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
         )
         self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
@@ -71,7 +72,6 @@ class NodeManager(wx.Dialog):
         self.tb1 = wx.ToolBar(
             self, -1, style=wx.TB_FLAT | wx.TB_NODIVIDER | wx.TB_HORZ_TEXT
         )
-        self.tb1.SetToolBitmapSize((16, 16))
 
         # Meeting context selection
         self.cmb1 = wx.ComboBox(self.tb1, -1, "", style=wx.CB_READONLY)
@@ -84,7 +84,7 @@ class NodeManager(wx.Dialog):
 
         self.tb1.AddSeparator()
 
-        bmp = imglib.bmp(r"sel-columns")
+        bmp = imglib.bundle(r"sel-columns")
         item = self.tb1.AddTool(-1, "", bmp, _("Choose filter columns"))
         self.Bind(wx.EVT_TOOL, self.set_filter_columns, item)
         self.choose_filter_cols_item = item
@@ -129,6 +129,9 @@ class NodeManager(wx.Dialog):
 
         self.SetAutoLayout(True)
         self.SetSizer(sizer3)
+        # The best size of nodelist is its whole content; so define the minimum
+        self.nodelist.SetMinSize(dlu(self, (200, 85)))
+        self.SetMinSize(sizer3.ComputeFittingWindowSize(self))
         self.Layout()
 
         # Set last dimension
@@ -217,7 +220,7 @@ class NodeManager(wx.Dialog):
         conf.opt["nlist/meetingContext"] = sel
 
         # Set combobox items
-        bmp = imglib.bmp(r"mnode")
+        bmp = imglib.bundle(r"mnode")
         ubase.set_combo_box_items(self.cmb1, items, sel, bmp=bmp)
 
     # ========== #
@@ -543,7 +546,7 @@ class NodeManager(wx.Dialog):
             checks=[(cbox, 0)],
             style=wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION,
         )
-        msgdlg.SetMinSize((350, -1))
+        msgdlg.SetMinSize(dlu(self, (175, -1)))
         msgdlg.Fit()
         msgdlg.CenterOnParent()
         if msgdlg.ShowModal() == wx.ID_YES:

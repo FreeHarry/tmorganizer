@@ -21,43 +21,43 @@ from tmorganizer.ui.dialogs import allocdlg, checkdlg, conflictdlg
 COLUMNS = (
     basetree.Column(
         _("Title"),
-        420,
+        210,
         wx.ALIGN_LEFT,
         getter=lambda d: d.get_trimmed_title(1),
     ),
     basetree.Column(
         _("Scheme"),
-        100,
+        50,
         wx.ALIGN_LEFT,
         getter=lambda d: d.scheme,
     ),
     basetree.Column(
         _("Length"),
-        80,
+        40,
         wx.ALIGN_CENTER,
         getter=lambda d: d.get_minutes_str(),
     ),
     basetree.Column(
         _("Type"),
-        80,
+        40,
         wx.ALIGN_CENTER,
         getter=lambda d: d.get_type_str(),
     ),
     basetree.Column(
         _("Student"),
-        120,
+        60,
         wx.ALIGN_CENTER,
         getter=lambda d: d.get_name_str(),
     ),
     basetree.Column(
         _("Assistants"),
-        120,
+        60,
         wx.ALIGN_CENTER,
         getter=lambda d: d.get_assistants_str_full(),
     ),
     basetree.Column(
         _("Study no."),
-        80,
+        40,
         wx.ALIGN_CENTER,
         getter=lambda d: (
             isinstance(d, units.JNode) and d.get_study_str(mode=1) or ""
@@ -66,13 +66,13 @@ COLUMNS = (
     ),
     basetree.Column(
         _("Notified at"),
-        100,
+        50,
         wx.ALIGN_CENTER,
         getter=lambda d: d.is_notified_str(),
     ),
     basetree.Column(
         _("Comment"),
-        100,
+        50,
         wx.ALIGN_LEFT,
         getter=lambda d: d.comment,
         bmp_name="comment",
@@ -81,6 +81,9 @@ COLUMNS = (
 
 
 logger = logging.getLogger(__name__)
+
+# The interval to watch the mouse at dragging inside the tree (ms)
+MOUSE_DRAG_INTERVAL = 30
 
 # ============================================================================ #
 
@@ -131,17 +134,21 @@ class ScheduleTree(basetree.BaseTree):
 
         self.parent = parent
         self.mainwin = mainwin
-        self.dragimage = None
+        self.dragwin = None
+        self.drag_model = None
 
         # Set columns and an empty default model
         self.create_columns(COLUMNS)
         self.update_model(TreeModel(basetree.Level(), COLUMNS, self.mainwin))
 
         # Set drop target
-        dtarget = dragging.TreeDropTarget(self)
-        self.SetDropTarget(dtarget)
+        self.droptarget = dragging.TreeDropTarget(self)
+        self.SetDropTarget(self.droptarget)
 
         self.Bind(wx.dataview.EVT_DATAVIEW_ITEM_BEGIN_DRAG, self.begin_drag)
+        if "gtk3" in wx.PlatformInfo:
+            # GTK reports the beginning of a drag only for a drag source
+            self.EnableDragSource(dragging.DATA_FORMAT)
         self.Bind(dragging.EVT_DRAG_OVER, self.drag_over)
         self.Bind(dragging.EVT_DROP, self.drop)
 
@@ -203,58 +210,115 @@ class ScheduleTree(basetree.BaseTree):
     # ========== #
 
     def is_dragging(self):
-        return bool(self.dragimage)
+        return bool(self.dragwin)
 
     def begin_drag(self, evt):
+        if self.is_dragging():
+            return
         srcwin = evt.GetEventObject()
+        item = evt.GetItem() if srcwin == self else evt.GetIndex()
+        if "gtk3" in wx.PlatformInfo:
+            # GTK drags tree rows with its own image and shows own drag
+            # cursors. So the mouse is watched instead.
+            self.start_mouse_drag(srcwin, item)
+        else:
+            self.start_drag(srcwin, item)
+
+    def prepare_drag(self, srcwin, item):
+        """Create the drag window. Returns False if there is nothing to drag."""
+        if not wx.GetMouseState().LeftIsDown():
+            return False  # already released
         if srcwin == self:
-            item = evt.GetItem()
             level = self.item_to_level(item)
             allocator = agents.get_allocator(level.data)
             if allocator.n.is_empty():
-                return
+                return False
         else:
-            item = evt.GetIndex()
+            if not 0 <= item < len(srcwin.data_agents):
+                return False  # the list was updated meanwhile
             allocator = srcwin.get_data_from_index(item)
 
         self.SetFocus()
         self.UnselectAll()
+        self.dragwin = dragging.DragWindow(
+            srcwin, allocator, item, self.droptarget
+        )
+        return True
 
-        dragsrc = dragging.TreeDropSource(srcwin)
+    def start_drag(self, srcwin, item):
+        """Start a drag and drop operation of the item of the source window"""
+        if self.prepare_drag(srcwin, item):
+            dragsrc = dragging.TreeDropSource(srcwin)
+            dragsrc.DoDragDrop(flags=wx.Drag_AllowMove)
+            self.end_drag()
 
-        self.dragimage = dragging.DragImage(srcwin, allocator, item)
-        point = 0, self.dragimage.get_size().height
-        self.dragimage.BeginDrag(point, srcwin, fullScreen=True)
+    def start_mouse_drag(self, srcwin, item):
+        """Start dragging the item of the source window by watching the mouse"""
+        if self.prepare_drag(srcwin, item):
+            self.drag_model = self.pymodel
+            # Last point, result and tick
+            self.mouse_drag_state = [None, wx.DragMove, 0]
+            wx.CallLater(MOUSE_DRAG_INTERVAL, self.watch_mouse_drag)
 
-        # Show is done automatical within DragImage. Move, because of a bug,
-        # that flicker the window at top-left screen corner when start dragging
-        # self.dragimage.Show()
-        dragsrc.DoDragDrop(flags=wx.Drag_AllowMove)
-        self.dragimage.Hide()
-        try:
-            self.dragimage.EndDrag()
-        except Exception as err:
-            # Workaround: On Linux we have a 'Releasing mouse capture' error.
-            # TODO: Handle it in a better way. Find the root cause of it.
-            logger.error(err)
-        self.dragimage = None
+    def watch_mouse_drag(self):
+        """Pass the mouse state to the drop target, like a drag and drop"""
+        if not self or not self.dragwin:
+            return
+        if wx.GetKeyState(wx.WXK_ESCAPE) or self.pymodel is not self.drag_model:
+            # Cancelled, or the tree was updated and its items are invalid
+            self.end_drag()
+            return
+        state = wx.GetMouseState()
+        pos = state.GetPosition()
+        target = self.get_drop_target_window(pos)
+        point = target and target.ScreenToClient(pos)
+        lastpos, result, tick = self.mouse_drag_state
+        if state.LeftIsDown():
+            # Update if moved, else from time to time (e.g. for scrolling)
+            if pos != lastpos or not tick % 5:
+                result = wx.DragNone
+                if target:
+                    flag = wx.DragCopy if state.ControlDown() else wx.DragMove
+                    droptarget = target.GetDropTarget()
+                    result = droptarget.OnDragOver(point.x, point.y, flag)
+                self.dragwin.set_allowed(result != wx.DragNone)
+            self.mouse_drag_state = [pos, result, tick + 1]
+            wx.CallLater(MOUSE_DRAG_INTERVAL, self.watch_mouse_drag)
+        else:
+            if target and result != wx.DragNone:
+                target.GetDropTarget().OnDrop(point.x, point.y)
+            self.end_drag()
 
+    def get_drop_target_window(self, pos):
+        """Returns this tree or the drag source under the screen position"""
+        for win in (self, self.dragwin.srcwin):
+            if win.IsShownOnScreen() and win.GetScreenRect().Contains(pos):
+                return win
+        return None
+
+    def end_drag(self):
+        """Remove the drag window"""
+        self.dragwin.Destroy()
+        self.dragwin = None
         self.Refresh()
 
     def drag_over(self, evt):
+        self.validate_drag_over(evt)
+        self.dragwin.set_allowed(evt.is_allowed())
+
+    def validate_drag_over(self, evt):
+        """Update the views while dragging and veto, if dropping is invalid"""
         item = evt.get_item()
         point = evt.get_point()
         from_outside = evt.from_outside
         srcwin = evt.GetEventObject()
 
-        # Calc dragimage moving point, because the dragimage is connected
-        # with the original source window
+        # Calc the pointer position relative to the source window of the drag
         cpoint = point + (
-            srcwin.GetScreenPosition()
-            - self.dragimage.parent.GetScreenPosition()
+            srcwin.GetScreenPosition() - self.dragwin.srcwin.GetScreenPosition()
         )
 
-        self.dragimage.Move(cpoint)  # show and update dragimage
+        self.dragwin.move_to_pointer(cpoint)
         if from_outside or not item.IsOk():
             if from_outside:
                 # Refresh the info panels dependent to name in allocation list
@@ -293,20 +357,20 @@ class ScheduleTree(basetree.BaseTree):
             evt.veto()
 
     def drop(self, evt):
-        self.dragimage.Hide()
+        self.dragwin.Hide()
 
         item = evt.get_item()
         point = evt.get_point()
         level = self.item_to_level(item)
 
         allocator = agents.get_allocator(level.data)
-        if self.dragimage.from_outside:
+        if self.dragwin.from_outside:
             self.apply_drop_data(allocator, item)
         else:
             self.drop_popup_menu(point, allocator, item)
 
     def drop_popup_menu(self, point, allocator, item):
-        dragdata = self.dragimage.data
+        dragdata = self.dragwin.data
         args = (allocator, item)
 
         popupmenu = wx.Menu()
@@ -417,10 +481,10 @@ class ScheduleTree(basetree.BaseTree):
         self, dropdata, dropitem, dragdata=None, force_allocate=False
     ):
         if dragdata is None:
-            dragdata = self.dragimage.data
+            dragdata = self.dragwin.data
 
         # Set from allocation list or copy inside the schedule tree
-        if self.dragimage.from_outside or force_allocate:
+        if self.dragwin.from_outside or force_allocate:
             dlg = allocdlg.AllocDialog(self.mainwin)
             dlg.init_work_mode(dragdata, dropdata)
             if dlg.ShowModal() != wx.ID_OK:
@@ -434,7 +498,7 @@ class ScheduleTree(basetree.BaseTree):
         else:
             if not self.swap_nodes(dragdata.n, dropdata.n):
                 return
-            self.refresh_item(self.dragimage.item)
+            self.refresh_item(self.dragwin.item)
 
         # Reset quick access buffers
         conf.p.meetings.update_core_buffers()
@@ -445,11 +509,11 @@ class ScheduleTree(basetree.BaseTree):
         self.mainwin.set_modify(True)
 
     def is_valid_drop_data(self, dropdata):
-        dragdata = self.dragimage.data
+        dragdata = self.dragwin.data
         dragstudent = dragdata.s
-        if not self.dragimage.from_outside and dragdata.n == dropdata.n:
+        if not self.dragwin.from_outside and dragdata.n == dropdata.n:
             return False
-        elif self.dragimage.from_outside and dragstudent.get_absence(
+        elif self.dragwin.from_outside and dragstudent.get_absence(
             dropdata.n.get_dt()
         ):
             return False

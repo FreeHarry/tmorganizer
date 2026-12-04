@@ -12,9 +12,11 @@ import os
 import ablib.ui.pwddialog
 import ablib.ui.scrollmsgdialog
 import wx
+from ablib.ui.scaling import dlu, fit_notebook_pages
 from wx.lib import intctrl as intctrl
 
 from tmorganizer import conf, i18n, mailing
+from tmorganizer.ui import theme
 from tmorganizer.ui.dialogs import mailformatdlg
 from tmorganizer.utils import admin, ubase
 
@@ -70,6 +72,7 @@ class OptionDlg(wx.Dialog):
         self.nb.SetSelection(_lastpage[0])
         self.SetAutoLayout(True)
         self.SetSizerAndFit(sizer2)
+        fit_notebook_pages(self, self.nb)
         self.Layout()
 
         self.CenterOnParent()
@@ -128,7 +131,7 @@ class General(wx.Panel):
             stbox2,
             -1,
             "\n".join(conf.opt["general/cloudDirs"]),
-            size=(-1, 60),
+            size=dlu(self, (-1, 25)),
             style=wx.TE_MULTILINE | wx.TE_RICH2,
         )
         self.tc1.SetToolTip(
@@ -295,7 +298,13 @@ class Display(wx.Panel):
         )
         self.sc1.SetRange(0, 999)
         self.sc1.SetMinSize(
-            self.sc1.GetSizeFromTextSize(self.sc1.GetTextExtent("0" * 3))
+            # Only the width; the height is given by the theme
+            wx.Size(
+                self.sc1.GetSizeFromTextSize(
+                    self.sc1.GetTextExtent("0" * 3).width
+                ).width,
+                -1,
+            )
         )
         self.sc1.Enable(conf.opt["display/foldExpiredMtg"][0])
         self.st1 = wx.StaticText(stbox1, -1, _("days"))
@@ -304,11 +313,26 @@ class Display(wx.Panel):
         self.sc2 = wx.SpinCtrl(stbox1, -1, str(conf.opt["display/scopeExtn"]))
         self.sc2.SetRange(0, 99999)
         self.sc2.SetMinSize(
-            self.sc2.GetSizeFromTextSize(self.sc2.GetTextExtent("0" * 5))
+            # Only the width; the height is given by the theme
+            wx.Size(
+                self.sc2.GetSizeFromTextSize(
+                    self.sc2.GetTextExtent("0" * 5).width
+                ).width,
+                -1,
+            )
         )
         self.st3 = wx.StaticText(
             stbox1, -1, _("days, before and after the activated year")
         )
+
+        self.st4 = wx.StaticText(stbox1, -1, _("Theme:"))
+        labels = {"system": _("System"), "light": _("Light"), "dark": _("Dark")}
+        self.ch1 = wx.Choice(
+            stbox1, -1, choices=[labels[n] for n in theme.THEMES]
+        )
+        names = list(theme.THEMES)
+        name = conf.opt["display/theme"]
+        self.ch1.SetSelection(names.index(name) if name in names else 0)
 
         # Sizing
         sizer = wx.BoxSizer(wx.HORIZONTAL)
@@ -321,7 +345,13 @@ class Display(wx.Panel):
         sizer2.Add(self.sc2, 0, wx.EXPAND | wx.RIGHT, 3)
         sizer2.Add(self.st3, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 0)
 
+        sizer5 = wx.BoxSizer(wx.HORIZONTAL)
+        sizer5.Add(self.st4, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 3)
+        sizer5.Add(self.ch1, 0, wx.EXPAND | wx.RIGHT, 3)
+
         sizer3 = wx.BoxSizer(wx.VERTICAL)
+        sizer3.Add(sizer5, 0, wx.ALL, 2)
+        sizer3.Add(wx.StaticLine(stbox1), 0, wx.EXPAND | wx.TOP | wx.BOTTOM, 5)
         sizer3.Add(self.cb1, 0, wx.ALL, 2)
         sizer3.Add(self.cb2, 0, wx.ALL, 2)
         sizer3.Add(self.cb3, 0, wx.ALL, 2)
@@ -354,6 +384,7 @@ class Display(wx.Panel):
         conf.opt["display/foldExpiredMtg"][0] = self.cb11.GetValue()
         conf.opt["display/foldExpiredMtg"][1] = int(self.sc1.GetValue())
         conf.opt["display/scopeExtn"] = int(self.sc2.GetValue())
+        conf.opt["display/theme"] = list(theme.THEMES)[self.ch1.GetSelection()]
 
 
 class Printing(wx.Panel):
@@ -488,7 +519,13 @@ class Warnings(wx.Panel):
         self.sc1 = wx.SpinCtrl(stbox1, -1, str(conf.opt["warning/period"]))
         self.sc1.SetRange(0, 1000)
         self.sc1.SetMinSize(
-            self.sc1.GetSizeFromTextSize(self.sc1.GetTextExtent("0" * 4))
+            # Only the width; the height is given by the theme
+            wx.Size(
+                self.sc1.GetSizeFromTextSize(
+                    self.sc1.GetTextExtent("0" * 4).width
+                ).width,
+                -1,
+            )
         )
         self.st2 = wx.StaticText(
             stbox1, -1, _("days, before and after allocation")
@@ -560,7 +597,7 @@ class Email(wx.Panel):
             stbox2,
             -1,
             conf.opt["email/userName"],
-            size=(300, -1),
+            size=dlu(self, (150, -1)),
             style=wx.TE_RICH2,
         )
 
@@ -588,7 +625,7 @@ class Email(wx.Panel):
             stbox2,
             -1,
             conf.opt["email/smtpPort"],
-            size=(50, -1),
+            size=dlu(self, (25, -1)),
             style=wx.TE_RICH2 | wx.TE_CENTRE,
         )
         self.tc4.SetMin(0)
@@ -609,7 +646,13 @@ class Email(wx.Panel):
         self.sc1 = wx.SpinCtrl(stbox1, -1, str(conf.opt["email/period"]))
         self.sc1.SetRange(1, 365)
         self.sc1.SetMinSize(
-            self.sc1.GetSizeFromTextSize(self.sc1.GetTextExtent("0" * 3))
+            # Only the width; the height is given by the theme
+            wx.Size(
+                self.sc1.GetSizeFromTextSize(
+                    self.sc1.GetTextExtent("0" * 3).width
+                ).width,
+                -1,
+            )
         )
         self.st8 = wx.StaticText(stbox1, -1, _("days, before assignment"))
 
@@ -708,7 +751,10 @@ class Email(wx.Panel):
                 pass
 
         dlg = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
-            self, _("E-mail notification report"), logmsg, size=(850, 500)
+            self,
+            _("E-mail notification report"),
+            logmsg,
+            size=dlu(self, (425, 210)),
         )
         dlg.set_font(ubase.get_mono_font())
         dlg.ShowModal()
@@ -743,7 +789,7 @@ class Backup(wx.Panel):
             stbox2,
             -1,
             "\n".join(conf.opt["backup/dirs"]),
-            size=(-1, 60),
+            size=dlu(self, (-1, 25)),
             style=wx.TE_MULTILINE | wx.TE_RICH2,
         )
 
@@ -757,13 +803,19 @@ class Backup(wx.Panel):
                 "the user folder."
             ),
         )
-        self.st1.Wrap(400)
+        self.st1.Wrap(dlu(self, 200))
 
         self.st2 = wx.StaticText(stbox1, -1, _("Maximum backups per file:"))
         self.sc1 = wx.SpinCtrl(stbox1, -1, str(conf.opt["backup/maxnum"]))
         self.sc1.SetRange(0, 100)
         self.sc1.SetMinSize(
-            self.sc1.GetSizeFromTextSize(self.sc1.GetTextExtent("0" * 3))
+            # Only the width; the height is given by the theme
+            wx.Size(
+                self.sc1.GetSizeFromTextSize(
+                    self.sc1.GetTextExtent("0" * 3).width
+                ).width,
+                -1,
+            )
         )
 
         self.cb1 = wx.CheckBox(stbox1, -1, _("Create backup also at closing"))

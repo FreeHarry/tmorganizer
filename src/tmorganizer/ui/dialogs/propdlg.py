@@ -12,11 +12,12 @@ import re
 
 import ablib.etc
 import wx
+from ablib.ui.scaling import dlu, fit_notebook_pages
 from wx import stc as stc
 from wx.adv import BitmapComboBox
 
 from tmorganizer import conf, imglib
-from tmorganizer.ui import categorylist
+from tmorganizer.ui import categorylist, theme
 from tmorganizer.ui.dialogs import renamedlg
 from tmorganizer.utils import ubase
 
@@ -68,6 +69,7 @@ class PropertiesDialog(wx.Dialog):
 
         self.win5 = Notes(self.nb, properties)
         self.nb.AddPage(self.win5, _("Notes"))
+        self.nb.Bind(wx.EVT_NOTEBOOK_PAGE_CHANGED, self.page_changed)
 
         self.b1 = wx.Button(self, wx.ID_OK, _("Ok"))
         self.Bind(wx.EVT_BUTTON, self.commit, self.b1)
@@ -88,10 +90,17 @@ class PropertiesDialog(wx.Dialog):
         self.nb.SetSelection(page)
         self.SetAutoLayout(True)
         self.SetSizerAndFit(sizer2)
+        fit_notebook_pages(self, self.nb)
         self.Layout()
 
         # Set last dimension
         conf.opt["dimensions"].load_dim(self)
+
+    def page_changed(self, evt):
+        page = self.nb.GetCurrentPage()
+        if hasattr(page, "focus_text_view"):
+            wx.CallAfter(page.focus_text_view)
+        evt.Skip()
 
     def commit(self, evt):
         self.win1.reset_general()
@@ -134,7 +143,7 @@ class General(wx.Panel):
             stbox1,
             -1,
             self.properties.get("congregation", ""),
-            size=(300, -1),
+            size=dlu(self, (150, -1)),
             style=wx.TE_RICH2,
         )
 
@@ -202,26 +211,23 @@ class Categories(wx.Panel):
         )
 
         self.tb1 = wx.ToolBar(stbox0, -1, style=wx.TB_FLAT | wx.TB_NODIVIDER)
-        self.tb1.SetToolBitmapSize((16, 16))
 
-        bmp = imglib.bmp(r"add")
+        bmp = imglib.bundle(r"add")
         item = self.tb1.AddTool(-1, "", bmp, _("Add new item"))
         self.Bind(wx.EVT_TOOL, self.popup_menu, item)
 
-        bmp = imglib.bmp(r"rename")
+        bmp = imglib.bundle(r"rename")
         item = self.tb1.AddTool(-1, "", bmp, _("Rename item"))
         self.Bind(wx.EVT_TOOL, ablib.etc.ffunc(self.rename_item), item)
 
         self.tb1.AddSeparator()
 
-        bmp = imglib.bmp(r"delete")
+        bmp = imglib.bundle(r"delete")
         item = self.tb1.AddTool(-1, "", bmp, _("Delete items"))
         self.Bind(wx.EVT_TOOL, ablib.etc.ffunc(self.delete_items), item)
 
         self.tb1.Realize()
-        self.tb1.SetBackgroundColour(
-            wx.SystemSettings.GetColour(wx.SYS_COLOUR_WINDOW)
-        )
+        theme.set_bg(self.tb1, "BG_COLOR_WINDOW")
 
         self.Bind(wx.EVT_CHAR_HOOK, self.key_stroke)
 
@@ -563,22 +569,20 @@ class Studies(wx.Panel):
         self.tview.SetUseHorizontalScrollBar(False)
         self.tview.SetMarginType(1, stc.STC_MARGIN_NUMBER)
         self.tview.SetFont(ubase.get_font())
+        theme.set_stc_colors(self.tview)
 
         self.st1 = wx.StaticText(stbox0, -1, _("Define one study per line!"))
 
         self.tb1 = wx.ToolBar(stbox0, -1, style=wx.TB_FLAT | wx.TB_NODIVIDER)
-        self.tb1.SetToolBitmapSize((16, 16))
 
-        bmp = imglib.bmp(r"trim")
+        bmp = imglib.bundle(r"trim")
         item = self.tb1.AddTool(
             -1, "", bmp, _("Tidy up and trim pasted studies")
         )
         self.Bind(wx.EVT_TOOL, self.trim_studies, item)
 
         self.tb1.Realize()
-        self.tb1.SetBackgroundColour(
-            wx.SystemSettings.GetColour(wx.SYS_COLOUR_WINDOW)
-        )
+        theme.set_bg(self.tb1, "BG_COLOR_WINDOW")
 
         # Sizing
         sizer = wx.BoxSizer(wx.HORIZONTAL)
@@ -602,7 +606,7 @@ class Studies(wx.Panel):
         # Do apply initial states
         self.fill_combo_box1()
         self.load_studies(self.cursel)
-        wx.CallAfter(self.tview.SetFocus)
+        wx.CallAfter(self.focus_text_view)
 
     def combo_box1(self, evt):
         cursel = self.cursel
@@ -624,7 +628,7 @@ class Studies(wx.Panel):
         evt.Skip()
 
     def fill_combo_box1(self):
-        bmp = imglib.bmp("study-src")
+        bmp = imglib.bundle("study-src")
         self.cmb1.Freeze()
         self.cmb1.Clear()
         study_sources = conf.STUDY_SOURCES_LIST
@@ -637,6 +641,11 @@ class Studies(wx.Panel):
             self.cursel = 0
         self.cmb1.SetSelection(self.cursel)
         self.cmb1.Thaw()
+
+    def focus_text_view(self):
+        """Focus the text view, but only if it is visible (GTK ignores it)"""
+        if self and self.tview.IsShownOnScreen():
+            self.tview.SetFocus()
 
     def load_studies(self, selindex):
         study_src = conf.STUDY_SOURCES_LIST[selindex]
@@ -690,47 +699,42 @@ class Topics(wx.Panel):
         self.cmb1.Bind(wx.EVT_COMBOBOX, self.combo_box1)
 
         self.tb1 = wx.ToolBar(stbox0, -1, style=wx.TB_FLAT | wx.TB_NODIVIDER)
-        self.tb1.SetToolBitmapSize((16, 16))
 
-        bmp = imglib.bmp(r"add")
+        bmp = imglib.bundle(r"add")
         item = self.tb1.AddTool(-1, "", bmp, _("Add new category"))
         self.Bind(wx.EVT_TOOL, ablib.etc.ffunc(self.add_category), item)
 
-        bmp = imglib.bmp(r"rename")
+        bmp = imglib.bundle(r"rename")
         item = self.tb1.AddTool(-1, "", bmp, _("Rename category"))
         self.Bind(wx.EVT_TOOL, ablib.etc.ffunc(self.rename_category), item)
 
         self.tb1.AddSeparator()
 
-        bmp = imglib.bmp(r"delete")
+        bmp = imglib.bundle(r"delete")
         item = self.tb1.AddTool(-1, "", bmp, _("Delete category"))
         self.Bind(wx.EVT_TOOL, ablib.etc.ffunc(self.delete_category), item)
 
         self.tb1.Realize()
-        self.tb1.SetBackgroundColour(
-            wx.SystemSettings.GetColour(wx.SYS_COLOUR_WINDOW)
-        )
+        theme.set_bg(self.tb1, "BG_COLOR_WINDOW")
 
         self.tview = stc.StyledTextCtrl(stbox0)
         self.tview.SetUseHorizontalScrollBar(False)
         self.tview.SetMarginType(1, stc.STC_MARGIN_NUMBER)
         self.tview.SetFont(ubase.get_font())
+        theme.set_stc_colors(self.tview)
 
         self.st1 = wx.StaticText(stbox0, -1, _("Define one topic per line!"))
 
         self.tb2 = wx.ToolBar(stbox0, -1, style=wx.TB_FLAT | wx.TB_NODIVIDER)
-        self.tb2.SetToolBitmapSize((16, 16))
 
-        bmp = imglib.bmp(r"trim")
+        bmp = imglib.bundle(r"trim")
         item = self.tb2.AddTool(
             -1, "", bmp, _("Tidy up and trim pasted topics")
         )
         self.Bind(wx.EVT_TOOL, self.trim_topics, item)
 
         self.tb2.Realize()
-        self.tb2.SetBackgroundColour(
-            wx.SystemSettings.GetColour(wx.SYS_COLOUR_WINDOW)
-        )
+        theme.set_bg(self.tb2, "BG_COLOR_WINDOW")
 
         # Sizing
         sizer = wx.BoxSizer(wx.HORIZONTAL)
@@ -753,7 +757,7 @@ class Topics(wx.Panel):
 
         # Do apply initial states
         self.update_view()
-        wx.CallAfter(self.tview.SetFocus)
+        wx.CallAfter(self.focus_text_view)
 
     def combo_box1(self, evt):
         cursel = self.cursel
@@ -766,7 +770,7 @@ class Topics(wx.Panel):
         evt.Skip()
 
     def update_view(self, category=None):
-        bmp = imglib.bmp("topic-catalog")
+        bmp = imglib.bundle("topic-catalog")
         self.cmb1.Freeze()
         self.cmb1.Clear()
         categories = sorted(self.topics.keys())
@@ -835,6 +839,11 @@ class Topics(wx.Panel):
         if self.cursel in self.topics:
             self.topics.pop(self.cursel)
             self.update_view()
+
+    def focus_text_view(self):
+        """Focus the text view, but only if it is visible (GTK ignores it)"""
+        if self and self.tview.IsShownOnScreen():
+            self.tview.SetFocus()
 
     def load_topics(self, category):
         linebuf = self.topics.setdefault(category, [])

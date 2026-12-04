@@ -10,6 +10,7 @@ Shows an conflict warning dialog.
 import datetime
 
 import wx
+from ablib.ui.scaling import dlu
 
 from tmorganizer import conf, imglib
 from tmorganizer.ui import baselist
@@ -18,35 +19,35 @@ from tmorganizer.utils import ubase
 COLUMNS = (
     baselist.Column(
         _("Date"),
-        150,
+        75,
         wx.LIST_FORMAT_LEFT,
         getter=lambda d: d.n.get_exact_dt_str(conf.DT_FORM_NODE),
         sorter=[lambda d: d.n.get_exact_dt(), lambda d: d.get_name2typ()],
     ),
     baselist.Column(
         _("Title"),
-        50,
+        25,
         wx.LIST_FORMAT_LEFT,
         getter=lambda d: d.n.get_trimmed_title(t_mode=2),
         sorter=lambda d: d.n.title,
     ),
     baselist.Column(
         _("Type"),
-        50,
+        25,
         wx.LIST_FORMAT_CENTRE,
         getter=lambda d: d.n.get_type_str(),
         sorter=lambda d: d.n.get_type_str(),
     ),
     baselist.Column(
         _("Name"),
-        120,
+        60,
         wx.LIST_FORMAT_LEFT,
         getter=lambda d: d.get_name2typ(),
         sorter=lambda d: d.name,
     ),
     baselist.Column(
         _("Warning/Note"),
-        200,
+        100,
         wx.LIST_FORMAT_LEFT,
         getter=lambda d: d.get_conflict_msg(),
         sorter=lambda d: d.ctyp,
@@ -92,7 +93,10 @@ class ConflictData:
 class ConflictList(baselist.BaseList):
     def __init__(self, parent):
         super().__init__(
-            parent, COLUMNS, size=(400, 250), style=wx.LC_SINGLE_SEL
+            parent,
+            COLUMNS,
+            size=dlu(parent, (200, 105)),
+            style=wx.LC_SINGLE_SEL,
         )
 
         self.set_auto_resize_columns(4)
@@ -136,7 +140,7 @@ class ConflictDialog(wx.Dialog):
         # Create widgets
         self.conflictlist = ConflictList(self)
 
-        bmp = imglib.bmp(r"state-warning")
+        bmp = imglib.bundle(r"state-warning")
         self.sb1 = wx.StaticBitmap(self, -1, bmp)
         self.st1 = wx.StaticText(
             self, -1, _("Check the list of possible conflicts!")

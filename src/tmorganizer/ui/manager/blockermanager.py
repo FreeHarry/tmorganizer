@@ -10,6 +10,7 @@ Shows a dialog for handling meeting blockers (add, edit, remove, ...).
 import datetime
 
 import wx
+from ablib.ui.scaling import dlu
 
 from tmorganizer import conf, imglib
 from tmorganizer.ui import baselist
@@ -19,21 +20,21 @@ from tmorganizer.utils import ubase
 COLUMNS = (
     baselist.Column(
         _("Date"),
-        170,
+        85,
         wx.LIST_FORMAT_LEFT,
         getter=lambda d: d.get_dtrange_str(),
         sorter=[lambda d: (d.end, d.start), lambda d: get_mtyp_str(d.mtyp)],
     ),
     baselist.Column(
         _("Meeting"),
-        200,
+        100,
         wx.LIST_FORMAT_LEFT,
         getter=lambda d: get_mtyp_str(d.mtyp),
         sorter=[lambda d: get_mtyp_str(d.mtyp), lambda d: (d.end, d.start)],
     ),
     baselist.Column(
         _("Comment"),
-        100,
+        50,
         wx.LIST_FORMAT_LEFT,
         getter=lambda d: d.comment,
         sorter=lambda d: d.comment,
@@ -71,7 +72,7 @@ class BlockerData:
 
 class BlockerList(baselist.BaseList):
     def __init__(self, parent):
-        super().__init__(parent, COLUMNS, size=(500, 250))
+        super().__init__(parent, COLUMNS, size=dlu(parent, (250, 105)))
 
         self.set_auto_resize_columns(-1)
         self.set_sort_state(0, reverse=False)
@@ -113,25 +114,24 @@ class BlockerManager(wx.Dialog):
         self.blockerlist.Bind(wx.EVT_KEY_DOWN, self.blocker_list_key)
 
         self.tb1 = wx.ToolBar(self, -1, style=wx.TB_FLAT | wx.TB_NODIVIDER)
-        self.tb1.SetToolBitmapSize((16, 16))
 
-        bmp = imglib.bmp(r"add")
+        bmp = imglib.bundle(r"add")
         item = self.tb1.AddTool(-1, "", bmp, _("Add new blocker"))
         self.Bind(wx.EVT_TOOL, self.insert_blocker, item)
 
-        bmp = imglib.bmp(r"edit")
+        bmp = imglib.bundle(r"edit")
         item = self.tb1.AddTool(-1, "", bmp, _("Edit blockers"))
         self.Bind(wx.EVT_TOOL, self.edit_blockers, item)
 
         self.tb1.AddSeparator()
 
-        bmp = imglib.bmp(r"delete")
+        bmp = imglib.bundle(r"delete")
         item = self.tb1.AddTool(-1, "", bmp, _("Delete blockers"))
         self.Bind(wx.EVT_TOOL, self.del_blockers, item)
 
         self.tb1.AddSeparator()
 
-        bmp = imglib.bmp(r"clock-history")
+        bmp = imglib.bundle(r"clock-history")
         item = self.tb1.AddTool(
             -1, "", bmp, _("Show expired blockers"), kind=wx.ITEM_CHECK
         )

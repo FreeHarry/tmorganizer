@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+<rect x="1.5" y="5.5" width="13" height="9.8" rx="0.7" fill="#d99a1e" stroke="#805500" stroke-width="1"/>
+<path d="M3.8 8V.8H10L12.2 3V8Z" fill="#fafafa" stroke="#70757a" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M5.3 3H9" fill="none" stroke="#8a8a8a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M5.3 4.8H10.7" fill="none" stroke="#8a8a8a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M5.3 6.5H10.7" fill="none" stroke="#8a8a8a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1.5 8.5H14.5V14.6Q14.5 15.3 13.8 15.3H2.2Q1.5 15.3 1.5 14.6Z" fill="#efb63c" stroke="#805500" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="3.7" cy="12.3" r="3.4" fill="#e8590c" stroke="#a83c00" stroke-width="0.6"/>
+<rect x="1.8" y="11.6" width="3.8" height="1.4" rx="0.3" fill="#ffffff"/>
+<rect x="9.5" y="9.5" width="6" height="6" rx="0" fill="#ffff80" stroke="#000000" stroke-width="1"/>
+<path d="M11.3 14V12H13.4" fill="none" stroke="#000000" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M12.6 10.6L14.6 12L12.6 13.4Z" fill="#000000"/>
+</svg>

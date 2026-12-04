@@ -22,6 +22,7 @@ from email.utils import formataddr
 import ablib.ui.repldialog
 import ablib.ui.scrollmsgdialog
 import wx
+from ablib.ui.scaling import dlu
 
 from tmorganizer import PKG_INFO, conf, i18n
 from tmorganizer.ui.dialogs import maildlg
@@ -424,7 +425,7 @@ class EmailNotification(Email):
         # Show message view
         msgtitle = _("Wait for sending e-mail notifications ...")
         msgview = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
-            self.parent, msgtitle, "", size=(850, 500)
+            self.parent, msgtitle, "", size=dlu(self.parent, (425, 210))
         )
         msgview.set_font(ubase.get_mono_font())
         msgview.CenterOnParent()

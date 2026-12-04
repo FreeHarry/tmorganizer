@@ -8,6 +8,7 @@ Shows a rename dialog for various types of data.
 """
 
 import wx
+from ablib.ui.scaling import dlu
 
 
 class NameDialog(wx.Dialog):
@@ -35,7 +36,7 @@ class NameDialog(wx.Dialog):
 
         self.st1 = wx.StaticText(stbox1, -1, _("Name:"))
         self.tc1 = wx.TextCtrl(
-            stbox1, -1, value, size=(250, -1), style=wx.TE_RICH2
+            stbox1, -1, value, size=dlu(self, (125, -1)), style=wx.TE_RICH2
         )
         self.cb1 = wx.CheckBox(stbox1, -1, checkbox)
         self.cb1.Show(bool(checkbox))

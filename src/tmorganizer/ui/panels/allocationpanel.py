@@ -47,7 +47,7 @@ class AllocationPanel(wx.Panel):
         self.searchc1 = searchctrl.SearchCtrl(self)
         self.searchc1.Bind(wx.EVT_TEXT, self.search)
 
-        bmp = imglib.bmp(r"sel-items")
+        bmp = imglib.bundle(r"sel-items")
         self.btn1 = wx.Button(self, -1, style=wx.BU_EXACTFIT)
         self.btn1.SetToolTip(_("Advanced filter"))
         self.btn1.SetBitmap(bmp)

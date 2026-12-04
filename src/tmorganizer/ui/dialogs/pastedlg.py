@@ -46,7 +46,13 @@ class PasteDialog(wx.Dialog):
         self.sc1 = wx.SpinCtrl(self, -1, "1")
         self.sc1.SetRange(1, 100)
         self.sc1.SetMinSize(
-            self.sc1.GetSizeFromTextSize(self.sc1.GetTextExtent("0" * 3))
+            # Only the width; the height is given by the theme
+            wx.Size(
+                self.sc1.GetSizeFromTextSize(
+                    self.sc1.GetTextExtent("0" * 3).width
+                ).width,
+                -1,
+            )
         )
         self.sc1.SetToolTip(_("Amount of nodes"))
 
@@ -56,19 +62,19 @@ class PasteDialog(wx.Dialog):
         )
         self.cmb1.SetSelection(1)
 
-        bmp = imglib.bmp(r"insert-before")
+        bmp = imglib.bundle(r"insert-before")
         self.b1_before = wx.Button(self, -1, style=wx.BU_EXACTFIT)
         self.b1_before.SetToolTip(_("<before>"))
         self.b1_before.SetBitmap(bmp)
         self.Bind(wx.EVT_BUTTON, self.commit, self.b1_before)
 
-        bmp = imglib.bmp(r"insert-in")
+        bmp = imglib.bundle(r"insert-in")
         self.b1_in = wx.Button(self, -1, style=wx.BU_EXACTFIT)
         self.b1_in.SetToolTip(_("<in>"))
         self.b1_in.SetBitmap(bmp)
         self.Bind(wx.EVT_BUTTON, self.commit, self.b1_in)
 
-        bmp = imglib.bmp(r"insert-after")
+        bmp = imglib.bundle(r"insert-after")
         self.b1_after = wx.Button(self, -1, style=wx.BU_EXACTFIT)
         self.b1_after.SetToolTip(_("<after>"))
         self.b1_after.SetBitmap(bmp)

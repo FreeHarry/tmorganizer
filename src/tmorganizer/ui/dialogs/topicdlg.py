@@ -11,6 +11,7 @@ import fnmatch
 
 import ablib.lrtscheduler
 import wx
+from ablib.ui.scaling import dlu
 from wx.adv import BitmapComboBox
 
 from tmorganizer import conf, imglib
@@ -20,7 +21,7 @@ from tmorganizer.utils import ubase
 COLUMNS = (
     baselist.Column(
         _("Id"),
-        50,
+        25,
         wx.LIST_FORMAT_CENTRE,
         getter=lambda d: str(d.idn),
         sorter=lambda d: d.get_sort_key(),
@@ -34,14 +35,14 @@ COLUMNS = (
     ),
     baselist.Column(
         _("Counter"),
-        50,
+        25,
         wx.LIST_FORMAT_CENTRE,
         getter=lambda d: str(d.number or ""),
         sorter=lambda d: d.number,
     ),
     baselist.Column(
         _("Last date"),
-        90,
+        45,
         wx.LIST_FORMAT_RIGHT,
         getter=lambda d: d.get_max_date_str(),
         sorter=lambda d: d.get_max_date(),
@@ -82,7 +83,7 @@ class TopicData:
 class TopicList(baselist.BaseList):
     def __init__(self, parent):
         super().__init__(
-            parent, COLUMNS, size=(430, 200), style=wx.LC_SINGLE_SEL
+            parent, COLUMNS, size=dlu(parent, (215, 85)), style=wx.LC_SINGLE_SEL
         )
 
         self.set_auto_resize_columns(1)
@@ -149,7 +150,7 @@ class TopicChoiceDialog(wx.Dialog):
         self.topiclist.lrt_scheduler = self.lrt_scheduler
 
         self.nodelist = nodelist.NodeList(
-            stbox2, columns=nodelist.REDUCED_COLUMNS, size=(50, -1)
+            stbox2, columns=nodelist.REDUCED_COLUMNS, size=dlu(self, (25, -1))
         )
 
         self.st1 = wx.StaticText(
@@ -267,11 +268,11 @@ class TopicChoiceDialog(wx.Dialog):
         conf.opt["tdlg/meetingContext"] = sel
 
         # Set combobox items
-        bmp = imglib.bmp(r"mnode")
+        bmp = imglib.bundle(r"mnode")
         ubase.set_combo_box_items(self.cmb1, items, sel, bmp=bmp)
 
     def update_topic_category_list(self, category):
-        bmp = imglib.bmp("topic-catalog")
+        bmp = imglib.bundle("topic-catalog")
         self.cmb2.Freeze()
         self.cmb2.Clear()
         categories = sorted(conf.p.properties["topics"].keys())

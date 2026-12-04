@@ -10,10 +10,12 @@ Shows a dialog that allows editing of as many as you like Node objects.
 import datetime
 
 import wx
+from ablib.ui.scaling import dlu, fit_notebook_pages
 from wx.adv import BitmapComboBox, DatePickerCtrl, TimePickerCtrl
 
 from tmorganizer import conf, imglib
 from tmorganizer.core import units
+from tmorganizer.ui import theme
 from tmorganizer.ui.dialogs import (
     conflictdlg,
     nameeditdlg,
@@ -207,6 +209,7 @@ class NodeEditDialog(wx.Dialog):
         self.nb.SetSelection(_lastpage[0])
         self.SetAutoLayout(True)
         self.SetSizerAndFit(sizer2)
+        fit_notebook_pages(self, self.nb)
         self.Layout()
 
         # Set last dimension
@@ -376,7 +379,7 @@ class Description(wx.Panel):
 
         #
         stbox1 = wx.StaticBox(self, -1, _("Date and Meeting type"))
-        stbox1.SetForegroundColour(conf.FG_COLOR_TITLE)
+        theme.set_fg(stbox1, "FG_COLOR_TITLE")
         self.st1 = wx.StaticText(stbox1, -1, "")
         self.st1.SetMinSize(
             (max(self.st1.GetTextExtent(d)[0] for d in conf.DAYABBR), -1)
@@ -393,7 +396,7 @@ class Description(wx.Panel):
         )
         self.tc1.Show(len(self.nodes) > 1)
         if len(self.nodes) > 1:
-            self.tc1.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
+            theme.set_bg(self.tc1, "BG_COLOR_MULTI_VALUES")
 
         self.timectrl = TimePickerCtrl(
             stbox1, size=(-1, -1), style=wx.adv.TP_DEFAULT
@@ -407,40 +410,38 @@ class Description(wx.Panel):
 
         #
         stbox2 = wx.StaticBox(self, -1, _("Type, Title and Length"))
-        stbox2.SetForegroundColour(conf.FG_COLOR_TITLE)
+        theme.set_fg(stbox2, "FG_COLOR_TITLE")
         self.cmb2 = BitmapComboBox(stbox2, -1, "", style=wx.CB_READONLY)
 
         self.tc2 = wx.TextCtrl(
             stbox2,
             -1,
             self.node.title,
-            size=(280, -1),
+            size=dlu(self, (140, -1)),
             style=wx.TE_MULTILINE | wx.TE_RICH2,
         )
         if self.node.title == conf.JOKER:
-            self.tc2.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
+            theme.set_bg(self.tc2, "BG_COLOR_MULTI_VALUES")
         self.tc2.Bind(wx.EVT_TEXT, self.title_changed)
 
-        bmp = imglib.bmp(r"stopwatch")
+        bmp = imglib.bundle(r"stopwatch")
         length = self.node.length[1] or str(self.node.length[0])
         self.sb1 = wx.StaticBitmap(stbox2, -1, bmp)
         self.tc3 = wx.TextCtrl(
-            stbox2, -1, length, size=(100, -1), style=wx.TE_RIGHT
+            stbox2, -1, length, size=dlu(self, (50, -1)), style=wx.TE_RIGHT
         )
         self.tc3.SetToolTip(_("Length (in minutes)"))
         self.tc3.Bind(wx.EVT_KEY_DOWN, self.key_own_spin_ctrl)
+        # The height is given by the sizer (same as the text control)
         self.spinb2 = wx.SpinButton(
-            stbox2,
-            -1,
-            size=(-1, self.tc3.GetSize().height),
-            style=wx.SP_VERTICAL | wx.SP_WRAP,
+            stbox2, -1, style=wx.SP_VERTICAL | wx.SP_WRAP
         )
         self.spinb2.Bind(wx.EVT_SPIN_UP, self.spin_button2_up)
         self.spinb2.Bind(wx.EVT_SPIN_DOWN, self.spin_button2_down)
         if length == conf.JOKER:
-            self.tc3.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
+            theme.set_bg(self.tc3, "BG_COLOR_MULTI_VALUES")
 
-        bmp = imglib.bmp(r"topic-catalog")
+        bmp = imglib.bundle(r"topic-catalog")
         self.btn_title = wx.Button(stbox2, -1, style=wx.BU_EXACTFIT)
         self.btn_title.SetToolTip(_("Choose title from topic catalog"))
         self.btn_title.SetBitmap(bmp)
@@ -453,33 +454,39 @@ class Description(wx.Panel):
         )
         self.sc1.SetRange(self.node.gap == -1 and -1 or 0, 60)
         self.sc1.SetMinSize(
-            self.sc1.GetSizeFromTextSize(self.sc1.GetTextExtent("0" * 2))
+            # Only the width; the height is given by the theme
+            wx.Size(
+                self.sc1.GetSizeFromTextSize(
+                    self.sc1.GetTextExtent("0" * 2).width
+                ).width,
+                -1,
+            )
         )
         if self.node.gap == -1:
-            self.sc1.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
+            theme.set_bg(self.sc1, "BG_COLOR_MULTI_VALUES")
 
         #
         stbox3 = wx.StaticBox(self, -1, _("Scheme"))
-        stbox3.SetForegroundColour(conf.FG_COLOR_TITLE)
+        theme.set_fg(stbox3, "FG_COLOR_TITLE")
         self.tc4 = wx.TextCtrl(
             stbox3,
             -1,
             self.node.scheme,
-            size=(-1, 100),
+            size=dlu(self, (-1, 40)),
             style=wx.TE_MULTILINE | wx.TE_RICH2,
         )
         if self.node.scheme == conf.JOKER:
-            self.tc4.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
+            theme.set_bg(self.tc4, "BG_COLOR_MULTI_VALUES")
 
         #
         stbox4 = wx.StaticBox(self, -1, _("Study"))
-        stbox4.SetForegroundColour(conf.FG_COLOR_TITLE)
+        theme.set_fg(stbox4, "FG_COLOR_TITLE")
         self.build_atype_list()
         self.tc5 = wx.TextCtrl(
             stbox4, -1, "", style=wx.TE_RICH2 | wx.TE_READONLY
         )
 
-        bmp = imglib.bmp(r"study-edit")
+        bmp = imglib.bundle(r"study-edit")
         self.btn_study = wx.Button(stbox4, -1, style=wx.BU_EXACTFIT)
         self.btn_study.SetToolTip(_("Edit study"))
         self.btn_study.SetBitmap(bmp)
@@ -492,7 +499,7 @@ class Description(wx.Panel):
                 self.node.study,
                 self.node.study_point,
             ):
-                self.tc5.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
+                theme.set_bg(self.tc5, "BG_COLOR_MULTI_VALUES")
 
         # Sizing
         sizer = wx.StaticBoxSizer(stbox1, wx.HORIZONTAL)
@@ -633,7 +640,7 @@ class Description(wx.Panel):
         items = [defaults.get(t, t) or "" for t in self.mtypes]
 
         # Set combobox items
-        bmp = imglib.bmp(r"mnode")
+        bmp = imglib.bundle(r"mnode")
         ubase.set_combo_box_items(self.cmb1, items, sel, bmp)
 
     def build_atype_list(self):
@@ -650,7 +657,7 @@ class Description(wx.Panel):
         items = [defaults.get(t, t) or "" for t in self.atypes]
 
         # Set combobox items
-        bmp = imglib.bmp(r"atype")
+        bmp = imglib.bundle(r"atype")
         ubase.set_combo_box_items(self.cmb2, items, sel, bmp)
 
     def get_hm_tuple(self):
@@ -713,11 +720,11 @@ class Comment(wx.Panel):
             stbox1,
             -1,
             self.node.comment,
-            size=(-1, 60),
+            size=dlu(self, (-1, 25)),
             style=wx.TE_MULTILINE | wx.TE_RICH2,
         )
         if self.node.comment == conf.JOKER:
-            self.tc1.SetBackgroundColour(conf.BG_COLOR_MULTI_VALUES)
+            theme.set_bg(self.tc1, "BG_COLOR_MULTI_VALUES")
 
         sizer = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
         sizer.Add(self.tc1, 1, wx.EXPAND | wx.ALL, 0)

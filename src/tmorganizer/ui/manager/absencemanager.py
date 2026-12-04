@@ -10,6 +10,7 @@ Shows a dialog for handling student absences (add, edit, remove, ...).
 import datetime
 
 import wx
+from ablib.ui.scaling import dlu
 
 from tmorganizer import conf, imglib
 from tmorganizer.ui import baselist
@@ -19,21 +20,21 @@ from tmorganizer.utils import ubase
 COLUMNS = (
     baselist.Column(
         _("Student"),
-        150,
+        75,
         wx.LIST_FORMAT_LEFT,
         getter=lambda d: d.student.get_name_str(),
         sorter=[lambda d: d.student.get_name_str(), lambda d: (d.end, d.start)],
     ),
     baselist.Column(
         _("Date"),
-        170,
+        85,
         wx.LIST_FORMAT_LEFT,
         getter=lambda d: d.get_dt_range_str(),
         sorter=[lambda d: (d.end, d.start), lambda d: d.student.get_name_str()],
     ),
     baselist.Column(
         _("Comment"),
-        100,
+        50,
         wx.LIST_FORMAT_LEFT,
         getter=lambda d: d.comment,
         sorter=lambda d: d.comment,
@@ -67,7 +68,7 @@ class AbsenceData:
 
 class AbsenceList(baselist.BaseList):
     def __init__(self, parent):
-        super().__init__(parent, COLUMNS, size=(500, 250))
+        super().__init__(parent, COLUMNS, size=dlu(parent, (250, 105)))
 
         self.set_auto_resize_columns(-1)
         self.set_sort_state(0, reverse=False)
@@ -110,23 +111,22 @@ class AbsenceManager(wx.Dialog):
         self.absencelist.Bind(wx.EVT_KEY_DOWN, self.absence_list_key)
 
         self.tb1 = wx.ToolBar(self, -1, style=wx.TB_FLAT | wx.TB_NODIVIDER)
-        self.tb1.SetToolBitmapSize((16, 16))
 
-        bmp = imglib.bmp(r"add")
+        bmp = imglib.bundle(r"add")
         item = self.tb1.AddTool(-1, "", bmp, _("Add new absences"))
         self.Bind(wx.EVT_TOOL, self.insert_absences, item)
 
-        bmp = imglib.bmp(r"edit")
+        bmp = imglib.bundle(r"edit")
         item = self.tb1.AddTool(-1, "", bmp, _("Edit absences"))
         self.Bind(wx.EVT_TOOL, self.edit_absences, item)
 
         self.tb1.AddSeparator()
 
-        bmp = imglib.bmp(r"delete")
+        bmp = imglib.bundle(r"delete")
         item = self.tb1.AddTool(-1, "", bmp, _("Delete absences"))
         self.Bind(wx.EVT_TOOL, self.del_absences, item)
 
-        bmp = imglib.bmp(r"clear")
+        bmp = imglib.bundle(r"clear")
         item = self.tb1.AddTool(-1, "", bmp, _("Clear expired absences"))
         self.Bind(wx.EVT_TOOL, self.clear_absences, item)
 

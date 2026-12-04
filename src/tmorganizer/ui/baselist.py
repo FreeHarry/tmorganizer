@@ -14,6 +14,7 @@ from ablib.ui.listctrl import (  # noqa: F401
     Column,
     VListCtrl,
 )
+from ablib.ui.scaling import dlu
 
 from tmorganizer import conf, imglib
 
@@ -34,7 +35,12 @@ class BaseList(VListCtrl):
 
         self.enable_grid_style(conf.opt["view/showGrid"])
         self.enable_zebra_style(conf.opt["view/showZebra"])
-        self.SetImageList(imglib.wximagelist(), wx.IMAGE_LIST_SMALL)
+        self.SetSmallImages(imglib.bundles())
+        for col, data in enumerate(self.columns):
+            if data.image is not None:
+                # Set it again, because the images weren't available before
+                self.SetColumnImage(col, data.image)
+                self.hide_clipped_header_text(col)
         self.set_sort_images(
             imglib.pos(r"arrow-up-small"), imglib.pos(r"arrow-dn-small")
         )
@@ -82,10 +88,43 @@ class BaseList(VListCtrl):
                 if newsize < cursize:
                     self.SetColumnWidth(col, wx.LIST_AUTOSIZE_USEHEADER)
                 newsize = self.GetColumnWidth(col)
-                if newsize < data.width:
-                    self.SetColumnWidth(col, data.width)
+                minsize = self.get_default_column_width(col)
+                if newsize < minsize:
+                    self.SetColumnWidth(col, minsize)
 
                 # Ensure maxsize isn't exceeded
                 newsize = self.GetColumnWidth(col)
-                self.SetColumnWidth(col, min(newsize, conf.MAX_COL_WIDTH))
+                self.SetColumnWidth(
+                    col, min(newsize, dlu(self, conf.MAX_COL_WIDTH))
+                )
         self.Thaw()
+
+    def get_default_column_width(self, col):
+        """Ensure additionally that the column header text is readable"""
+        width = super().get_default_column_width(col)
+        data = self.columns[col]
+        if width < 0 or data.image is not None:
+            return width
+        return max(
+            width,
+            self.GetTextExtent(data.label).width
+            + self.FromDIP(imglib.size()).width,
+        )
+
+    def hide_clipped_header_text(self, col):
+        """
+        GTK shows the text before the image. So the image would be invisible if
+        the column is too narrow for both.
+        """
+        text = self.columns[col].label
+        space = (
+            self.GetTextExtent(text).width + self.FromDIP(imglib.size()).width
+        )
+        if "gtk3" in wx.PlatformInfo and self.GetColumnWidth(col) < space:
+            item = wx.ListItem()
+            item.SetText("")
+            self.SetColumn(col, item)
+
+    def theme_changed(self):
+        """Adapt the images to the current theme"""
+        self.SetSmallImages(imglib.bundles())

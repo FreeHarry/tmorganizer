@@ -12,6 +12,7 @@ import urllib.request
 
 import ablib.ospath
 import wx
+from ablib.ui.scrollmsgdialog import set_stc_styles
 from wx import stc as stc
 
 from tmorganizer import conf, i18n
@@ -25,28 +26,35 @@ class StcHtmlTextCtrl(stc.StyledTextCtrl):
         super().__init__(parent, size=size, style=style)
         self.SetMarginWidth(1, 0)  # switch off margin typ 1
 
+        self.SetFont(ubase.get_font())
         self.set_lex_html()
         self.SetUseHorizontalScrollBar(False)
         self.SetIndent(2)
         self.SetUseTabs(False)
-        self.SetFont(ubase.get_font())
 
     def set_lex_html(self):
         self.SetLexer(stc.STC_LEX_HTML)
-        self.StyleSetSpec(stc.STC_H_DEFAULT, "fore:#000000")
-        self.StyleSetSpec(stc.STC_H_COMMENT, "fore:#008000")
-        self.StyleSetSpec(stc.STC_H_NUMBER, "fore:#FF0000")
-        self.StyleSetSpec(stc.STC_H_DOUBLESTRING, "fore:#8000FF")
-        self.StyleSetSpec(stc.STC_H_SINGLESTRING, "fore:#8000FF")
-        self.StyleSetSpec(stc.STC_H_TAG, "fore:#0000FF")
-        self.StyleSetSpec(stc.STC_H_TAGEND, "fore:#0000FF")
-        self.StyleSetSpec(stc.STC_H_TAGUNKNOWN, "fore:#000000")
-        self.StyleSetSpec(stc.STC_H_ATTRIBUTE, "fore:#FF0000")
-        self.StyleSetSpec(stc.STC_H_ATTRIBUTEUNKNOWN, "fore:#000000")
-        self.StyleSetSpec(stc.STC_H_SGML_DEFAULT, "fore:#0000FF")
-        self.StyleSetSpec(stc.STC_H_CDATA, "fore:#FF8000")
-        self.StyleSetSpec(stc.STC_H_VALUE, "fore:#FF8000,back:#FEFDE0")
-        self.StyleSetSpec(stc.STC_H_ENTITY, "italic,fore:#000000,back:#FEFDE0")
+        self.styles = {
+            stc.STC_H_DEFAULT: "fore:#000000",
+            stc.STC_H_COMMENT: "fore:#008000",
+            stc.STC_H_NUMBER: "fore:#FF0000",
+            stc.STC_H_DOUBLESTRING: "fore:#8000FF",
+            stc.STC_H_SINGLESTRING: "fore:#8000FF",
+            stc.STC_H_TAG: "fore:#0000FF",
+            stc.STC_H_TAGEND: "fore:#0000FF",
+            stc.STC_H_TAGUNKNOWN: "fore:#000000",
+            stc.STC_H_ATTRIBUTE: "fore:#FF0000",
+            stc.STC_H_ATTRIBUTEUNKNOWN: "fore:#000000",
+            stc.STC_H_SGML_DEFAULT: "fore:#0000FF",
+            stc.STC_H_CDATA: "fore:#FF8000",
+            stc.STC_H_VALUE: "fore:#FF8000,back:#FEFDE0",
+            stc.STC_H_ENTITY: "italic,fore:#000000,back:#FEFDE0",
+        }
+        self.theme_changed()
+
+    def theme_changed(self):
+        """Adapt the syntax colors to the current theme"""
+        set_stc_styles(self, self.styles)
 
 
 # ============================================================================ #
