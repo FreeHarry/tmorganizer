@@ -396,7 +396,7 @@ class BaseFrame(wx.Frame):
         self.mgr.SetManagedWindow(self)
         self.mgr.SetDockSizeConstraint(0.5, 0.5)
 
-        self.set_dock_art()
+        self.mgr.SetArtProvider(theme.get_dock_art(self))
 
         # Tree, list, panel, details
         self.schedulepanel = schedulepanel.SchedulePanel(self)
@@ -1048,30 +1048,6 @@ class BaseFrame(wx.Frame):
     def notify_time(self):
         st = ubase.uts(time, conf.DT_FORM_STD_LONG)
         self.sb.SetStatusText(st, 2)
-
-    def set_dock_art(self):
-        """
-        Set a new art provider for the panes, which reads the current system
-        colors. The pane captions get enough space for the icon and the text.
-        """
-        art = aui.AuiDefaultDockArt()
-        art.SetMetric(
-            aui.AUI_DOCKART_CAPTION_SIZE,
-            max(self.FromDIP(imglib.size()).height, self.GetCharHeight()) + 2,
-        )
-        # Some GTK themes give caption text colors, which don't fit to these
-        for bg, fg in (
-            (
-                aui.AUI_DOCKART_ACTIVE_CAPTION_COLOUR,
-                aui.AUI_DOCKART_ACTIVE_CAPTION_TEXT_COLOUR,
-            ),
-            (
-                aui.AUI_DOCKART_INACTIVE_CAPTION_COLOUR,
-                aui.AUI_DOCKART_INACTIVE_CAPTION_TEXT_COLOUR,
-            ),
-        ):
-            art.SetColour(fg, theme.get_contrast_color(art.GetColour(bg)))
-        self.mgr.SetArtProvider(art)
 
     def get_cur_work_dir(self):
         return conf.opt["lastDir"]
