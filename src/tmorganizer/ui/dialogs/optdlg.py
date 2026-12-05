@@ -12,11 +12,11 @@ import os
 import ablib.ui.pwddialog
 import ablib.ui.scrollmsgdialog
 import wx
+from ablib.ui import theme
 from ablib.ui.scaling import dlu, fit_notebook_pages
 from wx.lib import intctrl as intctrl
 
 from tmorganizer import conf, i18n, mailing
-from tmorganizer.ui import theme
 from tmorganizer.ui.dialogs import mailformatdlg
 from tmorganizer.utils import admin, ubase
 
@@ -168,6 +168,15 @@ class General(wx.Panel):
             i18n.get_lang_name(conf.opt["print/language"])
         )
 
+        self.st4 = wx.StaticText(stbox1, -1, _("Theme:"))
+        labels = {"system": _("System"), "light": _("Light"), "dark": _("Dark")}
+        self.ch1 = wx.Choice(
+            stbox1, -1, choices=[labels[n] for n in theme.THEMES]
+        )
+        names = list(theme.THEMES)
+        name = conf.opt["display/theme"]
+        self.ch1.SetSelection(names.index(name) if name in names else 0)
+
         # Sizing
         sizer = wx.BoxSizer(wx.VERTICAL)
         sizer.Add(self.cb10, 0, wx.ALIGN_TOP | wx.ALL, 0)
@@ -191,6 +200,10 @@ class General(wx.Panel):
         sizer4 = wx.StaticBoxSizer(stbox3, wx.HORIZONTAL)
         sizer4.Add(sizer3, 1, wx.EXPAND | wx.BOTTOM, 5)
 
+        sizer7 = wx.BoxSizer(wx.HORIZONTAL)
+        sizer7.Add(self.st4, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 3)
+        sizer7.Add(self.ch1, 0, wx.EXPAND | wx.RIGHT, 3)
+
         sizer5 = wx.BoxSizer(wx.VERTICAL)
         sizer5.Add(self.cb1, 0, wx.ALL, 2)
         sizer5.Add(self.cb2, 0, wx.ALL, 2)
@@ -200,6 +213,8 @@ class General(wx.Panel):
         sizer5.Add(sizer2, 0, wx.EXPAND | wx.ALL, 2)
         sizer5.Add(wx.StaticLine(stbox1), 0, wx.EXPAND | wx.TOP | wx.BOTTOM, 10)
         sizer5.Add(sizer4, 0, wx.EXPAND | wx.ALL, 2)
+        sizer5.Add(wx.StaticLine(stbox1), 0, wx.EXPAND | wx.TOP | wx.BOTTOM, 10)
+        sizer5.Add(sizer7, 0, wx.ALL, 2)
 
         sizer6 = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
         sizer6.Add(sizer5, 1, wx.EXPAND | wx.ALL, 5)
@@ -245,6 +260,7 @@ class General(wx.Panel):
         conf.opt["general/openLastFile"] = self.cb2.GetValue()
         conf.opt["general/go2curWeekAtOpen"] = self.cb3.GetValue()
         conf.opt["general/advScroll"] = self.cb4.GetValue()
+        conf.opt["display/theme"] = list(theme.THEMES)[self.ch1.GetSelection()]
         conf.opt["general/cloudCheck"] = self.cb10.GetValue()
         could_dirs = []
         for line in self.tc1.GetValue().splitlines():
@@ -325,15 +341,6 @@ class Display(wx.Panel):
             stbox1, -1, _("days, before and after the activated year")
         )
 
-        self.st4 = wx.StaticText(stbox1, -1, _("Theme:"))
-        labels = {"system": _("System"), "light": _("Light"), "dark": _("Dark")}
-        self.ch1 = wx.Choice(
-            stbox1, -1, choices=[labels[n] for n in theme.THEMES]
-        )
-        names = list(theme.THEMES)
-        name = conf.opt["display/theme"]
-        self.ch1.SetSelection(names.index(name) if name in names else 0)
-
         # Sizing
         sizer = wx.BoxSizer(wx.HORIZONTAL)
         sizer.Add(self.cb11, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 0)
@@ -345,13 +352,7 @@ class Display(wx.Panel):
         sizer2.Add(self.sc2, 0, wx.EXPAND | wx.RIGHT, 3)
         sizer2.Add(self.st3, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALL, 0)
 
-        sizer5 = wx.BoxSizer(wx.HORIZONTAL)
-        sizer5.Add(self.st4, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 3)
-        sizer5.Add(self.ch1, 0, wx.EXPAND | wx.RIGHT, 3)
-
         sizer3 = wx.BoxSizer(wx.VERTICAL)
-        sizer3.Add(sizer5, 0, wx.ALL, 2)
-        sizer3.Add(wx.StaticLine(stbox1), 0, wx.EXPAND | wx.TOP | wx.BOTTOM, 5)
         sizer3.Add(self.cb1, 0, wx.ALL, 2)
         sizer3.Add(self.cb2, 0, wx.ALL, 2)
         sizer3.Add(self.cb3, 0, wx.ALL, 2)
@@ -384,7 +385,6 @@ class Display(wx.Panel):
         conf.opt["display/foldExpiredMtg"][0] = self.cb11.GetValue()
         conf.opt["display/foldExpiredMtg"][1] = int(self.sc1.GetValue())
         conf.opt["display/scopeExtn"] = int(self.sc2.GetValue())
-        conf.opt["display/theme"] = list(theme.THEMES)[self.ch1.GetSelection()]
 
 
 class Printing(wx.Panel):

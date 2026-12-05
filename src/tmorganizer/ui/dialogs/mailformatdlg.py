@@ -12,7 +12,7 @@ import urllib.request
 
 import ablib.ospath
 import wx
-from ablib.ui.scrollmsgdialog import set_stc_styles
+from ablib.ui import theme
 from wx import stc as stc
 
 from tmorganizer import conf, i18n
@@ -50,11 +50,7 @@ class StcHtmlTextCtrl(stc.StyledTextCtrl):
             stc.STC_H_VALUE: "fore:#FF8000,back:#FEFDE0",
             stc.STC_H_ENTITY: "italic,fore:#000000,back:#FEFDE0",
         }
-        self.theme_changed()
-
-    def theme_changed(self):
-        """Adapt the syntax colors to the current theme"""
-        set_stc_styles(self, self.styles)
+        theme.set_stc_colors(self, self.styles)
 
 
 # ============================================================================ #

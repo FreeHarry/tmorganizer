@@ -9,11 +9,12 @@ Shows a dialog for managing meeting templates.
 
 import ablib.ui.scrollmsgdialog
 import wx
+from ablib.ui import theme
 from ablib.ui.scaling import dlu
 
 from tmorganizer import conf, imglib
 from tmorganizer.core import units
-from tmorganizer.ui import baselist, theme
+from tmorganizer.ui import baselist
 from tmorganizer.ui.dialogs import renamedlg
 from tmorganizer.utils import ubase
 

@@ -12,12 +12,13 @@ import re
 
 import ablib.etc
 import wx
+from ablib.ui import theme
 from ablib.ui.scaling import dlu, fit_notebook_pages
 from wx import stc as stc
 from wx.adv import BitmapComboBox
 
 from tmorganizer import conf, imglib
-from tmorganizer.ui import categorylist, theme
+from tmorganizer.ui import categorylist
 from tmorganizer.ui.dialogs import renamedlg
 from tmorganizer.utils import ubase
 

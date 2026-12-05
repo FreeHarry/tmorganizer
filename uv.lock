@@ -46,6 +46,7 @@ dev = [
     { name = "furo" },
     { name = "myst-parser" },
     { name = "pip" },
+    { name = "pytest", specifier = ">=9.2.0" },
     { name = "ruff" },
     { name = "setuptools" },
     { name = "sphinx" },

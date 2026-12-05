@@ -10,12 +10,12 @@ Shows a dialog that allows editing of as many as you like Node objects.
 import datetime
 
 import wx
+from ablib.ui import theme
 from ablib.ui.scaling import dlu, fit_notebook_pages
 from wx.adv import BitmapComboBox, DatePickerCtrl, TimePickerCtrl
 
 from tmorganizer import conf, imglib
 from tmorganizer.core import units
-from tmorganizer.ui import theme
 from tmorganizer.ui.dialogs import (
     conflictdlg,
     nameeditdlg,

@@ -7,6 +7,8 @@
 Launch this project.
 """
 
+import ablib.ui.restart
+
 from tmorganizer.ui import mainwin
 
 
@@ -17,7 +19,7 @@ class Launcher:
 
     def run(self):
         if self.frame:
-            self.app.MainLoop()
+            ablib.ui.restart.main_loop(self.app)  # restarts, if requested
 
 
 # ============================================================================ #

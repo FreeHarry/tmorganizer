@@ -10,11 +10,11 @@ Shows a dialog for adding/insert new meetings.
 import datetime
 
 import wx
+from ablib.ui import theme
 from wx.adv import BitmapComboBox, DatePickerCtrl, TimePickerCtrl
 
 from tmorganizer import conf, imglib
 from tmorganizer.core import units
-from tmorganizer.ui import theme
 from tmorganizer.ui.dialogs import checkdlg
 from tmorganizer.utils import ubase
 

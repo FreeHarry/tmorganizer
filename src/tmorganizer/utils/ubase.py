@@ -22,6 +22,7 @@ import uuid
 import ablib.cfgfile
 import ablib.ospath
 import ablib.pkginfo
+import ablib.ui.clipboard
 import psutil
 import wx
 
@@ -325,31 +326,13 @@ def remove_path(path, pattern=None, silent=True):
 
 def get_clipbrd_text():
     """Get text from clipboard"""
-    try:
-        data = wx.TextDataObject()
-        clipboard = wx.TheClipboard
-        clipboard.Open()
-        clipboard.GetData(data)
-        return data.GetText()
-    except Exception:
-        logger.warning("Couldn't get text from clipboard!")
-        return ""
-    finally:
-        clipboard.Close()
+    return ablib.ui.clipboard.get_text()
 
 
 def set_clipbrd_text(text):
     """Set text to clipboard"""
-    data = wx.TextDataObject(text)
-    try:
-        clipboard = wx.TheClipboard
-        clipboard.Open()
-        clipboard.SetData(data)
-        clipboard.Flush()
-    except Exception:
+    if not ablib.ui.clipboard.set_text(text):
         logger.warning("Couldn't set text to clipboard!")
-    finally:
-        clipboard.Close()
 
 
 # ============================================================================ #

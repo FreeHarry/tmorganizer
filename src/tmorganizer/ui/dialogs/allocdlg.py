@@ -11,12 +11,12 @@ import copy
 
 import ablib.ui.scrollmsgdialog
 import wx
+from ablib.ui import theme
 from ablib.ui.scaling import dlu
 from wx.adv import BitmapComboBox
 
 from tmorganizer import conf, imglib
 from tmorganizer.core import units
-from tmorganizer.ui import theme
 from tmorganizer.ui.dialogs import (
     conflictdlg,
     nameeditdlg,

@@ -547,12 +547,6 @@ class BaseTree(wx.dataview.DataViewCtrl):
 
     # ========== #
 
-    def theme_changed(self):
-        """Adapt the images to the current theme"""
-        if self.pymodel:
-            self.pymodel.images = imglib.bundles()
-            self.refresh_tree()
-
     def enable_grid_style(self, state=True):
         style = self.GetWindowStyleFlag()
         extrastyle = wx.dataview.DV_HORIZ_RULES | wx.dataview.DV_VERT_RULES

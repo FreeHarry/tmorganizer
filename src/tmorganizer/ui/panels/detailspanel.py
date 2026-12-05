@@ -9,9 +9,9 @@ Builds the details panel that is shown on the mainview.
 
 import wx
 import wx.html
+from ablib.ui import theme
 from wx import html2 as webview
 
-from tmorganizer.ui import theme
 from tmorganizer.utils import ubase
 
 # ============================================================================ #
@@ -23,7 +23,6 @@ class DetailsPanel(wx.Panel):
 
         # Variables
         self.use_native_os_view = use_native_os_view
-        self.html = ""  # the current page without any theme adaptions
 
         if self.use_native_os_view:
             self.webview = webview.WebView.New(self)
@@ -54,12 +53,7 @@ class DetailsPanel(wx.Panel):
 
     # ========== #
 
-    def theme_changed(self):
-        """Adapt the page to the current theme"""
-        self.set_page(self.html)
-
     def set_page(self, html):
-        self.html = html
         html = theme.adapt_html(html)
         if self.use_native_os_view:
             self.webview.SetPage(html, "")

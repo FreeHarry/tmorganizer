@@ -18,11 +18,45 @@ import ablib.ui.dim
 import wx
 import wx.dataview
 import wx.html
+from ablib.ui import theme
 from wx.lib import scrolledpanel as scrollPanel
 
 from tmorganizer import PKG_INFO, i18n
-from tmorganizer.ui import theme
 from tmorganizer.utils import ubase
+
+# The color definitions like {name: (light theme, dark theme)}. Instead of a
+# rgb value a system color id can be given.
+COLORS = {
+    "FG_COLOR_DEFAULT": (wx.SYS_COLOUR_LISTBOXTEXT, wx.SYS_COLOUR_LISTBOXTEXT),
+    "FG_COLOR_BLOCKED": ((190, 190, 190), (110, 110, 110)),
+    "FG_COLOR_PASSIVE": ((105, 105, 105), (160, 160, 160)),
+    "FG_COLOR_NODATA": ((80, 80, 80), (185, 185, 185)),
+    "FG_COLOR_FUTURE": ((50, 93, 129), (133, 186, 230)),
+    "FG_COLOR_PAST": ((128, 128, 128), (145, 145, 145)),
+    "FG_COLOR_INVALID": ((255, 0, 0), (255, 115, 115)),
+    "FG_COLOR_STD": ((0, 89, 179), (110, 175, 245)),
+    "FG_COLOR_IMPORTANT": ((255, 0, 0), (255, 115, 115)),
+    "FG_COLOR_FNODE": ((112, 77, 67), (214, 170, 155)),
+    "FG_COLOR_TITLE": ((0, 0, 205), (130, 170, 255)),
+    "FG_COLOR_SPEC_VAL": ((32, 96, 59), (125, 205, 160)),
+    "FG_COLOR_DISABLED": ((128, 128, 128), (145, 145, 145)),
+    "BG_COLOR_MULTI_VALUES": ((255, 206, 157), (112, 72, 32)),
+    "BG_COLOR_WINDOW": (wx.SYS_COLOUR_WINDOW, wx.SYS_COLOUR_WINDOW),
+    "BG_COLOR_MEETING": ((224, 224, 224), (72, 72, 72)),
+    # Drag window
+    "FG_COLOR_DRAG": ((0, 0, 0), (240, 240, 240)),
+    "BG_COLOR_DRAG": ((255, 255, 225), (48, 48, 48)),
+    # Cells of the student import dialog
+    "FG_COLOR_CELL": ((0, 0, 0), (255, 255, 255)),
+    "FG_COLOR_CELL_CHANGED": ((0, 0, 255), (150, 190, 255)),
+    "FG_COLOR_CELL_IGNORE": ((128, 128, 128), (150, 150, 150)),
+    "BG_COLOR_CELL_ALLOCATE": ((205, 170, 125), (112, 80, 40)),
+    "BG_COLOR_CELL_REPLACE": ((255, 222, 124), (110, 88, 0)),
+    "BG_COLOR_CELL_COMBINE": ((127, 255, 212), (0, 92, 70)),
+    "BG_COLOR_CELL_IGNORE": ((255, 255, 255), (45, 45, 45)),
+    "BG_COLOR_CELL_SELECTION": ((230, 230, 250), (75, 75, 115)),
+}
+theme.add_colors(COLORS)
 
 # ============================================================================ #
 

@@ -14,8 +14,11 @@ All notable changes to TMOrganizer will be documented in this file.
 ### Changed
 - All images are SVG graphics now. Their size follows the system font.
 - Window sizes and column widths follow the system font (dialog units).
-- Colors follow the system theme (light or dark), also on Windows. Switching the
-  theme while the application is running adapts all open windows.
+- Colors follow the system theme (light or dark), also on Windows. A switched
+  system theme is used after a restart.
+- After a theme or language change (in the settings or the system) a message
+  offers to restart now. It waits until no process is running and no dialog is
+  open.
 - New option to use the system, light or dark theme.
 - Improve build process for the package and the documentation.
 - Handle the version specifier and the development dependencies also within the
@@ -41,10 +44,15 @@ All notable changes to TMOrganizer will be documented in this file.
 - Drag and drop within the meeting tree works also on Linux (e.g. for swapping
   assignments).
 - Fix the invisible text cursor in the Project properties on dark themes.
+- Fix unreadable selected text in the Project properties and the mail format
+  editor.
 - Fixed an issue where changes to only the topic number were ignored in the
   Assignment-Edit-Dialog.
 - Fix broken import of 'Google Csv-files' in Student manager.
 - Fix sorting issue on list views.
+- Keeping the clipboard content at exit failed on Windows with
+  'OleFlushClipboard'.
+- Untranslated theme option in the settings.
 - Minor bugfixes and stability improvements.
 
 ## [2.7.4] - 2025-02-01

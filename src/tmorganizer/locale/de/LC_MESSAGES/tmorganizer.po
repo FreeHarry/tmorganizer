@@ -18,8 +18,9 @@ msgstr ""
 "X-Poedit-SearchPath-1: ablib/src/ablib/ui/msgdialog.py\n"
 "X-Poedit-SearchPath-2: ablib/src/ablib/ui/pwddialog.py\n"
 "X-Poedit-SearchPath-3: ablib/src/ablib/ui/scrollmsgdialog.py\n"
-"X-Poedit-SearchPath-4: ablib/src/ablib/ui/choicedialog.py\n"
-"X-Poedit-SearchPath-5: ablib/src/ablib/ui/repldialog.py\n"
+"X-Poedit-SearchPath-4: ablib/src/ablib/ui/repldialog.py\n"
+"X-Poedit-SearchPath-5: ablib/src/ablib/ui/restart.py\n"
+"X-Poedit-SearchPath-6: ablib/src/ablib/ui/theme.py\n"
 
 #: ablib/src/ablib/ui/choicedialog.py:60 ablib/src/ablib/ui/msgdialog.py:113
 #: ablib/src/ablib/ui/pwddialog.py:138
@@ -2371,10 +2372,19 @@ msgstr "Einstellungen"
 #, python-brace-format
 msgid ""
 "You have chosen a different language.\n"
-"{app} will now restart!"
+"The new language is used after restarting the {app}."
 msgstr ""
 "Du hast eine andere Sprache ausgewählt.\n"
-"Der {app} wird nun neu gestartet!"
+"Die neue Sprache wird nach einem Neustart des {app} verwendet."
+
+#: tmorganizer/src/tmorganizer/ui/mainwin.py
+#, python-brace-format
+msgid ""
+"You have chosen a different theme.\n"
+"The new theme is used after restarting the {app}."
+msgstr ""
+"Du hast ein anderes Farbschema ausgewählt.\n"
+"Das neue Farbschema wird nach einem Neustart des {app} verwendet."
 
 #: tmorganizer/src/tmorganizer/ui/mainwin.py:1417
 msgid ""
@@ -3346,3 +3356,36 @@ msgstr "Die Prüfung auf Schreibberechtigungen läuft gerade ..."
 #: tmorganizer/src/tmorganizer/utils/ubase.py:807
 msgid "No help manual found!"
 msgstr "Hilfe-Handbuch nicht verfügbar!"
+
+#: ablib/src/ablib/ui/theme.py
+#, python-brace-format
+msgid ""
+"The system theme was changed.\n"
+"The new theme is used after restarting the {app}."
+msgstr ""
+"Das Farbschema des Systems wurde geändert.\n"
+"Das neue Farbschema wird nach einem Neustart des {app} verwendet."
+
+#: ablib/src/ablib/ui/restart.py
+msgid "Restart now"
+msgstr "Jetzt neu starten"
+
+#: ablib/src/ablib/ui/restart.py
+msgid "Later"
+msgstr "Später"
+
+#: tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Theme:"
+msgstr "Farbschema:"
+
+#: tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py
+msgid "System"
+msgstr "System"
+
+#: tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Light"
+msgstr "Hell"
+
+#: tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Dark"
+msgstr "Dunkel"

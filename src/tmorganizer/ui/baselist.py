@@ -124,7 +124,3 @@ class BaseList(VListCtrl):
             item = wx.ListItem()
             item.SetText("")
             self.SetColumn(col, item)
-
-    def theme_changed(self):
-        """Adapt the images to the current theme"""
-        self.SetSmallImages(imglib.bundles())

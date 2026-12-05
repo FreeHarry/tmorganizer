@@ -9,13 +9,14 @@ Shows a dialog to select student and assistants.
 
 import ablib.etc
 import wx
+from ablib.ui import theme
 from ablib.ui.scaling import dlu
 from wx.adv import BitmapComboBox
 from wx.lib import scrolledpanel as scrollPanel
 
 from tmorganizer import conf, imglib
 from tmorganizer.core import agents, units
-from tmorganizer.ui import baselist, theme
+from tmorganizer.ui import baselist
 from tmorganizer.ui.dialogs import studenteditdlg
 from tmorganizer.utils import ubase
 

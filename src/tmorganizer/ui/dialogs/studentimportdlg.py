@@ -10,10 +10,10 @@ grid-like sheet.
 
 import wx
 import wx.grid
+from ablib.ui import theme
 from ablib.ui.scaling import dlu
 
 from tmorganizer import conf
-from tmorganizer.ui import theme
 
 # Cell states, which are defining the import mode
 STATE_ALLOCATE = "ALLOCATE"
@@ -184,8 +184,8 @@ class DataGrid(wx.grid.Grid):
 
     # ========== #
 
-    def theme_changed(self):
-        """Adapt all colors to the current theme"""
+    def set_colors(self):
+        """Set the selection and cell colors"""
         self.SetSelectionBackground(theme.get_color("BG_COLOR_CELL_SELECTION"))
         self.SetSelectionForeground(theme.get_color("FG_COLOR_CELL"))
         for row in range(self.GetNumberRows()):
@@ -228,7 +228,7 @@ class DataGrid(wx.grid.Grid):
                 self.SetCellValue(row, col, value.strip())
                 self.states[(row, col)] = state
                 self.fgcolors[(row, col)] = color
-        self.theme_changed()
+        self.set_colors()
         self.ClearSelection()
         self.Refresh()
         self.AutoSizeColumns()

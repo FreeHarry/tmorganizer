@@ -8,11 +8,11 @@ Shows a dialog for editing student absences.
 """
 
 import wx
+from ablib.ui import theme
 from ablib.ui.scaling import dlu
 from wx.adv import DatePickerCtrl
 
 from tmorganizer import conf, imglib
-from tmorganizer.ui import theme
 from tmorganizer.ui.dialogs import nameeditdlg
 from tmorganizer.utils import ubase
 

@@ -8,12 +8,12 @@ Shows a dialog for editing and creating student objects.
 """
 
 import wx
+from ablib.ui import theme
 from ablib.ui.scaling import dlu, fit_notebook_pages
 from wx.lib import scrolledpanel as scrollPanel
 
 from tmorganizer import conf, imglib
 from tmorganizer.core import units
-from tmorganizer.ui import theme
 from tmorganizer.utils import ubase
 
 # Button return values

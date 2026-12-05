@@ -8,11 +8,11 @@ Shows a dialog for editing meeting blocker.
 """
 
 import wx
+from ablib.ui import theme
 from ablib.ui.scaling import dlu
 from wx.adv import BitmapComboBox, DatePickerCtrl
 
 from tmorganizer import conf, imglib
-from tmorganizer.ui import theme
 from tmorganizer.utils import ubase
 
 

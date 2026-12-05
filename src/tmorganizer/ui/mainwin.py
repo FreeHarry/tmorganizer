@@ -14,7 +14,6 @@ import logging
 import os
 import re
 import shutil
-import subprocess
 import sys
 import threading
 import time
@@ -25,17 +24,20 @@ import ablib.ospath
 import ablib.pkginfo
 import ablib.progressbar
 import ablib.ui.busywin
+import ablib.ui.clipboard
 import ablib.ui.msgdialog
+import ablib.ui.restart
 import ablib.ui.scrollmsgdialog
 import ablib.ui.statusbar
 import wx
 import wx.aui as aui
+from ablib.ui import theme
 from ablib.ui.scaling import dlu
 
 from tmorganizer import PKG_INFO, conf, i18n, imglib, mailing
 from tmorganizer.core import agents, project, units
 from tmorganizer.parsing import epubparser
-from tmorganizer.ui import dragging, nodelist, scheduletree, searchctrl, theme
+from tmorganizer.ui import dragging, nodelist, scheduletree, searchctrl
 from tmorganizer.ui.dialogs import (
     allocdlg,
     allocfilterdlg,
@@ -65,34 +67,6 @@ from tmorganizer.utils import (
 )
 
 logger = logging.getLogger(__name__)
-
-# ============================================================================ #
-
-
-class MainToolBar(aui.AuiToolBar):
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        self.bundles = {}  # the current tool images; they aren't retrievable
-
-    # ========== #
-
-    def AddTool(self, idn, label, bundle, *args, **kwargs):
-        """Overwrites original wx-method"""
-        self.bundles[int(idn)] = bundle
-        return super().AddTool(idn, label, bundle, *args, **kwargs)
-
-    def SetToolBitmap(self, idn, bundle):
-        """Overwrites original wx-method"""
-        self.bundles[int(idn)] = bundle
-        super().SetToolBitmap(idn, bundle)
-
-    # ========== #
-
-    def theme_changed(self):
-        """Adapt the images to the current theme"""
-        for idn, bundle in list(self.bundles.items()):
-            self.SetToolBitmap(idn, imglib.adapt(bundle))
-
 
 # ============================================================================ #
 
@@ -399,8 +373,13 @@ class BaseFrame(wx.Frame):
         self.sb.show_children(0, state=False)
         self.progressbar = ablib.progressbar.GuiBar(wxgauge=self.g1)
 
-        # Saves the current system theme to recognize changes
-        self.theme_state = theme.get_state()
+        # Show a message if the user switches the system theme
+        theme.watch_system_theme(
+            self,
+            PKG_INFO["title"],
+            self.restart,
+            option=conf.opt["display/theme"],
+        )
 
         # Set statusbar timer
         self.timer = wx.PyTimer(self.notify_time)
@@ -455,10 +434,9 @@ class BaseFrame(wx.Frame):
 
         # Set events
         self.Bind(wx.EVT_CLOSE, self.close_window)
-        self.Bind(wx.EVT_SYS_COLOUR_CHANGED, self.sys_colour_changed)
 
         # Add toolbar
-        self.tb1 = MainToolBar(
+        self.tb1 = aui.AuiToolBar(
             self,
             -1,
             wx.DefaultPosition,
@@ -1017,10 +995,6 @@ class BaseFrame(wx.Frame):
             self.search_in_schedule()
         evt.Skip()
 
-    def sys_colour_changed(self, evt):
-        wx.CallAfter(self.check_theme)
-        evt.Skip()
-
     # ========== #
 
     def start_threads(self):
@@ -1074,20 +1048,6 @@ class BaseFrame(wx.Frame):
     def notify_time(self):
         st = ubase.uts(time, conf.DT_FORM_STD_LONG)
         self.sb.SetStatusText(st, 2)
-        self.check_theme()  # not all platforms are sending an event for it
-
-    def check_theme(self):
-        """Adapt all windows if the user has switched the system theme"""
-        state = theme.get_state()
-        if self and state != self.theme_state:
-            self.theme_state = state
-            theme.update_windows()
-
-    def theme_changed(self):
-        """Adapt the window manager to the current theme"""
-        self.set_dock_art()
-        self.reset_main_view_pane_icons()
-        self.mgr.Update()
 
     def set_dock_art(self):
         """
@@ -1413,26 +1373,22 @@ class BaseFrame(wx.Frame):
 
         dlg.Destroy()
 
-        # Check language or theme modification
+        # Check language or theme modification; they are used after a restart
         if lang != conf.transl.language:
             msg = _(
-                "You have chosen a different language.\n{app} will now restart!"
+                "You have chosen a different language.\nThe new language is "
+                "used after restarting the {app}."
             ).format(app=PKG_INFO["title"])
         elif theme_name != conf.opt["display/theme"]:
-            conf.opt.save()  # the restart needs the new theme
+            conf.opt.save()  # write options back now
             msg = _(
-                "You have chosen a different theme.\n{app} will now restart!"
+                "You have chosen a different theme.\nThe new theme is used "
+                "after restarting the {app}."
             ).format(app=PKG_INFO["title"])
         else:
             msg = ""
         if msg:
-            msgdlg = wx.MessageDialog(
-                self, msg, _("Information"), wx.OK | wx.ICON_INFORMATION
-            )
-            msgdlg.ShowModal()
-
-            # Do restart
-            self.close_window(None, restart=True)
+            ablib.ui.restart.offer(self, msg, self.restart)
 
     def open_model_manager(self, evt):
         dlg = mmodelmanager.MModelManager(self)
@@ -3461,12 +3417,16 @@ class BaseFrame(wx.Frame):
 
     # ========== #
 
-    def close_window(self, evt, restart=False, update_func=None):
+    def restart(self):
+        """Close the application and restart it (see 'launcher')"""
+        self.close_window(None, restart=True)
+
+    def close_window(self, evt, update_func=None, restart=False):
         # Check user intervention
         if not self.close_project(None):
             # If user canceled the intervention we skip closing the application,
-            # except 'restart' is True or 'update_func' is given.
-            if not (restart or update_func):
+            # except 'update_func' is given.
+            if not update_func:
                 return
 
         # Terminate allocation list lrt scheduler
@@ -3488,30 +3448,17 @@ class BaseFrame(wx.Frame):
             except ValueError:
                 pass
 
-        # Write last result to clipboard and avoid to clear it
-        try:
-            if not wx.TheClipboard.IsOpened():
-                wx.TheClipboard.Open()
-            wx.TheClipboard.Flush()
-        finally:
-            wx.TheClipboard.Close()
+        # Keep the last clipboard data after exit
+        ablib.ui.clipboard.flush_data()
 
         # Exit
+        if restart:
+            ablib.ui.restart.request()  # see 'launcher'
         self.Destroy()
 
-        # Update or restart the application. Updating is prioritized, since it
-        # will also allow to restart afterwards.
+        # Update the application
         if update_func:
             update_func()
-        elif restart:
-            args = [sys.executable]
-            if not hasattr(sys, "frozen"):
-                args.append(sys.argv[0])  # if not freezed with cx_freeze
-            if not conf.opt["general/openLastFile"]:
-                if conf.opt["lastFile"]:
-                    # Open last file always if auto restart was triggered
-                    args.append(conf.opt["lastFile"])
-            subprocess.Popen(args)
 
 
 # ============================================================================ #
