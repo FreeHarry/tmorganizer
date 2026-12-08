@@ -259,7 +259,7 @@ def get_user_config_dir():
         PKG_INFO["name"], PKG_INFO["brand"], True
     )
     curversion = ablib.pkginfo.Version(PKG_INFO["version"])
-    if curversion.is_pre:
+    if curversion.is_prerelease:
         path += "-beta"
     return path
 
