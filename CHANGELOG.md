@@ -49,6 +49,8 @@ All notable changes to TMOrganizer will be documented in this file.
 - Fixed an issue where changes to only the topic number were ignored in the
   Assignment-Edit-Dialog.
 - Fix broken import of 'Google Csv-files' in Student manager.
+- Fix opening of old databases (version < 1.7) that already have parts of a
+  newer data structure.
 - Fix sorting issue on list views.
 - Keeping the clipboard content at exit failed on Windows with
   'OleFlushClipboard'.

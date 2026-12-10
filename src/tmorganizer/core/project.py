@@ -213,16 +213,19 @@ class Project:
             if typ == "properties":
                 # Separate the attribute 'relations' into the two attributes
                 # 'atype_rel' and 'studycat_rel' for a better distinction
-                atype_rel = data["categories"].atype_rel = {}
-                studycat_rel = data["categories"].studycat_rel = {}
-                for key, value in data["categories"].relations.items():
-                    if isinstance(key, tuple):
-                        atype_rel[key] = value
-                    else:
-                        studycat_rel[key] = value
-                delattr(data["categories"], "relations")
+                # (Skip it, if the database has already the new structure.)
+                categories = data["categories"]
+                relations = categories.__dict__.pop("relations", None)
+                if relations is not None:
+                    atype_rel = categories.atype_rel = {}
+                    studycat_rel = categories.studycat_rel = {}
+                    for key, value in relations.items():
+                        if isinstance(key, tuple):
+                            atype_rel[key] = value
+                        else:
+                            studycat_rel[key] = value
         if self.version < (1, 5, 0):
-            if isinstance(data, units.Student):
+            if isinstance(data, units.Student) and "active" in data.__dict__:
                 # Rename student attribute 'active' to 'mode'
                 is_active = data.__dict__.pop("active", True)
                 if is_active:
@@ -232,12 +235,12 @@ class Project:
         if self.version < (1, 6, 0):
             if isinstance(data, units.Student):
                 # Add new attribute 'nstudy' for prioritizing the next study
-                data.nstudy = None
+                data.__dict__.setdefault("nstudy", None)
         if self.version < (1, 7, 0):
             if typ == "properties":
                 # Remove/update the following attributes
-                delattr(data["categories"], "atype_rel")
-                delattr(data["categories"], "studycat_rel")
+                data["categories"].__dict__.pop("atype_rel", None)
+                data["categories"].__dict__.pop("studycat_rel", None)
                 upd_sgroups = dict((g, 1) for g in conf.STUDENT_GROUPS)
                 upd_sgroups[_("Chairman")] = 1
                 upd_sgroups[_("Prayer")] = 1
@@ -247,10 +250,8 @@ class Project:
                 setattr(data["categories"], "sgroups", upd_sgroups)
             elif isinstance(data, units.Student):
                 # Remove/update the following attributes
-                delattr(data, "smode")
-                delattr(data, "lstudies")
-                delattr(data, "nstudy")
-                delattr(data, "estudies")
+                for attr in ("smode", "lstudies", "nstudy", "estudies"):
+                    data.__dict__.pop(attr, None)
                 if 7 in data.groups:
                     data.groups.discard(7)
                     data.groups.add(_("Assistant"))
