@@ -24,3 +24,8 @@ docs/build/
 
 # Ruff cache
 .ruff_cache/
+
+# Third-party files kept locally only (removed from history)
+/extra/VC_redist.x64.exe
+/src/tmorganizer/bin/saxon-he/**/*.jar
+/tests/epub/
