@@ -27,5 +27,5 @@ docs/build/
 
 # Third-party files kept locally only (removed from history)
 /extra/VC_redist.x64.exe
-/src/tmorganizer/bin/saxon-he/**/*.jar
-/tests/epub/
+/src/tmorganizer/bin/
+/tests/cache/

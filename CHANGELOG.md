@@ -27,6 +27,9 @@ All notable changes to TMOrganizer will be documented in this file.
 - Update documentation and add project logo.
 - Rename `doc` to `docs`, to follow the python package guidelines.
 - Adapt to Python 3.14.
+- Upgrade to Apache FOP 2.11.
+- Download VC_redist, Saxon-HE, FOP and test epub files automatically when
+  missing.
 
 ### Fixed
 - Fix too small or clipped windows, dialogs, list columns and toolbar controls

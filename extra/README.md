@@ -8,5 +8,5 @@ C++ tools (e.g. Python + wxPython applications). Usually we need the
 - Download: https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist
 - See also: https://cx-freeze.readthedocs.io/en/latest/faq.html#microsoft-visual-c-redistributable-package
 
-It must be downloaded and copied into this directory when building the Windows
-installer.
+It is downloaded into this directory automatically when building the Windows
+installer (`setup_nt.py`), or manually with `python dev/fetch_assets.py vcredist`.

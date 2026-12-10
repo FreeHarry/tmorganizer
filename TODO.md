@@ -6,29 +6,14 @@ If you have any suggestions or comments, feel free to contact me per mail.
 
 - Rewrite print functionality with jinja2 templates and html/pdf output.
 - Fill Epilog/Prolog automatically with chairman in Print templates.
-- Check Auto-Col-Size function on linux.
 - Add a consistency check for already allocated assignments. The resulting
   message could be: `No obvious problems found.`
-- Improve behavior if there are pending/incomplete events in the loop when they
-  were called with `wx.CallAfter`. If we currently open the app and immediately
-  close it again, we got errors when accessing objects from CallAfter-Callable's
-  during the app is closing (after `self.Destory()`). Maybe a different approach
-  is necessary. Maybe own CallAfter-Threads which we can close safely when
-  finishing the app.
-- Code refactoring
-  - Use new `pathlib` instead of `os.path`.
-  - Improve doc-strings and add type hinting.
 - Separated language selection also for schemes and notification messages.
 - Make templates and schemes translatable with gettext, po/mo-files and Poedit.
 - Show autocomplete list when typing on name field inside the Name-Edit-Dialog.
   - See https://wxpython.org/Phoenix/docs/html/wx.TextEntry.html#wx.TextEntry.AutoComplete
 - Find and replace in Assignment manager.
 - Wait for Dropbox sync at closing the tmo-project; show info-message to user.
-- Install `vc_redist.x64.exe`, `saxon` and `fop` from web-download instead of
-  pack it into the installer.
-  - https://jrsoftware.org/files/is6-whatsnew.htm
-  - https://stackoverflow.com/questions/76169078/how-to-optionally-download-and-install-vs-redistributable-in-inno-setup
-  - https://stackoverflow.com/questions/6887428/install-file-from-internet-in-inno-setup
 
 ## Potential features or ideas
 

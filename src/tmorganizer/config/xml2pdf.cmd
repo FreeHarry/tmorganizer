@@ -26,10 +26,9 @@ set PDFFILE=%~3
 set LANGUAGE=%~4
 set FOP=fop
 set FOP_DIR_LOCAL=..\bin\fop
-set FOP_DIR_GLOBAL=%ProgramFiles(x86)%\fop
 set SAXON_DIR="..\bin\saxon-he"
 set CFGFILE=config_fop.xml
-set PATH=%FOP_DIR_LOCAL%;%FOP_DIR_GLOBAL%;%PATH%
+set PATH=%FOP_DIR_LOCAL%;%PATH%
 
 :: We will add the CLASSPATH to the SAXON processor via the
 :: FOP_HYPHENATION_PATH, because the content of this environment variable is
@@ -38,6 +37,7 @@ set PATH=%FOP_DIR_LOCAL%;%FOP_DIR_GLOBAL%;%PATH%
 ::
 :: Saxon-HE can be downloaded from https://github.com/Saxonica/Saxon-HE. We need
 :: the 'SaxonHE<VERSION>J.zip', that must be unpacked into './bin/saxon-he'.
+:: The script 'dev/fetch_assets.py saxon' does this automatically.
 set FOP_HYPHENATION_PATH=%SAXON_DIR%\*
 
 :: Set the transformer factory to the SAXON processor.

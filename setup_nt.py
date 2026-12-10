@@ -11,7 +11,6 @@ See:
 https://cx-freeze.readthedocs.io/en/latest/index.html
 """
 
-import os
 import shutil
 import subprocess
 import sys
@@ -28,7 +27,6 @@ BUILDDIR = HERE / "build"
 SRCDIR = Path("src", NAME)
 INNO_SETUP_EXE = "iscc.exe"
 INNO_SETUP_SCRIPT = HERE / "setup.iss"
-FOP_DIR = Path(os.path.expandvars("%ProgramFiles(x86)%"), "fop")
 PKG_DATA_MAP = {
     "": [
         "include CHANGELOG.md LICENSE.txt",
@@ -39,10 +37,6 @@ PKG_DATA_MAP = {
         "recursive-include locale *.mo",
         "recursive-include resources *",
         "recursive-include templates *",
-    ],
-    (FOP_DIR, "bin/fop"): [
-        "global-include *",
-        "prune examples",
     ],
 }
 
@@ -70,6 +64,11 @@ def post_process() -> None:
 
 
 # ============================================================================ #
+
+# Download missing third-party files (VC_redist, Saxon-HE, FOP).
+subprocess.run(
+    [sys.executable, str(HERE / "dev" / "fetch_assets.py"), "all"], check=True
+)
 
 # Build setup and run it.
 # Missing arguments are taken from 'pyproject.toml'.

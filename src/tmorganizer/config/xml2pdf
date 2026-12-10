@@ -21,7 +21,8 @@ XMLFILE="$1"
 XSLFILE="$2"
 PDFFILE="$3"
 LANGUAGE="$4"
-FOP="fop"
+# FOP is downloaded into "../bin/fop" by 'dev/fetch_assets.py fop'
+FOP="../bin/fop/fop"
 SAXON_DIR="../bin/saxon-he"
 CFGFILE="config_fop.xml"
 KEEPXML="$KEEPXML" | awk '{print toupper($0)}'
@@ -33,6 +34,7 @@ KEEPXML="$KEEPXML" | awk '{print toupper($0)}'
 #
 # Saxon-HE can be downloaded from https://github.com/Saxonica/Saxon-HE. We need
 # the 'SaxonHE<VERSION>J.zip', that must be unpacked into './bin/saxon-he'.
+# The script 'dev/fetch_assets.py saxon' does this automatically.
 export CLASSPATH=$CLASSPATH:$SAXON_DIR/*
 
 # Set the transformer factory to the SAXON processor.

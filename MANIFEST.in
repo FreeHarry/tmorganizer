@@ -11,7 +11,7 @@ include src/tmorganizer/*.pyi
 
 graft dev
 graft docs
-graft src/tmorganizer/bin
+prune src/tmorganizer/bin
 graft src/tmorganizer/config
 graft src/tmorganizer/locale
 graft src/tmorganizer/resources
@@ -22,6 +22,6 @@ prune dev/batchfiles
 prune dev/jw-templates
 prune dev/samples
 prune docs/build
-prune tests/epub
+prune tests/cache
 
 global-exclude *.py[cod]
