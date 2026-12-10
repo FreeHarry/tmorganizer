@@ -632,9 +632,11 @@ class Email(wx.Panel):
         self.tc4.SetMax(999)
         self.tc4.SetLimited(True)
 
-        pwdfile = admin.PwdFile(conf.opt["email/pwdFile"])
+        pwdstore = admin.PwdStore(
+            conf.opt["email/address"], conf.opt["email/pwdFile"]
+        )
         self.st5 = wx.StaticText(stbox2, -1, _("Password:"))
-        self.pwd_field = ablib.ui.pwddialog.PwdField(stbox2, pwdfile.get_pwd())
+        self.pwd_field = ablib.ui.pwddialog.PwdField(stbox2, pwdstore.get_pwd())
         self.pwd_field.pwd_view1.SetToolTip(
             _("The password (stored encrypted in the local user directory)")
         )
@@ -769,11 +771,13 @@ class Email(wx.Panel):
         conf.opt["email/period"] = int(self.sc1.GetValue())
 
         # Change password if necessary
-        pwdfile = admin.PwdFile(conf.opt["email/pwdFile"])
-        pwd_old = pwdfile.get_pwd()
+        pwdstore = admin.PwdStore(
+            conf.opt["email/address"], conf.opt["email/pwdFile"]
+        )
+        pwd_old = pwdstore.get_pwd()
         pwd_new = self.pwd_field.get_password()
         if pwd_old != pwd_new:
-            conf.opt["email/pwdFile"] = pwdfile.set_pwd(pwd_new)
+            pwdstore.set_pwd(pwd_new)
             mailing._password[0] = pwd_new
 
 

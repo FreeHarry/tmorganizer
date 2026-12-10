@@ -399,8 +399,10 @@ class EmailNotification(Email):
 
         # Get email password and save it to password buffer
         if not _password[0]:
-            pwdfile = admin.PwdFile(conf.opt["email/pwdFile"])
-            _password[0] = pwdfile.get_pwd()
+            pwdstore = admin.PwdStore(
+                conf.opt["email/address"], conf.opt["email/pwdFile"]
+            )
+            _password[0] = pwdstore.get_pwd()
 
         # User query for combi selection, password and mail comment
         dlg = maildlg.MailDialog(

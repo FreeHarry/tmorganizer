@@ -4,69 +4,81 @@
 # ============================================================================ #
 
 """
-Adminstration for permission messages and file-based password storing.
+Adminstration for permission messages and password storing in the keyring.
 """
 
 import base64
 import hashlib
 import os
 
+import keyring
+from keyring.errors import KeyringError
+
 from tmorganizer import conf
 from tmorganizer.utils import ubase
 
+KEYRING_SERVICE = "TMOrganizer"
 
-class PwdFile:
-    def __init__(self, name):
+
+class PwdStore:
+    def __init__(self, account, legacy_file=""):
         """
-        This class is for loading/storing a password in a file located in the
-        local temp directory. The password is stored encrypted.
-        name = the path of the current password file; the name changed
-               automatically at setting a new password inside.
+        This class loads/stores a password in the keyring of the operating
+        system (e.g. Windows Credential Locker, Secret Service on Linux).
+        account = the account name the password belongs to (e.g. the address)
+        legacy_file = the encoded path of an old password file; its password
+                      is moved once into the keyring and the file is deleted
         """
-        user, pc = ubase.get_pc_user(), os.environ.get("COMPUTERNAME", "NoName")
-        self.salt = hashlib.sha256((user + pc).encode("utf-8")).hexdigest()
-        if isinstance(name, str):
-            self.name = name  # this will be removed in a future release!
-        else:
-            self.name = self.__decrypt_string(name)
-
-    def __encrypt_string(self, string):
-        """Encrypt the given string and return it as bytes"""
-        enc_b = (string + self.salt).encode("utf-8")
-        enc_b = base64.b64encode(enc_b)[::-1].hex()
-        enc_b_hash = hashlib.sha256(enc_b.encode()).hexdigest()
-        return (enc_b_hash[:32] + enc_b + enc_b_hash[32:]).encode()
-
-    def __decrypt_string(self, byt):
-        """Decrypt the given bytes and return it as string"""
-        dec_b = base64.b64decode(b"".fromhex(byt[32:-32].decode())[::-1])
-        return dec_b.decode("utf-8")[: -len(self.salt)]
+        self.account = account or "default"
+        self.legacy_file = legacy_file
 
     def get_pwd(self):
-        """Returns the password from the file"""
-        pwd = ""
-        if self.name and os.path.exists(self.name):
-            try:
-                with open(self.name, "rb") as f:
-                    pwd = self.__decrypt_string(f.read())
-            except Exception:
-                pwd = ""
+        """Returns the password or an empty string"""
+        try:
+            pwd = keyring.get_password(KEYRING_SERVICE, self.account) or ""
+        except KeyringError:
+            pwd = ""
+        if not pwd and self.legacy_file:
+            pwd = self.__migrate_legacy_file()
         return pwd
 
     def set_pwd(self, pwd):
-        """
-        Sets the password to a file in the user config directory and returns
-        the new file name.
-        """
-        if self.name:
-            ubase.remove_path(self.name)
-            self.name = ""
+        """Sets or (if empty) deletes the password; returns True on success"""
+        try:
+            if pwd:
+                keyring.set_password(KEYRING_SERVICE, self.account, pwd)
+            elif keyring.get_password(KEYRING_SERVICE, self.account):
+                keyring.delete_password(KEYRING_SERVICE, self.account)
+        except KeyringError:
+            return False
+        return True
 
-        if pwd:
-            with open(conf.PWD_CACHE, "wb") as f:
-                f.write(self.__encrypt_string(pwd))
-                self.name = f.name
-        return self.__encrypt_string(self.name)
+    def __migrate_legacy_file(self):
+        """Move the password of an old password file into the keyring"""
+        pwd = ""
+        try:
+            user = ubase.get_pc_user()
+            pc = os.environ.get("COMPUTERNAME", "NoName")
+            salt = hashlib.sha256((user + pc).encode("utf-8")).hexdigest()
+
+            def decode(byt):
+                dec_b = base64.b64decode(
+                    b"".fromhex(byt[32:-32].decode())[::-1]
+                )
+                return dec_b.decode("utf-8")[: -len(salt)]
+
+            name = self.legacy_file
+            if not isinstance(name, str):
+                name = decode(name)
+            if name and os.path.exists(name):
+                with open(name, "rb") as f:
+                    pwd = decode(f.read())
+                if self.set_pwd(pwd):
+                    ubase.remove_path(name)
+                    conf.opt["email/pwdFile"] = ""
+        except Exception:
+            pwd = ""
+        return pwd
 
 
 class Permissions:

@@ -71,7 +71,6 @@ TEMPLDIR_USER = os.path.join(CONFIGDIR_USER, "templates")
 EMAIL_LOGFILE = os.path.join(CONFIGDIR_USER, "email-notification.log")
 LICENSEFILE = os.path.join(PKG_INFO["projdir"], "LICENSE.txt")
 CHANGELOGFILE = os.path.join(PKG_INFO["projdir"], "CHANGELOG.md")
-PWD_CACHE = os.path.join(CONFIGDIR_USER, "cache")
 APPICON = os.path.join(APPDIR, "resources", "app.ico")
 UPDICON = os.path.join(APPDIR, "resources", "update.ico")
 if hasattr(sys, "frozen"):
