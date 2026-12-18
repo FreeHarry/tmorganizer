@@ -804,7 +804,10 @@ class Backup(wx.Panel):
                 "the user folder."
             ),
         )
-        self.st1.Wrap(dlu(self, 200))
+        self.st1_text = self.st1.GetLabel()
+        self.st1_width = dlu(self, 200)
+        self.wrap_info(self.st1_width)
+        self.Bind(wx.EVT_SIZE, self.size_change)
 
         self.st2 = wx.StaticText(stbox1, -1, _("Maximum backups per file:"))
         self.sc1 = wx.SpinCtrl(stbox1, -1, str(conf.opt["backup/maxnum"]))
@@ -841,6 +844,28 @@ class Backup(wx.Panel):
         sizer4.Add(sizer3, 1, wx.EXPAND | wx.ALL, 5)
 
         self.SetSizer(sizer4)
+
+    def wrap_info(self, width):
+        """Wrap the info text to width, keeping a small min width."""
+        self.st1.SetLabel(self.st1_text)
+        self.st1.Wrap(width)
+        self.st1.SetMinSize(
+            (dlu(self, 200), self.st1.GetBestSize().height)
+        )
+
+    def size_change(self, event):
+        event.Skip()
+        wx.CallAfter(self.rewrap_info)
+
+    def rewrap_info(self):
+        """Rewrap the info text to the width of the text field above."""
+        if not self:
+            return
+        width = self.tc1.GetSize().width
+        if width > 0 and width != self.st1_width:
+            self.st1_width = width
+            self.wrap_info(width)
+            self.Layout()
 
     def reset_vars(self):
         conf.opt["backup/dirs"] = [
