@@ -12,13 +12,13 @@ import calendar
 import html.entities
 import html.parser
 import logging
-import os
 import posixpath
 import re
 import time
 import urllib.parse
 import xml.etree.ElementTree
 import zipfile
+from pathlib import Path
 
 from tmorganizer import conf
 from tmorganizer.core import units
@@ -78,10 +78,10 @@ def debug(msg, truncate=False):
     """
     if not DEBUG or (not msg and not truncate):
         return
-    debugfile = os.path.join(conf.CONFIGDIR_USER, "epubparser.log")
-    exist = os.path.exists(debugfile)
+    debugfile = conf.CONFIGDIR_USER / "epubparser.log"
+    exist = debugfile.exists()
     mode = (exist and not truncate) and "a+" or "w"
-    with open(debugfile, mode, encoding="utf-8") as f:
+    with debugfile.open(mode, encoding="utf-8") as f:
         if not msg:
             return
         f.write(msg)
@@ -494,7 +494,7 @@ class EpubImporter:
 
         # If language synonym exist within the filename and is different to
         # metadata language, prefer it.
-        fbase = os.path.basename(self.fname).lower()
+        fbase = Path(self.fname).name.lower()
         for s, sl in LANGUAGE_SYNONYMS_FILENAME.items():
             if s in fbase and sl != lang:
                 logger.warning(
@@ -508,7 +508,7 @@ class EpubImporter:
 
     def get_year(self):
         """Return the publication year of the epubfile"""
-        fbase = os.path.basename(self.fname)
+        fbase = Path(self.fname).name
 
         # Find year in metadata.
         year_metadata = None
@@ -546,7 +546,7 @@ class EpubImporter:
         found an error is raised. Returns the imported meetings.
         lang = the language; if not given, it will be auto detected
         """
-        fbase = os.path.basename(self.fname)
+        fbase = Path(self.fname).name
 
         # Detect the year of the meeting workbook and select the model buffer.
         year = self.get_year()

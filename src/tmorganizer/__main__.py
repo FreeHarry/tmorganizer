@@ -18,15 +18,15 @@ You can do this by ...
     $ python -m pkgname
 """
 
-import os
 import sys
+from pathlib import Path
 
 import ablib.logkit
 
 # Add the base directory of the package to `sys.path` so we can import it
 # more tolerant.
 if not hasattr(sys, "frozen"):
-    pkg_base_dir = os.path.dirname(os.path.dirname(__file__))
+    pkg_base_dir = str(Path(__file__).parent.parent)
     if pkg_base_dir not in sys.path:
         sys.path.insert(0, pkg_base_dir)
 

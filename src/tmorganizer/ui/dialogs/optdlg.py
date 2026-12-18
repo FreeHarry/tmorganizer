@@ -7,8 +7,6 @@
 Shows an options dialog.
 """
 
-import os
-
 import ablib.ui.pwddialog
 import ablib.ui.scrollmsgdialog
 import wx
@@ -745,10 +743,9 @@ class Email(wx.Panel):
 
     def open_logfile(self, evt):
         logmsg = ""
-        if os.path.exists(conf.EMAIL_LOGFILE):
+        if conf.EMAIL_LOGFILE.exists():
             try:
-                with open(conf.EMAIL_LOGFILE, "r", encoding="utf-8") as f:
-                    logmsg = f.read()
+                logmsg = conf.EMAIL_LOGFILE.read_text(encoding="utf-8")
             except OSError:
                 pass
 

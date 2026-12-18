@@ -11,6 +11,7 @@ files during squeezing/eliminating unnecessary stuff.
 import fnmatch
 import io
 import zipfile
+from pathlib import Path
 
 
 class EpubSimplifier:
@@ -42,6 +43,5 @@ class EpubSimplifier:
         # Write the reduced file back to path, but only when necessary
         if exclude:
             buffer.seek(0)
-            with open(self.fname, "wb") as f_new:
-                f_new.write(buffer.read())
+            Path(self.fname).write_bytes(buffer.read())
         buffer.close()

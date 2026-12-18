@@ -63,7 +63,7 @@ def run_update_script(dest_dir, installer_path):
     """
     # Write the update-script
     update_script = Path(dest_dir, "update.cmd")
-    with open(update_script, mode="w", encoding=CMD_SCRIPT_ENCODING) as fobj:
+    with update_script.open(mode="w", encoding=CMD_SCRIPT_ENCODING) as fobj:
         content = CMD_SCRIPT.format(
             app=PKG_INFO["title"], installer=installer_path
         ).lstrip()
@@ -91,13 +91,13 @@ def download_app(dest_dir, version):
     # Do download
     logger.info("Download '%s' into '%s'", url, installer_path)
     response = requests.get(url, stream=True)
-    with open(installer_path, mode="wb") as file:
+    with installer_path.open(mode="wb") as file:
         for chunk in response.iter_content(chunk_size=10 * 1024):
             file.write(chunk)
 
     # Check installer
     ok = True
-    with open(installer_path, "rb") as fobj:
+    with installer_path.open("rb") as fobj:
         # We expect the correct file signature and a size larger than 10 MB.
         file_sig = fobj.read(2)
         size = fobj.seek(0, os.SEEK_END)

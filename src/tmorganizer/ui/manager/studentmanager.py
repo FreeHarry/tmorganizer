@@ -8,8 +8,8 @@ Shows a dialog for listing all students in a project. Allows also
 modifying, removing, printing and other student depending functions.
 """
 
-import os
 import re
+from pathlib import Path
 
 import ablib.lrtscheduler
 import ablib.ui.msgdialog
@@ -543,7 +543,7 @@ class StudentManager(wx.Dialog):
 
     def import_student_data(self, imp_func, *wildcards):
         # Choose import files
-        opendir = os.path.expanduser("~")
+        opendir = str(Path.home())
         fdlg = wx.FileDialog(
             self,
             _("Import student data"),

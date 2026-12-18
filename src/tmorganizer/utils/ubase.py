@@ -10,7 +10,6 @@ Stores common base utilities for this package.
 import datetime
 import fnmatch
 import getpass
-import glob
 import logging
 import os
 import re
@@ -18,6 +17,7 @@ import shutil
 import socket
 import time
 import uuid
+from pathlib import Path
 
 import ablib.cfgfile
 import ablib.ospath
@@ -239,15 +239,14 @@ def get_abs_dir(path, cwd=None):
     path = the relative path
     cwd = the wanted current working directory
     """
-    if cwd is None:
-        cwd = str(conf.APPDIR)
+    cwd = str(conf.APPDIR if cwd is None else cwd)
     if os.name == "nt":
-        joinpath = os.path.join(
+        joinpath = Path(
             os.path.expandvars(cwd.rstrip(r"\/")),
             os.path.expandvars(path.lstrip(r"\/")),
         )
     else:
-        joinpath = os.path.join(
+        joinpath = Path(
             os.path.expandvars(cwd.rstrip("/")), os.path.expandvars(path)
         )
     return os.path.normpath(joinpath)
@@ -260,7 +259,7 @@ def get_user_config_dir():
     )
     curversion = ablib.pkginfo.Version(PKG_INFO["version"])
     if curversion.is_prerelease:
-        path += "-beta"
+        path = path.with_name(path.name + "-beta")
     return path
 
 
@@ -272,52 +271,67 @@ def get_files2dir(path, sublevel=0, pattern=None):
     sublevel = the sub levels for researching
     pattern = regular expression as file filter or None
     """
-    absdir = get_abs_dir(path)
-    if os.path.exists(absdir):
+    absdir = Path(get_abs_dir(path))
+    if absdir.exists():
         files = []
-        for name in os.listdir(absdir):
-            subpath = os.path.join(absdir, name)
-            if sublevel > 0 and os.path.isdir(subpath):
-                for sname in get_files2dir(subpath, sublevel - 1, pattern):
-                    files.append(os.path.join(name, sname))
-            elif os.path.isfile(subpath):
+        for subpath in absdir.iterdir():
+            name = subpath.name
+            if sublevel > 0 and subpath.is_dir():
+                for sname in get_files2dir(str(subpath), sublevel - 1, pattern):
+                    files.append(str(Path(name, sname)))
+            elif subpath.is_file():
                 if pattern is None or re.match(pattern, name, re.I | re.A):
                     files.append(name)
 
-        return (
-            sublevel
-            and files
-            or sorted(files, key=lambda x: os.path.splitext(x.lower())[::-1])
-        )
+        def ext_first(name):
+            name = name.lower()
+            ext = Path(name).suffix
+            return ext, name.removesuffix(ext)
+
+        return sublevel and files or sorted(files, key=ext_first)
     else:
         return []
+
+
+def glob_visible(base, pattern):
+    """Return the paths below base matching pattern, without hidden ones.
+
+    ``Path.glob`` matches hidden files, unlike ``glob.glob``.
+    """
+    return [
+        path
+        for path in base.glob(pattern)
+        if not any(
+            part.startswith(".") for part in path.relative_to(base).parts
+        )
+    ]
 
 
 def remove_path(path, pattern=None, silent=True):
     """
     Removes the given file or directory.
     path = file or directory path
-    pattern = if given, use glob.glob for find matching files or directories.
+    pattern = if given, use glob for find matching files or directories.
               More pattern can be separated with a vertical bar (|)
     silent = if True, do removing in silent mode (without error raising)
     """
     if pattern:
         paths = []
         for pat in pattern.split("|"):
-            paths.extend(glob.glob(os.path.join(path, pat)))
+            paths.extend(glob_visible(Path(path), pat))
     else:
-        paths = [path]
+        paths = [Path(path)]
     for path in paths:
-        if os.path.isdir(path):
+        if path.is_dir():
             shutil.rmtree(path, ignore_errors=silent)
-        elif os.path.isfile(path):
+        elif path.is_file():
             if silent:
                 try:
-                    os.remove(path)
+                    path.unlink()
                 except Exception:
                     pass
             else:
-                os.remove(path)
+                path.unlink()
 
 
 # ============================================================================ #
@@ -779,8 +793,8 @@ def open_docu_path(subpath):
     """
     htmlfile = None
     for lang in (f"html-{conf.transl.language}", "html", ""):
-        path = os.path.join(conf.DOC_DIR, lang, subpath)
-        if os.path.exists(path):
+        path = Path(conf.DOC_DIR, lang, subpath)
+        if path.exists():
             htmlfile = path
             break
 

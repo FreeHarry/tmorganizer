@@ -12,6 +12,7 @@ import datetime
 import os
 import re
 import sys
+from pathlib import Path
 
 import ablib.logkit
 import ablib.ui.dim
@@ -62,33 +63,32 @@ theme.add_colors(COLORS)
 
 # Default paths
 APPDIR = PKG_INFO["initdir"]
-CONFIGDIR = os.path.join(APPDIR, "config")
+CONFIGDIR = Path(APPDIR, "config")
 CONFIGDIR_USER = ubase.get_user_config_dir()
-CONFIGFILE = os.path.join(CONFIGDIR_USER, "options.cfg")
-TEMPLDIR = os.path.join(APPDIR, "templates")
-TEMPLDIR_USER = os.path.join(CONFIGDIR_USER, "templates")
+CONFIGFILE = CONFIGDIR_USER / "options.cfg"
+TEMPLDIR = Path(APPDIR, "templates")
+TEMPLDIR_USER = CONFIGDIR_USER / "templates"
 
-EMAIL_LOGFILE = os.path.join(CONFIGDIR_USER, "email-notification.log")
-LICENSEFILE = os.path.join(PKG_INFO["projdir"], "LICENSE.txt")
-CHANGELOGFILE = os.path.join(PKG_INFO["projdir"], "CHANGELOG.md")
-APPICON = os.path.join(APPDIR, "resources", "app.ico")
-UPDICON = os.path.join(APPDIR, "resources", "update.ico")
+EMAIL_LOGFILE = CONFIGDIR_USER / "email-notification.log"
+LICENSEFILE = Path(PKG_INFO["projdir"], "LICENSE.txt")
+CHANGELOGFILE = Path(PKG_INFO["projdir"], "CHANGELOG.md")
+APPICON = Path(APPDIR, "resources", "app.ico")
+UPDICON = Path(APPDIR, "resources", "update.ico")
 if hasattr(sys, "frozen"):
-    DOC_DIR = os.path.join(APPDIR, "docs")
+    DOC_DIR = Path(APPDIR, "docs")
 else:
-    DOC_DIR = os.path.join(PKG_INFO["projdir"], "docs", "build")
+    DOC_DIR = Path(PKG_INFO["projdir"], "docs", "build")
 
 # Build user config and template directories
 for path in [CONFIGDIR_USER, TEMPLDIR_USER]:
-    if not os.path.exists(path):
-        os.makedirs(path)
+    path.mkdir(parents=True, exist_ok=True)
 
 # Create logging base configuration
 ablib.logkit.init_logging(sys.stdout)
 
 # Language, locale and translation settings
-LOCALEDIR = os.path.join(APPDIR, "locale")
-LANGFILE = os.path.join(CONFIGDIR_USER, "language")
+LOCALEDIR = Path(APPDIR, "locale")
+LANGFILE = CONFIGDIR_USER / "language"
 transl = i18n.Translation(LANGFILE, LOCALEDIR, PKG_INFO["name"])
 transl.init_translation()
 
@@ -156,8 +156,9 @@ OPT_DEFAULT = dict(
         ("display/theme", "system"),  # system, light or dark
         # Printing
         ("print/language", "en"),
-        ("print/userTempDir", os.path.join(".", "templates")),
-        ("print/convCmd", os.path.join(".", "xml2pdf.cmd")),
+        # Option values stay str; Path would drop the leading "./"
+        ("print/userTempDir", f".{os.sep}templates"),
+        ("print/convCmd", f".{os.sep}xml2pdf.cmd"),
         ("print/ignColors", False),
         ("print/openSaveDlg", False),
         ("print/showStatus", True),
@@ -189,7 +190,7 @@ OPT_DEFAULT = dict(
         ("email/notifyMsg", {}),
         ("email/mailToCc", False),
         # Backup
-        ("backup/dirs", [os.path.join(".", "backup")]),
+        ("backup/dirs", [f".{os.sep}backup"]),
         ("backup/maxnum", 20),
         ("backup/atClosing", 20),
         # Schedule tree

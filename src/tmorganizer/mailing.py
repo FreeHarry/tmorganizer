@@ -10,7 +10,6 @@ Implement the mailing service for student notifications.
 import datetime
 import hashlib
 import logging
-import os
 import re
 import smtplib
 import textwrap
@@ -625,8 +624,9 @@ class EmailNotification(Email):
     def write_logfile(self):
         # Build header
         header = ""
-        if not os.path.exists(conf.EMAIL_LOGFILE) or not os.path.getsize(
-            conf.EMAIL_LOGFILE
+        if (
+            not conf.EMAIL_LOGFILE.exists()
+            or not conf.EMAIL_LOGFILE.stat().st_size
         ):
             title = "* {app} e-mail notification report *".format(
                 app=PKG_INFO["title"]
@@ -637,7 +637,7 @@ class EmailNotification(Email):
         # Write logging to file
         try:
             logmsg = msg_stream.get_stream()
-            with open(conf.EMAIL_LOGFILE, "a", encoding="utf-8") as f:
+            with conf.EMAIL_LOGFILE.open("a", encoding="utf-8") as f:
                 if header:
                     f.write(header)
                 f.write(logmsg)

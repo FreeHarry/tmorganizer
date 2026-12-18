@@ -9,7 +9,6 @@ Contains the main window.
 
 import csv
 import datetime
-import glob
 import logging
 import os
 import re
@@ -98,8 +97,8 @@ class BaseFrame(wx.Frame):
         }
 
         # Set program icon
-        if os.path.exists(conf.APPICON):
-            self.SetIcon(wx.Icon(conf.APPICON, wx.BITMAP_TYPE_ICO))
+        if conf.APPICON.exists():
+            self.SetIcon(wx.Icon(str(conf.APPICON), wx.BITMAP_TYPE_ICO))
 
         # Set menubar
         self.menubar = wx.MenuBar()
@@ -1104,13 +1103,13 @@ class BaseFrame(wx.Frame):
             dtstr = ubase.uts(time, "%Y-%m-%d-%H-%M-%S")
             for backupdir in backupdirs:
                 # Create backup root
-                if maxnum and not os.path.exists(backupdir):
-                    os.makedirs(backupdir)
+                if maxnum and not Path(backupdir).exists():
+                    Path(backupdir).mkdir(parents=True)
 
-                if backupdir and os.path.exists(backupdir):
+                if backupdir and Path(backupdir).exists():
                     # Build subdir and name
-                    path, ext = os.path.splitext(fpath)
-                    base = os.path.basename(path)
+                    path = str(Path(fpath).with_suffix(""))
+                    base = Path(path).name
                     subdir = re.sub(r"[\\/:]+", "-", path)
                     name = "{}_{}.backup.tmo".format(base, dtstr)
 
@@ -1121,22 +1120,29 @@ class BaseFrame(wx.Frame):
                     )
 
                     # Extend backup dir with subdir and create it
-                    backupdir = os.path.join(backupdir, subdir)
-                    if maxnum and not os.path.exists(backupdir):
-                        os.makedirs(backupdir)
+                    backupdir = str(Path(backupdir, subdir))
+                    if maxnum and not Path(backupdir).exists():
+                        Path(backupdir).mkdir(parents=True)
 
-                    # Check if last file would changed
-                    backups = glob.glob(os.path.join(backupdir, "*.backup.tmo"))
-                    backups = sorted(backups, key=lambda x: os.path.getmtime(x))
+                    # Check if last file would changed; skip hidden files
+                    # like glob.glob did
+                    backups = [
+                        str(p)
+                        for p in Path(backupdir).glob("*.backup.tmo")
+                        if not p.name.startswith(".")
+                    ]
+                    backups = sorted(
+                        backups, key=lambda x: Path(x).stat().st_mtime
+                    )
 
                     # Create new backup, if file was changed
                     if (
                         maxnum
                         and not backups
-                        or int(os.path.getmtime(fpath))
-                        != int(os.path.getmtime(backups[-1]))
+                        or int(Path(fpath).stat().st_mtime)
+                        != int(Path(backups[-1]).stat().st_mtime)
                     ):
-                        backupfname = os.path.join(backupdir, name)
+                        backupfname = str(Path(backupdir, name))
                         shutil.copy2(fpath, backupfname)
                         backups.append(backupfname)
 
@@ -2080,11 +2086,11 @@ class BaseFrame(wx.Frame):
 
     def open_project_direct(self, path):
         path = ubase.get_abs_dir(path)
-        if not os.path.exists(path):
+        if not Path(path).exists():
             return
 
         self.show_main_view()
-        conf.opt["lastDir"] = os.path.dirname(path)
+        conf.opt["lastDir"] = str(Path(path).parent)
         self.SetTitle("{} [{}]".format(self.win_title, path))
 
         # Open project
@@ -2173,11 +2179,11 @@ class BaseFrame(wx.Frame):
             return
 
         path = fdlg.GetPath()
-        path = os.path.splitext(path)[0] + ".tmo"
+        path = str(Path(path).with_suffix(".tmo"))
         fdlg.Destroy()
 
         # Ask, if file exist
-        if os.path.exists(path):
+        if Path(path).exists():
             msgdlg = wx.MessageDialog(
                 self,
                 _("This TMO-Project exist already. Overwrite?"),
@@ -2204,7 +2210,7 @@ class BaseFrame(wx.Frame):
         if not called_at_closing:
             self.start_threads()
 
-        conf.opt["lastDir"] = os.path.dirname(path)
+        conf.opt["lastDir"] = str(Path(path).parent)
         self.SetTitle("{} [{}]".format(self.win_title, path))
         return True
 
@@ -2799,7 +2805,7 @@ class BaseFrame(wx.Frame):
         themes_map = dict((i + 1, t) for i, t in enumerate(themes))
 
         # Read csv-file.
-        opendir = os.path.expanduser("~/Downloads")
+        opendir = str(Path.home() / "Downloads")
         fdlg = wx.FileDialog(
             self,
             _("Import Meetings from csv-file"),
@@ -2812,7 +2818,7 @@ class BaseFrame(wx.Frame):
         else:
             return
 
-        with open(path, newline="", encoding="utf-8") as csvfile:
+        with Path(path).open(newline="", encoding="utf-8") as csvfile:
             reader = csv.DictReader(csvfile, delimiter=";")
             impdata = [row for row in reader]
 
@@ -2891,7 +2897,7 @@ class BaseFrame(wx.Frame):
         self.schedulepanel.add_new_meetings(None)
 
     def import_lm_meetings(self, evt, lang=""):
-        opendir = os.path.expanduser("~")
+        opendir = str(Path.home())
         fdlg = wx.FileDialog(
             self,
             _("Import Life and Ministry Meetings"),
@@ -2959,7 +2965,7 @@ class BaseFrame(wx.Frame):
     # ========== #
 
     def export_nwscheduler_csv_files(self, evt):
-        dname = os.path.expanduser("~")
+        dname = str(Path.home())
         dlg = wx.DirDialog(
             self,
             _("Select an export directory for the csv-files"),
@@ -2972,13 +2978,13 @@ class BaseFrame(wx.Frame):
 
         # Output students csv-file.
         name = "{}-persons.csv".format(PKG_INFO["name"])
-        outpath = os.path.join(outdir, name)
+        outpath = Path(outdir, name)
         students = [s for s in conf.p.students if not s.extern]
         fileio.write_nwscheduler_csv_persons(outpath, students)
 
         # Output public talk schedule csv-file.
         name = "{}-public_talk_schedule.csv".format(PKG_INFO["name"])
-        outpath = os.path.join(outdir, name)
+        outpath = Path(outdir, name)
         nodes = conf.p.meetings.sorted(subnodes=True)
         fileio.write_nwscheduler_csv_public_talk_schedule(outpath, nodes)
 
@@ -2986,7 +2992,7 @@ class BaseFrame(wx.Frame):
         for category in conf.p.properties["topics"]:
             suffix = category.lower().replace(" ", "_")
             name = f"{PKG_INFO['name']}-public_speakers_{suffix}.csv"
-            outpath = os.path.join(outdir, name)
+            outpath = Path(outdir, name)
             nodes = conf.p.meetings.sorted(subnodes=True)
             students = conf.p.students
             fileio.write_nwscheduler_csv_public_speakers(
@@ -2995,7 +3001,7 @@ class BaseFrame(wx.Frame):
 
         # Output LMM schedule csv-file.
         name = "{}-lmm_schedule.csv".format(PKG_INFO["name"])
-        outpath = os.path.join(outdir, name)
+        outpath = Path(outdir, name)
         mnodes = conf.p.meetings.sorted(subnodes=False)
         fileio.write_nwscheduler_csv_lmm_schedule(outpath, mnodes)
 
@@ -3212,11 +3218,11 @@ class BaseFrame(wx.Frame):
     # ========== #
 
     def show_help(self, evt):
-        subpath = os.path.join("index.html")
+        subpath = "index.html"
         ubase.open_docu_path(subpath)
 
     def show_changelog(self, evt):
-        subpath = os.path.join("pages", "md-includes", "changelog.html")
+        subpath = Path("pages", "md-includes", "changelog.html")
         ubase.open_docu_path(subpath)
 
     def show_user_configdir(self, evt):
@@ -3417,10 +3423,9 @@ class BaseFrame(wx.Frame):
         # Save last file relativ to appdir (if relative!)
         if conf.opt["lastFile"]:
             try:
-                if conf.opt["lastFile"].startswith(str(conf.APPDIR)):
-                    conf.opt["lastFile"] = os.path.relpath(
-                        conf.opt["lastFile"], conf.APPDIR
-                    )
+                conf.opt["lastFile"] = str(
+                    Path(conf.opt["lastFile"]).relative_to(conf.APPDIR)
+                )
             except ValueError:
                 pass
 

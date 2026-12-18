@@ -85,7 +85,6 @@ Project database version history:
 
 import datetime
 import fnmatch
-import glob
 import io
 import logging
 import os
@@ -93,6 +92,7 @@ import pickle
 import time
 import zipfile
 from collections import namedtuple
+from pathlib import Path
 
 import wx
 
@@ -473,9 +473,10 @@ class Project:
         """
         if not self.fname:
             return
-        fdir, fbase = os.path.split(self.fname)
-        pattern = os.path.join(fdir, self.access_file_templ.format(fbase, "*"))
-        return sorted(glob.glob(pattern))  # sorting to appid; is randomly
+        fpath = Path(self.fname)
+        pattern = self.access_file_templ.format(fpath.name, "*")
+        # Sorting to appid; is randomly
+        return sorted(str(p) for p in fpath.parent.glob(pattern))
 
     def get_access_info(self, exclude_self=False):
         """
@@ -491,7 +492,7 @@ class Project:
             if exclude_self and self.access_file.lower() == path.lower():
                 continue
             try:
-                with open(path, "r", encoding="utf-8") as f:
+                with Path(path).open(encoding="utf-8") as f:
                     date = f.readline().strip()
                     appid = f.readline().strip()
                     user = f.readline().strip()
@@ -510,7 +511,7 @@ class Project:
         """
         if not self.fname:
             return
-        elif upd_mode == 1 and os.path.exists(self.access_file):
+        elif upd_mode == 1 and Path(self.access_file).exists():
             return
 
         # Purge existing, obsolete access files
@@ -520,14 +521,14 @@ class Project:
         for i in range(attempts):
             try:
                 mode = "w"
-                if os.path.exists(self.access_file):
+                if Path(self.access_file).exists():
                     # On windows, mode 'w' doesn't works with existing
                     # hidden files!
                     mode = "r+"
                 elif upd_mode == 2:
                     return
 
-                with open(self.access_file, mode, encoding="utf-8") as f:
+                with Path(self.access_file).open(mode, encoding="utf-8") as f:
                     f.truncate(0)
                     f.write(self.get_new_revision(True))
                 if os.name == "nt":
@@ -751,11 +752,12 @@ class Project:
             if self.fname and self.fname.lower() == fname.lower():
                 return
 
-        self.fname = os.path.abspath(fname)
+        # Kept as str; not resolve(): it would map network drives to UNC
+        self.fname = os.path.normpath(Path(fname).absolute())
         uuid = ubase.get_uuid().hex
-        fdir, fbase = os.path.split(self.fname)
-        self.access_file = os.path.join(
-            fdir, self.access_file_templ.format(fbase, uuid)
+        fpath = Path(self.fname)
+        self.access_file = str(
+            fpath.with_name(self.access_file_templ.format(fpath.name, uuid))
         )
 
     def set_students(self, students):

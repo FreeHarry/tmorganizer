@@ -42,7 +42,7 @@ if PYPROJECT_TOML.is_file(follow_symlinks=False):
     # If we do develop on the package, means the 'pyproject.toml' does exists,
     # obtain version directly from it.
     try:
-        with open(PYPROJECT_TOML, "rb") as f:
+        with PYPROJECT_TOML.open("rb") as f:
             VERSION = tomllib.load(f)["project"]["version"]
     except Exception:
         pass

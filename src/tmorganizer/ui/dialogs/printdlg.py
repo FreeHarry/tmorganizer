@@ -7,7 +7,7 @@
 Contains some print-specific dialogs.
 """
 
-import os
+from pathlib import Path
 
 import ablib.ui.console
 import ablib.ui.msgdialog
@@ -52,7 +52,7 @@ class SelectionHistory:
         categories = conf.p.properties["categories"]
         active_atypes = set(categories.get_active_atypes())
         for template, prios in list(self.history.items()):
-            if not template or not os.path.exists(template):
+            if not template or not Path(template).exists():
                 self.history.pop(template, None)
                 continue
             for prio, atypes in prios.items():
@@ -393,7 +393,7 @@ class ChoiceTemplateDialog(wx.Dialog):
         templpath, name, isstd = self.printlist.get_data_from_index(item_id)
         path = conf.opt["print/outputPaths"].get(templpath)
         if not path:
-            path = os.path.join(os.path.expanduser("~"), name + ".pdf")
+            path = str(Path.home() / (name + ".pdf"))
 
         dlg = FilePickerDialog(
             self, _("Edit output path"), path, ubase.get_fd_wildcards("PDF")

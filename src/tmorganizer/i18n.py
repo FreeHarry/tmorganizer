@@ -7,8 +7,8 @@
 Supports i18n for this package.
 """
 
-import os
 import xml.etree.ElementTree
+from pathlib import Path
 
 # We also import ``Translation`` for implicit use.
 from ablib.g11n import Translation, get_wx_language_info  # noqa: F401
@@ -79,16 +79,15 @@ def set_notify_msg(msg):
 def get_msg_scheme(name):
     """Return a message scheme from the given name"""
     lang = conf.transl.language
-    path = os.path.join(conf.CONFIGDIR, "schemes", lang, name)
-    if not lang or not os.path.exists(path):
-        path = os.path.join(conf.CONFIGDIR, "schemes", "en", name)
-    with open(path, "r", encoding="utf-8") as f:
-        return f.read().strip()
+    path = Path(conf.CONFIGDIR, "schemes", lang, name)
+    if not lang or not path.exists():
+        path = Path(conf.CONFIGDIR, "schemes", "en", name)
+    return path.read_text(encoding="utf-8").strip()
 
 
 def get_studies_from_xml():
     """Return the studies as {num:name, ..} from messages.xml"""
-    path = os.path.join(conf.TEMPLDIR, "messages.xml")
+    path = conf.TEMPLDIR / "messages.xml"
     etree = xml.etree.ElementTree.parse(path)
     epath = "StudyNames/tmsg[@lang='{lang}']/study".format(
         lang=conf.transl.language

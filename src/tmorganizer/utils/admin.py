@@ -10,6 +10,7 @@ Adminstration for permission messages and password storing in the keyring.
 import base64
 import hashlib
 import os
+from pathlib import Path
 
 import keyring
 from keyring.errors import KeyringError
@@ -70,9 +71,8 @@ class PwdStore:
             name = self.legacy_file
             if not isinstance(name, str):
                 name = decode(name)
-            if name and os.path.exists(name):
-                with open(name, "rb") as f:
-                    pwd = decode(f.read())
+            if name and Path(name).exists():
+                pwd = decode(Path(name).read_bytes())
                 if self.set_pwd(pwd):
                     ubase.remove_path(name)
                     conf.opt["email/pwdFile"] = ""

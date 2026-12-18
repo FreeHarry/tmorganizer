@@ -8,6 +8,7 @@ Functionality to import/export specific files.
 """
 
 import csv
+from pathlib import Path
 
 import ablib.vcard
 
@@ -25,7 +26,7 @@ def read_csv(path, row_visitor):
     Return a two-dimensional list of processed rows.
     """
     rows = []
-    with open(path, newline="", encoding="utf-8") as csvfile:
+    with Path(path).open(newline="", encoding="utf-8") as csvfile:
         reader = csv.DictReader(csvfile, delimiter=",", restval="")
         for row in reader:
             cells = row_visitor(row)
@@ -254,7 +255,7 @@ def write_nwscheduler_csv_persons(path, students):
         return row
 
     # Write csv-file.
-    with open(path, "w", newline="", encoding="utf-8") as csvfile:
+    with Path(path).open("w", newline="", encoding="utf-8") as csvfile:
         writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
         writer.writeheader()
         for student in students:
@@ -291,7 +292,7 @@ def write_nwscheduler_csv_public_talk_schedule(path, nodes):
         return row
 
     # Write csv-file.
-    with open(path, "w", newline="", encoding="utf-8") as csvfile:
+    with Path(path).open("w", newline="", encoding="utf-8") as csvfile:
         writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
         writer.writeheader()
         for node in nodes:
@@ -356,7 +357,7 @@ def write_nwscheduler_csv_public_speakers(path, nodes, students, category):
         return row
 
     # Write csv-file.
-    with open(path, "w", newline="", encoding="utf-8") as csvfile:
+    with Path(path).open("w", newline="", encoding="utf-8") as csvfile:
         writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
         writer.writeheader()
         for student in students:
@@ -447,7 +448,7 @@ def write_nwscheduler_csv_lmm_schedule(path, mnodes):
         return rows
 
     # Write csv-file.
-    with open(path, "w", newline="", encoding="utf-8") as csvfile:
+    with Path(path).open("w", newline="", encoding="utf-8") as csvfile:
         writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
         writer.writeheader()
         for mnode in mnodes:

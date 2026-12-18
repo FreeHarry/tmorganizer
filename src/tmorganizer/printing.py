@@ -96,7 +96,7 @@ def clear_colors(xsldata):
 
 def find_xml_encoding(fname):
     """Detect the encoding of the given xml file"""
-    with open(fname, "rb") as f:
+    with Path(fname).open("rb") as f:
         if f.read(3) == codecs.BOM_UTF8:
             return "utf-8"
         f.seek(0)
@@ -218,20 +218,19 @@ class PrintBase:
                 return
 
             xmlpath = fdlg.GetPath()
-            with open(xmlpath, "w", encoding="utf-8") as f:
-                f.write(xmltext)
+            Path(xmlpath).write_text(xmltext, encoding="utf-8")
             return
 
         # Clear colors when ignore option is set
         if self.ign_fgbgcolors:
             # Read and convert
             encoding = find_xml_encoding(templatepath)
-            with open(templatepath, "r", encoding=encoding) as f:
-                xsldata = clear_colors(f.read())
+            xsldata = clear_colors(
+                Path(templatepath).read_text(encoding=encoding)
+            )
             # Write
             templatepath = "{}_no_colors.tmp".format(templatepath)
-            with open(templatepath, "w", encoding=encoding) as f:
-                f.write(xsldata)
+            Path(templatepath).write_text(xsldata, encoding=encoding)
             _temporary_paths.append(templatepath)
 
         # Detect the converter
@@ -239,7 +238,7 @@ class PrintBase:
             converter = ubase.get_abs_dir(
                 conf.opt["print/convCmd"], cwd=searchpath
             )
-            if os.path.exists(converter):
+            if Path(converter).exists():
                 break
         else:
             raise PrintError(
@@ -250,7 +249,7 @@ class PrintBase:
 
         # Clean output path buffer
         for templ in list(conf.opt["print/outputPaths"].keys()):
-            if not os.path.exists(templ):
+            if not Path(templ).exists():
                 conf.opt["print/outputPaths"].pop(templ, None)
 
         # Create a tempdir
@@ -260,10 +259,10 @@ class PrintBase:
         # Detect the pdf output path
         pdf_name = template_name + ".pdf"
         pdfpath = conf.opt["print/outputPaths"].get(templatepath)
-        pdfpath_temp = os.path.join(tempdir, pdf_name)
+        pdfpath_temp = str(Path(tempdir, pdf_name))
         if not pdfpath:
             if self.save_pdf2path:
-                pdfpath = os.path.join(os.path.expanduser("~"), pdf_name)
+                pdfpath = str(Path.home() / pdf_name)
             else:
                 pdfpath = pdfpath_temp
 
@@ -271,7 +270,8 @@ class PrintBase:
             fdlg = wx.FileDialog(
                 self.parent,
                 _("Save pdf-file"),
-                *os.path.split(pdfpath),
+                str(Path(pdfpath).parent),
+                Path(pdfpath).name,
                 wildcard=ubase.get_fd_wildcards("PDF"),
                 style=wx.FD_SAVE,
             )
@@ -279,18 +279,17 @@ class PrintBase:
                 return
             pdfpath = fdlg.GetPath()
 
-        pdfdir = os.path.dirname(pdfpath)
-        if not os.path.exists(pdfdir):
+        pdfdir = Path(pdfpath).parent
+        if not pdfdir.exists():
             raise PrintError(
                 "Pdf output dir '{}' does not exist!".format(pdfdir)
             )
-        elif os.path.exists(pdfpath):
+        elif Path(pdfpath).exists():
             ubase.remove_path(pdfpath, silent=False)
 
         # Write xml file
-        xmlpath = os.path.join(tempdir, template_name + ".xml")
-        with open(xmlpath, "w", encoding="utf-8") as f:
-            f.write(xmltext)
+        xmlpath = str(Path(tempdir, template_name + ".xml"))
+        Path(xmlpath).write_text(xmltext, encoding="utf-8")
 
         # Open process with args:
         # CONVERTER, XMLFILE, XSLFILE, PDFFILE, LANG
@@ -374,7 +373,7 @@ class PrintBase:
         # default app.
         if pdfpath_temp != pdfpath:
             shutil.move(pdfpath_temp, pdfpath)
-        if os.path.exists(pdfpath):
+        if Path(pdfpath).exists():
             ablib.ospath.startfile(pdfpath)
 
 
@@ -563,11 +562,12 @@ class PrintTemplate(PrintBase):
             # Collect templates; list like [(path, name, isstd), ..]
             templates = []
             for templ, name in conf.STD_TEMPLATES:
-                path = os.path.join(conf.TEMPLDIR, templ)
+                path = str(conf.TEMPLDIR / templ)
                 templates.append((path, name, True))
             for templ in ubase.get_files2dir(usertempdir, 1, r".*\.(xsl)$"):
-                path = os.path.join(usertempdir, templ)
-                templates.append((path, os.path.splitext(templ)[0], False))
+                path = str(Path(usertempdir, templ))
+                stem = str(Path(templ).with_suffix(""))
+                templates.append((path, stem, False))
 
             # Open choice dialog
             dlg = printdlg.ChoiceTemplateDialog(
@@ -586,15 +586,15 @@ class PrintTemplate(PrintBase):
 
         # Check the template path
         if template:
-            templatepath = os.path.join(usertempdir, template)
-            if not os.path.isfile(templatepath):
+            templatepath = str(Path(usertempdir, template))
+            if not Path(templatepath).is_file():
                 self._err_message(_("Printing template doesn't exist!"))
                 return
 
         # Detect name (standard name or basename of path)
         snames = dict((t, n) for t, n in conf.STD_TEMPLATES)
-        base = os.path.basename(template)
-        templatename = os.path.splitext(snames.get(base, base))[0]
+        base = Path(template).name
+        templatename = Path(snames.get(base, base)).stem
 
         # Print template
         try:
@@ -626,9 +626,7 @@ class PrintTemplate(PrintBase):
                 self._err_message(_("No printing data found!"))
                 return
 
-        template_dir = os.path.join(
-            os.path.dirname(conf.TEMPLDIR), "templates_jinja"
-        )
+        template_dir = conf.TEMPLDIR.parent / "templates_jinja"
         template_name = "lmm-agenda-a4.html.jinja"
 
         # Build jinja template environment
@@ -648,8 +646,7 @@ class PrintTemplate(PrintBase):
 
         # Write to storage
         outputpath = Path(template_dir, template_name).with_suffix("")
-        with open(outputpath, "w", encoding="utf-8") as f:
-            f.write(result)
+        outputpath.write_text(result, encoding="utf-8")
         print("File is saved!")
 
         # Useful links:
@@ -709,7 +706,7 @@ class PrintStudents(PrintBase):
     # ========== #
 
     def print_it(self, template=r"stu-list.xsl"):
-        templatepath = os.path.join(conf.TEMPLDIR, template)
+        templatepath = str(conf.TEMPLDIR / template)
         templatename = _("Students")
         try:
             # Form xml text according to the given print data
