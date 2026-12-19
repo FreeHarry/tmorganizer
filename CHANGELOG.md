@@ -32,6 +32,8 @@ All notable changes to TMOrganizer will be documented in this file.
   missing.
 
 ### Fixed
+- Fix merging students of another project into the current one.
+- Fix upgrading meeting models of projects older than version 1.12.1.
 - Fix too small or clipped windows, dialogs, list columns and toolbar controls
   on Linux with a higher text scaling.
 - Fix an error on Linux when dragging a student onto an assignment.
@@ -743,5 +745,6 @@ to be imported again.
 Initial release. The birth.
 
 ---
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/)
-and this project adheres to the [version scheme](https://packaging.python.org/en/latest/specifications/version-specifiers/) used for Python software distributions.
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and versions follow the
+[Python version specifiers](https://packaging.python.org/en/latest/specifications/version-specifiers/).

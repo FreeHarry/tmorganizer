@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Stores the data sets objects for usage in this package.
-"""
+"""Stores the data sets objects for usage in this package."""
 
 import datetime
 
@@ -16,8 +14,7 @@ from tmorganizer.core import units
 
 
 def get_min_max_dt2year(year, scope_extension=0):
-    """
-    Return the first datetime and the last datetime to the given year.
+    """Return the first datetime and the last datetime to the given year.
     scope_extension = number of days that extend the both scope directions
     """
     min_date = datetime.datetime(year, 1, 1)
@@ -41,8 +38,7 @@ def msorter(mnode):
 
 class Students:
     def __init__(self, students=None):
-        """
-        Represents an object that managed Student objects. You can iterate
+        """Represents an object that managed Student objects. You can iterate
         about a the instance.
         students = a dictionary like {student id: Student object, ...}
         """
@@ -74,43 +70,38 @@ class Students:
         del self.students[student.get_id()]
 
     def update_core_buffers(self):
-        """
-        Reset and update (synchronize) the student dictionary object
+        """Reset and update (synchronize) the student dictionary object
         according all contained students.
         That is an important operation after changing student ids (name)!
         """
         self.students = dict((s.get_id(), s) for s in self)
 
     def get(self, idn, default=None):
-        """
-        Returns a Student object from id
+        """Returns a Student object from id
         idn = Student object id (tuple of students familyname and firstname)
         default = if doesn't exist id return the value of default
         """
         return self.students.get(idn, default)
 
     def get2node(self, node, default=None):
-        """
-        Returns a Student object from node; it looks inside node and takes name
+        """Returns a Student object from node; it looks inside node and takes name
         node = instance or inheritance of class Node
         default = if doesn't exist id return the value of default
         """
         return self.students.get(node.name, default)
 
     def update(self, students):
-        """
-        Update students with other students (instance of class Students
+        """Update students with other students (instance of class Students
         or any iterable with students); existing ones will be overwritten
         """
         if isinstance(students, Students):
-            self.students.update(students)
+            self.students.update(students.students)
         else:
             for student in students:
                 self.set(student)
 
     def find(self, filter_func=lambda x: True):
-        """
-        Return a new instance of Students that hold filterd students.
+        """Return a new instance of Students that hold filtered students.
         filter_func = filter function that takes a student as argument
         """
         filter_students = Students()
@@ -156,8 +147,7 @@ class Students:
     # ========== #
 
     def get_abbreviations(self, student, familyname=None, incl_student=False):
-        """
-        Returns a list of current abbreviations in reference to the familyname
+        """Returns a list of current abbreviations in reference to the familyname
         (empty abbreviations are excluded).
         student = instance of class Student
         familyname = defines the familyname; default is from given student
@@ -180,8 +170,7 @@ class Students:
 
 class Meetings:
     def __init__(self, meetings=None):
-        """
-        Meetings presents a list of meetings (MNode objects). Meetings are
+        """Meetings presents a list of meetings (MNode objects). Meetings are
         managed inside a dictionary object.
         meetings = a dict of meetings like {meeting id: MNode object, ..}
         """
@@ -205,8 +194,7 @@ class Meetings:
     # ========== #
 
     def has(self, meeting):
-        """
-        Return True if meeting is in meetings.
+        """Return True if meeting is in meetings.
         meeting = instance of class MNode()
         """
         if isinstance(meeting, units.MNode):
@@ -215,16 +203,14 @@ class Meetings:
             raise ValueError("Wrong type")
 
     def set(self, meeting):
-        """
-        Set meeting to meetings. Overwrite existing one.
+        """Set meeting to meetings. Overwrite existing one.
         meeting = instance of class MNode()
         """
         self.meetings[meeting.get_id()] = meeting
         self.__core_buf_upd_queue.update((0, 1, 2))
 
     def delete(self, meeting):
-        """
-        Delete meeting from meetings. MNode must exist, else an error
+        """Delete meeting from meetings. MNode must exist, else an error
         will raised.
         meeting = instance of class MNode()
         """
@@ -232,8 +218,7 @@ class Meetings:
         self.__core_buf_upd_queue.update((1, 2))
 
     def update(self, newmeeting, check_equality=False):
-        """
-        Update a meeting with the given new meeting. If the meeting doesn't
+        """Update a meeting with the given new meeting. If the meeting doesn't
         exist set it new. The updating process affects the following attributes
         of each node: typ, title, title_id, scheme, length, study, study_src,
         study_point and gap.
@@ -249,9 +234,10 @@ class Meetings:
 
         # Check equality of existing and new structure
         if check_equality:
-            if existmeeting.mtyp != newmeeting.mtyp:
-                return False
-            elif not existmeeting.is_equal_structure(newmeeting, True):
+            if (
+                existmeeting.mtyp != newmeeting.mtyp
+                or not existmeeting.is_equal_structure(newmeeting, True)
+            ):
                 return False
 
         # Update meeting type
@@ -313,8 +299,7 @@ class Meetings:
         return True
 
     def sorted(self, subnodes=False, reverse=False):
-        """
-        Returns a sorted list of all meetings.
+        """Returns a sorted list of all meetings.
         subnodes = if True, returns all subnodes of meetings, too
         """
         nodes = sorted(self.meetings.values(), key=msorter)
@@ -330,8 +315,7 @@ class Meetings:
         return nodes
 
     def reproduce_for_testing(self, years=10, minutes=10):
-        """
-        Reproduce it for testing huge data.
+        """Reproduce it for testing huge data.
         years = the year multiplier
         minutes = the minute multiplier; max 59
         """
@@ -347,8 +331,7 @@ class Meetings:
         self.meetings = dict((m.get_id(), m) for m in testmeetings)
 
     def update_core_buffers(self, *reset_quick_access):
-        """
-        Update meeting and quick access buffers. It is always important if
+        """Update meeting and quick access buffers. It is always important if
         meeting id's or certain child attributes are changed!
         reset_quick_access = buffer ids, that should be reset
         """
@@ -394,16 +377,14 @@ class Meetings:
         self.__core_buf_upd_queue = set()
 
     def get(self, idn, default=None):
-        """
-        Returns the meeting from id.
+        """Returns the meeting from id.
         idn = meeting id
         default = default return object, if meeting id is not in meetings
         """
         return self.meetings.get(idn, default)
 
     def get_node(self, idn, index, default=None):
-        """
-        Returns the node if it exist anywhere inside the meetings.
+        """Returns the node if it exist anywhere inside the meetings.
         idn = meeting id
         index = the node index
         """
@@ -417,8 +398,7 @@ class Meetings:
         return default
 
     def get2year(self, year, scope_extension=0, meeting_types=[]):
-        """
-        Returns  a list of all meetings from the given year. They are
+        """Returns  a list of all meetings from the given year. They are
         sorted to dt.
         year = the year (string or int)
         scope_extension = number of days that extend the both scope directions
@@ -446,8 +426,7 @@ class Meetings:
         return years
 
     def get_nodes2name(self, name):
-        """
-        Return a list of all nodes to the given name assigned as master.
+        """Return a list of all nodes to the given name assigned as master.
         name = student name
         """
         if self.__core_buf_upd_queue or not self.__nodes2names:
@@ -461,8 +440,7 @@ class Meetings:
         return self.__nodes2names
 
     def get_nodes2assistant(self, name):
-        """
-        Return a list of all nodes to the given name assigned as assistant.
+        """Return a list of all nodes to the given name assigned as assistant.
         name = student name
         """
         if self.__core_buf_upd_queue or not self.__nodes2assistants:
@@ -476,8 +454,7 @@ class Meetings:
         return self.__nodes2assistants
 
     def get_nodes2period(self, min_dt, max_dt, only_meetings=False):
-        """
-        Return a list of all nodes to a time period.
+        """Return a list of all nodes to a time period.
         min_dt = minimal datetime as instance of datetime.datetime object
         max_dt = maximal datetime as instance of datetime.datetime object
         only_meetings = if True, return only meeting nodes
@@ -494,8 +471,7 @@ class Meetings:
         return nodes
 
     def get_nodes2common_allocations(self, name1, name2, both_directions=False):
-        """
-        Return a list of all nodes to a common allocation of given student
+        """Return a list of all nodes to a common allocation of given student
         with given assistant.
         name1 = student name
         name2 = the name of the student's assistant
@@ -514,8 +490,7 @@ class Meetings:
         return nodes
 
     def get_nodes2studies(self, name, at_same_dt=False, ign_nodes=None):
-        """
-        Return a dict like {(study_src, study_num):[nodes], ...}.
+        """Return a dict like {(study_src, study_num):[nodes], ...}.
         name = student name (name and firstname)
         at_same_dt = if True, collect also nodes at same date with same
                      study. Else take only the first node of these.
@@ -544,18 +519,16 @@ class Meetings:
         return nodes2studies
 
     def find_nodes(self, filter_func=lambda x: True):
-        """
-        Return a list of filtered nodes.
+        """Return a list of filtered nodes.
         filter_func = filter function that takes a node as argument
         """
         return [node for node in self.sorted(True) if filter_func(node)]
 
     def swap(self, node1, node2, attributes=["name"]):
-        """
-        Swaps the given attributes of node 1 with node 2, if possible.
+        """Swaps the given attributes of node 1 with node 2, if possible.
         node1 = instance or inheritance of class Node
         node2 = instance or inheritance of class Node
-        attributes = a list of attributes that should be swaped
+        attributes = a list of attributes that should be swapped
         """
         for attr in attributes:
             if hasattr(node1, attr) and hasattr(node2, attr):
@@ -566,8 +539,7 @@ class Meetings:
         self.__core_buf_upd_queue.update((0, 1, 2))
 
     def change_name(self, oldname, newname):
-        """
-        Change the name (student and assistants) in all nodes.
+        """Change the name (student and assistants) in all nodes.
         oldname = tuple of old familyname and firstname
         newname = tuple of new familyname and firstname
         """
@@ -607,8 +579,7 @@ class MeetingModels:
             yield meeting
 
     def change_name(self, oldname, newname):
-        """
-        Change the name (student and assistants) in all meeting models
+        """Change the name (student and assistants) in all meeting models
         and all of its subnodes.
         oldname = tuple of old familyname and firstname
         newname = tuple of new familyname and firstname
@@ -648,8 +619,7 @@ class MeetingBlocker:
     # ========== #
 
     def update_core_buffers(self):
-        """
-        Update the flat blockers dict.
+        """Update the flat blockers dict.
         That is an important operation after changing blockers!
         """
         self._flat_blockers = {}
