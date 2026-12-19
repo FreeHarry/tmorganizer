@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Adminstration for permission messages and password storing in the keyring.
-"""
+"""Administration for permission messages and password storing in the keyring."""
 
 import base64
 import hashlib
@@ -23,8 +21,7 @@ KEYRING_SERVICE = "TMOrganizer"
 
 class PwdStore:
     def __init__(self, account, legacy_file=""):
-        """
-        This class loads/stores a password in the keyring of the operating
+        """This class loads/stores a password in the keyring of the operating
         system (e.g. Windows Credential Locker, Secret Service on Linux).
         account = the account name the password belongs to (e.g. the address)
         legacy_file = the encoded path of an old password file; its password
@@ -83,16 +80,14 @@ class PwdStore:
 
 class Permissions:
     def __init__(self, write=False, msg=None):
-        """
-        This class stores current permissions and dependent info messages.
+        """This class stores current permissions and dependent info messages.
         write = the write permission flag; True or False
         msg = a message to the current permissions
         """
         self.update(write, msg)
 
     def update(self, write=False, msg=None, in_progress=False):
-        """
-        Update the write permission flag, the info message and the
+        """Update the write permission flag, the info message and the
         in_progress flag.
         """
         if write and msg is None:

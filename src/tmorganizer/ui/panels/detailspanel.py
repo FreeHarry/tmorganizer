@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Builds the details panel that is shown on the mainview.
-"""
+"""Builds the details panel that is shown on the mainview."""
 
 import wx
 import wx.html

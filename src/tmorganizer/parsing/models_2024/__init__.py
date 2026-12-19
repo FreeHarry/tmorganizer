@@ -3,8 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-This sub package contains the model definitions for the various languages.
+"""This sub package contains the model definitions for the various languages.
 Do loading all sub modules into its namespace!
 
 Remarks:

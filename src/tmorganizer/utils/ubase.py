@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Stores common base utilities for this package.
-"""
+"""Stores common base utilities for this package."""
 
 import datetime
 import fnmatch
@@ -63,8 +61,7 @@ _escape_map = {ord("&"): "&amp;", ord("<"): "&lt;", ord(">"): "&gt;"}
 
 
 def escape_html(s, additional_map={}):
-    """
-    Returns a clean and save html string; replace '&<>' chars
+    """Returns a clean and save html string; replace '&<>' chars
     additional_map = a additional_mapping extending the standard map
     """
     mapping = _escape_map
@@ -93,8 +90,7 @@ def is_web_accessible(host, port=80, timeout=3):
 
 
 def is_cloud_accessible(path):
-    """
-    Return True if the cloud is presumable accessible in relation to the given
+    """Return True if the cloud is presumable accessible in relation to the given
     path.
     """
     path_lower = path.lower()
@@ -111,8 +107,7 @@ def is_cloud_accessible(path):
 
 
 def is_cloud_dir(path):
-    """
-    Return True if the given path is a cloud synchronized directory and if this
+    """Return True if the given path is a cloud synchronized directory and if this
     option is activated. Otherwise False is returned. The result depends on the
     current application settings.
     """
@@ -122,8 +117,7 @@ def is_cloud_dir(path):
 
 
 def is_cloud_app_running(appname):
-    """
-    Return True if the given ``appname`` is running as process. The ``appname``
+    """Return True if the given ``appname`` is running as process. The ``appname``
     name can contain shell-style wildcards.
     """
     _fnmatch = fnmatch.fnmatch if os.name == "nt" else fnmatch.fnmatchcase
@@ -135,8 +129,7 @@ def is_cloud_app_running(appname):
 
 
 def get_cloud_dir_match(path):
-    """
-    Return a tuple of (cloud_dir_pattern, cloud_app_name) corresponding to the
+    """Return a tuple of (cloud_dir_pattern, cloud_app_name) corresponding to the
     first match of the specified cloud_dir_patterns (which are specify cloud
     synchronized directories) against the given path. Otherwise (None, None) is
     returned. The result depends on the current application settings.
@@ -150,8 +143,7 @@ def get_cloud_dir_match(path):
 
 
 def get_web_url_lang_domain(page=""):
-    """
-    Return the tmorganizer web url for the current language.
+    """Return the tmorganizer web url for the current language.
     page = a specific page on the domain
     """
     lang = conf.transl.language
@@ -159,8 +151,8 @@ def get_web_url_lang_domain(page=""):
     if lang in ("de",):
         domain = lang
     if page:
-        return "{}/{}/{}".format(conf.WEB_URL, domain, page)
-    return "{}/{}".format(conf.WEB_URL, domain)
+        return f"{conf.WEB_URL}/{domain}/{page}"
+    return f"{conf.WEB_URL}/{domain}"
 
 
 # ============================================================================ #
@@ -168,8 +160,7 @@ def get_web_url_lang_domain(page=""):
 
 
 def get_abs_dir(path, cwd=None):
-    """
-    Return an absolut path from relativ path to cwd (special environment
+    """Return an absolute path from relative path to cwd (special environment
     variables are accepted)
     path = the relative path
     cwd = the wanted current working directory
@@ -188,8 +179,7 @@ def get_abs_dir(path, cwd=None):
 
 
 def get_files2dir(path, sublevel=0, pattern=None):
-    """
-    Return a list of files in given directory (special environment
+    """Return a list of files in given directory (special environment
     variables are accepted in dirname)
     path = the directory path
     sublevel = the sub levels for researching
@@ -212,7 +202,7 @@ def get_files2dir(path, sublevel=0, pattern=None):
             ext = Path(name).suffix
             return ext, name.removesuffix(ext)
 
-        return sublevel and files or sorted(files, key=ext_first)
+        return (sublevel and files) or sorted(files, key=ext_first)
     else:
         return []
 
@@ -232,8 +222,7 @@ def glob_visible(base, pattern):
 
 
 def remove_path(path, pattern=None, silent=True):
-    """
-    Removes the given file or directory.
+    """Removes the given file or directory.
     path = file or directory path
     pattern = if given, use glob for find matching files or directories.
               More pattern can be separated with a vertical bar (|)
@@ -278,8 +267,7 @@ def set_clipbrd_text(text):
 
 
 def get_tolerant_findstr(findstr):
-    """
-    Make the given fnmatch string more tolerant, when required. It embeds the
+    """Make the given fnmatch string more tolerant, when required. It embeds the
     findstr in two ``*`` if that is not already the case."""
     if findstr:
         if not fnmatch.fnmatch(findstr, "*[[?*]*"):
@@ -288,8 +276,7 @@ def get_tolerant_findstr(findstr):
 
 
 def get_enhanced_findstr(findstr, tolerant=True):
-    """
-    Return the given multi fnmatch string (can be separated with '|') as one
+    """Return the given multi fnmatch string (can be separated with '|') as one
     complete regex pattern.
     tolerant = if True, make it more tolerant (embedded in ``*``), if needed.
     """
@@ -303,8 +290,7 @@ def get_enhanced_findstr(findstr, tolerant=True):
 
 
 def get_minutes2str(minutes_str):
-    """
-    Returns the last founded number in given minutes string or 0, if nothing
+    """Returns the last founded number in given minutes string or 0, if nothing
     is found inside.
     """
     result = conf.FIND_MINUTES.findall(minutes_str)
@@ -319,8 +305,7 @@ def get_minutes2str(minutes_str):
 
 
 def validname(name, split=False, lowercase=False):
-    """
-    Returns the given name as valid name, replacing multiple spaces with
+    """Returns the given name as valid name, replacing multiple spaces with
     single one and removing leading and trailing spaces.
     split = if True, split the name at the first space in two components
             and returns it
@@ -337,8 +322,7 @@ def validname(name, split=False, lowercase=False):
 
 
 def joinname(names, sep=" "):
-    """
-    Returns a valid fullname and join all given names correctly.
+    """Returns a valid fullname and join all given names correctly.
     names = a tuple or list of names to be joined
     sep = a string of separators. Each char will operate as a separator
     """
@@ -346,8 +330,7 @@ def joinname(names, sep=" "):
 
 
 def dispname(name, sep=" "):
-    """
-    Returns a valid full display name and join all given names correctly. The
+    """Returns a valid full display name and join all given names correctly. The
     displayed format depends to the chosen name format in the application
     settings, either as (familyname, firstname) or (firstname, familyname).
     name = the name tuple in form of (familyname, firstname
@@ -359,14 +342,13 @@ def dispname(name, sep=" "):
 
 
 def splitname(name, sep=" "):
-    """
-    Returns a list of splitted names. Empty or double names will be remove, as
+    """Returns a list of split names. Empty or double names will be remove, as
     well as removing leading and trailing spaces of separated parts.
     name = the full name string
     sep = a string of separators. Each char will operate as a separator
     """
     names = []
-    for n in re.split("[{}]".format(sep), name):
+    for n in re.split(f"[{sep}]", name):
         n = n.strip()
         if n and n not in names:
             names.append(n)
@@ -374,8 +356,7 @@ def splitname(name, sep=" "):
 
 
 def abbrevname(name, exclude=set(), cutter=".", min_length=1):
-    """
-    Returns a abbreviated name. It abbreviates each single word of name and
+    """Returns a abbreviated name. It abbreviates each single word of name and
     returns the shortest possible name.
     name = the name string
     exclude = a set or list of names that should be exclude as abbreviation
@@ -441,8 +422,7 @@ def abbrevname(name, exclude=set(), cutter=".", min_length=1):
 
 
 def uts(obj, form, *args):
-    """
-    Returns a time string representation of the given time like object. That
+    """Returns a time string representation of the given time like object. That
     object have to support a '.strftime' method. If a 'wx.DateTime' object was
     given it is converted to a 'datetime.datetime' object before.
     obj = the time like object
@@ -458,13 +438,12 @@ def uts(obj, form, *args):
 
 def iso2dt(dt_iso_string, seps="-T:."):
     """Return the given iso-format string as datetime.datetime object"""
-    args = map(int, re.split("[{}]".format(seps), dt_iso_string))
+    args = map(int, re.split(f"[{seps}]", dt_iso_string))
     return datetime.datetime(*args)
 
 
 def conv_pydt2wxdt(pydt):
-    """
-    Converts a datetime.datetime or datetime.date object in a wx.DateTime
+    """Converts a datetime.datetime or datetime.date object in a wx.DateTime
     object.
     """
     tt = pydt.timetuple()  # time.struct_time
@@ -474,8 +453,7 @@ def conv_pydt2wxdt(pydt):
 
 
 def conv_wxdt2pydt(wxdt, hour=None, minute=None, second=None):
-    """
-    Converts a wx.DateTime object in a datetime.datetime object according to
+    """Converts a wx.DateTime object in a datetime.datetime object according to
     the given values
     """
     if hour is None:
@@ -502,8 +480,7 @@ def conv_wxdt2pydt(wxdt, hour=None, minute=None, second=None):
 
 
 def conv_dt(dt_or_date, hour=0, minute=0, second=0):
-    """
-    Converts the given datetime.date or datetime.datetime object into a
+    """Converts the given datetime.date or datetime.datetime object into a
     datetime.datetime object according the given values.
     """
     return datetime.datetime(
@@ -512,8 +489,7 @@ def conv_dt(dt_or_date, hour=0, minute=0, second=0):
 
 
 def add_month2dt(dt_or_date, months, day=None):
-    """
-    Add a number of months to a given datetime.date or datetime.datetime
+    """Add a number of months to a given datetime.date or datetime.datetime
     object and returns the new built object. If day is also given and not None
     this day is set to the new object.
     """
@@ -531,11 +507,10 @@ def add_month2dt(dt_or_date, months, day=None):
 
 
 def is_equal(obj1, obj2, _memo=None):
-    """
-    Returns True if obj1 is equal to obj2. This method compares recursively in
+    """Returns True if obj1 is equal to obj2. This method compares recursively in
     python tuple, list, dict, set and class.__dict__.
     _memo = only used internally for avoiding endless recursions, because
-            of later references to the same object or references to themselve.
+            of later references to the same object or references to themselves.
     """
     if _memo is None:
         _memo = set()
@@ -583,8 +558,7 @@ def flatten(nested_elem):
 
 
 def tol_sorted(items, reverse=False):
-    """
-    Return a sorted list, that items can be a mix of numbers and strings or
+    """Return a sorted list, that items can be a mix of numbers and strings or
     tuples/lists of numbers and strings. If an item is a tuple only the first
     index of it is used for sorting.
     Numbers are always prioritized before strings.
@@ -606,8 +580,7 @@ def tol_sorted(items, reverse=False):
 
 
 def get_neighbor_value(elements, v, higher=True):
-    """
-    Returns the neighbor value to a list value.
+    """Returns the neighbor value to a list value.
     elements = list or tuple
     v = current value
     higher = if True returns the higher neighbor value, else the lower one. If
@@ -654,8 +627,7 @@ def get_mono_font(size=0):
 
 
 def update_history(items, item, length=30, pos=0, normcase=False):
-    """
-    Updates a list-like history buffer. The new item is inserting or moving -
+    """Updates a list-like history buffer. The new item is inserting or moving -
     if it exists - at the given position. The history will be shorten to the
     max length parameter.
     items = current history buffer (list object)
@@ -681,8 +653,7 @@ def update_history(items, item, length=30, pos=0, normcase=False):
 
 
 def set_combo_box_items(cmb, items, sel=None, bmp=None):
-    """
-    Initialize and fill a combobox according the given parameter.
+    """Initialize and fill a combobox according the given parameter.
     cmb = the combobox widget
     items = a list of strings
     sel = the selection (int or string)

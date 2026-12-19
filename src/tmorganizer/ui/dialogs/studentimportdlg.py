@@ -3,8 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Shows a dialog for edit and import student information from outside into a
+"""Shows a dialog for edit and import student information from outside into a
 grid-like sheet.
 """
 

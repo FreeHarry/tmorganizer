@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Performs auto update the TMOrganizer binary application on MS-Windows.
-"""
+"""Performs auto update the TMOrganizer binary application on MS-Windows."""
 
 import logging
 import os
@@ -57,8 +55,7 @@ class UpdateError(Exception):
 
 
 def run_update_script(dest_dir, installer_path):
-    """
-    Run the MS-Windows installer on given ``installer_path`` via the shell
+    """Run the MS-Windows installer on given ``installer_path`` via the shell
     update-script written to ``dest_dir``.
     """
     # Write the update-script
@@ -80,8 +77,7 @@ def run_update_script(dest_dir, installer_path):
 
 
 def download_app(dest_dir, version):
-    """
-    Download the specific ``version`` of the installer to the given directory
+    """Download the specific ``version`` of the installer to the given directory
     ``dest_dir`` and return the path of the downloaded installer.
     """
     url = conf.WEB_DOWNLOAD_PATTERN.format(version=version)
@@ -103,14 +99,13 @@ def download_app(dest_dir, version):
         size = fobj.seek(0, os.SEEK_END)
         ok = file_sig == b"MZ" and size > 10**7
     if not ok:
-        raise UpdateError("Application could't be downloaded correctly!")
+        raise UpdateError("Application couldn't be downloaded correctly!")
 
     return installer_path
 
 
 def do_update(version, dest_dir=None):
-    """
-    Download the application according the given ``version`` to the given
+    """Download the application according the given ``version`` to the given
     ``dest_dir``. Return the update function, which can be called later (without
     arguments).
     """

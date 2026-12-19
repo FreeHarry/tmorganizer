@@ -3,9 +3,8 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Build the schedule panel that is containing in the mainview. It list the whole
-project separated into years and allows modifiying, creating, ... node objects.
+"""Build the schedule panel that is containing in the mainview. It list the whole
+project separated into years and allows modifying, creating, ... node objects.
 """
 
 import ablib.etc
@@ -243,7 +242,7 @@ class SchedulePanel(wx.Panel):
             # Find node relation id
             ridstr = node.get_relation_id_str()
         else:
-            path = "{} ".format(len(sel)) + _("objects")
+            path = f"{len(sel)} " + _("objects")
 
         self.parent.sb.SetStatusText(path, 0)
         self.parent.sb.SetStatusText(_("Id: {}").format(ridstr), 1)
@@ -576,7 +575,7 @@ class SchedulePanel(wx.Panel):
 
             # Delete objects completely
             if delete_all:
-                # Second user query for savety
+                # Second user query for safety
                 msg = ngettext(
                     "Delete the object completely?",
                     "Delete {num} objects completely?",

@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Implement a search control field.
-"""
+"""Implement a search control field."""
 
 import wx
 

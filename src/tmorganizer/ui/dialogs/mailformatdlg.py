@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Shows a dialog that allows the formatting of mail/notification templates.
-"""
+"""Shows a dialog that allows the formatting of mail/notification templates."""
 
 import tempfile
 import urllib.request
@@ -139,7 +137,7 @@ class MailFormatDialog(wx.Dialog):
             name = f.name
 
         if name:
-            url = "file:{}".format(urllib.request.pathname2url(name))
+            url = f"file:{urllib.request.pathname2url(name)}"
             ablib.ospath.open_default_webbrowser(url)
 
     def set_defaults(self, evt):

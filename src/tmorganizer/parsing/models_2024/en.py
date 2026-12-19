@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Contains the language specific LMM-model for ENGLISH of year 2024 upwards.
-"""
+"""Contains the language specific LMM-model for ENGLISH of year 2024 upwards."""
 
 from tmorganizer.core.units import FNode, JNode, MNode
 from tmorganizer.parsing.models_2024.mbase import TPM_LMM_Base
@@ -84,13 +82,13 @@ class TPM_LMM(TPM_LMM_Base):
         for nindex, node in remaining:
             # Field ministry
             if nindex[0] == 3:
-                if re_search("Video", node.title):
+                if re_search("Video", node.title) or re_search(
+                    "Discussion", node.scheme
+                ):
                     node.typ = 4
-                elif re_search("Discussion", node.scheme):
-                    node.typ = 4
-                elif re_search("Starting a Conversation", node.title):
-                    node.typ = 16
-                elif re_search("Following Up", node.title):
+                elif re_search(
+                    "Starting a Conversation", node.title
+                ) or re_search("Following Up", node.title):
                     node.typ = 16
                 elif re_search("Making Disciples", node.title):
                     node.typ = 12
@@ -109,9 +107,9 @@ class TPM_LMM(TPM_LMM_Base):
                     node.typ = 4
                 elif re_search("Questions and Answers", node.scheme):
                     node.typ = 5
-                elif re_search("Talk", node.scheme):
-                    node.typ = 6
-                elif re_search("^Local Needs", node.title):
+                elif re_search("Talk", node.scheme) or re_search(
+                    "^Local Needs", node.title
+                ):
                     node.typ = 6
                 elif re_search("Video", node.scheme):
                     node.typ = 4

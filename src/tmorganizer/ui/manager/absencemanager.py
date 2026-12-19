@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Shows a dialog for handling student absences (add, edit, remove, ...).
-"""
+"""Shows a dialog for handling student absences (add, edit, remove, ...)."""
 
 import datetime
 
@@ -63,7 +61,7 @@ class AbsenceData:
         date1, date2 = get_date_str(self.start), get_date_str(self.end)
         if date1 == date2:
             return date1
-        return "{} {} {}".format(date1, conf.SYM_ARROW_RIGHT, date2)
+        return f"{date1} {conf.SYM_ARROW_RIGHT} {date2}"
 
 
 class AbsenceList(baselist.BaseList):
@@ -192,7 +190,7 @@ class AbsenceManager(wx.Dialog):
         else:
             msg = msg.format(
                 name=name,
-                date="{} {} {}".format(date1, conf.SYM_ARROW_RIGHT, date2),
+                date=f"{date1} {conf.SYM_ARROW_RIGHT} {date2}",
             )
         msgdlg = wx.MessageDialog(
             self,
@@ -343,7 +341,7 @@ class AbsenceManager(wx.Dialog):
         if not sel:
             return
 
-        # Second user query for savety
+        # Second user query for safety
         msg = ngettext(
             "Remove absence?", "Remove {num} absences?", len(sel)
         ).format(num=len(sel))
@@ -379,7 +377,7 @@ class AbsenceManager(wx.Dialog):
         if not expired_absences:
             return
 
-        # User query for savety
+        # User query for safety
         msg = ngettext(
             "Remove one expired absence?",
             "Remove {num} expired absences?",

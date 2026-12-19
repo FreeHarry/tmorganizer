@@ -3,8 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Contains the language specific LMM-model for PORTUGUESE (Portugal and Brazil) of
+"""Contains the language specific LMM-model for PORTUGUESE (Portugal and Brazil) of
 year 2024 upwards.
 """
 
@@ -85,13 +84,13 @@ class TPM_LMM(TPM_LMM_Base):
         for nindex, node in remaining:
             # Field ministry
             if nindex[0] == 3:
-                if re_search("Vídeo", node.title):
+                if re_search("Vídeo", node.title) or re_search(
+                    "com.+da? assistência", node.scheme
+                ):
                     node.typ = 4
-                elif re_search("com.+da? assistência", node.scheme):
-                    node.typ = 4
-                elif re_search("Iniciar conversas", node.title):
-                    node.typ = 16
-                elif re_search("Cultivar o interesse", node.title):
+                elif re_search("Iniciar conversas", node.title) or re_search(
+                    "Cultivar o interesse", node.title
+                ):
                     node.typ = 16
                 elif re_search("Fazer discípulos", node.title):
                     node.typ = 12
@@ -110,9 +109,9 @@ class TPM_LMM(TPM_LMM_Base):
                     node.typ = 4
                 elif re_search("Perguntas e respostas", node.scheme):
                     node.typ = 5
-                elif re_search("Discurso", node.scheme):
-                    node.typ = 6
-                elif re_search("^Necessidades Locais", node.title):
+                elif re_search("Discurso", node.scheme) or re_search(
+                    "^Necessidades Locais", node.title
+                ):
                     node.typ = 6
                 elif re_search("Vídeo", node.scheme):
                     node.typ = 4

@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Contains some print-specific dialogs.
-"""
+"""Contains some print-specific dialogs."""
 
 from pathlib import Path
 
@@ -45,8 +43,7 @@ class SelectionHistory:
         self.clean()
 
     def clean(self):
-        """
-        Clean obsolete assignment types from the history according the registerd
+        """Clean obsolete assignment types from the history according the registered
         types in categories.
         """
         categories = conf.p.properties["categories"]
@@ -82,8 +79,7 @@ class SelectionHistory:
         prio_level[prio] = atypes_level
 
     def atypes(self, template, prio):
-        """
-        Returns a list of all atypes in history. Firstly the atypes from the
+        """Returns a list of all atypes in history. Firstly the atypes from the
         focused ``template`` and ``prio`` are collected and secondly all remain
         atypes from the whole history.
         """

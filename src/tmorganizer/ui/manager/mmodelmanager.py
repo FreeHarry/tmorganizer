@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Shows a dialog for managing meeting templates.
-"""
+"""Shows a dialog for managing meeting templates."""
 
 import ablib.ui.scrollmsgdialog
 import wx

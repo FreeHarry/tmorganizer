@@ -3,8 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Shows a dialog for listing all nodes in a project. Allows also
+"""Shows a dialog for listing all nodes in a project. Allows also
 modifying, removing, printing and other node depending functions.
 """
 
@@ -194,9 +193,9 @@ class NodeManager(wx.Dialog):
         # Reset button label
         label = ""
         if self.filter_cols:
-            label = "'{}'".format(choices[self.filter_cols[0]])
+            label = f"'{choices[self.filter_cols[0]]}'"
             if len(self.filter_cols) > 1:
-                label += " + {} ...".format(len(self.filter_cols) - 1)
+                label += f" + {len(self.filter_cols) - 1} ..."
         self.choose_filter_cols_item.SetLabel(label)
         self.tb1.Realize()
         self.Layout()
@@ -393,7 +392,7 @@ class NodeManager(wx.Dialog):
             node = self.nodelist.get_selection_data()
             dtstr = node.get_exact_dt_str(conf.DT_FORM_NODE)
             room = str(node.get_room())
-            info += " »» {} | {}".format(dtstr, room)
+            info += f" »» {dtstr} | {room}"
         self.st2.SetLabel(info)
         evt.Skip()
 
@@ -416,7 +415,7 @@ class NodeManager(wx.Dialog):
             subtitle += "; {}".format(_("include empty"))
         else:
             subtitle += "; {}".format(_("exclude empty"))
-        self.SetTitle("{} [{}]".format(self.stdtitle, subtitle))
+        self.SetTitle(f"{self.stdtitle} [{subtitle}]")
 
     def set_filter_func_id(self, evt, func_id):
         conf.opt["nlist/searchOpt"]["mode"] = func_id  # save
@@ -508,7 +507,9 @@ class NodeManager(wx.Dialog):
                                 for col in columns
                             )
                             match = search_func(value)
-                            if match and not inverse or not match and inverse:
+                            if (match and not inverse) or (
+                                not match and inverse
+                            ):
                                 nodes.append(node)
 
         self.nodelist.update_list(nodes)
@@ -554,7 +555,7 @@ class NodeManager(wx.Dialog):
 
             # Delete objects completely
             if delete_all:
-                # Second user query for savety
+                # Second user query for safety
                 msg = ngettext(
                     "Delete the object completely?",
                     "Delete {num} objects completely?",

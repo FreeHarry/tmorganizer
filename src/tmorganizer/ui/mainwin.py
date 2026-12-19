@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Contains the main window.
-"""
+"""Contains the main window."""
 
 import csv
 import datetime
@@ -428,7 +426,7 @@ class BaseFrame(wx.Frame):
             dragging.EVT_DRAG_OVER, self.scheduletree.drag_over
         )
 
-        # Handle scrolling over windows havn't focus
+        # Handle scrolling over windows haven't focus
         wx.GetApp().Bind(wx.EVT_MOUSEWHEEL, self.app_mouse_wheel)
 
         # Set events
@@ -930,7 +928,7 @@ class BaseFrame(wx.Frame):
                         win2point = win2point.GetParent()
                     if isinstance(win2point, conf.EXT_SCROLLING_WINS):
                         direction = rotation < 0
-                        win2point.ScrollLines(lines and direction or -lines)
+                        win2point.ScrollLines((lines and direction) or -lines)
                         return
         evt.Skip()
 
@@ -1032,7 +1030,7 @@ class BaseFrame(wx.Frame):
             thread.daemon = True
             thread.start()
             self.threads[thread.name] = thread
-            logger.debug("Thread '{}' started.".format(thread.name))
+            logger.debug(f"Thread '{thread.name}' started.")
 
     def terminate_threads(self):
         while self.threads:
@@ -1040,7 +1038,7 @@ class BaseFrame(wx.Frame):
             if thread:
                 thread.terminate()
                 thread.join()
-                logger.debug("Thread '{}' terminated.".format(name))
+                logger.debug(f"Thread '{name}' terminated.")
 
     # ========== #
 
@@ -1073,7 +1071,7 @@ class BaseFrame(wx.Frame):
             (i18n.get_lang_name(p), p) for p in epubparser.SUPPORTED_LANGUAGES
         ]
         for n, p in sorted(tparser, key=lambda x: x[0]):
-            item = wx.MenuItem(submenu, -1, "{}...".format(n))
+            item = wx.MenuItem(submenu, -1, f"{n}...")
             submenu.Append(item)
             self.Bind(
                 wx.EVT_MENU, ablib.etc.rfunc(self.import_lm_meetings, p), item
@@ -1111,7 +1109,7 @@ class BaseFrame(wx.Frame):
                     path = str(Path(fpath).with_suffix(""))
                     base = Path(path).name
                     subdir = re.sub(r"[\\/:]+", "-", path)
-                    name = "{}_{}.backup.tmo".format(base, dtstr)
+                    name = f"{base}_{dtstr}.backup.tmo"
 
                     # Ensure the backup path will be no longer than 260 chars
                     max_subdir_len = 260 - len(backupdir) - len(name) - 2
@@ -1136,12 +1134,9 @@ class BaseFrame(wx.Frame):
                     )
 
                     # Create new backup, if file was changed
-                    if (
-                        maxnum
-                        and not backups
-                        or int(Path(fpath).stat().st_mtime)
-                        != int(Path(backups[-1]).stat().st_mtime)
-                    ):
+                    if (maxnum and not backups) or int(
+                        Path(fpath).stat().st_mtime
+                    ) != int(Path(backups[-1]).stat().st_mtime):
                         backupfname = str(Path(backupdir, name))
                         shutil.copy2(fpath, backupfname)
                         backups.append(backupfname)
@@ -1153,7 +1148,7 @@ class BaseFrame(wx.Frame):
         except Exception as err:
             msgdlg = wx.MessageDialog(
                 self,
-                _("Backup creation error:") + "\n{}".format(err),
+                _("Backup creation error:") + f"\n{err}",
                 _("Backup error"),
                 wx.OK | wx.ICON_ERROR,
             )
@@ -1240,7 +1235,7 @@ class BaseFrame(wx.Frame):
                     True, _("You had released the write permissions by hand!")
                 )
                 self.set_modify(self.is_modify)
-                return True  # if write permissions are relased by hand
+                return True  # if write permissions are released by hand
 
         return self.permissions.write  # return the state
 
@@ -1630,7 +1625,7 @@ class BaseFrame(wx.Frame):
             except IndexError:
                 end_of_sel = True
                 if adlg_return_id == allocdlg.ID_AUTO:
-                    break  # finsih without message at automatic mode
+                    break  # finish without message at automatic mode
 
                 adlg.Show()
                 if go_forward:
@@ -1702,7 +1697,7 @@ class BaseFrame(wx.Frame):
         scope = conf.opt["alist/studentScope"]
         gender = conf.opt["alist/gender"]
         log_op = conf.opt["alist/sgroupsLogicOp"]
-        op_sep = " {} ".format(log_op and _("and") or _("or"))
+        op_sep = " {} ".format((log_op and _("and")) or _("or"))
         sel_sgroups = conf.opt["alist/sgroupsSel"]
         std_sgroups = conf.STUDENT_GROUPS
         sgroups = set(g for g, v in sel_sgroups.items() if v)
@@ -1723,8 +1718,8 @@ class BaseFrame(wx.Frame):
             for g in sgroups:
                 gname = std_sgroups.get(g, g)
                 if sel_sgroups[g] == 2:
-                    gname = "!{}!".format(gname)
-                sgroupnames.append("'{}'".format(gname))
+                    gname = f"!{gname}!"
+                sgroupnames.append(f"'{gname}'")
             sgroupstr = op_sep.join(sgroupnames)
         else:
             sgroupstr = _("All groups")
@@ -1734,7 +1729,7 @@ class BaseFrame(wx.Frame):
             caption = _("Male students")
         elif gender == 2:
             caption = _("Female students")
-        caption += "{} [{}, {}]".format(scope_str, num, sgroupstr)
+        caption += f"{scope_str} [{num}, {sgroupstr}]"
 
         self.mgr.GetPane(self.allocationpanel).Caption(caption)
 
@@ -2091,7 +2086,7 @@ class BaseFrame(wx.Frame):
 
         self.show_main_view()
         conf.opt["lastDir"] = str(Path(path).parent)
-        self.SetTitle("{} [{}]".format(self.win_title, path))
+        self.SetTitle(f"{self.win_title} [{path}]")
 
         # Open project
         self.Enable(False)
@@ -2211,7 +2206,7 @@ class BaseFrame(wx.Frame):
             self.start_threads()
 
         conf.opt["lastDir"] = str(Path(path).parent)
-        self.SetTitle("{} [{}]".format(self.win_title, path))
+        self.SetTitle(f"{self.win_title} [{path}]")
         return True
 
     def save_project_at_closing(self):
@@ -2546,9 +2541,9 @@ class BaseFrame(wx.Frame):
         # Reset button label
         label = ""
         if self.search_cols:
-            label = "'{}'".format(choices[self.search_cols[0]])
+            label = f"'{choices[self.search_cols[0]]}'"
             if len(self.search_cols) > 1:
-                label += " + {} ...".format(len(self.search_cols) - 1)
+                label += f" + {len(self.search_cols) - 1} ..."
         self.tb1.SetToolLabel(item, label)
         self.Layout()
 
@@ -2642,7 +2637,7 @@ class BaseFrame(wx.Frame):
                 for col in columns
             )
             match = regex.match(value)
-            if match and not inverse or not match and inverse:
+            if (match and not inverse) or (not match and inverse):
                 searchbuf.append(item)
 
         # Limit search buffer according to the searchmode
@@ -2694,7 +2689,7 @@ class BaseFrame(wx.Frame):
             label = labelform.format(num=total, mode=modes[searchmode])
         else:
             label = labelform.format(
-                num="{}|{}".format(selpos, total), mode=modes[searchmode]
+                num=f"{selpos}|{total}", mode=modes[searchmode]
             )
 
         self.reset_match_num_label(label)
@@ -2773,7 +2768,7 @@ class BaseFrame(wx.Frame):
 
         except Exception as err:
             msgdlg = wx.MessageDialog(
-                self, "{}".format(err), _("Import error"), wx.OK | wx.ICON_ERROR
+                self, f"{err}", _("Import error"), wx.OK | wx.ICON_ERROR
             )
             msgdlg.ShowModal()
             return
@@ -2923,7 +2918,7 @@ class BaseFrame(wx.Frame):
                 ).format(app=PKG_INFO["title"])
                 msgdlg = wx.MessageDialog(
                     self,
-                    _("Import error:") + "\n{}\n\n{}".format(err, contact_info),
+                    _("Import error:") + f"\n{err}\n\n{contact_info}",
                     _("Import error"),
                     wx.OK | wx.ICON_ERROR,
                 )
@@ -3055,7 +3050,7 @@ class BaseFrame(wx.Frame):
                 thread.wait(1)
 
         except Exception as err:
-            logger.error("NotifyAutomaticError: {}".format(err))
+            logger.error(f"NotifyAutomaticError: {err}")
 
     def cloud_checker(self, bmp_on, bmp_off, bmp_refresh):
         thread = threading.current_thread()
@@ -3193,7 +3188,7 @@ class BaseFrame(wx.Frame):
                     wx.CallAfter(change_bmp, 0)
 
         except Exception as err:
-            logger.error("CloudCheckerError: {}".format(err))
+            logger.error(f"CloudCheckerError: {err}")
 
     def notify_pending_students(self, evt):
         pending_nodes = self.get_pending_notify_nodes()
@@ -3280,7 +3275,7 @@ class BaseFrame(wx.Frame):
                 _("Error"),
                 wx.OK | wx.ICON_ERROR,
             )
-            msgdlg.ShowDetailedText("{}".format(updater.upd_err))
+            msgdlg.ShowDetailedText(f"{updater.upd_err}")
             msgdlg.ShowModal()
             return
         elif updater.upd_version:
@@ -3420,7 +3415,7 @@ class BaseFrame(wx.Frame):
         # Save dimension
         conf.opt["dimensions"].save_dim(self)
 
-        # Save last file relativ to appdir (if relative!)
+        # Save last file relative to appdir (if relative!)
         if conf.opt["lastFile"]:
             try:
                 conf.opt["lastFile"] = str(

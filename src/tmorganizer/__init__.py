@@ -3,8 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Initialize this package/project.
+"""Initialize this package/project.
 
 The package represents an organizer for theocratic meetings of Jehovah's
 Witnesses.

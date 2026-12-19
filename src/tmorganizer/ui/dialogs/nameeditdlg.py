@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Shows a dialog to select student and assistants.
-"""
+"""Shows a dialog to select student and assistants."""
 
 import ablib.etc
 import wx
@@ -384,7 +382,7 @@ class NameEditPanel(wx.Panel):
         dlg.select_names([name])
         if dlg.ShowModal() == wx.ID_OK:
             selnames = dlg.get_selected_names()
-            newname = selnames and selnames[0] or ("", "")
+            newname = (selnames and selnames[0]) or ("", "")
             student = units.get_student2node(newname)
             if name == newname:
                 pass
@@ -666,7 +664,7 @@ class NameChoiceDialog(wx.Dialog):
                 continue
 
             nodes = meetings.get_nodes2name(student.name)
-            node = nodes and nodes[-1] or None
+            node = (nodes and nodes[-1]) or None
 
             allocator = agents.Allocator(student, node)
             if self.node:

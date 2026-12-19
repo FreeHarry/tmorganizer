@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Shows a dialog for finding and selecting assignment studies.
-"""
+"""Shows a dialog for finding and selecting assignment studies."""
 
 import datetime
 
@@ -263,7 +261,7 @@ class StudyEditDialog(wx.Dialog):
         if not self.studylist.GetItemCount():
             return self.node.study
         data = self.studylist.get_selection_data()
-        return data and data.node.study or 0
+        return (data and data.node.study) or 0
 
     def get_selected_study_point(self):
         try:

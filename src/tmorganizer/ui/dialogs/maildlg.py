@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Shows a dialog for sending student notifications.
-"""
+"""Shows a dialog for sending student notifications."""
 
 import ablib.ui.pwddialog
 import wx
@@ -64,12 +62,12 @@ def get_students_name_and_email(data):
     name = data.n.get_name_str()
     if not name:
         return ""
-    return "{} [{}]".format(name, data.s.mailto)
+    return f"{name} [{data.s.mailto}]"
 
 
 def get_assistant_names_and_emails(data):
     assistants = [
-        "{} [{}]".format(a.get_name_str(), a.mailto)
+        f"{a.get_name_str()} [{a.mailto}]"
         for a in data.n.get_assistant_students()
     ]
     return "; ".join(assistants)
@@ -196,7 +194,7 @@ class MailDialog(wx.Dialog):
     def show_comment_field(self, evt=None):
         state = self.tc1.IsShown() ^ 1
         label = self.btn_com.GetLabel()[1:]
-        self.btn_com.SetLabel(state and "▼" + label or "▲" + label)
+        self.btn_com.SetLabel((state and "▼" + label) or "▲" + label)
         self.tc1.Show(state)
         if state:
             self.tc1.SetFocus()

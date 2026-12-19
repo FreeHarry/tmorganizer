@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Shows a dialog for editing meeting blocker.
-"""
+"""Shows a dialog for editing meeting blocker."""
 
 import wx
 from ablib.ui import theme
@@ -51,8 +49,7 @@ class BlockerEditDialog(wx.Dialog):
             stbox1,
             -1,
             style=(
-                self.start
-                and wx.adv.DP_DROPDOWN
+                (self.start and wx.adv.DP_DROPDOWN)
                 or wx.adv.DP_DROPDOWN | wx.adv.DP_ALLOWNONE
             ),
         )
@@ -72,8 +69,7 @@ class BlockerEditDialog(wx.Dialog):
             stbox1,
             -1,
             style=(
-                self.end
-                and wx.adv.DP_DROPDOWN
+                (self.end and wx.adv.DP_DROPDOWN)
                 or wx.adv.DP_DROPDOWN | wx.adv.DP_ALLOWNONE
             ),
         )

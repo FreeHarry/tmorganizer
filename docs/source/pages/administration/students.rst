@@ -27,7 +27,7 @@ The buttons to the right of the search field allow further filtering.
    :widths: auto
 
    * - |sel-columns.png|
-     - Opens a dialog where you can choose specifc filter columns.
+     - Opens a dialog where you can choose specific filter columns.
    * - |global.png| \| |intern.png| \| |extern.png|
      - Does filter the student scope (All|Intern|Extern).
    * - |show-hidden.png| \| |hide-hidden.png|

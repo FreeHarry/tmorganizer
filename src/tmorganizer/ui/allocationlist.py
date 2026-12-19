@@ -3,8 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Builds the allocation list that shows and filter the current students in the
+"""Builds the allocation list that shows and filter the current students in the
 main view.
 """
 

@@ -3,8 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Construct the base listctrl for most of the higher level listctrl
+"""Construct the base listctrl for most of the higher level listctrl
 implementations in this package.
 """
 
@@ -112,8 +111,7 @@ class BaseList(VListCtrl):
         )
 
     def hide_clipped_header_text(self, col):
-        """
-        GTK shows the text before the image. So the image would be invisible if
+        """GTK shows the text before the image. So the image would be invisible if
         the column is too narrow for both.
         """
         text = self.columns[col].label

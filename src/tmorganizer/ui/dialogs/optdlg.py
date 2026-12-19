@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Shows an options dialog.
-"""
+"""Shows an options dialog."""
 
 import ablib.ui.pwddialog
 import ablib.ui.scrollmsgdialog
@@ -849,9 +847,7 @@ class Backup(wx.Panel):
         """Wrap the info text to width, keeping a small min width."""
         self.st1.SetLabel(self.st1_text)
         self.st1.Wrap(width)
-        self.st1.SetMinSize(
-            (dlu(self, 200), self.st1.GetBestSize().height)
-        )
+        self.st1.SetMinSize((dlu(self, 200), self.st1.GetBestSize().height))
 
     def size_change(self, event):
         event.Skip()

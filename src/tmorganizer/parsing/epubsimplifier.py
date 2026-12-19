@@ -3,8 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-A simplifier for epub flies. It can be used for reducing the file size of epub
+"""A simplifier for epub flies. It can be used for reducing the file size of epub
 files during squeezing/eliminating unnecessary stuff.
 """
 
@@ -16,15 +15,13 @@ from pathlib import Path
 
 class EpubSimplifier:
     def __init__(self, fname):
-        """
-        Allows to simplify an epub file.
+        """Allows to simplify an epub file.
         fname = the filename of the epub file
         """
         self.fname = fname
 
     def squeeze(self, path_pattern=[]):
-        """
-        It squeezes the epub file, means it will remove all paths matching the
+        """It squeezes the epub file, means it will remove all paths matching the
         given path pattern list.
         """
         exclude = set()

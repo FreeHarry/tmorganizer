@@ -3,8 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Construct the base dataviewctrl for most of the higher level dataviewctrl
+"""Construct the base dataviewctrl for most of the higher level dataviewctrl
 implementations in this package.
 """
 

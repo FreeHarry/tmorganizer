@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Shows a dialog for editing and creating student objects.
-"""
+"""Shows a dialog for editing and creating student objects."""
 
 import wx
 from ablib.ui import theme
@@ -32,7 +30,7 @@ def get_prio_string(prio_id):
     elif not prio_id:
         label = "[ " + _("Standard") + " ]"
     else:
-        label = "[{:+d}%]".format(prio_id * 10)
+        label = f"[{prio_id * 10:+d}%]"
     return label
 
 
@@ -167,7 +165,7 @@ class StudentEditDialog(wx.Dialog):
         elif not name.strip():
             title = self.title_base
         else:
-            title = "{} - {}".format(self.title_base, name)
+            title = f"{self.title_base} - {name}"
         self.SetTitle(title)
 
     def reset_students(self):

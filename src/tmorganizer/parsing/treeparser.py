@@ -3,8 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Contains a tree parser that will analyzing a given text according to a given
+"""Contains a tree parser that will analyzing a given text according to a given
 tree model and building a corresponding tree.
 """
 
@@ -39,8 +38,7 @@ class TreeParserNode:
         splitter=None,
         cleaner=None,
     ):
-        """
-        Represents a tree parser node.
+        """Represents a tree parser node.
         typ = have to be an instance of units.*Node
         regex = a compiled regular expression, used to proof the node is
                 machting
@@ -71,9 +69,7 @@ class TreeParserNode:
 
     def __repr__(self):
         typ = self.typ.__name__ if self.typ is not None else None
-        s = "TreeParserNode(typ={}, pos={}, pattern={!r})".format(
-            typ, self.pos, self.regex
-        )
+        s = f"TreeParserNode(typ={typ}, pos={self.pos}, pattern={self.regex!r})"
         return s
 
     def iter_childnodes(self):
@@ -103,8 +99,7 @@ class TreeParserNode:
             node = node.nextnode()
 
     def rightnode(self, optionals=True):
-        """
-        Return the next right node or None if there is none.
+        """Return the next right node or None if there is none.
         optionals = If True, consider optional nodes, too
         """
         try:
@@ -115,8 +110,7 @@ class TreeParserNode:
             return
 
     def leftnode(self, optionals=True):
-        """
-        Return the next left node or None if there is none.
+        """Return the next left node or None if there is none.
         optionals = If True, consider optional nodes, too
         """
         if self.parent:
@@ -130,8 +124,7 @@ class TreeParserNode:
                 return self.parent.leftnode(optionals)
 
     def nextnode(self, optionals=True):
-        """
-        Return the next node or None if there is none.
+        """Return the next node or None if there is none.
         optionals = If True, consider optional nodes, too
         """
         node = self.rightnode(optionals)
@@ -149,8 +142,7 @@ class TreeParserNode:
         return index
 
     def add_linked_obj(self, obj):
-        """
-        Link a object to this node. The object have to be an instance of
+        """Link a object to this node. The object have to be an instance of
         Node or one of its inherited classes.
         """
         self.linked_objs.append(obj)
@@ -174,10 +166,9 @@ class TreeParserNode:
 
 class TreeParser:
     def __init__(self, treemodel):
-        """
-        Represents a tree parser. It match the given lines with a given
+        """Represents a tree parser. It match the given lines with a given
         tree model and links the objects in a proper way together.
-        treemodel = one of its registered tree models in this modul
+        treemodel = one of its registered tree models in this module
         """
         self.treemodel = treemodel
 
@@ -202,9 +193,7 @@ class TreeParser:
             ) = data.get_data()
             if typ != units.JNode and splitter is not None:
                 raise TreeParserError(
-                    "Node splitting not allowed for nodes of type '{}'!".format(
-                        typ
-                    )
+                    f"Node splitting not allowed for nodes of type '{typ}'!"
                 )
 
             # Set copies scope; can be (max) or (min, max)
@@ -213,13 +202,11 @@ class TreeParser:
 
             # Error, if object level is negative
             if level < 0:
-                raise TreeParserError("Illegal level: {}!".format(level))
+                raise TreeParserError(f"Illegal level: {level}!")
 
             # Error, if index is 0 and object level > curlevel
             elif not index and level > curlevel:
-                raise TreeParserError(
-                    "Illegal initial level: {}!".format(level)
-                )
+                raise TreeParserError(f"Illegal initial level: {level}!")
 
             # Build tree recursive
             elif level == curlevel:
@@ -240,9 +227,7 @@ class TreeParser:
                         nextlevel = rest[0].level
                         if nextlevel > curlevel + 1:
                             raise TreeParserError(
-                                "Illegal level jump from {} to {}!".format(
-                                    curlevel, nextlevel
-                                )
+                                f"Illegal level jump from {curlevel} to {nextlevel}!"
                             )
                         elif nextlevel > curlevel:
                             self.__gen_tree(node, rest, curlevel + 1)
@@ -256,8 +241,7 @@ class TreeParser:
                 pass
 
     def __walk_node(self, node, lines, greedy_mode=True):
-        """
-        Walk to the given TreeParserNode and try matching the given lines. This
+        """Walk to the given TreeParserNode and try matching the given lines. This
         method is a generator function yielding a tuple like (node, line,
         match_state).
 
@@ -348,8 +332,7 @@ class TreeParser:
                 yield precedingnode, trailingline, NODE_SUBLINE_MATCH
 
     def __extract_dt(self, text, year):
-        """
-        Extract and return the datetime from the given text and
+        """Extract and return the datetime from the given text and
         year definition.
         """
         match = pbase.re_search(self.treemodel.dt, text)
@@ -407,8 +390,7 @@ class TreeParser:
         return scheme
 
     def __extract_length(self, text, group=0):
-        """
-        Extract and return the length from the given text. The return value
+        """Extract and return the length from the given text. The return value
         depends on the type of the ``group`` argument corresponds to it.
         group = the group of the match whose results should returned. It
                 can be int, string or a list of int or strings.
@@ -416,8 +398,7 @@ class TreeParser:
         return self.__extract_text(self.treemodel.length, text, group)
 
     def __extract_study(self, text, group=0):
-        """
-        Extract and return the length from the given text. The return value
+        """Extract and return the length from the given text. The return value
         depends on the type of the ``group`` argument corresponds to it.
         group = the group of the match whose results should returned. It
                 can be int, string or list.
@@ -425,8 +406,7 @@ class TreeParser:
         return self.__extract_text(self.treemodel.study, text, group)
 
     def __extract_text(self, pattern, text, group=0):
-        """
-        Extract and return the length from the text by the pattern. The return
+        """Extract and return the length from the text by the pattern. The return
         value depends on the type of the ``group`` argument corresponds to it.
         group = the group of the match whose results should returned. It
                 can be int, string or list.
@@ -452,8 +432,7 @@ class TreeParser:
     # ========== #
 
     def parse(self, lines, year, allow_uncomplete=False):
-        """
-        Parse the given lines with the initial tree model. Date definitions
+        """Parse the given lines with the initial tree model. Date definitions
         inside will be set relative to the given year. Returns a list of the
         topmost objects which are of type units.*Node (usually units.MNode).
         """
@@ -467,8 +446,7 @@ class TreeParser:
             if node_state == NODE_MISS_MATCH:
                 # Node parsing stopped; the tree model doesn't match completely
                 logger.warning(
-                    "Tree model doesn't match completely! It "
-                    "stops at {}".format(node)
+                    f"Tree model doesn't match completely! It stops at {node}"
                 )
                 if allow_uncomplete:
                     break
@@ -544,4 +522,4 @@ class TreeParser:
             print(index, node.typ, node.optional, node.greedy)
             node = node.nextnode()
             c += 1
-        print("Finish {} objects!".format(c))
+        print(f"Finish {c} objects!")

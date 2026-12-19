@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-A replace engine for variables.
-"""
+"""A replace engine for variables."""
 
 import re
 
@@ -28,8 +26,7 @@ class Replacer:
         escape_var_chars=False,
         additional_esc_seq={ord("\n"): "<br>"},
     ):
-        """
-        Represent a recursive variable replacer. It is used for replacing
+        """Represent a recursive variable replacer. It is used for replacing
         variables in text or html format.
 
         initial_level = the initial (start) level
@@ -55,8 +52,7 @@ class Replacer:
         self.__used_vars = {}
 
     def __replacer(self, matchobj, level):
-        """
-        Regular expression replace function. It replace recursive according
+        """Regular expression replace function. It replace recursive according
         the set replace levels.
         matchobj = the current regex match object
         level = the current replace level
@@ -85,15 +81,13 @@ class Replacer:
         return value
 
     def set_mapping(self, mapping):
-        """
-        Set the current mapping using for replacing variables.
+        """Set the current mapping using for replacing variables.
         Mapping is a dict like {variable:value, ..}.
         """
         self.mapping = mapping
 
     def replace(self, text):
-        """
-        Replace variables in given text.
+        """Replace variables in given text.
         It returns the replaced text and the used variables at replacing. The
         used variables are a dict like {variable:value, ..}.
         """

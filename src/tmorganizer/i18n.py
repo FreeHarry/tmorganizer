@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Supports i18n for this package.
-"""
+"""Supports i18n for this package."""
 
 import xml.etree.ElementTree
 
@@ -53,14 +51,10 @@ def get_studies_from_xml():
     """Return the studies as {num:name, ..} from messages.xml"""
     path = conf.TEMPLDIR / "messages.xml"
     etree = xml.etree.ElementTree.parse(path)
-    epath = "StudyNames/tmsg[@lang='{lang}']/study".format(
-        lang=conf.transl.language
-    )
+    epath = f"StudyNames/tmsg[@lang='{conf.transl.language}']/study"
     elements = etree.findall(epath)
     if len(elements) != 53:
         raise Exception(
-            "Wrong number of studies in messages.xml for language <{}>".format(
-                conf.transl.language
-            )
+            f"Wrong number of studies in messages.xml for language <{conf.transl.language}>"
         )
     return dict((i + 1, e.text) for i, e in enumerate(elements))

@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Shows the dialog for importing meetings from epub-files.
-"""
+"""Shows the dialog for importing meetings from epub-files."""
 
 import datetime
 

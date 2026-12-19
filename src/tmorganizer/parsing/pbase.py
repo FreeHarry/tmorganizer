@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-This is the parsing base module.
-"""
+"""This is the parsing base module."""
 
 import re
 
@@ -30,8 +28,7 @@ def get_compiled_pattern(pattern, flags=re.I):
 
 
 def re_search(pattern, string, flags=re.I):
-    """
-    It is like re.search but pattern can also be a list of pattern and search
+    """It is like re.search but pattern can also be a list of pattern and search
     is case-insensitive by default. The first macht is returned.
     """
     if isinstance(pattern, list):
@@ -58,8 +55,7 @@ class TPM_Pattern:
         splitter=None,
         cleaner=None,
     ):
-        """
-        Represents a tree parser model pattern for building nodes based on an
+        """Represents a tree parser model pattern for building nodes based on an
         input text.
 
         level = the level of the node within the target tree

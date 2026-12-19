@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Contains an checklistbox panel, dialog and popup window.
-"""
+"""Contains an checklistbox panel, dialog and popup window."""
 
 import wx
 from ablib.ui.checklist import CheckList
@@ -132,7 +130,7 @@ class CheckPopup(wx.PopupTransientWindow):
 
         self.parent = parent
 
-        # A given funtion, taking one arg (a list of current selections). it
+        # A given function, taking one arg (a list of current selections). it
         # will be called at closing the popup window.
         self.endfunc = endfunc
 
@@ -165,9 +163,7 @@ class CheckPopup(wx.PopupTransientWindow):
     def key_stroke(self, evt):
         # Do updating after releasing ctrl-key
         key = evt.GetKeyCode()
-        if key == wx.WXK_RETURN:
-            self.Dismiss()
-        elif key == wx.WXK_ESCAPE:
+        if key == wx.WXK_RETURN or key == wx.WXK_ESCAPE:
             self.Dismiss()
         evt.Skip()
 

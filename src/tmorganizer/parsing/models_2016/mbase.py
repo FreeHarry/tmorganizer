@@ -3,8 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-This is the models base for LMM (live-and-ministry-meeting) tree-parser-models
+"""This is the models base for LMM (live-and-ministry-meeting) tree-parser-models
 from 2016 to 2024.
 """
 
@@ -15,8 +14,7 @@ from tmorganizer.core.units import MNode
 
 class TPM_LMM_Base:
     def determine_atype(self, topnode):
-        """
-        Determine the assignment typ of the given node and all its subnodes.
+        """Determine the assignment typ of the given node and all its subnodes.
 
         Here, in the base model, only the fix types will be set globally for
         all languages. It returns all untouched/remaining nodes as a list of

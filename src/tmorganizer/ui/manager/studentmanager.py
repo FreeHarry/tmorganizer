@@ -3,8 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Shows a dialog for listing all students in a project. Allows also
+"""Shows a dialog for listing all students in a project. Allows also
 modifying, removing, printing and other student depending functions.
 """
 
@@ -249,9 +248,9 @@ class StudentManager(wx.Dialog):
         # Reset button label
         label = ""
         if self.filter_cols:
-            label = "'{}'".format(choices[self.filter_cols[0]])
+            label = f"'{choices[self.filter_cols[0]]}'"
             if len(self.filter_cols) > 1:
-                label += " + {} ...".format(len(self.filter_cols) - 1)
+                label += f" + {len(self.filter_cols) - 1} ..."
         self.choose_filter_cols_item.SetLabel(label)
         self.tb2.Realize()
         self.Layout()
@@ -395,7 +394,7 @@ class StudentManager(wx.Dialog):
         ).format(selnum=selnum, maxnum=c)
         if selnum == 1:
             name = self.studentlist.get_selection_name()
-            info += " »» {}".format(name)
+            info += f" »» {name}"
         self.st1.SetLabel(info)
         evt and evt.Skip()
 
@@ -561,7 +560,7 @@ class StudentManager(wx.Dialog):
         except Exception as err:
             msgdlg = wx.MessageDialog(
                 self,
-                _("Import failed with error:") + "\n{}".format(err),
+                _("Import failed with error:") + f"\n{err}",
                 _("Import error"),
                 wx.OK | wx.ICON_ERROR,
             )
@@ -621,9 +620,9 @@ class StudentManager(wx.Dialog):
                     updstudent = student.get_deepcopy()
 
                     # Update phone
-                    if phone_state == STATE_ALLOCATE and not student.phone_no:
-                        updstudent.phone_no = ubase.joinname(phones, ", ")
-                    elif phone_state == STATE_REPLACE:
+                    if (
+                        phone_state == STATE_ALLOCATE and not student.phone_no
+                    ) or phone_state == STATE_REPLACE:
                         updstudent.phone_no = ubase.joinname(phones, ", ")
                     elif phone_state == STATE_COMBINE:
                         updphones = ubase.splitname(updstudent.phone_no, ",")
@@ -633,9 +632,9 @@ class StudentManager(wx.Dialog):
                         updstudent.phone_no = ubase.joinname(updphones, ", ")
 
                     # Update email
-                    if email_state == STATE_ALLOCATE and not student.mailto:
-                        updstudent.mailto = ubase.joinname(emails, ", ")
-                    elif email_state == STATE_REPLACE:
+                    if (
+                        email_state == STATE_ALLOCATE and not student.mailto
+                    ) or email_state == STATE_REPLACE:
                         updstudent.mailto = ubase.joinname(emails, ", ")
                     elif email_state == STATE_COMBINE:
                         updmails = ubase.splitname(updstudent.mailto, ",")
@@ -743,7 +742,7 @@ class StudentManager(wx.Dialog):
             # Increase the name with a counter
             c, name = 1, student.name
             while conf.p.students.has(name):
-                name = (name[0], "{} ({})".format(student.name[1], c))
+                name = (name[0], f"{student.name[1]} ({c})")
                 c += 1
             student.name = name
 

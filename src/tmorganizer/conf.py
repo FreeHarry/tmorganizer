@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Stores global environment options, settings, variables and constants.
-"""
+"""Stores global environment options, settings, variables and constants."""
 
 import calendar
 import datetime
@@ -426,9 +424,7 @@ MAX_OUT_DATE = MAX_DATE + datetime.timedelta(seconds=1)
 def __getattr__(name):
     if name in theme.COLORS:
         return theme.get_color(name)
-    raise AttributeError(
-        "module {!r} has no attribute {!r}".format(__name__, name)
-    )
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 # Some default special unicode symbols
@@ -453,7 +449,7 @@ FIND_MINUTES = re.compile("[0-9]+")
 # ============================================================================ #
 
 # Global typ definitions (student groups, assignment types, ..)
-# DONT'T DELETE OR CHANGE POSITIONS OF THIS TYPES; THEY ARE COMPLEX INTEGRATED
+# DON'T DELETE OR CHANGE POSITIONS OF THIS TYPES; THEY ARE COMPLEX INTEGRATED
 # INSIDE THE APPLICATION!
 
 # Current available types of allocation warnings; see conflictdlg

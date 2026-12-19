@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Shows a dialog that allows editing of as many as you like Node objects.
-"""
+"""Shows a dialog that allows editing of as many as you like Node objects."""
 
 import datetime
 
@@ -223,7 +221,7 @@ class NodeEditDialog(wx.Dialog):
         self.win2.reset_node()
         self.win3.reset_node()
 
-        # Ensure orgnode is also a joker if name was swaped into a joker.
+        # Ensure orgnode is also a joker if name was swapped into a joker.
         # Otherwise joker would be set as name, what is wrong.
         if self.node.name[0] == conf.JOKER:
             self.orgnode.name = self.node.name
@@ -452,7 +450,7 @@ class Description(wx.Panel):
         self.sc1.SetToolTip(
             _("Extra distance to the next assignment (in minutes)")
         )
-        self.sc1.SetRange(self.node.gap == -1 and -1 or 0, 60)
+        self.sc1.SetRange((self.node.gap == -1 and -1) or 0, 60)
         self.sc1.SetMinSize(
             # Only the width; the height is given by the theme
             wx.Size(
@@ -584,7 +582,7 @@ class Description(wx.Panel):
         evt.Skip()
 
     def change_length(self, inc):
-        lstring = self.tc3.GetValue().strip() or (inc < 0 and "1" or "0")
+        lstring = self.tc3.GetValue().strip() or ((inc < 0 and "1") or "0")
         try:
             minutes = int(lstring)
         except ValueError:

@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Configuration file for the Sphinx documentation builder.
-"""
+"""Configuration file for the Sphinx documentation builder."""
 
 import os
 import sys

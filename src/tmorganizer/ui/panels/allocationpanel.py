@@ -3,8 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Shows the allocation panel that contains the allocation list and the search
+"""Shows the allocation panel that contains the allocation list and the search
 field.
 """
 
@@ -166,10 +165,8 @@ class AllocationPanel(wx.Panel):
         def gender_filter(x):
             return (
                 not gender
-                or gender == 1
-                and x.is_male()
-                or gender == 2
-                and x.is_female()
+                or (gender == 1 and x.is_male())
+                or (gender == 2 and x.is_female())
             )
 
         # Build mode filter function

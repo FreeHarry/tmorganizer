@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Launch this project.
-"""
+"""Launch this project."""
 
 import ablib.ui.restart
 

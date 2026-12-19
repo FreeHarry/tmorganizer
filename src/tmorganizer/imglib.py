@@ -4,7 +4,7 @@
 # fmt: off
 # ============================================================================ #
 
-# ruff: noqa: I001 (the import order fits to the applications)
+
 import base64
 import io
 

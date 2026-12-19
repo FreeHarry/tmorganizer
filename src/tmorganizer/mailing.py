@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Implement the mailing service for student notifications.
-"""
+"""Implement the mailing service for student notifications."""
 
 import datetime
 import hashlib
@@ -137,7 +135,7 @@ class MsgStream:
 
 
 def log(logfunc, msg):
-    """logs a message wraped"""
+    """logs a message wrapped"""
     msglines = []
     for line in msg.splitlines():
         msglines.extend(
@@ -186,9 +184,7 @@ class Email:
         self.server.login(user, password)
         log(
             logger.info,
-            "Login to host '{0}' at port '{1:d}' as user '{2} ({3})'".format(
-                self.host, self.port, user, self.username
-            ),
+            f"Login to host '{self.host}' at port '{self.port:d}' as user '{user} ({self.username})'",
         )
 
     def quit(self):
@@ -207,7 +203,7 @@ class Email:
         if ccaddr:
             ccaddr_list = ubase.splitname(ccaddr, ",")
             outer["cc"] = ", ".join(ccaddr_list)
-            toaddr_list.extend(ccaddr_list)  # add cc adresses to recipients
+            toaddr_list.extend(ccaddr_list)  # add cc addresses to recipients
 
         # Add attachments
         outer.attach(msg_part)
@@ -257,8 +253,7 @@ class EmailNotification(Email):
     def form_text(
         self, msg, wrap=False, return_html=False, linesep="\n", mapping={}
     ):
-        """
-        Rules for line wrap and indentation ...
+        """Rules for line wrap and indentation ...
 
         These rules allows to set the line length and the hanging indentation
         for pure text messages. It makes it possible to control the line length
@@ -295,7 +290,7 @@ class EmailNotification(Email):
         tidylines = []
         ignore_lines = 0
         for line in lines:
-            # Check if line ignoring mode is activ
+            # Check if line ignoring mode is active
             if ignore_lines:
                 ignore_lines -= 1
                 continue
@@ -308,7 +303,7 @@ class EmailNotification(Email):
                 tidylines.append(line)
                 continue
 
-            # Check formatting options and add formated line(s)
+            # Check formatting options and add formatted line(s)
             match = self._find_options.search(line)
             if match:
                 # Find and set options
@@ -350,7 +345,7 @@ class EmailNotification(Email):
         # Build text
         if return_html:
             font = ubase.get_font()  # as default font in html
-            code = ["    <span>{}</span><br>".format(s) for s in tidylines]
+            code = [f"    <span>{s}</span><br>" for s in tidylines]
             text = HTML_WRAPPER.format(
                 facename=font.GetFaceName(),
                 size=font.GetPointSize(),
@@ -371,7 +366,7 @@ class EmailNotification(Email):
         # Build ics keywords
         dtform = "%Y%m%dT%H%M%SZ"
         utcnow = datetime.datetime.now(tz=datetime.UTC)
-        utcstart = combi.n.get_exact_dt().astimezone(tz=datetime.timezone.utc)
+        utcstart = combi.n.get_exact_dt().astimezone(tz=datetime.UTC)
 
         dtinit = ubase.uts(combi.n.get_dt(), dtform)
         dtstart = ubase.uts(utcstart, dtform)
@@ -386,7 +381,7 @@ class EmailNotification(Email):
         sender = self.username
         curuser = ubase.get_user("")
         if curuser and curuser != sender:
-            sender = "{} ({})".format(curuser, sender)
+            sender = f"{curuser} ({sender})"
         location = mapping["p_congregation"]
         form = _("{mtyp}: {title} ({typ}) [!]")
         summary = form.format(
@@ -402,7 +397,7 @@ class EmailNotification(Email):
         for line in description.splitlines():
             if formed_description:
                 formed_description += " "
-            formed_description += "{}\\n\n".format(line)
+            formed_description += f"{line}\\n\n"
 
         # Build ics mapping
         ics_mapping = {
@@ -498,27 +493,23 @@ class EmailNotification(Email):
                 if blocked:
                     log(
                         logger.error,
-                        "Mail to '{}' failed: Meeting at '{}' "
-                        "is blocked ({})".format(
-                            name, dtstr, combi.n.get_blocker_comment()
-                        ),
+                        f"Mail to '{name}' failed: Meeting at '{dtstr}' "
+                        f"is blocked ({combi.n.get_blocker_comment()})",
                     )
                     mailed_names_problems.append(name)
                     continue
                 elif not mailto:
                     log(
                         logger.error,
-                        "Mail to '{}' failed: No existing email address".format(
-                            name
-                        ),
+                        f"Mail to '{name}' failed: No existing email address",
                     )
                     mailed_names_problems.append(name)
                     continue
                 elif combi.n.is_dt_in_past():
                     log(
                         logger.warning,
-                        "Mail to '{}' skipped: The date '{}' is in the "
-                        "past".format(name, dtstr),
+                        f"Mail to '{name}' skipped: The date '{dtstr}' is in the "
+                        "past",
                     )
                     mailed_names_problems.append(name)
                     continue
@@ -546,9 +537,7 @@ class EmailNotification(Email):
                     if notify_again in (wx.ID_NO, wx.ID_NOTOALL, wx.ID_CANCEL):
                         log(
                             logger.warning,
-                            "Mail to '{} ({})' is already sent".format(
-                                mailto, name
-                            ),
+                            f"Mail to '{mailto} ({name})' is already sent",
                         )
                         if notify_again != wx.ID_NOTOALL:
                             notify_again = wx.ID_YES
@@ -570,14 +559,9 @@ class EmailNotification(Email):
                 msg_part = MIMEText(msg, _subtype="html", _charset="utf-8")
                 log(
                     logger.info,
-                    "Building notification to '{0}', for "
-                    "assignment '{1}' in room '{2:d}' at {3}, is "
-                    "finished".format(
-                        name,
-                        combi.n.get_trimmed_title(),
-                        combi.n.get_room(),
-                        dtstr,
-                    ),
+                    f"Building notification to '{name}', for "
+                    f"assignment '{combi.n.get_trimmed_title()}' in room '{combi.n.get_room():d}' at {dtstr}, is "
+                    "finished",
                 )
 
                 # Form and build ics-attachment
@@ -659,7 +643,7 @@ class EmailNotification(Email):
                 app=PKG_INFO["title"]
             )
             sep = "*" * len(title)
-            header = "{}\n{}\n{}\n\n".format(sep, title, sep)
+            header = f"{sep}\n{title}\n{sep}\n\n"
 
         # Write logging to file
         try:
@@ -673,5 +657,5 @@ class EmailNotification(Email):
             log(
                 logger.critical,
                 err.rstrip()
-                + " -> can't write logfile '{}'".format(conf.EMAIL_LOGFILE),
+                + f" -> can't write logfile '{conf.EMAIL_LOGFILE}'",
             )

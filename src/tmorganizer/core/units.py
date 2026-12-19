@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Stores the base objects/units for usage in this package.
-"""
+"""Stores the base objects/units for usage in this package."""
 
 import copy
 import datetime
@@ -22,8 +20,7 @@ from tmorganizer.utils import ubase
 
 
 def get_student2node(node_or_name, students=None):
-    """
-    Returns the referenced student to the given node or name.
+    """Returns the referenced student to the given node or name.
     node_or_name = instance of class Node or a name tuple
     students = if None use it from current active project
     """
@@ -53,8 +50,7 @@ def get_study_id_str(study_src, study, point=0):
 
 
 def get_study_str(study_src, study, point=0, mode=0, studies=None):
-    """
-    Returns the study string to the given study source and number.
+    """Returns the study string to the given study source and number.
     mode = specified the returned string
         0 => Return only the study name
         1 => Return the study source, number and point (this is the id)
@@ -83,7 +79,7 @@ def get_study_str(study_src, study, point=0, mode=0, studies=None):
         study_id_str = get_study_id_str(study_src, study)
         if not point:
             return " ".join([study_id_str, study_name])
-        return "{} {}, §{}".format(study_id_str, study_name, point)
+        return f"{study_id_str} {study_name}, §{point}"
     else:
         study_id_str = get_study_id_str(study_src, study)
         if not study_name:
@@ -92,8 +88,7 @@ def get_study_str(study_src, study, point=0, mode=0, studies=None):
 
 
 def get_blocker(node, mblocker=None):
-    """
-    Return the blocker comment if the given node is blocked. Otherwise None.
+    """Return the blocker comment if the given node is blocked. Otherwise None.
     mblocker = if None use it from current active project
     """
     if not conf.p and mblocker is None:
@@ -107,8 +102,7 @@ def get_blocker(node, mblocker=None):
 
 
 def week_of_month(dt, full=True):
-    """
-    Returns the week of the month to the given date.
+    """Returns the week of the month to the given date.
     full = if True, the first week have to be a full week and the days before
            are counted to the last week of the previous month
     """
@@ -137,8 +131,7 @@ class NoProjectError(Exception):
 
 
 class Base(ablib.etc.Comparable):
-    """
-    This class holds basic methods for higher level data classes in
+    """This class holds basic methods for higher level data classes in
     this module. It is not intended to use it directly.
     """
 
@@ -176,19 +169,18 @@ class Base(ablib.etc.Comparable):
     def get_cmp_buffer(
         self, attr_names=[], exclude=False, respect_dict_order=False
     ):
-        """
-        Returns a compare buffer (list) object of attribute values
+        """Returns a compare buffer (list) object of attribute values
         attr_names = ifnot empty, only the given names will be considered
-        exclude = if True, the given attributes are exluded; else they are
+        exclude = if True, the given attributes are excluded; else they are
                   included.
         respect_dict_order = if True the order of dict is also respected
         """
         buf = []
         for attr in sorted(self.get_deepcopy().__dict__):
             if attr_names:
-                if exclude and attr in attr_names:
-                    continue
-                elif not exclude and attr not in attr_names:
+                if (exclude and attr in attr_names) or (
+                    not exclude and attr not in attr_names
+                ):
                     continue
 
             value = getattr(self, attr)
@@ -201,16 +193,14 @@ class Base(ablib.etc.Comparable):
     # ========== #
 
     def get_name_str(self):
-        """
-        Returns the full name; familyname and firstname separated with one
+        """Returns the full name; familyname and firstname separated with one
         space.
         """
         return ubase.dispname(self.name)
 
     def get_name_lower(self):
-        """
-        Returns the full name as tuple like (familyname, firstname), but in
-        lower case (for exact comparsion).
+        """Returns the full name as tuple like (familyname, firstname), but in
+        lower case (for exact comparison).
         """
         return (self.name[0].lower(), self.name[1].lower())
 
@@ -221,8 +211,7 @@ class Base(ablib.etc.Comparable):
         return False
 
     def is_same_name(self, name):
-        """
-        Checks whether name tuple like (familyname, firstname) is same as stored
+        """Checks whether name tuple like (familyname, firstname) is same as stored
         inside object. The check is case-insensitive!
         """
         return self.get_name_lower() == (name[0].lower(), name[1].lower())
@@ -234,8 +223,7 @@ class Base(ablib.etc.Comparable):
     # ========== #
 
     def match_name(self, pattern):
-        """
-        Match the given pattern to the fullname (with fnmatch). Family name will
+        """Match the given pattern to the fullname (with fnmatch). Family name will
         be considered as standing first.
         """
         return fnmatch.fnmatch(self.get_name_str(), pattern)
@@ -246,8 +234,7 @@ class Base(ablib.etc.Comparable):
 
 class Student(Base):
     def __init__(self, name=("", ""), phone_no="", mailto="", groups=None):
-        """
-        Represent a student.
+        """Represent a student.
         name = tuple of students familyname and firstname
         phone_no = phone number as string
         mailto = mail address (various can be separated with ',')
@@ -290,8 +277,7 @@ class Student(Base):
     # ========== #
 
     def get_unique_attr(self, as_dict=False):
-        """
-        Return a list of tuples like [(unique attr name, value), ..] in
+        """Return a list of tuples like [(unique attr name, value), ..] in
         dependence to this student.
         Each unique attr name starts with 's_'!
         as_dict = if True, returns it as a ordered dict
@@ -324,14 +310,11 @@ class Student(Base):
         return unique_attr
 
     def get_id(self):
-        """
-        Return the id for this object; a tuple like (name, firstname)
-        """
+        """Return the id for this object; a tuple like (name, firstname)"""
         return self.name
 
     def get_name_str_trimmed(self):
-        """
-        Returns the familyname with a trimmed firstname (when exist); single
+        """Returns the familyname with a trimmed firstname (when exist); single
         parts are separated with one space
         """
         if self.afname:
@@ -352,8 +335,7 @@ class Student(Base):
         return "; ".join(self.get_groups_str_list())
 
     def get_groups_str_list(self, only_user_defined=False):
-        """
-        Returns the group names as list
+        """Returns the group names as list
         only_user_defined = if True, returns only user defined groups
         """
         slist = []
@@ -375,8 +357,7 @@ class Student(Base):
         return _("Yes") if self.extern else _("No")
 
     def get_prio_abs(self):
-        """
-        Returns the allocation priority;
+        """Returns the allocation priority;
         int in range of -400 to -100 and +100 to +400
         """
         if self.aprio >= 0:
@@ -389,12 +370,11 @@ class Student(Base):
         if not self.aprio:
             return _("Standard")
         else:
-            return "{:+d}%".format(self.aprio)
+            return f"{self.aprio:+d}%"
 
     def get_gui_img(self, getter=imglib.pos):
-        """
-        Returns the correct image for a gui control.
-        getter = the getter of the modul 'imglib' to control the type of the
+        """Returns the correct image for a gui control.
+        getter = the getter of the module 'imglib' to control the type of the
                  returned image. Default is 'imglib.pos'
         """
         if self.is_female():
@@ -414,8 +394,7 @@ class Student(Base):
         return conf.FG_COLOR_DEFAULT
 
     def get_absence(self, dt):
-        """
-        Returns a list like [dt_start, dt_end, comment] if student is absent
+        """Returns a list like [dt_start, dt_end, comment] if student is absent
         at the given datetime object. Otherwise None is returned.
         """
         if not self.absences:
@@ -427,8 +406,7 @@ class Student(Base):
                 return [start, end, comment]
 
     def get_absences_str(self, with_expired=False):
-        """
-        Returns an string representing all absence dates.
+        """Returns an string representing all absence dates.
         with_expired = if True expired absences are included
         """
         if not self.absences:
@@ -443,17 +421,13 @@ class Student(Base):
             if date1 == date2:
                 dates.append(date1)
             else:
-                dates.append(
-                    "{} {} {}".format(date1, conf.SYM_ARROW_RIGHT, date2)
-                )
+                dates.append(f"{date1} {conf.SYM_ARROW_RIGHT} {date2}")
         return ", ".join(dates)
 
     # ========== #
 
     def is_empty(self):
-        """
-        Checks whether object is empty; returns True if student has no name
-        """
+        """Checks whether object is empty; returns True if student has no name"""
         return not (self.name[0] or self.name[1])
 
     def is_active(self):
@@ -488,9 +462,8 @@ class Node(Base):
     def __init__(
         self, title="", name=("", ""), scheme="", comment="", length=""
     ):
-        """
-        This class holds basic methods for higher level node classes in
-        this modul. It inherits from class Base and is only usable with
+        """This class holds basic methods for higher level node classes in
+        this module. It inherits from class Base and is only usable with
         higher classes and not alone!
 
         title = the title of the node
@@ -535,8 +508,7 @@ class Node(Base):
                 yield subchild
 
     def iter_all2(self, index=tuple(), include_self=False):
-        """
-        Iterate through all children and sub children from this object,
+        """Iterate through all children and sub children from this object,
         yielding a tuple like ((level, pos), node).
         index = the start index; is normally an empty tuple
         include_self = include the current node
@@ -563,12 +535,11 @@ class Node(Base):
         self.assistants = {}
 
     def add_child(self, child, pos=None):
-        """
-        Add a child to this object. It sets simultaneously itself as the
-        childs parent.
+        """Add a child to this object. It sets simultaneously itself as the
+        child's parent.
         child = any object that inherited from Node()
         pos = the inserting position; if None child will be append. Negative
-              indicies are forbidden.
+              indices are forbidden.
         """
         child.parent = self
         if pos is not None:
@@ -579,8 +550,7 @@ class Node(Base):
             self.children.append(child)
 
     def delete_child(self, child):
-        """
-        Deletes the given child from children.
+        """Deletes the given child from children.
         child = any object that inherited from Node()
         """
         self.children.remove(child)
@@ -622,8 +592,7 @@ class Node(Base):
         self.assistants.update(assistant_tuples)
 
     def reset_length(self, str_or_int=0):
-        """
-        Set/reset the assignment length as a tuple like (minutes, lstring).
+        """Set/reset the assignment length as a tuple like (minutes, lstring).
         str_or_int = can be a length string or a number of minutes as integer.
                      Is the value a pure number the lstring is set as empty!
         """
@@ -636,8 +605,7 @@ class Node(Base):
     # ========== #
 
     def get_unique_attr(self, as_dict=False):
-        """
-        Return a list of tuples like [(unique attr name, value), ..] in
+        """Return a list of tuples like [(unique attr name, value), ..] in
         dependence to this node.
         Each unique attr name starts with 'n_'!
         as_dict = if True, returns it as a ordered dict
@@ -657,7 +625,7 @@ class Node(Base):
             (r"n_mweek_of_month", str(week_of_month(dt))),
             (r"n_mtyp", str(self.get_mtyp())),
             (r"n_mtyp_str", self.get_mtyp_str()),
-            (r"n_mblocker", str(self.is_blocked() and 1 or 0)),
+            (r"n_mblocker", str((self.is_blocked() and 1) or 0)),
             (r"n_mblocker_comment", self.get_blocker_comment()),
             # General node attributes =>
             (r"n_dt_iso", str(exact_dt.isoformat())),
@@ -693,12 +661,12 @@ class Node(Base):
             (r"n_notified", self.is_notified_str()),
             (r"n_notified_iso", self.is_notified_isostr()),
             # Special jnode attributes =>
-            (r"n_study", str(isjnode and self.study or 0)),
-            (r"n_study_src", isjnode and self.study_src or ""),
-            (r"n_study_point", str(isjnode and self.study_point or 0)),
-            (r"n_study_name", isjnode and self.get_study_str() or ""),
-            (r"n_study_id", isjnode and self.get_study_str(mode=1) or ""),
-            (r"n_study_str", isjnode and self.get_study_str(mode=2) or ""),
+            (r"n_study", str((isjnode and self.study) or 0)),
+            (r"n_study_src", (isjnode and self.study_src) or ""),
+            (r"n_study_point", str((isjnode and self.study_point) or 0)),
+            (r"n_study_name", (isjnode and self.get_study_str()) or ""),
+            (r"n_study_id", (isjnode and self.get_study_str(mode=1)) or ""),
+            (r"n_study_str", (isjnode and self.get_study_str(mode=2)) or ""),
         ]
 
         if as_dict:
@@ -722,14 +690,11 @@ class Node(Base):
         return msg.format(**attrs)
 
     def get_id(self):
-        """
-        Return the id for this object; a tuple like (name, firstname)
-        """
+        """Return the id for this object; a tuple like (name, firstname)"""
         return (self.get_dt(), self.get_index())
 
     def get_index(self):
-        """
-        Get the index of the current node. It is a linearized representation
+        """Get the index of the current node. It is a linearized representation
         of nested positions as children in parent nodes, starting from top.
         Returns it as a tuple.
         """
@@ -742,8 +707,7 @@ class Node(Base):
         return "-".join(str(i) for i in self.get_index())
 
     def get_relation_id(self):
-        """
-        Get the relation id of this node inside its structure.
+        """Get the relation id of this node inside its structure.
         It returns a tuple like (mtyp, *"pos:maxpos", .. ). The position
         within the tuple represents the level.
         """
@@ -752,13 +716,12 @@ class Node(Base):
 
         pos = self.pos
         maxpos = len(self.parent.children) - 1
-        idstr = "{}:{}".format(pos, maxpos)
+        idstr = f"{pos}:{maxpos}"
 
         return self.parent.get_relation_id() + (idstr,)
 
     def get_relation_id_str(self, sep="/"):
-        """
-        Get the relation id of this node as string.
+        """Get the relation id of this node as string.
         sep = separator between the relation id parts
         """
         return sep.join(str(i) for i in self.get_relation_id())
@@ -780,8 +743,7 @@ class Node(Base):
             return _("Auxiliary classroom 2")
 
     def get_top(self):
-        """
-        Return the top level node for this object. If there is no top root
+        """Return the top level node for this object. If there is no top root
         an AttributeError will be raised.
         """
         if not self.parent:
@@ -803,23 +765,20 @@ class Node(Base):
             return
 
     def get_mtyp_str(self):
-        """
-        Grabs the meeting type as string from the top level node and
+        """Grabs the meeting type as string from the top level node and
         returns it.
         """
         mtyp = self.get_mtyp()
         return conf.MEETING_TYPES.get(mtyp, mtyp or "")
 
     def get_blocker_comment(self):
-        """
-        Grabs the blocking comment as string from the top level node and
+        """Grabs the blocking comment as string from the top level node and
         returns it.
         """
         return get_blocker(self) or ""
 
     def get_dt(self, to_fwd=False, default=conf.MIN_OUT_DATE):
-        """
-        Grabs dt object from the top level node and returns it
+        """Grabs dt object from the top level node and returns it
         to_fwd = if True, returns dt reduced to the first weekday
         default = the default returned if no datetime was found
         """
@@ -835,8 +794,7 @@ class Node(Base):
             return default
 
     def get_exact_dt(self):
-        """
-        Grabs dt object from the top level node and returns it combined with
+        """Grabs dt object from the top level node and returns it combined with
         the exact time of the current node.
         """
         curnode = self
@@ -859,8 +817,7 @@ class Node(Base):
         return top.get_dt() + datetime.timedelta(minutes=minutes)
 
     def get_wx_dt(self, to_fwd=False):
-        """
-        Returns dt as wx.DateTime object.
+        """Returns dt as wx.DateTime object.
         to_fwd = see self.get_dt()
         """
         return ubase.conv_pydt2wxdt(self.get_dt(to_fwd))
@@ -870,8 +827,7 @@ class Node(Base):
         return ubase.conv_pydt2wxdt(self.get_exact_dt())
 
     def get_dt_str(self, form, to_fwd=False):
-        """
-        Returns dt as string formed with given format.
+        """Returns dt as string formed with given format.
         to_fwd = see self.get_dt()"""
         return ubase.uts(self.get_dt(to_fwd), form)
 
@@ -925,8 +881,7 @@ class Node(Base):
         return conf.ASSIGNMENT_TYPES.get(self.typ, self.typ)
 
     def get_name_str_trimmed(self):
-        """
-        Returns the familyname with a trimmed firstname (when exist); single
+        """Returns the familyname with a trimmed firstname (when exist); single
         parts are separated with one space
         """
         return self.get_student().get_name_str_trimmed()
@@ -945,8 +900,7 @@ class Node(Base):
         return fullname
 
     def get_trimmed_title(self, dt_mode=0, t_mode=0):
-        """
-        Returns a trimed title extended with meeting type, assignment length
+        """Returns a trimmed title extended with meeting type, assignment length
         and optionally dt/time string.
         dt_mode = 0> without dt string
                   1> with dt string for meeting nodes
@@ -977,7 +931,7 @@ class Node(Base):
                 title.append(_("[No.{}]").format(self.title_id))
             lstring = self.length[1]
             if lstring:
-                title.append("({})".format(lstring))
+                title.append(f"({lstring})")
         return " ".join(title)
 
     def get_assistants_str(self):
@@ -995,7 +949,7 @@ class Node(Base):
             s = ubase.dispname(name)
             if typ and typ != 1:
                 typ = conf.ASSISTANT_TYPES.get(typ, typ)
-                items.append("{}: {}".format(typ, s))
+                items.append(f"{typ}: {s}")
             else:
                 items.append(s)
         return "; ".join(items)
@@ -1026,20 +980,12 @@ class Node(Base):
 
         def iter_object(obj, level=1):
             indent = (level * 2) * " "
-            lines = [
-                "{}{} {}".format(indent, conf.SYM_BULLET, trim(obj.title, 70))
-            ]
+            lines = [f"{indent}{conf.SYM_BULLET} {trim(obj.title, 70)}"]
             if extended:
-                lines.append(
-                    "{}  SCHEME: '{}'".format(indent, trim(obj.scheme))
-                )
+                lines.append(f"{indent}  SCHEME: '{trim(obj.scheme)}'")
                 study = obj.get_study_id_str() if isinstance(obj, JNode) else ""
                 lines.append(
-                    "{}  LENGTH: '{}' STUDY: '{}'".format(
-                        indent,
-                        obj.length[1],
-                        study,
-                    )
+                    f"{indent}  LENGTH: '{obj.length[1]}' STUDY: '{study}'"
                 )
             if obj.children:
                 for child in obj.children:
@@ -1049,9 +995,8 @@ class Node(Base):
         return "\n".join(iter_object(self))
 
     def get_gui_img(self, getter=imglib.pos, is_assistant=False):
-        """
-        Returns the correct image for a gui control.
-        getter = the getter of the modul 'imglib' to control the type of the
+        """Returns the correct image for a gui control.
+        getter = the getter of the module 'imglib' to control the type of the
                  returned image. Default is 'imglib.pos'
         """
         mnemonic = ""
@@ -1087,8 +1032,7 @@ class Node(Base):
     # ========== #
 
     def get_as_combi(self, deepcopy=False, students=None):
-        """
-        Get this node as a combi node-student object.
+        """Get this node as a combi node-student object.
         deepcopy = if True build a deepcopy of it inside the Combi object
         students = see function get_student2node()
         """
@@ -1096,15 +1040,13 @@ class Node(Base):
         return agents.Combi(student, self, deepcopy)
 
     def get_student(self, students=None):
-        """
-        Get the referenced student to this node.
+        """Get the referenced student to this node.
         students = see function get_student2node()
         """
         return get_student2node(self, students)
 
     def get_assistant_students(self, students=None):
-        """
-        Get the referenced students to the node assistants.
+        """Get the referenced students to the node assistants.
         students = see function get_student2node()
         """
         if not self.assistants:
@@ -1114,8 +1056,7 @@ class Node(Base):
     # ========== #
 
     def is_empty(self):
-        """
-        Checks whether object is empty; returns True if node has no name and
+        """Checks whether object is empty; returns True if node has no name and
         assistants.
         """
         return not ((self.name[0] or self.name[1]) or self.assistants)
@@ -1125,8 +1066,7 @@ class Node(Base):
         return get_blocker(self) is not None
 
     def is_equal_structure(self, node, ign_duplicates=False):
-        """
-        Checks whether object structure is equal to the structure of the
+        """Checks whether object structure is equal to the structure of the
         given node.
         ign_duplicates = if True, ignore duplicates for checking
         """
@@ -1142,9 +1082,8 @@ class Node(Base):
         return True
 
     def is_dt_in_future(self, tolerance=None):
-        """
-        Checks whether dt is in future
-        tolerance = tolerance in days (positiv or negativ)
+        """Checks whether dt is in future
+        tolerance = tolerance in days (positive or negative)
         """
         dt = self.get_dt()
         if tolerance:
@@ -1152,9 +1091,8 @@ class Node(Base):
         return dt > datetime.datetime.today()
 
     def is_dt_in_past(self, tolerance=None):
-        """
-        Checks whether dt is in past
-        tolerance = tolerance in days (positiv or negativ)
+        """Checks whether dt is in past
+        tolerance = tolerance in days (positive or negative)
         """
         dt = self.get_dt()
         if tolerance:
@@ -1166,8 +1104,7 @@ class Node(Base):
         return bool(self.notified)
 
     def is_notified_in_period(self, days_before_node):
-        """
-        Returns True if node's notifications are mailed in a period of days
+        """Returns True if node's notifications are mailed in a period of days
         before the node datetime.
         days_before_node = number of days
         """
@@ -1179,8 +1116,7 @@ class Node(Base):
         return False
 
     def is_notified_str(self, form=conf.DATE_FORM_STD):
-        """
-        Returns a notify dates string with given format, if node's notification
+        """Returns a notify dates string with given format, if node's notification
         is mailed, else an empty string.
         """
         if self.notified:
@@ -1188,8 +1124,7 @@ class Node(Base):
         return ""
 
     def is_notified_isostr(self):
-        """
-        Returns a notify dates string in ISO 8601 format, if node's
+        """Returns a notify dates string in ISO 8601 format, if node's
         notification is mailed, else an empty string.
         """
         if self.notified:
@@ -1202,8 +1137,7 @@ class Node(Base):
 
 class FNode(Node):
     def __init__(self, *args, **kwargs):
-        """
-        Represent a Folder Node.
+        """Represent a Folder Node.
         *args = see class Node
         **kwargs = see class Node
         """
@@ -1215,8 +1149,7 @@ class FNode(Node):
 
 class JNode(Node):
     def __init__(self, *args, **kwargs):
-        """
-        Represent a Job node.
+        """Represent a Job node.
         *args = see class Node
         **kwargs = see class Node
         """
@@ -1229,8 +1162,7 @@ class JNode(Node):
     # ========== #
 
     def build_duplicate(self):
-        """
-        Builds a duplicate node of itself. Returns the duplicate node if the
+        """Builds a duplicate node of itself. Returns the duplicate node if the
         operation was successful and None if not.
         """
         if not isinstance(self.parent, JNode):
@@ -1242,8 +1174,7 @@ class JNode(Node):
                 return dnode
 
     def get_study_id(self, with_point=False):
-        """
-        Get the study source and number as id-tuple, optional with including the
+        """Get the study source and number as id-tuple, optional with including the
         study point.
         """
         if with_point:
@@ -1269,8 +1200,7 @@ class JNode(Node):
 
 class MNode(Node):
     def __init__(self, dt=None, *args, **kwargs):
-        """
-        Represent a Meeting node
+        """Represent a Meeting node
         dt = a datetime.datetime object
         *args = see class Node
         **kwargs = see class Node
@@ -1283,7 +1213,5 @@ class MNode(Node):
     # ========== #
 
     def get_id(self):
-        """
-        Return the id for this object; a datetime.datetime object
-        """
+        """Return the id for this object; a datetime.datetime object"""
         return (self.dt, self.mtyp)

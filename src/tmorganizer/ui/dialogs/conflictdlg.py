@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Shows an conflict warning dialog.
-"""
+"""Shows an conflict warning dialog."""
 
 import datetime
 
@@ -67,7 +65,7 @@ class ConflictData:
 
     def get_name2typ(self):
         if self.ctyp == 2:
-            name = ("[{}]".format(self.name[0]), self.name[1])
+            name = (f"[{self.name[0]}]", self.name[1])
         else:
             name = self.name
         return ubase.dispname(name)
@@ -81,9 +79,9 @@ class ConflictData:
             date2 = ubase.uts(end, conf.DATE_FORM_STD)
             msg = comment or _("Student absent")
             if date1 == date2:
-                msg += " ({})".format(date1)
+                msg += f" ({date1})"
             else:
-                msg += " ({} {} {})".format(date1, conf.SYM_ARROW_RIGHT, date2)
+                msg += f" ({date1} {conf.SYM_ARROW_RIGHT} {date2})"
             return conf.CONFLICT_TYPES[self.ctyp].format(msg=msg)
         elif self.ctyp == 4:
             return conf.CONFLICT_TYPES[self.ctyp].format(msg=self.student.amsg)
@@ -177,7 +175,7 @@ class ConflictDialog(wx.Dialog):
         # Set last dimension
         conf.opt["dimensions"].load_dim(self)
 
-        # Update list ans set objects
+        # Update list and set objects
         self.conflictlist.update_list(conflicts)
 
     # ========== #

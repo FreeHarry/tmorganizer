@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Contains the language specific LMM-model for GERMAN of year 2016 to 2024.
-"""
+"""Contains the language specific LMM-model for GERMAN of year 2016 to 2024."""
 
 from tmorganizer.core.units import FNode, JNode, MNode
 from tmorganizer.parsing.models_2016.mbase import TPM_LMM_Base
@@ -84,9 +82,9 @@ class TPM_LMM(TPM_LMM_Base):
         for nindex, node in remaining:
             # Field ministry
             if nindex[0] == 3:
-                if re_search("Video", node.title):
-                    node.typ = 4
-                elif re_search("Besprechung", node.scheme):
+                if re_search("Video", node.title) or re_search(
+                    "Besprechung", node.scheme
+                ):
                     node.typ = 4
                 elif re_search("Erstes Gespräch", node.title):
                     node.typ = 10
@@ -104,9 +102,9 @@ class TPM_LMM(TPM_LMM_Base):
                     node.typ = 4
                 elif re_search("Fragen und Antworten", node.scheme):
                     node.typ = 5
-                elif re_search("Vortrag", node.scheme):
-                    node.typ = 6
-                elif re_search("^Aktuelles", node.title):
+                elif re_search("Vortrag", node.scheme) or re_search(
+                    "^Aktuelles", node.title
+                ):
                     node.typ = 6
                 elif re_search("Video", node.scheme):
                     node.typ = 4

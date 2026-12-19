@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Shows a dialog for pasting copied/cut nodes within schedule panel.
-"""
+"""Shows a dialog for pasting copied/cut nodes within schedule panel."""
 
 import wx
 

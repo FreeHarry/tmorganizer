@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Contains operations for drag-n-drop support.
-"""
+"""Contains operations for drag-n-drop support."""
 
 import wx
 from ablib.ui.scaling import dlu
@@ -17,7 +15,7 @@ EVT_DRAG_OVER = wx.PyEventBinder(myEVT_DRAG_OVER, 1)
 myEVT_DROP = wx.NewEventType()
 EVT_DROP = wx.PyEventBinder(myEVT_DROP, 1)
 
-# The data object is not in use for the implemented dnd-support in this modul,
+# The data object is not in use for the implemented dnd-support in this module,
 # but it is necessary to define it for a correct functionality.
 DATA_FORMAT = wx.DataFormat("NotInUse")
 
@@ -82,7 +80,7 @@ class TreeDropSource(wx.DropSource):
         self.parent = parent
 
         # The data object is not in use for the implemented dnd-support in this
-        # modul, but it is necessary to define for a correct functionality
+        # module, but it is necessary to define for a correct functionality
         self.dataobj = create_data_object()
         self.SetData(self.dataobj)
 
@@ -95,7 +93,7 @@ class TreeDropTarget(wx.DropTarget):
         self.is_ctrl_down = False
 
         # The data object is not in use for the implemented dnd-support in this
-        # modul, but it is necessary to define for a correct functionality
+        # module, but it is necessary to define for a correct functionality
         self.dataobj = create_data_object()
         self.SetDataObject(self.dataobj)
 
@@ -158,8 +156,7 @@ class TreeDropTarget(wx.DropTarget):
 
 class DragWindowDropTarget(wx.DropTarget):
     def __init__(self, droptarget):
-        """
-        Passes the dragging over the drag window on to the given drop target,
+        """Passes the dragging over the drag window on to the given drop target,
         e.g. if the mouse pointer is moved fast into the drag window.
         """
         super().__init__()
@@ -192,8 +189,7 @@ class DragWindowDropTarget(wx.DropTarget):
 
 class DragWindow(wx.Frame):
     def __init__(self, srcwin, data, item, droptarget):
-        """
-        Shows the dragged data next to the mouse pointer.
+        """Shows the dragged data next to the mouse pointer.
         srcwin = the source window of the dragging
         data = the dragged allocator object
         item = the dragged item of the ListCtrl or DataViewCtrl
@@ -244,8 +240,7 @@ class DragWindow(wx.Frame):
     # ========== #
 
     def move_to_pointer(self, point):
-        """
-        Move the window above right of the mouse pointer, so it doesn't hide
+        """Move the window above right of the mouse pointer, so it doesn't hide
         the drop target. It is shown at the first move.
         point = the pointer position in client coordinates of the source window
         """
@@ -290,11 +285,11 @@ class DragWindow(wx.Frame):
                     allocmsg = "{}: {}".format(_("Message"), student.amsg)
 
         # Extract text from node
-        assistants = node and node.get_assistants_str_full() or ""
+        assistants = (node and node.get_assistants_str_full()) or ""
         if not self.from_outside and assistants:
-            name += " + {}".format(assistants)
+            name += f" + {assistants}"
 
-        text = "{}\n{}{}".format(name, availability, details)
+        text = f"{name}\n{availability}{details}"
 
         # Get proper student bitmap
         if not self.from_outside and assistants:
@@ -377,7 +372,7 @@ class DragWindow(wx.Frame):
         p = wp = 0  # current point; wrap point
         word_seps = tuple(word_seps)  # reform words seps to tuple
 
-        # Build the lines and calculate the text heigth
+        # Build the lines and calculate the text height
         lines = []
         while True:
             part, remain = text[:p], text[p:]

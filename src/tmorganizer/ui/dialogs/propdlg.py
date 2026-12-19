@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Shows a dialog for listing and editing project properties.
-"""
+"""Shows a dialog for listing and editing project properties."""
 
 import copy
 import re
@@ -624,7 +622,7 @@ class Studies(wx.Panel):
         evt.Skip()
 
     def check_box1(self, evt):
-        state = evt.IsChecked() and conf.STUDY_SOURCES_LIST[self.cursel] or ""
+        state = (evt.IsChecked() and conf.STUDY_SOURCES_LIST[self.cursel]) or ""
         self.active_study_src = state
         evt.Skip()
 

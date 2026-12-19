@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Stores the agent objects for usage in this package.
-"""
+"""Stores the agent objects for usage in this package."""
 
 import datetime
 
@@ -32,8 +30,7 @@ def get_allocator(data):
 
 class Allocator:
     def __init__(self, student, node):
-        """
-        Represent an allocation agent, that interact between Student to Node
+        """Represent an allocation agent, that interact between Student to Node
         allocations.
         student = instance of class Student
         node = instance or inheritance of class Node. If it is
@@ -51,8 +48,7 @@ class Allocator:
     # ========== #
 
     def detect_estimated_next_alloc(self, student_num):
-        """
-        Detect and set the estimate next allocation.
+        """Detect and set the estimate next allocation.
         student_num = number of students for calculation the next allocation
         """
         prio = self.s.get_prio_abs()
@@ -64,8 +60,7 @@ class Allocator:
         self.estimated_next_alloc = self.last_alloc + add_a
 
     def detect_common_alloc(self, name, meetings):
-        """
-        Detect and set all common allocations, as well as the last common
+        """Detect and set all common allocations, as well as the last common
         allocation (name to assistant in both directions).
         name = the name of the other student
         meetings = instance of class Meetings
@@ -80,8 +75,7 @@ class Allocator:
     # ========== #
 
     def get_dist2next_alloc(self):
-        """
-        Returns distance from today to the next allocation; positive, if
+        """Returns distance from today to the next allocation; positive, if
         next allocation is in future, else negative.
         """
         if self.last_alloc:
@@ -128,8 +122,7 @@ class Allocator:
 
 class Combi:
     def __init__(self, student, node, deepcopy=False):
-        """
-        Combines a node and a student object in one single object.
+        """Combines a node and a student object in one single object.
         student = instance of class Student
         node = instance or inheritance of class Node
         deepcopy = if True, make a deepcopy from node and student object while
@@ -148,8 +141,7 @@ class Combi:
             self.n = node
 
     def get_unique_attr(self, as_dict=False):
-        """
-        Return a list of tuples like [(unique attr name, value), ..] in
+        """Return a list of tuples like [(unique attr name, value), ..] in
         dependence to this Combi-object.
         as_dict = if True, returns it as a ordered dict
         """

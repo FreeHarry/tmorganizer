@@ -3,8 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Starts the launcher when the package is running directly (as main program).
+"""Starts the launcher when the package is running directly (as main program).
 
 You can do this by ...
 
@@ -36,7 +35,7 @@ if not sys.stderr:
     ablib.logkit.init_sys_stderr_redirecting()
 
 # We must have the following import exactly at this point.
-from tmorganizer.launcher import launch  # isort: skip # noqa: E402
+from tmorganizer.launcher import launch  # isort: skip
 
 if __name__ == "__main__":
     launch()

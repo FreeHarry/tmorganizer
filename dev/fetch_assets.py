@@ -3,8 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Download third-party files, which are not part of the repository, if missing.
+"""Download third-party files, which are not part of the repository, if missing.
 
 - Microsoft Visual C++ Redistributable (for the Windows installer)
 - Saxon-HE jars (for the XML to PDF conversion)

@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Shows a rename dialog for various types of data.
-"""
+"""Shows a rename dialog for various types of data."""
 
 import wx
 from ablib.ui.scaling import dlu
@@ -99,9 +97,9 @@ class NameDialog(wx.Dialog):
 
     def commit(self, evt):
         newname = self.get_value()
-        if not self.allow_empty_value and not newname:
-            return
-        elif self.name_collision_func and self.name_collision_func(newname):
+        if (not self.allow_empty_value and not newname) or (
+            self.name_collision_func and self.name_collision_func(newname)
+        ):
             return
         self.close_window(evt)
 

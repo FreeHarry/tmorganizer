@@ -37,7 +37,7 @@ Desktop by default.
 ## Development
 
 Before starting development, checkout the source code from the git-repo and
-create your own dev-branch. Ensure to fullfil the needed
+create your own dev-branch. Ensure to fulfil the needed
 [requirements](#requirements) to develop TMOrganizer.
 
 ### Requirements
@@ -191,9 +191,9 @@ List of files, which currently contain metadata definitions:
   - `web/download.html`
   - `web/builds/latestversion`
 
-## Automatized Build
+## Automated Build
 
-Build all distribution packages collectively and automatized in one single step.
+Build all distribution packages collectively and automated in one single step.
 That is the ...
 - Documentation,
 - Source- and Wheel packages,
@@ -212,7 +212,7 @@ Before start, ensure the [version](#project-metadata-and-versioning) is
 correctly specified, especially if you want to publish the distribution
 collection later.
 
-After all is prepared, run the automatized build with this command:
+After all is prepared, run the automated build with this command:
 
 ```bash
 cd tmorganizer

@@ -3,8 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-The setup_nt module for this project. It uses cx_freeze for building the
+"""The setup_nt module for this project. It uses cx_freeze for building the
 package with the ms-windows executable in it.
 
 See:

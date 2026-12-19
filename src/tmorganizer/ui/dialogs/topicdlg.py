@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Shows a dialog for choosing a topic from the topic catalog.
-"""
+"""Shows a dialog for choosing a topic from the topic catalog."""
 
 import fnmatch
 
@@ -327,13 +325,13 @@ class TopicChoiceDialog(wx.Dialog):
         if not self.topiclist.GetItemCount():
             return self.node.title
         data = self.topiclist.get_selection_data()
-        return data and data.topic or self.node.title
+        return (data and data.topic) or self.node.title
 
     def get_selected_topic_id(self):
         if not self.topiclist.GetItemCount():
             return 0
         data = self.topiclist.get_selection_data()
-        return data and data.idn or self.node.title_id
+        return (data and data.idn) or self.node.title_id
 
     def commit(self, evt):
         if self.btn_ok.IsShown():

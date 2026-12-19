@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Builds a specific listctrl for showing student objects.
-"""
+"""Builds a specific listctrl for showing student objects."""
 
 import wx
 

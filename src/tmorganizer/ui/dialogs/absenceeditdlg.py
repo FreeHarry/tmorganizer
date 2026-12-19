@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Shows a dialog for editing student absences.
-"""
+"""Shows a dialog for editing student absences."""
 
 import wx
 from ablib.ui import theme
@@ -55,8 +53,7 @@ class AbsenceEditDialog(wx.Dialog):
             stbox1,
             -1,
             style=(
-                self.start
-                and wx.adv.DP_DROPDOWN
+                (self.start and wx.adv.DP_DROPDOWN)
                 or wx.adv.DP_DROPDOWN | wx.adv.DP_ALLOWNONE
             ),
         )
@@ -75,8 +72,7 @@ class AbsenceEditDialog(wx.Dialog):
             stbox1,
             -1,
             style=(
-                self.end
-                and wx.adv.DP_DROPDOWN
+                (self.end and wx.adv.DP_DROPDOWN)
                 or wx.adv.DP_DROPDOWN | wx.adv.DP_ALLOWNONE
             ),
         )

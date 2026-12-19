@@ -3,8 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Shows a dialog that allows filtering the student objects inside the
+"""Shows a dialog that allows filtering the student objects inside the
 allocation panel.
 """
 
@@ -29,7 +28,7 @@ class AllocFilterDialog(wx.Dialog):
         # Variables
         self.parent = parent
 
-        # A given funtion, taking no args. It will be called on each change
+        # A given function, taking no args. It will be called on each change
         # inside this popup window. It is used to apply changes at once.
         self.updatefunc = updatefunc
 
@@ -181,7 +180,7 @@ class AllocFilterDialog(wx.Dialog):
         datalist = []  # a list of instances CategoryData
         item_id_states = []
 
-        connector = " {} ".format(conf.SYM_FILTER)
+        connector = f" {conf.SYM_FILTER} "
         sections = [
             # Category, title
             [0, _("Name") + connector + _("Student group")],

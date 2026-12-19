@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Shows a dialog for handling meeting blockers (add, edit, remove, ...).
-"""
+"""Shows a dialog for handling meeting blockers (add, edit, remove, ...)."""
 
 import datetime
 
@@ -67,7 +65,7 @@ class BlockerData:
         date1, date2 = get_date_str(self.start), get_date_str(self.end)
         if date1 == date2:
             return date1
-        return "{} {} {}".format(date1, conf.SYM_ARROW_RIGHT, date2)
+        return f"{date1} {conf.SYM_ARROW_RIGHT} {date2}"
 
 
 class BlockerList(baselist.BaseList):
@@ -206,7 +204,7 @@ class BlockerManager(wx.Dialog):
         else:
             msg = msg.format(
                 mtyp=mtyp,
-                date="{} {} {}".format(date1, conf.SYM_ARROW_RIGHT, date2),
+                date=f"{date1} {conf.SYM_ARROW_RIGHT} {date2}",
             )
         msgdlg = wx.MessageDialog(
             self,
@@ -336,7 +334,7 @@ class BlockerManager(wx.Dialog):
         if not sel:
             return
 
-        # Second user query for savety
+        # Second user query for safety
         msg = ngettext(
             "Remove blocker?", "Remove {num} blockers?", len(sel)
         ).format(num=len(sel))

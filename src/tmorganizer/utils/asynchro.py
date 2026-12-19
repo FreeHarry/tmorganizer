@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Some threading classes for asynchronous processes.
-"""
+"""Some threading classes for asynchronous processes."""
 
 # Import encoding now, to avoid implicit import later.
 # Implicit import within threads may cause LookupError when standard library
@@ -27,8 +25,7 @@ class MonitorThread(threading.Thread):
         super().__init__(target=target, name=name, args=args, kwargs=kwargs)
 
     def wait(self, timeout=None):
-        """
-        Block until another thread calls release() or until the optional timeout
+        """Block until another thread calls release() or until the optional timeout
         occurs. It always returns True, except a timeout occurs. The release
         flag is cleared before returning.
         """
@@ -43,8 +40,7 @@ class MonitorThread(threading.Thread):
         self.stop.set()
 
     def terminate(self):
-        """
-        Terminates the thread and unlock all blockings. The flag 'terminated'
+        """Terminates the thread and unlock all blockings. The flag 'terminated'
         is set to True.
         """
         self.terminated = True

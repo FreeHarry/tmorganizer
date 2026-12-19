@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Functionality to import/export specific files.
-"""
+"""Functionality to import/export specific files."""
 
 import csv
 from pathlib import Path
@@ -285,7 +283,7 @@ def write_nwscheduler_csv_public_talk_schedule(path, nodes):
         student = node.get_student()
         row["Date"] = node.get_dt().strftime("%d/%m/%Y")
         row["Congregation"] = student.congregation or "UNDEFINIERT"
-        row["PublicSpeaker"] = "{} {}".format(node.name[1], node.name[0])
+        row["PublicSpeaker"] = f"{node.name[1]} {node.name[0]}"
         row["OutlineNumber"] = str(node.title_id or "")
         row["OutlineName"] = node.title
         row["Confirmed"] = "TRUE"
@@ -425,12 +423,12 @@ def write_nwscheduler_csv_lmm_schedule(path, mnodes):
             if part_type.endswith("Assistant"):
                 if node.assistants:
                     name = list(node.assistants)[0]
-                    person = "{} {}".format(name[1], name[0])
+                    person = f"{name[1]} {name[0]}"
                 else:
                     continue
                 assignment = f"Partner: {node.title}"
             else:
-                person = "{} {}".format(node.name[1], node.name[0])
+                person = f"{node.name[1]} {node.name[0]}"
                 assignment = node.title
                 if part_type.startswith("Living"):
                     if "Versammlungsbibelstudium" in assignment:

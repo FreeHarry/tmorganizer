@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Shows a dialog for adding/insert new meetings.
-"""
+"""Shows a dialog for adding/insert new meetings."""
 
 import datetime
 
@@ -272,7 +270,7 @@ class AddMeetingDialog(wx.Dialog):
                 self.update_buttons()
                 self.update_summary(None)
 
-        items = ["{}.".format(i) for i in range(1, 5)] + [_("Last")]
+        items = [f"{i}." for i in range(1, 5)] + [_("Last")]
 
         # Show the popup right below or above the button
         pos, size = btn.ClientToScreen((0, 0)), btn.GetSize()
@@ -341,7 +339,7 @@ class AddMeetingDialog(wx.Dialog):
                 if w == 5:
                     items.append(_("Last"))
                 else:
-                    items.append("{}.".format(w))
+                    items.append(f"{w}.")
             self.btn_mweeks.SetLabel("|".join(items) or _("None"))
 
         # Update label of weekdays button
@@ -415,7 +413,7 @@ class AddMeetingDialog(wx.Dialog):
         iterations = self.get_iterations()
 
         # Return empty list, if no days or weeks are given
-        if not wdays or imode == 1 and not mweeks:
+        if not wdays or (imode == 1 and not mweeks):
             return dates
 
         # Define end-checker

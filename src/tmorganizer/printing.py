@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Implement the printing service.
-"""
+"""Implement the printing service."""
 
 import atexit
 import codecs
@@ -79,7 +77,7 @@ def clear_colors(xsldata):
         if value.lower().startswith("<xsl:attribute"):
             onelinevalue = XSL_SEARCHER["sep"].sub("", value)
             if XSL_SEARCHER["color_attr"].search(onelinevalue):
-                value = "<!-- {} -->".format(value)
+                value = f"<!-- {value} -->"
             elif XSL_SEARCHER["border_attr"].search(onelinevalue):
                 value += (
                     '<xsl:attribute name="border-color">black</xsl:attribute>'
@@ -120,7 +118,7 @@ class XMLBase:
             return ""
         sl = []
         for a, value in sorted(attr.items()):
-            sl.append('{}="{}"'.format(a, ubase.escape_html(value)))
+            sl.append(f'{a}="{ubase.escape_html(value)}"')
         return " " + " ".join(sl)
 
     # ========== #
@@ -129,16 +127,16 @@ class XMLBase:
         # Build xml line
         if text is None and not attr:
             if tag:
-                line = "<{}>".format(tag)
+                line = f"<{tag}>"
             else:
                 line = ""  # an empty line
         elif text is None:
             sattr = self.__conv_attr_dict2str(attr)
-            line = "<{}{}>".format(tag, sattr)
+            line = f"<{tag}{sattr}>"
         else:
             sattr = self.__conv_attr_dict2str(attr)
             etext = ubase.escape_html(text)
-            line = "<{}{}>{}</{}>".format(tag, sattr, etext, tag)
+            line = f"<{tag}{sattr}>{etext}</{tag}>"
 
         # Reduce level
         closing_tag = tag.startswith("/")
@@ -163,8 +161,7 @@ class XMLBase:
 
 class ContextNode:
     def __init__(self):
-        """
-        Represent an context node of the context data used in a Jinja template
+        """Represent an context node of the context data used in a Jinja template
         render engine.
         """
         self.children = []
@@ -229,7 +226,7 @@ class PrintBase:
                 Path(templatepath).read_text(encoding=encoding)
             )
             # Write
-            templatepath = "{}_no_colors.tmp".format(templatepath)
+            templatepath = f"{templatepath}_no_colors.tmp"
             Path(templatepath).write_text(xsldata, encoding=encoding)
             _temporary_paths.append(templatepath)
 
@@ -281,9 +278,7 @@ class PrintBase:
 
         pdfdir = Path(pdfpath).parent
         if not pdfdir.exists():
-            raise PrintError(
-                "Pdf output dir '{}' does not exist!".format(pdfdir)
-            )
+            raise PrintError(f"Pdf output dir '{pdfdir}' does not exist!")
         elif Path(pdfpath).exists():
             ubase.remove_path(pdfpath, silent=False)
 
@@ -331,12 +326,12 @@ class PrintBase:
             echo("Call converter with following options ...")
             echo("=" * 41)
             echo("")
-            echo("Converter: '{}'".format(converter))
-            echo("Template : '{}'".format(templatepath))
-            echo("Xml data : '{}'".format(xmlpath))
-            echo("Pdf temp : '{}'".format(pdfpath_temp))
-            echo("Pdf dest : '{}'".format(pdfpath))
-            echo("Language : '{}'".format(printlang))
+            echo(f"Converter: '{converter}'")
+            echo(f"Template : '{templatepath}'")
+            echo(f"Xml data : '{xmlpath}'")
+            echo(f"Pdf temp : '{pdfpath_temp}'")
+            echo(f"Pdf dest : '{pdfpath}'")
+            echo(f"Language : '{printlang}'")
             echo("")
             echo("=" * 17)
             echo("Run converter ...")
@@ -379,8 +374,7 @@ class PrintBase:
 
 class PrintTemplate(PrintBase):
     def __init__(self, parent, title, data):
-        """
-        Prints a standard template.
+        """Prints a standard template.
         parent = a widget object that works as a parent
         title = the title of the template
         data = a [unsorted] list of node objects
@@ -450,7 +444,7 @@ class PrintTemplate(PrintBase):
                     xml.add(key)
                     for subkey, subvalue in value:
                         xml.add(subkey, subvalue)
-                    xml.add(r"/{}".format(key))
+                    xml.add(rf"/{key}")
                 else:
                     # Create the element
                     xml.add(key, value)
@@ -554,7 +548,7 @@ class PrintTemplate(PrintBase):
                 self._err_message(_("No printing data found!"))
                 return
 
-        # Get the current template filename or an empty sting, if xml is on
+        # Get the current template filename or an empty string, if xml is on
         if xml_output:
             template = ""
             templatepath = None
@@ -662,8 +656,7 @@ class PrintTemplate(PrintBase):
 
 class PrintStudents(PrintBase):
     def __init__(self, parent, title, data):
-        """
-        Prints a student template.
+        """Prints a student template.
         parent = a widget object that works as a parent
         title = the title of the template
         data = a list of students

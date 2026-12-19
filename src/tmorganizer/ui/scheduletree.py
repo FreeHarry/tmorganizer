@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Constructs the specific schedule treectrl for displaying a project tree.
-"""
+"""Constructs the specific schedule treectrl for displaying a project tree."""
 
 import datetime
 import logging
@@ -60,7 +58,7 @@ COLUMNS = (
         40,
         wx.ALIGN_CENTER,
         getter=lambda d: (
-            isinstance(d, units.JNode) and d.get_study_str(mode=1) or ""
+            (isinstance(d, units.JNode) and d.get_study_str(mode=1)) or ""
         ),
         bmp_name="study",
     ),
@@ -160,10 +158,10 @@ class ScheduleTree(basetree.BaseTree):
         def fill_levels(level, datalist):
             for node in datalist:
                 # Build attributes
-                name = ""  # always emtpy on schedule tree!
-                if isinstance(node, units.MNode):
-                    container = True
-                elif isinstance(node, units.FNode):
+                name = ""  # always empty on schedule tree!
+                if isinstance(node, units.MNode) or isinstance(
+                    node, units.FNode
+                ):
                     container = True
                 elif isinstance(node, units.JNode):
                     container = False
@@ -202,9 +200,7 @@ class ScheduleTree(basetree.BaseTree):
             if (
                 conf.opt["display/foldExpiredMtg"][0]
                 and meeting.get_dt() < collaps_dt
-            ):
-                self.Collapse(item)  # collapse again
-            elif conf.opt["display/foldBlckMtg"] and meeting.is_blocked():
+            ) or (conf.opt["display/foldBlckMtg"] and meeting.is_blocked()):
                 self.Collapse(item)  # collapse again
 
     # ========== #
@@ -511,10 +507,9 @@ class ScheduleTree(basetree.BaseTree):
     def is_valid_drop_data(self, dropdata):
         dragdata = self.dragwin.data
         dragstudent = dragdata.s
-        if not self.dragwin.from_outside and dragdata.n == dropdata.n:
-            return False
-        elif self.dragwin.from_outside and dragstudent.get_absence(
-            dropdata.n.get_dt()
+        if (not self.dragwin.from_outside and dragdata.n == dropdata.n) or (
+            self.dragwin.from_outside
+            and dragstudent.get_absence(dropdata.n.get_dt())
         ):
             return False
 

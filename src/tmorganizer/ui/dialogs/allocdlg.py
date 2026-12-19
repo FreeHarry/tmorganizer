@@ -3,9 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Shows the allocation dialog that is shown during drag-and-drop operation.
-"""
+"""Shows the allocation dialog that is shown during drag-and-drop operation."""
 
 import copy
 
@@ -433,7 +431,7 @@ class AllocDialog(wx.Dialog):
         title = self.node.get_trimmed_title(1)
         name = self.node.get_name_str() or _("No name")
         assistants = self.node.get_assistants_str_full()
-        msg = "{}\n{}".format(title, name)
+        msg = f"{title}\n{name}"
         if assistants:
             msg += " + " + assistants
         self.st1.SetLabel(msg)

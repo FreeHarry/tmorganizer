@@ -3,8 +3,7 @@
 # MIT License
 # ============================================================================ #
 
-"""
-Builds the category list that shows the categories definied in project
+"""Builds the category list that shows the categories defined in project
 properties.
 """
 
@@ -31,8 +30,7 @@ COLUMNS = (
 
 class CategoryData:
     def __init__(self, category, typ, value):
-        """
-        Holds the data for the category list.
+        """Holds the data for the category list.
         category = the category of the data
                    (0=Student groups, 1=Assignment types, 2=Assistant types)
         typ = the typ of the line
