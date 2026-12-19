@@ -23,7 +23,7 @@ import ablib.ui.scrollmsgdialog
 import wx
 from ablib.ui.scaling import dlu
 
-from tmorganizer import PKG_INFO, conf, i18n
+from tmorganizer import PKG_INFO, conf
 from tmorganizer.ui.dialogs import maildlg
 from tmorganizer.utils import admin, replagent, ubase
 
@@ -69,6 +69,35 @@ END:VCALENDAR
 # Logging options
 LOG_WIDTH = 111
 LOG_INDENT = 31
+
+# ============================================================================ #
+# Notification texts (per active language)
+
+
+def get_notify_subject():
+    """Returns the notification subject to the current active language"""
+    default = _("! Notification to your Assignment !")
+    return conf.opt["email/notifySubj"].setdefault(
+        conf.transl.language, default
+    )
+
+
+def get_notify_msg():
+    """Returns the notification message to the current active language"""
+    return conf.opt["email/notifyMsg"].setdefault(
+        conf.transl.language, conf.NOTIFY_MSG_HTML
+    )
+
+
+def set_notify_subject(subject):
+    """Set the current active language notification subject"""
+    conf.opt["email/notifySubj"][conf.transl.language] = subject
+
+
+def set_notify_msg(msg):
+    """Set the current active language notification message"""
+    conf.opt["email/notifyMsg"][conf.transl.language] = msg
+
 
 # ============================================================================ #
 # Email notification logging
@@ -534,12 +563,10 @@ class EmailNotification(Email):
                 mapping.update(globalcomment=_globalcomment[0])
 
                 # Form and build subject
-                subject = self.form_text(
-                    i18n.get_notify_subject(), mapping=mapping
-                )
+                subject = self.form_text(get_notify_subject(), mapping=mapping)
 
                 # Form and build html-message
-                msg = self.form_html(i18n.get_notify_msg(), mapping=mapping)
+                msg = self.form_html(get_notify_msg(), mapping=mapping)
                 msg_part = MIMEText(msg, _subtype="html", _charset="utf-8")
                 log(
                     logger.info,

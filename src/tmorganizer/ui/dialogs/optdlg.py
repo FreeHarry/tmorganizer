@@ -732,14 +732,14 @@ class Email(wx.Panel):
         dlg = mailformatdlg.MailFormatDialog(
             self,
             _("Edit e-mail notification format"),
-            i18n.get_notify_subject(),
-            i18n.get_notify_msg(),
+            mailing.get_notify_subject(),
+            mailing.get_notify_msg(),
         )
         if dlg.ShowModal() != wx.ID_OK:
             return
 
-        i18n.set_notify_subject(dlg.get_subject())
-        i18n.set_notify_msg(dlg.get_html_message())
+        mailing.set_notify_subject(dlg.get_subject())
+        mailing.set_notify_msg(dlg.get_html_message())
 
     def open_logfile(self, evt):
         logmsg = ""

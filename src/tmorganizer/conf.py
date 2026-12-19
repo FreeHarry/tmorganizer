@@ -11,19 +11,24 @@ import calendar
 import datetime
 import os
 import re
+import shutil
 import sys
+import uuid
 from pathlib import Path
 
+import ablib.cfgfile
 import ablib.logkit
+import ablib.ospath
+import ablib.pkginfo
 import ablib.ui.dim
 import wx
 import wx.dataview
 import wx.html
+from ablib.g11n import Translation
 from ablib.ui import theme
 from wx.lib import scrolledpanel as scrollPanel
 
-from tmorganizer import PKG_INFO, i18n
-from tmorganizer.utils import ubase
+from tmorganizer import PKG_INFO
 
 # The color definitions like {name: (light theme, dark theme)}. Instead of a
 # rgb value a system color id can be given.
@@ -60,11 +65,91 @@ COLORS = {
 theme.add_colors(COLORS)
 
 # ============================================================================ #
+# Bootstrap functions
+
+
+def get_user_config_dir():
+    """Return the user config directory"""
+    path = ablib.ospath.user_config_dir(
+        PKG_INFO["name"], PKG_INFO["brand"], True
+    )
+    curversion = ablib.pkginfo.Version(PKG_INFO["version"])
+    if curversion.is_prerelease:
+        path = path.with_name(path.name + "-beta")
+    return path
+
+
+def load_options(fname, default, version):
+    opt = ablib.cfgfile.CfgFile(fname, PKG_INFO["title"])
+    opt.load(default, sort=True)
+    # opt.reset(default, "dimensions", "perspective")
+
+    # Set the application Id if it not already exists
+    if not opt["appId"]:
+        opt["appId"] = str(uuid.uuid4())
+
+    # Update options if saved version is outdated
+    curversion = ablib.pkginfo.Version(version)
+    savedversion = ablib.pkginfo.Version(opt.get("version") or version)
+    if curversion != savedversion:
+        if savedversion < ablib.pkginfo.Version("1.6"):
+            opt.reset(default)
+
+        if savedversion < ablib.pkginfo.Version("1.7"):
+            old2new_names = {  # options were renamed in this version!
+                "slist/showInactvUser": "slist/showAllStudents",
+                "print/pdfToPath": "print/openSaveDlg",
+            }
+            opt.rename(old2new_names)
+            opt.reset(default, "print/userTempDir", "print/convCmd")
+
+            # Remove old dirs and files
+            for path in (
+                Path(APPDIR, "backup"),
+                TEMPLDIR / "user",
+                TEMPLDIR / "default",
+                CONFIGDIR / "language",
+            ):
+                if path.is_dir():
+                    shutil.rmtree(path, ignore_errors=True)
+                else:
+                    path.unlink(missing_ok=True)
+
+        if savedversion < ablib.pkginfo.Version("2.0b1"):
+            old2new_names = {  # options were renamed in this version!
+                "general/showNotesAtOpen": "props/showNotesAtOpen",
+            }
+            opt.rename(old2new_names)
+            opt.reset(
+                default,
+                "dimensions",
+                "email/notifyMsg",
+                "alist/sgroupsSel",
+                "alist/atypesSel",
+            )
+            opt["lastFile"] = opt["lastFile"][1]
+
+        if savedversion < ablib.pkginfo.Version("2.5"):
+            opt.reset(default, "perspective")
+
+        if savedversion < ablib.pkginfo.Version("2.7.2"):
+            opt.reset(default, "general/cloudDirs")
+
+        if savedversion < ablib.pkginfo.Version("2.7.4"):
+            opt.reset(default, "print/outputPaths")
+
+    # Tidy orphaned options; do it if all modifications/adaptions done
+    opt.tidy(default)
+    opt["version"] = str(curversion)
+    return opt
+
+
+# ============================================================================ #
 
 # Default paths
 APPDIR = PKG_INFO["initdir"]
 CONFIGDIR = Path(APPDIR, "config")
-CONFIGDIR_USER = ubase.get_user_config_dir()
+CONFIGDIR_USER = get_user_config_dir()
 CONFIGFILE = CONFIGDIR_USER / "options.cfg"
 TEMPLDIR = Path(APPDIR, "templates")
 TEMPLDIR_USER = CONFIGDIR_USER / "templates"
@@ -89,25 +174,35 @@ ablib.logkit.init_logging(sys.stdout)
 # Language, locale and translation settings
 LOCALEDIR = Path(APPDIR, "locale")
 LANGFILE = CONFIGDIR_USER / "language"
-transl = i18n.Translation(LANGFILE, LOCALEDIR, PKG_INFO["name"])
+transl = Translation(LANGFILE, LOCALEDIR, PKG_INFO["name"])
 transl.init_translation()
 
 # ============================================================================ #
 
+
+def get_msg_scheme(name):
+    """Return a message scheme from the given name"""
+    lang = transl.language
+    path = Path(CONFIGDIR, "schemes", lang, name)
+    if not lang or not path.exists():
+        path = Path(CONFIGDIR, "schemes", "en", name)
+    return path.read_text(encoding="utf-8").strip()
+
+
 # Load message schemes (in current initialized language if possible)
-NOTIFY_MSG_HTML = i18n.get_msg_scheme(r"notification.html")
-NOTIFY_ICS_DESC = i18n.get_msg_scheme(r"notification_ics_desc.txt")
-DETAILS_N_TEMPLATE = i18n.get_msg_scheme(r"details_node.html")
-DETAILS_N_TEMPLATE_WITH_BLOCKER = i18n.get_msg_scheme(
+NOTIFY_MSG_HTML = get_msg_scheme(r"notification.html")
+NOTIFY_ICS_DESC = get_msg_scheme(r"notification_ics_desc.txt")
+DETAILS_N_TEMPLATE = get_msg_scheme(r"details_node.html")
+DETAILS_N_TEMPLATE_WITH_BLOCKER = get_msg_scheme(
     r"details_node_with_blocker.html"
 )
-DETAILS_S_TEMPLATE = i18n.get_msg_scheme(r"details_student.html")
-DETAILS_S_TEMPLATE_2 = i18n.get_msg_scheme(r"details_student2.html")
-PROJECT_INFO_TEMPLATE = i18n.get_msg_scheme(r"project_info.html")
-MMANANGER_INFO_TEMPLATE = i18n.get_msg_scheme(r"mmananger_info.html")
-MULTI_ALLOCATE_INFO_TEMPLATE = i18n.get_msg_scheme(r"multi_allocate_info.html")
-ABOUT_INFO_TEMPLATE = i18n.get_msg_scheme(r"about_info.html")
-UPDATE_INFO_TEMPLATE = i18n.get_msg_scheme(r"update_info.html")
+DETAILS_S_TEMPLATE = get_msg_scheme(r"details_student.html")
+DETAILS_S_TEMPLATE_2 = get_msg_scheme(r"details_student2.html")
+PROJECT_INFO_TEMPLATE = get_msg_scheme(r"project_info.html")
+MMANANGER_INFO_TEMPLATE = get_msg_scheme(r"mmananger_info.html")
+MULTI_ALLOCATE_INFO_TEMPLATE = get_msg_scheme(r"multi_allocate_info.html")
+ABOUT_INFO_TEMPLATE = get_msg_scheme(r"about_info.html")
+UPDATE_INFO_TEMPLATE = get_msg_scheme(r"update_info.html")
 
 # Default options
 OPT_DEFAULT = dict(
@@ -241,7 +336,7 @@ OPT_DEFAULT = dict(
 # ============================================================================ #
 
 # Set current options
-opt = ubase.load_options(CONFIGFILE, OPT_DEFAULT, PKG_INFO["version"])
+opt = load_options(CONFIGFILE, OPT_DEFAULT, PKG_INFO["version"])
 opt["dimensions"] = ablib.ui.dim.Dimension(opt["dimensions"])  # initialize it
 
 # Active project; will be set later after a projectfile is loaded

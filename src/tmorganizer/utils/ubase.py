@@ -19,79 +19,14 @@ import time
 import uuid
 from pathlib import Path
 
-import ablib.cfgfile
 import ablib.ospath
-import ablib.pkginfo
 import ablib.ui.clipboard
 import psutil
 import wx
 
-from tmorganizer import PKG_INFO, conf
+from tmorganizer import conf
 
 logger = logging.getLogger(__name__)
-
-# ============================================================================ #
-# Options handling
-
-
-def load_options(fname, default, version):
-    opt = ablib.cfgfile.CfgFile(fname, PKG_INFO["title"])
-    opt.load(default, sort=True)
-    # opt.reset(default, "dimensions", "perspective")
-
-    # Set the application Id if it not already exists
-    if not opt["appId"]:
-        opt["appId"] = str(get_uuid())
-
-    # Update options if saved version is outdated
-    curversion = ablib.pkginfo.Version(version)
-    savedversion = ablib.pkginfo.Version(opt.get("version") or version)
-    if curversion != savedversion:
-        if savedversion < ablib.pkginfo.Version("1.6"):
-            opt.reset(default)
-
-        if savedversion < ablib.pkginfo.Version("1.7"):
-            old2new_names = {  # options were renamed in this version!
-                "slist/showInactvUser": "slist/showAllStudents",
-                "print/pdfToPath": "print/openSaveDlg",
-            }
-            opt.rename(old2new_names)
-            opt.reset(default, "print/userTempDir", "print/convCmd")
-
-            # Remove old dirs and files
-            remove_path(conf.APPDIR, "backup")
-            remove_path(conf.TEMPLDIR, "user")
-            remove_path(conf.TEMPLDIR, "default")
-            remove_path(conf.CONFIGDIR, "language")
-
-        if savedversion < ablib.pkginfo.Version("2.0b1"):
-            old2new_names = {  # options were renamed in this version!
-                "general/showNotesAtOpen": "props/showNotesAtOpen",
-            }
-            opt.rename(old2new_names)
-            opt.reset(
-                default,
-                "dimensions",
-                "email/notifyMsg",
-                "alist/sgroupsSel",
-                "alist/atypesSel",
-            )
-            opt["lastFile"] = opt["lastFile"][1]
-
-        if savedversion < ablib.pkginfo.Version("2.5"):
-            opt.reset(default, "perspective")
-
-        if savedversion < ablib.pkginfo.Version("2.7.2"):
-            opt.reset(default, "general/cloudDirs")
-
-        if savedversion < ablib.pkginfo.Version("2.7.4"):
-            opt.reset(default, "print/outputPaths")
-
-    # Tidy orphaned options; do it if all modifications/adaptions done
-    opt.tidy(default)
-    opt["version"] = str(curversion)
-    return opt
-
 
 # ============================================================================ #
 # Identities
@@ -250,17 +185,6 @@ def get_abs_dir(path, cwd=None):
             os.path.expandvars(cwd.rstrip("/")), os.path.expandvars(path)
         )
     return os.path.normpath(joinpath)
-
-
-def get_user_config_dir():
-    """Return the user config directory"""
-    path = ablib.ospath.user_config_dir(
-        PKG_INFO["name"], PKG_INFO["brand"], True
-    )
-    curversion = ablib.pkginfo.Version(PKG_INFO["version"])
-    if curversion.is_prerelease:
-        path = path.with_name(path.name + "-beta")
-    return path
 
 
 def get_files2dir(path, sublevel=0, pattern=None):

@@ -8,10 +8,8 @@ Supports i18n for this package.
 """
 
 import xml.etree.ElementTree
-from pathlib import Path
 
-# We also import ``Translation`` for implicit use.
-from ablib.g11n import Translation, get_wx_language_info  # noqa: F401
+from ablib.g11n import get_wx_language_info
 
 from tmorganizer import conf
 
@@ -49,40 +47,6 @@ def get_lang_name(language):
 
 
 # ============================================================================ #
-
-
-def get_notify_subject():
-    """Returns the notification subject to the current active language"""
-    default = _("! Notification to your Assignment !")
-    return conf.opt["email/notifySubj"].setdefault(
-        conf.transl.language, default
-    )
-
-
-def get_notify_msg():
-    """Returns the notification message to the current active language"""
-    return conf.opt["email/notifyMsg"].setdefault(
-        conf.transl.language, conf.NOTIFY_MSG_HTML
-    )
-
-
-def set_notify_subject(subject):
-    """Set the current active language notification subject"""
-    conf.opt["email/notifySubj"][conf.transl.language] = subject
-
-
-def set_notify_msg(msg):
-    """Returns the current active language notification message"""
-    conf.opt["email/notifyMsg"][conf.transl.language] = msg
-
-
-def get_msg_scheme(name):
-    """Return a message scheme from the given name"""
-    lang = conf.transl.language
-    path = Path(conf.CONFIGDIR, "schemes", lang, name)
-    if not lang or not path.exists():
-        path = Path(conf.CONFIGDIR, "schemes", "en", name)
-    return path.read_text(encoding="utf-8").strip()
 
 
 def get_studies_from_xml():

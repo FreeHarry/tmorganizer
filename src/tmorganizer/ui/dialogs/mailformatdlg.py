@@ -15,7 +15,7 @@ import wx
 from ablib.ui import theme
 from wx import stc as stc
 
-from tmorganizer import conf, i18n
+from tmorganizer import conf, mailing
 from tmorganizer.utils import ubase
 
 # ============================================================================ #
@@ -143,7 +143,7 @@ class MailFormatDialog(wx.Dialog):
             ablib.ospath.open_default_webbrowser(url)
 
     def set_defaults(self, evt):
-        self.subject_view.ChangeValue(i18n.get_notify_subject())
+        self.subject_view.ChangeValue(mailing.get_notify_subject())
         self.textview.SetText(conf.NOTIFY_MSG_HTML)
         self.textview.SetFocus()
 
