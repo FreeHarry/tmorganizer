@@ -1,0 +1,387 @@
+"""Tests for the meeting import dialog and other small dialogs."""
+
+import datetime
+from collections.abc import Callable
+
+import pytest
+import wx
+
+from tests import factory
+from tests.conftest import Evt, Modals, flush_events
+from tmorganizer import conf
+from tmorganizer.core import project, units
+from tmorganizer.ui.dialogs import (
+    conflictdlg,
+    importdlg,
+    mailformatdlg,
+    propdlg,
+)
+
+
+def epub_meetings(proj: project.Project) -> list:
+    """Return import data: one new, one equal and one unequal meeting."""
+    existing = sorted(m for m in proj.meetings if m.mtyp == factory.LMM)
+    later = factory.FIRST_MEETING + datetime.timedelta(weeks=52)
+    unequal = units.MNode(existing[1].get_dt())
+    unequal.add_child(units.FNode("Extra section"))
+    return [
+        (factory.make_meeting(later), {"language": ["en"]}),
+        (factory.make_meeting(existing[0].get_dt()), {}),
+        (unequal, {"language": ["en"]}),
+    ]
+
+
+def import_dialog(
+    frame: wx.Frame, proj: project.Project
+) -> importdlg.ImportDialog:
+    """Return an import dialog with its list filled."""
+    dlg = importdlg.ImportDialog(frame, "Import", epub_meetings(proj), 1)
+    flush_events()
+    return dlg
+
+
+def select_states(dlg: importdlg.ImportDialog, *states: int) -> None:
+    """Select the meetings whose import state is one of ``states``."""
+    dlg.importlist.select_all(False)
+    dlg.importlist.select_by_function(lambda d: d.get_state() in states)
+
+
+# ============================================================================ #
+# Meeting import
+
+
+def test_import_states(frame: wx.Frame, proj: project.Project) -> None:
+    dlg = import_dialog(frame, proj)
+    states = sorted(d.get_state_str() for d in dlg.importlist.get_all_data())
+    assert states == ["Existing", "Existing, unequal!", "New"]
+    for item_id in range(dlg.importlist.GetItemCount()):
+        assert dlg.importlist.OnGetItemAttr(item_id)
+        assert dlg.importlist.OnGetItemImage(item_id) >= 0
+    data = dlg.importlist.get_all_data()[0]
+    assert data.get_dt_str()
+    assert data.lang in {"en", "Unknown"}
+
+
+def test_import_time_and_selection(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    dlg = import_dialog(frame, proj)
+    dlg.time_changed(Evt())
+    assert modals.titles()[-1].startswith("Information")
+    dlg.cache_changed(Evt())
+    assert not dlg.cmb1.IsEnabled()
+    select_states(dlg, 0)
+    dlg.cache_changed(Evt())
+    assert dlg.cmb1.IsEnabled()
+    dlg.cmb1.SetSelection(2)
+    dlg.timectrl.SetTime(18, 30, 15)
+    dlg.time_changed(Evt())
+    (meeting,) = dlg.get_sel_meetings()
+    assert meeting.get_dt().weekday() == 2
+    assert (meeting.get_dt().hour, meeting.get_dt().minute) == (18, 30)
+
+
+def test_import_commit(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    dlg = import_dialog(frame, proj)
+    dlg.commit(Evt(GetId=wx.ID_OK))
+    select_states(dlg, 2)
+    dlg.commit(Evt(GetId=wx.ID_OK))
+    assert len(modals.titles()) == 2
+    select_states(dlg, 0, 1)
+    modals.push(wx.ID_NO)
+    dlg.commit(Evt(GetId=wx.ID_OK))
+    assert not modals.ended
+    dlg.cmb3.SetSelection(2)
+    modals.push(wx.ID_YES)
+    dlg.commit(Evt(GetId=wx.ID_OK))
+    assert modals.ended == [wx.ID_OK]
+    new, updated, unequal = dlg.get_sel_sep_meetings()
+    assert (len(new), len(updated), unequal) == (1, 1, [])
+    assert conf.p.attributes["cur_mimp_tvalues"][1][3] == 2
+    gaps = [n.gap for n in new[0].iter_all() if isinstance(n, units.JNode)]
+    assert 2 in gaps
+
+
+# ============================================================================ #
+# Project properties
+
+
+def enter(value: str) -> Callable[[wx.Dialog], int]:
+    """Return an answer for a name dialog entering ``value``."""
+
+    def answer(dlg: wx.Dialog) -> int:
+        dlg.tc1.SetValue(value)
+        return wx.ID_OK
+
+    return answer
+
+
+def properties(
+    frame: wx.Frame, proj: project.Project
+) -> propdlg.PropertiesDialog:
+    """Return a properties dialog of the project with its lists filled."""
+    dlg = propdlg.PropertiesDialog(frame, proj.properties, page=1)
+    flush_events()
+    return dlg
+
+
+def select_value(page: propdlg.Categories, value: object) -> None:
+    """Select only the category row showing ``value``."""
+    page.categorylist.select_all(False)
+    page.categorylist.select_by_function(lambda d: d.value == value)
+
+
+def test_properties_general_and_notes(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    dlg = properties(frame, proj)
+    dlg.win1.tc1.SetValue("Example South")
+    dlg.win1.tc2.SetValue("New description")
+    dlg.win5.tc1.SetValue("New notes")
+    dlg.win5.cb1.SetValue(True)
+    dlg.page_changed(Evt())
+    dlg.commit(Evt(GetId=wx.ID_OK))
+    assert proj.properties["congregation"] == "Example South"
+    assert proj.students.get(("Gum", "Gustav")).congregation == "Example North"
+    assert proj.properties["notes"] == "New notes"
+    assert conf.opt["props/showNotesAtOpen"] is True
+    assert dlg.is_modify
+    assert modals.ended == [wx.ID_OK]
+
+
+def test_properties_unchanged(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    dlg = properties(frame, proj)
+    dlg.commit(Evt(GetId=wx.ID_OK))
+    assert not dlg.is_modify
+    dlg.close_window(Evt(GetId=wx.ID_CANCEL))
+    assert modals.ended[-1] == wx.ID_CANCEL
+
+
+def test_properties_category_renames(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    dora = proj.students.get(("Dogwood", "Dora"))
+    talk = next(n for n in proj.meetings.sorted(True) if n.typ == 6)
+    talk.typ = "Interview"
+    conversation = next(n for n in proj.meetings.sorted(True) if n.assistants)
+    dlg = properties(frame, proj)
+    page = dlg.win2
+    modals.pick("Add assistant type")
+    modals.push(enter("Helper"))
+    page.popup_menu(Evt(GetEventObject=page.tb1))
+    assistant = next(iter(conversation.assistants))
+    conversation.assistants[assistant] = "Helper"
+
+    for old, new in (
+        ("Readers", "Lectors"),
+        ("Interview", "Talk show"),
+        ("Helper", "Partner"),
+    ):
+        select_value(page, old)
+        modals.push(enter(new))
+        page.key_stroke(Evt(GetKeyCode=wx.WXK_F2))
+    select_value(page, "Lectors")
+    modals.push(enter("Lectors"))
+    page.rename_item()
+    assert modals.titles()[-1].startswith("Error")
+    select_value(page, 1)
+    page.rename_item()
+    dlg.commit(Evt(GetId=wx.ID_OK))
+    assert "Lectors" in dora.groups
+    assert talk.typ == "Talk show"
+    assert conversation.assistants[assistant] == "Partner"
+    assert "Lectors" in proj.properties["categories"].sgroups
+
+
+def test_properties_category_add_and_delete(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    dora = proj.students.get(("Dogwood", "Dora"))
+    talk = next(n for n in proj.meetings.sorted(True) if n.typ == 6)
+    talk.typ = "Interview"
+    dlg = properties(frame, proj)
+    page = dlg.win2
+    for title, name in (
+        ("Student groups", "Cleaners"),
+        ("Assignment types", "Video"),
+        ("Assistant types", "Helper"),
+    ):
+        select_value(page, title)
+        modals.push(enter(name))
+        page.rename_item()
+    modals.push(enter("Cleaners"))
+    page.add_student_group()
+    assert modals.titles()[-1].startswith("Error")
+    page.categorylist.select_all(False)
+    page.delete_items()
+    page.categorylist.select_by_function(
+        lambda d: d.value in {"Readers", "Interview", "Helper", 1}
+    )
+    modals.push(wx.ID_NO, wx.ID_YES)
+    page.delete_items()
+    page.key_stroke(Evt(GetKeyCode=wx.WXK_DELETE))
+    dlg.commit(Evt(GetId=wx.ID_OK))
+    assert "Readers" not in dora.groups
+    assert talk.typ == 0
+    categories = proj.properties["categories"]
+    assert "Cleaners" in categories.sgroups
+    assert "Video" in categories.atypes
+    assert "Helper" not in categories.asstypes
+
+
+def test_properties_studies(frame: wx.Frame, proj: project.Project) -> None:
+    conf.opt["props/activeStudySrc"] = "th"
+    dlg = properties(frame, proj)
+    page = dlg.win3
+    page.tview.SetValue("  1. Reading   aloud \n\n- Good  questions")
+    page.trim_studies(None)
+    assert page.tview.GetValue() == "Reading aloud\nGood questions"
+    page.check_box1(Evt(IsChecked=False))
+    other = 1 - page.cursel
+    page.cmb1.SetSelection(other)
+    page.combo_box1(Evt())
+    page.check_box1(Evt(IsChecked=True))
+    page.focus_text_view()
+    dlg.commit(Evt(GetId=wx.ID_OK))
+    assert proj.properties["studies"]["th"] == [
+        "Reading aloud",
+        "Good questions",
+    ]
+    assert conf.opt["props/activeStudySrc"] == conf.STUDY_SOURCES_LIST[other]
+
+
+def test_properties_topics(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    dlg = properties(frame, proj)
+    page = dlg.win4
+    assert page.cursel == "Public talks"
+    page.tview.SetValue(" 12. Hope  for everyone\n\n3 Peace")
+    page.trim_topics(None)
+    modals.push(enter("Service talks"))
+    page.add_category()
+    page.tview.SetValue("Zeal")
+    page.combo_box1(Evt(GetString="Public talks"))
+    assert page.tview.GetValue() == "Hope for everyone\nPeace"
+    modals.push(enter("Talks"))
+    page.rename_category()
+    modals.push(wx.ID_NO)
+    page.delete_category()
+    page.combo_box1(Evt(GetString="Service talks"))
+    modals.push(wx.ID_YES)
+    page.delete_category()
+    page.focus_text_view()
+    dlg.commit(Evt(GetId=wx.ID_OK))
+    assert proj.properties["topics"] == {
+        "Talks": ["Hope for everyone", "Peace"]
+    }
+
+
+def test_properties_topics_empty(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    proj.properties["topics"].clear()
+    dlg = properties(frame, proj)
+    page = dlg.win4
+    assert page.cursel == ""
+    page.delete_category()
+    page.tview.SetValue("Loose topic")
+    modals.push(wx.ID_YES)
+    page.delete_category()
+    assert page.tview.IsEmpty()
+    dlg.commit(Evt(GetId=wx.ID_OK))
+    assert proj.properties["topics"] == {}
+
+
+# ============================================================================ #
+# Mail format
+
+
+def test_mail_format_dialog(frame: wx.Frame, offline: list[str]) -> None:
+    dlg = mailformatdlg.MailFormatDialog(
+        frame, "Format", "Subject", "<p>Body</p>"
+    )
+    dlg.preview_html(None)
+    (url,) = offline
+    assert url.startswith("file:")
+    assert url.endswith(".html")
+    dlg.set_defaults(None)
+    assert dlg.get_subject()
+    assert dlg.get_html_message() == conf.NOTIFY_MSG_HTML
+    dlg.commit(Evt(GetId=wx.ID_OK))
+    dlg.Destroy()
+
+
+# ============================================================================ #
+# Conflicts
+
+
+def lmm_week(proj: project.Project, n: int) -> list:
+    """Return the meeting and nodes of meeting week ``n``."""
+    meetings = sorted(m for m in proj.meetings if m.mtyp == factory.LMM)
+    return [meetings[n], *meetings[n]]
+
+
+def conflicting(proj: project.Project) -> units.Node:
+    """Return a changed reading that triggers every kind of warning."""
+    reading = lmm_week(proj, 2)[5].get_deepcopy()
+    reading.name = ("Alder", "Anton")
+    reading.assistants = {("Dogwood", "Dora"): 1, ("Cedar", "Clara"): 2}
+    day = reading.get_dt().date()
+    proj.students.get(("Dogwood", "Dora")).absences[day, day] = ""
+    proj.students.get(("Alder", "Anton")).amsg = "Only short parts"
+    return reading
+
+
+def test_conflicts_shown(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    conf.opt["warning/forAssigned"] = True
+    reading = conflicting(proj)
+    shown = []
+
+    def inspect(dlg: wx.Dialog) -> int:
+        lst = dlg.conflictlist
+        for item_id in range(lst.GetItemCount()):
+            data = lst.get_data_from_index(item_id)
+            shown.append((data.ctyp, data.get_conflict_msg()))
+            assert lst.OnGetItemImage(item_id) >= 0
+            assert data.get_name2typ()
+        dlg.commit(Evt(GetId=wx.ID_OK))
+        return wx.ID_OK
+
+    modals.push(inspect)
+    assert conflictdlg.find_conflicts(frame, reading) is False
+    assert {ctyp for ctyp, _ in shown} == {1, 2, 3, 4}
+    assert all(msg for _, msg in shown)
+    assert conflictdlg.find_conflicts(frame, reading) is True
+    assert conflictdlg.find_conflicts(None, reading) is True
+    assert conflictdlg.find_conflicts(None, reading, ign_amsg=True) is True
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="find_conflicts looks the meeting up by the node id, never finds it",
+)
+def test_conflicts_ignore_kept_names(
+    frame: wx.Frame, proj: project.Project
+) -> None:
+    conf.opt["warning/forAssigned"] = False
+    assert conflictdlg.find_conflicts(frame, lmm_week(proj, 2)[5]) is False
+
+
+def test_conflicts_when_swapping(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    conf.opt["warning/forAssigned"] = False
+    original = lmm_week(proj, 2)[5]
+    reading = conflicting(proj)
+    other = lmm_week(proj, 4)[4]
+    assert conflictdlg.find_conflicts(frame, reading, other) is True
+    assert modals.titles()[-1].startswith("Warnings when swapping")
+    with pytest.raises(Exception, match="More than 2"):
+        conflictdlg.find_conflicts(frame, reading, other, original)

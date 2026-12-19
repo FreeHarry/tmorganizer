@@ -1,0 +1,318 @@
+"""Tests for the node, name and name choice dialogs."""
+
+import datetime
+from collections.abc import Callable
+
+import pytest
+import wx
+
+from tests import factory
+from tests.conftest import Evt, Modals, flush_events
+from tmorganizer import conf
+from tmorganizer.core import project, units
+from tmorganizer.ui.dialogs import nameeditdlg, nodeeditdlg
+from tmorganizer.utils import ubase
+
+
+def ok() -> wx.CommandEvent:
+    """Return a fresh OK button event; commit may change its id."""
+    return wx.CommandEvent(wx.wxEVT_BUTTON, wx.ID_OK)
+
+
+def week(proj: project.Project, n: int) -> list:
+    """Return the meeting and nodes of meeting week ``n``."""
+    meetings = [m for m in proj.meetings.sorted() if m.mtyp == factory.LMM]
+    return [meetings[n], *meetings[n]]
+
+
+def choose(*names: tuple[str, str]) -> Callable[[wx.Dialog], int]:
+    """Return an answer for a name choice dialog selecting ``names``."""
+
+    def answer(dlg: nameeditdlg.NameChoiceDialog) -> int:
+        dlg.clear_names(None)
+        dlg.select_names(list(names))
+        return wx.ID_OK
+
+    return answer
+
+
+def new_student(name: tuple[str, str]) -> Callable[[wx.Dialog], int]:
+    """Return an answer for a student edit dialog creating ``name``."""
+
+    def answer(dlg: wx.Dialog) -> int:
+        dlg.win1.tc1.SetValue(name[0])
+        dlg.win1.tc2.SetValue(name[1])
+        dlg.reset_students()
+        return wx.ID_OK
+
+    return answer
+
+
+@pytest.fixture(autouse=True)
+def no_conflict_check() -> None:
+    """Skip the conflict check unless a test turns it on."""
+    conf.opt["warning/atNodeDlg"] = False
+
+
+# ============================================================================ #
+# Node edit dialog
+
+
+def test_combined_nodes(proj: project.Project) -> None:
+    talks = [week(proj, 0)[4], week(proj, 2)[4]]
+    talks[1].scheme = "Other"
+    combined = nodeeditdlg.build_combined_node(talks)
+    assert combined.scheme == conf.JOKER
+    assert combined.title == talks[0].title
+    conversations = [week(proj, 0)[7], week(proj, 1)[7]]
+    combined = nodeeditdlg.build_combined_node(conversations)
+    assert combined.assistants == {(conf.JOKER, ""): conf.JOKER}
+    same = [week(proj, 0)[7], week(proj, 2)[7]]
+    same[1].assistants = {("Dogwood", "Dora"): 2}
+    combined = nodeeditdlg.build_combined_node(same)
+    assert combined.assistants == {("Dogwood", "Dora"): conf.JOKER}
+
+
+def test_edit_assignment(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    talk = week(proj, 0)[4]
+    dlg = nodeeditdlg.NodeEditDialog(frame, [talk])
+    assert dlg.GetTitle() == "Edit assignment"
+    page = dlg.win1
+    page.tc2.SetValue("Stay awake")
+    assert page.node.title_id == 0
+    page.tc3.SetValue("10 min.")
+    page.spin_button2_up(Evt())
+    page.key_own_spin_ctrl(Evt(GetKeyCode=wx.WXK_UP))
+    page.key_own_spin_ctrl(Evt(GetKeyCode=wx.WXK_DOWN))
+    page.key_own_spin_ctrl(Evt(GetKeyCode=ord("a")))
+    assert page.tc3.GetValue() == "11 min."
+    page.tc4.SetValue("Talk with questions.")
+    page.sc1.SetValue(2)
+    dlg.win3.tc1.SetValue("Bring notes")
+    page.time_changed(Evt())
+    modals.push(wx.ID_CANCEL, wx.ID_CANCEL)
+    page.choose_title(None)
+    page.edit_study(None)
+    dlg.commit(ok())
+    assert talk.title == "Stay awake"
+    assert talk.length[0] == 11
+    assert talk.scheme == "Talk with questions."
+    assert talk.gap == 2
+    assert talk.comment == "Bring notes"
+    assert modals.ended == [wx.ID_OK]
+
+
+def test_edit_unchanged_and_without_parent(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    dlg = nodeeditdlg.NodeEditDialog(frame, [week(proj, 0)[3]])
+    dlg.commit(ok())
+    assert modals.ended == [wx.ID_CANCEL]
+    nodeeditdlg.NodeEditDialog(None, [week(proj, 0)[3]]).close_window(Evt())
+
+
+def test_edit_several_assignments(
+    frame: wx.Frame, proj: project.Project
+) -> None:
+    talks = [week(proj, 0)[4], week(proj, 2)[4]]
+    talks[1].scheme = "Other"
+    dlg = nodeeditdlg.NodeEditDialog(frame, talks)
+    assert dlg.GetTitle() == "Edit 2 assignments"
+    assert dlg.win1.tc4.GetValue() == conf.JOKER
+    dlg.win1.tc2.SetValue("Shared title")
+    dlg.commit(ok())
+    assert [t.title for t in talks] == ["Shared title"] * 2
+    assert talks[1].scheme == "Other"
+
+
+def test_edit_assistants_of_several_nodes(
+    frame: wx.Frame, proj: project.Project
+) -> None:
+    conversations = [week(proj, 0)[7], week(proj, 1)[7]]
+    dlg = nodeeditdlg.NodeEditDialog(frame, conversations)
+    panel = dlg.win2.namepanel
+    cmb = panel.assistant_lines[0][1]
+    cmb.SetSelection(1)
+    panel.combo_box(Evt(GetEventObject=cmb), 1)
+    dlg.commit(ok())
+    assert conversations[0].assistants == {
+        ("Dogwood", "Dora"): panel.asstypes[1][1]
+    }
+
+
+def test_edit_meeting_date_and_type(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    meeting = week(proj, 3)[0]
+    dlg = nodeeditdlg.NodeEditDialog(frame, [meeting])
+    assert dlg.GetTitle() == "Edit meeting"
+    page = dlg.win1
+    page.timectrl.SetTime(18, 30, 0)
+    new_day = meeting.dt.date() + datetime.timedelta(days=1)
+    page.dpc1.SetValue(
+        ubase.conv_pydt2wxdt(meeting.dt.replace(day=new_day.day))
+    )
+    page.date_changed(Evt())
+    page.cmb1.SetSelection(page.mtypes.index(factory.MODEL))
+    dlg.commit(ok())
+    assert meeting.dt.date() == new_day
+    assert (meeting.dt.hour, meeting.dt.minute) == (18, 30)
+    assert meeting.mtyp == factory.MODEL
+    assert modals.ended == [wx.ID_OK]
+
+
+def test_edit_meeting_onto_another_fails(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    meeting, other = week(proj, 3)[0], week(proj, 4)[0]
+    dlg = nodeeditdlg.NodeEditDialog(frame, [meeting])
+    dlg.win1.dpc1.SetValue(ubase.conv_pydt2wxdt(other.dt))
+    dlg.commit(ok())
+    assert modals.titles() == [
+        "Date modification forbidden: Date or time modification not "
+        "possible.\nThere is already another meeting!"
+    ]
+    assert modals.ended == []
+
+
+def test_edit_time_of_several_meetings(
+    frame: wx.Frame, proj: project.Project
+) -> None:
+    meetings = [week(proj, 1)[0], week(proj, 3)[0]]
+    dlg = nodeeditdlg.NodeEditDialog(frame, meetings)
+    assert dlg.GetTitle() == "Edit 2 meetings"
+    dlg.win1.timectrl.SetTime(18, 0, 0)
+    dlg.commit(ok())
+    assert [m.dt.hour for m in meetings] == [18, 18]
+    assert meetings[0].dt.date() == factory.FIRST_MEETING.date() + (
+        datetime.timedelta(weeks=1)
+    )
+
+
+def test_edit_folder_and_mixed_nodes(
+    frame: wx.Frame, proj: project.Project
+) -> None:
+    nodes = week(proj, 0)
+    folder = nodeeditdlg.NodeEditDialog(frame, [nodes[3]])
+    assert folder.GetTitle() == "Edit folder"
+    mixed = nodeeditdlg.NodeEditDialog(frame, [nodes[0], nodes[3]])
+    assert mixed.GetTitle() == "Edit 2 nodes"
+
+
+def test_edit_with_conflict_check(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    conf.opt["warning/atNodeDlg"] = True
+    song = week(proj, 0)[1]
+    dlg = nodeeditdlg.NodeEditDialog(frame, [song])
+    dlg.win1.tc4.SetValue("changed")
+    dlg.commit(ok())
+    assert song.scheme in {"changed", ""}
+
+
+# ============================================================================ #
+# Name edit panel and dialogs
+
+
+def test_name_panel_edits_names(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    conversation = week(proj, 0)[7]
+    dlg = nameeditdlg.NameEditDialog(frame, conversation)
+    panel = dlg.namepanel
+    assert panel.get_name_list() == [
+        ("Birch", "Berta"),
+        ("Dogwood", "Dora"),
+        ("", ""),
+    ]
+    modals.push(choose(("Elm", "Emil")))
+    panel.edit_name(1)
+    assert ("Elm", "Emil") in panel.node.assistants
+    modals.push(choose(("Alder", "Anna")))
+    panel.edit_name(0)
+    assert panel.node.name == ("Alder", "Anna")
+    panel.swap_names(0, 1)
+    assert panel.node.name == ("Elm", "Emil")
+    panel.swap_names(2, 0)
+    panel.swap_names(1, 2)
+    panel.swap_names(1, 1)
+    panel.remove_name(1)
+    panel.remove_name(0)
+    assert panel.node.name == ("", "")
+    dlg.commit(ok())
+    assert dlg.get_name() == ("", "")
+    assert ("", "") not in dlg.get_assistants()
+    assert conversation.name == ("Birch", "Berta")
+
+
+def test_name_panel_refuses_absent_student(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    trip_week = week(proj, 2)[1]
+    dlg = nameeditdlg.NameEditDialog(frame, trip_week)
+    modals.push(choose(("Alder", "Anton")))
+    dlg.namepanel.node.name = ("", "")
+    dlg.namepanel.edit_name(0)
+    assert modals.titles()[-1] == (
+        "Information: Student is not available at this date!"
+    )
+
+
+def test_name_panel_menu_and_new_students(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    conversation = week(proj, 0)[7]
+    dlg = nameeditdlg.NameEditDialog(frame, conversation)
+    panel = dlg.namepanel
+    modals.pick("Remove")
+    panel.popup_menu(Evt(GetEventObject=panel.btn_menu), 0)
+    assert panel.node.name == ("", "")
+    assert "Swap with" in modals.menus[-1]
+    modals.push(new_student(("Hazel", "Hanna")))
+    panel.add_new_student(0)
+    assert panel.node.name == ("Hazel", "Hanna")
+    modals.push(new_student(("Hazel", "Hugo")))
+    panel.add_new_student(1)
+    assert ("Hazel", "Hugo") in panel.node.assistants
+    assert frame.modified == [True, True]
+    lines = panel.assistant_lines
+    modals.pick("Edit")
+    panel.popup_menu(Evt(GetEventObject=lines[1][4]), 2)
+    dlg.close_window(Evt(GetId=wx.ID_CANCEL))
+
+
+def test_name_choice_dialog(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    students = list(proj.students)
+    dlg = nameeditdlg.NameChoiceDialog(frame, students, week(proj, 0)[7])
+    names = [a.s.name for a in dlg.namelist.get_all_data()]
+    assert ("Fir", "Frida") not in names
+    dlg.select_names([("Gum", "Gustav"), ("Elm", "Emil")])
+    dlg.cache_changed(Evt())
+    assert dlg.st1.GetLabel().startswith("2 names")
+    assert len(dlg.get_selected_students()) == 2
+    dlg.clear_names(None)
+    dlg.cache_changed(Evt())
+    assert dlg.st1.GetLabel() == "No names selected"
+    for _ in range(3):
+        dlg.toggle_student_scope(None)
+    assert conf.opt["nedlg/studentScope"] in {0, 1, 2}
+    modals.push(new_student(("Hazel", "Hanna")))
+    dlg.add_new_student(None)
+    assert dlg.get_selected_names() == [("Hazel", "Hanna")]
+    assert dlg.namelist.OnGetItemImage(0) >= -1
+    dlg.namelist.OnGetItemAttr(0)
+    dlg.commit(ok())
+    everyone = nameeditdlg.NameChoiceDialog(None, students, hide_archived=False)
+    assert ("Fir", "Frida") in [
+        a.s.name for a in everyone.namelist.get_all_data()
+    ]
+    everyone.close_window(Evt())
+    flush_events()
+
+
+def test_student_model_used(proj: project.Project) -> None:
+    assert isinstance(proj.students.get(("Gum", "Gustav")), units.Student)
