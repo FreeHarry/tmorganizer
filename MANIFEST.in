@@ -7,7 +7,7 @@ include MANIFEST.in
 include setup_nt.py
 include setup.iss
 include extra/*.md
-include src/tmorganizer/*.pyi
+include src/*.pyi
 
 graft dev
 graft docs
@@ -18,10 +18,9 @@ graft src/tmorganizer/resources
 graft src/tmorganizer/templates
 graft tests
 
-prune dev/batchfiles
-prune dev/jw-templates
 prune dev/samples
 prune docs/build
 prune tests/cache
+exclude dev/HANDOFF.md
 
 global-exclude *.py[cod]
