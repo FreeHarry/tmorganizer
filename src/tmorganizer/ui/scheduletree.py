@@ -3,18 +3,29 @@
 # MIT License
 # ============================================================================ #
 
-"""Constructs the specific schedule treectrl for displaying a project tree."""
+"""The schedule treectrl that shows a project tree."""
+
+from __future__ import annotations
 
 import datetime
 import logging
+from typing import TYPE_CHECKING, cast
 
 import ablib.etc
 import wx
+import wx.dataview
 
 from tmorganizer import conf
 from tmorganizer.core import agents, units
 from tmorganizer.ui import basetree, dragging
 from tmorganizer.ui.dialogs import allocdlg, checkdlg, conflictdlg
+
+if TYPE_CHECKING:
+    import wx.dataview
+
+    from tmorganizer.ui.allocationlist import AllocationList
+    from tmorganizer.ui.mainwin import BaseFrame
+    from tmorganizer.ui.panels.schedulepanel import SchedulePanel
 
 COLUMNS = (
     basetree.Column(
@@ -87,36 +98,44 @@ MOUSE_DRAG_INTERVAL = 30
 
 
 class TreeModel(basetree.BaseTreeModel):
-    def __init__(self, data, columns, mainwin):
+    def __init__(
+        self, data: basetree.Level, columns: tuple, mainwin: BaseFrame
+    ) -> None:
         super().__init__(data, columns)
         self.mainwin = mainwin  # mainwin; must be instance of mainwin.BaseFrame
 
-    def IsEnabled(self, item, col):
-        """Overwrites original wx-method"""
+    def IsEnabled(self, item: wx.dataview.DataViewItem, col: int) -> bool:
+        """Overwrites original wx-method."""
         level = self.item_to_level(item)
         coldata = self.columns[col]
         if coldata.typ == "bool":
             return not level.is_container()
         return True
 
-    def GetAttr(self, item, col, attr):
-        """Overwrites original wx-method"""
+    def GetAttr(
+        self,
+        item: wx.dataview.DataViewItem,
+        col: int,
+        attr: wx.dataview.DataViewItemAttr,
+    ) -> bool:
+        """Overwrites original wx-method."""
         level = self.item_to_level(item)
-        color = level.data.get_fgcolor()
+        color = level.get_data().get_fgcolor()
         attr.SetColour(color)
         if isinstance(level.data, units.MNode):
             attr.SetBackgroundColour(conf.BG_COLOR_MEETING)
             attr.SetBold(True)
         return True
 
-    def SetValue(self, value, item, col):
-        """Overwrites original wx-method"""
+    def SetValue(
+        self, variant: object, item: wx.dataview.DataViewItem, col: int
+    ) -> bool:
+        """Overwrites original wx-method."""
         level = self.item_to_level(item)
         if not level.is_container():
             coldata = self.columns[col]
-            if coldata.typ == "bool":
-                func = self.columns[col].setter
-                func(level.data, bool(value))
+            if coldata.typ == "bool" and coldata.setter is not None:
+                coldata.setter(level.get_data(), bool(variant))
                 self.mainwin.update_main_view(tree=False, alist=False)
                 self.mainwin.set_modify(True)
                 return True
@@ -127,13 +146,19 @@ class TreeModel(basetree.BaseTreeModel):
 
 
 class ScheduleTree(basetree.BaseTree):
-    def __init__(self, parent, mainwin):
+    def __init__(self, parent: SchedulePanel, mainwin: BaseFrame) -> None:
         super().__init__(parent)
 
         self.parent = parent
         self.mainwin = mainwin
-        self.dragwin = None
-        self.drag_model = None
+        self.dragwin: dragging.DragWindow | None = None
+        self.drag_model: basetree.BaseTreeModel | None = None
+        # Last point, result and tick of a mouse drag
+        self.mouse_drag_state: tuple[wx.Point | None, int, int] = (
+            None,
+            wx.DragMove,
+            0,
+        )
 
         # Set columns and an empty default model
         self.create_columns(COLUMNS)
@@ -152,16 +177,21 @@ class ScheduleTree(basetree.BaseTree):
 
     # ========== #
 
+    def __get_dragwin(self) -> dragging.DragWindow:
+        if self.dragwin is None:
+            raise RuntimeError("No dragging in progress.")
+        return self.dragwin
+
+    # ========== #
+
     # @ablib.etc.timeit_decorator
-    def update_tree(self, meetings):
+    def update_tree(self, meetings: list) -> None:
         # Fill function
-        def fill_levels(level, datalist):
+        def fill_levels(level: basetree.Level, datalist: list) -> None:
             for node in datalist:
                 # Build attributes
                 name = ""  # always empty on schedule tree!
-                if isinstance(node, units.MNode) or isinstance(
-                    node, units.FNode
-                ):
+                if isinstance(node, (units.MNode, units.FNode)):
                     container = True
                 elif isinstance(node, units.JNode):
                     container = False
@@ -190,13 +220,13 @@ class ScheduleTree(basetree.BaseTree):
         # Smart tree expanding (dependent to folding options)
         self.smart_expand()
 
-    def smart_expand(self):
+    def smart_expand(self) -> None:
         collaps_dt = datetime.datetime.today() - datetime.timedelta(
             conf.opt["display/foldExpiredMtg"][1]
         )
         for item, level in self.iter_children():
             self.expand_all(item)  # first expand all!
-            meeting = level.data
+            meeting = level.get_data()
             if (
                 conf.opt["display/foldExpiredMtg"][0]
                 and meeting.get_dt() < collaps_dt
@@ -205,14 +235,19 @@ class ScheduleTree(basetree.BaseTree):
 
     # ========== #
 
-    def is_dragging(self):
+    def is_dragging(self) -> bool:
         return bool(self.dragwin)
 
-    def begin_drag(self, evt):
+    def begin_drag(self, evt: wx.dataview.DataViewEvent | wx.ListEvent) -> None:
         if self.is_dragging():
             return
-        srcwin = evt.GetEventObject()
-        item = evt.GetItem() if srcwin == self else evt.GetIndex()
+        srcwin = cast("AllocationList | ScheduleTree", evt.GetEventObject())
+        # The tree sends tree events, the allocation list list events.
+        item: int | wx.dataview.DataViewItem
+        if srcwin == self:
+            item = cast("wx.dataview.DataViewEvent", evt).GetItem()
+        else:
+            item = cast("wx.ListEvent", evt).GetIndex()
         if "gtk3" in wx.PlatformInfo:
             # GTK drags tree rows with its own image and shows own drag
             # cursors. So the mouse is watched instead.
@@ -220,19 +255,25 @@ class ScheduleTree(basetree.BaseTree):
         else:
             self.start_drag(srcwin, item)
 
-    def prepare_drag(self, srcwin, item):
+    def prepare_drag(
+        self,
+        srcwin: AllocationList | ScheduleTree,
+        item: int | wx.dataview.DataViewItem,
+    ) -> bool:
         """Create the drag window. Returns False if there is nothing to drag."""
         if not wx.GetMouseState().LeftIsDown():
             return False  # already released
-        if srcwin == self:
+        # Tree items come from the tree, indices from the allocation list.
+        if isinstance(item, wx.dataview.DataViewItem):
             level = self.item_to_level(item)
-            allocator = agents.get_allocator(level.data)
+            allocator = agents.get_allocator(level.get_data())
             if allocator.n.is_empty():
                 return False
         else:
-            if not 0 <= item < len(srcwin.data_agents):
+            alist = cast("AllocationList", srcwin)
+            if not 0 <= item < len(alist.data_agents):
                 return False  # the list was updated meanwhile
-            allocator = srcwin.get_data_from_index(item)
+            allocator = alist.get_data_from_index(item)
 
         self.SetFocus()
         self.UnselectAll()
@@ -241,23 +282,30 @@ class ScheduleTree(basetree.BaseTree):
         )
         return True
 
-    def start_drag(self, srcwin, item):
-        """Start a drag and drop operation of the item of the source window"""
+    def start_drag(
+        self,
+        srcwin: AllocationList | ScheduleTree,
+        item: int | wx.dataview.DataViewItem,
+    ) -> None:
+        """Start a drag and drop operation of the item of the source window."""
         if self.prepare_drag(srcwin, item):
             dragsrc = dragging.TreeDropSource(srcwin)
             dragsrc.DoDragDrop(flags=wx.Drag_AllowMove)
             self.end_drag()
 
-    def start_mouse_drag(self, srcwin, item):
-        """Start dragging the item of the source window by watching the mouse"""
+    def start_mouse_drag(
+        self,
+        srcwin: AllocationList | ScheduleTree,
+        item: int | wx.dataview.DataViewItem,
+    ) -> None:
+        """Start dragging the item of the source window; watch the mouse."""
         if self.prepare_drag(srcwin, item):
             self.drag_model = self.pymodel
-            # Last point, result and tick
-            self.mouse_drag_state = [None, wx.DragMove, 0]
+            self.mouse_drag_state = (None, wx.DragMove, 0)
             wx.CallLater(MOUSE_DRAG_INTERVAL, self.watch_mouse_drag)
 
-    def watch_mouse_drag(self):
-        """Pass the mouse state to the drop target, like a drag and drop"""
+    def watch_mouse_drag(self) -> None:
+        """Pass the mouse state to the drop target, like a drag and drop."""
         if not self or not self.dragwin:
             return
         if wx.GetKeyState(wx.WXK_ESCAPE) or self.pymodel is not self.drag_model:
@@ -267,55 +315,61 @@ class ScheduleTree(basetree.BaseTree):
         state = wx.GetMouseState()
         pos = state.GetPosition()
         target = self.get_drop_target_window(pos)
-        point = target and target.ScreenToClient(pos)
         lastpos, result, tick = self.mouse_drag_state
         if state.LeftIsDown():
             # Update if moved, else from time to time (e.g. for scrolling)
             if pos != lastpos or not tick % 5:
                 result = wx.DragNone
                 if target:
+                    point = target.ScreenToClient(pos)
                     flag = wx.DragCopy if state.ControlDown() else wx.DragMove
                     droptarget = target.GetDropTarget()
                     result = droptarget.OnDragOver(point.x, point.y, flag)
                 self.dragwin.set_allowed(result != wx.DragNone)
-            self.mouse_drag_state = [pos, result, tick + 1]
+            self.mouse_drag_state = (pos, result, tick + 1)
             wx.CallLater(MOUSE_DRAG_INTERVAL, self.watch_mouse_drag)
         else:
             if target and result != wx.DragNone:
+                point = target.ScreenToClient(pos)
                 target.GetDropTarget().OnDrop(point.x, point.y)
             self.end_drag()
 
-    def get_drop_target_window(self, pos):
-        """Returns this tree or the drag source under the screen position"""
-        for win in (self, self.dragwin.srcwin):
+    def get_drop_target_window(self, pos: wx.Point) -> wx.Window | None:
+        """Returns this tree or the drag source under the screen position."""
+        for win in (self, self.__get_dragwin().srcwin):
             if win.IsShownOnScreen() and win.GetScreenRect().Contains(pos):
                 return win
         return None
 
-    def end_drag(self):
-        """Remove the drag window"""
-        self.dragwin.Destroy()
+    def end_drag(self) -> None:
+        """Remove the drag window."""
+        self.__get_dragwin().Destroy()
         self.dragwin = None
         self.Refresh()
 
-    def drag_over(self, evt):
+    def drag_over(self, evt: dragging.DragAndDropEvent) -> None:
         self.validate_drag_over(evt)
-        self.dragwin.set_allowed(evt.is_allowed())
+        self.__get_dragwin().set_allowed(evt.is_allowed())
 
-    def validate_drag_over(self, evt):
-        """Update the views while dragging and veto, if dropping is invalid"""
+    def validate_drag_over(self, evt: dragging.DragAndDropEvent) -> None:
+        """Update the views while dragging and veto, if dropping is invalid."""
+        dragwin = self.__get_dragwin()
         item = evt.get_item()
         point = evt.get_point()
         from_outside = evt.from_outside
-        srcwin = evt.GetEventObject()
+        srcwin = cast("wx.Window", evt.GetEventObject())
 
         # Calc the pointer position relative to the source window of the drag
-        cpoint = point + (
-            srcwin.GetScreenPosition() - self.dragwin.srcwin.GetScreenPosition()
-        )
+        spos = srcwin.GetScreenPosition()
+        dpos = dragwin.srcwin.GetScreenPosition()
+        cpoint = wx.Point(point.x + spos.x - dpos.x, point.y + spos.y - dpos.y)
 
-        self.dragwin.move_to_pointer(cpoint)
-        if from_outside or not item.IsOk():
+        dragwin.move_to_pointer(cpoint)
+        if (
+            from_outside
+            or not isinstance(item, wx.dataview.DataViewItem)
+            or not item.IsOk()
+        ):
             if from_outside:
                 # Refresh the info panels dependent to name in allocation list
                 sel = self.mainwin.allocationlist.get_selections()
@@ -328,7 +382,7 @@ class ScheduleTree(basetree.BaseTree):
         # Highlight item and ensure it is expanded
         if self.is_container(item) and not self.IsExpanded(item):
             level = self.item_to_level(item)
-            if not level.data.is_blocked():
+            if not level.get_data().is_blocked():
                 self.expand_all(item)
         if not self.IsSelected(item):
             self.select_single(item, raise_event=False)
@@ -340,7 +394,7 @@ class ScheduleTree(basetree.BaseTree):
             self.mainwin.update_main_view(tree=False, alist=False)
 
         # Scroll up or down, if it's necessary
-        w, h = self.GetSize()
+        _w, h = self.GetSize()
         if point.y < 30:
             self.ScrollLines(-1)
         elif point.y > h - 30:
@@ -348,56 +402,64 @@ class ScheduleTree(basetree.BaseTree):
 
         # Validate drag data and allow moving
         level = self.item_to_level(item)
-        allocator = agents.get_allocator(level.data)
+        allocator = agents.get_allocator(level.get_data())
         if not self.is_valid_drop_data(allocator):
             evt.veto()
 
-    def drop(self, evt):
-        self.dragwin.Hide()
+    def drop(self, evt: dragging.DragAndDropEvent) -> None:
+        dragwin = self.__get_dragwin()
+        dragwin.Hide()
 
         item = evt.get_item()
         point = evt.get_point()
+        if not isinstance(item, wx.dataview.DataViewItem):
+            return  # only drops on the tree
         level = self.item_to_level(item)
 
-        allocator = agents.get_allocator(level.data)
-        if self.dragwin.from_outside:
+        allocator = agents.get_allocator(level.get_data())
+        if dragwin.from_outside:
             self.apply_drop_data(allocator, item)
         else:
             self.drop_popup_menu(point, allocator, item)
 
-    def drop_popup_menu(self, point, allocator, item):
-        dragdata = self.dragwin.data
+    def drop_popup_menu(
+        self,
+        point: wx.Point,
+        allocator: agents.Allocator,
+        item: wx.dataview.DataViewItem,
+    ) -> None:
+        dragdata = self.__get_dragwin().data
         args = (allocator, item)
 
         popupmenu = wx.Menu()
 
-        item = wx.MenuItem(popupmenu, -1, _("Swap"))
-        popupmenu.Append(item)
+        menuitem = wx.MenuItem(popupmenu, -1, _("Swap"))
+        popupmenu.Append(menuitem)
         self.Bind(
-            wx.EVT_MENU, ablib.etc.ffunc(self.apply_drop_data, *args), item
+            wx.EVT_MENU, ablib.etc.ffunc(self.apply_drop_data, *args), menuitem
         )
 
         # Collect allocation agents and build other menu items
         allocators = [
             agents.get_allocator(s)
             for s in (
-                [dragdata.n.get_student()] + dragdata.n.get_assistant_students()
+                [dragdata.n.get_student(), *dragdata.n.get_assistant_students()]
             )
             if s
         ]
         if allocators:
             popupmenu.AppendSeparator()
             for a in allocators:
-                item = wx.MenuItem(
+                menuitem = wx.MenuItem(
                     popupmenu,
                     -1,
                     _("Allocate '{name}' new").format(name=a.s.get_name_str()),
                 )
-                popupmenu.Append(item)
+                popupmenu.Append(menuitem)
                 self.Bind(
                     wx.EVT_MENU,
-                    ablib.etc.ffunc(self.apply_drop_data, *(args + (a, True))),
-                    item,
+                    ablib.etc.ffunc(self.apply_drop_data, *args, a, True),
+                    menuitem,
                 )
 
         self.PopupMenu(popupmenu, point)
@@ -405,11 +467,15 @@ class ScheduleTree(basetree.BaseTree):
 
     # ========== #
 
-    def update_node(self, srcnode, dstnode, title=False):
+    def update_node(
+        self, srcnode: units.Node, dstnode: units.Node, title: bool = False
+    ) -> bool:
         dstnode.typ = srcnode.typ
         dstnode.name = srcnode.name
         dstnode.assistants = srcnode.assistants
-        if isinstance(dstnode, units.JNode):
+        if isinstance(dstnode, units.JNode) and isinstance(
+            srcnode, units.JNode
+        ):
             dstnode.set_study_id(srcnode.get_study_id(with_point=True))
 
         # Update title too, if enabled by given arg.
@@ -423,7 +489,9 @@ class ScheduleTree(basetree.BaseTree):
 
         return True
 
-    def swap_nodes(self, srcnode, dstnode):
+    def swap_nodes(
+        self, srcnode: units.Node, dstnode: units.Node
+    ) -> bool | None:
         # Build temp nodes for checking
         node1 = srcnode.get_deepcopy()
         node2 = dstnode.get_deepcopy()
@@ -464,7 +532,7 @@ class ScheduleTree(basetree.BaseTree):
                 return False
 
         # Do swap with according swap mode
-        conf.p.meetings.swap(srcnode, dstnode, swapmode)
+        conf.get_active_project().meetings.swap(srcnode, dstnode, swapmode)
 
         # Reset notify states too if future-dates are changed
         for node in (srcnode, dstnode):
@@ -474,13 +542,18 @@ class ScheduleTree(basetree.BaseTree):
         return True
 
     def apply_drop_data(
-        self, dropdata, dropitem, dragdata=None, force_allocate=False
-    ):
+        self,
+        dropdata: agents.Allocator,
+        dropitem: wx.dataview.DataViewItem,
+        dragdata: agents.Allocator | None = None,
+        force_allocate: bool = False,
+    ) -> None:
+        dragwin = self.__get_dragwin()
         if dragdata is None:
-            dragdata = self.dragwin.data
+            dragdata = dragwin.data
 
         # Set from allocation list or copy inside the schedule tree
-        if self.dragwin.from_outside or force_allocate:
+        if dragwin.from_outside or force_allocate:
             dlg = allocdlg.AllocDialog(self.mainwin)
             dlg.init_work_mode(dragdata, dropdata)
             if dlg.ShowModal() != wx.ID_OK:
@@ -494,23 +567,25 @@ class ScheduleTree(basetree.BaseTree):
         else:
             if not self.swap_nodes(dragdata.n, dropdata.n):
                 return
-            self.refresh_item(self.dragwin.item)
+            if isinstance(dragwin.item, wx.dataview.DataViewItem):
+                self.refresh_item(dragwin.item)
 
         # Reset quick access buffers
-        conf.p.meetings.update_core_buffers()
+        conf.get_active_project().meetings.update_core_buffers()
 
         # Set modify state, update allocationlist and refresh tree items
         self.refresh_item(dropitem)
         self.mainwin.update_main_view(tree=False)
         self.mainwin.set_modify(True)
 
-    def is_valid_drop_data(self, dropdata):
-        dragdata = self.dragwin.data
+    def is_valid_drop_data(self, dropdata: agents.Allocator) -> bool:
+        dragwin = self.__get_dragwin()
+        dragdata = dragwin.data
         dragstudent = dragdata.s
-        if (not self.dragwin.from_outside and dragdata.n == dropdata.n) or (
-            self.dragwin.from_outside
-            and dragstudent.get_absence(dropdata.n.get_dt())
-        ):
-            return False
-
-        return True
+        return not (
+            (not dragwin.from_outside and dragdata.n == dropdata.n)
+            or (
+                dragwin.from_outside
+                and dragstudent.get_absence(dropdata.n.get_dt())
+            )
+        )

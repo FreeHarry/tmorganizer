@@ -26,6 +26,18 @@ STUDENTS = [
 TOPICS = {"Public talks": ["Hope for everyone", "Joy in giving", "Peace"]}
 
 
+def present[T](value: T | None) -> T:
+    """Return ``value``; fail the test if it is ``None``."""
+    assert value is not None
+    return value
+
+
+def kind[T](value: object, cls: type[T]) -> T:
+    """Return ``value``; fail the test if it is no ``cls``."""
+    assert isinstance(value, cls)
+    return value
+
+
 def make_students() -> list[units.Student]:
     """Return the fictional students."""
     students = []
@@ -97,11 +109,11 @@ def make_meetings() -> list[units.MNode]:
         nodes[0].name = ("Alder", "Anton")
         nodes[3].name = ("Cedar", "Carl")
         nodes[4].name = ("Gum", "Gustav")
-        conversation = nodes[6]
+        conversation = kind(nodes[6], units.JNode)
         conversation.name = ("Birch", "Berta")
         conversation.assistants = {("Dogwood", "Dora"): 1}
         conversation.notified = [FIRST_MEETING - datetime.timedelta(days=3)]
-        dup = conversation.build_duplicate()
+        dup = present(conversation.build_duplicate())
         dup.name = ("Alder", "Anna")
         dup.assistants = {("Birch", "Berta"): 2}
         nodes[7].comment = "Use the brochure"

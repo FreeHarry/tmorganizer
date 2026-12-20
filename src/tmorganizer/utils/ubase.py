@@ -5,6 +5,9 @@
 
 """Stores common base utilities for this package."""
 
+from __future__ import annotations
+
+import contextlib
 import datetime
 import fnmatch
 import getpass
@@ -16,6 +19,7 @@ import socket
 import time
 import uuid
 from pathlib import Path
+from typing import TYPE_CHECKING, Literal, overload
 
 import ablib.ospath
 import ablib.ui.clipboard
@@ -24,29 +28,34 @@ import wx
 
 from tmorganizer import conf
 
+if TYPE_CHECKING:
+    from collections.abc import Collection, Iterable, Iterator, Sequence
+
+    import wx.adv
+
 logger = logging.getLogger(__name__)
 
 # ============================================================================ #
 # Identities
 
 
-def get_uuid():
-    """Returns a uuid"""
+def get_uuid() -> uuid.UUID:
+    """Returns a uuid."""
     return uuid.uuid4()
 
 
-def get_appid(default=None):
-    """Return the current registered tmorganizer appid"""
+def get_appid(default: str | None = None) -> str:
+    """Return the current registered tmorganizer appid."""
     return conf.opt.get("appId") or default or _("Unknown")
 
 
-def get_user(default=None):
-    """Return the current registered tmorganizer user"""
+def get_user(default: str | None = None) -> str:
+    """Return the current registered tmorganizer user."""
     return conf.opt.get("user") or default or _("Unknown")
 
 
-def get_pc_user():
-    """Return the 'login name' of the pc-user"""
+def get_pc_user() -> str:
+    """Return the 'login name' of the pc-user."""
     try:
         return getpass.getuser()
     except Exception:
@@ -60,10 +69,13 @@ def get_pc_user():
 _escape_map = {ord("&"): "&amp;", ord("<"): "&lt;", ord(">"): "&gt;"}
 
 
-def escape_html(s, additional_map={}):
-    """Returns a clean and save html string; replace '&<>' chars
-    additional_map = a additional_mapping extending the standard map
+def escape_html(s: str, additional_map: dict | None = None) -> str:
+    """Returns a clean and save html string; replace '&<>' chars.
+
+    :param additional_map: a additional_mapping extending the standard map.
     """
+    if additional_map is None:
+        additional_map = {}
     mapping = _escape_map
     if additional_map:
         mapping = _escape_map.copy()
@@ -75,24 +87,17 @@ def escape_html(s, additional_map={}):
 # Web operations
 
 
-def is_web_accessible(host, port=80, timeout=3):
-    """Return True if the given host and port is currently accessible"""
-    sock = None
+def is_web_accessible(host: str, port: int = 80, timeout: int = 3) -> bool:
+    """Return True if the given host and port is currently accessible."""
     try:
-        sock = socket.create_connection((host, port), timeout=timeout)
-        return True
-    except Exception:
-        pass
-    finally:
-        if sock:
-            sock.close()
-    return False
+        with socket.create_connection((host, port), timeout=timeout):
+            return True
+    except OSError:
+        return False
 
 
-def is_cloud_accessible(path):
-    """Return True if the cloud is presumable accessible in relation to the given
-    path.
-    """
+def is_cloud_accessible(path: str) -> bool:
+    """Return True if the cloud of *path* is presumably accessible."""
     path_lower = path.lower()
     if "dropbox" in path_lower:
         host = "www.dropbox.com"
@@ -106,20 +111,18 @@ def is_cloud_accessible(path):
     return is_web_accessible(host)
 
 
-def is_cloud_dir(path):
-    """Return True if the given path is a cloud synchronized directory and if this
-    option is activated. Otherwise False is returned. The result depends on the
-    current application settings.
+def is_cloud_dir(path: str) -> bool:
+    """Return True if *path* is a cloud synchronized directory.
+
+    Always False, if the cloud check is off in the application settings.
     """
     if not conf.opt["general/cloudCheck"]:
         return False
     return get_cloud_dir_match(path)[0] is not None
 
 
-def is_cloud_app_running(appname):
-    """Return True if the given ``appname`` is running as process. The ``appname``
-    name can contain shell-style wildcards.
-    """
+def is_cloud_app_running(appname: str) -> bool:
+    """Return True if ``appname`` (shell-style wildcards) is running."""
     _fnmatch = fnmatch.fnmatch if os.name == "nt" else fnmatch.fnmatchcase
     for p in psutil.process_iter(["name"]):
         procname = p.info["name"]
@@ -128,23 +131,24 @@ def is_cloud_app_running(appname):
     return False
 
 
-def get_cloud_dir_match(path):
-    """Return a tuple of (cloud_dir_pattern, cloud_app_name) corresponding to the
-    first match of the specified cloud_dir_patterns (which are specify cloud
-    synchronized directories) against the given path. Otherwise (None, None) is
-    returned. The result depends on the current application settings.
+def get_cloud_dir_match(path: str) -> tuple[str, str] | tuple[None, None]:
+    """Return (cloud_dir_pattern, cloud_app_name) of the first match.
+
+    The patterns of cloud synchronized directories come from the application
+    settings. Without a match (None, None) is returned.
     """
     _fnmatch = fnmatch.fnmatch if os.name == "nt" else fnmatch.fnmatchcase
     for line in conf.opt["general/cloudDirs"]:
-        cloud_dir_pattern, sep, driver = line.partition("|")
+        cloud_dir_pattern, _sep, driver = line.partition("|")
         if _fnmatch(path, cloud_dir_pattern):
             return cloud_dir_pattern, driver
     return None, None
 
 
-def get_web_url_lang_domain(page=""):
+def get_web_url_lang_domain(page: str = "") -> str:
     """Return the tmorganizer web url for the current language.
-    page = a specific page on the domain
+
+    :param page: a specific page on the domain.
     """
     lang = conf.transl.language
     domain = "en"
@@ -159,31 +163,33 @@ def get_web_url_lang_domain(page=""):
 # Path operations
 
 
-def get_abs_dir(path, cwd=None):
-    """Return an absolute path from relative path to cwd (special environment
-    variables are accepted)
-    path = the relative path
-    cwd = the wanted current working directory
+def get_abs_dir(path: str, cwd: Path | None = None) -> str:
+    """Return *path* made absolute to *cwd*; environment variables expand.
+
+    :param path: the relative path.
+    :param cwd: the wanted current working directory.
     """
-    cwd = str(conf.APPDIR if cwd is None else cwd)
+    base = str(conf.APPDIR if cwd is None else cwd)
     if os.name == "nt":
         joinpath = Path(
-            os.path.expandvars(cwd.rstrip(r"\/")),
+            os.path.expandvars(base.rstrip(r"\/")),
             os.path.expandvars(path.lstrip(r"\/")),
         )
     else:
         joinpath = Path(
-            os.path.expandvars(cwd.rstrip("/")), os.path.expandvars(path)
+            os.path.expandvars(base.rstrip("/")), os.path.expandvars(path)
         )
     return os.path.normpath(joinpath)
 
 
-def get_files2dir(path, sublevel=0, pattern=None):
-    """Return a list of files in given directory (special environment
-    variables are accepted in dirname)
-    path = the directory path
-    sublevel = the sub levels for researching
-    pattern = regular expression as file filter or None
+def get_files2dir(
+    path: str, sublevel: int = 0, pattern: str | None = None
+) -> list[str]:
+    """Return the files in a directory; environment variables expand.
+
+    :param path: the directory path.
+    :param sublevel: the sub levels for researching.
+    :param pattern: regular expression as file filter or None.
     """
     absdir = Path(get_abs_dir(path))
     if absdir.exists():
@@ -193,21 +199,22 @@ def get_files2dir(path, sublevel=0, pattern=None):
             if sublevel > 0 and subpath.is_dir():
                 for sname in get_files2dir(str(subpath), sublevel - 1, pattern):
                     files.append(str(Path(name, sname)))
-            elif subpath.is_file():
-                if pattern is None or re.match(pattern, name, re.I | re.A):
-                    files.append(name)
+            elif subpath.is_file() and (
+                pattern is None or re.match(pattern, name, re.I | re.A)
+            ):
+                files.append(name)
 
-        def ext_first(name):
+        def ext_first(name: str) -> tuple:
             name = name.lower()
             ext = Path(name).suffix
             return ext, name.removesuffix(ext)
 
-        return (sublevel and files) or sorted(files, key=ext_first)
+        return files if sublevel else sorted(files, key=ext_first)
     else:
         return []
 
 
-def glob_visible(base, pattern):
+def glob_visible(base: Path, pattern: str) -> list[Path]:
     """Return the paths below base matching pattern, without hidden ones.
 
     ``Path.glob`` matches hidden files, unlike ``glob.glob``.
@@ -221,12 +228,15 @@ def glob_visible(base, pattern):
     ]
 
 
-def remove_path(path, pattern=None, silent=True):
+def remove_path(
+    path: str | Path, pattern: str | None = None, silent: bool = True
+) -> None:
     """Removes the given file or directory.
-    path = file or directory path
-    pattern = if given, use glob for find matching files or directories.
-              More pattern can be separated with a vertical bar (|)
-    silent = if True, do removing in silent mode (without error raising)
+
+    :param path: file or directory path.
+    :param pattern: if given, use glob for find matching files or directories.
+        More pattern can be separated with a vertical bar (|).
+    :param silent: if True, do removing in silent mode (without error raising).
     """
     if pattern:
         paths = []
@@ -239,10 +249,8 @@ def remove_path(path, pattern=None, silent=True):
             shutil.rmtree(path, ignore_errors=silent)
         elif path.is_file():
             if silent:
-                try:
+                with contextlib.suppress(Exception):
                     path.unlink()
-                except Exception:
-                    pass
             else:
                 path.unlink()
 
@@ -251,13 +259,13 @@ def remove_path(path, pattern=None, silent=True):
 # Clipboard operations
 
 
-def get_clipbrd_text():
-    """Get text from clipboard"""
+def get_clipbrd_text() -> str:
+    """Get text from clipboard."""
     return ablib.ui.clipboard.get_text()
 
 
-def set_clipbrd_text(text):
-    """Set text to clipboard"""
+def set_clipbrd_text(text: str) -> None:
+    """Set text to clipboard."""
     if not ablib.ui.clipboard.set_text(text):
         logger.warning("Couldn't set text to clipboard!")
 
@@ -266,19 +274,18 @@ def set_clipbrd_text(text):
 # String operations
 
 
-def get_tolerant_findstr(findstr):
-    """Make the given fnmatch string more tolerant, when required. It embeds the
-    findstr in two ``*`` if that is not already the case."""
-    if findstr:
-        if not fnmatch.fnmatch(findstr, "*[[?*]*"):
-            return "*" + findstr + "*"
+def get_tolerant_findstr(findstr: str) -> str:
+    """Embed the fnmatch string in ``*``, if it has no wildcards yet."""
+    if findstr and not fnmatch.fnmatch(findstr, "*[[?*]*"):
+        return "*" + findstr + "*"
     return findstr
 
 
-def get_enhanced_findstr(findstr, tolerant=True):
-    """Return the given multi fnmatch string (can be separated with '|') as one
-    complete regex pattern.
-    tolerant = if True, make it more tolerant (embedded in ``*``), if needed.
+def get_enhanced_findstr(findstr: str, tolerant: bool = True) -> str:
+    """Return fnmatch strings, separated with '|', as one regex pattern.
+
+    :param tolerant: if True, make it more tolerant (embedded in ``*``), if
+        needed.
     """
     parts = findstr.split("|")
     if tolerant:
@@ -289,10 +296,8 @@ def get_enhanced_findstr(findstr, tolerant=True):
         return "|".join(fnmatch.translate(s) for s in parts)
 
 
-def get_minutes2str(minutes_str):
-    """Returns the last founded number in given minutes string or 0, if nothing
-    is found inside.
-    """
+def get_minutes2str(minutes_str: str) -> int:
+    """Returns the last number in *minutes_str*, or 0 if there is none."""
     result = conf.FIND_MINUTES.findall(minutes_str)
     if not result:
         return 0
@@ -304,12 +309,26 @@ def get_minutes2str(minutes_str):
 # Name manipulations
 
 
-def validname(name, split=False, lowercase=False):
-    """Returns the given name as valid name, replacing multiple spaces with
-    single one and removing leading and trailing spaces.
-    split = if True, split the name at the first space in two components
-            and returns it
-    lowercase = if True, make the name lowercase
+@overload
+def validname(
+    name: str, split: Literal[False] = False, lowercase: bool = False
+) -> str: ...
+
+
+@overload
+def validname(
+    name: str, split: Literal[True], lowercase: bool = False
+) -> list[str] | tuple[str, str]: ...
+
+
+def validname(
+    name: str, split: bool = False, lowercase: bool = False
+) -> list[str] | str | tuple[str, str]:
+    """Returns *name* stripped, with space runs collapsed to one space.
+
+    :param split: if True, split the name at the first space in two components
+        and returns it.
+    :param lowercase: if True, make the name lowercase.
     """
     name = re.sub(" +", " ", name.strip())
     if lowercase:
@@ -321,31 +340,33 @@ def validname(name, split=False, lowercase=False):
     return name
 
 
-def joinname(names, sep=" "):
+def joinname(names: list | tuple, sep: str = " ") -> str:
     """Returns a valid fullname and join all given names correctly.
-    names = a tuple or list of names to be joined
-    sep = a string of separators. Each char will operate as a separator
+
+    :param names: a tuple or list of names to be joined.
+    :param sep: a string of separators. Each char will operate as a separator.
     """
     return sep.join(names).strip()
 
 
-def dispname(name, sep=" "):
-    """Returns a valid full display name and join all given names correctly. The
-    displayed format depends to the chosen name format in the application
-    settings, either as (familyname, firstname) or (firstname, familyname).
-    name = the name tuple in form of (familyname, firstname
-    sep = a string of separators. Each char will operate as a separator
+def dispname(name: tuple, sep: str = " ") -> str:
+    """Returns the display name; its order follows the application settings.
+
+    The order is either family name first, or first name first.
+
+    :param name: the name tuple in form of (familyname, firstname).
+    :param sep: a string of separators. Each char will operate as a separator.
     """
     if not conf.opt["display/familyNameFirst"]:
         name = (name[1], name[0])
     return joinname(name, sep)
 
 
-def splitname(name, sep=" "):
-    """Returns a list of split names. Empty or double names will be remove, as
-    well as removing leading and trailing spaces of separated parts.
-    name = the full name string
-    sep = a string of separators. Each char will operate as a separator
+def splitname(name: str, sep: str = " ") -> list[str]:
+    """Returns the stripped name parts, without empty or duplicate ones.
+
+    :param name: the full name string.
+    :param sep: a string of separators. Each char will operate as a separator.
     """
     names = []
     for n in re.split(f"[{sep}]", name):
@@ -355,21 +376,31 @@ def splitname(name, sep=" "):
     return names
 
 
-def abbrevname(name, exclude=set(), cutter=".", min_length=1):
-    """Returns a abbreviated name. It abbreviates each single word of name and
-    returns the shortest possible name.
-    name = the name string
-    exclude = a set or list of names that should be exclude as abbreviation
-    cutter = a string used as cutter
-    min_length = the minimal abbreviation length
+def abbrevname(
+    name: str,
+    exclude: Collection[str] | None = None,
+    cutter: str = ".",
+    min_length: int = 1,
+) -> str:
+    """Returns the shortest abbreviation of all words of *name*.
+
+    :param name: the name string.
+    :param exclude: a set or list of names that should be exclude as
+        abbreviation.
+    :param cutter: a string used as cutter.
+    :param min_length: the minimal abbreviation length.
     """
+    if exclude is None:
+        exclude = set()
     if not name:
         return name
 
     # Generator function: produce list-like levels that represents the
     # increasing char positions towards a list of words
     # e.g [1,1,1], [2,1,1], [1,2,1], [1,1,2], [2,2,1], [2,2,2], [3,1,1] ...
-    def _gen_levels(start, end, levellength):
+    def _gen_levels(
+        start: int, end: int, levellength: int
+    ) -> Iterator[list[int]]:
         level = [start] * levellength
         pos = lastpos = maxpos = levellength - 1
         while start < end:
@@ -400,7 +431,7 @@ def abbrevname(name, exclude=set(), cutter=".", min_length=1):
         awords = []  # save abbreviated words temporary
 
         # Iterate over the words and current level char positions
-        for word, charpos in zip(words, level):
+        for word, charpos in zip(words, level, strict=False):
             if charpos >= len(word) or word.endswith(cutter):
                 # Append already full word or word ends with a cutter
                 awords.append(word)
@@ -421,41 +452,41 @@ def abbrevname(name, exclude=set(), cutter=".", min_length=1):
 # Date and time operations
 
 
-def uts(obj, form, *args):
-    """Returns a time string representation of the given time like object. That
-    object have to support a '.strftime' method. If a 'wx.DateTime' object was
-    given it is converted to a 'datetime.datetime' object before.
-    obj = the time like object
-    form = the time like format
-    args = further arguments, e.g. possible for 'time.strftime'
+def uts(
+    obj: datetime.date | datetime.time | wx.DateTime | None, form: str
+) -> str:
+    """Returns the time like object formatted with *form*, or ''.
+
+    A wx.DateTime is converted to a datetime.datetime before.
     """
     if not obj:
         return ""
     elif isinstance(obj, wx.DateTime):
         obj = conv_wxdt2pydt(obj)
-    return obj.strftime(form, *args)
+    return obj.strftime(form)
 
 
-def iso2dt(dt_iso_string, seps="-T:."):
-    """Return the given iso-format string as datetime.datetime object"""
-    args = map(int, re.split(f"[{seps}]", dt_iso_string))
-    return datetime.datetime(*args)
+def iso2dt(dt_iso_string: str, seps: str = "-T:.") -> datetime.datetime:
+    """Return the given iso-format string as datetime.datetime object."""
+    p = [int(x) for x in re.split(f"[{seps}]", dt_iso_string)] + [0] * 4
+    return datetime.datetime(p[0], p[1], p[2], p[3], p[4], p[5], p[6])
 
 
-def conv_pydt2wxdt(pydt):
-    """Converts a datetime.datetime or datetime.date object in a wx.DateTime
-    object.
-    """
+def conv_pydt2wxdt(pydt: datetime.date | datetime.datetime) -> wx.DateTime:
+    """Converts a datetime.date or datetime.datetime into a wx.DateTime."""
     tt = pydt.timetuple()  # time.struct_time
     wxdt = wx.DateTime()
     wxdt.Set(tt[2], tt[1] - 1, tt[0], *tt[3:6])
     return wxdt
 
 
-def conv_wxdt2pydt(wxdt, hour=None, minute=None, second=None):
-    """Converts a wx.DateTime object in a datetime.datetime object according to
-    the given values
-    """
+def conv_wxdt2pydt(
+    wxdt: wx.DateTime,
+    hour: int | None = None,
+    minute: int | None = None,
+    second: int | None = None,
+) -> datetime.datetime:
+    """Converts a wx.DateTime into a datetime; given values replace its own."""
     if hour is None:
         hour = wxdt.GetHour()
     if minute is None:
@@ -479,20 +510,19 @@ def conv_wxdt2pydt(wxdt, hour=None, minute=None, second=None):
     return pydt
 
 
-def conv_dt(dt_or_date, hour=0, minute=0, second=0):
-    """Converts the given datetime.date or datetime.datetime object into a
-    datetime.datetime object according the given values.
-    """
+def conv_dt(
+    dt_or_date: datetime.date, hour: int = 0, minute: int = 0, second: int = 0
+) -> datetime.datetime:
+    """Converts a date into a datetime.datetime with the given time."""
     return datetime.datetime(
         dt_or_date.year, dt_or_date.month, dt_or_date.day, hour, minute, second
     )
 
 
-def add_month2dt(dt_or_date, months, day=None):
-    """Add a number of months to a given datetime.date or datetime.datetime
-    object and returns the new built object. If day is also given and not None
-    this day is set to the new object.
-    """
+def add_month2dt(
+    dt_or_date: datetime.date, months: int, day: int | None = None
+) -> datetime.date:
+    """Return the date *months* later; with *day* given, on that day."""
     year, month = dt_or_date.year, dt_or_date.month + months
     while month > 12:
         month -= 12
@@ -506,11 +536,13 @@ def add_month2dt(dt_or_date, months, day=None):
 # Object checker and manipulators
 
 
-def is_equal(obj1, obj2, _memo=None):
-    """Returns True if obj1 is equal to obj2. This method compares recursively in
-    python tuple, list, dict, set and class.__dict__.
-    _memo = only used internally for avoiding endless recursions, because
-            of later references to the same object or references to themselves.
+def is_equal(obj1: object, obj2: object, _memo: set | None = None) -> bool:
+    """Returns True if obj1 equals obj2, compared recursively.
+
+    Tuples, lists, dicts, sets and the __dict__ of objects are compared.
+
+    :param _memo: only used internally for avoiding endless recursions, because
+        of later references to the same object or references to themselves.
     """
     if _memo is None:
         _memo = set()
@@ -523,19 +555,19 @@ def is_equal(obj1, obj2, _memo=None):
         return False
     elif obj1 is None:
         return True
-    elif isinstance(obj1, (tuple, list)):
+    elif isinstance(obj1, (tuple, list)) and isinstance(obj2, (tuple, list)):
         if len(obj1) != len(obj2):
             return False
         for i, v in enumerate(obj1):
             if not is_equal(v, obj2[i], _memo):
                 return False
-    elif isinstance(obj1, dict):
+    elif isinstance(obj1, dict) and isinstance(obj2, dict):
         if len(obj1) != len(obj2):
             return False
         for k in obj1:
             if k not in obj2 or not is_equal(obj1[k], obj2[k], _memo):
                 return False
-    elif isinstance(obj1, set):
+    elif isinstance(obj1, set) and isinstance(obj2, set):
         if len(obj1) != len(obj2):
             return False
         return is_equal(sorted(obj1), sorted(obj2), _memo)
@@ -546,8 +578,17 @@ def is_equal(obj1, obj2, _memo=None):
     return True
 
 
-def flatten(nested_elem):
-    """Return a nested list/tuple/set as a one single flatten list"""
+def common_value[T](values: Sequence[T], default: T) -> T:
+    """Return the value all *values* share, else *default*.
+
+    :raises IndexError: If *values* is empty.
+    """
+    first = values[0]
+    return first if all(v == first for v in values[1:]) else default
+
+
+def flatten(nested_elem: Iterable) -> list:
+    """Return a nested list/tuple/set as a one single flatten list."""
     flatten_list = []
     for elem in nested_elem:
         if isinstance(elem, (list, tuple, set)):
@@ -557,14 +598,13 @@ def flatten(nested_elem):
     return flatten_list
 
 
-def tol_sorted(items, reverse=False):
-    """Return a sorted list, that items can be a mix of numbers and strings or
-    tuples/lists of numbers and strings. If an item is a tuple only the first
-    index of it is used for sorting.
-    Numbers are always prioritized before strings.
+def tol_sorted(items: Iterable, reverse: bool = False) -> list:
+    """Return items sorted, which may mix numbers and strings.
+
+    Tuples and lists are sorted by their first item. Numbers come first.
     """
 
-    def _sort(x):
+    def _sort(x: object) -> list:
         if isinstance(x, (int, float)):
             return [
                 x,
@@ -579,12 +619,15 @@ def tol_sorted(items, reverse=False):
     return sorted(items, key=_sort, reverse=reverse)
 
 
-def get_neighbor_value(elements, v, higher=True):
+def get_neighbor_value(
+    elements: list, v: int, higher: bool = True
+) -> int | None:
     """Returns the neighbor value to a list value.
-    elements = list or tuple
-    v = current value
-    higher = if True returns the higher neighbor value, else the lower one. If
-             the current value doesn't exist, returns None.
+
+    :param elements: list or tuple.
+    :param v: current value.
+    :param higher: if True returns the higher neighbor value, else the lower
+        one. If the current value doesn't exist, returns None.
     """
     down, up = None, None
     for nv in elements:
@@ -602,16 +645,16 @@ def get_neighbor_value(elements, v, higher=True):
 # Mixed other operations
 
 
-def get_fd_wildcards(*ids):
-    """Return the given id's as a wx.FileDialog wildcard string"""
+def get_fd_wildcards(*ids: str) -> str:
+    """Return the given id's as a wx.FileDialog wildcard string."""
     s = ""
     for i in ids:
         s += conf.WILDCARDS[i] + "|"
     return s.rstrip("|")
 
 
-def get_font(size=0, face_name=None):
-    """Return a default font"""
+def get_font(size: int = 0, face_name: str | None = None) -> wx.Font:
+    """Return a default font."""
     sysfont = wx.SystemSettings.GetFont(wx.SYS_DEFAULT_GUI_FONT)
     font = wx.Font(sysfont)
     if size:
@@ -621,20 +664,26 @@ def get_font(size=0, face_name=None):
     return font
 
 
-def get_mono_font(size=0):
-    """Return a default monospace font"""
+def get_mono_font(size: int = 0) -> wx.Font:
+    """Return a default monospace font."""
     return get_font(size, "Consolas")
 
 
-def update_history(items, item, length=30, pos=0, normcase=False):
-    """Updates a list-like history buffer. The new item is inserting or moving -
-    if it exists - at the given position. The history will be shorten to the
-    max length parameter.
-    items = current history buffer (list object)
-    item = the new item
-    length = maximal length of history
-    pos = the inserting position
-    normcase = if True it assumed a path name and process it in normed case
+def update_history(
+    items: list,
+    item: list | str,
+    length: int = 30,
+    pos: int = 0,
+    normcase: bool = False,
+) -> None:
+    """Insert or move *item* to *pos* and cut the history to *length*.
+
+    :param items: current history buffer (list object).
+    :param item: the new item.
+    :param length: maximal length of history.
+    :param pos: the inserting position.
+    :param normcase: if True it assumed a path name and process it in normed
+        case.
     """
     if item in items:
         items.remove(item)
@@ -643,7 +692,7 @@ def update_history(items, item, length=30, pos=0, normcase=False):
     if normcase:
         checked = set()
         for item in items:
-            item_normed = os.path.normcase(item)
+            item_normed = os.path.normcase(str(item))
             if item_normed not in checked:
                 checked.add(item_normed)
             else:
@@ -652,13 +701,19 @@ def update_history(items, item, length=30, pos=0, normcase=False):
     del items[length:]
 
 
-def set_combo_box_items(cmb, items, sel=None, bmp=None):
+def set_combo_box_items(
+    cmb: wx.adv.BitmapComboBox | wx.ComboBox,
+    items: list,
+    sel: int | str | None = None,
+    bmp: list | wx.Bitmap | wx.BitmapBundle | None = None,
+) -> None:
     """Initialize and fill a combobox according the given parameter.
-    cmb = the combobox widget
-    items = a list of strings
-    sel = the selection (int or string)
-    bmp = the bitmap (a single bitmap or a list of bitmaps with the same
-          length as items)
+
+    :param cmb: the combobox widget.
+    :param items: a list of strings.
+    :param sel: the selection (int or string).
+    :param bmp: the bitmap (a single bitmap or a list of bitmaps with the same
+        length as items).
     """
     cmb.Freeze()
     if sel is None:
@@ -666,7 +721,7 @@ def set_combo_box_items(cmb, items, sel=None, bmp=None):
     cmb.Clear()
     if bmp:
         if isinstance(bmp, list):
-            for item, b in zip(items, bmp):
+            for item, b in zip(items, bmp, strict=False):
                 cmb.Append(item, b)
         else:
             for item in items:
@@ -680,11 +735,10 @@ def set_combo_box_items(cmb, items, sel=None, bmp=None):
     cmb.Thaw()
 
 
-def open_docu_path(subpath):
-    """Open the given ``subpath`` within the html documentation of the current
-    language if available, and as fallback 'English'. It will search for html
-    documentation on all allowed locations, below the 'docs' directory and in
-    the correct order to prioritize the current language.
+def open_docu_path(subpath: str | Path) -> None:
+    """Open ``subpath`` in the html documentation of the current language.
+
+    Falls back to the English documentation.
     """
     htmlfile = None
     for lang in (f"html-{conf.transl.language}", "html", ""):

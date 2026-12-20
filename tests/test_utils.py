@@ -4,7 +4,6 @@ import base64
 import hashlib
 import importlib
 import importlib.metadata
-import io
 import os
 import runpy
 import subprocess
@@ -120,7 +119,9 @@ class Response:
 def test_updater_reads_version_and_info(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setattr(requests, "get", lambda url: Response("2.8:news"))
+    monkeypatch.setattr(
+        requests, "get", lambda url, timeout: Response("2.8:news")
+    )
     thread = asynchro.UpdaterThread()
     thread.run()
     assert (thread.upd_version, thread.upd_info) == ("2.8", "news")
@@ -143,12 +144,12 @@ def test_download_app_checks_installer(
 ) -> None:
     good = [b"MZ" + b"0" * (10**7)]
     monkeypatch.setattr(
-        requests, "get", lambda url, stream: Response(chunks=good)
+        requests, "get", lambda url, stream, timeout: Response(chunks=good)
     )
     path = auto_update.download_app(tmp_path, "2.8")
     assert path.name == "tmorganizer-2.8-setup-x64.exe"
     monkeypatch.setattr(
-        requests, "get", lambda url, stream: Response(chunks=[b"MZ"])
+        requests, "get", lambda url, stream, timeout: Response(chunks=[b"MZ"])
     )
     with pytest.raises(auto_update.UpdateError):
         auto_update.download_app(tmp_path, "2.8")
@@ -177,9 +178,9 @@ def test_update_script_needs_comspec(
     monkeypatch.setattr(
         subprocess, "CREATE_NEW_PROCESS_GROUP", 0, raising=False
     )
-    monkeypatch.delenv("ComSpec", raising=False)
+    monkeypatch.delenv("COMSPEC", raising=False)
     with pytest.raises(auto_update.UpdateError):
-        auto_update.run_update_script(tmp_path, "setup.exe")
+        auto_update.run_update_script(tmp_path, Path("setup.exe"))
     script = (tmp_path / "update.cmd").read_text(encoding="utf-8")
     assert "set installer=setup.exe" in script
 
@@ -194,8 +195,8 @@ def test_update_script_starts_cmd(
     monkeypatch.setattr(
         subprocess, "Popen", lambda cmd, creationflags: started.append(cmd)
     )
-    monkeypatch.setenv("ComSpec", "cmd.exe")
-    auto_update.run_update_script(tmp_path, "setup.exe")
+    monkeypatch.setenv("COMSPEC", "cmd.exe")
+    auto_update.run_update_script(tmp_path, Path("setup.exe"))
     assert started[0].startswith('"cmd.exe" /C START')
 
 
@@ -273,12 +274,11 @@ def test_image_add_keeps_position() -> None:
     assert imglib.catalog[name][0] == pos
 
 
-def test_png_images(monkeypatch: pytest.MonkeyPatch) -> None:
-    img = wx.Image(4, 4)
-    stream = io.BytesIO()
-    img.SaveFile(stream, wx.BITMAP_TYPE_PNG)
+def test_png_images(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    path = tmp_path / "test.png"
+    wx.Image(4, 4).SaveFile(str(path), wx.BITMAP_TYPE_PNG)
     monkeypatch.setitem(
-        imglib.catalog, "png-test", [999, base64.b64encode(stream.getvalue())]
+        imglib.catalog, "png-test", [999, base64.b64encode(path.read_bytes())]
     )
     assert imglib.bundle("png-test").IsOk()
     imglib._bundles.pop(("png-test", False, False), None)

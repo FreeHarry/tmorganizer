@@ -3,11 +3,9 @@
 # MIT License
 # ============================================================================ #
 
-"""The setup_nt module for this project. It uses cx_freeze for building the
-package with the ms-windows executable in it.
+"""Build the Windows executable and installer with cx_Freeze.
 
-See:
-https://cx-freeze.readthedocs.io/en/latest/index.html
+See https://cx-freeze.readthedocs.io/en/latest/index.html
 """
 
 import shutil
@@ -17,7 +15,9 @@ from pathlib import Path
 
 from ablib import pkginfo
 from ablib.tools import buildpkg
-from cx_Freeze import Executable, setup
+
+# Windows-only dev dependency, absent on other platforms
+from cx_Freeze import Executable, setup  # ty: ignore[import-not-found]
 
 # Some constants
 HERE = Path(__file__).resolve().parent
@@ -26,7 +26,7 @@ BUILDDIR = HERE / "build"
 SRCDIR = Path("src", NAME)
 INNO_SETUP_EXE = "iscc.exe"
 INNO_SETUP_SCRIPT = HERE / "setup.iss"
-PKG_DATA_MAP = {
+PKG_DATA_MAP: pkginfo.DataMap = {
     "": [
         "include CHANGELOG.md LICENSE.txt",
     ],
@@ -55,7 +55,8 @@ def post_process() -> None:
         iss_duplicate = buildpkg.create_iss_duplicate(HERE, INNO_SETUP_SCRIPT)
         try:
             argv = [INNO_SETUP_EXE, iss_duplicate]
-            subprocess.run(argv)
+            # Only the Inno Setup compiler and our own script
+            subprocess.run(argv)  # noqa: S603
         finally:
             iss_duplicate.unlink(missing_ok=True)
     else:
@@ -65,7 +66,8 @@ def post_process() -> None:
 # ============================================================================ #
 
 # Download missing third-party files (VC_redist, Saxon-HE, FOP).
-subprocess.run(
+# Only our own interpreter and script
+subprocess.run(  # noqa: S603
     [sys.executable, str(HERE / "dev" / "fetch_assets.py"), "all"], check=True
 )
 
@@ -79,7 +81,7 @@ setup_args = {
             "excludes": ["tkinter", "numpy", "matplotlib", "PIL"],
             "packages": [],
             "replace_paths": [("*", "")],
-            "path": ["src"] + sys.path,
+            "path": ["src", *sys.path],
             "optimize": 1,  # keep docstrings!
             "include_files": pkginfo.find_pkg_data_files(PKG_DATA_MAP),
             "zip_include_packages": ["*"],

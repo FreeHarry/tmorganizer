@@ -103,20 +103,22 @@ COLUMNS = (
 
 
 class StudentList(baselist.BaseList):
-    def __init__(self, parent, columns=COLUMNS):
+    def __init__(
+        self, parent: wx.SplitterWindow, columns: tuple = COLUMNS
+    ) -> None:
         super().__init__(parent, columns)
 
         self.set_sort_state(0, reverse=False)
 
     # ========== #
 
-    def OnGetItemImage(self, item_id):
-        """Overwrites original wx-method"""
-        data = self.get_data_from_index(item_id)
+    def OnGetItemImage(self, item: int) -> int:
+        """Overwrites original wx-method."""
+        data = self.get_data_from_index(item)
         return data.get_gui_img()
 
-    def OnGetItemAttr(self, item_id):
-        """Overwrites original wx-method"""
-        data = self.get_data_from_index(item_id)
+    def OnGetItemAttr(self, item: int) -> wx.ItemAttr | None:
+        """Overwrites original wx-method."""
+        data = self.get_data_from_index(item)
         color = data.get_fgcolor()
-        return self.get_item_attr(item_id, fgcolor=color)
+        return self.get_item_attr(item, fgcolor=color)

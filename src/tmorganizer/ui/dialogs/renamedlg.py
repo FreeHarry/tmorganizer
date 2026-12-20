@@ -5,29 +5,33 @@
 
 """Shows a rename dialog for various types of data."""
 
+from collections.abc import Callable
+
 import wx
 from ablib.ui.scaling import dlu
+
+from tmorganizer import ui
 
 
 class NameDialog(wx.Dialog):
     def __init__(
         self,
-        parent,
-        title,
-        value="",
-        msg="",
-        checkbox="",
-        pos=(-1, -1),
-        size=(-1, -1),
-    ):
+        parent: wx.Window,
+        title: str,
+        value: str = "",
+        msg: str = "",
+        checkbox: str = "",
+        pos: tuple = (-1, -1),
+        size: tuple = (-1, -1),
+    ) -> None:
         super().__init__(
             parent, -1, title, pos, size, style=wx.DEFAULT_DIALOG_STYLE
         )
-        self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
+        self.SetIcon(ui.get_main_frame().GetIcon())
 
         self.parent = parent
         self.allow_empty_value = False
-        self.name_collision_func = None
+        self.name_collision_func: Callable[[str], bool] | None = None
 
         # Widgets
         stbox1 = wx.StaticBox(self, -1, "")
@@ -81,21 +85,23 @@ class NameDialog(wx.Dialog):
 
     # ========== #
 
-    def set_allow_empty_value(self, state=True):
+    def set_allow_empty_value(self, state: bool = True) -> None:
         self.allow_empty_value = state
 
-    def set_name_collision_func(self, func=None):
+    def set_name_collision_func(
+        self, func: Callable[[str], bool] | None = None
+    ) -> None:
         # The functions takes the new name as parameter and returns 'True' for a
         # name collision.
         self.name_collision_func = func
 
-    def get_value(self):
+    def get_value(self) -> str:
         return self.tc1.GetValue().strip()
 
-    def get_check_box1_value(self):
+    def get_check_box1_value(self) -> bool:
         return self.cb1.GetValue()
 
-    def commit(self, evt):
+    def commit(self, evt: wx.CommandEvent) -> None:
         newname = self.get_value()
         if (not self.allow_empty_value and not newname) or (
             self.name_collision_func and self.name_collision_func(newname)
@@ -103,7 +109,7 @@ class NameDialog(wx.Dialog):
             return
         self.close_window(evt)
 
-    def close_window(self, evt):
+    def close_window(self, evt: wx.Event) -> None:
         if self.parent:
             self.EndModal(evt.GetId())
         else:

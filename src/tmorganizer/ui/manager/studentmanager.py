@@ -3,11 +3,10 @@
 # MIT License
 # ============================================================================ #
 
-"""Shows a dialog for listing all students in a project. Allows also
-modifying, removing, printing and other student depending functions.
-"""
+"""A window to list, edit, remove and print all students of a project."""
 
 import re
+from collections.abc import Callable
 from pathlib import Path
 
 import ablib.lrtscheduler
@@ -15,7 +14,7 @@ import ablib.ui.msgdialog
 import wx
 from ablib.ui.scaling import dlu
 
-from tmorganizer import conf, imglib, printing
+from tmorganizer import conf, imglib, printing, ui
 from tmorganizer.core import units
 from tmorganizer.ui import searchctrl, studentlist
 from tmorganizer.ui.dialogs import checkdlg, studenteditdlg, studentimportdlg
@@ -36,7 +35,12 @@ _filter_cols = []
 
 
 class StudentManager(wx.Dialog):
-    def __init__(self, parent, select_names=None, title=_("Manage students")):
+    def __init__(
+        self,
+        parent: wx.Window,
+        select_names: list | None = None,
+        title: str = _("Manage students"),
+    ) -> None:
         super().__init__(
             parent,
             -1,
@@ -45,7 +49,7 @@ class StudentManager(wx.Dialog):
             dlu(parent, (400, 210)),
             style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
         )
-        self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
+        self.SetIcon(ui.get_main_frame().GetIcon())
 
         self.parent = parent
         self.select_names = select_names  # list of names
@@ -198,7 +202,7 @@ class StudentManager(wx.Dialog):
             self.studentlist.SetColumnWidth(col, width)
 
         # Set start view
-        if conf.p.students:
+        if conf.get_active_project().students:
             if select_names:
                 self.update_student_list(select_names)
                 self.studentlist.SetFocus()
@@ -208,7 +212,7 @@ class StudentManager(wx.Dialog):
 
     # ========== #
 
-    def key_stroke(self, evt):
+    def key_stroke(self, evt: wx.KeyEvent) -> None:
         key = evt.GetKeyCode()
         if key == wx.WXK_F5:
             self.update_student_list()
@@ -217,7 +221,7 @@ class StudentManager(wx.Dialog):
             self.searchc1.SetInsertionPointEnd()
         evt.Skip()
 
-    def student_list_key(self, evt):
+    def student_list_key(self, evt: wx.KeyEvent) -> None:
         key = evt.GetKeyCode()
         if key == wx.WXK_DELETE:
             self.delete_students(None)
@@ -225,11 +229,13 @@ class StudentManager(wx.Dialog):
             self.edit_students(None)
         evt.Skip()
 
-    def search(self, evt):
+    def search(self, evt: wx.CommandEvent) -> None:
         self.update_student_list()
         evt.Skip()
 
-    def set_filter_columns(self, evt, init=False):
+    def set_filter_columns(
+        self, evt: wx.CommandEvent | None, init: bool = False
+    ) -> None:
         choices = [c.label for c in self.studentlist.columns]
         if not init:
             dlg = checkdlg.CheckDialog(self, _("Columns"), choices)
@@ -261,7 +267,7 @@ class StudentManager(wx.Dialog):
 
     # ========== #
 
-    def popup_studentlist(self, evt):
+    def popup_studentlist(self, evt: wx.MouseEvent) -> None:
         pos = evt.GetPosition()
         sel = self.studentlist.select_item_from_point(pos, on_item_label=True)
         if sel:
@@ -299,7 +305,7 @@ class StudentManager(wx.Dialog):
             popupmenu.Destroy()
             self.Update()
 
-    def popup_student_list_item(self, evt):
+    def popup_student_list_item(self, evt: wx.ListEvent) -> None:
         sel = self.studentlist.get_selections()
 
         popupmenu = wx.Menu()
@@ -349,12 +355,12 @@ class StudentManager(wx.Dialog):
         self.Update()
         evt.Skip()
 
-    def print_submenu(self, popupmenu):
+    def print_submenu(self, popupmenu: wx.Menu) -> None:
         item = wx.MenuItem(popupmenu, -1, _("Students A4"))
         popupmenu.Append(item)
         self.Bind(wx.EVT_MENU, self.print_students, item)
 
-    def build_import_menu(self):
+    def build_import_menu(self) -> wx.Menu:
         popupmenu = wx.Menu()
 
         item = wx.MenuItem(popupmenu, -1, _("Import from Google Csv-files"))
@@ -373,7 +379,7 @@ class StudentManager(wx.Dialog):
 
     # ========== #
 
-    def cache_changed(self, evt):
+    def cache_changed(self, evt: wx.ListEvent | None) -> None:
         sel = self.studentlist.get_selections()
         selnum = len(sel)
         if self.splitwin.IsSplit():
@@ -400,10 +406,10 @@ class StudentManager(wx.Dialog):
 
     # ========== #
 
-    def update_student_list(self, *args):
+    def update_student_list(self, *args: int | list) -> None:
         self.lrt_scheduler.add_wx(self.search_to_filter, *args)
 
-    def search_to_filter(self, selection=None):
+    def search_to_filter(self, selection: int | list | None = None) -> None:
         # Build search filter function; filters can separated with "|"
         findstr = self.searchc1.GetValue()
         if not findstr:
@@ -419,7 +425,7 @@ class StudentManager(wx.Dialog):
         # Build student scope filter function
         scope = conf.opt["slist/studentScope"]
 
-        def scope_filter(x):
+        def scope_filter(x: units.Student) -> bool:
             return (
                 (scope == 1 and not x.extern)
                 or (scope == 2 and x.extern)
@@ -427,7 +433,7 @@ class StudentManager(wx.Dialog):
             )
 
         # Searcher
-        def _searcher(student):
+        def _searcher(student: units.Student) -> bool | None:
             # First check global showing state
             if not (conf.opt["slist/showAllStudents"] or student.is_active()):
                 return False
@@ -454,7 +460,9 @@ class StudentManager(wx.Dialog):
         # Find last selection, before update the list
         if selection is None:
             selection = self.studentlist.get_selections_names()
-        self.studentlist.update_list(conf.p.students, _searcher)
+        self.studentlist.update_list(
+            conf.get_active_project().students, _searcher
+        )
 
         # Set selection, if there is one
         if isinstance(selection, list):
@@ -466,7 +474,7 @@ class StudentManager(wx.Dialog):
             self.cache_changed(None)
         self.studentlist.Refresh()
 
-    def update_details(self):
+    def update_details(self) -> None:
         if self.focused_student:
             self.detailswin.Enable(True)
             mapping = self.focused_student.get_unique_attr(True)
@@ -484,12 +492,12 @@ class StudentManager(wx.Dialog):
             )
         replacer = replagent.Replacer(0, escape_var_chars=True)
         replacer.set_mapping(mapping)
-        msg, used_vars = replacer.replace(template)
+        msg, _used_vars = replacer.replace(template)
         self.detailswin.set_page(msg)
 
     # ========== #
 
-    def get_student_scope_bmp(self, state):
+    def get_student_scope_bmp(self, state: int) -> wx.BitmapBundle:
         if state == 1:
             return imglib.bundle(r"intern")
         elif state == 2:
@@ -497,7 +505,7 @@ class StudentManager(wx.Dialog):
         else:
             return imglib.bundle(r"global")
 
-    def toggle_student_scope(self, evt):
+    def toggle_student_scope(self, evt: wx.CommandEvent) -> None:
         item = self.tb3.GetToolByPos(evt.GetInt())
         state = conf.opt["slist/studentScope"] + 1
         if state == 3:
@@ -508,14 +516,14 @@ class StudentManager(wx.Dialog):
         self.tb3.Realize()
         self.update_student_list()
 
-    def show_passive_students(self, evt):
+    def show_passive_students(self, evt: wx.CommandEvent | None) -> None:
         state = conf.opt["slist/showAllStudents"] ^ 1
         conf.opt["slist/showAllStudents"] = state
         self.show_all_item.Toggle(state)
         self.tb3.Realize()
         self.update_student_list()
 
-    def toggle_details(self, evt):
+    def toggle_details(self, evt: wx.CommandEvent | None) -> None:
         sashpos = self.splitwin.GetSashPosition()
         if self.splitwin.IsSplit():
             self.splitwin.Unsplit(self.detailswin)
@@ -528,19 +536,21 @@ class StudentManager(wx.Dialog):
 
     # ========== #
 
-    def import_google_csv_contacts(self, evt):
+    def import_google_csv_contacts(self, evt: wx.CommandEvent | None) -> None:
         imp_func = fileio.read_google_csv_contacts
         self.import_student_data(imp_func, "GOOGLE_CSV")
 
-    def import_outlook_csv_contacts(self, evt):
+    def import_outlook_csv_contacts(self, evt: wx.CommandEvent | None) -> None:
         imp_func = fileio.read_outlook_csv_contacts
         self.import_student_data(imp_func, "OUTLOOK_CSV")
 
-    def import_vcard_contacts(self, evt):
+    def import_vcard_contacts(self, evt: wx.CommandEvent | None) -> None:
         imp_func = fileio.read_vcard_contacts
         self.import_student_data(imp_func, "VCF")
 
-    def import_student_data(self, imp_func, *wildcards):
+    def import_student_data(
+        self, imp_func: Callable[..., list], *wildcards: str
+    ) -> None:
         # Choose import files
         opendir = str(Path.home())
         fdlg = wx.FileDialog(
@@ -599,7 +609,9 @@ class StudentManager(wx.Dialog):
                     pattern = ubase.joinname((name, firstname))
 
                 # Search existing students
-                students = conf.p.students.find(lambda s: s.match_name(pattern))
+                students = conf.get_active_project().students.find(
+                    lambda s, pattern=pattern: s.match_name(pattern)
+                )
 
                 # Collect new student
                 if not students:
@@ -664,7 +676,7 @@ class StudentManager(wx.Dialog):
                 self,
                 _("Select, which students you want to import ..."),
                 _("Import choice"),
-                checks=[(msg_n, bool(new_students)), (msg_u, 0)],
+                checks=[(msg_n, bool(new_students)), (msg_u, False)],
                 style=wx.OK | wx.CANCEL | wx.ICON_QUESTION,
             )
             msgdlg.CenterOnParent()
@@ -674,20 +686,22 @@ class StudentManager(wx.Dialog):
             # Do import and update
             if msgdlg.get_check_box_state(0):
                 for newstudent in sorted(new_students):
-                    conf.p.students.set(newstudent)
+                    conf.get_active_project().students.set(newstudent)
                     self.studentlist.append_virtual_item(newstudent)
             else:
                 new_students.clear()
             if msgdlg.get_check_box_state(1):
                 for updstudent in upd_students:
-                    oldstudent = conf.p.students.get(updstudent.get_id())
+                    oldstudent = conf.get_active_project().students.get(
+                        updstudent.get_id()
+                    )
                     oldstudent.__dict__.update(updstudent.__dict__)
             else:
                 upd_students.clear()
 
             # Reset list and refresh
             if new_students or upd_students:
-                conf.p.students.update_core_buffers()
+                conf.get_active_project().students.update_core_buffers()
                 self.update_details()
                 self.studentlist.Refresh()
                 self.is_modify = True
@@ -707,26 +721,26 @@ class StudentManager(wx.Dialog):
 
         dlg.Destroy()
 
-    def add_new_student(self, evt):
+    def add_new_student(self, evt: wx.CommandEvent | None) -> None:
         student = units.Student()
         dlg = studenteditdlg.StudentEditDialog(
             self, [student], _("Add new student")
         )
         if dlg.ShowModal() == wx.ID_OK:
-            conf.p.students.set(student)
+            conf.get_active_project().students.set(student)
             self.studentlist.append_virtual_item(student)
             self.is_modify = True
             self.studentlist.SetFocus()
 
         dlg.Destroy()
 
-    def edit_students(self, evt):
+    def edit_students(self, evt: wx.CommandEvent | None) -> None:
         sel = self.studentlist.get_selections_data()
         if sel:
             students = sel
             dlg = studenteditdlg.StudentEditDialog(self, students)
             if dlg.ShowModal() == wx.ID_OK:
-                conf.p.students.update_core_buffers()
+                conf.get_active_project().students.update_core_buffers()
 
                 self.update_details()
                 self.is_modify = True
@@ -734,14 +748,14 @@ class StudentManager(wx.Dialog):
             dlg.Destroy()
         evt and evt.Skip()
 
-    def duplicate_student(self, evt):
+    def duplicate_student(self, evt: wx.CommandEvent | None) -> None:
         sel = self.studentlist.get_selections_data()
         if sel:
             student = sel[0].get_deepcopy()
 
             # Increase the name with a counter
             c, name = 1, student.name
-            while conf.p.students.has(name):
+            while conf.get_active_project().students.has(name):
                 name = (name[0], f"{student.name[1]} ({c})")
                 c += 1
             student.name = name
@@ -751,14 +765,14 @@ class StudentManager(wx.Dialog):
                 self, [student], _("Duplicate student"), duplicate=True
             )
             if dlg.ShowModal() == wx.ID_OK:
-                conf.p.students.set(student)
+                conf.get_active_project().students.set(student)
                 self.studentlist.append_virtual_item(student)
                 self.is_modify = True
                 self.studentlist.SetFocus()
 
             dlg.Destroy()
 
-    def delete_students(self, evt):
+    def delete_students(self, evt: wx.CommandEvent | None) -> None:
         sel = self.studentlist.get_selections_data_tuple()
         if sel:
             msg = ngettext(
@@ -775,13 +789,13 @@ class StudentManager(wx.Dialog):
                 while sel:
                     item_id, student = sel.pop(-1)
                     self.studentlist.delete_virtual_item(item_id)
-                    conf.p.students.delete(student)
+                    conf.get_active_project().students.delete(student)
                 self.studentlist.Thaw()
                 self.studentlist.Refresh()
                 self.is_modify = True
                 self.studentlist.SetFocus()
 
-    def gen_firstname_abbreviations(self, evt):
+    def gen_firstname_abbreviations(self, evt: wx.CommandEvent | None) -> None:
         if not self.studentlist.GetItemCount():
             return
 
@@ -803,7 +817,7 @@ class StudentManager(wx.Dialog):
             self,
             msg,
             _("Generate abbreviations?"),
-            checks=[(cbox, 0)],
+            checks=[(cbox, False)],
             style=wx.YES_NO | wx.ICON_INFORMATION,
         )
         msgdlg.SetMinSize(dlu(self, (175, -1)))
@@ -830,7 +844,9 @@ class StudentManager(wx.Dialog):
                 continue  # jump, if abbreviation already exist
 
             firstname = student.name[1]
-            exclude = conf.p.students.get_abbreviations(student)
+            exclude = conf.get_active_project().students.get_abbreviations(
+                student
+            )
             student.afname = ubase.abbrevname(firstname, exclude)
             self.is_modify = True
 
@@ -840,7 +856,7 @@ class StudentManager(wx.Dialog):
 
     # ========== #
 
-    def print_students(self, evt):
+    def print_students(self, evt: wx.CommandEvent | None) -> None:
         if not self.studentlist.GetItemCount():
             return
 
@@ -857,7 +873,7 @@ class StudentManager(wx.Dialog):
 
     # ========== #
 
-    def close_window(self, evt):
+    def close_window(self, evt: wx.Event) -> None:
         # Terminate lrt scheduler
         self.lrt_scheduler.terminate()
 

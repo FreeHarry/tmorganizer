@@ -11,11 +11,11 @@ from tmorganizer.ui import mainwin
 
 
 class Launcher:
-    def __init__(self):
+    def __init__(self) -> None:
         self.app = mainwin.BaseApp(redirect=False)
         self.frame = self.app.GetTopWindow()
 
-    def run(self):
+    def run(self) -> None:
         if self.frame:
             ablib.ui.restart.main_loop(self.app)  # restarts, if requested
 
@@ -25,7 +25,7 @@ class Launcher:
 launcher = None
 
 
-def launch():
+def launch() -> None:
     global launcher
     launcher = Launcher()
     launcher.run()

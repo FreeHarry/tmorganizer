@@ -9,7 +9,7 @@ import pytest
 import wx
 
 from tests import factory
-from tests.conftest import Evt, Modals, flush_events
+from tests.conftest import Modals, fake, flush_events
 from tmorganizer import conf, mailing
 from tmorganizer.core import project, units
 from tmorganizer.ui.dialogs import maildlg
@@ -76,7 +76,9 @@ def select_all(cc: bool = True) -> Callable[[maildlg.MailDialog], int]:
 
 def week(proj: project.Project, n: int) -> list:
     """Return the nodes of meeting week ``n``."""
-    meetings = [m for m in proj.meetings.sorted() if m.mtyp == factory.LMM]
+    meetings = [
+        m for m in proj.meetings.sorted() if m.get_mtyp() == factory.LMM
+    ]
     return list(meetings[n])
 
 
@@ -157,7 +159,7 @@ def test_send_notifications(
 def test_send_skips_problem_nodes(
     frame: wx.Frame, proj: project.Project, smtp: type[FakeSMTP], modals: Modals
 ) -> None:
-    proj.students.get(("Cedar", "Carl")).mailto = ""
+    factory.present(proj.students.get(("Cedar", "Carl"))).mailto = ""
     blocked = week(proj, factory.BLOCKED_WEEK)[0]
     blocked.name = ("Alder", "Anton")
     past = units.JNode("Old part")
@@ -224,8 +226,8 @@ def test_mail_dialog(frame: wx.Frame, proj: project.Project) -> None:
     assert dlg.get_password() == "pw"
     assert dlg.get_global_comment() == "hi"
     assert len(dlg.get_selection_data()) == 4
-    dlg.commit(Evt(GetId=wx.ID_OK))
+    dlg.commit(fake(wx.CommandEvent, GetId=wx.ID_OK))
     dlg.notifylist.select_all(False)
-    dlg.commit(Evt(GetId=wx.ID_OK))
-    dlg.close_window(Evt(GetId=wx.ID_CANCEL))
+    dlg.commit(fake(wx.CommandEvent, GetId=wx.ID_OK))
+    dlg.close_window(fake(wx.CommandEvent, GetId=wx.ID_CANCEL))
     assert dlg.notifylist.OnGetItemImage(0) >= 0

@@ -5,26 +5,33 @@
 
 """Shows a dialog for pasting copied/cut nodes within schedule panel."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import wx
 
-from tmorganizer import imglib
+from tmorganizer import imglib, ui
 from tmorganizer.core import units
+
+if TYPE_CHECKING:
+    from tmorganizer.ui.panels.schedulepanel import SchedulePanel
 
 
 class PasteDialog(wx.Dialog):
     def __init__(
         self,
-        parent,
-        title,
-        message,
-        do_add=False,
-        pos=(-1, -1),
-        style=wx.DEFAULT_DIALOG_STYLE,
-    ):
+        parent: SchedulePanel,
+        title: str,
+        message: str,
+        do_add: bool = False,
+        pos: wx.Point = wx.DefaultPosition,
+        style: int = wx.DEFAULT_DIALOG_STYLE,
+    ) -> None:
         super().__init__(
             parent, -1, title, pos, (-1, -1), style=wx.DEFAULT_DIALOG_STYLE
         )
-        self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
+        self.SetIcon(ui.get_main_frame().GetIcon())
 
         # Variables
         self.parent = parent
@@ -126,30 +133,31 @@ class PasteDialog(wx.Dialog):
 
     # ========== #
 
-    def keystroke_all(self, evt):
+    def keystroke_all(self, evt: wx.KeyEvent) -> None:
         key = evt.GetKeyCode()
         if key == wx.WXK_ESCAPE:
             evt.SetId(wx.ID_CANCEL)
             self.close_window(evt)
         evt.Skip()
 
-    def get_amount(self):
+    def get_amount(self) -> int:
         return int(self.sc1.GetValue())
 
-    def get_ntyp(self):
+    def get_ntyp(self) -> type[units.FNode] | type[units.JNode] | None:
         sel = self.cmb1.GetSelection()
         if sel == 0:
             return units.FNode
         elif sel == 1:
             return units.JNode
+        return None
 
-    def get_pmode(self):
+    def get_pmode(self) -> int:
         return self.pmode_selection
 
-    def get_title(self):
+    def get_title(self) -> str:
         return self.tc1.GetValue().strip()
 
-    def commit(self, evt):
+    def commit(self, evt: wx.CommandEvent) -> None:
         if not self.get_title():
             return
         but = evt.GetEventObject()
@@ -163,7 +171,7 @@ class PasteDialog(wx.Dialog):
         evt.SetId(wx.ID_OK)
         self.close_window(evt)
 
-    def close_window(self, evt):
+    def close_window(self, evt: wx.Event) -> None:
         if self.parent:
             self.EndModal(evt.GetId())
         else:

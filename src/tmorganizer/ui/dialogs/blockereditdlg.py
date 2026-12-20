@@ -5,19 +5,36 @@
 
 """Shows a dialog for editing meeting blocker."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import wx
+import wx.adv
 from ablib.ui import theme
 from ablib.ui.scaling import dlu
 from wx.adv import BitmapComboBox, DatePickerCtrl
 
-from tmorganizer import conf, imglib
+from tmorganizer import conf, imglib, ui
 from tmorganizer.utils import ubase
+
+if TYPE_CHECKING:
+    import datetime
+
+    from tmorganizer.ui.manager.blockermanager import BlockerManager
+    from tmorganizer.ui.panels.schedulepanel import SchedulePanel
 
 
 class BlockerEditDialog(wx.Dialog):
     def __init__(
-        self, parent, title, mtyp=None, start=None, end=None, comment=""
-    ):
+        self,
+        parent: BlockerManager | SchedulePanel | wx.Frame,
+        title: str,
+        mtyp: int | str = 0,
+        start: datetime.date | None = None,
+        end: datetime.date | None = None,
+        comment: str = "",
+    ) -> None:
         super().__init__(
             parent,
             -1,
@@ -26,7 +43,7 @@ class BlockerEditDialog(wx.Dialog):
             (450, 350),
             style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
         )
-        self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
+        self.SetIcon(ui.get_main_frame().GetIcon())
 
         # Set variables
         self.parent = parent
@@ -38,7 +55,7 @@ class BlockerEditDialog(wx.Dialog):
         self.dates_enabled = None not in (start, end)
 
         # They are filled later
-        self.mtypes = []
+        self.mtypes: list[int | str] = []
 
         # Create widgets
         stbox1 = wx.StaticBox(self, -1, _("Meeting type and date range"))
@@ -49,8 +66,9 @@ class BlockerEditDialog(wx.Dialog):
             stbox1,
             -1,
             style=(
-                (self.start and wx.adv.DP_DROPDOWN)
-                or wx.adv.DP_DROPDOWN | wx.adv.DP_ALLOWNONE
+                wx.adv.DP_DROPDOWN
+                if self.start
+                else wx.adv.DP_DROPDOWN | wx.adv.DP_ALLOWNONE
             ),
         )
         self.dpc1.SetRange(
@@ -69,8 +87,9 @@ class BlockerEditDialog(wx.Dialog):
             stbox1,
             -1,
             style=(
-                (self.end and wx.adv.DP_DROPDOWN)
-                or wx.adv.DP_DROPDOWN | wx.adv.DP_ALLOWNONE
+                wx.adv.DP_DROPDOWN
+                if self.end
+                else wx.adv.DP_DROPDOWN | wx.adv.DP_ALLOWNONE
             ),
         )
         self.dpc2.SetRange(
@@ -139,24 +158,23 @@ class BlockerEditDialog(wx.Dialog):
 
     # ========== #
 
-    def start_date_changed(self, evt):
+    def start_date_changed(self, evt: wx.adv.DateEvent) -> None:
         value1 = self.dpc1.GetValue()
         value2 = self.dpc2.GetValue()
-        if value1.IsValid() and value2.IsValid():
-            if value1 > value2:
-                self.dpc2.SetValue(value1)
+        if value1.IsValid() and value2.IsValid() and value1.IsLaterThan(value2):
+            self.dpc2.SetValue(value1)
         evt.Skip()
 
-    def duplicate_date(self, evt):
+    def duplicate_date(self, evt: wx.MouseEvent) -> None:
         wxdt1 = self.dpc1.GetValue()
         self.dpc2.SetValue(wxdt1)
         evt.Skip()
 
-    def build_mtype_list(self):
+    def build_mtype_list(self) -> None:
         curtyp = self.mtyp
         defaults = conf.MEETING_TYPES
-        self.mtypes = [0] + [k for k in sorted(defaults)]
-        self.mtypes.extend(sorted(conf.p.mmodels.models))
+        self.mtypes = [0, *sorted(defaults)]
+        self.mtypes.extend(sorted(conf.get_active_project().mmodels.models))
         if curtyp not in self.mtypes:
             self.mtypes.append(curtyp)
 
@@ -168,35 +186,35 @@ class BlockerEditDialog(wx.Dialog):
         bmp = imglib.bundle(r"mnode")
         ubase.set_combo_box_items(self.cmb1, items, sel, bmp)
 
-    def disable_mtyp_and_dates_edit(self):
+    def disable_mtyp_and_dates_edit(self) -> None:
         self.cmb1.Enable(False)
         self.dpc1.Enable(False)
         self.dpc2.Enable(False)
 
     # ========== #
 
-    def get_mtyp(self):
+    def get_mtyp(self) -> int | str:
         return self.mtypes[self.cmb1.GetSelection()]
 
-    def get_start_date(self):
+    def get_start_date(self) -> datetime.date | None:
         wxdt1 = self.dpc1.GetValue()
         if not wxdt1.IsValid():
             return None
         return ubase.conv_wxdt2pydt(wxdt1).date()
 
-    def get_end_date(self):
+    def get_end_date(self) -> datetime.date | None:
         wxdt2 = self.dpc2.GetValue()
         if not wxdt2.IsValid():
             return None
         return ubase.conv_wxdt2pydt(wxdt2).date()
 
-    def get_comment(self):
+    def get_comment(self) -> str:
         return self.tc2.GetValue().strip()
 
-    def commit(self, evt):
+    def commit(self, evt: wx.CommandEvent) -> None:
         self.close_window(evt)
 
-    def close_window(self, evt):
+    def close_window(self, evt: wx.Event) -> None:
         # Save last pos and size
         conf.opt["dimensions"].save_dim(self)
 

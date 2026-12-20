@@ -5,15 +5,26 @@
 
 """Contains an checklistbox panel, dialog and popup window."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import wx
 from ablib.ui.checklist import CheckList
 from ablib.ui.scaling import dlu
 
-from tmorganizer import conf, imglib
+from tmorganizer import conf, imglib, ui
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 
 class CheckPanel(wx.Panel):
-    def __init__(self, parent, choices=[]):
+    def __init__(
+        self, parent: CheckDialog | CheckPopup, choices: list | None = None
+    ) -> None:
+        if choices is None:
+            choices = []
         super().__init__(parent, -1)
 
         self.parent = parent
@@ -40,29 +51,37 @@ class CheckPanel(wx.Panel):
 
         self.SetSizer(sizer1)
 
-    def list_box_left_up(self, evt):
+    def list_box_left_up(self, evt: wx.MouseEvent) -> None:
         if evt.ControlDown():
             self.check_all()
         evt.Skip()
 
-    def check_all(self, evt=None):
+    def check_all(self, evt: wx.CommandEvent | None = None) -> None:
         total = self.lcb1.GetCount()
         checked = len(self.get_selection())
-        item_state = 1 if checked < total else 0
+        item_state = checked < total
         for item_id in range(total):
             self.lcb1.Check(item_id, item_state)
 
     # ========== #
 
-    def set_selection(self, items):
+    def set_selection(self, items: list) -> None:
         self.lcb1.SetCheckedItems(items)
 
-    def get_selection(self):
+    def get_selection(self) -> list:
         return list(self.lcb1.GetCheckedItems())
 
 
 class CheckDialog(wx.Dialog):
-    def __init__(self, parent, title, choices=[], size=(125, 105)):
+    def __init__(
+        self,
+        parent: wx.Window,
+        title: str,
+        choices: list | None = None,
+        size: tuple = (125, 105),
+    ) -> None:
+        if choices is None:
+            choices = []
         super().__init__(
             parent,
             -1,
@@ -71,7 +90,7 @@ class CheckDialog(wx.Dialog):
             style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
         )
         self.SetSize(dlu(self, size))
-        self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
+        self.SetIcon(ui.get_main_frame().GetIcon())
 
         self.parent = parent
 
@@ -106,10 +125,10 @@ class CheckDialog(wx.Dialog):
         # Set last dimension
         conf.opt["dimensions"].load_dim(self)
 
-    def commit(self, evt):
+    def commit(self, evt: wx.CommandEvent) -> None:
         self.close_window(evt, wx.ID_OK)
 
-    def close_window(self, evt, returnid=None):
+    def close_window(self, evt: wx.Event, returnid: int | None = None) -> None:
         # Save last pos, size
         conf.opt["dimensions"].save_dim(self)
         if self.parent:
@@ -117,15 +136,22 @@ class CheckDialog(wx.Dialog):
         else:
             self.Destroy()
 
-    def set_selection(self, items):
+    def set_selection(self, items: list) -> None:
         self.check_panel.set_selection(items)
 
-    def get_selection(self):
+    def get_selection(self) -> list:
         return self.check_panel.get_selection()
 
 
 class CheckPopup(wx.PopupTransientWindow):
-    def __init__(self, parent, choices=[], endfunc=None):
+    def __init__(
+        self,
+        parent: wx.Window,
+        choices: list | None = None,
+        endfunc: Callable[[list], None] | None = None,
+    ) -> None:
+        if choices is None:
+            choices = []
         super().__init__(parent, flags=wx.NO_BORDER | wx.PU_CONTAINS_CONTROLS)
 
         self.parent = parent
@@ -153,19 +179,19 @@ class CheckPopup(wx.PopupTransientWindow):
 
     # ========== #
 
-    def OnDismiss(self):
-        """Overwrites original wx-method from wx.PopupTransientWindow"""
+    def OnDismiss(self) -> None:
+        """Overwrites original wx-method from wx.PopupTransientWindow."""
         if self.endfunc:
             self.endfunc(self.check_panel.get_selection())
 
     # ========== #
 
-    def key_stroke(self, evt):
+    def key_stroke(self, evt: wx.KeyEvent) -> None:
         # Do updating after releasing ctrl-key
         key = evt.GetKeyCode()
         if key == wx.WXK_RETURN or key == wx.WXK_ESCAPE:
             self.Dismiss()
         evt.Skip()
 
-    def set_selection(self, items):
+    def set_selection(self, items: list) -> None:
         self.check_panel.set_selection(items)

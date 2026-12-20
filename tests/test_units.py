@@ -96,7 +96,7 @@ def test_student_defaults() -> None:
 
 
 def test_student_attributes(proj: project.Project) -> None:
-    s = proj.students.get(("Dogwood", "Dora"))
+    s = factory.present(proj.students.get(("Dogwood", "Dora")))
     attrs = s.get_unique_attr(as_dict=True)
     assert attrs["s_name"] == "Dogwood Dora"
     assert attrs["s_female"] == "1"
@@ -144,9 +144,9 @@ def test_student_gender(male: bool, female: bool, gender: str) -> None:
 def test_student_images() -> None:
     names = []
 
-    def getter(name: str, disabled: bool) -> str:
+    def getter(name: str, disabled: bool) -> int:
         names.append((name, disabled))
-        return name
+        return len(names)
 
     s = units.Student()
     s.get_gui_img(getter)
@@ -163,7 +163,8 @@ def test_student_images() -> None:
 
 def test_student_absences() -> None:
     s = factory.make_students()[0]
-    assert s.get_absence(datetime.datetime(2026, 11, 17))[2] == "Trip"
+    absence = factory.present(s.get_absence(datetime.datetime(2026, 11, 17)))
+    assert absence[2] == "Trip"
     assert s.get_absence(datetime.datetime(2026, 12, 17)) is None
     text = s.get_absences_str(with_expired=True)
     assert conf.SYM_ARROW_RIGHT in text
@@ -203,10 +204,11 @@ def test_base_names() -> None:
 
 def test_cmp_buffer_filters_attributes() -> None:
     s = units.Student(("a", "b"))
-    s.absences = {"k": 1}
+    s.absences = {("k",): "1"}
     assert s.get_cmp_buffer(["name"]) == [("a", "b")]
     assert ("a", "b") not in s.get_cmp_buffer(["name"], exclude=True)
-    assert [("k", 1)] in s.get_cmp_buffer(["absences"], respect_dict_order=True)
+    buf = s.get_cmp_buffer(["absences"], respect_dict_order=True)
+    assert [(("k",), "1")] in buf
 
 
 # ============================================================================ #
@@ -216,7 +218,9 @@ def test_cmp_buffer_filters_attributes() -> None:
 @pytest.fixture
 def meeting(proj: project.Project) -> units.MNode:
     """Return the first, allocated meeting of the sample project."""
-    return proj.meetings.get((factory.FIRST_MEETING, factory.LMM))
+    return factory.present(
+        proj.meetings.get((factory.FIRST_MEETING, factory.LMM))
+    )
 
 
 def test_tree_iteration(meeting: units.MNode) -> None:
@@ -262,7 +266,7 @@ def test_assistants_replace_swap_remove() -> None:
     ("value", "length"),
     [("", (0, "")), (7, (7, "")), ("12", (12, "")), ("3 min.", (3, "3 min."))],
 )
-def test_reset_length(value: object, length: tuple) -> None:
+def test_reset_length(value: int | str, length: tuple) -> None:
     n = units.Node(length=value)
     assert n.length == length
 
@@ -283,11 +287,11 @@ def test_node_attributes(proj: project.Project, meeting: units.MNode) -> None:
 
 
 def test_room_of_duplicates(meeting: units.MNode) -> None:
-    conversation = list(meeting)[6]
-    dup = conversation.children[0]
+    conversation = factory.kind(list(meeting)[6], units.JNode)
+    dup = factory.kind(conversation.children[0], units.JNode)
     assert dup.get_room() == 2
     assert dup.get_room_str() == "Auxiliary classroom 1"
-    assert conversation.build_duplicate().get_room_str() == (
+    assert factory.present(conversation.build_duplicate()).get_room_str() == (
         "Auxiliary classroom 2"
     )
     assert conversation.build_duplicate() is None
@@ -359,8 +363,13 @@ def test_trimmed_title(proj: project.Project, meeting: units.MNode) -> None:
 
 def test_trimmed_title_with_id(proj: project.Project) -> None:
     conf.opt["display/indicate_exact_time"] = False
-    weekend = proj.meetings.get(
-        (factory.FIRST_MEETING + datetime.timedelta(days=5), factory.WEEKEND)
+    weekend = factory.present(
+        proj.meetings.get(
+            (
+                factory.FIRST_MEETING + datetime.timedelta(days=5),
+                factory.WEEKEND,
+            )
+        )
     )
     talk = weekend.children[0]
     assert talk.get_trimmed_title() == "Public talk [No.2] (30 min.)"
@@ -399,8 +408,8 @@ def test_node_images(proj: project.Project, meeting: units.MNode) -> None:
         nodes[3].get_gui_img(),
     ]
     assert all(isinstance(i, wx.Bitmap | wx.BitmapBundle | int) for i in images)
-    second = nodes[6].build_duplicate()
-    assert second.get_gui_img() is not None
+    second = factory.kind(nodes[6], units.JNode).build_duplicate()
+    assert factory.present(second).get_gui_img() is not None
 
 
 def test_node_colours(proj: project.Project, meeting: units.MNode) -> None:
@@ -410,11 +419,13 @@ def test_node_colours(proj: project.Project, meeting: units.MNode) -> None:
     assert future.get_fgcolor() == conf.FG_COLOR_FUTURE
     past = factory.make_meeting(datetime.datetime(2020, 1, 6))
     assert past.get_fgcolor() == conf.FG_COLOR_DEFAULT
-    blocked = proj.meetings.get(
-        (
-            factory.FIRST_MEETING
-            + datetime.timedelta(weeks=factory.BLOCKED_WEEK),
-            factory.LMM,
+    blocked = factory.present(
+        proj.meetings.get(
+            (
+                factory.FIRST_MEETING
+                + datetime.timedelta(weeks=factory.BLOCKED_WEEK),
+                factory.LMM,
+            )
         )
     )
     assert blocked.is_blocked()
@@ -485,7 +496,7 @@ def test_mnode_id() -> None:
 
 
 def test_allocator_of_student_node_and_allocator(proj: project.Project) -> None:
-    s = proj.students.get(("Alder", "Anton"))
+    s = factory.present(proj.students.get(("Alder", "Anton")))
     alloc = agents.get_allocator(s)
     assert alloc.s is s
     assert agents.get_allocator(alloc) is alloc
@@ -522,7 +533,7 @@ def test_allocator_strings() -> None:
 
 
 def test_allocator_common_allocations(proj: project.Project) -> None:
-    berta = proj.students.get(("Birch", "Berta"))
+    berta = factory.present(proj.students.get(("Birch", "Berta")))
     alloc = agents.Allocator(berta, None)
     alloc.detect_common_alloc(("Dogwood", "Dora"), proj.meetings)
     assert len(alloc.common_alloc) == 6
@@ -557,7 +568,7 @@ def test_min_max_dt2year() -> None:
 def test_students_set(proj: project.Project) -> None:
     students = proj.students
     assert students.has(("Alder", "Anna"))
-    assert students.has(students.get(("Alder", "Anna")))
+    assert students.has(factory.present(students.get(("Alder", "Anna"))))
     assert students.get2node(units.JNode(name=("Gum", "Gustav"))) is not None
     assert len(students.get_all()) == len(factory.STUDENTS)
     assert students.get_all_names()[0] == "Alder Anna"
@@ -583,9 +594,9 @@ def test_students_update_and_delete() -> None:
 
 
 def test_abbreviations(proj: project.Project) -> None:
-    anna = proj.students.get(("Alder", "Anna"))
+    anna = factory.present(proj.students.get(("Alder", "Anna")))
     anna.afname = "A."
-    anton = proj.students.get(("Alder", "Anton"))
+    anton = factory.present(proj.students.get(("Alder", "Anton")))
     assert proj.students.get_abbreviations(anton) == ["A."]
     assert proj.students.get_abbreviations(anna) == []
     assert proj.students.get_abbreviations(anna, incl_student=True) == ["A."]
@@ -600,8 +611,8 @@ def test_meetings_has_requires_mnode(proj: project.Project) -> None:
 def test_meetings_sorted_and_years(proj: project.Project) -> None:
     meetings = proj.meetings
     ordered = meetings.sorted()
-    assert ordered[0].dt == factory.FIRST_MEETING
-    assert ordered[1].mtyp == factory.WEEKEND
+    assert ordered[0].get_dt() == factory.FIRST_MEETING
+    assert ordered[1].get_mtyp() == factory.WEEKEND
     assert meetings.sorted(reverse=True)[0] == ordered[-1]
     assert len(meetings.sorted(subnodes=True)) == len(ordered) + 12 * 11 + 6 + 1
     assert sorted(meetings.get2years()) == [2026, 2027]
@@ -614,7 +625,8 @@ def test_meetings_node_lookup(proj: project.Project) -> None:
     mid = (factory.FIRST_MEETING, factory.LMM)
     meetings = proj.meetings
     assert meetings.get_node(mid, ()) is meetings.get(mid)
-    assert meetings.get_node(mid, (2, 0)).title == "Keep on the watch"
+    node = factory.present(meetings.get_node(mid, (2, 0)))
+    assert node.title == "Keep on the watch"
     assert meetings.get_node(mid, (9,), "none") == "none"
     assert meetings.get_node(("x", 1), ()) is None
 
@@ -677,16 +689,16 @@ def test_meetings_update_existing(proj: project.Project) -> None:
     new = factory.make_meeting(factory.FIRST_MEETING)
     talk = list(new)[3]
     talk.title, talk.typ = "New title", 4
-    conversation = list(new)[6]
+    conversation = factory.kind(list(new)[6], units.JNode)
     conversation.study = 9
     new.mtyp, new.typ = factory.LMM, 7
     new.children[2].add_child(units.JNode("Added"))
     assert meetings.update(new, check_equality=False)
-    old = meetings.get((factory.FIRST_MEETING, factory.LMM))
+    old = factory.present(meetings.get((factory.FIRST_MEETING, factory.LMM)))
     nodes = list(old)
     assert nodes[3].title == "New title"
     assert nodes[3].typ == 4
-    assert nodes[6].children[0].study == 9
+    assert factory.kind(nodes[6].children[0], units.JNode).study == 9
     assert nodes[3].name == ("Cedar", "Carl")
     assert old.children[2].children[-1].title == "Added"
 
@@ -706,13 +718,15 @@ def test_meetings_update_skips_other_node_types(proj: project.Project) -> None:
     new.children[0] = units.FNode("folder")
     new.children[0].parent = new
     proj.meetings.update(new)
-    old = proj.meetings.get((factory.FIRST_MEETING, factory.LMM))
+    old = factory.present(
+        proj.meetings.get((factory.FIRST_MEETING, factory.LMM))
+    )
     assert old.children[0].title == "Song 1 and Prayer"
 
 
 def test_meetings_delete_and_reproduce(proj: project.Project) -> None:
     meetings = proj.meetings
-    first = meetings.sorted()[0]
+    first = factory.kind(meetings.sorted()[0], units.MNode)
     meetings.delete(first)
     assert not meetings.has(first)
     meetings.reproduce_for_testing(years=2, minutes=2)

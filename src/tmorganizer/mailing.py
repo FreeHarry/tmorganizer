@@ -5,6 +5,9 @@
 
 """Implement the mailing service for student notifications."""
 
+from __future__ import annotations
+
+import contextlib
 import datetime
 import hashlib
 import logging
@@ -15,6 +18,7 @@ import traceback
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from email.utils import formataddr
+from typing import TYPE_CHECKING
 
 import ablib.ui.repldialog
 import ablib.ui.scrollmsgdialog
@@ -24,6 +28,12 @@ from ablib.ui.scaling import dlu
 from tmorganizer import PKG_INFO, conf
 from tmorganizer.ui.dialogs import maildlg
 from tmorganizer.utils import admin, replagent, ubase
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from tmorganizer.core.agents import Combi
+    from tmorganizer.ui.mainwin import BaseFrame
 
 # Template definitions
 HTML_WRAPPER = """
@@ -72,28 +82,28 @@ LOG_INDENT = 31
 # Notification texts (per active language)
 
 
-def get_notify_subject():
-    """Returns the notification subject to the current active language"""
+def get_notify_subject() -> str:
+    """Returns the notification subject to the current active language."""
     default = _("! Notification to your Assignment !")
     return conf.opt["email/notifySubj"].setdefault(
         conf.transl.language, default
     )
 
 
-def get_notify_msg():
-    """Returns the notification message to the current active language"""
+def get_notify_msg() -> str:
+    """Returns the notification message to the current active language."""
     return conf.opt["email/notifyMsg"].setdefault(
         conf.transl.language, conf.NOTIFY_MSG_HTML
     )
 
 
-def set_notify_subject(subject):
-    """Set the current active language notification subject"""
+def set_notify_subject(subject: str) -> None:
+    """Set the current active language notification subject."""
     conf.opt["email/notifySubj"][conf.transl.language] = subject
 
 
-def set_notify_msg(msg):
-    """Set the current active language notification message"""
+def set_notify_msg(msg: str) -> None:
+    """Set the current active language notification message."""
     conf.opt["email/notifyMsg"][conf.transl.language] = msg
 
 
@@ -102,40 +112,40 @@ def set_notify_msg(msg):
 
 
 class MsgStream:
-    """Pseudo file like object"""
+    """Pseudo file like object."""
 
-    def __init__(self):
-        self.stream = []
-        self.buf = []
+    def __init__(self) -> None:
+        self.stream: list[str] = []
+        self.buf: list[str] = []
 
-    def get_stream(self):
+    def get_stream(self) -> str:
         return "".join(self.stream + self.buf)
 
-    def write(self, s):
+    def write(self, s: str) -> None:
         self.buf.append(s)
 
-    def read(self, *attr):
+    def read(self, *attr: object) -> str:
         return "".join(self.buf)
 
-    def readlines(self, *attr):
+    def readlines(self, *attr: object) -> list[str]:
         return self.buf
 
-    def flush(self, *attr):
+    def flush(self, *attr: object) -> None:
         pass
 
-    def truncate(self, *attr):
+    def truncate(self, *attr: object) -> None:
         self.stream = []
         self.buf = []
 
-    def read_and_flush(self):
+    def read_and_flush(self) -> str:
         s = "".join(self.buf)
         self.stream.extend(self.buf)
         self.buf = []
         return s
 
 
-def log(logfunc, msg):
-    """logs a message wrapped"""
+def log(logfunc: Callable[[str], None], msg: str) -> None:
+    """Log a message wrapped."""
     msglines = []
     for line in msg.splitlines():
         msglines.extend(
@@ -171,30 +181,45 @@ _globalcomment = [""]
 
 
 class Email:
-    def __init__(self, host, port, username=""):
+    def __init__(self, host: str, port: int, username: str = "") -> None:
         self.host = host
         self.port = port
         self.username = username
-        self.server = None
+        self.server: smtplib.SMTP_SSL | None = None
 
-    def login(self, emailadress, password):
+    def __get_server(self) -> smtplib.SMTP_SSL:
+        if self.server is None:
+            raise RuntimeError("Not logged in.")
+        return self.server
+
+    # ========== #
+
+    def login(self, emailadress: str, password: str) -> None:
         user = emailadress.split("@")[0]
-        self.server = smtplib.SMTP_SSL(host=self.host)
-        self.server.connect(self.host, self.port)
-        self.server.login(user, password)
+        server = smtplib.SMTP_SSL(host=self.host)
+        server.connect(self.host, self.port)
+        server.login(user, password)
+        self.server = server
         log(
             logger.info,
-            f"Login to host '{self.host}' at port '{self.port:d}' as user '{user} ({self.username})'",
+            f"Login to host '{self.host}' at port '{self.port:d}' as user "
+            f"'{user} ({self.username})'",
         )
 
-    def quit(self):
-        try:
-            self.server.quit()
-        except smtplib.SMTPServerDisconnected:
-            pass
+    def quit(self) -> None:
+        with contextlib.suppress(smtplib.SMTPServerDisconnected):
+            self.__get_server().quit()
         log(logger.info, "Quit server connection")
 
-    def send(self, fromaddr, toaddr, ccaddr, subject, msg_part, ics_part=None):
+    def send(
+        self,
+        fromaddr: str,
+        toaddr: str,
+        ccaddr: str,
+        subject: str,
+        msg_part: MIMEText,
+        ics_part: MIMEText | None = None,
+    ) -> None:
         toaddr_list = ubase.splitname(toaddr, ",")
         outer = MIMEMultipart("mixed")
         outer["Subject"] = subject.strip()
@@ -216,10 +241,12 @@ class Email:
             outer.attach(ics_part)
 
         try:
-            self.server.sendmail(fromaddr, toaddr_list, outer.as_string())
+            self.__get_server().sendmail(
+                fromaddr, toaddr_list, outer.as_string()
+            )
             log(
                 logger.info,
-                "Mail from '{0}' to '{1}' has been completely sent".format(
+                "Mail from '{}' to '{}' has been completely sent".format(
                     fromaddr, ", ".join(toaddr_list)
                 ),
             )
@@ -228,7 +255,7 @@ class Email:
             log(
                 logger.error,
                 err.rstrip()
-                + " -> check the e-mail addresses: '{0}', '{1}'".format(
+                + " -> check the e-mail addresses: '{}', '{}'".format(
                     fromaddr, ", ".join(toaddr_list)
                 ),
             )
@@ -237,7 +264,7 @@ class Email:
 class EmailNotification(Email):
     _find_options = re.compile(r"(.*)\$([0-9]*)\:?([0-9]*)\??([0-9]*)$")
 
-    def __init__(self, parent):
+    def __init__(self, parent: BaseFrame | wx.Frame) -> None:
         super().__init__(
             conf.opt["email/smtpHost"],
             conf.opt["email/smtpPort"],
@@ -251,8 +278,13 @@ class EmailNotification(Email):
     # ========== #
 
     def form_text(
-        self, msg, wrap=False, return_html=False, linesep="\n", mapping={}
-    ):
+        self,
+        msg: str,
+        wrap: bool = False,
+        return_html: bool = False,
+        linesep: str = "\n",
+        mapping: dict | None = None,
+    ) -> str:
         """Rules for line wrap and indentation ...
 
         These rules allows to set the line length and the hanging indentation
@@ -281,6 +313,8 @@ class EmailNotification(Email):
         """
 
         # Reset mapping for the replacer
+        if mapping is None:
+            mapping = {}
         self.replacer.set_mapping(mapping)
 
         # Split message to lines
@@ -356,14 +390,20 @@ class EmailNotification(Email):
 
         return text
 
-    def form_html(self, msg, mapping={}):
+    def form_html(self, msg: str, mapping: dict | None = None) -> str:
         # Reset mapping for the replacer
+        if mapping is None:
+            mapping = {}
         self.html_replacer.set_mapping(mapping)
-        replmsg, used_vars = self.html_replacer.replace(msg)
+        replmsg, _used_vars = self.html_replacer.replace(msg)
         return replmsg
 
-    def form_ics(self, combi, mailfrom, mapping={}):
+    def form_ics(
+        self, combi: Combi, mailfrom: str, mapping: dict | None = None
+    ) -> str:
         # Build ics keywords
+        if mapping is None:
+            mapping = {}
         dtform = "%Y%m%dT%H%M%SZ"
         utcnow = datetime.datetime.now(tz=datetime.UTC)
         utcstart = combi.n.get_exact_dt().astimezone(tz=datetime.UTC)
@@ -376,7 +416,9 @@ class EmailNotification(Email):
         dtmodified = dtstamp
 
         uid = "{}@{}".format(str(dtinit + mapping["n_index"]), PKG_INFO["name"])
-        uid = hashlib.md5(uid.encode("utf-8")).hexdigest()
+        uid = hashlib.md5(
+            uid.encode("utf-8"), usedforsecurity=False
+        ).hexdigest()
 
         sender = self.username
         curuser = ubase.get_user("")
@@ -417,7 +459,9 @@ class EmailNotification(Email):
         ics = self.form_text(ICS_TEMPLATE.strip(), mapping=ics_mapping)
         return ics
 
-    def arrange_and_send(self, nodes, check_notify_state=False):
+    def arrange_and_send(
+        self, nodes: list, check_notify_state: bool = False
+    ) -> bool | None:
         combis = [n.get_as_combi() for n in nodes]
 
         # Get email password and save it to password buffer
@@ -508,8 +552,8 @@ class EmailNotification(Email):
                 elif combi.n.is_dt_in_past():
                     log(
                         logger.warning,
-                        f"Mail to '{name}' skipped: The date '{dtstr}' is in the "
-                        "past",
+                        f"Mail to '{name}' skipped: The date '{dtstr}' is in "
+                        "the past",
                     )
                     mailed_names_problems.append(name)
                     continue
@@ -547,7 +591,7 @@ class EmailNotification(Email):
                 # Build the mapping holds unique attributes in a dict, for
                 # accessing variables
                 mapping = {}
-                mapping.update(conf.p.get_unique_attr())
+                mapping.update(conf.get_active_project().get_unique_attr())
                 mapping.update(combi.get_unique_attr())
                 mapping.update(globalcomment=_globalcomment[0])
 
@@ -560,8 +604,8 @@ class EmailNotification(Email):
                 log(
                     logger.info,
                     f"Building notification to '{name}', for "
-                    f"assignment '{combi.n.get_trimmed_title()}' in room '{combi.n.get_room():d}' at {dtstr}, is "
-                    "finished",
+                    f"assignment '{combi.n.get_trimmed_title()}' in room "
+                    f"'{combi.n.get_room():d}' at {dtstr}, is finished",
                 )
 
                 # Form and build ics-attachment
@@ -632,7 +676,7 @@ class EmailNotification(Email):
 
         return bool(mailed_names)
 
-    def write_logfile(self):
+    def write_logfile(self) -> None:
         # Build header
         header = ""
         if (

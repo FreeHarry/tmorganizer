@@ -4,12 +4,18 @@ import datetime
 from collections.abc import Callable
 
 import wx
+import wx.adv
 
 from tests import factory
-from tests.conftest import Evt, Modals
+from tests.conftest import Evt, Modals, fake
 from tmorganizer import conf
 from tmorganizer.core import project
-from tmorganizer.ui.dialogs import absenceeditdlg, blockereditdlg
+from tmorganizer.ui.dialogs import (
+    absenceeditdlg,
+    blockereditdlg,
+    nameeditdlg,
+    renamedlg,
+)
 from tmorganizer.ui.manager import (
     absencemanager,
     blockermanager,
@@ -29,6 +35,11 @@ def dates(
     """
 
     def answer(dlg: wx.Dialog) -> int:
+        edits = (
+            absenceeditdlg.AbsenceEditDialog,
+            blockereditdlg.BlockerEditDialog,
+        )
+        assert isinstance(dlg, edits)
         for picker, day in ((dlg.dpc1, start), (dlg.dpc2, end)):
             if day:
                 wxdt = wx.DateTime.FromDMY(day.day, day.month - 1, day.year)
@@ -62,6 +73,7 @@ def test_absence_insert_and_overwrite(
     dlg.absencelist.select_by_function(lambda d: d.comment == "Old")
 
     def with_berta(edit: wx.Dialog) -> int:
+        assert isinstance(edit, absenceeditdlg.AbsenceEditDialog)
         edit.students.append(proj.students.get(("Birch", "Berta")))
         return dates(DAY, DAY, "Holiday")(edit)
 
@@ -87,7 +99,7 @@ def test_absence_edit_dates_and_comment(
     dlg.absencelist.select_by_function(lambda d: d.comment == "Old")
     later = DAY + datetime.timedelta(days=3)
     modals.push(dates(later, DAY, "Moved"))
-    dlg.absence_list_key(Evt(GetKeyCode=wx.WXK_F2))
+    dlg.absence_list_key(fake(wx.KeyEvent, GetKeyCode=wx.WXK_F2))
     assert OLD not in anton.absences
     assert anton.absences[later, later] == "Moved"
     dlg.absencelist.select_by_function(lambda d: d.comment == "Moved")
@@ -104,6 +116,7 @@ def test_absence_edit_students(
     dlg.absencelist.select_by_function(lambda d: d.comment == "Old")
 
     def swap(edit: wx.Dialog) -> int:
+        assert isinstance(edit, absenceeditdlg.AbsenceEditDialog)
         edit.students = [carl]
         return wx.ID_OK
 
@@ -123,7 +136,7 @@ def test_absence_delete_and_clear(
     dlg.absencelist.select_by_function(lambda d: d.comment == "Trip")
     modals.push(wx.ID_NO, wx.ID_YES)
     dlg.del_absences(None)
-    dlg.absence_list_key(Evt(GetKeyCode=wx.WXK_DELETE))
+    dlg.absence_list_key(fake(wx.KeyEvent, GetKeyCode=wx.WXK_DELETE))
     assert dlg.absencelist.GetItemCount() == count - 1
     modals.push(wx.ID_NO, wx.ID_YES)
     dlg.clear_absences(None)
@@ -131,8 +144,8 @@ def test_absence_delete_and_clear(
     dlg.clear_absences(None)
     assert OLD not in anton.absences
     dlg.clear_absences(None)
-    dlg.absence_list_key(Evt(GetKeyCode=wx.WXK_F5))
-    dlg.close_window(Evt(GetId=wx.ID_CANCEL))
+    dlg.absence_list_key(fake(wx.KeyEvent, GetKeyCode=wx.WXK_F5))
+    dlg.close_window(fake(wx.CommandEvent, GetId=wx.ID_CANCEL))
     assert modals.ended[-1] == wx.ID_CANCEL
 
 
@@ -140,14 +153,15 @@ def test_absence_edit_dialog(
     frame: wx.Frame, proj: project.Project, modals: Modals
 ) -> None:
     dlg = absenceeditdlg.AbsenceEditDialog(frame, "Absence")
-    dlg.commit(Evt(GetId=wx.ID_OK))
+    dlg.commit(fake(wx.CommandEvent, GetId=wx.ID_OK))
     assert modals.titles()[-1].startswith("Information")
     dates(DAY + datetime.timedelta(days=2), DAY)(dlg)
-    dlg.start_date_changed(Evt())
+    dlg.start_date_changed(fake(wx.adv.DateEvent))
     assert dlg.get_end_date() == DAY + datetime.timedelta(days=2)
-    dlg.duplicate_date(Evt())
+    dlg.duplicate_date(fake(wx.MouseEvent))
 
     def pick_dora(choice: wx.Dialog) -> int:
+        assert isinstance(choice, nameeditdlg.NameChoiceDialog)
         choice.select_names([("Dogwood", "Dora")])
         return wx.ID_OK
 
@@ -155,7 +169,7 @@ def test_absence_edit_dialog(
     dlg.edit_names(None)
     assert dlg.tc1.GetValue()
     assert dlg.get_students() == named(proj, ("Dogwood", "Dora"))
-    dlg.commit(Evt(GetId=wx.ID_OK))
+    dlg.commit(fake(wx.CommandEvent, GetId=wx.ID_OK))
     assert modals.ended[-1] == wx.ID_OK
     dlg.Destroy()
 
@@ -196,11 +210,12 @@ def test_blocker_edit(
     dlg.blockerlist.select_by_function(lambda d: d.comment == "Other")
 
     def to_model(edit: wx.Dialog) -> int:
+        assert isinstance(edit, blockereditdlg.BlockerEditDialog)
         edit.cmb1.SetSelection(edit.mtypes.index(factory.MODEL))
         return dates(DAY, DAY + datetime.timedelta(days=1), "Moved")(edit)
 
     modals.push(to_model)
-    dlg.blocker_list_key(Evt(GetKeyCode=wx.WXK_F2))
+    dlg.blocker_list_key(fake(wx.KeyEvent, GetKeyCode=wx.WXK_F2))
     moved = (factory.MODEL, DAY, DAY + datetime.timedelta(days=1))
     assert proj.mblocker.blockers[moved] == "Moved"
     assert (0, DAY, DAY) not in proj.mblocker.blockers
@@ -222,21 +237,21 @@ def test_blocker_delete_and_expired(
     modals.push(wx.ID_NO, wx.ID_YES)
     dlg.del_blockers(None)
     assert proj.mblocker.blockers
-    dlg.blocker_list_key(Evt(GetKeyCode=wx.WXK_DELETE))
+    dlg.blocker_list_key(fake(wx.KeyEvent, GetKeyCode=wx.WXK_DELETE))
     assert not proj.mblocker.blockers
     dlg.show_expired_item.Toggle(False)
     dlg.show_expired_blocker(None)
     assert conf.opt["blist/showExpired"] is False
-    dlg.blocker_list_key(Evt(GetKeyCode=wx.WXK_F5))
-    dlg.close_window(Evt(GetId=wx.ID_CANCEL))
+    dlg.blocker_list_key(fake(wx.KeyEvent, GetKeyCode=wx.WXK_F5))
+    dlg.close_window(fake(wx.CommandEvent, GetId=wx.ID_CANCEL))
 
 
 def test_blocker_edit_dialog(frame: wx.Frame, proj: project.Project) -> None:
     dlg = blockereditdlg.BlockerEditDialog(frame, "Blocker", mtyp="Unknown")
     assert dlg.get_mtyp() == "Unknown"
     dates(DAY + datetime.timedelta(days=2), DAY)(dlg)
-    dlg.start_date_changed(Evt())
-    dlg.duplicate_date(Evt())
+    dlg.start_date_changed(fake(wx.adv.DateEvent))
+    dlg.duplicate_date(fake(wx.MouseEvent))
     assert dlg.get_end_date() == DAY + datetime.timedelta(days=2)
     dlg.disable_mtyp_and_dates_edit()
     assert not dlg.cmb1.IsEnabled()
@@ -251,6 +266,7 @@ def rename_to(value: str) -> Callable[[wx.Dialog], int]:
     """Return an answer for a name dialog entering ``value``."""
 
     def answer(dlg: wx.Dialog) -> int:
+        assert isinstance(dlg, renamedlg.NameDialog)
         dlg.tc1.SetValue(value)
         return wx.ID_OK
 
@@ -275,7 +291,7 @@ def test_mmodel_add_rename_delete(
     meeting.mtyp = factory.MODEL
     dlg.modellist.select_by_function(lambda d: d[0] == factory.MODEL)
     modals.push(rename_to("Weekday"))
-    dlg.key_stroke(Evt(GetKeyCode=wx.WXK_F2))
+    dlg.key_stroke(fake(wx.KeyEvent, GetKeyCode=wx.WXK_F2))
     assert "Weekday" in proj.mmodels.models
     assert meeting.mtyp == "Weekday"
     assert ("Weekday", day, day) in proj.mblocker.blockers

@@ -2,13 +2,15 @@
 
 from collections.abc import Iterator
 
+import ablib.ui.msgdialog
 import pytest
 import wx
 
 from tests import factory
-from tests.conftest import Evt, Modals, wait_for
+from tests.conftest import Modals, fake, wait_for
 from tmorganizer import conf
 from tmorganizer.core import project, units
+from tmorganizer.ui.dialogs import checkdlg, nodeeditdlg
 from tmorganizer.ui.manager import nodemanager
 
 
@@ -24,13 +26,13 @@ def manager(
     dlg.Show()
     wait_for(lambda: dlg.nodelist.GetItemCount() > 0)
     yield dlg
-    dlg.close_window(Evt(GetId=wx.ID_CANCEL))
+    dlg.close_window(fake(wx.CommandEvent, GetId=wx.ID_CANCEL))
 
 
 def refreshed(dlg: nodemanager.NodeManager) -> int:
     """Update the list now and return its item count."""
     # Outside its scheduler thread the search must not be interrupted
-    dlg.lrt_scheduler.interrupt = lambda **kwargs: None
+    dlg.lrt_scheduler.interrupt = lambda always=False, wx_yield=False: None
     dlg.search_to_filter()
     return dlg.nodelist.GetItemCount()
 
@@ -70,7 +72,7 @@ def test_lists_and_filters(manager: nodemanager.NodeManager) -> None:
 
 
 def test_filter_functions(manager: nodemanager.NodeManager) -> None:
-    node = next(iter(conf.p.meetings.sorted(True)))
+    node = next(iter(conf.get_active_project().meetings.sorted(True)))
     for mode in nodemanager.FILTER_MODES:
         if isinstance(mode, int):
             func = manager.get_filter_func(mode)
@@ -92,28 +94,29 @@ def test_menus_and_toggles(
         manager.toggle_match_re,
         manager.toggle_inverse_mode,
     ):
-        toggle(Evt(IsChecked=False))
+        toggle(fake(wx.CommandEvent, IsChecked=False))
     assert "exclude empty" in manager.GetTitle()
     manager.set_filter_func_id(None, 7)
     assert "Current year" in manager.GetTitle()
-    manager.meeting_sel_changed(Evt(GetString="All"))
+    manager.meeting_sel_changed(fake(wx.CommandEvent, GetString="All"))
     manager.update_meeting_context("Unknown context")
     assert conf.opt["nlist/meetingContext"] == "All"
 
     modals.pick("Edit")
     pick(manager, ("Gum", "Gustav"))
-    manager.popup_node_list_item(Evt())
+    manager.popup_node_list_item(fake(wx.ListEvent))
     assert "Send e-mail notification" in modals.menus[-1]
     monkeypatch.setattr(
         manager.nodelist,
         "HitTest",
         lambda point: (wx.NOT_FOUND, wx.LIST_HITTEST_NOWHERE),
     )
-    manager.popup_node_list(Evt(GetPosition=wx.Point(5, 5)))
+    manager.popup_node_list(fake(wx.MouseEvent, GetPosition=wx.Point(5, 5)))
     for key in (wx.WXK_F5, wx.WXK_F7):
-        manager.key_stroke(Evt(GetKeyCode=key))
+        manager.key_stroke(fake(wx.KeyEvent, GetKeyCode=key))
 
     def first_column(dlg: wx.Dialog) -> int:
+        assert isinstance(dlg, checkdlg.CheckDialog)
         dlg.set_selection([0, 1])
         return wx.ID_OK
 
@@ -125,7 +128,7 @@ def test_menus_and_toggles(
 
 def test_status_text(manager: nodemanager.NodeManager) -> None:
     pick(manager, ("Gum", "Gustav"))
-    manager.cache_changed(Evt())
+    manager.cache_changed(fake(wx.ListEvent))
     assert "1 of" in manager.st2.GetLabel()
 
 
@@ -136,14 +139,15 @@ def test_edit_and_clear(
     node = pick(manager, ("Cedar", "Carl"))
 
     def comment(dlg: wx.Dialog) -> int:
+        assert isinstance(dlg, nodeeditdlg.NodeEditDialog)
         dlg.win1.tc4.SetValue("Checked")
         return wx.ID_OK
 
     modals.push(comment)
-    manager.key_node_list(Evt(GetKeyCode=wx.WXK_F2))
+    manager.key_node_list(fake(wx.KeyEvent, GetKeyCode=wx.WXK_F2))
     assert manager.is_modify
     modals.push(wx.ID_YES)
-    manager.key_node_list(Evt(GetKeyCode=wx.WXK_DELETE))
+    manager.key_node_list(fake(wx.KeyEvent, GetKeyCode=wx.WXK_DELETE))
     assert not node.has_name()
 
 
@@ -151,10 +155,11 @@ def test_delete_completely(
     manager: nodemanager.NodeManager, modals: Modals
 ) -> None:
     node = pick(manager, ("Cedar", "Carl"))
-    parent = node.parent
+    parent = factory.present(node.parent)
     count = len(parent.children)
 
     def delete_all(dlg: wx.Dialog) -> int:
+        assert isinstance(dlg, ablib.ui.msgdialog.MsgDlg)
         dlg.checkboxes[0].SetValue(True)
         return wx.ID_YES
 
@@ -166,13 +171,13 @@ def test_delete_completely(
     assert len(parent.children) == count - 1
 
     manager.nodelist.select_all(False)
-    meeting = next(iter(conf.p.meetings.sorted()))
+    meeting = next(iter(conf.get_active_project().meetings.sorted()))
     conf.opt["nlist/searchOpt"]["showempty"] = True
     refreshed(manager)
     manager.nodelist.select_data(meeting)
     modals.push(delete_all, wx.ID_YES)
     manager.delete_nodes(None)
-    assert meeting not in list(conf.p.meetings)
+    assert meeting not in list(conf.get_active_project().meetings)
 
 
 def test_student_manager_and_clipboard(

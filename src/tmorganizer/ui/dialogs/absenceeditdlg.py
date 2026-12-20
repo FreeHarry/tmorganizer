@@ -5,20 +5,38 @@
 
 """Shows a dialog for editing student absences."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import wx
+import wx.adv
 from ablib.ui import theme
 from ablib.ui.scaling import dlu
 from wx.adv import DatePickerCtrl
 
-from tmorganizer import conf, imglib
+from tmorganizer import conf, imglib, ui
 from tmorganizer.ui.dialogs import nameeditdlg
 from tmorganizer.utils import ubase
+
+if TYPE_CHECKING:
+    import datetime
+
+    from tmorganizer.ui.manager.absencemanager import AbsenceManager
 
 
 class AbsenceEditDialog(wx.Dialog):
     def __init__(
-        self, parent, title, start=None, end=None, comment="", students=[]
-    ):
+        self,
+        parent: AbsenceManager | wx.Frame,
+        title: str,
+        start: datetime.date | None = None,
+        end: datetime.date | None = None,
+        comment: str = "",
+        students: list | None = None,
+    ) -> None:
+        if students is None:
+            students = []
         super().__init__(
             parent,
             -1,
@@ -27,7 +45,7 @@ class AbsenceEditDialog(wx.Dialog):
             (450, 350),
             style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
         )
-        self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
+        self.SetIcon(ui.get_main_frame().GetIcon())
 
         # Set variables
         self.parent = parent
@@ -53,8 +71,9 @@ class AbsenceEditDialog(wx.Dialog):
             stbox1,
             -1,
             style=(
-                (self.start and wx.adv.DP_DROPDOWN)
-                or wx.adv.DP_DROPDOWN | wx.adv.DP_ALLOWNONE
+                wx.adv.DP_DROPDOWN
+                if self.start
+                else wx.adv.DP_DROPDOWN | wx.adv.DP_ALLOWNONE
             ),
         )
         self.dpc1.SetRange(
@@ -72,8 +91,9 @@ class AbsenceEditDialog(wx.Dialog):
             stbox1,
             -1,
             style=(
-                (self.end and wx.adv.DP_DROPDOWN)
-                or wx.adv.DP_DROPDOWN | wx.adv.DP_ALLOWNONE
+                wx.adv.DP_DROPDOWN
+                if self.end
+                else wx.adv.DP_DROPDOWN | wx.adv.DP_ALLOWNONE
             ),
         )
         self.dpc2.SetRange(
@@ -142,27 +162,26 @@ class AbsenceEditDialog(wx.Dialog):
 
     # ========== #
 
-    def start_date_changed(self, evt):
+    def start_date_changed(self, evt: wx.adv.DateEvent) -> None:
         value1 = self.dpc1.GetValue()
         value2 = self.dpc2.GetValue()
-        if value1.IsValid() and value2.IsValid():
-            if value1 > value2:
-                self.dpc2.SetValue(value1)
+        if value1.IsValid() and value2.IsValid() and value1.IsLaterThan(value2):
+            self.dpc2.SetValue(value1)
         evt.Skip()
 
-    def duplicate_date(self, evt):
+    def duplicate_date(self, evt: wx.MouseEvent) -> None:
         wxdt1 = self.dpc1.GetValue()
         self.dpc2.SetValue(wxdt1)
         evt.Skip()
 
-    def update_names(self):
+    def update_names(self) -> None:
         namestr = ", ".join(s.get_name_str() for s in self.students)
         self.tc1.SetValue(namestr)
 
-    def edit_names(self, evt):
-        students = list(conf.p.students)
+    def edit_names(self, evt: wx.CommandEvent | None) -> None:
+        students = list(conf.get_active_project().students)
         for s in self.students:
-            if not conf.p.students.has(s):
+            if not conf.get_active_project().students.has(s):
                 students.append(s)
 
         dlg = nameeditdlg.NameChoiceDialog(self, students, hide_archived=False)
@@ -177,25 +196,25 @@ class AbsenceEditDialog(wx.Dialog):
 
     # ========== #
 
-    def get_students(self):
+    def get_students(self) -> list:
         return self.students
 
-    def get_start_date(self):
+    def get_start_date(self) -> datetime.date | None:
         wxdt1 = self.dpc1.GetValue()
         if not wxdt1.IsValid():
             return None
         return ubase.conv_wxdt2pydt(wxdt1).date()
 
-    def get_end_date(self):
+    def get_end_date(self) -> datetime.date | None:
         wxdt2 = self.dpc2.GetValue()
         if not wxdt2.IsValid():
             return None
         return ubase.conv_wxdt2pydt(wxdt2).date()
 
-    def get_comment(self):
+    def get_comment(self) -> str:
         return self.tc2.GetValue().strip()
 
-    def commit(self, evt):
+    def commit(self, evt: wx.CommandEvent) -> None:
         # No selection info
         if not self.students:
             msg = _("You must select at least one student!")
@@ -206,7 +225,7 @@ class AbsenceEditDialog(wx.Dialog):
             return
         self.close_window(evt)
 
-    def close_window(self, evt):
+    def close_window(self, evt: wx.Event) -> None:
         # Save last pos and size
         conf.opt["dimensions"].save_dim(self)
 

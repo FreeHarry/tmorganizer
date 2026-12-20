@@ -5,8 +5,11 @@
 
 """Shows a dialog for listing and editing project properties."""
 
+from __future__ import annotations
+
 import copy
 import re
+from typing import TYPE_CHECKING, cast
 
 import ablib.etc
 import wx
@@ -15,17 +18,23 @@ from ablib.ui.scaling import dlu, fit_notebook_pages
 from wx import stc as stc
 from wx.adv import BitmapComboBox
 
-from tmorganizer import conf, imglib
+from tmorganizer import conf, imglib, ui
 from tmorganizer.ui import categorylist
 from tmorganizer.ui.dialogs import renamedlg
 from tmorganizer.utils import ubase
+
+if TYPE_CHECKING:
+    from tmorganizer.core.project import Properties
+    from tmorganizer.ui.mainwin import BaseFrame
 
 _lastpage = [0]
 
 # ============================================================================ #
 
 
-def set_stc_linenum_margin_width(stc_ctrl, lines):
+def set_stc_linenum_margin_width(
+    stc_ctrl: stc.StyledTextCtrl, lines: list
+) -> None:
     pos = len(str(len(lines) + 1)) + 1
     width = stc_ctrl.TextWidth(stc.STC_STYLE_LINENUMBER, "_" * pos)
     stc_ctrl.SetMarginWidth(1, width)
@@ -37,14 +46,14 @@ def set_stc_linenum_margin_width(stc_ctrl, lines):
 class PropertiesDialog(wx.Dialog):
     def __init__(
         self,
-        parent,
-        properties,
-        page=None,
-        title=_("Edit project properties"),
-        style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
-    ):
+        parent: BaseFrame | wx.Frame,
+        properties: Properties,
+        page: int | None = None,
+        title: str = _("Edit project properties"),
+        style: int = wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
+    ) -> None:
         super().__init__(parent, -1, title, (-1, -1), (700, 550), style=style)
-        self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
+        self.SetIcon(ui.get_main_frame().GetIcon())
 
         self.parent = parent
         self.properties = properties
@@ -95,13 +104,13 @@ class PropertiesDialog(wx.Dialog):
         # Set last dimension
         conf.opt["dimensions"].load_dim(self)
 
-    def page_changed(self, evt):
-        page = self.nb.GetCurrentPage()
-        if hasattr(page, "focus_text_view"):
-            wx.CallAfter(page.focus_text_view)
+    def page_changed(self, evt: wx.BookCtrlEvent) -> None:
+        focus = getattr(self.nb.GetCurrentPage(), "focus_text_view", None)
+        if callable(focus):
+            wx.CallAfter(focus)
         evt.Skip()
 
-    def commit(self, evt):
+    def commit(self, evt: wx.CommandEvent) -> None:
         self.win1.reset_general()
         self.win2.reset_categories()
         self.win3.reset_studies()
@@ -114,7 +123,7 @@ class PropertiesDialog(wx.Dialog):
 
         self.close_window(evt)
 
-    def close_window(self, evt):
+    def close_window(self, evt: wx.Event) -> None:
         _lastpage[0] = self.nb.GetSelection()
         conf.opt["dimensions"].save_dim(self)  # save dimension
 
@@ -130,7 +139,7 @@ class PropertiesDialog(wx.Dialog):
 
 
 class General(wx.Panel):
-    def __init__(self, parent, properties):
+    def __init__(self, parent: wx.Notebook, properties: Properties) -> None:
         super().__init__(parent, -1)
 
         # Variables
@@ -168,13 +177,13 @@ class General(wx.Panel):
 
         self.SetSizer(sizer3)
 
-    def reset_general(self):
+    def reset_general(self) -> None:
         congregation_old = self.properties.get("congregation", "")
         congregation_new = self.tc1.GetValue().strip()
         if congregation_new != congregation_old:
             self.properties["congregation"] = congregation_new
             # Ensure congregation is also corrected properly for students.
-            for student in conf.p.students:
+            for student in conf.get_active_project().students:
                 if student.congregation == congregation_old:
                     student.congregation = congregation_new
 
@@ -182,7 +191,7 @@ class General(wx.Panel):
 
 
 class Categories(wx.Panel):
-    def __init__(self, parent, properties):
+    def __init__(self, parent: wx.Notebook, properties: Properties) -> None:
         super().__init__(parent, -1)
 
         # Variables
@@ -251,7 +260,7 @@ class Categories(wx.Panel):
 
     # ========== #
 
-    def key_stroke(self, evt):
+    def key_stroke(self, evt: wx.KeyEvent) -> None:
         key = evt.GetKeyCode()
         if key == wx.WXK_DELETE:
             self.delete_items()
@@ -259,7 +268,7 @@ class Categories(wx.Panel):
             self.rename_item()
         evt.Skip()
 
-    def popup_menu(self, evt):
+    def popup_menu(self, evt: wx.CommandEvent) -> None:
         popupmenu = wx.Menu()
 
         item = wx.MenuItem(popupmenu, -1, _("Add student group"))
@@ -274,7 +283,7 @@ class Categories(wx.Panel):
         popupmenu.Append(item)
         self.Bind(wx.EVT_MENU, ablib.etc.ffunc(self.add_assistant_type), item)
 
-        btn = evt.GetEventObject()
+        btn = cast("wx.Window", evt.GetEventObject())
         btn.PopupMenu(popupmenu, (0, btn.GetSize().height))
         popupmenu.Destroy()
         self.Update()
@@ -282,7 +291,7 @@ class Categories(wx.Panel):
 
     # ========== #
 
-    def update_list(self):
+    def update_list(self) -> None:
         datalist = []  # a list of instances CategoryData
         item_id_states = []
 
@@ -291,9 +300,9 @@ class Categories(wx.Panel):
         asstypes = self.properties["categories"].asstypes
         sections = [
             # Category, title, buffer
-            [0, _("Student groups"), sgroups],
-            [1, _("Assignment types"), atypes],
-            [2, _("Assistant types"), asstypes],
+            (0, _("Student groups"), sgroups),
+            (1, _("Assignment types"), atypes),
+            (2, _("Assistant types"), asstypes),
         ]
 
         # Build data lines
@@ -319,12 +328,15 @@ class Categories(wx.Panel):
             self.categorylist.set_item_image_state(item_id, state)
         self.categorylist.SetFocus()
 
-    def is_list_name_existing(self, category, typ, name):
+    def is_list_name_existing(self, category: int, typ: int, name: str) -> bool:
         names = []
-        for item_id, data in self.categorylist.iter_data():
-            if data.category == category and data.typ == typ:
-                if not data.is_std():
-                    names.append(data.value)
+        for _item_id, data in self.categorylist.iter_data():
+            if (
+                data.category == category
+                and data.typ == typ
+                and not data.is_std()
+            ):
+                names.append(data.value)
 
         if name not in names:
             return False
@@ -339,34 +351,33 @@ class Categories(wx.Panel):
 
     # ========== #
 
-    def add_student_group(self):
+    def add_student_group(self) -> None:
         dlg = renamedlg.NameDialog(self, _("Add student group"))
         if dlg.ShowModal() == wx.ID_OK:
             self.add_item(0, name=dlg.get_value())
         dlg.Destroy()
 
-    def add_assignment_type(self):
+    def add_assignment_type(self) -> None:
         dlg = renamedlg.NameDialog(self, _("Add assignment type"))
         if dlg.ShowModal() == wx.ID_OK:
             self.add_item(1, name=dlg.get_value())
         dlg.Destroy()
 
-    def add_assistant_type(self):
+    def add_assistant_type(self) -> None:
         dlg = renamedlg.NameDialog(self, _("Add assistant type"))
         if dlg.ShowModal() == wx.ID_OK:
             self.add_item(2, name=dlg.get_value())
         dlg.Destroy()
 
-    def add_item(self, category, typ=1, name=""):
+    def add_item(self, category: int, typ: int = 1, name: str = "") -> None:
         if self.is_list_name_existing(category, typ, name):
             return
 
         insert_id = 0
         for item_id, data in self.categorylist.iter_data():
-            if data.category == category:
-                if data.typ == 2:
-                    insert_id = item_id
-                    break
+            if data.category == category and data.typ == 2:
+                insert_id = item_id
+                break
 
         data = categorylist.CategoryData(category, typ, name)
         if insert_id:
@@ -376,7 +387,7 @@ class Categories(wx.Panel):
         self.categorylist.set_item_image_state(insert_id, 1)
         self.categorylist.Refresh()
 
-    def rename_item(self):
+    def rename_item(self) -> None:
         # Do some checks
         sel = self.categorylist.get_selections_data()
         if len(sel) != 1:
@@ -418,7 +429,7 @@ class Categories(wx.Panel):
 
         dlg.Destroy()
 
-    def delete_items(self):
+    def delete_items(self) -> None:
         # Collect, separate and check
         item_ids = []
         sgroups = set()
@@ -460,7 +471,9 @@ class Categories(wx.Panel):
             if delbuf:
                 self.mod_queue[n].append([delbuf, None])
 
-    def apply_modifications(self, sgroups, atypes, asstypes):
+    def apply_modifications(
+        self, sgroups: dict, atypes: dict, asstypes: dict
+    ) -> None:
         # Applying modifications include rename and delete operations from the
         # queue. Only needful delete operations are executed, that means if the
         # name is really exist anymore at this point.
@@ -470,10 +483,10 @@ class Categories(wx.Panel):
             if newvalue is None:
                 delvalue = oldvalue.difference(sgroups)
                 if delvalue:
-                    for student in conf.p.students:
+                    for student in conf.get_active_project().students:
                         student.groups.difference_update(delvalue)
             else:
-                for student in conf.p.students:
+                for student in conf.get_active_project().students:
                     if oldvalue in student.groups:
                         student.groups.remove(oldvalue)
                         student.groups.add(newvalue)
@@ -483,17 +496,17 @@ class Categories(wx.Panel):
             if newvalue is None:
                 delvalue = oldvalue.difference(atypes)
                 if delvalue:
-                    for node in conf.p.meetings.sorted(True):
+                    for node in conf.get_active_project().meetings.sorted(True):
                         if node.typ in delvalue:
                             node.typ = 0
-                    for node in conf.p.mmodels.iter_all():
+                    for node in conf.get_active_project().mmodels.iter_all():
                         if node.typ in delvalue:
                             node.typ = 0
             else:
-                for node in conf.p.meetings.sorted(True):
+                for node in conf.get_active_project().meetings.sorted(True):
                     if node.typ == oldvalue:
                         node.typ = newvalue
-                for node in conf.p.mmodels.iter_all():
+                for node in conf.get_active_project().mmodels.iter_all():
                     if node.typ == oldvalue:
                         node.typ = newvalue
 
@@ -502,25 +515,25 @@ class Categories(wx.Panel):
             if newvalue is None:
                 delvalue = oldvalue.difference(asstypes)
                 if delvalue:
-                    for node in conf.p.meetings.sorted(True):
+                    for node in conf.get_active_project().meetings.sorted(True):
                         for a in node.assistants:
                             if node.assistants[a] in delvalue:
                                 node.assistants[a] = 0
-                    for node in conf.p.mmodels.iter_all():
+                    for node in conf.get_active_project().mmodels.iter_all():
                         for a in node.assistants:
                             if node.assistants[a] in delvalue:
                                 node.assistants[a] = 0
             else:
-                for node in conf.p.meetings.sorted(True):
+                for node in conf.get_active_project().meetings.sorted(True):
                     for a in node.assistants:
                         if node.assistants[a] == oldvalue:
                             node.assistants[a] = newvalue
-                for node in conf.p.mmodels.iter_all():
+                for node in conf.get_active_project().mmodels.iter_all():
                     for a in node.assistants:
                         if node.assistants[a] == oldvalue:
                             node.assistants[a] = newvalue
 
-    def reset_categories(self):
+    def reset_categories(self) -> None:
         sgroups = {}
         atypes = {}
         asstypes = {}
@@ -543,7 +556,7 @@ class Categories(wx.Panel):
 
 
 class Studies(wx.Panel):
-    def __init__(self, parent, properties):
+    def __init__(self, parent: wx.Notebook, properties: Properties) -> None:
         super().__init__(parent, -1)
 
         # Variables
@@ -607,7 +620,7 @@ class Studies(wx.Panel):
         self.load_studies(self.cursel)
         wx.CallAfter(self.focus_text_view)
 
-    def combo_box1(self, evt):
+    def combo_box1(self, evt: wx.CommandEvent) -> None:
         cursel = self.cursel
         newsel = self.cmb1.GetSelection()
         self.cursel = newsel
@@ -621,12 +634,12 @@ class Studies(wx.Panel):
 
         evt.Skip()
 
-    def check_box1(self, evt):
+    def check_box1(self, evt: wx.CommandEvent) -> None:
         state = (evt.IsChecked() and conf.STUDY_SOURCES_LIST[self.cursel]) or ""
         self.active_study_src = state
         evt.Skip()
 
-    def fill_combo_box1(self):
+    def fill_combo_box1(self) -> None:
         bmp = imglib.bundle("study-src")
         self.cmb1.Freeze()
         self.cmb1.Clear()
@@ -641,25 +654,25 @@ class Studies(wx.Panel):
         self.cmb1.SetSelection(self.cursel)
         self.cmb1.Thaw()
 
-    def focus_text_view(self):
-        """Focus the text view, but only if it is visible (GTK ignores it)"""
+    def focus_text_view(self) -> None:
+        """Focus the text view, but only if it is visible (GTK ignores it)."""
         if self and self.tview.IsShownOnScreen():
             self.tview.SetFocus()
 
-    def load_studies(self, selindex):
+    def load_studies(self, selindex: int) -> None:
         study_src = conf.STUDY_SOURCES_LIST[selindex]
         linebuf = self.studies[study_src]
         self.tview.SetValue("\n".join(linebuf))
         set_stc_linenum_margin_width(self.tview, linebuf)
 
-    def save_studies(self, selindex):
+    def save_studies(self, selindex: int) -> None:
         study_src = conf.STUDY_SOURCES_LIST[selindex]
         linebuf = self.studies[study_src]
         linebuf.clear()
         for line in self.tview.GetValue().splitlines():
             linebuf.append(line)
 
-    def trim_studies(self, evt):
+    def trim_studies(self, evt: wx.CommandEvent | None) -> None:
         lines = []
         for line in self.tview.GetValue().splitlines():
             line = line.strip()
@@ -673,14 +686,14 @@ class Studies(wx.Panel):
                 lines.append(line)
         self.tview.SetValue("\n".join(lines))
 
-    def reset_studies(self):
+    def reset_studies(self) -> None:
         self.save_studies(self.cursel)
         self.properties["studies"].update(self.studies)
         conf.opt["props/activeStudySrc"] = self.active_study_src
 
 
 class Topics(wx.Panel):
-    def __init__(self, parent, properties):
+    def __init__(self, parent: wx.Notebook, properties: Properties) -> None:
         super().__init__(parent, -1)
 
         # Variables
@@ -758,7 +771,7 @@ class Topics(wx.Panel):
         self.update_view()
         wx.CallAfter(self.focus_text_view)
 
-    def combo_box1(self, evt):
+    def combo_box1(self, evt: wx.CommandEvent) -> None:
         cursel = self.cursel
         newsel = evt.GetString()
         self.cursel = newsel
@@ -768,7 +781,7 @@ class Topics(wx.Panel):
 
         evt.Skip()
 
-    def update_view(self, category=None):
+    def update_view(self, category: str | None = None) -> None:
         bmp = imglib.bundle("topic-catalog")
         self.cmb1.Freeze()
         self.cmb1.Clear()
@@ -776,7 +789,9 @@ class Topics(wx.Panel):
         for item in categories:
             self.cmb1.Append(item, bmp)
         if categories:
-            self.cursel = category if category in categories else categories[0]
+            if category is None or category not in categories:
+                category = categories[0]
+            self.cursel = category
             self.load_topics(self.cursel)
         else:
             self.cursel = ""
@@ -784,7 +799,7 @@ class Topics(wx.Panel):
         self.cmb1.SetStringSelection(self.cursel)
         self.cmb1.Thaw()
 
-    def is_category_existing(self, category):
+    def is_category_existing(self, category: str) -> bool:
         if category not in self.topics:
             return False
         msgdlg = wx.MessageDialog(
@@ -796,7 +811,7 @@ class Topics(wx.Panel):
         msgdlg.ShowModal()
         return True
 
-    def add_category(self):
+    def add_category(self) -> None:
         dlg = renamedlg.NameDialog(self, _("Add new category"))
         dlg.set_allow_empty_value()
         dlg.set_name_collision_func(self.is_category_existing)
@@ -808,7 +823,7 @@ class Topics(wx.Panel):
             self.update_view(newname)
         dlg.Destroy()
 
-    def rename_category(self):
+    def rename_category(self) -> None:
         oldname = self.cursel
         dlg = renamedlg.NameDialog(self, _("Rename category"), oldname)
         dlg.set_allow_empty_value()
@@ -822,7 +837,7 @@ class Topics(wx.Panel):
                 self.update_view(newname)
         dlg.Destroy()
 
-    def delete_category(self):
+    def delete_category(self) -> None:
         if self.cursel not in self.topics and self.tview.IsEmpty():
             return
         # Show dialog
@@ -839,23 +854,23 @@ class Topics(wx.Panel):
             self.topics.pop(self.cursel)
             self.update_view()
 
-    def focus_text_view(self):
-        """Focus the text view, but only if it is visible (GTK ignores it)"""
+    def focus_text_view(self) -> None:
+        """Focus the text view, but only if it is visible (GTK ignores it)."""
         if self and self.tview.IsShownOnScreen():
             self.tview.SetFocus()
 
-    def load_topics(self, category):
+    def load_topics(self, category: str) -> None:
         linebuf = self.topics.setdefault(category, [])
         self.tview.SetValue("\n".join(linebuf))
         set_stc_linenum_margin_width(self.tview, linebuf)
 
-    def save_topics(self, category):
+    def save_topics(self, category: str) -> None:
         linebuf = self.topics.setdefault(category, [])
         linebuf.clear()
         for line in self.tview.GetValue().splitlines():
             linebuf.append(line)
 
-    def trim_topics(self, evt):
+    def trim_topics(self, evt: wx.CommandEvent | None) -> None:
         lines = []
         for line in self.tview.GetValue().splitlines():
             line = line.strip()
@@ -865,7 +880,7 @@ class Topics(wx.Panel):
                 lines.append(line)
         self.tview.SetValue("\n".join(lines))
 
-    def reset_topics(self):
+    def reset_topics(self) -> None:
         if self.topics or not self.tview.IsEmpty():
             self.save_topics(self.cursel)
         self.properties["topics"].clear()
@@ -873,7 +888,7 @@ class Topics(wx.Panel):
 
 
 class Notes(wx.Panel):
-    def __init__(self, parent, properties):
+    def __init__(self, parent: wx.Notebook, properties: Properties) -> None:
         super().__init__(parent, -1)
 
         # Variables
@@ -908,6 +923,6 @@ class Notes(wx.Panel):
 
         self.SetSizer(sizer3)
 
-    def reset_notes(self):
+    def reset_notes(self) -> None:
         self.properties["notes"] = self.tc1.GetValue()
         conf.opt["props/showNotesAtOpen"] = self.cb1.GetValue()

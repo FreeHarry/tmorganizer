@@ -13,6 +13,7 @@ from collections import deque
 from collections.abc import Callable, Iterator
 from pathlib import Path
 from types import TracebackType
+from typing import cast
 
 # The app writes below home, config and temp dirs, partly at import time;
 # point them all to a throwaway root before anything imports the app.
@@ -31,7 +32,8 @@ atexit.register(shutil.rmtree, ROOT, ignore_errors=True)
 REPO = Path(__file__).parent.parent.absolute()
 WRITABLE = [ROOT, REPO / "tests" / "cache", REPO / ".hypothesis"]
 WRITE_FLAGS = os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND
-GUARD: dict[str, object] = {"on": False, "violations": []}
+GUARD = {"on": False}
+GUARD_VIOLATIONS: list[str] = []
 
 
 def _writable(path: str | bytes | os.PathLike | int) -> bool:
@@ -91,12 +93,12 @@ def _guard_hook(event: str, args: tuple) -> None:
         return
     for program in _launches(event, args):
         message = f"test may not start programs: {program!r}"
-        GUARD["violations"].append(message)  # type: ignore[union-attr]
+        GUARD_VIOLATIONS.append(message)
         raise PermissionError(message)
     for path in _targets(event, args):
         if not _writable(path):
             message = f"test may not {event} outside temp dirs: {path!r}"
-            GUARD["violations"].append(message)  # type: ignore[union-attr]
+            GUARD_VIOLATIONS.append(message)
             raise PermissionError(message)
 
 
@@ -109,7 +111,8 @@ import requests  # noqa: E402
 import wx  # noqa: E402
 from ablib.lrtscheduler import LrtScheduler  # noqa: E402
 
-APP = wx.App(False)
+# Created in pytest_configure, once pytest-xvfb has set DISPLAY
+APPS: list[wx.App] = []
 
 from tests import factory  # noqa: E402
 from tmorganizer import conf  # noqa: E402
@@ -204,7 +207,7 @@ class Modals:
             text = f"{text}: {dlg.GetMessage()}"
         self.texts.append(text)
         answer = self.answers.popleft() if self.answers else self.default
-        return answer(dlg) if callable(answer) else answer
+        return answer if isinstance(answer, int) else answer(dlg)
 
     def popup_menu(self, win: wx.Window, menu: wx.Menu, *_args: object) -> bool:
         """Stand in for ``PopupMenu``; fire the queued item, if any."""
@@ -259,6 +262,23 @@ class Evt:
         self.skipped = skip
 
 
+def fake[E: wx.Event](kind: type[E], **values: object) -> E:
+    """Return an ``Evt`` typed as the event class ``kind`` a handler takes."""
+    return cast("E", Evt(**values))
+
+
+class StandInFrame(wx.Frame):
+    """Top window standing in for the main window; records ``set_modify``."""
+
+    def __init__(self) -> None:
+        super().__init__(None)
+        self.modified: list[bool] = []
+
+    def set_modify(self, state: bool = True) -> None:
+        """Record the state."""
+        self.modified.append(state)
+
+
 def button_id(dlg: wx.Window, label: str) -> int:
     """Return the id of the button in ``dlg`` labelled ``label``.
 
@@ -300,14 +320,14 @@ def write_guard(
         WRITABLE.append(base)
     cwd = tmp_path_factory.mktemp("cwd")
     monkeypatch.chdir(cwd)
-    GUARD["violations"] = []
+    GUARD_VIOLATIONS.clear()
     GUARD["on"] = True
     try:
         yield
     finally:
         GUARD["on"] = False
-    if GUARD["violations"]:
-        pytest.fail("\n".join(GUARD["violations"]))  # type: ignore[arg-type]
+    if GUARD_VIOLATIONS:
+        pytest.fail("\n".join(GUARD_VIOLATIONS))
 
 
 @pytest.fixture(autouse=True)
@@ -417,16 +437,14 @@ def proj(tmp_path: Path) -> project.Project:
 
 
 @pytest.fixture
-def frame() -> wx.Frame:
+def frame() -> StandInFrame:
     """Return the top window, a stand-in for the main window.
 
     Dialogs call ``set_modify`` on it; the calls are kept in ``modified``.
     """
-    win = wx.Frame(None)
-    win.modified = []
-    win.set_modify = lambda state=True: win.modified.append(state)
+    win = StandInFrame()
     win.Show()
-    APP.SetTopWindow(win)
+    app().SetTopWindow(win)
     return win
 
 
@@ -440,9 +458,9 @@ def mainframe(
     conf.set_activ_project(None)
     win = mainwin.BaseFrame(None, "TMO")
     win.Show()
-    wx.GetApp().SetTopWindow(win)
+    app().SetTopWindow(win)
     flush_events()
-    win.open_project_direct(fname)
+    win.open_project_direct(factory.present(fname))
     flush_events()
     yield win
     win.set_modify(False)
@@ -451,6 +469,21 @@ def mainframe(
     if win:
         win.close_window(None)
     flush_events()
+
+
+@pytest.hookimpl(trylast=True)
+def pytest_configure(config: pytest.Config) -> None:
+    """Start the app on the virtual display, unless ``--no-xvfb`` is given."""
+    # GTK prefers Wayland over the X display set by pytest-xvfb
+    if not config.getoption("no_xvfb"):
+        os.environ.pop("WAYLAND_DISPLAY", None)
+        os.environ["GDK_BACKEND"] = "x11"
+    APPS.append(wx.App(False))
+
+
+def app() -> wx.App:
+    """Return the test app."""
+    return APPS[0]
 
 
 def pytest_unconfigure() -> None:
@@ -464,8 +497,8 @@ def pytest_unconfigure() -> None:
 def flush_events() -> None:
     """Process pending events and CallAfter calls."""
     for _ in range(3):
-        APP.Yield(onlyIfNeeded=True)
-        APP.ProcessPendingEvents()
+        app().Yield(onlyIfNeeded=True)
+        app().ProcessPendingEvents()
 
 
 def wait_for(condition: Callable[[], object], timeout: float = 3) -> None:

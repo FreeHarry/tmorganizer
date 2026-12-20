@@ -34,6 +34,8 @@ All notable changes to TMOrganizer will be documented in this file.
 ### Fixed
 - Fix merging students of another project into the current one.
 - Fix upgrading meeting models of projects older than version 1.12.1.
+- Fix a crash when importing a workbook epub file without a title.
+- Fix conflict warnings for kept names, if only new ones should be checked.
 - Fix too small or clipped windows, dialogs, list columns and toolbar controls
   on Linux with a higher text scaling.
 - Fix an error on Linux when dragging a student onto an assignment.

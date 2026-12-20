@@ -5,20 +5,32 @@
 
 """Shows a dialog for adding/insert new meetings."""
 
+from __future__ import annotations
+
 import datetime
+from typing import TYPE_CHECKING, cast
 
 import wx
+import wx.adv
 from ablib.ui import theme
 from wx.adv import BitmapComboBox, DatePickerCtrl, TimePickerCtrl
 
-from tmorganizer import conf, imglib
+from tmorganizer import conf, imglib, ui
 from tmorganizer.core import units
 from tmorganizer.ui.dialogs import checkdlg
 from tmorganizer.utils import ubase
 
+if TYPE_CHECKING:
+    from tmorganizer.ui.panels.schedulepanel import SchedulePanel
+
 
 class AddMeetingDialog(wx.Dialog):
-    def __init__(self, parent, pydt_start=None, pydt_end=None):
+    def __init__(
+        self,
+        parent: SchedulePanel,
+        pydt_start: datetime.datetime | None = None,
+        pydt_end: datetime.datetime | None = None,
+    ) -> None:
         super().__init__(
             parent,
             -1,
@@ -27,7 +39,7 @@ class AddMeetingDialog(wx.Dialog):
             (-1, -1),
             style=wx.DEFAULT_DIALOG_STYLE,
         )
-        self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
+        self.SetIcon(ui.get_main_frame().GetIcon())
 
         self.parent = parent
         self.is_modify = False
@@ -61,8 +73,10 @@ class AddMeetingDialog(wx.Dialog):
 
         self.cmb1 = BitmapComboBox(stbox1, -1, "")
         bmp = imglib.bundle(r"mnode")
-        for name, node in sorted(conf.p.mmodels.models.items()):
-            self.cmb1.Append(name, bmp)
+        for name, _node in sorted(
+            conf.get_active_project().mmodels.models.items()
+        ):
+            self.cmb1.Append(str(name), bmp)
         self.cmb1.SetSelection(0)
 
         #
@@ -233,8 +247,13 @@ class AddMeetingDialog(wx.Dialog):
 
     # ========== #
 
-    def check_box(self, evt, win=None):
-        win = win or evt.GetEventObject()
+    def check_box(
+        self, evt: wx.CommandEvent | None, win: wx.CheckBox | None = None
+    ) -> None:
+        if win is None:
+            if evt is None:
+                return
+            win = cast("wx.CheckBox", evt.GetEventObject())
         state = win.GetValue()
 
         if win == self.cb1:
@@ -251,20 +270,21 @@ class AddMeetingDialog(wx.Dialog):
             self.dpc2.Enable(state)
 
         self.update_summary(None)
-        evt and evt.Skip()
+        if evt:
+            evt.Skip()
 
-    def combo_box(self, evt):
+    def combo_box(self, evt: wx.CommandEvent) -> None:
         win = evt.GetEventObject()
         if win == self.cmb3:
             self.update_buttons()
         self.update_summary(None)
         evt.Skip()
 
-    def button_mweeks(self, evt):
-        btn = evt.GetEventObject()
+    def button_mweeks(self, evt: wx.CommandEvent) -> None:
+        btn = cast("wx.Window", evt.GetEventObject())
 
         # Define execution function after closing the popup window
-        def _endfunc(sel):
+        def _endfunc(sel: list) -> None:
             if sel != self.cur_mweeks:
                 self.cur_mweeks = sel
                 self.update_buttons()
@@ -279,11 +299,11 @@ class AddMeetingDialog(wx.Dialog):
         win.Position(pos, (0, size.height))
         win.Popup()
 
-    def button_wdays(self, evt):
-        btn = evt.GetEventObject()
+    def button_wdays(self, evt: wx.CommandEvent) -> None:
+        btn = cast("wx.Window", evt.GetEventObject())
 
         # Define execution function after closing the popup window
-        def _endfunc(sel):
+        def _endfunc(sel: list) -> None:
             if sel != self.cur_wdays:
                 self.cur_wdays = sel
                 self.update_buttons()
@@ -298,7 +318,9 @@ class AddMeetingDialog(wx.Dialog):
         win.Position(pos, (0, size.height))
         win.Popup()
 
-    def update_summary(self, evt):
+    def update_summary(
+        self, evt: wx.SpinEvent | wx.adv.DateEvent | None
+    ) -> None:
         dates = self.get_dates()
         if not dates:
             summary = _("0 meetings")
@@ -326,9 +348,9 @@ class AddMeetingDialog(wx.Dialog):
 
     # ========== #
 
-    def update_buttons(self):
+    def update_buttons(self) -> None:
         mode = self.get_interval_mode()
-        self.btn_mweeks.Show(mode)  # show only if month-mode is ON
+        self.btn_mweeks.Show(bool(mode))  # show only if month-mode is ON
 
         # Update label of month-week button
         if mode:
@@ -353,24 +375,24 @@ class AddMeetingDialog(wx.Dialog):
 
         self.Layout()
 
-    def get_mmodel_item(self):
+    def get_mmodel_item(self) -> tuple:
         name = self.cmb1.GetValue()
         if not name:
             item = (None, None)
-        elif name in conf.p.mmodels.models:
-            item = (name, conf.p.mmodels.models[name])
+        elif name in conf.get_active_project().mmodels.models:
+            item = (name, conf.get_active_project().mmodels.models[name])
         else:
             mnode = units.MNode()
             mnode.mtyp = name
             item = (name, mnode)
         return item
 
-    def get_start(self):
+    def get_start(self) -> datetime.datetime:
         h, m = self.get_hm_tuple()
         wxdt1 = self.dpc1.GetValue()
         return ubase.conv_wxdt2pydt(wxdt1, h, m)
 
-    def get_hm_tuple(self):
+    def get_hm_tuple(self) -> tuple:
         value = self.timectrl.GetTime()
         hm = value[:2]
         if value[2] != 0:
@@ -378,30 +400,30 @@ class AddMeetingDialog(wx.Dialog):
             self.timectrl.SetTime(*hm, 0)
         return hm
 
-    def get_interval(self):
+    def get_interval(self) -> int:
         return int(self.cmb2.GetSelection()) + 1
 
-    def get_interval_mode(self):
+    def get_interval_mode(self) -> int:
         return int(self.cmb3.GetSelection())  # 0:Weekly, 1:Monthly
 
-    def get_month_weeks(self):
+    def get_month_weeks(self) -> list:
         return self.cur_mweeks  # possible list values: 0-4 (4=last week)
 
-    def get_week_days(self):
+    def get_week_days(self) -> list:
         return self.cur_wdays  # possible list values: 0-6
 
-    def get_end(self):
+    def get_end(self) -> datetime.datetime:
         h, m = self.get_hm_tuple()
         wxdt2 = self.dpc2.GetValue()
         return ubase.conv_wxdt2pydt(wxdt2, h, m)
 
-    def get_iterations(self):
+    def get_iterations(self) -> int:
         return int(self.sc2.GetValue())
 
-    def get_end_mode(self):
+    def get_end_mode(self) -> int:
         return int(self.cb2.GetValue())  # 0:Iteration, 1:Date
 
-    def get_dates(self):
+    def get_dates(self) -> list:
         dates = []
         start = self.get_start()
         interval = self.get_interval()
@@ -419,12 +441,12 @@ class AddMeetingDialog(wx.Dialog):
         # Define end-checker
         if endmode == 0:
 
-            def is_end(curdt):
+            def is_end(curdt: datetime.date) -> bool:
                 return len(dates) >= iterations
 
         else:
 
-            def is_end(curdt):
+            def is_end(curdt: datetime.date) -> bool:
                 return curdt > end
 
         # Produce all single dates
@@ -477,7 +499,7 @@ class AddMeetingDialog(wx.Dialog):
 
         return dates
 
-    def get_new_meetings(self):
+    def get_new_meetings(self) -> list:
         meetings = []
         name, mmodel = self.get_mmodel_item()
         if name:
@@ -490,7 +512,7 @@ class AddMeetingDialog(wx.Dialog):
 
         return meetings
 
-    def commit(self, evt):
+    def commit(self, evt: wx.CommandEvent) -> None:
         name, mmodel = self.get_mmodel_item()
         if not name:
             msg = _("Meeting model has no name.")
@@ -513,13 +535,13 @@ class AddMeetingDialog(wx.Dialog):
             return
 
         # Update meeting models if a new meeting model was entered.
-        if name not in conf.p.mmodels.models:
-            conf.p.mmodels.models[name] = mmodel
+        if name not in conf.get_active_project().mmodels.models:
+            conf.get_active_project().mmodels.models[name] = mmodel
             self.is_modify = True  # mark modification
 
         self.close_window(evt, wx.ID_OK)
 
-    def close_window(self, evt, returnid=None):
+    def close_window(self, evt: wx.Event, returnid: int | None = None) -> None:
         if self.parent:
             self.EndModal(returnid or evt.GetId())
         else:

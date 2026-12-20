@@ -3,16 +3,21 @@
 # MIT License
 # ============================================================================ #
 
-"""Shows a dialog for edit and import student information from outside into a
-grid-like sheet.
-"""
+"""A grid-like dialog to edit and import student information."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
 
 import wx
 import wx.grid
 from ablib.ui import theme
 from ablib.ui.scaling import dlu
 
-from tmorganizer import conf
+from tmorganizer import conf, ui
+
+if TYPE_CHECKING:
+    from tmorganizer.ui.manager.studentmanager import StudentManager
 
 # Cell states, which are defining the import mode
 STATE_ALLOCATE = "ALLOCATE"
@@ -24,8 +29,7 @@ STATE_IGNORE = "IGNORE"
 
 
 class StudentImpData(list):
-    """This class represent imported student data as a 2-dimensional array with
-    four cells per row.
+    """Imported student data as a 2-dimensional array, four cells per row.
 
     - The cells are: [0] Family name, [1] First name, [2] Phone, [3] Email
     - Each cell of a row is a tuple: (Value, State)
@@ -36,7 +40,7 @@ class StudentImpData(list):
 
 
 class DataGrid(wx.grid.Grid):
-    def __init__(self, parent, studentdata):
+    def __init__(self, parent: ImportDialog, studentdata: list) -> None:
         super().__init__(parent, -1, style=wx.BORDER_THEME)
         self.studentdata = studentdata
 
@@ -75,7 +79,7 @@ class DataGrid(wx.grid.Grid):
 
     # ========== #
 
-    def __update_cell_colors(self, row, col):
+    def __update_cell_colors(self, row: int, col: int) -> None:
         state = self.states.get((row, col), STATE_IGNORE)
         fgcolor = self.fgcolors.get((row, col), "FG_COLOR_CELL")
         self.SetCellBackgroundColour(
@@ -83,11 +87,11 @@ class DataGrid(wx.grid.Grid):
         )
         self.SetCellTextColour(row, col, theme.get_color(fgcolor))
 
-    def __set_cell_fgcolor(self, row, col, name):
+    def __set_cell_fgcolor(self, row: int, col: int, name: str) -> None:
         self.fgcolors[(row, col)] = name
         self.__update_cell_colors(row, col)
 
-    def __set_state(self, state):
+    def __set_state(self, state: str) -> None:
         sel = self.get_all_selected_cells(True)
         for row, col in sel:
             self.states[(row, col)] = state
@@ -103,33 +107,36 @@ class DataGrid(wx.grid.Grid):
             self.__set_cell_fgcolor(row, col, color)
         self.Refresh()
 
-    def __get_virtual_width(self):
+    def __get_virtual_width(self) -> int:
         vsize = sum([self.GetColSize(c) for c in range(self.GetNumberCols())])
         vsize += self.GetRowLabelSize()
         return vsize
 
     # ========== #
 
-    def key_down(self, evt):
+    def key_down(self, evt: wx.KeyEvent) -> None:
         key = evt.GetKeyCode()
         if key == wx.WXK_DELETE:
             self.delete_selected_cell_values()
             return
-        elif evt.ControlDown():
-            if key == ord("A"):
-                self.SelectAll()
+        elif evt.ControlDown() and key == ord("A"):
+            self.SelectAll()
         evt.Skip()
 
-    def size_change(self, evt, prev_width=[0]):
+    def size_change(
+        self, evt: wx.SizeEvent, prev_width: list | None = None
+    ) -> None:
         # Keep col sizes in correct relations
+        if prev_width is None:
+            prev_width = [0]
         width = self.GetSize().width
         if width != prev_width[0]:
             prev_width[0] = width
             wx.CallAfter(self.fit_cols2window)
         evt.Skip()
 
-    def cell_left_click(self, evt):
-        def select_cursor_cell(row, col):
+    def cell_left_click(self, evt: wx.grid.GridEvent) -> None:
+        def select_cursor_cell(row: int, col: int) -> None:
             if self.GetSelectedCells():
                 crow, ccol = self.get_cursor_cell()
                 if (row, col) != (crow, ccol):
@@ -138,7 +145,7 @@ class DataGrid(wx.grid.Grid):
         wx.CallAfter(select_cursor_cell, evt.GetRow(), evt.GetCol())
         evt.Skip()
 
-    def cell_changing(self, evt):
+    def cell_changing(self, evt: wx.grid.GridEvent) -> None:
         row, col = evt.GetRow(), evt.GetCol()
         newvalue = evt.GetString()
         color = "FG_COLOR_CELL_CHANGED"
@@ -150,10 +157,10 @@ class DataGrid(wx.grid.Grid):
         wx.CallAfter(self.__set_cell_fgcolor, row, col, color)
         evt.Skip()
 
-    def label_left_click(self, evt):
+    def label_left_click(self, evt: wx.grid.GridEvent) -> None:
         row, col = evt.GetRow(), evt.GetCol()
 
-        def move_cursor_cell(row, col):
+        def move_cursor_cell(row: int, col: int) -> None:
             crow, ccol = self.get_cursor_cell()
             if not self.IsInSelection(crow, ccol):
                 self.GoToCell(max(row, 0), max(col, 0))
@@ -169,7 +176,7 @@ class DataGrid(wx.grid.Grid):
         wx.CallAfter(move_cursor_cell, row, col)
         evt.Skip()
 
-    def label_right_click(self, evt):
+    def label_right_click(self, evt: wx.grid.GridEvent) -> None:
         row, col = evt.GetRow(), evt.GetCol()
         if row == -1:
             if col == -1:
@@ -183,23 +190,23 @@ class DataGrid(wx.grid.Grid):
 
     # ========== #
 
-    def set_colors(self):
-        """Set the selection and cell colors"""
+    def set_colors(self) -> None:
+        """Set the selection and cell colors."""
         self.SetSelectionBackground(theme.get_color("BG_COLOR_CELL_SELECTION"))
         self.SetSelectionForeground(theme.get_color("FG_COLOR_CELL"))
         for row in range(self.GetNumberRows()):
             for col in range(self.GetNumberCols()):
                 self.__update_cell_colors(row, col)
 
-    def fit_cols2window(self):
+    def fit_cols2window(self) -> None:
         colwidth = self.GetClientSize().width - self.GetRowLabelSize()
         for col, width in enumerate([20, 15, 25, 40]):
             self.SetColSize(col, int(width * colwidth * 0.01))
 
-    def get_cursor_cell(self):
+    def get_cursor_cell(self) -> tuple:
         return self.GetGridCursorRow(), self.GetGridCursorCol()
 
-    def get_all_selected_cells(self, add_cursor_cell=False):
+    def get_all_selected_cells(self, add_cursor_cell: bool = False) -> list:
         selcells = []
         for row in range(self.GetNumberRows()):
             for col in range(self.GetNumberCols()):
@@ -214,7 +221,7 @@ class DataGrid(wx.grid.Grid):
 
     # ========== #
 
-    def set_studentdata(self):
+    def set_studentdata(self) -> None:
         for row in range(self.GetNumberRows()):
             for col in range(self.GetNumberCols()):
                 try:
@@ -233,7 +240,7 @@ class DataGrid(wx.grid.Grid):
         self.AutoSizeColumns()
         self.SetFocus()
 
-    def get_studentdata(self):
+    def get_studentdata(self) -> list:
         studentdata = []
         for row in range(self.GetNumberRows()):
             rowdata = []
@@ -244,31 +251,36 @@ class DataGrid(wx.grid.Grid):
                 studentdata.append(rowdata)
         return studentdata
 
-    def delete_selected_cell_values(self):
+    def delete_selected_cell_values(self) -> None:
         for row, col in self.get_all_selected_cells(True):
             self.SetCellValue(row, col, "")
 
-    def set_alloc_state(self, evt):
+    def set_alloc_state(self, evt: wx.CommandEvent | None) -> None:
         self.__set_state(STATE_ALLOCATE)
         self.ClearSelection()
 
-    def set_replace_state(self, evt):
+    def set_replace_state(self, evt: wx.CommandEvent | None) -> None:
         self.__set_state(STATE_REPLACE)
         self.ClearSelection()
 
-    def set_combine_state(self, evt):
+    def set_combine_state(self, evt: wx.CommandEvent | None) -> None:
         self.__set_state(STATE_COMBINE)
         self.ClearSelection()
 
-    def set_ignore_state(self, evt):
+    def set_ignore_state(self, evt: wx.CommandEvent | None) -> None:
         self.__set_state(STATE_IGNORE)
         self.ClearSelection()
 
 
 class ImportDialog(wx.Dialog):
     def __init__(
-        self, parent, title, studentdata, pos=(-1, -1), size=(325, 190)
-    ):
+        self,
+        parent: StudentManager | wx.Frame,
+        title: str,
+        studentdata: list,
+        pos: tuple = (-1, -1),
+        size: tuple = (325, 190),
+    ) -> None:
         super().__init__(
             parent,
             -1,
@@ -277,7 +289,7 @@ class ImportDialog(wx.Dialog):
             style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
         )
         self.SetSize(dlu(self, size))
-        self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
+        self.SetIcon(ui.get_main_frame().GetIcon())
 
         self.parent = parent
         self.studentdata = studentdata
@@ -371,13 +383,13 @@ class ImportDialog(wx.Dialog):
 
     # ========== #
 
-    def key_stroke(self, evt):
+    def key_stroke(self, evt: wx.KeyEvent) -> None:
         key = evt.GetKeyCode()
         if key == wx.WXK_F5:
             self.reload_all()
         evt.Skip()
 
-    def reload_all(self):
+    def reload_all(self) -> None:
         msg = _("Would you really reset and reload all data?")
         msgdlg = wx.MessageDialog(
             self, msg, _("Reload data?"), wx.YES_NO | wx.ICON_INFORMATION
@@ -387,17 +399,17 @@ class ImportDialog(wx.Dialog):
             self.grid.set_studentdata()
             self.grid.fit_cols2window()
 
-    def get_student_data(self):
+    def get_student_data(self) -> list:
         return self.grid.get_studentdata()
 
-    def is_student_data(self):
+    def is_student_data(self) -> bool | None:
         for student in self.grid.get_studentdata():
-            name, name_state = student[0]
-            firstname, firstname_state = student[1]
+            _name, name_state = student[0]
+            _firstname, firstname_state = student[1]
             if name_state != STATE_IGNORE or firstname_state != STATE_IGNORE:
                 return True
 
-    def commit(self, evt):
+    def commit(self, evt: wx.CommandEvent) -> None:
         if not self.is_student_data():
             msg = _(
                 "No relevant data marked. There is currently nothing to import!"
@@ -409,7 +421,11 @@ class ImportDialog(wx.Dialog):
             return
         self.close_window(evt, wx.ID_OK)
 
-    def close_window(self, evt, return_id=None):
+    def close_window(
+        self,
+        evt: wx.Event,
+        return_id: int | None = None,
+    ) -> None:
         conf.opt["dimensions"].save_dim(self)
         if self.parent and self.IsModal():
             if return_id is None:

@@ -3,18 +3,30 @@
 # MIT License
 # ============================================================================ #
 
-"""Shows a dialog that allows filtering the student objects inside the
-allocation panel.
-"""
+"""A dialog to filter the students in the allocation panel."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
 
 import wx
 
-from tmorganizer import conf, imglib
+from tmorganizer import conf, imglib, ui
 from tmorganizer.ui import categorylist
+
+if TYPE_CHECKING:
+    import types
+    from collections.abc import Callable
+
+    from tmorganizer.ui.mainwin import BaseFrame
 
 
 class AllocFilterDialog(wx.Dialog):
-    def __init__(self, parent, updatefunc=None):
+    def __init__(
+        self,
+        parent: BaseFrame | wx.Frame,
+        updatefunc: Callable[[], None] | None = None,
+    ) -> None:
         super().__init__(
             parent,
             -1,
@@ -23,7 +35,7 @@ class AllocFilterDialog(wx.Dialog):
             (-1, -1),
             style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
         )
-        self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
+        self.SetIcon(ui.get_main_frame().GetIcon())
 
         # Variables
         self.parent = parent
@@ -122,14 +134,14 @@ class AllocFilterDialog(wx.Dialog):
 
     # ========== #
 
-    def keystroke_all(self, evt):
+    def keystroke_all(self, evt: wx.KeyEvent) -> None:
         key = evt.GetKeyCode()
         if key == wx.WXK_ESCAPE:
             evt.SetId(wx.ID_CANCEL)
             self.close_window(evt)
         evt.Skip()
 
-    def item_state_img_changed(self, evt):
+    def item_state_img_changed(self, evt: types.SimpleNamespace) -> None:
         active_item_id, active_state = evt.item_id, evt.state
         active_data = self.categorylist.get_data_from_index(active_item_id)
 
@@ -153,7 +165,7 @@ class AllocFilterDialog(wx.Dialog):
             buf[data.value] = state
 
         # Ensure the 'All' item state matches to the others
-        if active_data.value != -1:
+        if active_data.value != -1 and cur_all_item_id is not None:
             buf = self.get_category_buffer(active_data.category)
             state = self.get_combined_state(buf)
             self.categorylist.set_item_image_state(cur_all_item_id, state)
@@ -163,29 +175,29 @@ class AllocFilterDialog(wx.Dialog):
 
     # ========== #
 
-    def merge_data_buffers(self):
-        categories = conf.p.properties["categories"]
+    def merge_data_buffers(self) -> None:
+        categories = conf.get_active_project().properties["categories"]
         for last, active in [
             [conf.opt["alist/sgroupsSel"], categories.get_active_sgroups()],
             [conf.opt["alist/atypesSel"], categories.get_active_atypes()],
             [conf.opt["alist/asstypesSel"], categories.get_active_asstypes()],
         ]:
             last_copy = last.copy()
-            active_list = [0] + list(active)  # add zero value!
+            active_list = [0, *active]  # add zero value!
             if list(last) != active_list:
                 last.clear()
                 last.update((g, last_copy.get(g, 0)) for g in active_list)
 
-    def update_list(self):
+    def update_list(self) -> None:
         datalist = []  # a list of instances CategoryData
         item_id_states = []
 
         connector = f" {conf.SYM_FILTER} "
         sections = [
             # Category, title
-            [0, _("Name") + connector + _("Student group")],
-            [1, _("Next allocation") + connector + _("Assignment type")],
-            [2, _("Next allocation") + connector + _("Assistant type")],
+            (0, _("Name") + connector + _("Student group")),
+            (1, _("Next allocation") + connector + _("Assignment type")),
+            (2, _("Next allocation") + connector + _("Assistant type")),
         ]
 
         # Build data lines
@@ -219,16 +231,15 @@ class AllocFilterDialog(wx.Dialog):
             self.categorylist.set_item_image_state(item_id, state)
         self.categorylist.SetFocus()
 
-    def set_item_state_img(self, *categories, state=0):
+    def set_item_state_img(self, *categories: int, state: int = 0) -> None:
         for item_id, data in self.categorylist.iter_data():
-            if data.category in categories:
-                if data.typ == 1:
-                    self.categorylist.set_item_image_state(item_id, state)
+            if data.category in categories and data.typ == 1:
+                self.categorylist.set_item_image_state(item_id, state)
         self.categorylist.Refresh()
 
     # ========== #
 
-    def get_category_buffer(self, category):
+    def get_category_buffer(self, category: int) -> dict:
         if category == 0:
             return conf.opt["alist/sgroupsSel"]
         elif category == 1:
@@ -236,19 +247,19 @@ class AllocFilterDialog(wx.Dialog):
         else:
             return conf.opt["alist/asstypesSel"]
 
-    def get_combined_state(self, buf):
-        state = set(v for v in buf.values())
+    def get_combined_state(self, buf: dict) -> int:
+        state = set(buf.values())
         if len(state) == 1:
             return state.pop()
         return 0
 
-    def get_logical_op_bmp(self, state):
+    def get_logical_op_bmp(self, state: int) -> wx.BitmapBundle:
         if state == 1:
             return imglib.bundle(r"logical-and")
         else:
             return imglib.bundle(r"logical-or")
 
-    def get_student_scope_bmp(self, state):
+    def get_student_scope_bmp(self, state: int) -> wx.BitmapBundle:
         if state == 1:
             return imglib.bundle(r"intern")
         elif state == 2:
@@ -256,7 +267,7 @@ class AllocFilterDialog(wx.Dialog):
         else:
             return imglib.bundle(r"global")
 
-    def get_gender_bmp(self, state):
+    def get_gender_bmp(self, state: int) -> wx.BitmapBundle:
         if state == 1:
             return imglib.bundle(r"student-male")
         elif state == 2:
@@ -264,7 +275,7 @@ class AllocFilterDialog(wx.Dialog):
         else:
             return imglib.bundle(r"group-male_female")
 
-    def get_student_mode_bmp(self, state):
+    def get_student_mode_bmp(self, state: int) -> wx.BitmapBundle:
         if state == 1:
             return imglib.bundle(r"show-hidden")
         else:
@@ -272,7 +283,7 @@ class AllocFilterDialog(wx.Dialog):
 
     # ========== #
 
-    def toggle_op_mode(self, evt):
+    def toggle_op_mode(self, evt: wx.CommandEvent | None) -> None:
         state = conf.opt["alist/sgroupsLogicOp"] + 1
         if state == 2:
             state = 0
@@ -281,7 +292,7 @@ class AllocFilterDialog(wx.Dialog):
         self.btn_logic_op.SetBitmap(bmp)
         self.update_allocation_list()
 
-    def toggle_student_scope(self, evt):
+    def toggle_student_scope(self, evt: wx.CommandEvent | None) -> None:
         state = conf.opt["alist/studentScope"] + 1
         if state == 3:
             state = 0
@@ -290,7 +301,7 @@ class AllocFilterDialog(wx.Dialog):
         self.btn_student_scope.SetBitmap(bmp)
         self.update_allocation_list()
 
-    def toggle_gender_mode(self, evt):
+    def toggle_gender_mode(self, evt: wx.CommandEvent | None) -> None:
         state = conf.opt["alist/gender"] + 1
         if state == 3:
             state = 0
@@ -299,7 +310,7 @@ class AllocFilterDialog(wx.Dialog):
         self.btn_gender.SetBitmap(bmp)
         self.update_allocation_list()
 
-    def toggle_student_mode(self, evt):
+    def toggle_student_mode(self, evt: wx.CommandEvent | None) -> None:
         state = conf.opt["alist/studentMode"] + 1
         if state == 2:
             state = 0
@@ -308,7 +319,7 @@ class AllocFilterDialog(wx.Dialog):
         self.btn_student_mode.SetBitmap(bmp)
         self.update_allocation_list()
 
-    def reset_all(self, evt):
+    def reset_all(self, evt: wx.CommandEvent | None) -> None:
         state = conf.opt["alist/sgroupsLogicOp"] = 0
         bmp = self.get_logical_op_bmp(state)
         self.btn_logic_op.SetBitmap(bmp)
@@ -334,13 +345,13 @@ class AllocFilterDialog(wx.Dialog):
 
         self.update_allocation_list()
 
-    def update_allocation_list(self):
+    def update_allocation_list(self) -> None:
         if self.updatefunc:
             self.updatefunc()
 
     # ========== #
 
-    def close_window(self, evt):
+    def close_window(self, evt: wx.Event) -> None:
         conf.opt["dimensions"].save_dim(self)  # save dimension
         if self.parent and self.IsModal():
             self.EndModal(evt.GetId())

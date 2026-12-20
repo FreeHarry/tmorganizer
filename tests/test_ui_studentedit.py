@@ -2,7 +2,7 @@
 
 import wx
 
-from tests.conftest import Evt, Modals, flush_events
+from tests.conftest import Modals, fake, flush_events
 from tmorganizer import conf
 from tmorganizer.core import project, units
 from tmorganizer.ui.dialogs import studenteditdlg as sed
@@ -48,7 +48,7 @@ def test_edit_single_student(
     page.apply_from_proj_properties(None)
     assert page.tc4.GetValue() == "Example Congregation"
     page.cb2.Set3StateValue(wx.CHK_CHECKED)
-    page.check_box(Evt(GetEventObject=page.cb2))
+    page.check_box(fake(wx.CommandEvent, GetEventObject=page.cb2))
     assert page.cb1.Get3StateValue() == wx.CHK_UNCHECKED
     dlg.win3.slider.SetValue(2)
     dlg.win3.change_priority(None)
@@ -123,7 +123,7 @@ def test_edit_multiple_students(
     dlg.win3.cmb1.SetSelection(dlg.win3.modes.index(2))
     dlg.win2.ctrls[0].Set3StateValue(wx.CHK_CHECKED)
     dlg.win1.cb1.Set3StateValue(wx.CHK_UNDETERMINED)
-    dlg.win1.check_box(Evt(GetEventObject=dlg.win1.cb1))
+    dlg.win1.check_box(fake(wx.CommandEvent, GetEventObject=dlg.win1.cb1))
     dlg.commit(wx.CommandEvent(wx.wxEVT_BUTTON, wx.ID_OK))
     assert anton.phone_no == anna.phone_no == "+11 111"
     assert anton.mode == anna.mode == 2
@@ -144,4 +144,4 @@ def test_joker_values_are_marked(
     dlg = sed.StudentEditDialog(frame, [anton, dora])
     assert dlg.win3.modes[0] == conf.JOKER or dlg.win3.modes[0] == 1
     assert dlg.win1.tc7.GetValue() == conf.JOKER
-    sed.StudentEditDialog(None, [anton]).close_window(Evt())
+    sed.StudentEditDialog(None, [anton]).close_window(fake(wx.CommandEvent))

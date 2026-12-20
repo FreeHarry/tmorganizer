@@ -5,14 +5,20 @@
 
 """Shows an conflict warning dialog."""
 
+from __future__ import annotations
+
 import datetime
+from typing import TYPE_CHECKING
 
 import wx
 from ablib.ui.scaling import dlu
 
-from tmorganizer import conf, imglib
+from tmorganizer import conf, imglib, ui
 from tmorganizer.ui import baselist
 from tmorganizer.utils import ubase
+
+if TYPE_CHECKING:
+    from tmorganizer.core.units import Node, Student
 
 COLUMNS = (
     baselist.Column(
@@ -56,25 +62,35 @@ COLUMNS = (
 
 
 class ConflictData:
-    def __init__(self, ctyp, node, name, is_assistant, student=None):
+    def __init__(
+        self,
+        ctyp: int,
+        node: Node,
+        name: tuple,
+        is_assistant: bool,
+        student: Student | None = None,
+    ) -> None:
         self.ctyp = ctyp
         self.n = node
         self.name = name
         self.is_assistant = is_assistant
         self.student = student
 
-    def get_name2typ(self):
+    def get_name2typ(self) -> str:
         if self.ctyp == 2:
             name = (f"[{self.name[0]}]", self.name[1])
         else:
             name = self.name
         return ubase.dispname(name)
 
-    def get_conflict_msg(self):
+    def get_conflict_msg(self) -> str:
         if self.ctyp < 3:
             return conf.CONFLICT_TYPES[self.ctyp]
-        elif self.ctyp == 3:
-            start, end, comment = self.student.get_absence(self.n.get_dt())
+        elif self.ctyp == 3 and self.student:
+            absence = self.student.get_absence(self.n.get_dt())
+            if absence is None:
+                return ""
+            start, end, comment = absence
             date1 = ubase.uts(start, conf.DATE_FORM_STD)
             date2 = ubase.uts(end, conf.DATE_FORM_STD)
             msg = comment or _("Student absent")
@@ -83,13 +99,13 @@ class ConflictData:
             else:
                 msg += f" ({date1} {conf.SYM_ARROW_RIGHT} {date2})"
             return conf.CONFLICT_TYPES[self.ctyp].format(msg=msg)
-        elif self.ctyp == 4:
+        elif self.ctyp == 4 and self.student:
             return conf.CONFLICT_TYPES[self.ctyp].format(msg=self.student.amsg)
         return ""
 
 
 class ConflictList(baselist.BaseList):
-    def __init__(self, parent):
+    def __init__(self, parent: ConflictDialog) -> None:
         super().__init__(
             parent,
             COLUMNS,
@@ -102,9 +118,9 @@ class ConflictList(baselist.BaseList):
 
     # ========== #
 
-    def OnGetItemImage(self, item_id):
-        """Overwrites original wx-method"""
-        data = self.get_data_from_index(item_id)
+    def OnGetItemImage(self, item: int) -> int:
+        """Overwrites original wx-method."""
+        data = self.get_data_from_index(item)
         mnemonic = ""
         if data.is_assistant:
             mnemonic += "-link"
@@ -117,10 +133,11 @@ class ConflictList(baselist.BaseList):
             return imglib.pos(r"warn-absence" + mnemonic)
         elif data.ctyp == 4:
             return imglib.pos(r"alloc-hint" + mnemonic)
+        return -1  # no image
 
 
 class ConflictDialog(wx.Dialog):
-    def __init__(self, parent, title, conflicts):
+    def __init__(self, parent: wx.Window, title: str, conflicts: list) -> None:
         super().__init__(
             parent,
             -1,
@@ -128,7 +145,7 @@ class ConflictDialog(wx.Dialog):
             pos=(-1, -1),
             style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
         )
-        self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
+        self.SetIcon(ui.get_main_frame().GetIcon())
 
         self.SetTitle(title)
 
@@ -180,10 +197,14 @@ class ConflictDialog(wx.Dialog):
 
     # ========== #
 
-    def commit(self, evt):
+    def commit(self, evt: wx.CommandEvent) -> None:
         self.close_window(evt, wx.ID_OK)
 
-    def close_window(self, evt, returnid=None):
+    def close_window(
+        self,
+        evt: wx.Event,
+        returnid: int | None = None,
+    ) -> None:
         # Save last pos, size and col widhts
         conf.opt["dimensions"].save_dim(self)
 
@@ -197,7 +218,9 @@ class ConflictDialog(wx.Dialog):
 # ============================================================================ #
 
 
-def find_conflicts(parent, *newnodes, **kwargs):
+def find_conflicts(
+    parent: wx.Window | None, *newnodes: Node, **kwargs: bool
+) -> bool:
     """Returns True if there are conflicts and otherwise False."""
     ign_amsg = kwargs.get("ign_amsg")
     if len(newnodes) > 2:
@@ -209,10 +232,11 @@ def find_conflicts(parent, *newnodes, **kwargs):
         # Build name checking buffers
         names = {**{newnode.name: 1}, **newnode.assistants}  # all names
 
-        # Check, if only new assigned names should used
-        if not conf.opt["warning/forAssigned"]:
-            oldnode = conf.p.meetings.get_node(
-                newnode.get_id(), newnode.get_index()
+        # Check, if only new assigned names should used; a node without a
+        # meeting has no old names.
+        if not conf.opt["warning/forAssigned"] and newnode.parent:
+            oldnode = conf.get_active_project().meetings.get_node(
+                newnode.get_top().get_id(), newnode.get_index()
             )
             if oldnode:
                 names = {}
@@ -238,26 +262,33 @@ def find_conflicts(parent, *newnodes, **kwargs):
         dt = newnode.get_dt()
         min_dt = dt - datetime.timedelta(wperiod)
         max_dt = dt + datetime.timedelta(wperiod)
-        students = [conf.p.students.get(name) for name in names]
+        students = [
+            conf.get_active_project().students.get(name) for name in names
+        ]
 
         # Do collect period and family warnings
-        for node in conf.p.meetings.get_nodes2period(min_dt, max_dt):
+        for node in conf.get_active_project().meetings.get_nodes2period(
+            min_dt, max_dt
+        ):
             if node in newnodes:
                 continue  # avoid checking nodes to themselves
 
             for name in names:
-                if conf.opt["warning/stdntInPeriod"]:
-                    if name == node.name:
-                        conflicts1.add((node, name, False))
+                if conf.opt["warning/stdntInPeriod"] and name == node.name:
+                    conflicts1.add((node, name, False))
 
-                if conf.opt["warning/assistInPeriod"]:
-                    if name in node.assistants:
-                        conflicts1.add((node, name, True))
+                if (
+                    conf.opt["warning/assistInPeriod"]
+                    and name in node.assistants
+                ):
+                    conflicts1.add((node, name, True))
 
                 if node.get_dt() == dt:
-                    if conf.opt["warning/familyNameToStdnt"]:
-                        if name[0] == node.name[0]:
-                            conflicts2.add((node, node.name, False))
+                    if (
+                        conf.opt["warning/familyNameToStdnt"]
+                        and name[0] == node.name[0]
+                    ):
+                        conflicts2.add((node, node.name, False))
 
                     if conf.opt["warning/familyNameToAssist"]:
                         for a in node.assistants:
@@ -279,12 +310,13 @@ def find_conflicts(parent, *newnodes, **kwargs):
 
             # Do collect student allocation notes
             if not ign_amsg and student.amsg:
-                if conf.opt["warning/stdntAllocMsg"]:
-                    if name == newnode.name:
-                        conflicts4.add((newnode, name, False, student))
-                if conf.opt["warning/assistAllocMsg"]:
-                    if name in newnode.assistants:
-                        conflicts4.add((newnode, name, True, student))
+                if conf.opt["warning/stdntAllocMsg"] and name == newnode.name:
+                    conflicts4.add((newnode, name, False, student))
+                if (
+                    conf.opt["warning/assistAllocMsg"]
+                    and name in newnode.assistants
+                ):
+                    conflicts4.add((newnode, name, True, student))
 
     # Purge duplicates and combine conflicts
     conflictdata = [ConflictData(1, *conflict) for conflict in conflicts1]

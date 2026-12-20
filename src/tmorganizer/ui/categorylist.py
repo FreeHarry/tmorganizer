@@ -3,9 +3,11 @@
 # MIT License
 # ============================================================================ #
 
-"""Builds the category list that shows the categories defined in project
-properties.
-"""
+"""The list of the categories defined in the project properties."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
 
 import wx
 
@@ -15,6 +17,9 @@ from tmorganizer.ui.baselist import (
     EVT_LIST_ITEM_STATE_IMG_CHANGED,  # noqa: F401
 )
 from tmorganizer.utils import ubase
+
+if TYPE_CHECKING:
+    from tmorganizer.ui.dialogs.allocfilterdlg import AllocFilterDialog
 
 COLUMNS = (
     baselist.Column(
@@ -29,24 +34,24 @@ COLUMNS = (
 
 
 class CategoryData:
-    def __init__(self, category, typ, value):
+    def __init__(self, category: int, typ: int, value: int | str) -> None:
         """Holds the data for the category list.
-        category = the category of the data
-                   (0=Student groups, 1=Assignment types, 2=Assistant types)
-        typ = the typ of the line
-              (0=Title, 1=Value, 2=Separator)
-        value = the original value (can be string or int)
+
+        :param category: the category of the data (0=Student groups,
+            1=Assignment types, 2=Assistant types).
+        :param typ: the typ of the line (0=Title, 1=Value, 2=Separator).
+        :param value: the original value (can be string or int).
         """
         self.category = category
         self.typ = typ
         self.value = value
 
-    def is_std(self):
+    def is_std(self) -> bool:
         return isinstance(self.value, int) and self.value > 0
 
-    def value_str(self):
+    def value_str(self) -> str:
         if self.typ != 1:
-            return self.value
+            return str(self.value)
         elif self.value == 0:
             if self.category == 0:
                 return _("[Without group]")
@@ -58,15 +63,19 @@ class CategoryData:
             else:
                 return _("[All types]")
         elif self.category == 0:
-            return conf.STUDENT_GROUPS.get(self.value, self.value)
+            return str(conf.STUDENT_GROUPS.get(self.value, self.value))
         elif self.category == 1:
-            return conf.ASSIGNMENT_TYPES.get(self.value, self.value)
+            return str(conf.ASSIGNMENT_TYPES.get(self.value, self.value))
         else:
-            return conf.ASSISTANT_TYPES.get(self.value, self.value)
+            return str(conf.ASSISTANT_TYPES.get(self.value, self.value))
 
 
 class CategoryList(baselist.BaseList):
-    def __init__(self, parent, size=wx.DefaultSize):
+    def __init__(
+        self,
+        parent: AllocFilterDialog | wx.StaticBox,
+        size: tuple[int, int] | wx.Size = wx.DefaultSize,
+    ) -> None:
         super().__init__(parent, COLUMNS, size=size, style=wx.LC_NO_HEADER)
 
         self.set_auto_resize_columns(0)
@@ -74,9 +83,9 @@ class CategoryList(baselist.BaseList):
 
     # ========== #
 
-    def OnGetItemImage(self, item_id):
-        """Overwrites original wx-method"""
-        data = self.get_data_from_index(item_id)
+    def OnGetItemImage(self, item: int) -> int:
+        """Overwrites original wx-method."""
+        data = self.get_data_from_index(item)
         if data.typ == 0:
             if data.category == 0:
                 return imglib.pos("group")
@@ -87,11 +96,11 @@ class CategoryList(baselist.BaseList):
         elif data.typ == 2:
             return imglib.pos("separator")
         else:
-            return super().OnGetItemImage(item_id)
+            return super().OnGetItemImage(item)
 
-    def OnGetItemAttr(self, item_id):
-        """Overwrites original wx-method"""
-        data = self.get_data_from_index(item_id)
+    def OnGetItemAttr(self, item: int) -> wx.ItemAttr | None:
+        """Overwrites original wx-method."""
+        data = self.get_data_from_index(item)
         if data.typ == 0:
             fgcolor = None
             font = self.font_bold
@@ -104,4 +113,4 @@ class CategoryList(baselist.BaseList):
         else:
             fgcolor = None
             font = None
-        return self.get_item_attr(item_id, fgcolor=fgcolor, font=font)
+        return self.get_item_attr(item, fgcolor=fgcolor, font=font)

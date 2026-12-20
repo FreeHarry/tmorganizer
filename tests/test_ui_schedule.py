@@ -3,18 +3,29 @@
 from collections.abc import Callable
 
 import wx
+import wx.dataview
 
 from tests import factory
-from tests.conftest import Evt, Modals, flush_events
+from tests.conftest import Modals, fake, flush_events
 from tmorganizer import conf
 from tmorganizer.core import units
 from tmorganizer.ui import mainwin
+from tmorganizer.ui.dialogs import (
+    blockereditdlg,
+    nodeeditdlg,
+    pastedlg,
+    renamedlg,
+)
 from tmorganizer.ui.panels import schedulepanel
 
 
 def week(n: int) -> list:
     """Return the meeting and nodes of week ``n`` of the open project."""
-    meetings = [m for m in conf.p.meetings.sorted() if m.mtyp == factory.LMM]
+    meetings = [
+        m
+        for m in conf.get_active_project().meetings.sorted()
+        if m.get_mtyp() == factory.LMM
+    ]
     return [meetings[n], *meetings[n]]
 
 
@@ -57,6 +68,7 @@ def test_edit_nodes(mainframe: mainwin.BaseFrame, modals: Modals) -> None:
     select(mainframe, talk)
 
     def retitle(dlg: wx.Dialog) -> None:
+        assert isinstance(dlg, nodeeditdlg.NodeEditDialog)
         dlg.win1.tc2.SetValue("Retitled")
         dlg.reset_node()
 
@@ -85,7 +97,12 @@ def test_block_meeting(mainframe: mainwin.BaseFrame, modals: Modals) -> None:
     panel = panel_of(mainframe)
     meeting = week(0)[0]
     select(mainframe, meeting)
-    modals.push(answer(lambda d: d.tc2.SetValue("Visit")), wx.ID_YES)
+
+    def visit(dlg: wx.Dialog) -> None:
+        assert isinstance(dlg, blockereditdlg.BlockerEditDialog)
+        dlg.tc2.SetValue("Visit")
+
+    modals.push(answer(visit), wx.ID_YES)
     panel.block_node(None)
     assert meeting.is_blocked()
     assert not week(0)[4].has_name()
@@ -101,12 +118,13 @@ def test_save_as_meeting_model(
     select(mainframe, week(0)[0])
 
     def name_it(dlg: wx.Dialog) -> None:
+        assert isinstance(dlg, renamedlg.NameDialog)
         dlg.tc1.SetValue("Copy")
         dlg.cb1.SetValue(True)
 
     modals.push(answer(name_it))
     panel.save_as_meeting_model(None)
-    model = conf.p.mmodels.models["Copy"]
+    model = conf.get_active_project().mmodels.models["Copy"]
     assert not any(n.has_name() for n in model.iter_all())
     modals.push(answer(name_it), wx.ID_NO)
     panel.save_as_meeting_model(None)
@@ -115,11 +133,11 @@ def test_save_as_meeting_model(
 
 def test_add_new_meetings(mainframe: mainwin.BaseFrame, modals: Modals) -> None:
     select(mainframe, week(8)[0])
-    count = len(conf.p.meetings)
+    count = len(conf.get_active_project().meetings)
     modals.push(wx.ID_OK)
     panel_of(mainframe).add_new_meetings(None)
     assert modals.titles()[-1].startswith("Report")
-    assert len(conf.p.meetings) >= count
+    assert len(conf.get_active_project().meetings) >= count
 
 
 def test_paste_new_nodes(mainframe: mainwin.BaseFrame, modals: Modals) -> None:
@@ -127,9 +145,10 @@ def test_paste_new_nodes(mainframe: mainwin.BaseFrame, modals: Modals) -> None:
     folder = week(1)[3]
 
     def paste_in(dlg: wx.Dialog) -> None:
+        assert isinstance(dlg, pastedlg.PasteDialog)
         dlg.tc1.SetValue("Extra part")
         dlg.sc1.SetValue(2)
-        dlg.commit(Evt(GetEventObject=dlg.b1_in))
+        dlg.commit(fake(wx.CommandEvent, GetEventObject=dlg.b1_in))
 
     select(mainframe, folder)
     modals.push(answer(paste_in))
@@ -159,7 +178,7 @@ def test_clear_and_delete(mainframe: mainwin.BaseFrame, modals: Modals) -> None:
 
     modals.push(delete_completely, wx.ID_YES)
     panel.delete_nodes(None)
-    assert not conf.p.meetings.has(meeting)
+    assert not conf.get_active_project().meetings.has(meeting)
     folder = week(1)[3]
     select(mainframe, folder.children[0])
     modals.push(delete_completely, wx.ID_YES)
@@ -177,7 +196,8 @@ def test_copy_cut_paste(mainframe: mainwin.BaseFrame, modals: Modals) -> None:
     panel.copy_nodes(None)
 
     def paste_in(dlg: wx.Dialog) -> None:
-        dlg.commit(Evt(GetEventObject=dlg.b1_in))
+        assert isinstance(dlg, pastedlg.PasteDialog)
+        dlg.commit(fake(wx.CommandEvent, GetEventObject=dlg.b1_in))
 
     select(mainframe, folder)
     modals.push(answer(paste_in))
@@ -188,7 +208,8 @@ def test_copy_cut_paste(mainframe: mainwin.BaseFrame, modals: Modals) -> None:
     select(mainframe, folder.children[0])
 
     def paste_after(dlg: wx.Dialog) -> None:
-        dlg.commit(Evt(GetEventObject=dlg.b1_after))
+        assert isinstance(dlg, pastedlg.PasteDialog)
+        dlg.commit(fake(wx.CommandEvent, GetEventObject=dlg.b1_after))
 
     modals.push(answer(paste_after))
     panel.paste_nodes(None)
@@ -209,20 +230,22 @@ def test_keys_menus_and_views(
     conversation = week(0)[7]
     select(mainframe, conversation)
     for key in "CDIVX":
-        panel.key_stroke(Evt(GetKeyCode=ord(key), ControlDown=True))
-    panel.key_stroke(Evt(GetKeyCode=wx.WXK_F2))
-    panel.key_stroke(Evt(GetKeyCode=wx.WXK_DELETE))
+        panel.key_stroke(
+            fake(wx.KeyEvent, GetKeyCode=ord(key), ControlDown=True)
+        )
+    panel.key_stroke(fake(wx.KeyEvent, GetKeyCode=wx.WXK_F2))
+    panel.key_stroke(fake(wx.KeyEvent, GetKeyCode=wx.WXK_DELETE))
     item = panel.scheduletree.get_selected_item()
     modals.pick("Name in Student manager")
-    panel.popup_tree(Evt(GetItem=item))
+    panel.popup_tree(fake(wx.dataview.DataViewEvent, GetItem=item))
     assert "Clear/Delete" in modals.menus[-1]
-    panel.popup_tree(Evt(GetItem=None))
+    panel.popup_tree(fake(wx.dataview.DataViewEvent, GetItem=None))
     panel.show_ass_in_student_manager(None)
     panel.send_email_notification(None)
     panel.copy_assignment_to_clp(None)
     panel.choose_print_template(None)
     panel.print_range(None)
     panel.save_as_xml_file(None)
-    panel.sel_changed(Evt())
+    panel.sel_changed(fake(wx.dataview.DataViewEvent))
     flush_events()
     assert len(modals.shown) >= 6

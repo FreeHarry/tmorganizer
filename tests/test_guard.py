@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 import wx
 
-from tests.conftest import GUARD, REPO, ROOT, Modals
+from tests.conftest import GUARD_VIOLATIONS, REPO, ROOT, Modals
 from tmorganizer.utils import ubase
 
 PROBE = REPO / "no-such-guard-probe"
@@ -35,7 +35,7 @@ def test_guard_blocks_repo_writes(action: Callable[[], object]) -> None:
         with pytest.raises(PermissionError, match="outside temp dirs"):
             action()
     finally:
-        GUARD["violations"] = []
+        GUARD_VIOLATIONS.clear()
     assert not PROBE.exists()
 
 
@@ -52,7 +52,7 @@ def test_guard_blocks_programs(action: Callable[[], object]) -> None:
         with pytest.raises(PermissionError, match="start programs"):
             action()
     finally:
-        GUARD["violations"] = []
+        GUARD_VIOLATIONS.clear()
 
 
 def test_guard_allows_temp_programs(tmp_path: Path) -> None:

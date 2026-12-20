@@ -3,19 +3,17 @@
 # MIT License
 # ============================================================================ #
 
-"""Contains the language specific LMM-model for PORTUGUESE (Portugal and Brazil) of
-year 2016 to 2024.
-"""
+"""The LMM model for PORTUGUESE (Portugal and Brazil), 2016 to 2024."""
 
-from tmorganizer.core.units import FNode, JNode, MNode
+from tmorganizer.core.units import FNode, JNode, MNode, Node
 from tmorganizer.parsing.models_2016.mbase import TPM_LMM_Base
 from tmorganizer.parsing.pbase import NODE_MARK, TPM_Pattern, re_search
 
 
 class TPM_LMM(TPM_LMM_Base):
-    """Tree model parser"""
+    """Tree model parser."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         # Define language specific months; the list must be exakt 12 items
         # long! These strings are also treated as regular expressions.
         self.months = [
@@ -38,8 +36,14 @@ class TPM_LMM(TPM_LMM_Base):
         common = [
             s.format(MONTHS=monthstr)
             for s in [
-                r"^(?P<firstweekday>[0-9]{{1,2}}) *[-a] *[0-9]{{1,2}} *de *(?P<month>{MONTHS}).*",
-                r"^(?P<firstweekday>[0-9]{{1,2}}).*?(?P<month>{MONTHS}).*?[0-9]{{1,2}}.*?({MONTHS}).*",
+                (
+                    r"^(?P<firstweekday>[0-9]{{1,2}}) *[-a] *[0-9]{{1,2}} *de "
+                    r"*(?P<month>{MONTHS}).*"
+                ),
+                (
+                    r"^(?P<firstweekday>[0-9]{{1,2}}).*?(?P<month>{MONTHS})"
+                    r".*?[0-9]{{1,2}}.*?({MONTHS}).*"
+                ),
             ]
         ]
 
@@ -49,15 +53,24 @@ class TPM_LMM(TPM_LMM_Base):
         # Treenode-data-regex extractors
         self.dt = common.copy()
         self.title = [
-            r"(?P<title>.+?)((: *|\n)\(.*?[0-9]+ +min.*?\)|\([^\(]*?[0-9]+ +min.*?\)(: *|\n)|:\n)",
+            (
+                r"(?P<title>.+?)((: *|\n)\(.*?[0-9]+ +min.*?\)|\([^\(]*?[0-9]+ "
+                r"+min.*?\)(: *|\n)|:\n)"
+            ),
             r"(?P<title>.+?)(: *|\n)",
         ]
         self.scheme = [
-            r"(?s)((: *|\n)\(.*?[0-9]+ +min.*?\)|\([^\(]*?[0-9]+ +min.*?\)(: *|\n))(?P<scheme>.+)",
+            (
+                r"(?s)((: *|\n)\(.*?[0-9]+ +min.*?\)|\([^\(]*?[0-9]+ +min.*?\)"
+                r"(: *|\n))(?P<scheme>.+)"
+            ),
             r"(?s)(: *|\n)(?P<scheme>.+)",
         ]
         self.length = r"\((?P<length>[^\)]*?[0-9]+ +min[^\)]*)\)"
-        self.study = r"\( *(?P<src>Leitura e Ensino|Melhore) *lição *(?P<num>\d{1,2})[^\)]*\)"
+        self.study = (
+            r"\( *(?P<src>Leitura e Ensino|Melhore) *lição *(?P<num>\d{1,2})"
+            r"[^\)]*\)"
+        )
 
         # Map of {source: source_repl, ..} for study source correction.
         self.study_src_repl = {"Leitura e Ensino": "th", "Melhore": "th"}
@@ -78,9 +91,9 @@ class TPM_LMM(TPM_LMM_Base):
             TPM_Pattern(1, JNode, 2, "^" + NODE_MARK),
         ]
 
-    def determine_atype(self, topnode):
-        """Language specific determination of the assignment type"""
-        remaining = super().determine_atype(topnode)
+    def determine_atype(self, topnode: Node) -> None:
+        """Language specific determination of the assignment type."""
+        remaining = self._determine_fixed_atype(topnode)
         for nindex, node in remaining:
             # Field ministry
             if nindex[0] == 3:

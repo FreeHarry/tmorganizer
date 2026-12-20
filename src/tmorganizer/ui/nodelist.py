@@ -5,11 +5,19 @@
 
 """Builds a specific listctrl for showing node objects."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import wx
 
 from tmorganizer import conf, imglib
 from tmorganizer.core import units
 from tmorganizer.ui import baselist
+
+if TYPE_CHECKING:
+    from tmorganizer.ui.mainwin import BaseFrame
+    from tmorganizer.ui.manager.nodemanager import NodeManager
 
 COLUMNS = (
     baselist.Column(
@@ -118,8 +126,13 @@ REDUCED_COLUMNS = (
 
 
 class NodeList(baselist.BaseList):
-    def __init__(self, parent, columns=COLUMNS, **kwargs):
-        super().__init__(parent, columns, **kwargs)
+    def __init__(
+        self,
+        parent: BaseFrame | NodeManager | wx.StaticBox,
+        columns: tuple = COLUMNS,
+        size: wx.Size = wx.DefaultSize,
+    ) -> None:
+        super().__init__(parent, columns, size=size)
 
         self.set_auto_resize_columns(-1)
         self.set_sort_state(0, reverse=True)
@@ -127,27 +140,29 @@ class NodeList(baselist.BaseList):
 
     # ========== #
 
-    def OnGetItemImage(self, item_id):
-        """Overwrites original wx-method"""
-        data = self.get_data_from_index(item_id)
+    def OnGetItemImage(self, item: int) -> int:
+        """Overwrites original wx-method."""
+        data = self.get_data_from_index(item)
         return data.get_gui_img(is_assistant=self.is_assistant(data))
 
-    def OnGetItemAttr(self, item_id):
-        """Overwrites original wx-method"""
-        data = self.get_data_from_index(item_id)
+    def OnGetItemAttr(self, item: int) -> wx.ItemAttr | None:
+        """Overwrites original wx-method."""
+        data = self.get_data_from_index(item)
         color = data.get_fgcolor()
-        return self.get_item_attr(item_id, fgcolor=color)
+        return self.get_item_attr(item, fgcolor=color)
 
     # ========== #
 
-    def set_assistant_checker(self, name=None):
+    def set_assistant_checker(self, name: tuple | None = None) -> None:
         if name is None:
             self.assistant_checker = None
         else:
             self.assistant_checker = name
 
-    def is_assistant(self, data):
-        if self.assistant_checker:
-            if self.assistant_checker in data.assistants:
-                if self.assistant_checker != data.name:
-                    return True
+    def is_assistant(self, data: units.Node) -> bool | None:
+        if (
+            self.assistant_checker
+            and self.assistant_checker in data.assistants
+            and self.assistant_checker != data.name
+        ):
+            return True

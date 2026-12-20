@@ -257,6 +257,13 @@ def test_importer_without_year_fails(tmp_path: Path) -> None:
         importer.get_year()
 
 
+def test_importer_without_title_fails(tmp_path: Path) -> None:
+    importer = epubparser.EpubImporter(write_epub(tmp_path / "a.epub"))
+    del importer.metadata["title"]
+    with pytest.raises(epubparser.EpubImporterError, match="unique year"):
+        importer.get_year()
+
+
 def test_importer_unknown_language_fails(tmp_path: Path) -> None:
     importer = epubparser.EpubImporter(
         write_epub(tmp_path / "a.epub", lang="xx")

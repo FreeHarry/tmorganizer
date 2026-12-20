@@ -5,11 +5,13 @@ from pathlib import Path
 
 import pytest
 import wx
+import wx.grid
 
-from tests.conftest import Evt, Modals, flush_events, wait_for
+from tests import factory
+from tests.conftest import Modals, fake, flush_events, wait_for
 from tmorganizer import conf
 from tmorganizer.core import project
-from tmorganizer.ui.dialogs import studentimportdlg
+from tmorganizer.ui.dialogs import checkdlg, studenteditdlg, studentimportdlg
 from tmorganizer.ui.manager import studentmanager
 from tmorganizer.utils import ubase
 
@@ -40,7 +42,7 @@ def manager(
     dlg.Show()
     wait_for(lambda: dlg.studentlist.GetItemCount() > 0)
     yield dlg
-    dlg.close_window(Evt(GetId=wx.ID_CANCEL))
+    dlg.close_window(fake(wx.CommandEvent, GetId=wx.ID_CANCEL))
 
 
 def names(dlg: studentmanager.StudentManager) -> list[str]:
@@ -60,7 +62,7 @@ def descendants(win: wx.Window) -> list[wx.Window]:
 def select(dlg: studentmanager.StudentManager, name: tuple[str, str]) -> None:
     """Select only the student ``name`` in the list."""
     dlg.studentlist.select_all(False)
-    dlg.studentlist.select_data(conf.p.students.get(name))
+    dlg.studentlist.select_data(conf.get_active_project().students.get(name))
 
 
 def with_checks(code: int, *states: bool) -> Callable[[wx.Dialog], int]:
@@ -87,7 +89,7 @@ def test_lists_active_students(
     manager.show_passive_students(None)
     wait_for(lambda: len(names(manager)) == 8)
     manager.searchc1.SetValue("Alder")
-    manager.search(Evt())
+    manager.search(fake(wx.CommandEvent))
     wait_for(lambda: len(names(manager)) == 2)
 
 
@@ -95,16 +97,17 @@ def test_scope_filter_and_details(
     manager: studentmanager.StudentManager, modals: Modals
 ) -> None:
     for _ in range(3):
-        manager.toggle_student_scope(Evt(GetInt=0))
+        manager.toggle_student_scope(fake(wx.CommandEvent, GetInt=0))
     select(manager, ("Gum", "Gustav"))
     manager.cache_changed(None)
     assert manager.focused_student is not None
     manager.toggle_details(None)
     manager.toggle_details(None)
-    manager.key_stroke(Evt(GetKeyCode=wx.WXK_F5))
-    manager.key_stroke(Evt(GetKeyCode=wx.WXK_F7))
+    manager.key_stroke(fake(wx.KeyEvent, GetKeyCode=wx.WXK_F5))
+    manager.key_stroke(fake(wx.KeyEvent, GetKeyCode=wx.WXK_F7))
 
     def pick_first(dlg: wx.Dialog) -> int:
+        assert isinstance(dlg, checkdlg.CheckDialog)
         dlg.set_selection([0])
         return wx.ID_OK
 
@@ -118,6 +121,7 @@ def test_add_edit_duplicate_delete(
     manager: studentmanager.StudentManager, modals: Modals
 ) -> None:
     def new(dlg: wx.Dialog) -> int:
+        assert isinstance(dlg, studenteditdlg.StudentEditDialog)
         dlg.win1.tc1.SetValue("Hazel")
         dlg.win1.tc2.SetValue("Hanna")
         dlg.reset_students()
@@ -125,32 +129,34 @@ def test_add_edit_duplicate_delete(
 
     modals.push(new)
     manager.add_new_student(None)
-    assert conf.p.students.has(("Hazel", "Hanna"))
+    assert conf.get_active_project().students.has(("Hazel", "Hanna"))
     select(manager, ("Hazel", "Hanna"))
     modals.push(wx.ID_OK)
     manager.edit_students(None)
     modals.push(wx.ID_OK)
     manager.duplicate_student(None)
-    assert conf.p.students.has(("Hazel", "Hanna (1)"))
+    assert conf.get_active_project().students.has(("Hazel", "Hanna (1)"))
     select(manager, ("Hazel", "Hanna"))
     modals.push(wx.ID_YES)
-    manager.student_list_key(Evt(GetKeyCode=wx.WXK_DELETE))
-    assert not conf.p.students.has(("Hazel", "Hanna"))
-    manager.student_list_key(Evt(GetKeyCode=wx.WXK_F2))
+    manager.student_list_key(fake(wx.KeyEvent, GetKeyCode=wx.WXK_DELETE))
+    assert not conf.get_active_project().students.has(("Hazel", "Hanna"))
+    manager.student_list_key(fake(wx.KeyEvent, GetKeyCode=wx.WXK_F2))
     assert manager.is_modify
 
 
 def test_generate_abbreviations(
     manager: studentmanager.StudentManager, modals: Modals
 ) -> None:
-    berta = conf.p.students.get(("Birch", "Berta"))
+    students = conf.get_active_project().students
+    berta = factory.present(students.get(("Birch", "Berta")))
     berta.afname = "X"
     manager.studentlist.select_all(False)
     modals.push(with_checks(wx.ID_YES, True))
     manager.gen_firstname_abbreviations(None)
-    assert berta.afname
-    assert berta.afname != "X", modals.titles()
-    assert conf.p.students.get(("Alder", "Anton")).afname
+    afname = factory.present(students.get(("Birch", "Berta"))).afname
+    assert afname, modals.titles()
+    assert afname != "X", modals.titles()
+    assert factory.present(students.get(("Alder", "Anton"))).afname
     select(manager, ("Elm", "Emil"))
     manager.gen_firstname_abbreviations(None)
     assert modals.titles()[-1].startswith("Generate abbreviations?")
@@ -168,10 +174,10 @@ def test_menus_and_print(
         "HitTest",
         lambda point: (wx.NOT_FOUND, wx.LIST_HITTEST_NOWHERE),
     )
-    manager.popup_studentlist(Evt(GetPosition=wx.Point(5, 5)))
+    manager.popup_studentlist(fake(wx.MouseEvent, GetPosition=wx.Point(5, 5)))
     select(manager, ("Elm", "Emil"))
     modals.pick("Passive and archived students")
-    manager.popup_student_list_item(Evt())
+    manager.popup_student_list_item(fake(wx.ListEvent))
     assert "Duplicate" in modals.menus[-1]
     conf.opt["print/convCmd"] = "no-such-converter"
     manager.print_students(None)
@@ -187,6 +193,7 @@ def test_import_vcard(
     modals.choose(vcf)
 
     def mark(dlg: wx.Dialog) -> int:
+        assert isinstance(dlg, studentimportdlg.ImportDialog)
         grid = dlg.grid
         grid.SetGridCursor(0, 0)
         grid.SelectAll()
@@ -195,16 +202,18 @@ def test_import_vcard(
         grid.set_replace_state(None)
         grid.SelectBlock(1, 3, 1, 3)
         grid.set_combine_state(None)
-        dlg.commit(Evt(GetId=wx.ID_OK))
+        dlg.commit(fake(wx.CommandEvent, GetId=wx.ID_OK))
         return wx.ID_OK
 
     modals.push(mark, with_checks(wx.ID_OK, True, True), wx.ID_OK)
     manager.import_vcard_contacts(None)
     assert modals.titles()[-1].startswith("Summary")
-    hanna = conf.p.students.get(("Hazel", "Hanna"))
+    hanna = conf.get_active_project().students.get(("Hazel", "Hanna"))
     assert hanna is not None
     assert hanna.mailto == "hanna@example.org"
-    emil = conf.p.students.get(("Elm", "Emil"))
+    emil = factory.present(
+        conf.get_active_project().students.get(("Elm", "Emil"))
+    )
     assert emil.phone_no == "+33 333"
     assert emil.mailto == "emil@example.org, emil.work@example.org"
     assert manager.is_modify
@@ -238,26 +247,34 @@ def test_import_grid(
     dlg = studentimportdlg.ImportDialog(frame, "Import", data)
     grid = dlg.grid
     grid.SetGridCursor(0, 0)
-    dlg.commit(Evt(GetId=wx.ID_OK))
+    dlg.commit(fake(wx.CommandEvent, GetId=wx.ID_OK))
     assert modals.titles()[-1].startswith("Nothing to import")
     grid.SelectBlock(0, 0, 0, 1)
     grid.set_ignore_state(None)
-    grid.key_down(Evt(GetKeyCode=ord("A"), ControlDown=True))
-    grid.key_down(Evt(GetKeyCode=wx.WXK_DELETE))
+    grid.key_down(fake(wx.KeyEvent, GetKeyCode=ord("A"), ControlDown=True))
+    grid.key_down(fake(wx.KeyEvent, GetKeyCode=wx.WXK_DELETE))
     assert grid.GetCellValue(0, 0) == ""
     modals.push(wx.ID_YES)
-    dlg.key_stroke(Evt(GetKeyCode=wx.WXK_F5))
+    dlg.key_stroke(fake(wx.KeyEvent, GetKeyCode=wx.WXK_F5))
     assert grid.GetCellValue(0, 0) == "Hazel"
-    grid.cell_changing(Evt(GetRow=0, GetCol=0, GetString="Hazelnut"))
-    grid.cell_left_click(Evt(GetRow=0, GetCol=1))
-    grid.label_left_click(Evt(GetRow=0, GetCol=-1, ControlDown=False))
+    grid.cell_changing(
+        fake(wx.grid.GridEvent, GetRow=0, GetCol=0, GetString="Hazelnut")
+    )
+    grid.cell_left_click(fake(wx.grid.GridEvent, GetRow=0, GetCol=1))
+    grid.label_left_click(
+        fake(wx.grid.GridEvent, GetRow=0, GetCol=-1, ControlDown=False)
+    )
     grid.SelectRow(0)
-    grid.label_left_click(Evt(GetRow=0, GetCol=-1, ControlDown=True))
+    grid.label_left_click(
+        fake(wx.grid.GridEvent, GetRow=0, GetCol=-1, ControlDown=True)
+    )
     grid.SelectCol(1)
-    grid.label_left_click(Evt(GetRow=-1, GetCol=1, ControlDown=True))
+    grid.label_left_click(
+        fake(wx.grid.GridEvent, GetRow=-1, GetCol=1, ControlDown=True)
+    )
     for row, col in ((-1, -1), (-1, 2)):
-        grid.label_right_click(Evt(GetRow=row, GetCol=col))
-    grid.size_change(Evt())
+        grid.label_right_click(fake(wx.grid.GridEvent, GetRow=row, GetCol=col))
+    grid.size_change(fake(wx.SizeEvent))
     flush_events()
     assert dlg.get_student_data()[0][0][0] == "Hazel"
-    dlg.close_window(Evt(GetId=wx.ID_CANCEL))
+    dlg.close_window(fake(wx.CommandEvent, GetId=wx.ID_CANCEL))

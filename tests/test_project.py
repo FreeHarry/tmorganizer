@@ -6,6 +6,7 @@ import os
 import pickle
 import zipfile
 from pathlib import Path
+from typing import cast
 
 import pytest
 
@@ -121,7 +122,7 @@ def test_broken_data_shows_read_error(
 ) -> None:
     path = tmp_path / "broken.tmo"
     with (
-        zipfile.ZipFile(proj.fname) as src,
+        zipfile.ZipFile(factory.present(proj.fname)) as src,
         zipfile.ZipFile(path, "w") as dst,
     ):
         for name in src.namelist():
@@ -137,7 +138,7 @@ def test_missing_init_data_keeps_defaults(
 ) -> None:
     path = tmp_path / "partial.tmo"
     with (
-        zipfile.ZipFile(proj.fname) as src,
+        zipfile.ZipFile(factory.present(proj.fname)) as src,
         zipfile.ZipFile(path, "w") as dst,
     ):
         for name in src.namelist():
@@ -151,7 +152,7 @@ def test_missing_init_data_keeps_defaults(
 
 def test_new_property_keys_are_added(tmp_path: Path) -> None:
     p = project.Project(str(tmp_path / "a.tmo"))
-    del p.properties["topics"]
+    cast("dict", p.properties).pop("topics")
     p.save()
     fresh = project.Project(str(tmp_path / "a.tmo"))
     fresh.open()
@@ -216,16 +217,16 @@ def old_meeting() -> units.MNode:
     """Return a meeting with the attributes of data version 1.6."""
     m = factory.make_meeting(datetime.datetime(2018, 12, 10, 19))
     m.mtyp = 1
-    m.block = "Assembly"
-    m.assistants = set()
+    # Legacy attributes and types go raw into the state, as old pickles had
+    m.__dict__.update(block="Assembly", assistants=set())
     for node in m:
-        node.assistants = {("x", "")} if node.pos == 0 else set()
+        node.__dict__["assistants"] = {("x", "")} if node.pos == 0 else set()
         node.__dict__.pop("study_point", None)
         node.__dict__.pop("title_id", None)
         if isinstance(node, units.JNode):
-            node.sdone = node.edone = None
+            node.__dict__.update(sdone=None, edone=None)
         else:
-            node.block = ""
+            node.__dict__["block"] = ""
     list(m)[2].typ = 13
     m.typ = 13
     return m
@@ -233,16 +234,16 @@ def old_meeting() -> units.MNode:
 
 def test_upgrade_from_1_3(tmp_path: Path) -> None:
     student = units.Student(("a", "b"))
-    student.active = False
+    student.__dict__["active"] = False
     for attr in ("mode", "extern", "congregation"):
         delattr(student, attr)
-    student.smode = 1
+    student.__dict__["smode"] = 1
     student.groups = {7, 8, 9, 10}
     student.absences = {
         (datetime.datetime(2018, 1, 1), datetime.datetime(2018, 1, 2)): "x"
     }
     categories = project.Categories()
-    categories.relations = {(1, 2): 1, "study": 2}
+    categories.__dict__["relations"] = {(1, 2): 1, "study": 2}
     models = sets.MeetingModels()
     models.models["old"] = old_meeting()
     path = tmp_path / "old.tmo"
@@ -257,14 +258,14 @@ def test_upgrade_from_1_3(tmp_path: Path) -> None:
 
     p = project.Project(str(path))
     assert p.read()
-    s = p.students.get(("a", "b"))
+    s = factory.present(p.students.get(("a", "b")))
     assert s.mode == 2
     assert s.groups == {"Assistant", "Reader", "Chairman", "Prayer"}
     assert s.absences == {
         (datetime.date(2018, 1, 1), datetime.date(2018, 1, 1)): "x"
     }
     assert not hasattr(s, "smode")
-    m = p.meetings.sorted()[0]
+    m = factory.kind(p.meetings.sorted()[0], units.MNode)
     assert m.typ != 13
     assert not hasattr(m, "block")
     assert p.mblocker.blockers[(1, m.dt.date(), m.dt.date())] == "Assembly"
@@ -273,7 +274,7 @@ def test_upgrade_from_1_3(tmp_path: Path) -> None:
     assert nodes[0].assistants == {("x", ""): 2}
     assert nodes[2].typ != 13
     # Studies before 2019 came from the old school book
-    assert nodes[6].study_src == "be"
+    assert factory.kind(nodes[6], units.JNode).study_src == "be"
     assert p.mmodels.models["old"].mtyp == "old"
     assert "atype_rel" not in p.properties["categories"].__dict__
 
@@ -303,12 +304,12 @@ def test_upgrade_assigns_study_sources(tmp_path: Path) -> None:
 
 def test_upgrade_from_1_4_renames_active(tmp_path: Path) -> None:
     student = units.Student(("a", "b"))
-    student.active = True
+    student.__dict__["active"] = True
     path = tmp_path / "old.tmo"
     write_old(path, "1.4.0", [student], [])
     p = project.Project(str(path))
     assert p.read()
-    assert p.students.get(("a", "b")).mode == 1
+    assert factory.present(p.students.get(("a", "b"))).mode == 1
 
 
 # ============================================================================ #
@@ -318,8 +319,8 @@ def test_upgrade_from_1_4_renames_active(tmp_path: Path) -> None:
 def test_lock_creates_access_file(proj: project.Project) -> None:
     conf.opt["user"] = "Ruth"
     assert proj.lock()
-    assert Path(proj.access_file).exists()
-    info = proj.get_access_info()
+    assert Path(factory.present(proj.access_file)).exists()
+    info = factory.present(proj.get_access_info())
     assert [i.user for i in info.values()] == ["Ruth"]
     assert proj.get_access_info(exclude_self=True) == {}
     assert proj.lock(upd_mode=1) is None
@@ -343,13 +344,14 @@ def test_lock_retries_and_gives_up(
 
 
 def test_purge_by_patterns(proj: project.Project) -> None:
-    folder = Path(proj.fname).parent
+    folder = Path(factory.present(proj.fname)).parent
     for appid, user in (("app-1", "Ruth"), ("app-2", "Ezra")):
         path = folder / proj.access_file_templ.format("sample.tmo", appid)
         path.write_text(f"2026\n{appid}\n{user}\n", encoding="utf-8")
-    assert len(proj.get_access_info()) == 2
+    assert len(factory.present(proj.get_access_info())) == 2
     proj.purge(user_pattern="Ez*")
-    assert [i.user for i in proj.get_access_info().values()] == ["Ruth"]
+    info = factory.present(proj.get_access_info())
+    assert [i.user for i in info.values()] == ["Ruth"]
     proj.purge(appid_pattern="app-*")
     assert proj.get_access_info() == {}
 
@@ -357,7 +359,7 @@ def test_purge_by_patterns(proj: project.Project) -> None:
 def test_unreadable_access_file_is_logged(
     proj: project.Project, caplog: pytest.LogCaptureFixture
 ) -> None:
-    folder = Path(proj.fname).parent
+    folder = Path(factory.present(proj.fname)).parent
     (folder / proj.access_file_templ.format("sample.tmo", "x")).mkdir()
     assert proj.get_access_info() == {}
     assert "AccessFileReadError" in caplog.text
@@ -367,7 +369,7 @@ def test_set_fname_keeps_access_file_for_same_name(
     proj: project.Project,
 ) -> None:
     access = proj.access_file
-    proj.set_fname(proj.fname.upper())
+    proj.set_fname(factory.present(proj.fname).upper())
     assert proj.access_file == access
     proj.set_fname(None)
     assert proj.fname is None
@@ -383,7 +385,7 @@ def test_setters(proj: project.Project) -> None:
     students, meetings = sets.Students(), sets.Meetings()
     proj.set_students(students)
     proj.set_meetings(meetings)
-    proj.set_properties({"a": 1})
+    proj.set_properties(cast("project.Properties", {"a": 1}))
     assert proj.get_students() is students
     assert proj.get_meetings() is meetings
     assert proj.get_properties() == {"a": 1}
@@ -413,7 +415,8 @@ def test_restricted_unpickler_maps_legacy_module() -> None:
     # Protocol 0 names globals as plain text lines, safe to rewrite
     data = pickle.dumps(units.Student(("a", "b")), 0)
     legacy = data.replace(b"tmorganizer.core.units", b"tmodata")
-    assert project.restricted_loads(legacy).name == ("a", "b")
+    student = factory.kind(project.restricted_loads(legacy), units.Student)
+    assert student.name == ("a", "b")
     for name, cls in (
         (b"MModels", sets.MeetingModels),
         (b"Categories", project.Categories),
@@ -440,6 +443,6 @@ def test_studies_and_topics_pickle() -> None:
     studies = project.Studies({"th": ["x"]})
     assert set(studies) == set(conf.STUDY_SOURCES)
     copy = project.restricted_loads(pickle.dumps(studies))
-    assert copy["th"] == ["x"]
+    assert factory.kind(copy, project.Studies)["th"] == ["x"]
     topics = project.Topics({"a": ["b"]})
     assert project.restricted_loads(pickle.dumps(topics)) == {"a": ["b"]}

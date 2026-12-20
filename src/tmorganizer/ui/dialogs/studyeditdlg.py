@@ -5,16 +5,23 @@
 
 """Shows a dialog for finding and selecting assignment studies."""
 
+from __future__ import annotations
+
 import datetime
+from typing import TYPE_CHECKING
 
 import wx
 from ablib.ui.scaling import dlu
 from wx.adv import BitmapComboBox
 
-from tmorganizer import conf, imglib
+from tmorganizer import conf, imglib, ui
 from tmorganizer.core import units
 from tmorganizer.ui import baselist
 from tmorganizer.utils import ubase
+
+if TYPE_CHECKING:
+    from tmorganizer.ui.dialogs.allocdlg import AllocDialog
+    from tmorganizer.ui.dialogs.nodeeditdlg import Description
 
 COLUMNS = (
     baselist.Column(
@@ -45,21 +52,25 @@ COLUMNS = (
 
 
 class StudyData:
-    def __init__(self, node, number=0, student=None):
+    def __init__(
+        self,
+        node: units.JNode,
+        number: int = 0,
+        student: units.Student | None = None,
+    ) -> None:
         self.node = node
         self.number = number
         self.student = student
 
         self.dt = self.node.get_dt(default=None)
 
-    def get_sort_key(self):
-        if self.node.study == conf.JOKER:
-            return float("inf")
-        return self.node.study
+    def get_sort_key(self) -> float:
+        study = self.node.study
+        return study if isinstance(study, int) else float("inf")
 
 
 class StudyList(baselist.BaseList):
-    def __init__(self, parent):
+    def __init__(self, parent: wx.StaticBox) -> None:
         super().__init__(
             parent, COLUMNS, size=dlu(parent, (215, 85)), style=wx.LC_SINGLE_SEL
         )
@@ -69,22 +80,27 @@ class StudyList(baselist.BaseList):
 
     # ========== #
 
-    def OnGetItemImage(self, item_id):
-        """Overwrites original wx-method"""
+    def OnGetItemImage(self, item: int) -> int:
+        """Overwrites original wx-method."""
         return imglib.pos(r"study")
 
-    def OnGetItemAttr(self, item_id):
-        """Overwrites original wx-method"""
-        data = self.get_data_from_index(item_id)
+    def OnGetItemAttr(self, item: int) -> wx.ItemAttr | None:
+        """Overwrites original wx-method."""
+        data = self.get_data_from_index(item)
         if data.dt and data.dt > datetime.datetime.today():
             color = conf.FG_COLOR_FUTURE
         else:
             color = conf.FG_COLOR_DEFAULT
-        return self.get_item_attr(item_id, fgcolor=color)
+        return self.get_item_attr(item, fgcolor=color)
 
 
 class StudyEditDialog(wx.Dialog):
-    def __init__(self, parent, student, node):
+    def __init__(
+        self,
+        parent: AllocDialog | Description,
+        student: units.Student,
+        node: units.JNode,
+    ) -> None:
         super().__init__(
             parent,
             -1,
@@ -93,7 +109,7 @@ class StudyEditDialog(wx.Dialog):
             (450, 400),
             style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
         )
-        self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
+        self.SetIcon(ui.get_main_frame().GetIcon())
 
         # Set title
         self.SetTitle(
@@ -175,11 +191,11 @@ class StudyEditDialog(wx.Dialog):
 
     # ========== #
 
-    def combo_box1(self, evt):
+    def combo_box1(self, evt: wx.CommandEvent) -> None:
         self.update_list()
         evt.Skip()
 
-    def fill_combo_box1(self):
+    def fill_combo_box1(self) -> None:
         bmp = imglib.bundle(r"study-src")
         self.cmb1.Freeze()
         self.cmb1.Clear()
@@ -188,7 +204,7 @@ class StudyEditDialog(wx.Dialog):
         for study_src in study_sources:
             self.cmb1.Append(conf.STUDY_SOURCES[study_src][1], bmp)
         if self.node.study_src == conf.JOKER:
-            study_sources = study_sources + [conf.JOKER]
+            study_sources = [*study_sources, conf.JOKER]
             self.cmb1.Append(conf.JOKER, bmp)
 
         if self.node.study_src in study_sources:
@@ -202,19 +218,21 @@ class StudyEditDialog(wx.Dialog):
         self.cmb1.SetSelection(selindex)
         self.cmb1.Thaw()
 
-    def clear_study(self, evt):
+    def clear_study(self, evt: wx.CommandEvent) -> None:
         self.studylist.select_all(False)
 
-    def update_list(self, selnames=[]):
+    def update_list(self, selnames: list | None = None) -> None:
+        if selnames is None:
+            selnames = []
         study_src = self.get_selected_study_source()
         studies = []
         if study_src in conf.STUDY_SOURCES:
             studies = conf.STUDY_SOURCES[study_src][0]
         if self.node.study == conf.JOKER:
-            studies = studies + [conf.JOKER]
+            studies = [*studies, conf.JOKER]
 
         # Get all dts to studies from student; exclude current node!
-        meetings = conf.p.meetings
+        meetings = conf.get_active_project().meetings
         nodes2studies = meetings.get_nodes2studies(
             self.student.name, True, [self.node]
         )
@@ -241,7 +259,7 @@ class StudyEditDialog(wx.Dialog):
 
     # ========== #
 
-    def get_selected_study_id(self):
+    def get_selected_study_id(self) -> tuple:
         study_src = self.get_selected_study_source()
         study = self.get_selected_study()
         study_point = self.get_selected_study_point()
@@ -249,7 +267,7 @@ class StudyEditDialog(wx.Dialog):
             study_src, study, study_point = "", 0, 0
         return (study_src, study, study_point)
 
-    def get_selected_study_source(self):
+    def get_selected_study_source(self) -> str:
         study_sources = conf.STUDY_SOURCES_LIST
         try:
             study_src = study_sources[self.cmb1.GetSelection()]
@@ -257,13 +275,13 @@ class StudyEditDialog(wx.Dialog):
             study_src = conf.JOKER
         return study_src
 
-    def get_selected_study(self):
+    def get_selected_study(self) -> int:
         if not self.studylist.GetItemCount():
             return self.node.study
         data = self.studylist.get_selection_data()
         return (data and data.node.study) or 0
 
-    def get_selected_study_point(self):
+    def get_selected_study_point(self) -> int | str:
         try:
             study_point = self.tc1.GetValue().strip()
             if study_point == conf.JOKER:
@@ -273,10 +291,10 @@ class StudyEditDialog(wx.Dialog):
             study_point = 0
         return study_point
 
-    def commit(self, evt):
+    def commit(self, evt: wx.CommandEvent) -> None:
         self.close_window(evt, wx.ID_OK)
 
-    def close_window(self, evt, returnid=None):
+    def close_window(self, evt: wx.Event, returnid: int | None = None) -> None:
         # Save last pos, size
         conf.opt["dimensions"].save_dim(self)
 

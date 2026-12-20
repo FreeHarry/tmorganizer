@@ -3,12 +3,13 @@
 # MIT License
 # ============================================================================ #
 
-"""Shows a dialog for listing all nodes in a project. Allows also
-modifying, removing, printing and other node depending functions.
-"""
+"""A window to list, edit, remove and print all nodes of a project."""
+
+from __future__ import annotations
 
 import datetime
 import re
+from typing import TYPE_CHECKING
 
 import ablib.etc
 import ablib.lrtscheduler
@@ -16,12 +17,18 @@ import ablib.ui.msgdialog
 import wx
 from ablib.ui.scaling import dlu
 
-from tmorganizer import conf, imglib, mailing, printing
+from tmorganizer import conf, imglib, mailing, printing, ui
 from tmorganizer.core import units
 from tmorganizer.ui import nodelist, searchctrl
 from tmorganizer.ui.dialogs import checkdlg, nodeeditdlg
 from tmorganizer.ui.manager import studentmanager
 from tmorganizer.utils import ubase
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from tmorganizer.core.units import Node
+    from tmorganizer.ui.mainwin import BaseFrame
 
 # Temporary buffer for last column and filer settings
 _column_width = []
@@ -45,7 +52,9 @@ FILTER_MODES = {
 
 
 class NodeManager(wx.Dialog):
-    def __init__(self, parent, title=_("Manage assignments")):
+    def __init__(
+        self, parent: BaseFrame | wx.Frame, title: str = _("Manage assignments")
+    ) -> None:
         super().__init__(
             parent,
             -1,
@@ -54,13 +63,13 @@ class NodeManager(wx.Dialog):
             dlu(parent, (400, 210)),
             style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
         )
-        self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
+        self.SetIcon(ui.get_main_frame().GetIcon())
 
         # Variables
         self.parent = parent
         self.stdtitle = title
         self.filter_cols = _filter_cols
-        self.mtypes = []
+        self.mtypes: list[int | str] = []
 
         self.is_modify = False
 
@@ -152,7 +161,7 @@ class NodeManager(wx.Dialog):
 
     # ========== #
 
-    def key_stroke(self, evt):
+    def key_stroke(self, evt: wx.KeyEvent) -> None:
         key = evt.GetKeyCode()
         if key == wx.WXK_F7:
             self.searchc1.SetFocus()
@@ -161,7 +170,7 @@ class NodeManager(wx.Dialog):
             self.update_list()
         evt.Skip()
 
-    def key_node_list(self, evt):
+    def key_node_list(self, evt: wx.KeyEvent) -> None:
         key = evt.GetKeyCode()
         if key == wx.WXK_DELETE:
             self.delete_nodes(None)
@@ -169,12 +178,14 @@ class NodeManager(wx.Dialog):
             self.edit_nodes(None)
         evt.Skip()
 
-    def meeting_sel_changed(self, evt):
+    def meeting_sel_changed(self, evt: wx.CommandEvent) -> None:
         conf.opt["nlist/meetingContext"] = evt.GetString()
         self.update_list()
         evt.Skip()
 
-    def set_filter_columns(self, evt, init=False):
+    def set_filter_columns(
+        self, evt: wx.CommandEvent | None, init: bool = False
+    ) -> None:
         choices = [c.label for c in self.nodelist.columns]
         if not init:
             dlg = checkdlg.CheckDialog(self, _("Columns"), choices)
@@ -204,10 +215,10 @@ class NodeManager(wx.Dialog):
         if not init:
             self.update_list()
 
-    def update_meeting_context(self, sel=None):
+    def update_meeting_context(self, sel: str | None = None) -> None:
         defaults = conf.MEETING_TYPES
-        self.mtypes = [0] + [k for k in sorted(defaults)]
-        self.mtypes.extend(sorted(conf.p.mmodels.models))
+        self.mtypes = [0, *sorted(defaults)]
+        self.mtypes.extend(sorted(conf.get_active_project().mmodels.models))
 
         # Build item list
         items = [defaults.get(t, t) or _("All") for t in self.mtypes]
@@ -224,7 +235,7 @@ class NodeManager(wx.Dialog):
 
     # ========== #
 
-    def popup_node_list(self, evt):
+    def popup_node_list(self, evt: wx.MouseEvent) -> None:
         pos = evt.GetPosition()
         sel = self.nodelist.select_item_from_point(pos, on_item_label=True)
         if sel:
@@ -240,7 +251,7 @@ class NodeManager(wx.Dialog):
             popupmenu.Destroy()
             self.Update()
 
-    def popup_node_list_item(self, evt):
+    def popup_node_list_item(self, evt: wx.ListEvent) -> None:
         popupmenu = wx.Menu()
 
         item = wx.MenuItem(popupmenu, -1, _("Edit") + "\tF2")
@@ -281,7 +292,7 @@ class NodeManager(wx.Dialog):
         self.Update()
         evt.Skip()
 
-    def print_submenu(self, popupmenu):
+    def print_submenu(self, popupmenu: wx.Menu) -> None:
         item = wx.MenuItem(popupmenu, -1, _("Print...") + "\tCtrl+P")
         popupmenu.Append(item)
         self.Bind(wx.EVT_MENU, self.choose_print_template, item)
@@ -297,7 +308,7 @@ class NodeManager(wx.Dialog):
 
     # ========== #
 
-    def update_filter_menu(self, popupmenu):
+    def update_filter_menu(self, popupmenu: wx.Menu) -> None:
         call = ablib.etc.rfunc
         curmode = conf.opt["nlist/searchOpt"]["mode"]
 
@@ -306,7 +317,7 @@ class NodeManager(wx.Dialog):
                 popupmenu.AppendSeparator()
                 continue
             item = wx.MenuItem(
-                popupmenu, -1, FILTER_MODES[mode], kind=wx.ITEM_CHECK
+                popupmenu, -1, FILTER_MODES[mode] or "", kind=wx.ITEM_CHECK
             )
             popupmenu.Append(item)
             self.Bind(wx.EVT_MENU, call(self.set_filter_func_id, mode), item)
@@ -340,24 +351,26 @@ class NodeManager(wx.Dialog):
 
     # ========== #
 
-    def toggle_show_empty_nodes(self, evt):
+    def toggle_show_empty_nodes(self, evt: wx.CommandEvent) -> None:
         conf.opt["nlist/searchOpt"]["showempty"] = evt.IsChecked()
         self.update_title()
         self.update_list()
 
-    def toggle_match_case(self, evt):
+    def toggle_match_case(self, evt: wx.CommandEvent) -> None:
         conf.opt["nlist/searchOpt"]["matchcase"] = evt.IsChecked()
         self.update_list()
 
-    def toggle_match_re(self, evt):
+    def toggle_match_re(self, evt: wx.CommandEvent) -> None:
         conf.opt["nlist/searchOpt"]["re"] = evt.IsChecked()
         self.update_list()
 
-    def toggle_inverse_mode(self, evt):
+    def toggle_inverse_mode(self, evt: wx.CommandEvent) -> None:
         conf.opt["nlist/searchOpt"]["inverse"] = evt.IsChecked()
         self.update_list()
 
-    def get_search_func(self, filterstr):
+    def get_search_func(
+        self, filterstr: str
+    ) -> Callable[[str], re.Match[str] | None] | None:
         flags = 0
         if not conf.opt["nlist/searchOpt"]["matchcase"]:
             flags = re.I
@@ -366,21 +379,21 @@ class NodeManager(wx.Dialog):
         if conf.opt["nlist/searchOpt"]["re"]:
             try:
                 regex = re.compile(filterstr, flags)
-            except Exception:
-                return
+            except re.error:
+                return None
             return regex.search
 
         # Build fnmatch-like search filter function; filters can
         # separated with "|"
         if not filterstr:
-            return
+            return None
         else:
             regex = re.compile(ubase.get_enhanced_findstr(filterstr), flags)
             return regex.match
 
     # ========== #
 
-    def cache_changed(self, evt):
+    def cache_changed(self, evt: wx.ListEvent) -> None:
         c = self.nodelist.GetItemCount()
         selcount = self.nodelist.GetSelectedItemCount()
         info = ngettext(
@@ -388,8 +401,8 @@ class NodeManager(wx.Dialog):
             "{selnum} of {maxnum} objects selected",
             c,
         ).format(selnum=selcount, maxnum=c)
-        if selcount == 1:
-            node = self.nodelist.get_selection_data()
+        node = self.nodelist.get_selection_data() if selcount == 1 else None
+        if node is not None:
             dtstr = node.get_exact_dt_str(conf.DT_FORM_NODE)
             room = str(node.get_room())
             info += f" »» {dtstr} | {room}"
@@ -398,31 +411,33 @@ class NodeManager(wx.Dialog):
 
     # ========== #
 
-    def update_list(self, upd_func=None, *args):
+    def update_list(
+        self, upd_func: Callable[..., object] | None = None, *args: object
+    ) -> None:
         if not upd_func:
             upd_func = self.search_to_filter
         self.lrt_scheduler.add_wx(upd_func, *args)
 
     # ========== #
 
-    def search(self, evt):
+    def search(self, evt: wx.CommandEvent) -> None:
         self.update_list()
         evt.Skip()
 
-    def update_title(self):
-        subtitle = FILTER_MODES[conf.opt["nlist/searchOpt"]["mode"]]
+    def update_title(self) -> None:
+        subtitle = FILTER_MODES[conf.opt["nlist/searchOpt"]["mode"]] or ""
         if conf.opt["nlist/searchOpt"]["showempty"]:
             subtitle += "; {}".format(_("include empty"))
         else:
             subtitle += "; {}".format(_("exclude empty"))
         self.SetTitle(f"{self.stdtitle} [{subtitle}]")
 
-    def set_filter_func_id(self, evt, func_id):
+    def set_filter_func_id(self, evt: wx.Event | None, func_id: int) -> None:
         conf.opt["nlist/searchOpt"]["mode"] = func_id  # save
         self.update_title()
         self.update_list()
 
-    def get_filter_func(self, func_id):
+    def get_filter_func(self, func_id: int) -> Callable[[Node], bool] | None:
         today = datetime.date.today()
         curweek = today - datetime.timedelta(today.weekday())
         if func_id == 0:
@@ -461,8 +476,9 @@ class NodeManager(wx.Dialog):
             # Filter current 3-year range
             yearscope = (today.year - 1, today.year, today.year + 1)
             return lambda node: node.get_dt().year in yearscope
+        return None
 
-    def search_to_filter(self):
+    def search_to_filter(self) -> None:
         # Get filter string and filter function
         filterstr = self.searchc1.GetValue()
         filter_func = self.get_filter_func(conf.opt["nlist/searchOpt"]["mode"])
@@ -475,13 +491,14 @@ class NodeManager(wx.Dialog):
         nodes = []
         if not filterstr:
             # Search without filter string
-            for node in conf.p.meetings.sorted(True):
+            for node in conf.get_active_project().meetings.sorted(True):
                 self.lrt_scheduler.interrupt(wx_yield=True)
                 if mtyp and node.get_mtyp() != mtyp:
                     continue
-                if showempty or not node.is_empty():
-                    if not filter_func or filter_func(node):
-                        nodes.append(node)
+                if (showempty or not node.is_empty()) and (
+                    not filter_func or filter_func(node)
+                ):
+                    nodes.append(node)
         else:
             # Search with filter string
             inverse = conf.opt["nlist/searchOpt"]["inverse"]
@@ -493,30 +510,29 @@ class NodeManager(wx.Dialog):
                     columns = range(self.nodelist.GetColumnCount())
 
                 # Filter
-                for node in conf.p.meetings.sorted(True):
+                for node in conf.get_active_project().meetings.sorted(True):
                     self.lrt_scheduler.interrupt(wx_yield=True)
                     if mtyp and node.get_mtyp() != mtyp:
                         continue
-                    if showempty or not node.is_empty():
-                        if not filter_func or filter_func(node):
-                            # Combine the values of the selected columns,
-                            # separated by one blank, to one single search
-                            # value.
-                            value = " ".join(
-                                self.nodelist.get_item_text_from_data(node, col)
-                                for col in columns
-                            )
-                            match = search_func(value)
-                            if (match and not inverse) or (
-                                not match and inverse
-                            ):
-                                nodes.append(node)
+                    if (showempty or not node.is_empty()) and (
+                        not filter_func or filter_func(node)
+                    ):
+                        # Combine the values of the selected columns,
+                        # separated by one blank, to one single search
+                        # value.
+                        value = " ".join(
+                            self.nodelist.get_item_text_from_data(node, col)
+                            for col in columns
+                        )
+                        match = search_func(value)
+                        if (match and not inverse) or (not match and inverse):
+                            nodes.append(node)
 
         self.nodelist.update_list(nodes)
 
     # ========== #
 
-    def edit_nodes(self, evt):
+    def edit_nodes(self, evt: wx.CommandEvent | None) -> None:
         nodes = self.nodelist.get_selections_data()
         if not nodes:
             return
@@ -524,12 +540,12 @@ class NodeManager(wx.Dialog):
         dlg = nodeeditdlg.NodeEditDialog(self, nodes)
         if dlg.ShowModal() == wx.ID_OK:
             # !nodes are updated inside dialog!
-            conf.p.meetings.update_core_buffers()
+            conf.get_active_project().meetings.update_core_buffers()
             self.nodelist.Refresh()
             self.is_modify = True
         dlg.Destroy()
 
-    def delete_nodes(self, evt):
+    def delete_nodes(self, evt: wx.CommandEvent | None) -> None:
         sel = self.nodelist.get_selections_data_tuple()
         if not sel:
             return
@@ -544,7 +560,7 @@ class NodeManager(wx.Dialog):
             self,
             msg,
             _("Clear/Delete?"),
-            checks=[(cbox, 0)],
+            checks=[(cbox, False)],
             style=wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION,
         )
         msgdlg.SetMinSize(dlu(self, (175, -1)))
@@ -576,14 +592,14 @@ class NodeManager(wx.Dialog):
                     item_id, node = sel.pop(-1)
                     self.nodelist.delete_virtual_item(item_id)
                     if isinstance(node, units.MNode):
-                        conf.p.meetings.delete(node)
+                        conf.get_active_project().meetings.delete(node)
                     else:
                         node.parent.delete_child(node)
                 self.nodelist.Thaw()
                 self.nodelist.Refresh()
 
                 # Update
-                conf.p.meetings.update_core_buffers()
+                conf.get_active_project().meetings.update_core_buffers()
                 self.update_list()
 
             # Clear only
@@ -593,21 +609,23 @@ class NodeManager(wx.Dialog):
                     node.clear()
                     self.nodelist.RefreshItem(item_id)
                 # Update
-                conf.p.meetings.update_core_buffers()
+                conf.get_active_project().meetings.update_core_buffers()
 
             self.is_modify = True
 
-    def send_email_notification(self, evt):
+    def send_email_notification(self, evt: wx.CommandEvent | None) -> None:
         nodes = self.nodelist.get_selections_data()
         server = mailing.EmailNotification(self.parent)
         if server.arrange_and_send(nodes, True):
             self.is_modify = True
 
-    def copy_assignment_to_clp(self, evt):
+    def copy_assignment_to_clp(self, evt: wx.CommandEvent | None) -> None:
         nodes = self.nodelist.get_selections_data()
         ubase.set_clipbrd_text("\n".join(n.get_info_str() for n in nodes))
 
-    def show_names_in_student_manager(self, evt, item=None):
+    def show_names_in_student_manager(
+        self, evt: wx.CommandEvent | None
+    ) -> None:
         names = []
         for node in self.nodelist.get_selections_data():
             if node.has_name():
@@ -621,7 +639,7 @@ class NodeManager(wx.Dialog):
                 self.is_modify = True
             dlg.Destroy()
 
-    def show_ass_in_student_manager(self, evt, item=None):
+    def show_ass_in_student_manager(self, evt: wx.CommandEvent | None) -> None:
         names = []
         for node in self.nodelist.get_selections_data():
             if node.assistants:
@@ -637,19 +655,19 @@ class NodeManager(wx.Dialog):
 
     # ========== #
 
-    def choose_print_template(self, evt):
+    def choose_print_template(self, evt: wx.CommandEvent | None) -> None:
         nodes = self.nodelist.get_selections_data()
         title = _("Print")
         prtmp = printing.PrintTemplate(self, title, nodes)
         prtmp.print_it()
 
-    def print_range(self, evt):
+    def print_range(self, evt: wx.CommandEvent | None) -> None:
         nodes = self.nodelist.get_selections_data()
         title = _("Print range")
         prtmp = printing.PrintTemplate(self, title, nodes)
         prtmp.print_it(whole_weeks=True)
 
-    def save_as_xml_file(self, evt):
+    def save_as_xml_file(self, evt: wx.CommandEvent | None) -> None:
         nodes = self.nodelist.get_selections_data()
         title = _("Save as XML file")
         prtmp = printing.PrintTemplate(self, title, nodes)
@@ -657,7 +675,7 @@ class NodeManager(wx.Dialog):
 
     # ========== #
 
-    def close_window(self, evt):
+    def close_window(self, evt: wx.Event) -> None:
         # Terminate lrt scheduler
         self.lrt_scheduler.terminate()
 

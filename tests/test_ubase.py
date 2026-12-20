@@ -62,6 +62,12 @@ def test_web_accessible_closes_socket(monkeypatch: pytest.MonkeyPatch) -> None:
     closed = []
 
     class Sock:
+        def __enter__(self) -> "Sock":
+            return self
+
+        def __exit__(self, *exc: object) -> None:
+            self.close()
+
         def close(self) -> None:
             closed.append(True)
 
@@ -379,6 +385,18 @@ def test_is_equal_handles_cycles() -> None:
     b.append(b)
     assert ubase.is_equal(a, b)
     assert ubase.is_equal(None, None)
+
+
+@given(st.lists(st.integers(0, 2), min_size=1), st.integers())
+def test_common_value(values: list[int], default: int) -> None:
+    shared = all(v == values[0] for v in values)
+    expected = values[0] if shared else default
+    assert ubase.common_value(values, default) == expected
+
+
+def test_common_value_needs_values() -> None:
+    with pytest.raises(IndexError):
+        ubase.common_value([], None)
 
 
 @given(st.recursive(st.integers(), lambda c: st.lists(c, max_size=3)))

@@ -3,23 +3,33 @@
 # MIT License
 # ============================================================================ #
 
-"""This is the models base for LMM (live-and-ministry-meeting) tree-parser-models
-from 2024 upwards.
-"""
+"""Base of the LMM (life and ministry meeting) models from 2024."""
 
-from tmorganizer.core.units import MNode
+from tmorganizer.core.units import MNode, Node
+from tmorganizer.parsing.pbase import PatternSpec, TPM_Pattern
 
 # ============================================================================ #
 
 
 class TPM_LMM_Base:
-    def determine_atype(self, topnode):
-        """Determine the assignment typ of the given node and all its subnodes.
+    """Base of the language specific tree models."""
 
-        Here, in the base model, only the fix types will be set globally for
-        all languages. It returns all untouched/remaining nodes as a list of
-        tuples like [(node index, node), ..]. The other types can be determined
-        in the language specific models.
+    # Set by the language models; the patterns are regular expressions.
+    months: list[str]  # exactly 12 items
+    name: list[str]
+    dt: PatternSpec
+    title: PatternSpec
+    scheme: PatternSpec
+    length: PatternSpec
+    study: PatternSpec
+    study_src_repl: dict[str, str]
+    tree: list[TPM_Pattern]
+
+    def _determine_fixed_atype(self, topnode: Node) -> list[list]:
+        """Set the language independent assignment types of the nodes.
+
+        Returns the remaining nodes as [[node index, node], ..]; the language
+        specific models determine their types.
         """
         if isinstance(topnode, MNode):
             topnode.typ = 2
@@ -44,7 +54,8 @@ class TPM_LMM_Base:
                 node.typ = 6
             # Epilog
             elif nindex == (5,):
-                maxpos = len(node.parent.children) - 1
+                parent = node.parent
+                maxpos = len(parent.children) - 1 if parent else 0
                 if maxpos == 5:
                     # Only temporary when switching from project database
                     # version 1.7 to 1.8. It handles moved assignments at
@@ -57,3 +68,7 @@ class TPM_LMM_Base:
             else:
                 remaining.append([nindex, node])
         return remaining
+
+    def determine_atype(self, topnode: Node) -> None:
+        """Determine the assignment type of *topnode* and its subnodes."""
+        self._determine_fixed_atype(topnode)

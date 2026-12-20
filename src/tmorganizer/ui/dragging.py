@@ -3,12 +3,21 @@
 # MIT License
 # ============================================================================ #
 
-"""Contains operations for drag-n-drop support."""
+"""Drag and drop support."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
 
 import wx
 from ablib.ui.scaling import dlu
 
 from tmorganizer import conf, imglib
+
+if TYPE_CHECKING:
+    import wx.dataview
+
+    from tmorganizer.core.agents import Allocator
 
 myEVT_DRAG_OVER = wx.NewEventType()
 EVT_DRAG_OVER = wx.PyEventBinder(myEVT_DRAG_OVER, 1)
@@ -23,7 +32,7 @@ DATA_FORMAT = wx.DataFormat("NotInUse")
 DRAG_WINDOW_ALPHA = 220
 
 
-def create_data_object():
+def create_data_object() -> wx.CustomDataObject:
     dataobj = wx.CustomDataObject(DATA_FORMAT)
     dataobj.SetData(b"-")
     return dataobj
@@ -35,13 +44,13 @@ def create_data_object():
 class DragAndDropEvent(wx.PyCommandEvent):
     def __init__(
         self,
-        evttyp,
-        evtid,
-        item=None,
-        point=None,
-        from_outside=False,
-        is_ctrl_down=False,
-    ):
+        evttyp: int,
+        evtid: int,
+        item: int | wx.dataview.DataViewItem,
+        point: wx.Point,
+        from_outside: bool = False,
+        is_ctrl_down: bool = False,
+    ) -> None:
         super().__init__(evttyp, evtid)
         self.notify = wx.NotifyEvent(evttyp, evtid)
 
@@ -50,27 +59,27 @@ class DragAndDropEvent(wx.PyCommandEvent):
         self.from_outside = from_outside
         self.is_ctrl_down = is_ctrl_down
 
-    def is_allowed(self):
+    def is_allowed(self) -> bool:
         return self.notify.IsAllowed()
 
-    def allow(self):
+    def allow(self) -> None:
         self.notify.Allow()
 
-    def veto(self):
+    def veto(self) -> None:
         self.notify.Veto()
 
-    def get_notify_event(self):
+    def get_notify_event(self) -> wx.NotifyEvent:
         return self.notify
 
-    def get_item(self):
+    def get_item(self) -> int | wx.dataview.DataViewItem:
         return self.item
 
-    def get_point(self):
+    def get_point(self) -> wx.Point:
         return self.point
 
 
 class TreeDropSource(wx.DropSource):
-    def __init__(self, parent):
+    def __init__(self, parent: wx.Window) -> None:
         super().__init__(parent)
         if "wxMSW" in wx.PlatformInfo:
             # The drag window shows, if the drop is allowed; so keep the arrow
@@ -86,7 +95,7 @@ class TreeDropSource(wx.DropSource):
 
 
 class TreeDropTarget(wx.DropTarget):
-    def __init__(self, parent):
+    def __init__(self, parent: wx.ListCtrl | wx.dataview.DataViewCtrl) -> None:
         super().__init__()
         self.parent = parent
         self.is_outside = isinstance(self.parent, wx.ListCtrl)
@@ -97,16 +106,18 @@ class TreeDropTarget(wx.DropTarget):
         self.dataobj = create_data_object()
         self.SetDataObject(self.dataobj)
 
-    def OnDragOver(self, x, y, defResult):
-        """Overwrites original wx-method"""
+    def OnDragOver(
+        self, x: int, y: int, defResult: wx.DragResult | int
+    ) -> wx.DragResult:
+        """Overwrites original wx-method."""
         self.is_ctrl_down = defResult != wx.DragMove
 
         point = wx.Point(x, y)
         if self.is_outside:
-            item, flags = self.parent.HitTest(point)  # from list
+            item, _flags = self.parent.HitTest(point)  # from list
         else:
             hitpoint = wx.Point(x, y)
-            item, col = self.parent.HitTest(hitpoint)  # from tree
+            item, _col = self.parent.HitTest(hitpoint)  # from tree
 
         # Make the drag-over operation catchable with an event
         evt = DragAndDropEvent(
@@ -120,16 +131,16 @@ class TreeDropTarget(wx.DropTarget):
         evt.SetEventObject(self.parent)
         event_handler = self.parent.GetEventHandler().ProcessEvent(evt)
         if event_handler and evt.is_allowed():
-            return defResult
+            return wx.DragResult(defResult)
         return wx.DragNone
 
-    def OnDrop(self, x, y):
-        """Overwrites original wx-method"""
+    def OnDrop(self, x: int, y: int) -> bool:
+        """Overwrites original wx-method."""
         if self.is_outside:
             return False
         point = wx.Point(x, y)
         hitpoint = wx.Point(x, y)
-        item, col = self.parent.HitTest(hitpoint)
+        item, _col = self.parent.HitTest(hitpoint)
 
         # Make the drop operation catchable with an event
         evt = DragAndDropEvent(
@@ -143,44 +154,49 @@ class TreeDropTarget(wx.DropTarget):
         evt.SetEventObject(self.parent)
         event_handler = self.parent.GetEventHandler().ProcessEvent(evt)
 
-        if event_handler and evt.is_allowed():
-            return True
-        return False
+        return bool(event_handler and evt.is_allowed())
 
-    def OnData(self, x, y, defResult):
-        """Overwrites original wx-method"""
+    def OnData(
+        self, x: int, y: int, defResult: wx.DragResult | int
+    ) -> wx.DragResult:
+        """Overwrites original wx-method."""
         # This method is not in use for the implemented dnd-support in this
         # module, but it is necessary to define for a correct functionality.
-        return defResult
+        return wx.DragResult(defResult)
 
 
 class DragWindowDropTarget(wx.DropTarget):
-    def __init__(self, droptarget):
-        """Passes the dragging over the drag window on to the given drop target,
-        e.g. if the mouse pointer is moved fast into the drag window.
+    def __init__(self, droptarget: TreeDropTarget) -> None:
+        """Pass the dragging over the drag window on to the drop target.
+
+        This happens e.g. if the mouse pointer moves fast into the window.
         """
         super().__init__()
         self.droptarget = droptarget
         self.dataobj = create_data_object()
         self.SetDataObject(self.dataobj)
 
-    def OnDragOver(self, x, y, defResult):
-        """Overwrites original wx-method"""
+    def OnDragOver(
+        self, x: int, y: int, defResult: wx.DragResult | int
+    ) -> wx.DragResult:
+        """Overwrites original wx-method."""
         point = self.get_target_point()
         return self.droptarget.OnDragOver(point.x, point.y, defResult)
 
-    def OnDrop(self, x, y):
-        """Overwrites original wx-method"""
+    def OnDrop(self, x: int, y: int) -> bool:
+        """Overwrites original wx-method."""
         point = self.get_target_point()
         return self.droptarget.OnDrop(point.x, point.y)
 
-    def OnData(self, x, y, defResult):
-        """Overwrites original wx-method"""
-        return defResult
+    def OnData(
+        self, x: int, y: int, defResult: wx.DragResult | int
+    ) -> wx.DragResult:
+        """Overwrites original wx-method."""
+        return wx.DragResult(defResult)
 
     # ========== #
 
-    def get_target_point(self):
+    def get_target_point(self) -> wx.Point:
         return self.droptarget.parent.ScreenToClient(wx.GetMousePosition())
 
 
@@ -188,12 +204,20 @@ class DragWindowDropTarget(wx.DropTarget):
 
 
 class DragWindow(wx.Frame):
-    def __init__(self, srcwin, data, item, droptarget):
+    def __init__(
+        self,
+        srcwin: wx.Window,
+        data: Allocator,
+        item: int | wx.dataview.DataViewItem | None,
+        droptarget: TreeDropTarget,
+    ) -> None:
         """Shows the dragged data next to the mouse pointer.
-        srcwin = the source window of the dragging
-        data = the dragged allocator object
-        item = the dragged item of the ListCtrl or DataViewCtrl
-        droptarget = the drop target, which gets the dragging over this window
+
+        :param srcwin: the source window of the dragging.
+        :param data: the dragged allocator object.
+        :param item: the dragged item of the ListCtrl or DataViewCtrl.
+        :param droptarget: the drop target, which gets the dragging over this
+            window.
         """
         super().__init__(
             wx.GetTopLevelParent(srcwin),
@@ -233,32 +257,38 @@ class DragWindow(wx.Frame):
 
     # ========== #
 
-    def paint(self, evt):
+    def paint(self, evt: wx.PaintEvent) -> None:
         dc = wx.PaintDC(self)
         dc.DrawBitmap(self.bitmaps[self.allowed], 0, 0)
 
     # ========== #
 
-    def move_to_pointer(self, point):
-        """Move the window above right of the mouse pointer, so it doesn't hide
-        the drop target. It is shown at the first move.
-        point = the pointer position in client coordinates of the source window
+    def move_to_pointer(self, point: wx.Point) -> None:
+        """Move the window above right of the pointer; show it at first move.
+
+        So it doesn't hide the drop target.
+
+        :param point: the pointer position in client coordinates of the source
+            window.
         """
         offset = self.srcwin.FromDIP(wx.Point(4, 4))
-        pos = self.srcwin.ClientToScreen(wx.Point(point))
+        pos = self.srcwin.ClientToScreen(point)
         self.SetPosition(
-            pos + wx.Point(offset.x, -offset.y - self.bitmapsize.height)
+            wx.Point(
+                pos.x + offset.x,
+                pos.y - offset.y - self.bitmapsize.height,
+            )
         )
         if not self.IsShown():
             self.ShowWithoutActivating()
 
-    def set_allowed(self, allowed):
-        """Show if the drop is allowed at the current position"""
+    def set_allowed(self, allowed: bool) -> None:
+        """Show if the drop is allowed at the current position."""
         if self.allowed != allowed:
             self.allowed = allowed
             self.Refresh()
 
-    def create_bmp(self, allowed):
+    def create_bmp(self, allowed: bool) -> wx.Bitmap:
         student = self.data.s
         node = self.data.n
         name = student.get_name_str() or node.get_name_str() or "?"
@@ -362,15 +392,20 @@ class DragWindow(wx.Frame):
         return img.ConvertToBitmap()
 
     def build_multiline(
-        self, memdc, text, width=None, maxlines=5, word_seps=" -;.-~:"
-    ):
+        self,
+        memdc: wx.MemoryDC,
+        text: str,
+        width: int | None = None,
+        maxlines: int = 5,
+        word_seps: str = " -;.-~:",
+    ) -> str:
         if width is None:
             width = dlu(self.srcwin, 200)
         th, descent = memdc.GetFullTextExtent("W")[1:3]  # font height
         y = -(descent // 2)  # text start drawing pos
         height = th * (maxlines or 1)  # maximal string height (-1 means all)
         p = wp = 0  # current point; wrap point
-        word_seps = tuple(word_seps)  # reform words seps to tuple
+        seps = tuple(word_seps)
 
         # Build the lines and calculate the text height
         lines = []
@@ -399,7 +434,7 @@ class DragWindow(wx.Frame):
                 lines.append(part)
                 y += th
                 break
-            elif remain.startswith(word_seps):
+            elif remain.startswith(seps):
                 p += 1
                 wp = p
             else:
@@ -407,5 +442,5 @@ class DragWindow(wx.Frame):
 
         return "\n".join(lines)
 
-    def get_size(self):
+    def get_size(self) -> wx.Size:
         return self.bitmapsize

@@ -5,15 +5,15 @@
 
 """Contains the language specific LMM-model for TURKISH of year 2024 upwards."""
 
-from tmorganizer.core.units import FNode, JNode, MNode
+from tmorganizer.core.units import FNode, JNode, MNode, Node
 from tmorganizer.parsing.models_2024.mbase import TPM_LMM_Base
 from tmorganizer.parsing.pbase import NODE_MARK, TPM_Pattern, re_search
 
 
 class TPM_LMM(TPM_LMM_Base):
-    """Tree model parser"""
+    """Tree model parser."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         # Define language specific months; the list must be exakt 12 items
         # long! These strings are also treated as regular expressions.
         self.months = [
@@ -36,8 +36,14 @@ class TPM_LMM(TPM_LMM_Base):
         common = [
             s.format(MONTHS=monthstr)
             for s in [
-                r"^(?P<firstweekday>[0-9]{{1,2}}) *[–-] *[0-9]{{1,2}} *(?P<month>{MONTHS}).*",
-                r"^(?P<firstweekday>[0-9]{{1,2}}).*?(?P<month>{MONTHS}).*?[0-9]{{1,2}}.*?({MONTHS}).*",
+                (
+                    r"^(?P<firstweekday>[0-9]{{1,2}}) *[–-] *[0-9]{{1,2}} "
+                    r"*(?P<month>{MONTHS}).*"
+                ),
+                (
+                    r"^(?P<firstweekday>[0-9]{{1,2}}).*?(?P<month>{MONTHS})"
+                    r".*?[0-9]{{1,2}}.*?({MONTHS}).*"
+                ),
             ]
         ]
 
@@ -54,7 +60,10 @@ class TPM_LMM(TPM_LMM_Base):
         # @: (lmd 1. bölüm 1. nokta)
         self.study = [
             r"\( *(?P<src>th) *çalışma konusu *(?P<num>\d{1,2}) *\)",
-            r"\( *(?P<src>lmd) *(?P<num>\d{1,2})[. ]*bölüm([, ]*(?P<point>\d{1,2})[. ]*nokta)? *\)",
+            (
+                r"\( *(?P<src>lmd) *(?P<num>\d{1,2})[. ]*bölüm([, "
+                r"]*(?P<point>\d{1,2})[. ]*nokta)? *\)"
+            ),
         ]
 
         # Map of {source: source_repl, ..} for study source correction.
@@ -76,9 +85,9 @@ class TPM_LMM(TPM_LMM_Base):
             TPM_Pattern(1, JNode, 1, "^" + NODE_MARK, splitter=r" *\| *"),
         ]
 
-    def determine_atype(self, topnode):
-        """Language specific determination of the assignment type"""
-        remaining = super().determine_atype(topnode)
+    def determine_atype(self, topnode: Node) -> None:
+        """Language specific determination of the assignment type."""
+        remaining = self._determine_fixed_atype(topnode)
         for nindex, node in remaining:
             # Field ministry
             if nindex[0] == 3:

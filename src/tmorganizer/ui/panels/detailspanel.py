@@ -5,6 +5,10 @@
 
 """Builds the details panel that is shown on the mainview."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import wx
 import wx.html
 from ablib.ui import theme
@@ -12,11 +16,18 @@ from wx import html2 as webview
 
 from tmorganizer.utils import ubase
 
+if TYPE_CHECKING:
+    from tmorganizer.ui.mainwin import BaseFrame
+
 # ============================================================================ #
 
 
 class DetailsPanel(wx.Panel):
-    def __init__(self, parent, use_native_os_view=False):
+    def __init__(
+        self,
+        parent: BaseFrame | wx.SplitterWindow,
+        use_native_os_view: bool = False,
+    ) -> None:
         super().__init__(parent, -1, style=wx.BORDER_THEME)
 
         # Variables
@@ -41,19 +52,23 @@ class DetailsPanel(wx.Panel):
 
     # ========== #
 
-    def key_stroke(self, evt):
+    def key_stroke(self, evt: wx.KeyEvent) -> None:
         key = evt.GetKeyCode()
-        if evt.ControlDown():
-            if key == ord("C"):
-                text = self.webview.SelectionToText()
-                ubase.set_clipbrd_text(text)
+        # Only the HtmlWindow binds this handler.
+        if (
+            evt.ControlDown()
+            and key == ord("C")
+            and isinstance(self.webview, wx.html.HtmlWindow)
+        ):
+            text = self.webview.SelectionToText()
+            ubase.set_clipbrd_text(text)
         evt.Skip()
 
     # ========== #
 
-    def set_page(self, html):
+    def set_page(self, html: str) -> None:
         html = theme.adapt_html(html)
-        if self.use_native_os_view:
-            self.webview.SetPage(html, "")
-        else:
+        if isinstance(self.webview, wx.html.HtmlWindow):
             self.webview.SetPage(html)
+        else:
+            self.webview.SetPage(html, "")

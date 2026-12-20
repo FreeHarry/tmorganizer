@@ -9,6 +9,7 @@ import logging
 import os
 import subprocess
 import tempfile
+from collections.abc import Callable
 from pathlib import Path
 
 import requests
@@ -54,10 +55,8 @@ class UpdateError(Exception):
     pass
 
 
-def run_update_script(dest_dir, installer_path):
-    """Run the MS-Windows installer on given ``installer_path`` via the shell
-    update-script written to ``dest_dir``.
-    """
+def run_update_script(dest_dir: Path, installer_path: Path) -> None:
+    """Run the installer by an update script written to ``dest_dir``."""
     # Write the update-script
     update_script = Path(dest_dir, "update.cmd")
     with update_script.open(mode="w", encoding=CMD_SCRIPT_ENCODING) as fobj:
@@ -68,25 +67,24 @@ def run_update_script(dest_dir, installer_path):
 
     # Initialize the update process via MS cmd.exe (minimized).
     creationflags = subprocess.CREATE_NEW_PROCESS_GROUP
-    cmd_exe = os.environ.get("ComSpec", None)
+    cmd_exe = os.environ.get("COMSPEC", None)
     if not cmd_exe:
         raise UpdateError("%ComSpec% not found!")
     command = f'"{cmd_exe}" /C START "" /MIN "{cmd_exe}" /C "{update_script}"'
     logger.info("Run auto-update script: %s", command)
-    subprocess.Popen(command, creationflags=creationflags)
+    # The command consists of the shell and our own update script only.
+    subprocess.Popen(command, creationflags=creationflags)  # noqa: S603
 
 
-def download_app(dest_dir, version):
-    """Download the specific ``version`` of the installer to the given directory
-    ``dest_dir`` and return the path of the downloaded installer.
-    """
+def download_app(dest_dir: Path, version: str) -> Path:
+    """Download the installer of ``version`` into ``dest_dir``; return it."""
     url = conf.WEB_DOWNLOAD_PATTERN.format(version=version)
     name = Path(url).name
     installer_path = Path(dest_dir, name)
 
     # Do download
     logger.info("Download '%s' into '%s'", url, installer_path)
-    response = requests.get(url, stream=True)
+    response = requests.get(url, stream=True, timeout=conf.WEB_TIMEOUT)
     with installer_path.open(mode="wb") as file:
         for chunk in response.iter_content(chunk_size=10 * 1024):
             file.write(chunk)
@@ -104,13 +102,13 @@ def download_app(dest_dir, version):
     return installer_path
 
 
-def do_update(version, dest_dir=None):
-    """Download the application according the given ``version`` to the given
-    ``dest_dir``. Return the update function, which can be called later (without
-    arguments).
+def do_update(version: str, dest_dir: Path | None = None) -> Callable[[], None]:
+    """Download the installer of ``version``; return the update function.
+
+    The update function takes no arguments and can be called later.
     """
     if dest_dir is None:
-        dest_dir = tempfile.mkdtemp(prefix=f"{PKG_INFO['name']}_")
-        # dest_dir = Path("~/Downloads").expanduser()
-    installer_path = download_app(dest_dir, version)
-    return lambda: run_update_script(dest_dir, installer_path)
+        dest_dir = Path(tempfile.mkdtemp(prefix=f"{PKG_INFO['name']}_"))
+    target = dest_dir
+    installer_path = download_app(target, version)
+    return lambda: run_update_script(target, installer_path)

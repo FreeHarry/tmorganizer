@@ -18,8 +18,8 @@ LANGS_PRINTING = ["en", "de", "pt_PT", "tr"]
 # ============================================================================ #
 
 
-def get_installed_lang_names():
-    """Returns the english names of installed gui languages"""
+def get_installed_lang_names() -> list:
+    """Returns the english names of installed gui languages."""
     languages = []
     for lang in LANGS:
         langinfo = get_wx_language_info(lang)
@@ -27,8 +27,8 @@ def get_installed_lang_names():
     return languages
 
 
-def get_install_printlang_names():
-    """Returns the english names of installed printtemplate languages"""
+def get_install_printlang_names() -> list:
+    """Returns the english names of installed printtemplate languages."""
     languages = []
     for lang in LANGS_PRINTING:
         langinfo = get_wx_language_info(lang)
@@ -36,8 +36,8 @@ def get_install_printlang_names():
     return languages
 
 
-def get_lang_name(language):
-    """Returns the english name of the given language code"""
+def get_lang_name(language: str) -> str:
+    """Returns the english name of the given language code."""
     langinfo = get_wx_language_info(language)
     if langinfo is None:
         return language
@@ -47,14 +47,15 @@ def get_lang_name(language):
 # ============================================================================ #
 
 
-def get_studies_from_xml():
-    """Return the studies as {num:name, ..} from messages.xml"""
+def get_studies_from_xml() -> dict[int, str | None]:
+    """Return the studies as {num:name, ..} from messages.xml."""
     path = conf.TEMPLDIR / "messages.xml"
-    etree = xml.etree.ElementTree.parse(path)
-    epath = f"StudyNames/tmsg[@lang='{conf.transl.language}']/study"
-    elements = etree.findall(epath)
+    # Bundled with the application, not untrusted input.
+    etree = xml.etree.ElementTree.parse(path)  # noqa: S314
+    lang = conf.transl.language
+    elements = etree.findall(f"StudyNames/tmsg[@lang='{lang}']/study")
     if len(elements) != 53:
-        raise Exception(
-            f"Wrong number of studies in messages.xml for language <{conf.transl.language}>"
+        raise ValueError(
+            f"Wrong number of studies in messages.xml for language <{lang}>"
         )
-    return dict((i + 1, e.text) for i, e in enumerate(elements))
+    return {i + 1: e.text for i, e in enumerate(elements)}

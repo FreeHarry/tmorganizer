@@ -76,6 +76,8 @@ line-length = 80
 show-fixes = true
 
 [tool.ruff.lint]
+# Turkish letter, dash and apostrophe in the workbook parsing patterns
+allowed-confusables = ["ı", "–", "’"]
 select = [
     "A004", "A005", "ANN", "B", "C4", "D200", "D205", "D212", "D400", "E",
     "F", "G", "I", "LOG", "PGH", "PLC0415", "PT", "PTH", "RUF", "S", "SIM",

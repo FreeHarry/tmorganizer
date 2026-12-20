@@ -5,18 +5,29 @@ from types import SimpleNamespace
 
 import pytest
 import wx
+import wx.dataview
 
 from tests import factory
-from tests.conftest import Evt, Modals, flush_events
+from tests.conftest import Modals, fake, flush_events
 from tmorganizer import conf
 from tmorganizer.core import agents, project, units
 from tmorganizer.ui import dragging, mainwin, scheduletree
-from tmorganizer.ui.dialogs import allocdlg, allocfilterdlg, conflictdlg
+from tmorganizer.ui.dialogs import (
+    allocdlg,
+    allocfilterdlg,
+    checkdlg,
+    conflictdlg,
+    nameeditdlg,
+)
 
 
 def week(n: int) -> list:
     """Return the meeting and nodes of week ``n`` of the open project."""
-    meetings = [m for m in conf.p.meetings.sorted() if m.mtyp == factory.LMM]
+    meetings = [
+        m
+        for m in conf.get_active_project().meetings.sorted()
+        if m.get_mtyp() == factory.LMM
+    ]
     return [meetings[n], *meetings[n]]
 
 
@@ -25,14 +36,14 @@ def button(idn: int) -> wx.CommandEvent:
     return wx.CommandEvent(wx.wxEVT_BUTTON, idn)
 
 
-def allocator(data: units.Node | units.Student | None) -> agents.Allocator:
+def allocator(data: units.Node | units.Student) -> agents.Allocator:
     """Return the allocation agent of ``data``."""
     return agents.get_allocator(data)
 
 
 def student(name: tuple[str, str]) -> units.Student:
     """Return the student ``name`` of the open project."""
-    return conf.p.students.get(name)
+    return factory.present(conf.get_active_project().students.get(name))
 
 
 @pytest.fixture(autouse=True)
@@ -65,12 +76,12 @@ def test_alloc_dialog_modes(
     assert modes[-1] == "Reader"
     for sel in range(len(modes)):
         dlg.cmb2.SetSelection(sel)
-        dlg.combo_box2(Evt())
+        dlg.combo_box2(fake(wx.CommandEvent))
     dlg.cmb2.SetSelection(0)
-    dlg.combo_box2(Evt())
+    dlg.combo_box2(fake(wx.CommandEvent))
     assert dlg.get_node().name == ("Elm", "Emil")
     dlg.cmb1.SetSelection(0)
-    dlg.combo_box1(Evt())
+    dlg.combo_box1(fake(wx.CommandEvent))
     assert not dlg.is_unchanged()
     dlg.commit(button(wx.ID_OK))
     assert modals.ended[-1] == wx.ID_OK
@@ -107,6 +118,7 @@ def test_alloc_dialog_unchanged_and_edits(
     assert modals.ended[-1] == wx.ID_CANCEL
 
     def rename(edit: wx.Dialog) -> int:
+        assert isinstance(edit, nameeditdlg.NameEditDialog)
         edit.node.name = ("Alder", "Anton")
         edit.node.assistants = {("Birch", "Berta"): 1}
         return wx.ID_OK
@@ -117,6 +129,7 @@ def test_alloc_dialog_unchanged_and_edits(
     assert ("Birch", "Berta") in dlg.node.assistants
 
     def assistants_only(edit: wx.Dialog) -> int:
+        assert isinstance(edit, nameeditdlg.NameEditDialog)
         edit.node.name = ("Alder", "Anton")
         edit.node.assistants = {("Elm", "Emil"): 1}
         return wx.ID_OK
@@ -161,7 +174,7 @@ def test_drag_window_bitmaps(frame: wx.Frame, proj: project.Project) -> None:
     conf.opt["display/detailsAtDnd"] = True
     anton = student(("Alder", "Anton"))
     anton.amsg = "Prefers " + "long " * 40 + "parts"
-    target = dragging.TreeDropTarget(frame)
+    target = dragging.TreeDropTarget(wx.ListCtrl(frame, style=wx.LC_REPORT))
     for data in (
         allocator(anton),
         allocator(week(0)[7]),
@@ -178,9 +191,10 @@ def test_drag_window_bitmaps(frame: wx.Frame, proj: project.Project) -> None:
 
 
 def test_drag_events_and_targets(frame: wx.Frame) -> None:
-    evt = dragging.DragAndDropEvent(dragging.myEVT_DROP, -1, "item", (1, 2))
-    assert evt.get_item() == "item"
-    assert evt.get_point() == (1, 2)
+    point = wx.Point(1, 2)
+    evt = dragging.DragAndDropEvent(dragging.myEVT_DROP, -1, 7, point)
+    assert evt.get_item() == 7
+    assert evt.get_point() == point
     evt.veto()
     assert not evt.is_allowed()
     evt.allow()
@@ -208,14 +222,18 @@ def tree_of(win: mainwin.BaseFrame) -> scheduletree.ScheduleTree:
     return tree
 
 
-def item_of(tree: scheduletree.ScheduleTree, node: units.Node) -> object:
+def item_of(
+    tree: scheduletree.ScheduleTree, node: units.Node
+) -> wx.dataview.DataViewItem:
     """Return the tree item of ``node``."""
     tree.select_to_data([node], unselect_others=True)
-    return tree.get_selected_item()
+    return factory.present(tree.get_selected_item())
 
 
 def start(
-    tree: scheduletree.ScheduleTree, srcwin: wx.Window, data: object
+    tree: scheduletree.ScheduleTree,
+    srcwin: wx.Window,
+    data: units.Node | units.Student,
 ) -> None:
     """Begin dragging ``data`` from ``srcwin`` without the mouse."""
     tree.dragwin = dragging.DragWindow(
@@ -224,7 +242,9 @@ def start(
 
 
 def drop_event(
-    tree: scheduletree.ScheduleTree, item: object, outside: bool
+    tree: scheduletree.ScheduleTree,
+    item: wx.dataview.DataViewItem,
+    outside: bool,
 ) -> dragging.DragAndDropEvent:
     """Return a drag event over ``item`` of the tree."""
     evt = dragging.DragAndDropEvent(
@@ -280,7 +300,7 @@ def test_drop_inside_tree_swaps(
     tree = tree_of(mainframe)
     conversation, empty = week(0)[7], week(1)[7]
     start(tree, tree, conversation)
-    tree.dragwin.item = item_of(tree, conversation)
+    factory.present(tree.dragwin).item = item_of(tree, conversation)
     assert not tree.is_valid_drop_data(allocator(conversation))
     item = item_of(tree, empty)
     modals.pick("Swap")
@@ -294,9 +314,17 @@ def test_drop_inside_tree_swaps(
         conflictdlg, "find_conflicts", lambda *args, **kwargs: True
     )
     conf.opt["tree/swapNodeAttr"] = [0]
-    modals.push(answer_with(lambda dlg: dlg.set_selection([0, 3, 4])))
+
+    def attrs(*sel: int) -> Callable[[wx.Dialog], None]:
+        def run(dlg: wx.Dialog) -> None:
+            assert isinstance(dlg, checkdlg.CheckDialog)
+            dlg.set_selection(list(sel))
+
+        return run
+
+    modals.push(answer_with(attrs(0, 3, 4)))
     assert tree.swap_nodes(empty, conversation) is False
-    modals.push(answer_with(lambda dlg: dlg.set_selection([])))
+    modals.push(answer_with(attrs()))
     assert tree.swap_nodes(empty, conversation) is None
     assert tree.swap_nodes(empty, conversation) is None
     tree.end_drag()
@@ -329,8 +357,12 @@ def test_mouse_drag_states(
     assert tree.prepare_drag(alist, 10_000) is False
     assert tree.prepare_drag(alist, 0) is True
     tree.end_drag()
-    tree.begin_drag(Evt(GetEventObject=alist, GetIndex=0))
-    tree.begin_drag(Evt(GetEventObject=alist, GetIndex=0))
+    tree.begin_drag(
+        fake(wx.dataview.DataViewEvent, GetEventObject=alist, GetIndex=0)
+    )
+    tree.begin_drag(
+        fake(wx.dataview.DataViewEvent, GetEventObject=alist, GetIndex=0)
+    )
     monkeypatch.setattr(wx, "GetMouseState", wx.MouseState)
     tree.watch_mouse_drag()
     flush_events()
@@ -368,7 +400,22 @@ def test_alloc_filter_states(frame: wx.Frame, proj: project.Project) -> None:
     assert set(conf.opt["alist/sgroupsSel"].values()) == {0}
     assert conf.opt["alist/gender"] == 0
     assert len(calls) == 15
-    dlg.keystroke_all(Evt(GetKeyCode=wx.WXK_ESCAPE))
+    dlg.keystroke_all(fake(wx.KeyEvent, GetKeyCode=wx.WXK_ESCAPE))
+
+
+def test_alloc_filter_dialog_single_and_closable(
+    mainframe: mainwin.BaseFrame,
+) -> None:
+    mainframe.show_alloc_filter_dialog()
+    first = mainframe.alloc_filter_dlg
+    mainframe.show_alloc_filter_dialog()
+    assert first
+    assert mainframe.alloc_filter_dlg is first
+
+    mainframe.show_alloc_filter_dialog(close=True)
+    flush_events()
+    assert mainframe.alloc_filter_dlg is None
+    assert not first
 
 
 # ============================================================================ #
@@ -379,7 +426,7 @@ def listed(win: mainwin.BaseFrame, **options: object) -> set[str]:
     """Apply allocation list ``options`` and return the listed names."""
     panel = win.allocationpanel
     # Outside its scheduler thread the update must not be interrupted
-    panel.lrt_scheduler.interrupt = lambda **kwargs: None
+    panel.lrt_scheduler.interrupt = lambda always=False, wx_yield=False: None
     for key, value in options.items():
         conf.opt[f"alist/{key}"] = value
     panel.update_list()
@@ -388,7 +435,7 @@ def listed(win: mainwin.BaseFrame, **options: object) -> set[str]:
 
 def states(kind: str, **picked: int) -> dict:
     """Return a filter buffer of the active ``kind`` with ``picked`` states."""
-    categories = conf.p.properties["categories"]
+    categories = conf.get_active_project().properties["categories"]
     active = getattr(categories, f"get_active_{kind}")()
     return {k: picked.get(str(k), 0) for k in [0, *active]}
 
@@ -445,21 +492,21 @@ def test_allocation_panel_menus(
         lst, "HitTest", lambda point: (wx.NOT_FOUND, wx.LIST_HITTEST_NOWHERE)
     )
     modals.pick("Show passive students")
-    panel.popup_list(Evt(GetPosition=wx.Point(5, 5)))
+    panel.popup_list(fake(wx.MouseEvent, GetPosition=wx.Point(5, 5)))
     assert conf.opt["alist/studentMode"] == 1
     lst.select_all(False)
     lst.select_by_function(lambda a: a.s.name == ("Alder", "Anton"))
     modals.pick("Family name as meeting filter")
-    panel.popup_list_item(Evt())
+    panel.popup_list_item(fake(wx.ListEvent))
     assert mainframe.searchc1.GetValue() == "Alder*"
     panel.select_all_allocations_to_name(None)
     assert "Alder" in mainframe.searchc1.GetValue()
     panel.show_student_manager(None)
     assert modals.titles()
-    panel.search(Evt())
+    panel.search(fake(wx.CommandEvent))
     panel.select_group_and_typ(None)
     lst.select_all(False)
     panel.select_all_allocations_to_name(None)
     panel.select_all_allocations_to_famname(None)
     lst.DeleteAllItems()
-    panel.popup_list(Evt(GetPosition=wx.Point(5, 5)))
+    panel.popup_list(fake(wx.MouseEvent, GetPosition=wx.Point(5, 5)))

@@ -8,10 +8,11 @@ from pathlib import Path
 import pytest
 import wx
 
-from tests.conftest import Evt, Modals, button_id, flush_events
+from tests import factory
+from tests.conftest import Modals, button_id, fake, flush_events
 from tmorganizer import conf, printing
 from tmorganizer.core import project
-from tmorganizer.ui.dialogs import printdlg
+from tmorganizer.ui.dialogs import checkdlg, printdlg
 
 CONVERTER = """#!/bin/sh
 echo "converting $2"
@@ -247,7 +248,7 @@ def test_print_cancel_template_choice(
     (usertemplates / "sub" / "own.xsl").touch()
     conf.opt["print/userTempDir"] = str(usertemplates)
     printing.PrintTemplate(frame, "x", nodes).print_it()
-    dlg = modals.shown[0]
+    dlg = factory.kind(modals.shown[0], printdlg.ChoiceTemplateDialog)
     assert any(t[1] == str(Path("sub", "own")) for t in dlg.templates)
 
 
@@ -351,24 +352,24 @@ def test_template_dialog_handlers(
     ]
     dlg = printdlg.ChoiceTemplateDialog(frame, "t", templates)
     dlg.update_list()
-    dlg.commit(Evt(GetId=wx.ID_OK))
+    dlg.commit(fake(wx.CommandEvent, GetId=wx.ID_OK))
     assert modals.titles() == ["Information: You must select a template!"]
     dlg.printlist.Select(0)
-    dlg.list_item_selection(Evt())
+    dlg.list_item_selection(fake(wx.ListEvent))
     assert dlg.get_selection_prio() == 1
-    dlg.combo_box1(Evt(GetSelection=0))
+    dlg.combo_box1(fake(wx.CommandEvent, GetSelection=0))
     assert dlg.get_selection_prio() == 0
     dlg.sel_history.add(dlg.get_template_path(), 0, [6])
-    dlg.combo_box2(Evt(GetSelection=1))
+    dlg.combo_box2(fake(wx.CommandEvent, GetSelection=1))
     assert dlg.get_atypes() == []
-    dlg.cache_changed(Evt())
+    dlg.cache_changed(fake(wx.ListEvent))
     dlg.show_options(None)
     dlg.show_options(None)
     assert not dlg.is_ignore_fg_bg_colors()
     assert dlg.is_save_pdf_to_path() is False
-    dlg.commit(Evt(GetId=wx.ID_OK))
+    dlg.commit(fake(wx.CommandEvent, GetId=wx.ID_OK))
     assert modals.ended == [wx.ID_OK]
-    dlg.close_window(Evt(GetId=wx.ID_CANCEL))
+    dlg.close_window(fake(wx.CommandEvent, GetId=wx.ID_CANCEL))
 
 
 def test_template_dialog_atype_popup(
@@ -378,10 +379,11 @@ def test_template_dialog_atype_popup(
     dlg = printdlg.ChoiceTemplateDialog(frame, "t", templates)
     dlg.update_list()
     dlg.printlist.Select(0)
-    dlg.select_atypes(Evt(GetEventObject=dlg.btn1))
+    dlg.select_atypes(fake(wx.CommandEvent, GetEventObject=dlg.btn1))
     popup = next(
-        w for w in dlg.GetChildren() if w.__class__.__name__ == "CheckPopup"
+        w for w in dlg.GetChildren() if isinstance(w, checkdlg.CheckPopup)
     )
+    assert popup.endfunc
     popup.endfunc([0, 1])
     assert (
         dlg.get_atypes()
@@ -423,14 +425,14 @@ def test_template_dialog_output_path(
     def answer(value: str) -> Callable[[printdlg.FilePickerDialog], int]:
         def fill(picker: printdlg.FilePickerDialog) -> int:
             picker.fbrowse1.SetPath(value)
-            picker.commit(Evt(GetId=wx.ID_OK))
+            picker.commit(fake(wx.CommandEvent, GetId=wx.ID_OK))
             return wx.ID_OK
 
         return fill
 
     modals.push(answer(str(tmp_path / "x.pdf")))
     modals.pick("Edit output path")
-    dlg.list_item_popup(Evt())
+    dlg.list_item_popup(fake(wx.ListEvent))
     assert conf.opt["print/outputPaths"][path] == str(tmp_path / "x.pdf")
     modals.push(answer(""))
     dlg.set_output_path(None)
@@ -441,17 +443,17 @@ def test_dates_dialog(frame: wx.Frame, proj: project.Project) -> None:
     nodes = proj.meetings.sorted()[:3]
     dlg = printdlg.ChoiceDatesDialog(frame, nodes)
     low, high = dlg.get_min_max_date()
-    assert low.date() == nodes[0].dt.date()
+    assert low.date() == nodes[0].get_dt().date()
     assert (high.hour, high.minute) == (23, 59)
-    dlg.commit(Evt(GetId=wx.ID_OK))
-    dlg.close_window(Evt(GetId=wx.ID_CANCEL))
-    printdlg.ChoiceDatesDialog(None).close_window(Evt())
+    dlg.commit(fake(wx.CommandEvent, GetId=wx.ID_OK))
+    dlg.close_window(fake(wx.CommandEvent, GetId=wx.ID_CANCEL))
+    printdlg.ChoiceDatesDialog(None).close_window(fake(wx.CommandEvent))
 
 
 def test_console_dialog(frame: wx.Frame) -> None:
     dlg = printdlg.ConsoleDialog(frame, "status")
     dlg.fit_window_to_text(20)
-    dlg.keystroke_all(Evt(GetKeyCode=wx.WXK_ESCAPE))
+    dlg.keystroke_all(fake(wx.KeyEvent, GetKeyCode=wx.WXK_ESCAPE))
     flush_events()
     assert dlg.__class__.__name__ == "ConsoleDialog"
 
@@ -461,6 +463,6 @@ def test_file_picker_dialog_without_parent() -> None:
     try:
         dlg = printdlg.FilePickerDialog(None, "t", os.sep + "x.pdf")
         assert dlg.get_path() == os.sep + "x.pdf"
-        dlg.close_window(Evt())
+        dlg.close_window(fake(wx.CommandEvent))
     finally:
         win.Destroy()

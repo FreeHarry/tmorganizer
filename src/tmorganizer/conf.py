@@ -5,6 +5,8 @@
 
 """Stores global environment options, settings, variables and constants."""
 
+from __future__ import annotations
+
 import calendar
 import datetime
 import os
@@ -13,6 +15,7 @@ import shutil
 import sys
 import uuid
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import ablib.cfgfile
 import ablib.logkit
@@ -27,6 +30,9 @@ from ablib.ui import theme
 from wx.lib import scrolledpanel as scrollPanel
 
 from tmorganizer import PKG_INFO
+
+if TYPE_CHECKING:
+    from tmorganizer.core.project import Project
 
 # The color definitions like {name: (light theme, dark theme)}. Instead of a
 # rgb value a system color id can be given.
@@ -66,8 +72,8 @@ theme.add_colors(COLORS)
 # Bootstrap functions
 
 
-def get_user_config_dir():
-    """Return the user config directory"""
+def get_user_config_dir() -> Path:
+    """Return the user config directory."""
     path = ablib.ospath.user_config_dir(
         PKG_INFO["name"], PKG_INFO["brand"], True
     )
@@ -77,7 +83,9 @@ def get_user_config_dir():
     return path
 
 
-def load_options(fname, default, version):
+def load_options(
+    fname: Path, default: dict, version: str
+) -> ablib.cfgfile.CfgFile:
     opt = ablib.cfgfile.CfgFile(fname, PKG_INFO["title"])
     opt.load(default, sort=True)
     # opt.reset(default, "dimensions", "perspective")
@@ -178,8 +186,8 @@ transl.init_translation()
 # ============================================================================ #
 
 
-def get_msg_scheme(name):
-    """Return a message scheme from the given name"""
+def get_msg_scheme(name: str) -> str:
+    """Return a message scheme from the given name."""
     lang = transl.language
     path = Path(CONFIGDIR, "schemes", lang, name)
     if not lang or not path.exists():
@@ -203,133 +211,121 @@ ABOUT_INFO_TEMPLATE = get_msg_scheme(r"about_info.html")
 UPDATE_INFO_TEMPLATE = get_msg_scheme(r"update_info.html")
 
 # Default options
-OPT_DEFAULT = dict(
-    [
-        # Global app
-        ("version", None),
-        ("user", None),
-        ("appId", None),
-        ("dimensions", {}),
-        ("perspective", [3, ""]),
-        ("lastUpdCheck", 0),
-        ("newUpdAvailable", False),
-        ("lastDir", "data"),
-        ("lastFile", None),
-        ("meetingContext", ""),
-        # Global view
-        ("view/showGrid", True),
-        ("view/showZebra", True),
-        ("view/showDetails", True),
-        # Properties
-        ("props/showNotesAtOpen", True),
-        ("props/activeStudySrc", ""),
-        # General
-        ("general/autoUpdCheck", True),
-        ("general/go2curWeekAtOpen", False),
-        ("general/openLastFile", True),
-        ("general/advScroll", False),
-        ("general/cloudCheck", False),
-        (
-            "general/cloudDirs",
-            [
-                "*Dropbox*|dropbox*",
-                "*Google Drive*|GoogleDriveFS.exe",
-                "*OneDrive*|OneDrive.exe",
-            ],
-        ),
-        # Display
-        ("display/hideMtgTitle", False),
-        ("display/indicate_exact_time", True),
-        ("display/show_title_id", True),
-        ("display/detailsAtDnd", True),
-        ("display/familyNameFirst", True),
-        ("display/foldBlckMtg", False),
-        ("display/foldExpiredMtg", [False, 0]),
-        ("display/scopeExtn", 90),
-        ("display/theme", "system"),  # system, light or dark
-        # Printing
-        ("print/language", "en"),
-        # Option values stay str; Path would drop the leading "./"
-        ("print/userTempDir", f".{os.sep}templates"),
-        ("print/convCmd", f".{os.sep}xml2pdf.cmd"),
-        ("print/ignColors", False),
-        ("print/openSaveDlg", False),
-        ("print/showStatus", True),
-        ("print/autoCloseStatus", True),
-        ("print/selHistory", {}),  # {template: {prio: [[atype, ..], ..]}}
-        ("print/outputPaths", {}),  # {templ_path: pdf_path, ..}
-        # Allocation warnings
-        ("warning/stdntInPeriod", True),
-        ("warning/assistInPeriod", True),
-        ("warning/familyNameToStdnt", True),
-        ("warning/familyNameToAssist", True),
-        ("warning/stdntAllocMsg", True),
-        ("warning/assistAllocMsg", True),
-        ("warning/atSwapping", False),
-        ("warning/forAssigned", False),
-        ("warning/atNodeDlg", False),
-        ("warning/ignAllocMsgForNew", False),
-        ("warning/period", 60),  # period in days
-        # Mailing
-        ("email/userName", ""),
-        ("email/address", ""),
-        ("email/smtpHost", ""),
-        ("email/smtpPort", 465),
-        ("email/pwdFile", ""),
-        ("email/period", 8),
-        ("email/signalize", False),
-        ("email/attachIcs", True),
-        ("email/notifySubj", {}),
-        ("email/notifyMsg", {}),
-        ("email/mailToCc", False),
-        # Backup
-        ("backup/dirs", [f".{os.sep}backup"]),
-        ("backup/maxnum", 20),
-        ("backup/atClosing", 20),
-        # Schedule tree
-        ("tree/swapNodeAttr", [3, 4]),
-        (
-            "tree/searchOpt",
-            {
-                "mode": 0,  # see conf.MW_SEARCH_MODES
-                "matchcase": False,
-                "inverse": False,
-            },
-        ),
-        # Node list
-        ("nlist/meetingContext", ""),
-        (
-            "nlist/searchOpt",
-            {
-                "mode": 0,  # see nodemanager.FILTER_MODES
-                "re": False,
-                "matchcase": False,
-                "inverse": False,
-                "showempty": True,
-            },
-        ),
-        # Allocation list
-        ("alist/sgroupsSel", {}),  # (values: 0=ignore, 1=include, 2=exclude)
-        ("alist/atypesSel", {}),  # (values: 0=ignore, 1=include, 2=exclude)
-        ("alist/asstypesSel", {}),  # (values: 0=ignore, 1=include, 2=exclude)
-        ("alist/sgroupsLogicOp", 0),  # (values: 0=or, 1=and)
-        ("alist/gender", 0),  # (values: 0=all, 1=males, 2=females)
-        ("alist/studentMode", 0),  # (values: 0=actives, 1=passives)
-        ("alist/studentScope", 0),  # (values: 0=all, 1=intern, 2=extern)
-        # Allocation dialog
-        ("adlg/warnMode", 2),  # (values: 0=None, 1=passive, 2=active)
-        # Student list
-        ("slist/showAllStudents", True),
-        ("slist/studentScope", 0),  # (values: 0=all, 1=intern, 2=extern)
-        # Blocker manager
-        ("blist/showExpired", True),
-        # Name-Edit dialog
-        ("nedlg/studentScope", 0),  # (values: 0=all, 1=intern, 2=extern)
-        # Topic dialog
-        ("tdlg/meetingContext", ""),
-        ("tdlg/categorySel", ""),
-    ]
-)
+OPT_DEFAULT = {
+    "version": None,
+    "user": None,
+    "appId": None,
+    "dimensions": {},
+    "perspective": [3, ""],
+    "lastUpdCheck": 0,
+    "newUpdAvailable": False,
+    "lastDir": "data",
+    "lastFile": None,
+    "meetingContext": "",
+    # Global view
+    "view/showGrid": True,
+    "view/showZebra": True,
+    "view/showDetails": True,
+    # Properties
+    "props/showNotesAtOpen": True,
+    "props/activeStudySrc": "",
+    # General
+    "general/autoUpdCheck": True,
+    "general/go2curWeekAtOpen": False,
+    "general/openLastFile": True,
+    "general/advScroll": False,
+    "general/cloudCheck": False,
+    "general/cloudDirs": [
+        "*Dropbox*|dropbox*",
+        "*Google Drive*|GoogleDriveFS.exe",
+        "*OneDrive*|OneDrive.exe",
+    ],
+    # Display
+    "display/hideMtgTitle": False,
+    "display/indicate_exact_time": True,
+    "display/show_title_id": True,
+    "display/detailsAtDnd": True,
+    "display/familyNameFirst": True,
+    "display/foldBlckMtg": False,
+    "display/foldExpiredMtg": [False, 0],
+    "display/scopeExtn": 90,
+    "display/theme": "system",  # system, light or dark
+    # Printing
+    "print/language": "en",
+    # Option values stay str; Path would drop the leading "./"
+    "print/userTempDir": f".{os.sep}templates",
+    "print/convCmd": f".{os.sep}xml2pdf.cmd",
+    "print/ignColors": False,
+    "print/openSaveDlg": False,
+    "print/showStatus": True,
+    "print/autoCloseStatus": True,
+    "print/selHistory": {},  # {template: {prio: [[atype, ..], ..]}}
+    "print/outputPaths": {},  # {templ_path: pdf_path, ..}
+    # Allocation warnings
+    "warning/stdntInPeriod": True,
+    "warning/assistInPeriod": True,
+    "warning/familyNameToStdnt": True,
+    "warning/familyNameToAssist": True,
+    "warning/stdntAllocMsg": True,
+    "warning/assistAllocMsg": True,
+    "warning/atSwapping": False,
+    "warning/forAssigned": False,
+    "warning/atNodeDlg": False,
+    "warning/ignAllocMsgForNew": False,
+    "warning/period": 60,  # period in days
+    # Mailing
+    "email/userName": "",
+    "email/address": "",
+    "email/smtpHost": "",
+    "email/smtpPort": 465,
+    "email/pwdFile": "",
+    "email/period": 8,
+    "email/signalize": False,
+    "email/attachIcs": True,
+    "email/notifySubj": {},
+    "email/notifyMsg": {},
+    "email/mailToCc": False,
+    # Backup
+    "backup/dirs": [f".{os.sep}backup"],
+    "backup/maxnum": 20,
+    "backup/atClosing": 20,
+    # Schedule tree
+    "tree/swapNodeAttr": [3, 4],
+    "tree/searchOpt": {
+        "mode": 0,  # see conf.MW_SEARCH_MODES
+        "matchcase": False,
+        "inverse": False,
+    },
+    # Node list
+    "nlist/meetingContext": "",
+    "nlist/searchOpt": {
+        "mode": 0,  # see nodemanager.FILTER_MODES
+        "re": False,
+        "matchcase": False,
+        "inverse": False,
+        "showempty": True,
+    },
+    # Allocation list
+    "alist/sgroupsSel": {},  # (values: 0=ignore, 1=include, 2=exclude)
+    "alist/atypesSel": {},  # (values: 0=ignore, 1=include, 2=exclude)
+    "alist/asstypesSel": {},  # (values: 0=ignore, 1=include, 2=exclude)
+    "alist/sgroupsLogicOp": 0,  # (values: 0=or, 1=and)
+    "alist/gender": 0,  # (values: 0=all, 1=males, 2=females)
+    "alist/studentMode": 0,  # (values: 0=actives, 1=passives)
+    "alist/studentScope": 0,  # (values: 0=all, 1=intern, 2=extern)
+    # Allocation dialog
+    "adlg/warnMode": 2,  # (values: 0=None, 1=passive, 2=active)
+    # Student list
+    "slist/showAllStudents": True,
+    "slist/studentScope": 0,  # (values: 0=all, 1=intern, 2=extern)
+    # Blocker manager
+    "blist/showExpired": True,
+    # Name-Edit dialog
+    "nedlg/studentScope": 0,  # (values: 0=all, 1=intern, 2=extern)
+    # Topic dialog
+    "tdlg/meetingContext": "",
+    "tdlg/categorySel": "",
+}
 
 # ============================================================================ #
 
@@ -338,12 +334,23 @@ opt = load_options(CONFIGFILE, OPT_DEFAULT, PKG_INFO["version"])
 opt["dimensions"] = ablib.ui.dim.Dimension(opt["dimensions"])  # initialize it
 
 # Active project; will be set later after a projectfile is loaded
-p = None
+p: Project | None = None
 
 
-def set_activ_project(project):
+def set_activ_project(project: Project | None) -> None:
+    """Set the active project; ``None`` closes it."""
     global p
     p = project
+
+
+def get_active_project() -> Project:
+    """Return the active project.
+
+    :raises RuntimeError: If no project is open.
+    """
+    if p is None:
+        raise RuntimeError("No project is open.")
+    return p
 
 
 # ============================================================================ #
@@ -351,6 +358,7 @@ def set_activ_project(project):
 # Web access and Email url's
 WEB_URL = "https://www.tmorganizer.4hy.de"
 WEB_VERSION_CHECK_URL = f"{WEB_URL}/builds/latestversion"
+WEB_TIMEOUT = 10  # seconds
 WEB_DOWNLOAD_PATTERN = f"{WEB_URL}/builds/tmorganizer-{{version}}-setup-x64.exe"
 SUPPORT_EMAIL = "support@tmorganizer.4hy.de"
 
@@ -421,7 +429,7 @@ MAX_OUT_DATE = MAX_DATE + datetime.timedelta(seconds=1)
 
 # Default colors like 'FG_COLOR_TITLE' or 'BG_COLOR_MEETING'. They are resolved
 # dynamically, because they depend on the current system theme.
-def __getattr__(name):
+def __getattr__(name: str) -> wx.Colour:
     if name in theme.COLORS:
         return theme.get_color(name)
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

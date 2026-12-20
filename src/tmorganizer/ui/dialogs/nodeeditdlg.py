@@ -5,14 +5,18 @@
 
 """Shows a dialog that allows editing of as many as you like Node objects."""
 
+from __future__ import annotations
+
 import datetime
+from typing import TYPE_CHECKING
 
 import wx
+import wx.adv
 from ablib.ui import theme
 from ablib.ui.scaling import dlu, fit_notebook_pages
 from wx.adv import BitmapComboBox, DatePickerCtrl, TimePickerCtrl
 
-from tmorganizer import conf, imglib
+from tmorganizer import conf, imglib, ui
 from tmorganizer.core import units
 from tmorganizer.ui.dialogs import (
     conflictdlg,
@@ -21,6 +25,10 @@ from tmorganizer.ui.dialogs import (
     topicdlg,
 )
 from tmorganizer.utils import ubase
+
+if TYPE_CHECKING:
+    from tmorganizer.ui.manager.nodemanager import NodeManager
+    from tmorganizer.ui.panels.schedulepanel import SchedulePanel
 
 # Button return values
 ID_CANCEL = 0
@@ -32,7 +40,7 @@ _lastpage = [0]
 # ============================================================================ #
 
 
-def build_combined_node(nodes):
+def build_combined_node(nodes: list) -> units.Node:
     # Make a copy of the first node
     first_node = nodes[0]
     remaining_nodes = nodes[1:]
@@ -105,7 +113,7 @@ def build_combined_node(nodes):
     else:
         # Names are equal: Try to find a combined type for each name
         resets_to_default = 0
-        assistants = dict(zip(names, types))
+        assistants = dict(zip(names, types, strict=False))
         for node in remaining_nodes:
             for a in node.assistants:
                 if node.assistants[a] != assistants[a]:
@@ -122,7 +130,9 @@ def build_combined_node(nodes):
 
 
 class NodeEditDialog(wx.Dialog):
-    def __init__(self, parent, nodes):
+    def __init__(
+        self, parent: NodeManager | SchedulePanel | wx.Frame | None, nodes: list
+    ) -> None:
         super().__init__(
             parent,
             -1,
@@ -131,7 +141,7 @@ class NodeEditDialog(wx.Dialog):
             (-1, -1),
             style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
         )
-        self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
+        self.SetIcon(ui.get_main_frame().GetIcon())
 
         # Build the node type checker
         self.is_mnode = all(isinstance(n, units.MNode) for n in nodes)
@@ -215,7 +225,7 @@ class NodeEditDialog(wx.Dialog):
 
     # ========== #
 
-    def reset_node(self):
+    def reset_node(self) -> int:
         # Update the working node to all modifications
         self.win1.reset_node()
         self.win2.reset_node()
@@ -255,7 +265,11 @@ class NodeEditDialog(wx.Dialog):
         if cmp_buf != cmp_buf_updated:
             # Check existing of modified meetings
             newidns = []
-            if self.is_mnode and self.node.get_id() != self.orgnode.get_id():
+            if (
+                self.is_mnode
+                and isinstance(self.node, units.MNode)
+                and self.node.get_id() != self.orgnode.get_id()
+            ):
                 for node in self.nodes:
                     dt = self.node.get_dt()
                     if is_multi_edit:
@@ -267,7 +281,7 @@ class NodeEditDialog(wx.Dialog):
                         idn = (dt, node.mtyp)
                     else:
                         idn = (dt, self.node.mtyp)
-                    existnode = conf.p.meetings.get(idn)
+                    existnode = conf.get_active_project().meetings.get(idn)
                     if existnode in (None, node) and idn not in newidns:
                         newidns.append(idn)
                         continue
@@ -284,9 +298,12 @@ class NodeEditDialog(wx.Dialog):
                     return ID_CANCEL
 
             # Check and show warnings in an dialog if there are one
-            if conf.opt["warning/atNodeDlg"] and len(self.nodes) == 1:
-                if conflictdlg.find_conflicts(self.parent, self.node):
-                    return ID_CANCEL
+            if (
+                conf.opt["warning/atNodeDlg"]
+                and len(self.nodes) == 1
+                and conflictdlg.find_conflicts(self.parent, self.node)
+            ):
+                return ID_CANCEL
 
             # Do update
             for i, node in enumerate(self.nodes):
@@ -309,7 +326,7 @@ class NodeEditDialog(wx.Dialog):
                             if attr == "dt":
                                 # Handle dt attribute more specific.
                                 newvalue = newidns[i][0]
-                            if attr == "assistants":
+                            elif attr == "assistants":
                                 # Handle assistants attribute more specific.
                                 assistants = {}
                                 for name, typ in newvalue.items():
@@ -333,7 +350,7 @@ class NodeEditDialog(wx.Dialog):
             return ID_UPDATE
         return ID_UNCHANGED
 
-    def commit(self, evt):
+    def commit(self, evt: wx.CommandEvent) -> None:
         value = self.reset_node()
         if value == ID_CANCEL:
             return
@@ -341,7 +358,7 @@ class NodeEditDialog(wx.Dialog):
             evt.SetId(wx.ID_CANCEL)
         self.close_window(evt)
 
-    def close_window(self, evt):
+    def close_window(self, evt: wx.Event) -> None:
         _lastpage[0] = self.nb.GetSelection()
         conf.opt["dimensions"].save_dim(self)  # save dimension
         if self.parent:
@@ -351,7 +368,15 @@ class NodeEditDialog(wx.Dialog):
 
 
 class Description(wx.Panel):
-    def __init__(self, parent, node, nodes, is_mnode, is_fnode, is_jnode):
+    def __init__(
+        self,
+        parent: wx.Notebook,
+        node: units.Node,
+        nodes: list,
+        is_mnode: bool,
+        is_fnode: bool,
+        is_jnode: bool,
+    ) -> None:
         super().__init__(parent, -1)
 
         # Variables
@@ -363,8 +388,8 @@ class Description(wx.Panel):
         self.is_jnode = is_jnode
 
         # They are filled later
-        self.mtypes = []
-        self.atypes = []
+        self.mtypes: list[int | str | None] = []
+        self.atypes: list[int | str] = []
 
         # Detect common time for [multiple] nodes
         common_time = datetime.time(0, 0)
@@ -490,7 +515,7 @@ class Description(wx.Panel):
         self.btn_study.SetBitmap(bmp)
         self.Bind(wx.EVT_BUTTON, self.edit_study, self.btn_study)
         self.btn_study.Enable(self.is_jnode)
-        if self.is_jnode:
+        if self.is_jnode and isinstance(self.node, units.JNode):
             self.tc5.SetValue(self.node.get_study_str(mode=2))
             if conf.JOKER in (
                 self.node.study_src,
@@ -548,7 +573,7 @@ class Description(wx.Panel):
 
         self.SetSizer(sizer9)
 
-    def key_own_spin_ctrl(self, evt):
+    def key_own_spin_ctrl(self, evt: wx.KeyEvent) -> None:
         key = evt.GetKeyCode()
         if key in (wx.WXK_UP, wx.WXK_NUMPAD_UP):
             self.spin_button2_up(evt)
@@ -557,31 +582,31 @@ class Description(wx.Panel):
         else:
             evt.Skip()
 
-    def date_changed(self, evt):
+    def date_changed(self, evt: wx.adv.DateEvent | None) -> None:
         self.st1.SetLabel(ubase.uts(self.get_full_dt(), "%a"))
         evt and evt.Skip()
 
-    def time_changed(self, evt):
+    def time_changed(self, evt: wx.adv.DateEvent) -> None:
         value = self.timectrl.GetTime()
         if value[2] != 0:
             # We will ignore the seconds and reset them always to zero.
             self.timectrl.SetTime(*value[:2], 0)
         evt.Skip()
 
-    def title_changed(self, evt):
+    def title_changed(self, evt: wx.CommandEvent) -> None:
         # If title was changed directly in field, we will reset the topic id.
         self.node.title_id = 0
         evt.Skip()
 
-    def spin_button2_down(self, evt):
+    def spin_button2_down(self, evt: wx.SpinEvent | wx.KeyEvent) -> None:
         self.change_length(-1)
         evt.Skip()
 
-    def spin_button2_up(self, evt):
+    def spin_button2_up(self, evt: wx.SpinEvent | wx.KeyEvent) -> None:
         self.change_length(1)
         evt.Skip()
 
-    def change_length(self, inc):
+    def change_length(self, inc: int) -> None:
         lstring = self.tc3.GetValue().strip() or ((inc < 0 and "1") or "0")
         try:
             minutes = int(lstring)
@@ -601,7 +626,7 @@ class Description(wx.Panel):
                     self.tc3.SetValue(newlstring)
                     self.tc3.SetInsertionPoint(ins_point)
 
-    def choose_title(self, evt):
+    def choose_title(self, evt: wx.CommandEvent | None) -> None:
         # Show topic choice dialog
         dlg = topicdlg.TopicChoiceDialog(self, self.node)
         if dlg.ShowModal() == wx.ID_OK:
@@ -610,7 +635,10 @@ class Description(wx.Panel):
             self.tc2.ChangeValue(self.node.title)
         dlg.Destroy()
 
-    def edit_study(self, evt):
+    def edit_study(self, evt: wx.CommandEvent | None) -> None:
+        if not isinstance(self.node, units.JNode):
+            return
+
         # Update the node.typ from temporary working node
         self.node.typ = self.atypes[self.cmb2.GetSelection()]
 
@@ -625,11 +653,11 @@ class Description(wx.Panel):
 
         dlg.Destroy()
 
-    def build_mtype_list(self):
+    def build_mtype_list(self) -> None:
         curtyp = self.node.get_mtyp()
         defaults = conf.MEETING_TYPES
-        self.mtypes = [0] + [k for k in sorted(defaults)]
-        self.mtypes.extend(sorted(conf.p.mmodels.models))
+        self.mtypes = [0, *sorted(defaults)]
+        self.mtypes.extend(sorted(conf.get_active_project().mmodels.models))
         if curtyp not in self.mtypes:
             self.mtypes.append(curtyp)
 
@@ -641,11 +669,11 @@ class Description(wx.Panel):
         bmp = imglib.bundle(r"mnode")
         ubase.set_combo_box_items(self.cmb1, items, sel, bmp)
 
-    def build_atype_list(self):
+    def build_atype_list(self) -> None:
         # Build atype buffer
         curtyp = self.node.typ
         defaults = conf.ASSIGNMENT_TYPES
-        projecttypes = conf.p.properties["categories"].atypes
+        projecttypes = conf.get_active_project().properties["categories"].atypes
         self.atypes = [0] + [k for k, v in projecttypes.items() if v]
         if curtyp not in self.atypes:
             self.atypes.append(curtyp)
@@ -658,18 +686,20 @@ class Description(wx.Panel):
         bmp = imglib.bundle(r"atype")
         ubase.set_combo_box_items(self.cmb2, items, sel, bmp)
 
-    def get_hm_tuple(self):
+    def get_hm_tuple(self) -> tuple:
         value = self.timectrl.GetTime()
         hm = value[:2]
         return hm
 
-    def get_full_dt(self, dt=None):
+    def get_full_dt(
+        self, dt: datetime.datetime | None = None
+    ) -> datetime.datetime:
         if dt is None:
             dt = ubase.conv_wxdt2pydt(self.dpc1.GetValue())
         h, m = self.get_hm_tuple()
         return dt.replace(hour=h, minute=m)
 
-    def reset_node(self):
+    def reset_node(self) -> None:
         # Update the working node.
         # 'Study' attributes are already set during updating.
         self.node.title = self.tc2.GetValue().strip()
@@ -677,13 +707,15 @@ class Description(wx.Panel):
         self.node.scheme = self.tc4.GetValue().rstrip()
         self.node.reset_length(self.tc3.GetValue().strip())
         self.node.gap = int(self.sc1.GetValue())
-        if self.is_mnode:
+        if self.is_mnode and isinstance(self.node, units.MNode):
             self.node.dt = self.get_full_dt()
-            self.node.mtyp = self.mtypes[self.cmb1.GetSelection()]
+            mtyp = self.mtypes[self.cmb1.GetSelection()]
+            if mtyp is not None:  # a meeting has always a type
+                self.node.mtyp = mtyp
 
 
 class Participants(wx.Panel):
-    def __init__(self, parent, node):
+    def __init__(self, parent: wx.Notebook, node: units.Node) -> None:
         super().__init__(parent, -1)
 
         # Variables
@@ -697,7 +729,7 @@ class Participants(wx.Panel):
 
         self.SetSizer(sizer)
 
-    def reset_node(self):
+    def reset_node(self) -> None:
         # Update the working node.
         # All attributes are already set during updating.
         # But remove empty assistant ...
@@ -705,7 +737,7 @@ class Participants(wx.Panel):
 
 
 class Comment(wx.Panel):
-    def __init__(self, parent, node):
+    def __init__(self, parent: wx.Notebook, node: units.Node) -> None:
         super().__init__(parent, -1)
 
         # Variables
@@ -732,6 +764,6 @@ class Comment(wx.Panel):
 
         self.SetSizer(sizer2)
 
-    def reset_node(self):
+    def reset_node(self) -> None:
         # Update the working node.
         self.node.comment = self.tc1.GetValue().rstrip()

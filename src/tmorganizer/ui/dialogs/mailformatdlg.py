@@ -13,14 +13,19 @@ import wx
 from ablib.ui import theme
 from wx import stc as stc
 
-from tmorganizer import conf, mailing
+from tmorganizer import conf, mailing, ui
 from tmorganizer.utils import ubase
 
 # ============================================================================ #
 
 
 class StcHtmlTextCtrl(stc.StyledTextCtrl):
-    def __init__(self, parent, size=wx.DefaultSize, style=0):
+    def __init__(
+        self,
+        parent: wx.StaticBox,
+        size: wx.Size = wx.DefaultSize,
+        style: int = 0,
+    ) -> None:
         super().__init__(parent, size=size, style=style)
         self.SetMarginWidth(1, 0)  # switch off margin typ 1
 
@@ -30,7 +35,7 @@ class StcHtmlTextCtrl(stc.StyledTextCtrl):
         self.SetIndent(2)
         self.SetUseTabs(False)
 
-    def set_lex_html(self):
+    def set_lex_html(self) -> None:
         self.SetLexer(stc.STC_LEX_HTML)
         self.styles = {
             stc.STC_H_DEFAULT: "fore:#000000",
@@ -57,14 +62,14 @@ class StcHtmlTextCtrl(stc.StyledTextCtrl):
 class MailFormatDialog(wx.Dialog):
     def __init__(
         self,
-        parent,
-        title,
-        subject="",
-        htmlmessage="",
-        style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
-    ):
+        parent: wx.Window,
+        title: str,
+        subject: str = "",
+        htmlmessage: str = "",
+        style: int = wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
+    ) -> None:
         super().__init__(parent, -1, title, style=style)
-        self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
+        self.SetIcon(ui.get_main_frame().GetIcon())
 
         # Some variables
         self.parent = parent
@@ -128,7 +133,7 @@ class MailFormatDialog(wx.Dialog):
         # Set last dimension
         conf.opt["dimensions"].load_dim(self)
 
-    def preview_html(self, evt):
+    def preview_html(self, evt: wx.CommandEvent | None) -> None:
         buf = self.textview.GetTextRaw()
 
         name = None
@@ -140,23 +145,23 @@ class MailFormatDialog(wx.Dialog):
             url = f"file:{urllib.request.pathname2url(name)}"
             ablib.ospath.open_default_webbrowser(url)
 
-    def set_defaults(self, evt):
+    def set_defaults(self, evt: wx.CommandEvent | None) -> None:
         self.subject_view.ChangeValue(mailing.get_notify_subject())
         self.textview.SetText(conf.NOTIFY_MSG_HTML)
         self.textview.SetFocus()
 
     # ========== #
 
-    def get_subject(self):
+    def get_subject(self) -> str:
         return self.subject_view.GetValue()
 
-    def get_html_message(self):
+    def get_html_message(self) -> str:
         return self.textview.GetText()
 
-    def commit(self, evt):
+    def commit(self, evt: wx.CommandEvent) -> None:
         self.close_window(evt)
 
-    def close_window(self, evt):
+    def close_window(self, evt: wx.Event) -> None:
         # Save last pos, size and col widhts
         conf.opt["dimensions"].save_dim(self)
 

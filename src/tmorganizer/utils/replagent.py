@@ -21,24 +21,25 @@ DEFAULT_REPLACE_LEVELS = [
 class Replacer:
     def __init__(
         self,
-        initial_level=-1,
-        replace_levels=DEFAULT_REPLACE_LEVELS,
-        escape_var_chars=False,
-        additional_esc_seq={ord("\n"): "<br>"},
-    ):
-        """Represent a recursive variable replacer. It is used for replacing
-        variables in text or html format.
+        initial_level: int = -1,
+        replace_levels: list[re.Pattern[str]] = DEFAULT_REPLACE_LEVELS,
+        escape_var_chars: bool = False,
+        additional_esc_seq: dict | None = None,
+    ) -> None:
+        """Replace variables recursively in text or html.
 
-        initial_level = the initial (start) level
-        replace_levels = a list of regex strings defining the increasing
-                         number of replace levels
-        escape_var_chars =  a dict like {char code point:replace char, ..} for
-                            escaping chars inside variable values
-        additional_esc_seq = additional escape sequences considered in text
-                             (the chars &, <, and > will be replaces in any
-                             case). Default is {ord("\n"): "<br>"}.
+        :param initial_level: the initial (start) level.
+        :param replace_levels: the compiled patterns of the increasing replace
+            levels.
+        :param escape_var_chars: if True, escape the chars inside variable
+            values.
+        :param additional_esc_seq: additional escape sequences in text, like
+            {char code point: replacement, ..}; '&', '<' and '>' are always
+            replaced. Default is {ord("\n"): "<br>"}.
         """
 
+        if additional_esc_seq is None:
+            additional_esc_seq = {ord("\n"): "<br>"}
         if initial_level < 0:
             initial_level = len(replace_levels) + initial_level
         self.level = initial_level
@@ -46,16 +47,16 @@ class Replacer:
         self.escape_var_chars = escape_var_chars
         self.additional_esc_seq = additional_esc_seq
 
-        self.mapping = {}
+        self.mapping: dict = {}
 
         self.__max_level = len(replace_levels) - 1
-        self.__used_vars = {}
+        self.__used_vars: dict = {}
 
-    def __replacer(self, matchobj, level):
-        """Regular expression replace function. It replace recursive according
-        the set replace levels.
-        matchobj = the current regex match object
-        level = the current replace level
+    def __replacer(self, matchobj: re.Match, level: int) -> str:
+        """Replace function for re.sub; recurses into the replace levels.
+
+        :param matchobj: the current regex match object.
+        :param level: the current replace level.
         """
         if level >= self.__max_level:
             # Do replacing in current level
@@ -80,16 +81,14 @@ class Replacer:
 
         return value
 
-    def set_mapping(self, mapping):
-        """Set the current mapping using for replacing variables.
-        Mapping is a dict like {variable:value, ..}.
-        """
+    def set_mapping(self, mapping: dict) -> None:
+        """Set the mapping {variable: value, ..} used for replacing."""
         self.mapping = mapping
 
-    def replace(self, text):
-        """Replace variables in given text.
-        It returns the replaced text and the used variables at replacing. The
-        used variables are a dict like {variable:value, ..}.
+    def replace(self, text: str) -> tuple:
+        """Replace the variables in *text*.
+
+        Returns the new text and the used variables as {variable: value, ..}.
         """
         self.__used_vars = {}  # clear before new replacing
         newtext = self.replace_levels[self.level].sub(

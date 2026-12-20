@@ -10,6 +10,7 @@
 # is in a ZIP, such as in Embedded Python.
 import encodings.idna  # noqa: F401
 import threading
+from collections.abc import Callable
 
 import requests
 
@@ -17,17 +18,25 @@ from tmorganizer import conf
 
 
 class MonitorThread(threading.Thread):
-    def __init__(self, target, name=None, args=(), kwargs={}):
-        """Monitoring class for running the given target in background"""
+    def __init__(
+        self,
+        target: Callable[..., object] | None,
+        name: str | None = None,
+        args: tuple = (),
+        kwargs: dict | None = None,
+    ) -> None:
+        """Monitoring class for running the given target in background."""
+        if kwargs is None:
+            kwargs = {}
         self.terminated = False
         self.stop = threading.Event()
         self.release()  # Start with no blocking
         super().__init__(target=target, name=name, args=args, kwargs=kwargs)
 
-    def wait(self, timeout=None):
-        """Block until another thread calls release() or until the optional timeout
-        occurs. It always returns True, except a timeout occurs. The release
-        flag is cleared before returning.
+    def wait(self, timeout: float | None = None) -> bool:
+        """Block until release() is called; return False on a timeout.
+
+        The release flag is cleared before returning.
         """
         if self.terminated:
             return True
@@ -35,31 +44,31 @@ class MonitorThread(threading.Thread):
         self.stop.clear()
         return result
 
-    def release(self):
-        """Release the current blocking"""
+    def release(self) -> None:
+        """Release the current blocking."""
         self.stop.set()
 
-    def terminate(self):
-        """Terminates the thread and unlock all blockings. The flag 'terminated'
-        is set to True.
-        """
+    def terminate(self) -> None:
+        """Terminate the thread, unblock all waits and set 'terminated'."""
         self.terminated = True
         self.stop.set()
 
 
 class UpdaterThread(MonitorThread):
-    def __init__(self):
-        """This class is used for running the update check in background"""
-        self.upd_version = None
-        self.upd_info = None
-        self.upd_err = None
+    def __init__(self) -> None:
+        """This class is used for running the update check in background."""
+        self.upd_version: str | None = None
+        self.upd_info: str | None = None
+        self.upd_err: Exception | None = None
         super().__init__(target=None)
 
-    def run(self):
-        """Do checking the version from website"""
-        for i in range(5):
+    def run(self) -> None:
+        """Do checking the version from website."""
+        for _i in range(5):
             try:
-                response = requests.get(conf.WEB_VERSION_CHECK_URL)
+                response = requests.get(
+                    conf.WEB_VERSION_CHECK_URL, timeout=conf.WEB_TIMEOUT
+                )
                 version, *info = response.text.strip().split(":", 1)
                 self.upd_version = version
                 if info:

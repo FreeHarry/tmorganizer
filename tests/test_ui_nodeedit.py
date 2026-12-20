@@ -5,12 +5,13 @@ from collections.abc import Callable
 
 import pytest
 import wx
+import wx.adv
 
 from tests import factory
-from tests.conftest import Evt, Modals, flush_events
+from tests.conftest import Modals, StandInFrame, fake, flush_events
 from tmorganizer import conf
 from tmorganizer.core import project, units
-from tmorganizer.ui.dialogs import nameeditdlg, nodeeditdlg
+from tmorganizer.ui.dialogs import nameeditdlg, nodeeditdlg, studenteditdlg
 from tmorganizer.utils import ubase
 
 
@@ -21,14 +22,17 @@ def ok() -> wx.CommandEvent:
 
 def week(proj: project.Project, n: int) -> list:
     """Return the meeting and nodes of meeting week ``n``."""
-    meetings = [m for m in proj.meetings.sorted() if m.mtyp == factory.LMM]
+    meetings = [
+        m for m in proj.meetings.sorted() if m.get_mtyp() == factory.LMM
+    ]
     return [meetings[n], *meetings[n]]
 
 
 def choose(*names: tuple[str, str]) -> Callable[[wx.Dialog], int]:
     """Return an answer for a name choice dialog selecting ``names``."""
 
-    def answer(dlg: nameeditdlg.NameChoiceDialog) -> int:
+    def answer(dlg: wx.Dialog) -> int:
+        assert isinstance(dlg, nameeditdlg.NameChoiceDialog)
         dlg.clear_names(None)
         dlg.select_names(list(names))
         return wx.ID_OK
@@ -40,6 +44,7 @@ def new_student(name: tuple[str, str]) -> Callable[[wx.Dialog], int]:
     """Return an answer for a student edit dialog creating ``name``."""
 
     def answer(dlg: wx.Dialog) -> int:
+        assert isinstance(dlg, studenteditdlg.StudentEditDialog)
         dlg.win1.tc1.SetValue(name[0])
         dlg.win1.tc2.SetValue(name[1])
         dlg.reset_students()
@@ -83,15 +88,15 @@ def test_edit_assignment(
     page.tc2.SetValue("Stay awake")
     assert page.node.title_id == 0
     page.tc3.SetValue("10 min.")
-    page.spin_button2_up(Evt())
-    page.key_own_spin_ctrl(Evt(GetKeyCode=wx.WXK_UP))
-    page.key_own_spin_ctrl(Evt(GetKeyCode=wx.WXK_DOWN))
-    page.key_own_spin_ctrl(Evt(GetKeyCode=ord("a")))
+    page.spin_button2_up(fake(wx.SpinEvent))
+    page.key_own_spin_ctrl(fake(wx.KeyEvent, GetKeyCode=wx.WXK_UP))
+    page.key_own_spin_ctrl(fake(wx.KeyEvent, GetKeyCode=wx.WXK_DOWN))
+    page.key_own_spin_ctrl(fake(wx.KeyEvent, GetKeyCode=ord("a")))
     assert page.tc3.GetValue() == "11 min."
     page.tc4.SetValue("Talk with questions.")
     page.sc1.SetValue(2)
     dlg.win3.tc1.SetValue("Bring notes")
-    page.time_changed(Evt())
+    page.time_changed(fake(wx.adv.DateEvent))
     modals.push(wx.ID_CANCEL, wx.ID_CANCEL)
     page.choose_title(None)
     page.edit_study(None)
@@ -110,7 +115,9 @@ def test_edit_unchanged_and_without_parent(
     dlg = nodeeditdlg.NodeEditDialog(frame, [week(proj, 0)[3]])
     dlg.commit(ok())
     assert modals.ended == [wx.ID_CANCEL]
-    nodeeditdlg.NodeEditDialog(None, [week(proj, 0)[3]]).close_window(Evt())
+    nodeeditdlg.NodeEditDialog(None, [week(proj, 0)[3]]).close_window(
+        fake(wx.CommandEvent)
+    )
 
 
 def test_edit_several_assignments(
@@ -135,7 +142,7 @@ def test_edit_assistants_of_several_nodes(
     panel = dlg.win2.namepanel
     cmb = panel.assistant_lines[0][1]
     cmb.SetSelection(1)
-    panel.combo_box(Evt(GetEventObject=cmb), 1)
+    panel.combo_box(fake(wx.CommandEvent, GetEventObject=cmb), 1)
     dlg.commit(ok())
     assert conversations[0].assistants == {
         ("Dogwood", "Dora"): panel.asstypes[1][1]
@@ -154,7 +161,7 @@ def test_edit_meeting_date_and_type(
     page.dpc1.SetValue(
         ubase.conv_pydt2wxdt(meeting.dt.replace(day=new_day.day))
     )
-    page.date_changed(Evt())
+    page.date_changed(fake(wx.adv.DateEvent))
     page.cmb1.SetSelection(page.mtypes.index(factory.MODEL))
     dlg.commit(ok())
     assert meeting.dt.date() == new_day
@@ -261,13 +268,13 @@ def test_name_panel_refuses_absent_student(
 
 
 def test_name_panel_menu_and_new_students(
-    frame: wx.Frame, proj: project.Project, modals: Modals
+    frame: StandInFrame, proj: project.Project, modals: Modals
 ) -> None:
     conversation = week(proj, 0)[7]
     dlg = nameeditdlg.NameEditDialog(frame, conversation)
     panel = dlg.namepanel
     modals.pick("Remove")
-    panel.popup_menu(Evt(GetEventObject=panel.btn_menu), 0)
+    panel.popup_menu(fake(wx.CommandEvent, GetEventObject=panel.btn_menu), 0)
     assert panel.node.name == ("", "")
     assert "Swap with" in modals.menus[-1]
     modals.push(new_student(("Hazel", "Hanna")))
@@ -279,8 +286,8 @@ def test_name_panel_menu_and_new_students(
     assert frame.modified == [True, True]
     lines = panel.assistant_lines
     modals.pick("Edit")
-    panel.popup_menu(Evt(GetEventObject=lines[1][4]), 2)
-    dlg.close_window(Evt(GetId=wx.ID_CANCEL))
+    panel.popup_menu(fake(wx.CommandEvent, GetEventObject=lines[1][4]), 2)
+    dlg.close_window(fake(wx.CommandEvent, GetId=wx.ID_CANCEL))
 
 
 def test_name_choice_dialog(
@@ -291,11 +298,11 @@ def test_name_choice_dialog(
     names = [a.s.name for a in dlg.namelist.get_all_data()]
     assert ("Fir", "Frida") not in names
     dlg.select_names([("Gum", "Gustav"), ("Elm", "Emil")])
-    dlg.cache_changed(Evt())
+    dlg.cache_changed(fake(wx.ListEvent))
     assert dlg.st1.GetLabel().startswith("2 names")
     assert len(dlg.get_selected_students()) == 2
     dlg.clear_names(None)
-    dlg.cache_changed(Evt())
+    dlg.cache_changed(fake(wx.ListEvent))
     assert dlg.st1.GetLabel() == "No names selected"
     for _ in range(3):
         dlg.toggle_student_scope(None)
@@ -310,7 +317,7 @@ def test_name_choice_dialog(
     assert ("Fir", "Frida") in [
         a.s.name for a in everyone.namelist.get_all_data()
     ]
-    everyone.close_window(Evt())
+    everyone.close_window(fake(wx.CommandEvent))
     flush_events()
 
 

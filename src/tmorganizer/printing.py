@@ -5,14 +5,18 @@
 
 """Implement the printing service."""
 
+from __future__ import annotations
+
 import atexit
 import codecs
+import contextlib
 import os
 import re
 import shutil
 import subprocess
 import tempfile
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import ablib.ospath
 import ablib.ui.console
@@ -24,6 +28,13 @@ from tmorganizer.core import sets, units
 from tmorganizer.ui.dialogs import printdlg
 from tmorganizer.utils import ubase
 
+if TYPE_CHECKING:
+    from collections.abc import Iterable, Iterator
+
+    from tmorganizer.ui.manager.nodemanager import NodeManager
+    from tmorganizer.ui.manager.studentmanager import StudentManager
+    from tmorganizer.ui.panels.schedulepanel import SchedulePanel
+
 # Some definitions
 XMLNS = "http://4hy.de/tmorganizer/printing"
 XMLHEAD = """
@@ -34,10 +45,10 @@ XMLHEAD = """
 """
 
 # Map definition for clearing color attributes in xsl data
+XML_ENC_SEARCHER = re.compile(
+    rb'<\? *xml.+?encoding *= *"(?P<enc>.+?)".*\?>', re.I | re.S
+)
 XSL_SEARCHER = {
-    "enc": re.compile(
-        rb'<\? *xml.+?encoding *= *"(?P<enc>.+?)".*\?>', re.I | re.S
-    ),  # search in bytes!
     "sep": re.compile(" *[\r\n]+ *", re.I | re.S),
     "tag": re.compile(
         "<xsl:attribute.+?</xsl:attribute>|<fo:.+?>", re.I | re.S
@@ -58,8 +69,8 @@ XSL_SEARCHER = {
 _temporary_paths = []
 
 
-def _remove_temp():
-    """Delete temporary files or dirs"""
+def _remove_temp() -> None:
+    """Delete temporary files or dirs."""
     for tempf in _temporary_paths:
         ubase.remove_path(tempf)
 
@@ -69,10 +80,10 @@ atexit.register(_remove_temp)
 # ============================================================================ #
 
 
-def clear_colors(xsldata):
-    """Clears all fg-, bg- and border-colors from given xsldata"""
+def clear_colors(xsldata: str) -> str:
+    """Clears all fg-, bg- and border-colors from given xsldata."""
 
-    def _sub(matchobj):
+    def _sub(matchobj: re.Match) -> str:
         value = matchobj.group()
         if value.lower().startswith("<xsl:attribute"):
             onelinevalue = XSL_SEARCHER["sep"].sub("", value)
@@ -92,28 +103,40 @@ def clear_colors(xsldata):
     return XSL_SEARCHER["tag"].sub(_sub, xsldata)
 
 
-def find_xml_encoding(fname):
-    """Detect the encoding of the given xml file"""
+def find_xml_encoding(fname: str | Path) -> str | None:
+    """Detect the encoding of the given xml file."""
     with Path(fname).open("rb") as f:
         if f.read(3) == codecs.BOM_UTF8:
             return "utf-8"
         f.seek(0)
-        match = XSL_SEARCHER["enc"].search(f.read(2048))  # must be enough
+        match = XML_ENC_SEARCHER.search(f.read(2048))  # must be enough
         if match:
             return match.group("enc").decode()
     return None  # use platform dependent encoding
+
+
+def get_top_nodes(nodes: Iterable[units.Node]) -> set[units.MNode]:
+    """Return the meeting nodes of the given nodes."""
+    topnodes = set()
+    for node in nodes:
+        top = node if isinstance(node, units.MNode) else node.get_top()
+        if isinstance(top, units.MNode):
+            topnodes.add(top)
+    return topnodes
 
 
 # ============================================================================ #
 
 
 class XMLBase:
-    def __init__(self, xmldata=[], indent=2):
+    def __init__(self, xmldata: list | None = None, indent: int = 2) -> None:
+        if xmldata is None:
+            xmldata = []
         self.data = xmldata
         self.indent = indent
         self.level = 0
 
-    def __conv_attr_dict2str(self, attr):
+    def __conv_attr_dict2str(self, attr: dict) -> str:
         if not attr:
             return ""
         sl = []
@@ -123,13 +146,14 @@ class XMLBase:
 
     # ========== #
 
-    def add(self, tag, text=None, attr={}):
+    def add(
+        self, tag: str, text: str | None = None, attr: dict | None = None
+    ) -> None:
         # Build xml line
+        if attr is None:
+            attr = {}
         if text is None and not attr:
-            if tag:
-                line = f"<{tag}>"
-            else:
-                line = ""  # an empty line
+            line = f"<{tag}>" if tag else ""  # no tag: an empty line
         elif text is None:
             sattr = self.__conv_attr_dict2str(attr)
             line = f"<{tag}{sattr}>"
@@ -152,26 +176,24 @@ class XMLBase:
         if tag and not closing_tag and text is None:
             self.level += 1
 
-    def reset_level(self):
+    def reset_level(self) -> None:
         self.level = 0
 
-    def get_data(self):
+    def get_data(self) -> list:
         return self.data
 
 
 class ContextNode:
-    def __init__(self):
-        """Represent an context node of the context data used in a Jinja template
-        render engine.
-        """
-        self.children = []
-        self.data = {}
-        self.attr = {}
+    def __init__(self) -> None:
+        """Represent a node of the context data for Jinja templates."""
+        self.children: list[ContextNode] = []
+        self.data: dict = {}
+        self.attr: dict = {}
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[ContextNode]:
         return iter(self.children)
 
-    def __len__(self):
+    def __len__(self) -> int:
         return len(self.children)
 
 
@@ -183,7 +205,7 @@ class PrintError(Exception):
 
 
 class PrintBase:
-    def __init__(self, parent, title, data):
+    def __init__(self, parent: wx.Window, title: str, data: list) -> None:
         self.parent = parent
         self.title = title
         self.data = data  # a list of data objects
@@ -194,13 +216,15 @@ class PrintBase:
 
     # ========== #
 
-    def _err_message(self, err):
+    def _err_message(self, err: BaseException | str) -> None:
         msgdlg = wx.MessageDialog(
             self.parent, str(err), _("Print error"), wx.OK | wx.ICON_ERROR
         )
         msgdlg.ShowModal()
 
-    def _print_xsl2pdf(self, templatepath, template_name, xmltext):
+    def _print_xsl2pdf(
+        self, templatepath: str | None, template_name: str, xmltext: str
+    ) -> None:
         # Print/save xml
         if not templatepath:
             fdlg = wx.FileDialog(
@@ -298,7 +322,8 @@ class PrintBase:
 
         # Pipe output in text control
         if conf.opt["print/showStatus"]:
-            proc = subprocess.Popen(
+            # The converter is bundled; the other arguments are own paths.
+            proc = subprocess.Popen(  # noqa: S603
                 args,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT,
@@ -318,8 +343,8 @@ class PrintBase:
 
             textout = ablib.ui.console.RedirectTextOut(dlg.console)
 
-            def echo(s):
-                return textout.write(s + "\n")
+            def echo(s: str) -> None:
+                textout.write(s + "\n")
 
             # Print header
             echo("=" * 41)
@@ -339,30 +364,29 @@ class PrintBase:
             echo("")
 
             # Print status messages
-            while True:
-                line = proc.stdout.readline()
-                if not line:
-                    break
+            for line in proc.stdout or ():
                 echo(line.rstrip())
                 wx.GetApp().Yield(onlyIfNeeded=False)
 
             dlg.console.accept_mouse_input(True)
             if conf.opt["print/autoCloseStatus"]:
 
-                def _close():
-                    try:
+                def _close() -> None:
+                    # The dialog may be destroyed in the meantime.
+                    with contextlib.suppress(RuntimeError):
                         if not dlg:
                             return
                         elif self.parent.FindFocus() != dlg.console:
                             dlg.close_window(None)
                         else:
                             wx.CallLater(500, _close)
-                    except Exception:
-                        pass
 
                 wx.CallLater(500, _close)
         else:
-            proc = subprocess.Popen(args, creationflags=creationflags)
+            # The converter is bundled; the other arguments are own paths.
+            proc = subprocess.Popen(  # noqa: S603
+                args, creationflags=creationflags
+            )
 
         # Move pdf-file from tempdir to the target dir and open it with the
         # default app.
@@ -373,24 +397,27 @@ class PrintBase:
 
 
 class PrintTemplate(PrintBase):
-    def __init__(self, parent, title, data):
+    def __init__(
+        self,
+        parent: NodeManager | SchedulePanel | wx.Frame,
+        title: str,
+        data: list,
+    ) -> None:
         """Prints a standard template.
-        parent = a widget object that works as a parent
-        title = the title of the template
-        data = a [unsorted] list of node objects
+
+        :param parent: a widget object that works as a parent.
+        :param title: the title of the template.
+        :param data: a [unsorted] list of node objects.
         """
         super().__init__(parent, title, data)
 
-    def _get_xmltext(self, template_head, selprio=0, atypes=set()):
-        # Separate between whole topnodes and selected nodes
-        topnodes = set()  # meeting nodes
-        selnodes = set()  # selected nodes
-        for node in self.data:
-            selnodes.add(node)
-            if isinstance(node, units.MNode):
-                topnodes.add(node)
-            else:
-                topnodes.add(node.get_top())
+    def _get_xmltext(
+        self, template_head: str, selprio: int = 0, atypes: set | None = None
+    ) -> str:
+        if atypes is None:
+            atypes = set()
+        topnodes = get_top_nodes(self.data)
+        selnodes = set(self.data)
 
         # Collect containing students
         students = set()
@@ -411,7 +438,7 @@ class PrintTemplate(PrintBase):
 
         # Add project elements
         xml.add(r"project")
-        attr = conf.p.get_unique_attr()
+        attr = conf.get_active_project().get_unique_attr()
         for key, value in attr:
             xml.add(key, value)
         xml.add(r"/project")
@@ -427,7 +454,7 @@ class PrintTemplate(PrintBase):
         xml.add(r"/students")
 
         # Add meeting and its subnode elements
-        def walk_node(node, level=0):
+        def walk_node(node: units.Node, level: int = 0) -> None:
             objtyp = node.get_objtype_str()
             attr = node.get_unique_attr()
 
@@ -464,16 +491,11 @@ class PrintTemplate(PrintBase):
 
         return "".join(xml.get_data())
 
-    def _get_context(self, selprio=0, atypes=set()):
-        # Separate between whole topnodes and selected nodes
-        topnodes = set()  # meeting nodes
-        selnodes = set()  # selected nodes
-        for node in self.data:
-            selnodes.add(node)
-            if isinstance(node, units.MNode):
-                topnodes.add(node)
-            else:
-                topnodes.add(node.get_top())
+    def _get_context(self, selprio: int = 0, atypes: set | None = None) -> dict:
+        if atypes is None:
+            atypes = set()
+        topnodes = get_top_nodes(self.data)
+        selnodes = set(self.data)
 
         # Collect containing students
         students = set()
@@ -490,7 +512,9 @@ class PrintTemplate(PrintBase):
 
         # Add project elements
         rootctxnode = context["project"] = ContextNode()
-        rootctxnode.data = conf.p.get_unique_attr(as_dict=True)
+        rootctxnode.data = conf.get_active_project().get_unique_attr(
+            as_dict=True
+        )
 
         # Add student elements
         rootctxnode = context["students"] = ContextNode()
@@ -500,7 +524,11 @@ class PrintTemplate(PrintBase):
             rootctxnode.children.append(ctxnode)
 
         # Add meetings and its subnode elements recursively
-        def walk_node(node, ctxnode, level=0):
+        def walk_node(
+            node: units.Node,
+            ctxnode: ContextNode,
+            level: int = 0,
+        ) -> None:
             objtyp = node.get_objtype_str()
 
             # Check if selected and in assignment types
@@ -526,7 +554,12 @@ class PrintTemplate(PrintBase):
 
     # ========== #
 
-    def print_it(self, template="", whole_weeks=False, xml_output=False):
+    def print_it(
+        self,
+        template: str = "",
+        whole_weeks: bool = False,
+        xml_output: bool = False,
+    ) -> None:
         usertempdir = ubase.get_abs_dir(
             conf.opt["print/userTempDir"], cwd=conf.CONFIGDIR_USER
         )
@@ -543,7 +576,9 @@ class PrintTemplate(PrintBase):
             dlg.Destroy()
 
             # Get time bounded data
-            self.data = conf.p.meetings.get_nodes2period(mindt, maxdt)
+            self.data = conf.get_active_project().meetings.get_nodes2period(
+                mindt, maxdt
+            )
             if not self.data:
                 self._err_message(_("No printing data found!"))
                 return
@@ -586,7 +621,7 @@ class PrintTemplate(PrintBase):
                 return
 
         # Detect name (standard name or basename of path)
-        snames = dict((t, n) for t, n in conf.STD_TEMPLATES)
+        snames = dict(conf.STD_TEMPLATES)
         base = Path(template).name
         templatename = Path(snames.get(base, base)).stem
 
@@ -601,7 +636,12 @@ class PrintTemplate(PrintBase):
 
     ### TESTING NEW PRINT FUNCTIONALITY ###
 
-    def print_it_new(self, template="", whole_weeks=False, xml_output=False):
+    def print_it_new(
+        self,
+        template: str = "",
+        whole_weeks: bool = False,
+        xml_output: bool = False,
+    ) -> None:
         selprio = 0
         atypes = set()
 
@@ -615,7 +655,9 @@ class PrintTemplate(PrintBase):
             dlg.Destroy()
 
             # Get time bounded data
-            self.data = conf.p.meetings.get_nodes2period(mindt, maxdt)
+            self.data = conf.get_active_project().meetings.get_nodes2period(
+                mindt, maxdt
+            )
             if not self.data:
                 self._err_message(_("No printing data found!"))
                 return
@@ -634,9 +676,9 @@ class PrintTemplate(PrintBase):
         )
 
         # Render the template in context.
-        template = env.get_template(template_name)
+        jtemplate = env.get_template(template_name)
         context = self._get_context(selprio, atypes)
-        result = template.render(context)
+        result = jtemplate.render(context)
 
         # Write to storage
         outputpath = Path(template_dir, template_name).with_suffix("")
@@ -655,18 +697,21 @@ class PrintTemplate(PrintBase):
 
 
 class PrintStudents(PrintBase):
-    def __init__(self, parent, title, data):
+    def __init__(
+        self, parent: StudentManager | wx.Frame, title: str, data: list
+    ) -> None:
         """Prints a student template.
-        parent = a widget object that works as a parent
-        title = the title of the template
-        data = a list of students
+
+        :param parent: a widget object that works as a parent.
+        :param title: the title of the template.
+        :param data: a list of students.
         """
         super().__init__(parent, title, data)
 
         # Overwrite default values
         self.save_pdf2path = False
 
-    def _get_xmltext(self, template_head):
+    def _get_xmltext(self, template_head: str) -> str:
         # Xml adder
         xml = XMLBase([template_head.lstrip()])
 
@@ -676,14 +721,14 @@ class PrintStudents(PrintBase):
 
         # Add project elements
         xml.add(r"project")
-        attr = conf.p.get_unique_attr()
+        attr = conf.get_active_project().get_unique_attr()
         for key, value in attr:
             xml.add(key, value)
         xml.add(r"/project")
 
         # Add student elements
         xml.add(r"students")
-        for student in sorted(conf.p.students):
+        for student in sorted(conf.get_active_project().students):
             selected = str(int(student in self.data))
             xml.add(r"student", attr={"selected": selected})
 
@@ -698,7 +743,7 @@ class PrintStudents(PrintBase):
 
     # ========== #
 
-    def print_it(self, template=r"stu-list.xsl"):
+    def print_it(self, template: str = r"stu-list.xsl") -> None:
         templatepath = str(conf.TEMPLDIR / template)
         templatename = _("Students")
         try:

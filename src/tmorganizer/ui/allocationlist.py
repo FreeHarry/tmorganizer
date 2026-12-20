@@ -3,14 +3,19 @@
 # MIT License
 # ============================================================================ #
 
-"""Builds the allocation list that shows and filter the current students in the
-main view.
-"""
+"""The list of the filtered students in the main view."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
 
 import wx
 
 from tmorganizer import imglib
 from tmorganizer.ui import baselist
+
+if TYPE_CHECKING:
+    from tmorganizer.ui.panels.allocationpanel import AllocationPanel
 
 COLUMNS = (
     baselist.Column(
@@ -49,7 +54,7 @@ COLUMNS = (
 
 
 class AllocationList(baselist.BaseList):
-    def __init__(self, parent):
+    def __init__(self, parent: AllocationPanel) -> None:
         super().__init__(parent, COLUMNS)
 
         self.set_auto_resize_columns(0)
@@ -57,7 +62,7 @@ class AllocationList(baselist.BaseList):
 
     # ========== #
 
-    def OnGetItemImage(self, item_id):
-        """Overwrites original wx-method"""
-        data = self.get_data_from_index(item_id)
+    def OnGetItemImage(self, item: int) -> int:
+        """Overwrites original wx-method."""
+        data = self.get_data_from_index(item)
         return data.s.get_gui_img()

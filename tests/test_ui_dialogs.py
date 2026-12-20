@@ -7,7 +7,7 @@ import pytest
 import wx
 
 from tests import factory
-from tests.conftest import Evt, Modals, flush_events
+from tests.conftest import Modals, fake, flush_events
 from tmorganizer import conf
 from tmorganizer.core import project, units
 from tmorganizer.ui.dialogs import (
@@ -15,6 +15,7 @@ from tmorganizer.ui.dialogs import (
     importdlg,
     mailformatdlg,
     propdlg,
+    renamedlg,
 )
 
 
@@ -66,16 +67,16 @@ def test_import_time_and_selection(
     frame: wx.Frame, proj: project.Project, modals: Modals
 ) -> None:
     dlg = import_dialog(frame, proj)
-    dlg.time_changed(Evt())
+    dlg.time_changed(fake(wx.CommandEvent))
     assert modals.titles()[-1].startswith("Information")
-    dlg.cache_changed(Evt())
+    dlg.cache_changed(fake(wx.ListEvent))
     assert not dlg.cmb1.IsEnabled()
     select_states(dlg, 0)
-    dlg.cache_changed(Evt())
+    dlg.cache_changed(fake(wx.ListEvent))
     assert dlg.cmb1.IsEnabled()
     dlg.cmb1.SetSelection(2)
     dlg.timectrl.SetTime(18, 30, 15)
-    dlg.time_changed(Evt())
+    dlg.time_changed(fake(wx.CommandEvent))
     (meeting,) = dlg.get_sel_meetings()
     assert meeting.get_dt().weekday() == 2
     assert (meeting.get_dt().hour, meeting.get_dt().minute) == (18, 30)
@@ -85,21 +86,21 @@ def test_import_commit(
     frame: wx.Frame, proj: project.Project, modals: Modals
 ) -> None:
     dlg = import_dialog(frame, proj)
-    dlg.commit(Evt(GetId=wx.ID_OK))
+    dlg.commit(fake(wx.CommandEvent, GetId=wx.ID_OK))
     select_states(dlg, 2)
-    dlg.commit(Evt(GetId=wx.ID_OK))
+    dlg.commit(fake(wx.CommandEvent, GetId=wx.ID_OK))
     assert len(modals.titles()) == 2
     select_states(dlg, 0, 1)
     modals.push(wx.ID_NO)
-    dlg.commit(Evt(GetId=wx.ID_OK))
+    dlg.commit(fake(wx.CommandEvent, GetId=wx.ID_OK))
     assert not modals.ended
     dlg.cmb3.SetSelection(2)
     modals.push(wx.ID_YES)
-    dlg.commit(Evt(GetId=wx.ID_OK))
+    dlg.commit(fake(wx.CommandEvent, GetId=wx.ID_OK))
     assert modals.ended == [wx.ID_OK]
     new, updated, unequal = dlg.get_sel_sep_meetings()
     assert (len(new), len(updated), unequal) == (1, 1, [])
-    assert conf.p.attributes["cur_mimp_tvalues"][1][3] == 2
+    assert conf.get_active_project().attributes["cur_mimp_tvalues"][1][3] == 2
     gaps = [n.gap for n in new[0].iter_all() if isinstance(n, units.JNode)]
     assert 2 in gaps
 
@@ -112,7 +113,7 @@ def enter(value: str) -> Callable[[wx.Dialog], int]:
     """Return an answer for a name dialog entering ``value``."""
 
     def answer(dlg: wx.Dialog) -> int:
-        dlg.tc1.SetValue(value)
+        factory.kind(dlg, renamedlg.NameDialog).tc1.SetValue(value)
         return wx.ID_OK
 
     return answer
@@ -141,10 +142,11 @@ def test_properties_general_and_notes(
     dlg.win1.tc2.SetValue("New description")
     dlg.win5.tc1.SetValue("New notes")
     dlg.win5.cb1.SetValue(True)
-    dlg.page_changed(Evt())
-    dlg.commit(Evt(GetId=wx.ID_OK))
+    dlg.page_changed(fake(wx.BookCtrlEvent))
+    dlg.commit(fake(wx.CommandEvent, GetId=wx.ID_OK))
     assert proj.properties["congregation"] == "Example South"
-    assert proj.students.get(("Gum", "Gustav")).congregation == "Example North"
+    gustav = factory.present(proj.students.get(("Gum", "Gustav")))
+    assert gustav.congregation == "Example North"
     assert proj.properties["notes"] == "New notes"
     assert conf.opt["props/showNotesAtOpen"] is True
     assert dlg.is_modify
@@ -155,16 +157,16 @@ def test_properties_unchanged(
     frame: wx.Frame, proj: project.Project, modals: Modals
 ) -> None:
     dlg = properties(frame, proj)
-    dlg.commit(Evt(GetId=wx.ID_OK))
+    dlg.commit(fake(wx.CommandEvent, GetId=wx.ID_OK))
     assert not dlg.is_modify
-    dlg.close_window(Evt(GetId=wx.ID_CANCEL))
+    dlg.close_window(fake(wx.CommandEvent, GetId=wx.ID_CANCEL))
     assert modals.ended[-1] == wx.ID_CANCEL
 
 
 def test_properties_category_renames(
     frame: wx.Frame, proj: project.Project, modals: Modals
 ) -> None:
-    dora = proj.students.get(("Dogwood", "Dora"))
+    dora = factory.present(proj.students.get(("Dogwood", "Dora")))
     talk = next(n for n in proj.meetings.sorted(True) if n.typ == 6)
     talk.typ = "Interview"
     conversation = next(n for n in proj.meetings.sorted(True) if n.assistants)
@@ -172,7 +174,7 @@ def test_properties_category_renames(
     page = dlg.win2
     modals.pick("Add assistant type")
     modals.push(enter("Helper"))
-    page.popup_menu(Evt(GetEventObject=page.tb1))
+    page.popup_menu(fake(wx.CommandEvent, GetEventObject=page.tb1))
     assistant = next(iter(conversation.assistants))
     conversation.assistants[assistant] = "Helper"
 
@@ -183,14 +185,14 @@ def test_properties_category_renames(
     ):
         select_value(page, old)
         modals.push(enter(new))
-        page.key_stroke(Evt(GetKeyCode=wx.WXK_F2))
+        page.key_stroke(fake(wx.KeyEvent, GetKeyCode=wx.WXK_F2))
     select_value(page, "Lectors")
     modals.push(enter("Lectors"))
     page.rename_item()
     assert modals.titles()[-1].startswith("Error")
     select_value(page, 1)
     page.rename_item()
-    dlg.commit(Evt(GetId=wx.ID_OK))
+    dlg.commit(fake(wx.CommandEvent, GetId=wx.ID_OK))
     assert "Lectors" in dora.groups
     assert talk.typ == "Talk show"
     assert conversation.assistants[assistant] == "Partner"
@@ -200,7 +202,7 @@ def test_properties_category_renames(
 def test_properties_category_add_and_delete(
     frame: wx.Frame, proj: project.Project, modals: Modals
 ) -> None:
-    dora = proj.students.get(("Dogwood", "Dora"))
+    dora = factory.present(proj.students.get(("Dogwood", "Dora")))
     talk = next(n for n in proj.meetings.sorted(True) if n.typ == 6)
     talk.typ = "Interview"
     dlg = properties(frame, proj)
@@ -223,8 +225,8 @@ def test_properties_category_add_and_delete(
     )
     modals.push(wx.ID_NO, wx.ID_YES)
     page.delete_items()
-    page.key_stroke(Evt(GetKeyCode=wx.WXK_DELETE))
-    dlg.commit(Evt(GetId=wx.ID_OK))
+    page.key_stroke(fake(wx.KeyEvent, GetKeyCode=wx.WXK_DELETE))
+    dlg.commit(fake(wx.CommandEvent, GetId=wx.ID_OK))
     assert "Readers" not in dora.groups
     assert talk.typ == 0
     categories = proj.properties["categories"]
@@ -240,13 +242,13 @@ def test_properties_studies(frame: wx.Frame, proj: project.Project) -> None:
     page.tview.SetValue("  1. Reading   aloud \n\n- Good  questions")
     page.trim_studies(None)
     assert page.tview.GetValue() == "Reading aloud\nGood questions"
-    page.check_box1(Evt(IsChecked=False))
+    page.check_box1(fake(wx.CommandEvent, IsChecked=False))
     other = 1 - page.cursel
     page.cmb1.SetSelection(other)
-    page.combo_box1(Evt())
-    page.check_box1(Evt(IsChecked=True))
+    page.combo_box1(fake(wx.CommandEvent))
+    page.check_box1(fake(wx.CommandEvent, IsChecked=True))
     page.focus_text_view()
-    dlg.commit(Evt(GetId=wx.ID_OK))
+    dlg.commit(fake(wx.CommandEvent, GetId=wx.ID_OK))
     assert proj.properties["studies"]["th"] == [
         "Reading aloud",
         "Good questions",
@@ -265,17 +267,17 @@ def test_properties_topics(
     modals.push(enter("Service talks"))
     page.add_category()
     page.tview.SetValue("Zeal")
-    page.combo_box1(Evt(GetString="Public talks"))
+    page.combo_box1(fake(wx.CommandEvent, GetString="Public talks"))
     assert page.tview.GetValue() == "Hope for everyone\nPeace"
     modals.push(enter("Talks"))
     page.rename_category()
     modals.push(wx.ID_NO)
     page.delete_category()
-    page.combo_box1(Evt(GetString="Service talks"))
+    page.combo_box1(fake(wx.CommandEvent, GetString="Service talks"))
     modals.push(wx.ID_YES)
     page.delete_category()
     page.focus_text_view()
-    dlg.commit(Evt(GetId=wx.ID_OK))
+    dlg.commit(fake(wx.CommandEvent, GetId=wx.ID_OK))
     assert proj.properties["topics"] == {
         "Talks": ["Hope for everyone", "Peace"]
     }
@@ -293,7 +295,7 @@ def test_properties_topics_empty(
     modals.push(wx.ID_YES)
     page.delete_category()
     assert page.tview.IsEmpty()
-    dlg.commit(Evt(GetId=wx.ID_OK))
+    dlg.commit(fake(wx.CommandEvent, GetId=wx.ID_OK))
     assert proj.properties["topics"] == {}
 
 
@@ -312,7 +314,7 @@ def test_mail_format_dialog(frame: wx.Frame, offline: list[str]) -> None:
     dlg.set_defaults(None)
     assert dlg.get_subject()
     assert dlg.get_html_message() == conf.NOTIFY_MSG_HTML
-    dlg.commit(Evt(GetId=wx.ID_OK))
+    dlg.commit(fake(wx.CommandEvent, GetId=wx.ID_OK))
     dlg.Destroy()
 
 
@@ -332,8 +334,10 @@ def conflicting(proj: project.Project) -> units.Node:
     reading.name = ("Alder", "Anton")
     reading.assistants = {("Dogwood", "Dora"): 1, ("Cedar", "Clara"): 2}
     day = reading.get_dt().date()
-    proj.students.get(("Dogwood", "Dora")).absences[day, day] = ""
-    proj.students.get(("Alder", "Anton")).amsg = "Only short parts"
+    dora = factory.present(proj.students.get(("Dogwood", "Dora")))
+    dora.absences[day, day] = ""
+    anton = factory.present(proj.students.get(("Alder", "Anton")))
+    anton.amsg = "Only short parts"
     return reading
 
 
@@ -344,14 +348,15 @@ def test_conflicts_shown(
     reading = conflicting(proj)
     shown = []
 
-    def inspect(dlg: wx.Dialog) -> int:
+    def inspect(dialog: wx.Dialog) -> int:
+        dlg = factory.kind(dialog, conflictdlg.ConflictDialog)
         lst = dlg.conflictlist
         for item_id in range(lst.GetItemCount()):
             data = lst.get_data_from_index(item_id)
             shown.append((data.ctyp, data.get_conflict_msg()))
             assert lst.OnGetItemImage(item_id) >= 0
             assert data.get_name2typ()
-        dlg.commit(Evt(GetId=wx.ID_OK))
+        dlg.commit(fake(wx.CommandEvent, GetId=wx.ID_OK))
         return wx.ID_OK
 
     modals.push(inspect)
@@ -363,10 +368,6 @@ def test_conflicts_shown(
     assert conflictdlg.find_conflicts(None, reading, ign_amsg=True) is True
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="find_conflicts looks the meeting up by the node id, never finds it",
-)
 def test_conflicts_ignore_kept_names(
     frame: wx.Frame, proj: project.Project
 ) -> None:

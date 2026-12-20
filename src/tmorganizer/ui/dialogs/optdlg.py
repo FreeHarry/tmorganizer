@@ -5,6 +5,11 @@
 
 """Shows an options dialog."""
 
+from __future__ import annotations
+
+import contextlib
+from typing import TYPE_CHECKING
+
 import ablib.ui.pwddialog
 import ablib.ui.scrollmsgdialog
 import wx
@@ -12,9 +17,12 @@ from ablib.ui import theme
 from ablib.ui.scaling import dlu, fit_notebook_pages
 from wx.lib import intctrl as intctrl
 
-from tmorganizer import conf, i18n, mailing
+from tmorganizer import conf, i18n, mailing, ui
 from tmorganizer.ui.dialogs import mailformatdlg
 from tmorganizer.utils import admin, ubase
+
+if TYPE_CHECKING:
+    from tmorganizer.ui.mainwin import BaseFrame
 
 _lastpage = [0]
 
@@ -22,9 +30,14 @@ _lastpage = [0]
 
 
 class OptionDlg(wx.Dialog):
-    def __init__(self, parent, title, style=wx.DEFAULT_DIALOG_STYLE):
+    def __init__(
+        self,
+        parent: BaseFrame,
+        title: str,
+        style: int = wx.DEFAULT_DIALOG_STYLE,
+    ) -> None:
         super().__init__(parent, -1, title, style=style)
-        self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
+        self.SetIcon(ui.get_main_frame().GetIcon())
 
         self.parent = parent
 
@@ -73,7 +86,7 @@ class OptionDlg(wx.Dialog):
 
         self.CenterOnParent()
 
-    def commit(self, evt):
+    def commit(self, evt: wx.CommandEvent) -> None:
         self.win1.reset_vars()
         self.win2.reset_vars()
         self.win3.reset_vars()
@@ -82,7 +95,7 @@ class OptionDlg(wx.Dialog):
         self.win6.reset_vars()
         self.close_window(evt)
 
-    def close_window(self, evt):
+    def close_window(self, evt: wx.Event) -> None:
         _lastpage[0] = self.nb.GetSelection()
         if self.parent:
             self.EndModal(evt.GetId())
@@ -94,7 +107,7 @@ class OptionDlg(wx.Dialog):
 
 
 class General(wx.Panel):
-    def __init__(self, parent):
+    def __init__(self, parent: wx.Notebook) -> None:
         super().__init__(parent, -1)
 
         # Widgets
@@ -217,15 +230,18 @@ class General(wx.Panel):
 
         self.SetSizer(sizer6)
 
-    def check_box10(self, evt=None):
+    def check_box10(self, evt: wx.CommandEvent | None = None) -> None:
         state = self.cb10.GetValue()
         self.tc1.Enable(state)
         if evt and state:
             msg = _(
-                "This function will minimize file modification conflicts if working in\n"
-                "cloud-synchronized folders. It prevents multiple users from editing\n"
+                "This function will minimize file modification conflicts if "
+                "working in\n"
+                "cloud-synchronized folders. It prevents multiple users from "
+                "editing\n"
                 "the same file at the same time.\n\n"
-                "Ensure the following conditions in order to work properly with it:\n"
+                "Ensure the following conditions in order to work properly "
+                "with it:\n"
                 "- Internet connection is available.\n"
                 "- Cloud application is running.\n"
                 "- Cloud synchronization is active.\n"
@@ -240,7 +256,7 @@ class General(wx.Panel):
 
         evt and evt.Skip()
 
-    def reset_language(self):
+    def reset_language(self) -> None:
         # Set gui language
         lang = i18n.LANGS[self.cmb1.GetSelection()]
         if conf.transl.language != lang:
@@ -250,7 +266,7 @@ class General(wx.Panel):
         printlang = i18n.LANGS_PRINTING[self.cmb2.GetSelection()]
         conf.opt["print/language"] = printlang
 
-    def reset_vars(self):
+    def reset_vars(self) -> None:
         self.reset_language()
         conf.opt["general/autoUpdCheck"] = self.cb1.GetValue()
         conf.opt["general/openLastFile"] = self.cb2.GetValue()
@@ -267,7 +283,7 @@ class General(wx.Panel):
 
 
 class Display(wx.Panel):
-    def __init__(self, parent):
+    def __init__(self, parent: wx.Notebook) -> None:
         super().__init__(parent, -1)
 
         # Widgets
@@ -366,12 +382,12 @@ class Display(wx.Panel):
 
         self.SetSizer(sizer4)
 
-    def check_box5(self, evt):
+    def check_box5(self, evt: wx.CommandEvent) -> None:
         state = self.cb11.GetValue()
         self.sc1.Enable(state)
         evt.Skip()
 
-    def reset_vars(self):
+    def reset_vars(self) -> None:
         conf.opt["display/hideMtgTitle"] = self.cb1.GetValue()
         conf.opt["display/indicate_exact_time"] = self.cb2.GetValue()
         conf.opt["display/show_title_id"] = self.cb3.GetValue()
@@ -384,7 +400,7 @@ class Display(wx.Panel):
 
 
 class Printing(wx.Panel):
-    def __init__(self, parent):
+    def __init__(self, parent: wx.Notebook) -> None:
         super().__init__(parent, -1)
 
         # Widgets
@@ -448,12 +464,12 @@ class Printing(wx.Panel):
 
         self.SetSizer(sizer3)
 
-    def check_box3(self, evt):
+    def check_box3(self, evt: wx.CommandEvent) -> None:
         state = self.cb3.GetValue()
         self.cb4.Enable(state)
         evt.Skip()
 
-    def reset_vars(self):
+    def reset_vars(self) -> None:
         conf.opt["print/userTempDir"] = self.tc1.GetValue()
         conf.opt["print/convCmd"] = self.tc2.GetValue()
         conf.opt["print/ignColors"] = self.cb1.GetValue()
@@ -463,7 +479,7 @@ class Printing(wx.Panel):
 
 
 class Warnings(wx.Panel):
-    def __init__(self, parent):
+    def __init__(self, parent: wx.Notebook) -> None:
         super().__init__(parent, -1)
 
         # Widgets
@@ -565,7 +581,7 @@ class Warnings(wx.Panel):
 
         self.SetSizer(sizer4)
 
-    def reset_vars(self):
+    def reset_vars(self) -> None:
         conf.opt["warning/stdntInPeriod"] = self.cb1.GetValue()
         conf.opt["warning/assistInPeriod"] = self.cb2.GetValue()
         conf.opt["warning/familyNameToStdnt"] = self.cb3.GetValue()
@@ -580,7 +596,7 @@ class Warnings(wx.Panel):
 
 
 class Email(wx.Panel):
-    def __init__(self, parent):
+    def __init__(self, parent: wx.Notebook) -> None:
         super().__init__(parent, -1)
 
         # Widgets
@@ -726,7 +742,7 @@ class Email(wx.Panel):
 
         self.SetSizer(sizer8)
 
-    def edit_email_format(self, evt):
+    def edit_email_format(self, evt: wx.CommandEvent) -> None:
         dlg = mailformatdlg.MailFormatDialog(
             self,
             _("Edit e-mail notification format"),
@@ -739,13 +755,11 @@ class Email(wx.Panel):
         mailing.set_notify_subject(dlg.get_subject())
         mailing.set_notify_msg(dlg.get_html_message())
 
-    def open_logfile(self, evt):
+    def open_logfile(self, evt: wx.CommandEvent) -> None:
         logmsg = ""
         if conf.EMAIL_LOGFILE.exists():
-            try:
+            with contextlib.suppress(OSError):
                 logmsg = conf.EMAIL_LOGFILE.read_text(encoding="utf-8")
-            except OSError:
-                pass
 
         dlg = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
             self,
@@ -756,7 +770,7 @@ class Email(wx.Panel):
         dlg.set_font(ubase.get_mono_font())
         dlg.ShowModal()
 
-    def reset_vars(self):
+    def reset_vars(self) -> None:
         conf.opt["email/userName"] = self.tc1.GetValue()
         conf.opt["email/address"] = self.tc2.GetValue().strip()
         conf.opt["email/smtpHost"] = self.tc3.GetValue().strip()
@@ -777,7 +791,7 @@ class Email(wx.Panel):
 
 
 class Backup(wx.Panel):
-    def __init__(self, parent):
+    def __init__(self, parent: wx.Notebook) -> None:
         super().__init__(parent, -1)
 
         # Widgets
@@ -843,17 +857,17 @@ class Backup(wx.Panel):
 
         self.SetSizer(sizer4)
 
-    def wrap_info(self, width):
+    def wrap_info(self, width: int) -> None:
         """Wrap the info text to width, keeping a small min width."""
         self.st1.SetLabel(self.st1_text)
         self.st1.Wrap(width)
         self.st1.SetMinSize((dlu(self, 200), self.st1.GetBestSize().height))
 
-    def size_change(self, event):
+    def size_change(self, event: wx.SizeEvent) -> None:
         event.Skip()
         wx.CallAfter(self.rewrap_info)
 
-    def rewrap_info(self):
+    def rewrap_info(self) -> None:
         """Rewrap the info text to the width of the text field above."""
         if not self:
             return
@@ -863,7 +877,7 @@ class Backup(wx.Panel):
             self.wrap_info(width)
             self.Layout()
 
-    def reset_vars(self):
+    def reset_vars(self) -> None:
         conf.opt["backup/dirs"] = [
             s.strip() for s in self.tc1.GetValue().strip().split("\n")
         ]

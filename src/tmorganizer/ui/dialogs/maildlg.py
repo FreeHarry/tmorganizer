@@ -5,12 +5,20 @@
 
 """Shows a dialog for sending student notifications."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import ablib.ui.pwddialog
 import wx
 from ablib.ui.scaling import dlu
 
-from tmorganizer import conf
+from tmorganizer import conf, ui
 from tmorganizer.ui import baselist
+
+if TYPE_CHECKING:
+    from tmorganizer.core.agents import Combi
+    from tmorganizer.ui.mainwin import BaseFrame
 
 COLUMNS = (
     baselist.Column(
@@ -58,14 +66,14 @@ COLUMNS = (
 )
 
 
-def get_students_name_and_email(data):
+def get_students_name_and_email(data: Combi) -> str:
     name = data.n.get_name_str()
     if not name:
         return ""
     return f"{name} [{data.s.mailto}]"
 
 
-def get_assistant_names_and_emails(data):
+def get_assistant_names_and_emails(data: Combi) -> str:
     assistants = [
         f"{a.get_name_str()} [{a.mailto}]"
         for a in data.n.get_assistant_students()
@@ -77,7 +85,7 @@ def get_assistant_names_and_emails(data):
 
 
 class NotifyList(baselist.BaseList):
-    def __init__(self, parent):
+    def __init__(self, parent: MailDialog) -> None:
         super().__init__(parent, COLUMNS, size=dlu(parent, (170, 115)))
 
         self.set_auto_resize_columns(1)
@@ -85,22 +93,22 @@ class NotifyList(baselist.BaseList):
 
     # ========== #
 
-    def OnGetItemImage(self, item_id):
-        """Overwrites original wx-method"""
-        data = self.get_data_from_index(item_id)
+    def OnGetItemImage(self, item: int) -> int:
+        """Overwrites original wx-method."""
+        data = self.get_data_from_index(item)
         return data.n.get_gui_img()
 
 
 class MailDialog(wx.Dialog):
     def __init__(
         self,
-        parent,
-        title,
-        combis,
-        password="",
-        globalcomment="",
-        auto_select=False,
-    ):
+        parent: BaseFrame | wx.Frame,
+        title: str,
+        combis: list,
+        password: str = "",
+        globalcomment: str = "",
+        auto_select: bool = False,
+    ) -> None:
         super().__init__(
             parent,
             -1,
@@ -109,7 +117,7 @@ class MailDialog(wx.Dialog):
             (470, 400),
             style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
         )
-        self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
+        self.SetIcon(ui.get_main_frame().GetIcon())
 
         self.parent = parent
         self.combis = combis
@@ -191,29 +199,29 @@ class MailDialog(wx.Dialog):
 
     # ========== #
 
-    def show_comment_field(self, evt=None):
-        state = self.tc1.IsShown() ^ 1
+    def show_comment_field(self, evt: wx.CommandEvent | None = None) -> None:
+        state = not self.tc1.IsShown()
         label = self.btn_com.GetLabel()[1:]
-        self.btn_com.SetLabel((state and "▼" + label) or "▲" + label)
+        self.btn_com.SetLabel(("▼" if state else "▲") + label)
         self.tc1.Show(state)
         if state:
             self.tc1.SetFocus()
         self.Layout()
         self.Refresh()
 
-    def get_password(self):
+    def get_password(self) -> str:
         return self.pwd_field.get_password()
 
-    def get_global_comment(self):
+    def get_global_comment(self) -> str:
         return self.tc1.GetValue()
 
-    def get_selection_data(self):
+    def get_selection_data(self) -> list:
         return self.notifylist.get_selections_data()
 
-    def is_mail_cc(self):
+    def is_mail_cc(self) -> bool:
         return self.cb1.GetValue()
 
-    def commit(self, evt):
+    def commit(self, evt: wx.CommandEvent) -> None:
         if self.notifylist.GetSelectedItemCount():
             self.close_window(evt, wx.ID_OK)
         else:
@@ -225,7 +233,11 @@ class MailDialog(wx.Dialog):
             )
             dlg.ShowModal()
 
-    def close_window(self, evt, returnid=None):
+    def close_window(
+        self,
+        evt: wx.Event,
+        returnid: int | None = None,
+    ) -> None:
         # Save last pos, size and col widhts and states
         conf.opt["dimensions"].save_dim(self)
         conf.opt["email/mailToCc"] = self.is_mail_cc()

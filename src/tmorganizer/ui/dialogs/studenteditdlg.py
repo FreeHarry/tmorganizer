@@ -5,12 +5,14 @@
 
 """Shows a dialog for editing and creating student objects."""
 
+from typing import cast
+
 import wx
 from ablib.ui import theme
 from ablib.ui.scaling import dlu, fit_notebook_pages
 from wx.lib import scrolledpanel as scrollPanel
 
-from tmorganizer import conf, imglib
+from tmorganizer import conf, imglib, ui
 from tmorganizer.core import units
 from tmorganizer.utils import ubase
 
@@ -24,7 +26,7 @@ _lastpage = [0]
 # ============================================================================ #
 
 
-def get_prio_string(prio_id):
+def get_prio_string(prio_id: int) -> str:
     if prio_id == -31:
         label = "*"
     elif not prio_id:
@@ -34,7 +36,7 @@ def get_prio_string(prio_id):
     return label
 
 
-def build_combined_student(students):
+def build_combined_student(students: list) -> units.Student:
     if len(students) <= 1:
         return students[0]
 
@@ -63,9 +65,9 @@ def build_combined_student(students):
     return combined_student
 
 
-def build_combined_student_groups(students):
-    categories = conf.p.properties.get("categories")
-    groups = dict([(g, None) for g in categories.sgroups])
+def build_combined_student_groups(students: list) -> dict:
+    categories = conf.get_active_project().properties.get("categories")
+    groups = dict.fromkeys(categories.sgroups)
     for group in groups:
         for student in students:
             state = groups[group]
@@ -86,14 +88,14 @@ def build_combined_student_groups(students):
 class StudentEditDialog(wx.Dialog):
     def __init__(
         self,
-        parent,
-        students,
-        title=pgettext("Singular", "Edit student"),
-        duplicate=False,
-        style=wx.DEFAULT_DIALOG_STYLE,
-    ):
+        parent: wx.Window | None,
+        students: list,
+        title: str = pgettext("Singular", "Edit student"),
+        duplicate: bool = False,
+        style: int = wx.DEFAULT_DIALOG_STYLE,
+    ) -> None:
         super().__init__(parent, -1, title, (-1, -1), (-1, -1), style=style)
-        self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
+        self.SetIcon(ui.get_main_frame().GetIcon())
 
         # Variables
         self.parent = parent
@@ -157,7 +159,7 @@ class StudentEditDialog(wx.Dialog):
 
     # ========== #
 
-    def reset_title(self, name=""):
+    def reset_title(self, name: str = "") -> None:
         if len(self.students) > 1:
             title = ngettext(
                 "Edit student", "Edit {num} students", len(self.students)
@@ -168,7 +170,7 @@ class StudentEditDialog(wx.Dialog):
             title = f"{self.title_base} - {name}"
         self.SetTitle(title)
 
-    def reset_students(self):
+    def reset_students(self) -> int:
         # Get values from pages
         (
             name,
@@ -201,16 +203,17 @@ class StudentEditDialog(wx.Dialog):
             # Check existence
             oldname = self.student.name
             temp_student = units.Student(name)  # temporary student
-            if self.duplicate or temp_student != self.student:
-                if conf.p.students.has(temp_student):
-                    msgdlg = wx.MessageDialog(
-                        self,
-                        _("Student exists already!"),
-                        _("Error"),
-                        wx.OK | wx.ICON_ERROR,
-                    )
-                    msgdlg.ShowModal()
-                    return ID_CANCEL
+            if (
+                self.duplicate or temp_student != self.student
+            ) and conf.get_active_project().students.has(temp_student):
+                msgdlg = wx.MessageDialog(
+                    self,
+                    _("Student exists already!"),
+                    _("Error"),
+                    wx.OK | wx.ICON_ERROR,
+                )
+                msgdlg.ShowModal()
+                return ID_CANCEL
 
             # Set new attributes
             cmp_attr = self.student.get_cmp_buffer()
@@ -223,7 +226,7 @@ class StudentEditDialog(wx.Dialog):
             self.student.phone_no = phone_no
             self.student.mailto = mailto
             self.student.mode = mode
-            self.student.groups = set(g for g, s in groups.items() if s)
+            self.student.groups = {g for g, s in groups.items() if s}
             self.student.aprio = aprio
             self.student.amsg = amsg
             self.student.comment = comment
@@ -233,23 +236,30 @@ class StudentEditDialog(wx.Dialog):
             if self.duplicate or cmp_attr != cmp_attr_updated:
                 is_changed = ID_UPDATE
 
-            if not self.duplicate:
+            if (
+                not self.duplicate
+                and oldname[0]
+                and self.student.name != oldname
+            ):
                 # Check, if node names should be snchronized
-                if oldname[0] and self.student.name != oldname:
-                    msgdlg = wx.MessageDialog(
-                        self,
-                        _(
-                            "Student name would changed.\n"
-                            "Synchronize affected assignments?"
-                        ),
-                        _("Synchronize?"),
-                        wx.YES_NO | wx.ICON_INFORMATION,
+                msgdlg = wx.MessageDialog(
+                    self,
+                    _(
+                        "Student name would changed.\n"
+                        "Synchronize affected assignments?"
+                    ),
+                    _("Synchronize?"),
+                    wx.YES_NO | wx.ICON_INFORMATION,
+                )
+                if msgdlg.ShowModal() == wx.ID_YES:
+                    # Update nodes
+                    conf.get_active_project().meetings.change_name(
+                        oldname, self.student.name
                     )
-                    if msgdlg.ShowModal() == wx.ID_YES:
-                        # Update nodes
-                        conf.p.meetings.change_name(oldname, self.student.name)
-                        # Update meeting models
-                        conf.p.mmodels.change_name(oldname, self.student.name)
+                    # Update meeting models
+                    conf.get_active_project().mmodels.change_name(
+                        oldname, self.student.name
+                    )
 
         else:
             # Set new attributes; only the changed ones
@@ -298,7 +308,7 @@ class StudentEditDialog(wx.Dialog):
 
         return is_changed
 
-    def commit(self, evt):
+    def commit(self, evt: wx.CommandEvent) -> None:
         value = self.reset_students()
         if value == ID_CANCEL:
             return
@@ -306,7 +316,7 @@ class StudentEditDialog(wx.Dialog):
             evt.SetId(wx.ID_CANCEL)
         self.close_window(evt)
 
-    def close_window(self, evt):
+    def close_window(self, evt: wx.Event) -> None:
         _lastpage[0] = self.nb.GetSelection()
         if self.parent:
             self.EndModal(evt.GetId())
@@ -318,7 +328,7 @@ class StudentEditDialog(wx.Dialog):
 
 
 class Student(wx.Panel):
-    def __init__(self, parent, student):
+    def __init__(self, parent: wx.Notebook, student: units.Student) -> None:
         super().__init__(parent, -1)
 
         # Variables
@@ -482,12 +492,12 @@ class Student(wx.Panel):
 
     # ========== #
 
-    def enable_name_fields(self, state=True):
+    def enable_name_fields(self, state: bool = True) -> None:
         for ctrl in [self.tc1, self.tc2, self.btn_gen_af]:
             ctrl.Enable(state)
 
-    def check_box(self, evt):
-        cb = evt.GetEventObject()
+    def check_box(self, evt: wx.CommandEvent) -> None:
+        cb = cast("wx.CheckBox", evt.GetEventObject())
         cb_inv = self.cb1 if cb == self.cb2 else self.cb2
 
         state = cb.Get3StateValue()
@@ -501,14 +511,17 @@ class Student(wx.Panel):
 
         evt.Skip()
 
-    def change_name(self, evt):
+    def change_name(self, evt: wx.CommandEvent) -> None:
         name = ubase.dispname((self.tc1.GetValue(), self.tc2.GetValue()))
-        self.parent.GetParent().reset_title(name)
+        dlg = cast("StudentEditDialog", self.parent.GetParent())
+        dlg.reset_title(name)
         evt.Skip()
 
-    def abbrv_fristname(self, evt=None):
+    def abbrv_fristname(self, evt: wx.CommandEvent | None = None) -> None:
         familyname = self.tc1.GetValue().strip()
-        exclude = conf.p.students.get_abbreviations(self.student, familyname)
+        exclude = conf.get_active_project().students.get_abbreviations(
+            self.student, familyname
+        )
 
         abrev = self.tc3.GetValue()
         if abrev in exclude:
@@ -516,19 +529,21 @@ class Student(wx.Panel):
         else:
             theme.set_fg(self.tc3, None)
 
-    def gen_firstname_abbreviation(self, evt):
+    def gen_firstname_abbreviation(self, evt: wx.CommandEvent | None) -> None:
         familyname = self.tc1.GetValue().strip()
         firstname = self.tc2.GetValue().strip()
-        exclude = conf.p.students.get_abbreviations(self.student, familyname)
+        exclude = conf.get_active_project().students.get_abbreviations(
+            self.student, familyname
+        )
         abbrevname = ubase.abbrevname(firstname, exclude)
         self.tc3.SetValue(abbrevname)
 
-    def apply_from_proj_properties(self, evt):
-        congregation = conf.p.properties["congregation"]
+    def apply_from_proj_properties(self, evt: wx.CommandEvent | None) -> None:
+        congregation = conf.get_active_project().properties["congregation"]
         self.cb3.Set3StateValue(False)
         self.tc4.SetValue(congregation)
 
-    def get_values(self):
+    def get_values(self) -> tuple:
         name = (self.tc1.GetValue().strip(), self.tc2.GetValue().strip())
         afname = self.tc3.GetValue().strip()
         male = int(self.cb1.Get3StateValue())
@@ -552,7 +567,9 @@ class Student(wx.Panel):
 
 
 class StudentGroups(wx.Panel):
-    def __init__(self, parent, student, groups):
+    def __init__(
+        self, parent: wx.Notebook, student: units.Student, groups: dict
+    ) -> None:
         super().__init__(parent, -1)
 
         # Variables
@@ -575,7 +592,7 @@ class StudentGroups(wx.Panel):
 
         # Add fields to scrolled panel
         self.spanel.SetSizer(sizer2)
-        self.spanel.SetAutoLayout(1)
+        self.spanel.SetAutoLayout(True)
         self.spanel.SetupScrolling()
 
         sizer2 = wx.StaticBoxSizer(stbox1, wx.VERTICAL)
@@ -588,8 +605,12 @@ class StudentGroups(wx.Panel):
 
     # ========== #
 
-    def add_group(self, group, upd_layout=False):
-        global_state = conf.p.properties.get("categories").sgroups[group]
+    def add_group(self, group: int | str, upd_layout: bool = False) -> None:
+        global_state = (
+            conf.get_active_project()
+            .properties.get("categories")
+            .sgroups[group]
+        )
         state = self.groups[group]
         if isinstance(group, int):
             group = conf.STUDENT_GROUPS[group]
@@ -606,7 +627,7 @@ class StudentGroups(wx.Panel):
             self.Layout()
         self.spanel.SetFocus()
 
-    def set_groups(self):
+    def set_groups(self) -> None:
         for n, group in enumerate(self.groups):
             if n == len(conf.STUDENT_GROUPS):
                 self.sizer2.Add(
@@ -617,7 +638,7 @@ class StudentGroups(wx.Panel):
                 )
             self.add_group(group)
 
-    def get_groups(self):
+    def get_groups(self) -> dict:
         groups = {}
         std_groups = conf.STUDENT_GROUPS
         for group, cb in enumerate(self.ctrls):
@@ -630,12 +651,12 @@ class StudentGroups(wx.Panel):
             groups[group] = state
         return groups
 
-    def get_values(self):
+    def get_values(self) -> dict:
         return self.get_groups()
 
 
 class StudentAllocation(wx.Panel):
-    def __init__(self, parent, student):
+    def __init__(self, parent: wx.Notebook, student: units.Student) -> None:
         super().__init__(parent, -1)
 
         # Variables
@@ -715,10 +736,10 @@ class StudentAllocation(wx.Panel):
 
     # ========== #
 
-    def build_student_mode_list(self):
+    def build_student_mode_list(self) -> None:
         # Build student mode buffer
         defaults = conf.STUDENT_MODES
-        self.modes = [k for k in sorted(defaults)]
+        self.modes = sorted(defaults)
         if self.student.mode == conf.JOKER:
             self.modes.insert(0, conf.JOKER)
 
@@ -732,14 +753,14 @@ class StudentAllocation(wx.Panel):
         self.cmb1.Select(sel)
         self.cmb1.Thaw()
 
-    def change_priority(self, evt):
+    def change_priority(self, evt: wx.ScrollEvent | None) -> None:
         self.scroll_label.SetLabel(get_prio_string(self.slider.GetValue()))
 
-    def slider_left_double(self, evt):
+    def slider_left_double(self, evt: wx.MouseEvent | None) -> None:
         self.slider.SetValue(0)
         self.change_priority(None)
 
-    def get_values(self):
+    def get_values(self) -> tuple:
         mode = self.modes[self.cmb1.GetSelection()]
         aprio = self.slider.GetValue() * 10
         amsg = self.tc1.GetValue().rstrip()

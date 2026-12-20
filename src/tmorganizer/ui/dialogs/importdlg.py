@@ -8,10 +8,11 @@
 import datetime
 
 import wx
+import wx.adv
 from ablib.ui.scaling import dlu
 from wx.adv import TimePickerCtrl
 
-from tmorganizer import conf, imglib
+from tmorganizer import conf, imglib, ui
 from tmorganizer.core import units
 from tmorganizer.ui import baselist
 from tmorganizer.utils import ubase
@@ -47,19 +48,21 @@ COLUMNS = (
 
 
 class ImportData:
-    def __init__(self, meeting, lang):
+    def __init__(self, meeting: units.MNode, lang: str) -> None:
         self.meeting = meeting
         self.lang = lang
 
-    def get_state(self):
-        existmeeting = conf.p.meetings.get(self.meeting.get_id())
+    def get_state(self) -> int:
+        existmeeting = conf.get_active_project().meetings.get(
+            self.meeting.get_id()
+        )
         if not existmeeting:
             return 0
         elif existmeeting.is_equal_structure(self.meeting, True):
             return 1
         return 2
 
-    def get_state_str(self):
+    def get_state_str(self) -> str:
         state = self.get_state()
         if state == 0:
             return _("New")
@@ -68,34 +71,33 @@ class ImportData:
         else:
             return _("Existing, unequal!")
 
-    def get_dt_str(self):
+    def get_dt_str(self) -> str:
         return ubase.uts(self.meeting.get_dt(), conf.DT_FORM_NODE)
 
 
 class ImportList(baselist.BaseList):
-    def __init__(self, parent):
+    def __init__(self, parent: wx.StaticBox) -> None:
         super().__init__(parent, COLUMNS, size=dlu(parent, (215, 85)))
 
         self.set_auto_resize_columns(0)
 
-    def OnGetItemImage(self, item_id):
-        """Overwrites original wx-method"""
+    def OnGetItemImage(self, item: int) -> int:
+        """Overwrites original wx-method."""
         return imglib.pos(r"date")
 
-    def OnGetItemAttr(self, item_id):
-        """Overwrites original wx-method"""
-        data = self.get_data_from_index(item_id)
+    def OnGetItemAttr(self, item: int) -> wx.ItemAttr | None:
+        """Overwrites original wx-method."""
+        data = self.get_data_from_index(item)
         state = data.get_state()
-        if state == 2:
-            color = conf.FG_COLOR_INVALID
-        else:
-            color = conf.FG_COLOR_DEFAULT
+        color = conf.FG_COLOR_INVALID if state == 2 else conf.FG_COLOR_DEFAULT
 
-        return self.get_item_attr(item_id, fgcolor=color)
+        return self.get_item_attr(item, fgcolor=color)
 
 
 class ImportDialog(wx.Dialog):
-    def __init__(self, parent, title, epubdata, mtyp):
+    def __init__(
+        self, parent: wx.Frame, title: str, epubdata: list, mtyp: int
+    ) -> None:
         super().__init__(
             parent,
             -1,
@@ -104,7 +106,7 @@ class ImportDialog(wx.Dialog):
             (300, 300),
             style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
         )
-        self.SetIcon(wx.GetApp().GetTopWindow().GetIcon())
+        self.SetIcon(ui.get_main_frame().GetIcon())
 
         self.parent = parent
         self.epubdata = epubdata  # [(meeting, metadata), ..]
@@ -112,8 +114,10 @@ class ImportDialog(wx.Dialog):
 
         self.sel_is_active = True
 
-        tvalues = conf.p.attributes["cur_mimp_tvalues"].get(
-            mtyp, (0, "19:00", 5, 1)
+        tvalues = (
+            conf.get_active_project()
+            .attributes["cur_mimp_tvalues"]
+            .get(mtyp, (0, "19:00", 5, 1))
         )
 
         # Create widgets
@@ -227,7 +231,7 @@ class ImportDialog(wx.Dialog):
 
     # ========== #
 
-    def cache_changed(self, evt):
+    def cache_changed(self, evt: wx.ListEvent) -> None:
         selcount = self.importlist.GetSelectedItemCount()
         selstate = bool(selcount)
         if selstate != self.sel_is_active:
@@ -244,7 +248,7 @@ class ImportDialog(wx.Dialog):
         self.st5.SetLabel(info)
         evt.Skip()
 
-    def time_changed(self, evt):
+    def time_changed(self, evt: wx.CommandEvent | wx.adv.DateEvent) -> None:
         importdata = self.importlist.get_selections_data()
         if not importdata:
             dlg = wx.MessageDialog(
@@ -260,7 +264,7 @@ class ImportDialog(wx.Dialog):
         self.importlist.Refresh()
         evt.Skip()
 
-    def update_meetings(self, importdata):
+    def update_meetings(self, importdata: list) -> None:
         # Correct meeting mtyp and dt
         for data in importdata:
             meeting = data.meeting
@@ -275,10 +279,10 @@ class ImportDialog(wx.Dialog):
             h, m = self.get_hm_tuple()
             meeting.dt = dt.replace(hour=h, minute=m) + wday
 
-    def get_weekday(self):
+    def get_weekday(self) -> int:
         return self.cmb1.GetSelection()
 
-    def get_hm_tuple(self):
+    def get_hm_tuple(self) -> tuple:
         value = self.timectrl.GetTime()
         hm = value[:2]
         if value[2] != 0:
@@ -286,17 +290,17 @@ class ImportDialog(wx.Dialog):
             self.timectrl.SetTime(*hm, 0)
         return hm
 
-    def get_minutes(self):
+    def get_minutes(self) -> int:
         return self.cmb2.GetSelection()
 
-    def get_gap(self):
+    def get_gap(self) -> int:
         return self.cmb3.GetSelection()
 
-    def get_sel_meetings(self):
+    def get_sel_meetings(self) -> list:
         importdata = self.importlist.get_selections_data()
         return [data.meeting for data in importdata]
 
-    def get_sel_sep_meetings(self):
+    def get_sel_sep_meetings(self) -> tuple:
         importdata = self.importlist.get_selections_data()
 
         new_meetings = []
@@ -313,7 +317,7 @@ class ImportDialog(wx.Dialog):
 
         return new_meetings, upd_meetings, unequal_meetings
 
-    def commit(self, evt):
+    def commit(self, evt: wx.CommandEvent) -> None:
         selcount = self.importlist.GetSelectedItemCount()
         (
             new_meetings,
@@ -374,7 +378,11 @@ class ImportDialog(wx.Dialog):
 
         self.close_window(evt, wx.ID_OK)
 
-    def close_window(self, evt, returnid=None):
+    def close_window(
+        self,
+        evt: wx.Event,
+        returnid: int | None = None,
+    ) -> None:
         # Save last pos and size
         conf.opt["dimensions"].save_dim(self)
 
@@ -385,7 +393,9 @@ class ImportDialog(wx.Dialog):
             self.get_minutes(),
             self.get_gap(),
         )
-        conf.p.attributes["cur_mimp_tvalues"][self.mtyp] = tvalues
+        conf.get_active_project().attributes["cur_mimp_tvalues"][self.mtyp] = (
+            tvalues
+        )
 
         # Close
         if self.parent:

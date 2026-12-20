@@ -3,11 +3,12 @@
 # MIT License
 # ============================================================================ #
 
-"""Shows the allocation panel that contains the allocation list and the search
-field.
-"""
+"""The panel with the allocation list and the search field."""
+
+from __future__ import annotations
 
 import re
+from typing import TYPE_CHECKING
 
 import ablib.etc
 import ablib.lrtscheduler
@@ -19,9 +20,13 @@ from tmorganizer.ui import allocationlist, searchctrl
 from tmorganizer.ui.manager import studentmanager
 from tmorganizer.utils import ubase
 
+if TYPE_CHECKING:
+    from tmorganizer.core.units import Node, Student
+    from tmorganizer.ui.mainwin import BaseFrame
+
 
 class AllocationPanel(wx.Panel):
-    def __init__(self, parent):
+    def __init__(self, parent: BaseFrame) -> None:
         super().__init__(parent, -1)
 
         # Variables
@@ -64,18 +69,18 @@ class AllocationPanel(wx.Panel):
 
     # ========== #
 
-    def search(self, evt):
+    def search(self, evt: wx.CommandEvent) -> None:
         self.lrt_scheduler.add_wx(self.parent.update_main_view, tree=False)
         evt.Skip()
 
-    def select_group_and_typ(self, evt):
+    def select_group_and_typ(self, evt: wx.CommandEvent | None) -> None:
         self.parent.show_alloc_filter_dialog(
             updatefunc=self.group_or_typ_is_changed
         )
 
     # ========== #
 
-    def popup_list(self, evt):
+    def popup_list(self, evt: wx.MouseEvent) -> None:
         pos = evt.GetPosition()
         sel = self.allocationlist.select_item_from_point(
             pos, on_item_label=True
@@ -103,7 +108,7 @@ class AllocationPanel(wx.Panel):
         else:
             evt.Skip()
 
-    def popup_list_item(self, evt):
+    def popup_list_item(self, evt: wx.ListEvent) -> None:
         popupmenu = wx.Menu()
 
         item = wx.MenuItem(popupmenu, -1, _("Multi-Allocate"))
@@ -139,30 +144,30 @@ class AllocationPanel(wx.Panel):
 
     # ========== #
 
-    def group_or_typ_is_changed(self):
+    def group_or_typ_is_changed(self) -> None:
         # Update list with new filter.
         self.lrt_scheduler.add_wx(self.parent.update_main_view, tree=False)
 
-    def update_list(self):
-        categories = conf.p.properties["categories"]
+    def update_list(self) -> None:
+        categories = conf.get_active_project().properties["categories"]
 
         # Build name filter function; filters can separated with "|"
         findstr = self.searchc1.GetValue()
         if not findstr:
 
-            def name_filter(x):
+            def name_filter(x: Student) -> bool:
                 return True
 
         else:
             regex = re.compile(ubase.get_enhanced_findstr(findstr), re.I)
 
-            def name_filter(x):
+            def name_filter(x: Student) -> re.Match | None:
                 return regex.match(x.get_name_str())
 
         # Build gender filter function
         gender = conf.opt["alist/gender"]
 
-        def gender_filter(x):
+        def gender_filter(x: Student) -> bool:
             return (
                 not gender
                 or (gender == 1 and x.is_male())
@@ -172,13 +177,13 @@ class AllocationPanel(wx.Panel):
         # Build mode filter function
         mode = conf.opt["alist/studentMode"]
 
-        def mode_filter(x):
+        def mode_filter(x: Student) -> int:
             return x.is_active() or (mode and not x.is_archived())
 
         # Build student scope filter function
         scope = conf.opt["alist/studentScope"]
 
-        def scope_filter(x):
+        def scope_filter(x: Student) -> bool:
             return (
                 (scope == 1 and not x.extern)
                 or (scope == 2 and x.extern)
@@ -189,25 +194,25 @@ class AllocationPanel(wx.Panel):
         sgroups = conf.opt["alist/sgroupsSel"]
         active_sgroups = set(categories.get_active_sgroups()).union([0])
 
-        include1 = set(g for g, v in sgroups.items() if v == 1)
+        include1 = {g for g, v in sgroups.items() if v == 1}
         include1.intersection_update(active_sgroups)  # clear up
-        exclude1 = set(g for g, v in sgroups.items() if v == 2)
+        exclude1 = {g for g, v in sgroups.items() if v == 2}
         exclude1.intersection_update(active_sgroups)  # clear up
-        zero = set([0])
+        zero = {0}
 
         if not include1 and not exclude1:
 
-            def group_filter(x):
+            def group_filter(x: Student) -> bool:
                 return True
 
         elif exclude1 == active_sgroups:
 
-            def group_filter(x):
+            def group_filter(x: Student) -> bool:
                 return False
 
         elif conf.opt["alist/sgroupsLogicOp"]:  # 0 = OR, 1 = AND
 
-            def group_filter(x):
+            def group_filter(x: Student) -> bool:
                 groups = x.groups or zero
                 return (not include1 or include1.issubset(groups)) and (
                     not exclude1 or exclude1.isdisjoint(groups)
@@ -215,7 +220,7 @@ class AllocationPanel(wx.Panel):
 
         elif include1 and exclude1:
 
-            def group_filter(x):
+            def group_filter(x: Student) -> bool:
                 groups = x.groups or zero
                 return not include1.isdisjoint(groups) or not groups.issuperset(
                     exclude1
@@ -223,19 +228,19 @@ class AllocationPanel(wx.Panel):
 
         elif include1:
 
-            def group_filter(x):
+            def group_filter(x: Student) -> bool:
                 groups = x.groups or zero
                 return not include1.isdisjoint(groups)
 
         elif exclude1:
 
-            def group_filter(x):
+            def group_filter(x: Student) -> bool:
                 groups = x.groups or zero
                 return not groups.issuperset(exclude1)
 
-        def _student_filter(s):
+        def _student_filter(s: Student) -> bool:
             self.lrt_scheduler.interrupt(wx_yield=True)
-            return (
+            return bool(
                 gender_filter(s)
                 and mode_filter(s)
                 and scope_filter(s)
@@ -247,24 +252,24 @@ class AllocationPanel(wx.Panel):
         atypes = conf.opt["alist/atypesSel"]
         active_atypes = set(categories.get_active_atypes()).union([0])
 
-        include2 = set(g for g, v in atypes.items() if v == 1)
+        include2 = {g for g, v in atypes.items() if v == 1}
         include2.intersection_update(active_atypes)  # clear up
-        exclude2 = set(g for g, v in atypes.items() if v == 2)
+        exclude2 = {g for g, v in atypes.items() if v == 2}
         exclude2.intersection_update(active_atypes)  # clear up
 
         if not include2 and not exclude2:
 
-            def atype_filter(x):
+            def atype_filter(x: Node) -> bool:
                 return True
 
         elif exclude2 == active_atypes:
 
-            def atype_filter(x):
+            def atype_filter(x: Node) -> bool:
                 return False
 
         else:
 
-            def atype_filter(x):
+            def atype_filter(x: Node) -> bool:
                 return (not include2 or x.typ in include2) and (
                     not exclude2 or x.typ not in exclude2
                 )
@@ -273,24 +278,24 @@ class AllocationPanel(wx.Panel):
         asstypes = conf.opt["alist/asstypesSel"]
         active_asstypes = set(categories.get_active_asstypes()).union([0])
 
-        include3 = set(g for g, v in asstypes.items() if v == 1)
+        include3 = {g for g, v in asstypes.items() if v == 1}
         include3.intersection_update(active_asstypes)  # clear up
-        exclude3 = set(g for g, v in asstypes.items() if v == 2)
+        exclude3 = {g for g, v in asstypes.items() if v == 2}
         exclude3.intersection_update(active_asstypes)  # clear up
 
         if not include3 and not exclude3:
 
-            def asstype_filter(x):
+            def asstype_filter(x: int | str) -> bool:
                 return True
 
         elif exclude3 == active_asstypes:
 
-            def asstype_filter(x):
+            def asstype_filter(x: int | str) -> bool:
                 return False
 
         else:
 
-            def asstype_filter(x):
+            def asstype_filter(x: int | str) -> bool:
                 return (not include3 or x in include3) and (
                     not exclude3 or x not in exclude3
                 )
@@ -298,7 +303,7 @@ class AllocationPanel(wx.Panel):
         # Build node filter function
         node2name = {}
 
-        def _node_filter(node):
+        def _node_filter(node: Node) -> bool:
             self.lrt_scheduler.interrupt(wx_yield=True)
             names = []
             if atype_filter(node):
@@ -314,12 +319,13 @@ class AllocationPanel(wx.Panel):
                         node2name[name] = node
                         ismatch = True
                 return ismatch
+            return False
 
         # Do filter students
-        filt_students = conf.p.students.find(_student_filter)
+        filt_students = conf.get_active_project().students.find(_student_filter)
 
         # Do iterate filtered nodes to build 'node2name' dict
-        conf.p.meetings.find_nodes(_node_filter)
+        conf.get_active_project().meetings.find_nodes(_node_filter)
 
         # Build allocation agents
         student_num = len(filt_students)
@@ -338,7 +344,7 @@ class AllocationPanel(wx.Panel):
 
     # ========== #
 
-    def multi_allocate(self, evt):
+    def multi_allocate(self, evt: wx.CommandEvent) -> None:
         if not conf.p:
             return
 
@@ -347,12 +353,12 @@ class AllocationPanel(wx.Panel):
             data = self.allocationlist.get_all_data()
         self.parent.multi_allocate(data)
 
-    def show_passive_students(self, evt):
+    def show_passive_students(self, evt: wx.CommandEvent) -> None:
         state = conf.opt["alist/studentMode"] ^ 1
         conf.opt["alist/studentMode"] = state
         self.group_or_typ_is_changed()
 
-    def show_student_manager(self, evt):
+    def show_student_manager(self, evt: wx.CommandEvent | None) -> None:
         if not conf.p:
             return
 
@@ -365,14 +371,18 @@ class AllocationPanel(wx.Panel):
             self.parent.set_modify()
         dlg.Destroy()
 
-    def select_all_allocations_to_name(self, evt):
+    def select_all_allocations_to_name(
+        self, evt: wx.CommandEvent | None
+    ) -> None:
         names = self.allocationlist.get_selections_names()
         if not names:
             return
         self.parent.searchc1.SetValue("|".join(names))
         self.parent.mark_all_matches()
 
-    def select_all_allocations_to_famname(self, evt):
+    def select_all_allocations_to_famname(
+        self, evt: wx.CommandEvent | None
+    ) -> None:
         data = self.allocationlist.get_selections_data()
         if not data:
             return
