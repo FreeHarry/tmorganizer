@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """A window to list, edit, remove and print all students of a project."""
 
 import re
@@ -14,9 +9,9 @@ import ablib.ui.msgdialog
 import wx
 from ablib.ui.scaling import dlu
 
-from tmorganizer import conf, imglib, printing, ui
+from tmorganizer import conf, printing, ui
 from tmorganizer.core import units
-from tmorganizer.ui import searchctrl, studentlist
+from tmorganizer.ui import imglib, searchctrl, studentlist
 from tmorganizer.ui.dialogs import checkdlg, studenteditdlg, studentimportdlg
 from tmorganizer.ui.dialogs.studentimportdlg import (
     STATE_ALLOCATE,
@@ -32,6 +27,7 @@ _column_width = []
 _filter_cols = []
 
 # ============================================================================ #
+# Manager
 
 
 class StudentManager(wx.Dialog):
@@ -58,7 +54,6 @@ class StudentManager(wx.Dialog):
         self.focused_student = None
         self.is_modify = False
 
-        # Create LRT-Scheduler
         self.lrt_scheduler = ablib.lrtscheduler.LrtScheduler()
 
         # Toolbars
@@ -90,7 +85,6 @@ class StudentManager(wx.Dialog):
         self.Bind(wx.EVT_TOOL, self.set_filter_columns, item)
         self.choose_filter_cols_item = item
 
-        # Search control
         self.searchc1 = searchctrl.SearchCtrl(self)
         self.searchc1.Bind(wx.EVT_TEXT, self.search)
 
@@ -128,7 +122,6 @@ class StudentManager(wx.Dialog):
         self.tb2.Realize()
         self.tb3.Realize()
 
-        # Set splitter window
         self.splitwin = wx.SplitterWindow(
             self, -1, style=wx.SP_LIVE_UPDATE | wx.SP_3D
         )
@@ -151,7 +144,6 @@ class StudentManager(wx.Dialog):
         # Student details panel
         self.detailswin = detailspanel.DetailsPanel(self.splitwin)
 
-        # Initialize default splitting values
         self.splitwin.SplitVertically(
             self.studentlist, self.detailswin, -dlu(self, 150)
         )
@@ -183,25 +175,20 @@ class StudentManager(wx.Dialog):
         self.SetMinSize(sizer3.ComputeFittingWindowSize(self))
         self.Layout()
 
-        # Set events
         self.Bind(wx.EVT_CLOSE, self.close_window)
         self.Bind(wx.EVT_CHAR_HOOK, self.key_stroke)
 
-        # Set last dimension
         conf.opt["dimensions"].load_dim(self)
         conf.opt["dimensions"].load_dim(self.splitwin)
 
-        # Set initial tool states
         self.set_filter_columns(None, init=True)
         self.show_all_item.Toggle(conf.opt["slist/showAllStudents"])
         self.show_details.Toggle(self.splitwin.IsSplit())
         self.tb3.Realize()
 
-        # Set last label widths
         for col, width in enumerate(_column_width):
             self.studentlist.SetColumnWidth(col, width)
 
-        # Set start view
         if conf.get_active_project().students:
             if select_names:
                 self.update_student_list(select_names)
@@ -251,7 +238,6 @@ class StudentManager(wx.Dialog):
             if len(sel) < len(choices):
                 self.filter_cols.extend(sel)
 
-        # Reset button label
         label = ""
         if self.filter_cols:
             label = f"'{choices[self.filter_cols[0]]}'"
@@ -261,7 +247,6 @@ class StudentManager(wx.Dialog):
         self.tb2.Realize()
         self.Layout()
 
-        # Update list
         if not init:
             self.update_student_list()
 
@@ -355,30 +340,6 @@ class StudentManager(wx.Dialog):
         self.Update()
         evt.Skip()
 
-    def print_submenu(self, popupmenu: wx.Menu) -> None:
-        item = wx.MenuItem(popupmenu, -1, _("Students A4"))
-        popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, self.print_students, item)
-
-    def build_import_menu(self) -> wx.Menu:
-        popupmenu = wx.Menu()
-
-        item = wx.MenuItem(popupmenu, -1, _("Import from Google Csv-files"))
-        popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, self.import_google_csv_contacts, item)
-
-        item = wx.MenuItem(popupmenu, -1, _("Import from Outlook Csv-files"))
-        popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, self.import_outlook_csv_contacts, item)
-
-        item = wx.MenuItem(popupmenu, -1, _("Import from vCard-files"))
-        popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, self.import_vcard_contacts, item)
-
-        return popupmenu
-
-    # ========== #
-
     def cache_changed(self, evt: wx.ListEvent | None) -> None:
         sel = self.studentlist.get_selections()
         selnum = len(sel)
@@ -403,107 +364,6 @@ class StudentManager(wx.Dialog):
             info += f" »» {name}"
         self.st1.SetLabel(info)
         evt and evt.Skip()
-
-    # ========== #
-
-    def update_student_list(self, *args: int | list) -> None:
-        self.lrt_scheduler.add_wx(self.search_to_filter, *args)
-
-    def search_to_filter(self, selection: int | list | None = None) -> None:
-        # Build search filter function; filters can separated with "|"
-        findstr = self.searchc1.GetValue()
-        if not findstr:
-            search_filter = None
-        else:
-            regex = re.compile(ubase.get_enhanced_findstr(findstr), re.I)
-            search_filter = regex.match
-        # Set search columns
-        columns = self.filter_cols
-        if not columns:
-            columns = range(self.studentlist.GetColumnCount())
-
-        # Build student scope filter function
-        scope = conf.opt["slist/studentScope"]
-
-        def scope_filter(x: units.Student) -> bool:
-            return (
-                (scope == 1 and not x.extern)
-                or (scope == 2 and x.extern)
-                or not scope
-            )
-
-        # Searcher
-        def _searcher(student: units.Student) -> bool | None:
-            # First check global showing state
-            if not (conf.opt["slist/showAllStudents"] or student.is_active()):
-                return False
-
-            # Check  student scope filter
-            if not scope_filter(student):
-                return False
-
-            # Second check input filter
-            if not search_filter:
-                return True
-
-            self.lrt_scheduler.interrupt(wx_yield=True)
-
-            # Combine the values of the selected columns, separated by one
-            # blank, to one single search value.
-            value = " ".join(
-                self.studentlist.get_item_text_from_data(student, col)
-                for col in columns
-            )
-            if search_filter(value):
-                return True
-
-        # Find last selection, before update the list
-        if selection is None:
-            selection = self.studentlist.get_selections_names()
-        self.studentlist.update_list(
-            conf.get_active_project().students, _searcher
-        )
-
-        # Set selection, if there is one
-        if isinstance(selection, list):
-            self.studentlist.select_names(*selection)
-        elif isinstance(selection, int):
-            self.studentlist.Select(selection)
-        self.studentlist.ensure_selection_visible()
-        if not self.studentlist.GetSelectedItemCount():
-            self.cache_changed(None)
-        self.studentlist.Refresh()
-
-    def update_details(self) -> None:
-        if self.focused_student:
-            self.detailswin.Enable(True)
-            mapping = self.focused_student.get_unique_attr(True)
-            template = conf.DETAILS_S_TEMPLATE_2
-        else:
-            self.detailswin.Enable(False)
-            mapping = {"msg": conf.JOKER}
-            template = (
-                "<!DOCTYPE html>"
-                "<body>"
-                '<span style="font-weight:bold">'
-                "<font size=+2>$msg</font>"
-                "</span>"
-                "</body>"
-            )
-        replacer = replagent.Replacer(0, escape_var_chars=True)
-        replacer.set_mapping(mapping)
-        msg, _used_vars = replacer.replace(template)
-        self.detailswin.set_page(msg)
-
-    # ========== #
-
-    def get_student_scope_bmp(self, state: int) -> wx.BitmapBundle:
-        if state == 1:
-            return imglib.bundle(r"intern")
-        elif state == 2:
-            return imglib.bundle(r"extern")
-        else:
-            return imglib.bundle(r"global")
 
     def toggle_student_scope(self, evt: wx.CommandEvent) -> None:
         item = self.tb3.GetToolByPos(evt.GetInt())
@@ -548,179 +408,6 @@ class StudentManager(wx.Dialog):
         imp_func = fileio.read_vcard_contacts
         self.import_student_data(imp_func, "VCF")
 
-    def import_student_data(
-        self, imp_func: Callable[..., list], *wildcards: str
-    ) -> None:
-        # Choose import files
-        opendir = str(Path.home())
-        fdlg = wx.FileDialog(
-            self,
-            _("Import student data"),
-            opendir,
-            wildcard=ubase.get_fd_wildcards(*wildcards),
-            style=wx.FD_OPEN | wx.FD_MULTIPLE | wx.FD_FILE_MUST_EXIST,
-        )
-        if fdlg.ShowModal() != wx.ID_OK:
-            return
-        paths = fdlg.GetPaths()
-
-        # Import student data from files
-        try:
-            studentdata = imp_func(*paths)
-        except Exception as err:
-            msgdlg = wx.MessageDialog(
-                self,
-                _("Import failed with error:") + f"\n{err}",
-                _("Import error"),
-                wx.OK | wx.ICON_ERROR,
-            )
-            msgdlg.ShowModal()
-            return
-
-        # Open import dialog
-        dlg = studentimportdlg.ImportDialog(
-            self, _("Import/update student data"), studentdata
-        )
-        if dlg.ShowModal() == wx.ID_OK:
-            studentdata = dlg.get_student_data()
-
-            new_students = set()
-            upd_students = set()
-            for studn in studentdata:
-                name, name_state = studn[0]
-                firstname, firstname_state = studn[1]
-                phone, phone_state = studn[2]
-                email, email_state = studn[3]
-
-                phones = ubase.splitname(phone, ",")
-                emails = ubase.splitname(email, ",")
-
-                # Build searching name pattern
-                if (
-                    name_state == STATE_IGNORE
-                    and firstname_state == STATE_IGNORE
-                ):
-                    continue
-                elif name_state == STATE_IGNORE:
-                    pattern = "*" + firstname
-                elif firstname_state == STATE_IGNORE:
-                    pattern = name + "*"
-                else:
-                    pattern = ubase.joinname((name, firstname))
-
-                # Search existing students
-                students = conf.get_active_project().students.find(
-                    lambda s, pattern=pattern: s.match_name(pattern)
-                )
-
-                # Collect new student
-                if not students:
-                    if name and name_state != STATE_IGNORE:
-                        if firstname_state == STATE_IGNORE:
-                            newstudent = units.Student((name, ""))
-                        else:
-                            newstudent = units.Student((name, firstname))
-                        if phone_state != STATE_IGNORE:
-                            newstudent.phone_no = ubase.joinname(phones, ", ")
-                        if email_state != STATE_IGNORE:
-                            newstudent.mailto = ubase.joinname(emails, ", ")
-                        new_students.add(newstudent)
-                    continue
-
-                # Update existing students
-                for student in students:
-                    updstudent = student.get_deepcopy()
-
-                    # Update phone
-                    if (
-                        phone_state == STATE_ALLOCATE and not student.phone_no
-                    ) or phone_state == STATE_REPLACE:
-                        updstudent.phone_no = ubase.joinname(phones, ", ")
-                    elif phone_state == STATE_COMBINE:
-                        updphones = ubase.splitname(updstudent.phone_no, ",")
-                        for p in phones:
-                            if p not in updphones:
-                                updphones.append(p)
-                        updstudent.phone_no = ubase.joinname(updphones, ", ")
-
-                    # Update email
-                    if (
-                        email_state == STATE_ALLOCATE and not student.mailto
-                    ) or email_state == STATE_REPLACE:
-                        updstudent.mailto = ubase.joinname(emails, ", ")
-                    elif email_state == STATE_COMBINE:
-                        updmails = ubase.splitname(updstudent.mailto, ",")
-                        for e in emails:
-                            if e not in updmails:
-                                updmails.append(e)
-                        updstudent.mailto = ubase.joinname(updmails, ", ")
-
-                    # Put to update queue if something changed
-                    if (
-                        updstudent.phone_no != student.phone_no
-                        or updstudent.mailto != student.mailto
-                    ):
-                        upd_students.add(updstudent)
-
-            # Show import choice
-            msg_n = ngettext(
-                "add one new", "add {num} new", len(new_students)
-            ).format(num=len(new_students))
-            msg_u = ngettext(
-                "update one existing",
-                "update {num} existing",
-                len(upd_students),
-            ).format(num=len(upd_students))
-
-            msgdlg = ablib.ui.msgdialog.MsgDlg(
-                self,
-                _("Select, which students you want to import ..."),
-                _("Import choice"),
-                checks=[(msg_n, bool(new_students)), (msg_u, False)],
-                style=wx.OK | wx.CANCEL | wx.ICON_QUESTION,
-            )
-            msgdlg.CenterOnParent()
-            if msgdlg.ShowModal() == wx.ID_CANCEL:
-                return
-
-            # Do import and update
-            if msgdlg.get_check_box_state(0):
-                for newstudent in sorted(new_students):
-                    conf.get_active_project().students.set(newstudent)
-                    self.studentlist.append_virtual_item(newstudent)
-            else:
-                new_students.clear()
-            if msgdlg.get_check_box_state(1):
-                for updstudent in upd_students:
-                    oldstudent = conf.get_active_project().students.get(
-                        updstudent.get_id()
-                    )
-                    oldstudent.__dict__.update(updstudent.__dict__)
-            else:
-                upd_students.clear()
-
-            # Reset list and refresh
-            if new_students or upd_students:
-                conf.get_active_project().students.update_core_buffers()
-                self.update_details()
-                self.studentlist.Refresh()
-                self.is_modify = True
-                self.studentlist.select_data(*upd_students.union(new_students))
-                self.studentlist.ensure_selection_visible()
-            else:
-                self.studentlist.select_all(False)
-            self.studentlist.SetFocus()
-
-            # Info message
-            msg = _("Imported students: {add} added and {mod} updated!")
-            msg = msg.format(mod=len(upd_students), add=len(new_students))
-            msgdlg = wx.MessageDialog(
-                self, msg, _("Summary"), wx.OK | wx.ICON_INFORMATION
-            )
-            msgdlg.ShowModal()
-
-        dlg.Destroy()
-
     def add_new_student(self, evt: wx.CommandEvent | None) -> None:
         student = units.Student()
         dlg = studenteditdlg.StudentEditDialog(
@@ -760,7 +447,6 @@ class StudentManager(wx.Dialog):
                 c += 1
             student.name = name
 
-            # Open the dialog
             dlg = studenteditdlg.StudentEditDialog(
                 self, [student], _("Duplicate student"), duplicate=True
             )
@@ -799,13 +485,11 @@ class StudentManager(wx.Dialog):
         if not self.studentlist.GetItemCount():
             return
 
-        # Collect students
         if not self.studentlist.GetSelectedItemCount():
             students = self.studentlist.get_all_data()
         else:
             students = self.studentlist.get_selections_data()
 
-        # Show info message
         msg = ngettext(
             "Set abbreviation for this student?",
             "Set abbreviations for {num} students?",
@@ -828,7 +512,6 @@ class StudentManager(wx.Dialog):
 
         reset_existed = msgdlg.get_check_box_state(0)
 
-        # Start updating/generating
         self.studentlist.Freeze()
 
         # First clear existing ones, if reset is active
@@ -860,13 +543,11 @@ class StudentManager(wx.Dialog):
         if not self.studentlist.GetItemCount():
             return
 
-        # Collect students
         if not self.studentlist.GetSelectedItemCount():
             students = self.studentlist.get_all_data()
         else:
             students = self.studentlist.get_selections_data()
 
-        # Print it as pdf
         title = _("Print Students")
         prtmp = printing.PrintStudents(self, title, students)
         prtmp.print_it()
@@ -877,12 +558,10 @@ class StudentManager(wx.Dialog):
         # Terminate lrt scheduler
         self.lrt_scheduler.terminate()
 
-        # Save last label widths
         _column_width.clear()
         for col in range(self.studentlist.GetColumnCount()):
             _column_width.append(self.studentlist.GetColumnWidth(col))
 
-        # Save dimension
         conf.opt["dimensions"].save_dim(self)
         conf.opt["dimensions"].save_dim(self.splitwin)
 
@@ -890,3 +569,284 @@ class StudentManager(wx.Dialog):
             self.EndModal(evt.GetId())
         else:
             self.Destroy()
+
+    # ========== #
+
+    def print_submenu(self, popupmenu: wx.Menu) -> None:
+        item = wx.MenuItem(popupmenu, -1, _("Students A4"))
+        popupmenu.Append(item)
+        self.Bind(wx.EVT_MENU, self.print_students, item)
+
+    def build_import_menu(self) -> wx.Menu:
+        popupmenu = wx.Menu()
+
+        item = wx.MenuItem(popupmenu, -1, _("Import from Google Csv-files"))
+        popupmenu.Append(item)
+        self.Bind(wx.EVT_MENU, self.import_google_csv_contacts, item)
+
+        item = wx.MenuItem(popupmenu, -1, _("Import from Outlook Csv-files"))
+        popupmenu.Append(item)
+        self.Bind(wx.EVT_MENU, self.import_outlook_csv_contacts, item)
+
+        item = wx.MenuItem(popupmenu, -1, _("Import from vCard-files"))
+        popupmenu.Append(item)
+        self.Bind(wx.EVT_MENU, self.import_vcard_contacts, item)
+
+        return popupmenu
+
+    def update_student_list(self, *args: int | list) -> None:
+        self.lrt_scheduler.add_wx(self.search_to_filter, *args)
+
+    def search_to_filter(self, selection: int | list | None = None) -> None:
+        # Build search filter function; filters can separated with "|"
+        findstr = self.searchc1.GetValue()
+        if not findstr:
+            search_filter = None
+        else:
+            regex = re.compile(ubase.get_enhanced_findstr(findstr), re.I)
+            search_filter = regex.match
+        columns = self.filter_cols
+        if not columns:
+            columns = range(self.studentlist.GetColumnCount())
+
+        scope = conf.opt["slist/studentScope"]
+
+        def scope_filter(x: units.Student) -> bool:
+            return (
+                (scope == 1 and not x.extern)
+                or (scope == 2 and x.extern)
+                or not scope
+            )
+
+        # Searcher
+        def _searcher(student: units.Student) -> bool | None:
+            # First check global showing state
+            if not (conf.opt["slist/showAllStudents"] or student.is_active()):
+                return False
+
+            if not scope_filter(student):
+                return False
+
+            # Second check input filter
+            if not search_filter:
+                return True
+
+            self.lrt_scheduler.interrupt(wx_yield=True)
+
+            # Combine the values of the selected columns, separated by one
+            # blank, to one single search value.
+            value = " ".join(
+                self.studentlist.get_item_text_from_data(student, col)
+                for col in columns
+            )
+            if search_filter(value):
+                return True
+
+        if selection is None:
+            selection = self.studentlist.get_selections_names()
+        self.studentlist.update_list(
+            conf.get_active_project().students, _searcher
+        )
+
+        if isinstance(selection, list):
+            self.studentlist.select_names(*selection)
+        elif isinstance(selection, int):
+            self.studentlist.Select(selection)
+        self.studentlist.ensure_selection_visible()
+        if not self.studentlist.GetSelectedItemCount():
+            self.cache_changed(None)
+        self.studentlist.Refresh()
+
+    def update_details(self) -> None:
+        if self.focused_student:
+            self.detailswin.Enable(True)
+            mapping = self.focused_student.get_unique_attr(True)
+            template = conf.DETAILS_S_TEMPLATE_2
+        else:
+            self.detailswin.Enable(False)
+            mapping = {"msg": conf.JOKER}
+            template = (
+                "<!DOCTYPE html>"
+                "<body>"
+                '<span style="font-weight:bold">'
+                "<font size=+2>$msg</font>"
+                "</span>"
+                "</body>"
+            )
+        replacer = replagent.Replacer(0, escape_var_chars=True)
+        replacer.set_mapping(mapping)
+        msg, _used_vars = replacer.replace(template)
+        self.detailswin.set_page(msg)
+
+    # ========== #
+
+    def get_student_scope_bmp(self, state: int) -> wx.BitmapBundle:
+        if state == 1:
+            return imglib.bundle(r"intern")
+        elif state == 2:
+            return imglib.bundle(r"extern")
+        else:
+            return imglib.bundle(r"global")
+
+    def import_student_data(
+        self, imp_func: Callable[..., list], *wildcards: str
+    ) -> None:
+        # Choose import files
+        opendir = str(Path.home())
+        fdlg = wx.FileDialog(
+            self,
+            _("Import student data"),
+            opendir,
+            wildcard=ubase.get_fd_wildcards(*wildcards),
+            style=wx.FD_OPEN | wx.FD_MULTIPLE | wx.FD_FILE_MUST_EXIST,
+        )
+        if fdlg.ShowModal() != wx.ID_OK:
+            return
+        paths = fdlg.GetPaths()
+
+        try:
+            studentdata = imp_func(*paths)
+        # Boundary of a user action: any error goes to the user.
+        except Exception as err:  # noqa: BLE001
+            msgdlg = wx.MessageDialog(
+                self,
+                _("Import failed with error:") + f"\n{err}",
+                _("Import error"),
+                wx.OK | wx.ICON_ERROR,
+            )
+            msgdlg.ShowModal()
+            return
+
+        dlg = studentimportdlg.ImportDialog(
+            self, _("Import/update student data"), studentdata
+        )
+        if dlg.ShowModal() == wx.ID_OK:
+            studentdata = dlg.get_student_data()
+
+            new_students = set()
+            upd_students = set()
+            for studn in studentdata:
+                name, name_state = studn[0]
+                firstname, firstname_state = studn[1]
+                phone, phone_state = studn[2]
+                email, email_state = studn[3]
+
+                phones = ubase.splitname(phone, ",")
+                emails = ubase.splitname(email, ",")
+
+                if (
+                    name_state == STATE_IGNORE
+                    and firstname_state == STATE_IGNORE
+                ):
+                    continue
+                elif name_state == STATE_IGNORE:
+                    pattern = "*" + firstname
+                elif firstname_state == STATE_IGNORE:
+                    pattern = name + "*"
+                else:
+                    pattern = ubase.joinname((name, firstname))
+
+                students = conf.get_active_project().students.find(
+                    lambda s, pattern=pattern: s.match_name(pattern)
+                )
+
+                if not students:
+                    if name and name_state != STATE_IGNORE:
+                        if firstname_state == STATE_IGNORE:
+                            newstudent = units.Student((name, ""))
+                        else:
+                            newstudent = units.Student((name, firstname))
+                        if phone_state != STATE_IGNORE:
+                            newstudent.phone_no = ubase.joinname(phones, ", ")
+                        if email_state != STATE_IGNORE:
+                            newstudent.mailto = ubase.joinname(emails, ", ")
+                        new_students.add(newstudent)
+                    continue
+
+                for student in students:
+                    updstudent = student.get_deepcopy()
+
+                    if (
+                        phone_state == STATE_ALLOCATE and not student.phone_no
+                    ) or phone_state == STATE_REPLACE:
+                        updstudent.phone_no = ubase.joinname(phones, ", ")
+                    elif phone_state == STATE_COMBINE:
+                        updphones = ubase.splitname(updstudent.phone_no, ",")
+                        for p in phones:
+                            if p not in updphones:
+                                updphones.append(p)
+                        updstudent.phone_no = ubase.joinname(updphones, ", ")
+
+                    if (
+                        email_state == STATE_ALLOCATE and not student.mailto
+                    ) or email_state == STATE_REPLACE:
+                        updstudent.mailto = ubase.joinname(emails, ", ")
+                    elif email_state == STATE_COMBINE:
+                        updmails = ubase.splitname(updstudent.mailto, ",")
+                        for e in emails:
+                            if e not in updmails:
+                                updmails.append(e)
+                        updstudent.mailto = ubase.joinname(updmails, ", ")
+
+                    # Put to update queue if something changed
+                    if (
+                        updstudent.phone_no != student.phone_no
+                        or updstudent.mailto != student.mailto
+                    ):
+                        upd_students.add(updstudent)
+
+            msg_n = ngettext(
+                "add one new", "add {num} new", len(new_students)
+            ).format(num=len(new_students))
+            msg_u = ngettext(
+                "update one existing",
+                "update {num} existing",
+                len(upd_students),
+            ).format(num=len(upd_students))
+
+            msgdlg = ablib.ui.msgdialog.MsgDlg(
+                self,
+                _("Select, which students you want to import ..."),
+                _("Import choice"),
+                checks=[(msg_n, bool(new_students)), (msg_u, False)],
+                style=wx.OK | wx.CANCEL | wx.ICON_QUESTION,
+            )
+            msgdlg.CenterOnParent()
+            if msgdlg.ShowModal() == wx.ID_CANCEL:
+                return
+
+            if msgdlg.get_check_box_state(0):
+                for newstudent in sorted(new_students):
+                    conf.get_active_project().students.set(newstudent)
+                    self.studentlist.append_virtual_item(newstudent)
+            else:
+                new_students.clear()
+            if msgdlg.get_check_box_state(1):
+                for updstudent in upd_students:
+                    oldstudent = conf.get_active_project().students.get(
+                        updstudent.get_id()
+                    )
+                    oldstudent.__dict__.update(updstudent.__dict__)
+            else:
+                upd_students.clear()
+
+            if new_students or upd_students:
+                conf.get_active_project().students.update_core_buffers()
+                self.update_details()
+                self.studentlist.Refresh()
+                self.is_modify = True
+                self.studentlist.select_data(*upd_students.union(new_students))
+                self.studentlist.ensure_selection_visible()
+            else:
+                self.studentlist.select_all(False)
+            self.studentlist.SetFocus()
+
+            # Info message
+            msg = _("Imported students: {add} added and {mod} updated!")
+            msg = msg.format(mod=len(upd_students), add=len(new_students))
+            msgdlg = wx.MessageDialog(
+                self, msg, _("Summary"), wx.OK | wx.ICON_INFORMATION
+            )
+            msgdlg.ShowModal()
+
+        dlg.Destroy()

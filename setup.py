@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """The setup module for this project.
 
 For more info about packaging see:

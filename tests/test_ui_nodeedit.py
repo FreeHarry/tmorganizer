@@ -14,6 +14,9 @@ from tmorganizer.core import project, units
 from tmorganizer.ui.dialogs import nameeditdlg, nodeeditdlg, studenteditdlg
 from tmorganizer.utils import ubase
 
+# ============================================================================ #
+# Helpers
+
 
 def ok() -> wx.CommandEvent:
     """Return a fresh OK button event; commit may change its id."""

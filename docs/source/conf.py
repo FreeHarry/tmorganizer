@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Configuration file for the Sphinx documentation builder."""
 
 import os

@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Shows a rename dialog for various types of data."""
 
 from collections.abc import Callable
@@ -11,6 +6,9 @@ import wx
 from ablib.ui.scaling import dlu
 
 from tmorganizer import ui
+
+# ============================================================================ #
+# Dialog
 
 
 class NameDialog(wx.Dialog):
@@ -85,6 +83,22 @@ class NameDialog(wx.Dialog):
 
     # ========== #
 
+    def commit(self, evt: wx.CommandEvent) -> None:
+        newname = self.get_value()
+        if (not self.allow_empty_value and not newname) or (
+            self.name_collision_func and self.name_collision_func(newname)
+        ):
+            return
+        self.close_window(evt)
+
+    def close_window(self, evt: wx.Event) -> None:
+        if self.parent:
+            self.EndModal(evt.GetId())
+        else:
+            self.Destroy()
+
+    # ========== #
+
     def set_allow_empty_value(self, state: bool = True) -> None:
         self.allow_empty_value = state
 
@@ -100,17 +114,3 @@ class NameDialog(wx.Dialog):
 
     def get_check_box1_value(self) -> bool:
         return self.cb1.GetValue()
-
-    def commit(self, evt: wx.CommandEvent) -> None:
-        newname = self.get_value()
-        if (not self.allow_empty_value and not newname) or (
-            self.name_collision_func and self.name_collision_func(newname)
-        ):
-            return
-        self.close_window(evt)
-
-    def close_window(self, evt: wx.Event) -> None:
-        if self.parent:
-            self.EndModal(evt.GetId())
-        else:
-            self.Destroy()

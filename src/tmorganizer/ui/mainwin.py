@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Contains the main window."""
 
 import contextlib
@@ -17,7 +12,7 @@ import threading
 import time
 from collections.abc import Callable
 from pathlib import Path
-from typing import cast
+from typing import cast, override
 
 import ablib.etc
 import ablib.ospath
@@ -34,10 +29,10 @@ import wx.aui as aui
 from ablib.ui import theme
 from ablib.ui.scaling import dlu
 
-from tmorganizer import PKG_INFO, conf, i18n, imglib, mailing
+from tmorganizer import PKG_INFO, conf, i18n, mailing
 from tmorganizer.core import agents, project, units
 from tmorganizer.parsing import epubparser
-from tmorganizer.ui import dragging, nodelist, scheduletree, searchctrl
+from tmorganizer.ui import dragging, imglib, nodelist, scheduletree, searchctrl
 from tmorganizer.ui.dialogs import (
     allocdlg,
     allocfilterdlg,
@@ -69,6 +64,7 @@ from tmorganizer.utils import (
 logger = logging.getLogger(__name__)
 
 # ============================================================================ #
+# Main window
 
 
 class BaseFrame(wx.Frame):
@@ -106,11 +102,9 @@ class BaseFrame(wx.Frame):
             "user": [],
         }
 
-        # Set program icon
         if conf.APPICON.exists():
             self.SetIcon(wx.Icon(str(conf.APPICON), wx.BITMAP_TYPE_ICO))
 
-        # Set menubar
         self.menubar = wx.MenuBar()
 
         # Menu 1
@@ -368,15 +362,12 @@ class BaseFrame(wx.Frame):
         self.menu7.Append(item)
         self.Bind(wx.EVT_MENU, self.show_about, item)
 
-        # Set menu-bar
         self.SetMenuBar(self.menubar)
 
-        # Set status bar
         self.sb = ablib.ui.statusbar.Statusbar(self, 3)
         self.SetStatusBar(self.sb)
         self.SetStatusBarPane(-1)
 
-        # Create progress view
         self.g1 = wx.Gauge(self.sb, -1)
         self.sb.set_child(0, self.g1)
         self.sb.show_children(0, state=False)
@@ -390,7 +381,6 @@ class BaseFrame(wx.Frame):
             option=conf.opt["display/theme"],
         )
 
-        # Set statusbar timer
         self.timer = wx.PyTimer(self.notify_time)
         self.timer.Start(1000)
         self.notify_time()
@@ -398,7 +388,6 @@ class BaseFrame(wx.Frame):
             2, space=dlu(self, 20)
         )  # initialize the field width for the timer
 
-        # Set window manager
         self.mgr = aui.AuiManager(
             flags=aui.AUI_MGR_DEFAULT | aui.AUI_MGR_LIVE_RESIZE
         )
@@ -410,7 +399,6 @@ class BaseFrame(wx.Frame):
         # Tree, list, panel, details
         self.schedulepanel = schedulepanel.SchedulePanel(self)
         self.scheduletree = self.schedulepanel.scheduletree
-        # Add print menu to file menu
         self.schedulepanel.print_submenu(self.m1_submenu1)
 
         self.allocationpanel = allocationpanel.AllocationPanel(self)
@@ -441,10 +429,8 @@ class BaseFrame(wx.Frame):
         # Handle scrolling over windows haven't focus
         wx.GetApp().Bind(wx.EVT_MOUSEWHEEL, self.app_mouse_wheel)
 
-        # Set events
         self.Bind(wx.EVT_CLOSE, self.close_window)
 
-        # Add toolbar
         self.tb1 = aui.AuiToolBar(
             self,
             -1,
@@ -651,7 +637,6 @@ class BaseFrame(wx.Frame):
 
         self.tb1.AddSeparator()
 
-        # Search field and controls
         idn = wx.NewIdRef()
         bmp = imglib.bundle(r"sel-columns")
         self.tb1.AddTool(
@@ -752,7 +737,6 @@ class BaseFrame(wx.Frame):
 
         self.tb1.Realize()
 
-        # Add toolbar panes
         self.mgr.AddPane(
             self.tb1,
             aui.AuiPaneInfo()
@@ -771,7 +755,6 @@ class BaseFrame(wx.Frame):
         self.perspectives = {}
         self.perspectives[0] = self.mgr.SavePerspective()  # empty perspective
 
-        # Add further panes
         self.mgr.AddPane(
             self.schedulepanel,
             aui.AuiPaneInfo()
@@ -839,7 +822,6 @@ class BaseFrame(wx.Frame):
             .Name("DetailsPanel"),
         )
 
-        # Save/create standard layouts (perspectives)
         self.perspectives[1] = self.mgr.SavePerspective()
 
         self.mgr.GetPane(self.nodelist).Bottom()
@@ -870,7 +852,6 @@ class BaseFrame(wx.Frame):
         # Set empty layout (perspective) as startup default
         self.mgr.LoadPerspective(self.perspectives[0], False)
 
-        # Load/set last dimension
         self.SetMinSize(self.GetSize())
         self.Fit()
         conf.opt["dimensions"].load_dim(self)
@@ -891,11 +872,9 @@ class BaseFrame(wx.Frame):
                 [self.open_project_direct, (conf.opt["lastFile"],)]
             )
 
-        # Add 'check updates' to start buffer
         if conf.opt["general/autoUpdCheck"]:
             start_func.append([self.check_for_updates, (None, True)])
 
-        # Do start initial functions
         def execute_start_func() -> None:
             for func, args in start_func:
                 func(*args)
@@ -1004,166 +983,6 @@ class BaseFrame(wx.Frame):
             self.search_in_schedule()
         evt.Skip()
 
-    # ========== #
-
-    def start_threads(self) -> None:
-        # Threads are only active at an opened project. They will be
-        # closed/restarted at closing/opening projects.
-
-        # 1. thread controls the notify automatic
-        # Loading bitmaps outside the thread; do it inside can cause a crash!
-        thread_1 = asynchro.MonitorThread(
-            self.notify_automatic,
-            "NotifyAutomatic",
-            (imglib.bundle(r"notify"), imglib.bundle(r"notify-green")),
-        )
-
-        # 2. thread controls the cloud checking
-        # Loading bitmaps outside the thread; do it inside can cause a crash!
-        thread_2 = asynchro.MonitorThread(
-            self.cloud_checker,
-            "CloudChecker",
-            (
-                imglib.bundle(r"write-on"),
-                imglib.bundle(r"write-off"),
-                imglib.bundle(r"write-refresh"),
-            ),
-        )
-
-        # Start threads
-        self.threads = {}
-        for thread in [thread_1, thread_2]:
-            thread.daemon = True
-            thread.start()
-            self.threads[thread.name] = thread
-            logger.debug("Thread '%s' started.", thread.name)
-
-    def terminate_threads(self) -> None:
-        while self.threads:
-            name, thread = self.threads.popitem()
-            if thread:
-                thread.terminate()
-                thread.join()
-                logger.debug("Thread '%s' terminated.", name)
-
-    # ========== #
-
-    def notify_time(self) -> None:
-        st = ubase.uts(datetime.datetime.now(), conf.DT_FORM_STD_LONG)
-        self.sb.SetStatusText(st, 2)
-
-    def get_cur_work_dir(self) -> str:
-        return conf.opt["lastDir"]
-
-    def set_progress(
-        self, curval: int = 0, maxval: int = 0, reset: bool = False
-    ) -> None:
-        if maxval:
-            self.progressbar.reset(maxval)
-            self.g1.Show()
-            self.g1.Refresh()
-        elif reset:
-            self.g1.Hide()
-        else:
-            self.progressbar.set(curval)
-
-    def build_lmm_import_submenu(self) -> wx.Menu:
-        submenu = wx.Menu()
-
-        item = wx.MenuItem(submenu, -1, _("Auto detect language..."))
-        submenu.Append(item)
-        self.Bind(wx.EVT_MENU, self.import_lm_meetings, item)
-
-        submenu.AppendSeparator()
-        tparser = [
-            (i18n.get_lang_name(p), p) for p in epubparser.SUPPORTED_LANGUAGES
-        ]
-        for n, p in sorted(tparser, key=lambda x: x[0]):
-            item = wx.MenuItem(submenu, -1, f"{n}...")
-            submenu.Append(item)
-            self.Bind(
-                wx.EVT_MENU, ablib.etc.rfunc(self.import_lm_meetings, p), item
-            )
-
-        return submenu
-
-    def create_backup(self, fpath: str) -> None:
-        if not conf.opt["backup/dirs"]:
-            return
-        try:
-            # Collect proper backupdirs
-            backupdirs = []
-            for backupdir in conf.opt["backup/dirs"]:
-                if not backupdir or backupdir.startswith("#"):
-                    continue
-                backupdir = ubase.get_abs_dir(
-                    backupdir, cwd=conf.CONFIGDIR_USER
-                )
-                if fpath.lower().startswith(backupdir.lower()):
-                    return  # file is already a backup!
-                elif backupdir not in backupdirs:
-                    backupdirs.append(backupdir)
-
-            # Save file to backupdirs
-            maxnum = conf.opt["backup/maxnum"]
-            dtstr = ubase.uts(datetime.datetime.now(), "%Y-%m-%d-%H-%M-%S")
-            for backupdir in backupdirs:
-                # Create backup root
-                if maxnum and not Path(backupdir).exists():
-                    Path(backupdir).mkdir(parents=True)
-
-                if backupdir and Path(backupdir).exists():
-                    # Build subdir and name
-                    path = str(Path(fpath).with_suffix(""))
-                    base = Path(path).name
-                    subdir = re.sub(r"[\\/:]+", "-", path)
-                    name = f"{base}_{dtstr}.backup.tmo"
-
-                    # Ensure the backup path will be no longer than 260 chars
-                    max_subdir_len = 260 - len(backupdir) - len(name) - 2
-                    subdir = ablib.ospath.trimname(
-                        subdir, max_subdir_len, side="C"
-                    )
-
-                    # Extend backup dir with subdir and create it
-                    backupdir = str(Path(backupdir, subdir))
-                    if maxnum and not Path(backupdir).exists():
-                        Path(backupdir).mkdir(parents=True)
-
-                    # Check if last file would changed; skip hidden files
-                    # like glob.glob did
-                    backups = [
-                        str(p)
-                        for p in Path(backupdir).glob("*.backup.tmo")
-                        if not p.name.startswith(".")
-                    ]
-                    backups = sorted(
-                        backups, key=lambda x: Path(x).stat().st_mtime
-                    )
-
-                    # Create new backup, if file was changed
-                    if (maxnum and not backups) or int(
-                        Path(fpath).stat().st_mtime
-                    ) != int(Path(backups[-1]).stat().st_mtime):
-                        backupfname = str(Path(backupdir, name))
-                        shutil.copy2(fpath, backupfname)
-                        backups.append(backupfname)
-
-                    # Delete existing files until max num; start by the oldest
-                    while backups and len(backups) > maxnum:
-                        ubase.remove_path(backups.pop(0))
-
-        except Exception as err:
-            msgdlg = wx.MessageDialog(
-                self,
-                _("Backup creation error:") + f"\n{err}",
-                _("Backup error"),
-                wx.OK | wx.ICON_ERROR,
-            )
-            msgdlg.ShowModal()
-
-    # ========== #
-
     def set_user_name(self, evt: wx.CommandEvent) -> None:
         toolid = evt.GetId()
         dlg = renamedlg.NameDialog(self, _("Set user name"), ubase.get_user())
@@ -1248,42 +1067,22 @@ class BaseFrame(wx.Frame):
 
         return self.permissions.write  # return the state
 
-    def show_alloc_filter_dialog(
-        self,
-        updatefunc: Callable[[], None] | None = None,
-        close: bool = False,
-    ) -> None:
-        # Show or Close the dialog; it is also closed when the project
-        # is closed. A destroyed dialog is falsy.
-        dlg = self.alloc_filter_dlg
-        if dlg or close:
-            if dlg and close:
-                dlg.Close()
-                self.alloc_filter_dlg = None
-            return
-        dlg = allocfilterdlg.AllocFilterDialog(self, updatefunc=updatefunc)
-        self.alloc_filter_dlg = dlg
-        dlg.Show()
-
     def show_info_win(self, evt: wx.CommandEvent) -> None:
         categories = conf.get_active_project().properties["categories"]
         students = conf.get_active_project().students
 
-        # Collect stundent groups
         groups = dict.fromkeys(categories.sgroups, 0)
         for student in students:
             for group in student.groups:
                 groups.setdefault(group, 0)
                 groups[group] += 1
 
-        # Build student group html string
         cell = "<tr><td>{}:</td><td>{}</td></tr>"
         gcells = []
         for group, amount in groups.items():
             group = conf.STUDENT_GROUPS.get(group, group)
             gcells.append(cell.format(group, amount))
 
-        # Get revision info
         last_user = conf.get_active_project().revision.user or _("Unknown")
         last_modification = conf.get_active_project().revision.date
         if last_modification:
@@ -1293,7 +1092,6 @@ class BaseFrame(wx.Frame):
         else:
             last_modification = _("Unknown")
 
-        # Build variable mapping
         mapping = {
             "last_rev_dt": str(last_modification),
             "last_rev_user": str(last_user),
@@ -1328,7 +1126,6 @@ class BaseFrame(wx.Frame):
         replacer.set_mapping(mapping)
         htmlmsg = replacer.replace(conf.PROJECT_INFO_TEMPLATE)[0]
 
-        # Show message
         title = _("Project info")
         dlg = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
             self,
@@ -1350,12 +1147,10 @@ class BaseFrame(wx.Frame):
 
         dlg = optdlg.OptionDlg(self, _("Settings"))
         if dlg.ShowModal() == wx.ID_OK and conf.p:
-            # Update view
             self.update_main_view()
             self.schedulepanel.reset_copy_buffer()
             conf.opt.save()  # write options back now
 
-            # Check cloud options
             new_cloud_opt = (
                 conf.opt["general/cloudCheck"],
                 conf.opt["general/cloudDirs"],
@@ -1446,7 +1241,1122 @@ class BaseFrame(wx.Frame):
         dlg.ShowModal()
         dlg.Destroy()
 
+    def show_perspective1(self, evt: wx.CommandEvent) -> None:
+        conf.opt["perspective"] = [1, self.perspectives[1]]
+        self.show_main_view()
+
+    def show_perspective2(self, evt: wx.CommandEvent) -> None:
+        conf.opt["perspective"] = [2, self.perspectives[2]]
+        self.show_main_view()
+
+    def show_perspective3(self, evt: wx.CommandEvent) -> None:
+        conf.opt["perspective"] = [3, self.perspectives[3]]
+        self.show_main_view()
+
+    def show_perspective4(self, evt: wx.CommandEvent) -> None:
+        conf.opt["perspective"] = [4, self.perspectives[4]]
+        self.show_main_view()
+
+    def show_perspective5(self, evt: wx.CommandEvent) -> None:
+        conf.opt["perspective"] = [5, self.perspectives[5]]
+        self.show_main_view()
+
+    def show_perspective6(self, evt: wx.CommandEvent) -> None:
+        conf.opt["perspective"] = [6, self.perspectives[6]]
+        self.show_main_view()
+
+    def show_perspective7(self, evt: wx.CommandEvent) -> None:
+        conf.opt["perspective"] = [7, self.perspectives[7]]
+        self.show_main_view()
+
+    def show_perspective_free(self, evt: wx.CommandEvent) -> None:
+        conf.opt["perspective"] = ["free", self.perspectives["free"]]
+        self.show_main_view()
+
+    def fold_unfold_tree(self, evt: wx.CommandEvent) -> None:
+        self.scheduletree.Freeze()
+
+        folded = []
+        unfolded = []
+        for item, level in self.scheduletree.iter_tree():
+            if level.children:
+                if self.scheduletree.IsExpanded(item):
+                    folded.append(item)
+                else:
+                    unfolded.append(item)
+
+        if not folded:
+            self.scheduletree.smart_expand()
+        elif unfolded:
+            for item in unfolded:
+                self.scheduletree.Expand(item)  # expand all items
+        else:
+            for item, _level in self.scheduletree.iter_children():
+                self.scheduletree.Collapse(item)  # collapse only top items
+
+        # Ensure the selection is visible
+        selitems = self.scheduletree.get_selected_items()
+        if selitems and self.scheduletree.IsSelected(selitems[0]):
+            self.scheduletree.EnsureVisible(selitems[0])
+
+        self.scheduletree.Thaw()
+
+    def toggle_details(self, evt: wx.CommandEvent) -> None:
+        state = not self.mgr.GetPane(self.detailswin).IsShown()
+        conf.opt["view/showDetails"] = state
+
+        # Before hide save current size of detail pane for later restore
+        if not conf.opt["view/showDetails"]:
+            conf.opt["perspective"][1] = self.mgr.SavePerspective()
+
+        self.mgr.GetPane(self.detailswin).Show(state)
+        self.menu_items["toggle"][0].Check(state)
+        self.tb1.ToggleTool(self.tbar_items["toggle"][0], state)
+        self.reset_menu_and_toolbar_states(True)
+        self.update_main_view(tree=False, alist=False, nlist=False)
+
+    def toggle_grid_style(self, evt: wx.CommandEvent) -> None:
+        state = conf.opt["view/showGrid"] ^ 1
+        conf.opt["view/showGrid"] = state
+        for win in [self.allocationlist, self.scheduletree, self.nodelist]:
+            win.enable_grid_style(state)
+            win.Refresh()
+
+    def toggle_zebra_style(self, evt: wx.CommandEvent) -> None:
+        state = conf.opt["view/showZebra"] ^ 1
+        conf.opt["view/showZebra"] = state
+        for win in [self.allocationlist, self.scheduletree, self.nodelist]:
+            win.enable_zebra_style(state)
+            win.Refresh()
+
     # ========== #
+
+    def new_project(self, evt: wx.CommandEvent) -> None:
+        if conf.p and not self.is_modify:
+            msgdlg = wx.MessageDialog(
+                self,
+                _("Close opened TMO-Project?"),
+                _("Close?"),
+                wx.YES_NO | wx.ICON_INFORMATION,
+            )
+            if msgdlg.ShowModal() != wx.ID_YES:
+                return
+        elif not self.close_project(None):
+            return
+
+        self.show_main_view()
+        self.SetTitle("{} [{}]".format(self.win_title, _("*New TMO-Project")))
+        conf.set_activ_project(project.Project(None, True))
+        conf.get_active_project().open()
+        conf.get_active_project().set_progress_func(self.set_progress)
+
+        self.update_main_view()
+        self.set_modify()
+        self.schedulepanel.reset_copy_buffer()
+
+        # (re)starts thread
+        self.start_threads()
+
+    def open_project(self, evt: wx.CommandEvent) -> None:
+        opendir = self.get_cur_work_dir()
+        fdlg = wx.FileDialog(
+            self,
+            _("Open TMO-Project"),
+            opendir,
+            wildcard=ubase.get_fd_wildcards("TMO"),
+            style=wx.FD_OPEN | wx.FD_FILE_MUST_EXIST,
+        )
+        if fdlg.ShowModal() != wx.ID_OK:
+            return
+        if not self.close_project(None):
+            return
+        self.open_project_direct(fdlg.GetPath())
+
+    def save_project(
+        self, evt: wx.CommandEvent | None, called_at_closing: bool = False
+    ) -> bool:
+        if not conf.get_active_project().fname:
+            return self.save_project_as(None, called_at_closing)
+        elif not self.permissions.write and not self.check_permissions(None):
+            return False
+
+        # Check permissions again (could be updated in above clause)
+        if self.is_modify and self.permissions.write:
+            self.Enable(False)
+            self.set_progress(maxval=conf.get_active_project().get_elem_num())
+            if conf.get_active_project().save():
+                self.set_modify(False)
+            self.set_progress(reset=True)
+            self.Enable(True)
+        return True
+
+    def save_project_as(
+        self, evt: wx.CommandEvent | None, called_at_closing: bool = False
+    ) -> bool:
+        opendir = self.get_cur_work_dir()
+        fdlg = wx.FileDialog(
+            self,
+            _("Save TMO-Project as"),
+            opendir,
+            wildcard=ubase.get_fd_wildcards("TMO"),
+            style=wx.FD_SAVE,
+        )
+        if fdlg.ShowModal() != wx.ID_OK:
+            return False
+
+        path = fdlg.GetPath()
+        path = str(Path(path).with_suffix(".tmo"))
+        fdlg.Destroy()
+
+        # Ask, if file exist
+        if Path(path).exists():
+            msgdlg = wx.MessageDialog(
+                self,
+                _("This TMO-Project exist already. Overwrite?"),
+                _("Overwrite?"),
+                wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION,
+            )
+            if msgdlg.ShowModal() != wx.ID_YES:
+                return False
+
+        self.terminate_threads()
+
+        conf.get_active_project().unlock()
+        conf.get_active_project().set_fname(path)
+        self.Enable(False)
+        self.set_progress(maxval=conf.get_active_project().get_elem_num())
+        if conf.get_active_project().save():
+            self.set_modify(False)
+        self.set_progress(reset=True)
+        self.Enable(True)
+
+        # (re)starts thread if application is not at closing
+        if not called_at_closing:
+            self.start_threads()
+
+        conf.opt["lastDir"] = str(Path(path).parent)
+        self.SetTitle(f"{self.win_title} [{path}]")
+        return True
+
+    def close_project(self, evt: wx.CommandEvent | None) -> bool:
+        if not self.save_project_at_closing():
+            return False
+
+        if conf.p:
+            fname = conf.get_active_project().fname
+            conf.opt["lastFile"] = fname
+            if fname and conf.opt["backup/atClosing"]:
+                self.create_backup(fname)  # evt. make backup
+
+            centerpane = self.mgr.GetPane(self.schedulepanel)
+            self.mgr.RestorePane(centerpane)
+            conf.opt["perspective"][1] = self.mgr.SavePerspective()
+
+            conf.get_active_project().unlock()
+        else:
+            conf.opt["lastFile"] = None
+
+        self.flush_project()
+
+        # Clear project linkage.
+        conf.p = None
+        return True
+
+    def print_nodes(self, evt: aui.AuiToolBarEvent) -> None:
+        if not conf.p:
+            return
+
+        if evt.IsDropDownClicked():
+            tb = cast("aui.AuiToolBar", evt.GetEventObject())
+            tb.SetToolSticky(evt.GetId(), True)
+
+            popupmenu = wx.Menu()
+            self.schedulepanel.print_submenu(popupmenu)
+
+            # Line up our menu with the button
+            rect = tb.GetToolRect(evt.GetId())
+            pt = tb.ClientToScreen(rect.GetBottomLeft())
+            pt = self.ScreenToClient(pt)
+
+            self.PopupMenu(popupmenu, pt)
+
+            # Make sure the button is "un-stuck"
+            tb.SetToolSticky(evt.GetId(), False)
+
+        else:
+            self.schedulepanel.choose_print_template(None)
+
+    def select_nodes(self, evt: aui.AuiToolBarEvent) -> None:
+        if not conf.p:
+            return
+
+        if evt.IsDropDownClicked():
+            tb = cast("aui.AuiToolBar", evt.GetEventObject())
+            tb.SetToolSticky(evt.GetId(), True)
+
+            popupmenu = wx.Menu()
+            item = wx.MenuItem(popupmenu, -1, _("Select until end"))
+            popupmenu.Append(item)
+            self.Bind(wx.EVT_MENU, self.select_nodes_until_end, item)
+
+            item = wx.MenuItem(popupmenu, -1, _("Select all open weeks"))
+            popupmenu.Append(item)
+            self.Bind(wx.EVT_MENU, self.select_nodes_to_open_weeks, item)
+
+            item = wx.MenuItem(
+                popupmenu, -1, _("Select all open, occupied weeks")
+            )
+            popupmenu.Append(item)
+            self.Bind(
+                wx.EVT_MENU,
+                ablib.etc.rfunc(self.select_nodes_to_open_weeks, True),
+                item,
+            )
+
+            # Line up our menu with the button
+            rect = tb.GetToolRect(evt.GetId())
+            pt = tb.ClientToScreen(rect.GetBottomLeft())
+            pt = self.ScreenToClient(pt)
+
+            self.PopupMenu(popupmenu, pt)
+
+            # Make sure the button is "un-stuck"
+            tb.SetToolSticky(evt.GetId(), False)
+
+        else:
+            self.goto_nearest_meeting(datetime.datetime.today())
+
+    def select_nodes_until_end(self, evt: wx.CommandEvent) -> None:
+        if not conf.p:
+            return
+
+        # Select all with and above the first founded selected item
+        self.scheduletree.Freeze()
+        selitems = self.scheduletree.get_selected_items()
+        if selitems:
+            selitem = selitems[0]
+            self.scheduletree.UnselectAll()
+            for item, _level in self.scheduletree.iter_tree():
+                if self.scheduletree.HasSelection() or item == selitem:
+                    self.scheduletree.Select(item)
+        else:
+            self.scheduletree.SelectAll()
+
+        self.scheduletree.Thaw()
+        self.scheduletree.SetFocus()
+
+    def select_nodes_to_open_weeks(
+        self, evt: wx.CommandEvent, check_occupation: bool = False
+    ) -> None:
+        if not conf.p:
+            return
+
+        today = datetime.datetime.today()
+        start = ubase.conv_dt(today - datetime.timedelta(today.weekday()))
+
+        # Select all open or all open occupied weeks, depending on the calling
+        # mode (occupied = weeks that have at least one name allocated)
+        self.scheduletree.Freeze()
+        self.scheduletree.UnselectAll()
+        for item, level in self.scheduletree.iter_children():
+            data = level.get_data()
+            meeting_dt = data.get_dt()
+            if meeting_dt >= start:
+                items = [item]
+                is_occupied = data.has_name() or data.assistants
+                for subitem, sublevel in self.scheduletree.iter_tree(item):
+                    subdata = sublevel.get_data()
+                    items.append(subitem)
+                    if not is_occupied:
+                        is_occupied = subdata.has_name() or subdata.assistants
+
+                if not check_occupation or is_occupied:
+                    for item in items:
+                        if not self.scheduletree.HasSelection():
+                            self.scheduletree.ensure_visible_at_display_line(
+                                item
+                            )
+                        self.scheduletree.Select(item)
+
+        self.scheduletree.Thaw()
+        self.scheduletree.SetFocus()
+
+    def set_filter_columns(
+        self, evt: wx.CommandEvent | None, init_id: wx.WindowIDRef | None = None
+    ) -> None:
+        if init_id is not None:
+            item = init_id.GetValue()
+        elif evt is not None:
+            item = evt.GetId()
+        else:
+            return
+
+        choices = [c.label for c in scheduletree.COLUMNS]
+        if init_id is None:
+            dlg = checkdlg.CheckDialog(self, _("Columns"), choices)
+            dlg.set_selection(self.search_cols)
+            if dlg.ShowModal() != wx.ID_OK:
+                return
+
+            sel = dlg.get_selection()
+            dlg.Destroy()
+            if sel == self.search_cols:
+                return
+            self.search_cols.clear()
+            if len(sel) < len(choices):
+                self.search_cols.extend(sel)
+
+        label = ""
+        if self.search_cols:
+            label = f"'{choices[self.search_cols[0]]}'"
+            if len(self.search_cols) > 1:
+                label += f" + {len(self.search_cols) - 1} ..."
+        self.tb1.SetToolLabel(item, label)
+        self.Layout()
+
+        if init_id is None:
+            self.update_toolbar()
+            if self.searchc1.GetValue():
+                self.search_in_schedule()
+
+    # ========== #
+
+    def mark_all_matches(self, evt: wx.CommandEvent | None = None) -> None:
+        self.search_in_schedule(default="*")
+        self.scheduletree.SetFocus()
+        evt and evt.Skip()
+
+    def clear_all_matches(self, evt: wx.CommandEvent | None = None) -> None:
+        self.reset_match_num_label()  # clear label
+        self.scheduletree.UnselectAll()
+        if evt:
+            self.scheduletree.SetFocus()
+        evt and evt.Skip()
+
+    def goto_prev_match(self, evt: wx.CommandEvent | None = None) -> None:
+        self.search_in_schedule(-1, default="*")
+        self.scheduletree.SetFocus()
+
+    def goto_next_match(self, evt: wx.CommandEvent | None = None) -> None:
+        self.search_in_schedule(1, default="*")
+        self.scheduletree.SetFocus()
+
+    def import_students_from_project(self, evt: wx.CommandEvent) -> None:
+        if not conf.p:
+            return
+
+        opendir = self.get_cur_work_dir()
+        fdlg = wx.FileDialog(
+            self,
+            _("Import students from TMO-Project"),
+            opendir,
+            wildcard=ubase.get_fd_wildcards("TMO"),
+            style=wx.FD_OPEN | wx.FD_FILE_MUST_EXIST,
+        )
+        if fdlg.ShowModal() != wx.ID_OK:
+            return
+
+        importpath = fdlg.GetPath()
+        fname = conf.get_active_project().fname
+        if fname:
+            self.create_backup(fname)  # evt. create a backup
+
+        # Importing students
+        try:
+            imp_project = project.Project(importpath)
+            if not imp_project.read(imp_project.read_students):
+                return
+            imp_students = imp_project.get_students()
+            del imp_project
+
+            new_students = set()
+            upd_students = set()
+            sgroups = set(
+                conf.get_active_project().properties["categories"].sgroups
+            )
+            for student in imp_students:
+                # Remove 'bad' groups before importing!
+                student.groups.intersection_update(sgroups)
+                if conf.get_active_project().students.has(student):
+                    upd_students.add(student)
+                else:
+                    new_students.add(student)
+
+            msg_n = ngettext(
+                "add one new", "add {num} new", len(new_students)
+            ).format(num=len(new_students))
+            msg_u = ngettext(
+                "overwrite one existing",
+                "overwrite {num} existing",
+                len(upd_students),
+            ).format(num=len(upd_students))
+
+            msgdlg = ablib.ui.msgdialog.MsgDlg(
+                self,
+                _("Select, which students you want to import ..."),
+                _("Import choice"),
+                checks=[(msg_n, bool(new_students)), (msg_u, False)],
+                style=wx.OK | wx.CANCEL | wx.ICON_QUESTION,
+            )
+            msgdlg.CenterOnParent()
+            if msgdlg.ShowModal() == wx.ID_CANCEL:
+                return
+
+            if msgdlg.get_check_box_state(0):
+                conf.get_active_project().students.update(new_students)
+            else:
+                new_students.clear()
+            if msgdlg.get_check_box_state(1):
+                conf.get_active_project().students.update(upd_students)
+            else:
+                upd_students.clear()
+
+        # Boundary of a user action: any error goes to the user.
+        except Exception as err:  # noqa: BLE001
+            msgdlg = wx.MessageDialog(
+                self, f"{err}", _("Import error"), wx.OK | wx.ICON_ERROR
+            )
+            msgdlg.ShowModal()
+            return
+
+        if new_students or upd_students:
+            self.update_main_view(tree=False)
+            self.set_modify()
+
+        # State info message
+        msg = _("Imported students: {add} added and {mod} updated!")
+        msg = msg.format(add=len(new_students), mod=len(upd_students))
+        dlg = wx.MessageDialog(
+            self, msg, _("Summary"), wx.OK | wx.ICON_INFORMATION
+        )
+        dlg.ShowModal()
+
+    # ========== #
+
+    def import_meetings_from_csv(self, evt: wx.Event) -> None:
+        # Note: Just a temporary function to import meetings from csv.
+        mmodel_name = "Öffentlicher Vortrag und WT-Studium"
+        mmodel = conf.get_active_project().mmodels.models.get(mmodel_name)
+        if mmodel is None:
+            return
+
+        themes = conf.get_active_project().properties["topics"][
+            "Öffentliche Vorträge"
+        ]
+        themes_map = {i + 1: t for i, t in enumerate(themes)}
+
+        # Read csv-file.
+        opendir = str(Path.home() / "Downloads")
+        fdlg = wx.FileDialog(
+            self,
+            _("Import Meetings from csv-file"),
+            opendir,
+            wildcard=ubase.get_fd_wildcards("CSV"),
+            style=wx.FD_OPEN | wx.FD_FILE_MUST_EXIST,
+        )
+        if fdlg.ShowModal() == wx.ID_OK:
+            path = fdlg.GetPath()
+        else:
+            return
+
+        with Path(path).open(newline="", encoding="utf-8") as csvfile:
+            reader = csv.DictReader(csvfile, delimiter=";")
+            impdata = list(reader)
+
+        # Create meetings for each import row by model data.
+        skip_nums = (34, 47)
+        for row in impdata:
+            dt = datetime.datetime.fromisoformat(row["Date"])
+            num = int(row["Number"] or 0)
+            theme = row["Theme"]
+            song = row["Song"]
+            chair = row["Chair"]
+            speaker = row["Speaker"]
+            congregation = row["Congregation"]
+            time_tuple = (9, 30) if dt.month < 10 and dt.month > 3 else (17, 30)
+            dt = dt.replace(hour=time_tuple[0], minute=time_tuple[1])
+            if num and num not in skip_nums:
+                theme = themes_map[num]
+
+            chair_id = tuple(ubase.validname(chair, split=True))
+            if chair:
+                chair_student = conf.get_active_project().students.get(chair_id)
+                if chair_student is None:
+                    chair_student = units.Student(chair_id)
+                    chair_student.extern = True
+                    chair_student.male = True
+                    chair_student.groups.add(1)
+                    conf.get_active_project().students.set(chair_student)
+            speaker_id = tuple(ubase.validname(speaker, split=True))
+            if speaker:
+                speaker_student = conf.get_active_project().students.get(
+                    speaker_id
+                )
+                if speaker_student is None:
+                    speaker_student = units.Student(speaker_id)
+                    speaker_student.congregation = congregation
+                    speaker_student.extern = True
+                    speaker_student.male = True
+                    speaker_student.groups.add(1)
+                    conf.get_active_project().students.set(speaker_student)
+
+            # Meeting => dt: dt, name: chair
+            #  0 => title: Lied <song> und Gebet
+            #  1 => title: theme, name: speaker, scheme: "Essen:"
+            meeting = mmodel.get_deepcopy()
+            meeting.mtyp = mmodel_name
+            meeting.title = mmodel_name
+            meeting.dt = dt
+
+            meeting_exists = False
+            if conf.get_active_project().meetings.has(meeting):
+                if meeting.mtyp != mmodel_name:
+                    raise ValueError("Existing meeting has different type.")
+                existing = conf.get_active_project().meetings.get(
+                    meeting.get_id()
+                )
+                if existing is not None:
+                    meeting = existing
+                    meeting_exists = True
+
+            meeting.name = chair_id
+            node_0 = meeting.children[0]
+            node_0.title = f"Lied {song or '???'} und Gebet"
+            node_1 = meeting.children[1]
+            node_1.title = theme or "Thema"
+            node_1.title_id = num
+            node_1.name = speaker_id
+            node_1.scheme = ""
+
+            if not meeting_exists:
+                conf.get_active_project().meetings.set(meeting)
+
+        conf.get_active_project().meetings.update_core_buffers()
+        self.update_meeting_context(mmodel_name)
+        self.update_main_view()
+        self.set_modify(True)
+
+    def add_new_meetings(self, evt: wx.CommandEvent) -> None:
+        if not conf.p:
+            return
+        self.schedulepanel.add_new_meetings(None)
+
+    def import_lm_meetings(self, evt: wx.CommandEvent, lang: str = "") -> None:
+        opendir = str(Path.home())
+        fdlg = wx.FileDialog(
+            self,
+            _("Import Life and Ministry Meetings"),
+            opendir,
+            wildcard=ubase.get_fd_wildcards("EPUB"),
+            style=wx.FD_OPEN | wx.FD_MULTIPLE | wx.FD_FILE_MUST_EXIST,
+        )
+        if fdlg.ShowModal() == wx.ID_OK:
+            paths = fdlg.GetPaths()
+
+            try:
+                epubdata = []  # list of tuples => [(meeting, metadata), ..]
+                for path in paths:
+                    epub = epubparser.EpubImporter(Path(path))
+                    metadata = epub.get_metadata()
+                    for meeting in epub.get_meetings(lang):
+                        epubdata.append((meeting, metadata))
+            # Boundary of a user action: any error goes to the user.
+            except Exception as err:  # noqa: BLE001
+                contact_info = _(
+                    "Please contact the author of {app} in case "
+                    "of unsolvable problems."
+                ).format(app=PKG_INFO["title"])
+                msgdlg = wx.MessageDialog(
+                    self,
+                    _("Import error:") + f"\n{err}\n\n{contact_info}",
+                    _("Import error"),
+                    wx.OK | wx.ICON_ERROR,
+                )
+                msgdlg.ShowModal()
+                return
+
+            mtyp = 1  # see conf.MEETING_TYPES
+            dlg = importdlg.ImportDialog(
+                self, _("Import meetings"), epubdata, mtyp
+            )
+            if dlg.ShowModal() == wx.ID_OK:
+                new_meetings, upd_meetings = dlg.get_sel_sep_meetings()[:2]
+
+                for meeting in new_meetings:
+                    conf.get_active_project().meetings.set(meeting)
+
+                for meeting in upd_meetings:
+                    conf.get_active_project().meetings.update(meeting)
+
+                self.update_main_view(alist=False)
+                self.scheduletree.select_to_data(new_meetings + upd_meetings)
+                self.set_modify()
+
+                msg = _("Imported meetings: {add} added and {mod} updated!")
+                msg = msg.format(add=len(new_meetings), mod=len(upd_meetings))
+                msgdlg = wx.MessageDialog(
+                    self,
+                    msg,
+                    _("Meeting import report"),
+                    wx.OK | wx.ICON_INFORMATION,
+                )
+                msgdlg.ShowModal()
+
+    # ========== #
+
+    def export_nwscheduler_csv_files(self, evt: wx.CommandEvent) -> None:
+        dname = str(Path.home())
+        dlg = wx.DirDialog(
+            self,
+            _("Select an export directory for the csv-files"),
+            dname,
+            style=wx.DD_DEFAULT_STYLE,
+        )
+        if dlg.ShowModal() != wx.ID_OK:
+            return
+        outdir = dlg.GetPath()
+
+        # Output students csv-file.
+        name = "{}-persons.csv".format(PKG_INFO["name"])
+        outpath = Path(outdir, name)
+        students = [
+            s for s in conf.get_active_project().students if not s.extern
+        ]
+        fileio.write_nwscheduler_csv_persons(outpath, students)
+
+        # Output public talk schedule csv-file.
+        name = "{}-public_talk_schedule.csv".format(PKG_INFO["name"])
+        outpath = Path(outdir, name)
+        nodes = conf.get_active_project().meetings.sorted(subnodes=True)
+        fileio.write_nwscheduler_csv_public_talk_schedule(outpath, nodes)
+
+        # Output public speakers csv-file, for each topic category.
+        for category in conf.get_active_project().properties["topics"]:
+            suffix = category.lower().replace(" ", "_")
+            name = f"{PKG_INFO['name']}-public_speakers_{suffix}.csv"
+            outpath = Path(outdir, name)
+            nodes = conf.get_active_project().meetings.sorted(subnodes=True)
+            students = conf.get_active_project().students
+            fileio.write_nwscheduler_csv_public_speakers(
+                outpath, nodes, students, category
+            )
+
+        # Output LMM schedule csv-file.
+        name = "{}-lmm_schedule.csv".format(PKG_INFO["name"])
+        outpath = Path(outdir, name)
+        mnodes = conf.get_active_project().meetings.sorted(subnodes=False)
+        fileio.write_nwscheduler_csv_lmm_schedule(outpath, mnodes)
+
+    def notify_pending_students(self, evt: wx.CommandEvent) -> None:
+        pending_nodes = self.get_pending_notify_nodes()
+
+        if not pending_nodes:
+            dlg = wx.MessageDialog(
+                self,
+                _("No pending notifications!"),
+                _("Information"),
+                wx.OK | wx.ICON_INFORMATION,
+            )
+            dlg.ShowModal()
+            return
+
+        server = mailing.EmailNotification(self)
+        if server.arrange_and_send(pending_nodes):
+            self.scheduletree.refresh_tree()
+            self.scheduletree.SetFocus()
+            self.set_modify()
+
+    # ========== #
+
+    def show_help(self, evt: wx.CommandEvent) -> None:
+        subpath = "index.html"
+        ubase.open_docu_path(subpath)
+
+    def show_changelog(self, evt: wx.CommandEvent) -> None:
+        subpath = Path("pages", "md-includes", "changelog.html")
+        ubase.open_docu_path(subpath)
+
+    def show_user_configdir(self, evt: wx.CommandEvent) -> None:
+        ablib.ospath.startfile(conf.CONFIGDIR_USER)
+
+    def show_application_dir(self, evt: wx.CommandEvent) -> None:
+        ablib.ospath.startfile(conf.APPDIR)
+
+    def open_homepage(self, evt: wx.CommandEvent) -> None:
+        ablib.ospath.open_default_webbrowser(ubase.get_web_url_lang_domain())
+
+    def check_for_updates(
+        self,
+        evt: wx.CommandEvent | None = None,
+        consider_interval: bool = False,
+    ) -> None:
+        sec2epoche = time.time()
+
+        # If consider_interval is true, then do checking only when necessary
+        if (
+            consider_interval
+            and not conf.opt["newUpdAvailable"]
+            and conf.opt["lastUpdCheck"] + (3600 * 24 * 1) >= sec2epoche
+        ):
+            return
+        conf.opt["lastUpdCheck"] = sec2epoche
+
+        updater = asynchro.UpdaterThread()
+        updater.daemon = True
+        updater.start()
+
+        pdlg = None
+        keep_going = True
+        while keep_going:
+            wx.GetApp().Yield()
+            updater.join(0.1)
+            if not updater.is_alive():
+                break
+
+            if not pdlg:
+                # Show first after two cycles
+                pdlg = wx.ProgressDialog(
+                    _("Checking for updates"),
+                    _("Wait until update check is finished ..."),
+                    parent=self,
+                    style=wx.PD_APP_MODAL | wx.PD_CAN_ABORT,
+                )
+            elif pdlg:
+                keep_going, _skip = pdlg.Pulse()
+
+        if pdlg:
+            wx.MilliSleep(100)  # wait for closing the progress dialog
+            pdlg.Destroy()
+
+        if updater.upd_err:
+            msgdlg = wx.RichMessageDialog(
+                self,
+                _("The update check has failed!"),
+                _("Error"),
+                wx.OK | wx.ICON_ERROR,
+            )
+            msgdlg.ShowDetailedText(f"{updater.upd_err}")
+            msgdlg.ShowModal()
+            return
+        elif updater.upd_version:
+            latestversion = ablib.pkginfo.Version(updater.upd_version)
+        else:
+            return
+
+        # Show results and reset version dependent options if necassary
+        curversion = ablib.pkginfo.Version(PKG_INFO["version"])
+        is_upd = latestversion > curversion
+        conf.opt["newUpdAvailable"] = is_upd
+        if not is_upd and not evt:
+            # Don't show No-Version-Msg if method starts without 'evt' and no
+            # update is available.
+            return
+        elif not is_upd:
+            msg = _("No new version found!\nThe {app} is up to date.").format(
+                app=PKG_INFO["title"]
+            )
+        else:
+            msg = _(
+                "There is an update for the {app} available!\n"
+                "You can download it from the homepage."
+            ).format(app=PKG_INFO["title"])
+
+        msg = ubase.escape_html(msg, {ord("\n"): "<br>"})
+        htmlmsg = conf.UPDATE_INFO_TEMPLATE.format(
+            message=msg,
+            newversion=str(latestversion),
+            downloadurl=ubase.get_web_url_lang_domain("download.html"),
+            iconfile=conf.UPDICON,
+        )
+
+        title = _("Update info")
+        dlg = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
+            self,
+            title,
+            theme.adapt_html(htmlmsg),
+            msgmode="HTML",
+            size=dlu(self, (250, 95)),
+        )
+        dlg.set_font(ubase.get_font())
+        dlg.show_view_pos_button(False)
+        if os.name == "nt" and is_upd:
+            # Allow auto-updating for MS-Windows. For other platforms the button
+            # is simply hidden.
+            dlg.show_extra_button(True)
+            dlg.set_extra_button_text(_("Auto-update"))
+        dlg.CenterOnParent()
+        if dlg.ShowModal() != wx.ID_MORE:
+            # Auto-update not selected or not needed.
+            return
+
+        # Trigger auto updating
+        try:
+            msg = _(
+                "The new version will be installed. "
+                "Please wait until it is downloaded..."
+            )
+            busycursor = wx.BusyCursor()
+            busydlg = ablib.ui.busywin.BusyWindow(self, msg)
+            update_func = auto_update.do_update(str(latestversion))
+        # Boundary of a user action: any error goes to the user.
+        except Exception as err:  # noqa: BLE001
+            msgdlg = wx.RichMessageDialog(
+                self,
+                _(
+                    "The auto-update process failed!\n"
+                    "Please try to download and install it manually."
+                ),
+                _("Error"),
+                wx.OK | wx.ICON_ERROR,
+            )
+            msgdlg.ShowDetailedText(str(err))
+            msgdlg.ShowModal()
+            return
+        finally:
+            del busycursor
+            busydlg.Destroy()
+
+        self.close_window(None, update_func=update_func)
+
+    def open_jw_org(self, evt: wx.CommandEvent) -> None:
+        ablib.ospath.open_default_webbrowser("https://www.jw.org")
+
+    def show_about(self, evt: wx.CommandEvent) -> None:
+        try:
+            build = time.strftime(
+                "%a-%d-%b-%Y-%H:%M:%S", time.localtime(int(PKG_INFO["build"]))
+            )
+        except (OSError, ValueError):
+            build = _("Unknown")
+
+        htmlmsg = conf.ABOUT_INFO_TEMPLATE.format(
+            name=PKG_INFO["title"],
+            version=PKG_INFO["version"],
+            build=build,
+            web_url=ubase.get_web_url_lang_domain(),
+            email=f"mailto:{conf.SUPPORT_EMAIL}",
+            licfile=Path(conf.LICENSEFILE).as_uri(),
+            iconfile=conf.APPICON,
+        )
+
+        title = _("About {app}").format(app=PKG_INFO["title"])
+        dlg = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
+            self,
+            title,
+            theme.adapt_html(htmlmsg),
+            msgmode="HTML",
+            size=dlu(self, (200, 145)),
+        )
+        dlg.set_font(ubase.get_font())
+        dlg.show_view_pos_button(False)
+        dlg.CenterOnParent()
+        dlg.ShowModal()
+
+    def close_window(
+        self,
+        evt: wx.Event | None,
+        update_func: Callable[[], None] | None = None,
+        restart: bool = False,
+    ) -> None:
+        if not self.close_project(None) and not update_func:
+            # If user canceled the intervention we skip closing the application,
+            # except 'update_func' is given.
+            return
+
+        # Terminate allocation list lrt scheduler
+        self.allocationpanel.lrt_scheduler.terminate()
+
+        # Stop the timer
+        self.timer.Stop()
+
+        conf.opt["dimensions"].save_dim(self)
+
+        # Save last file relative to appdir (if relative!)
+        if conf.opt["lastFile"]:
+            with contextlib.suppress(ValueError):
+                conf.opt["lastFile"] = str(
+                    Path(conf.opt["lastFile"]).relative_to(conf.APPDIR)
+                )
+
+        # Keep the last clipboard data after exit
+        ablib.ui.clipboard.flush_data()
+
+        # Exit
+        if restart:
+            ablib.ui.restart.request()  # see 'launcher'
+        self.Destroy()
+
+        if update_func:
+            update_func()
+
+    # ========== #
+
+    def start_threads(self) -> None:
+        # Threads are only active at an opened project. They will be
+        # closed/restarted at closing/opening projects.
+
+        # 1. thread controls the notify automatic
+        # Loading bitmaps outside the thread; do it inside can cause a crash!
+        thread_1 = asynchro.MonitorThread(
+            self.notify_automatic,
+            "NotifyAutomatic",
+            (imglib.bundle(r"notify"), imglib.bundle(r"notify-green")),
+        )
+
+        # 2. thread controls the cloud checking
+        # Loading bitmaps outside the thread; do it inside can cause a crash!
+        thread_2 = asynchro.MonitorThread(
+            self.cloud_checker,
+            "CloudChecker",
+            (
+                imglib.bundle(r"write-on"),
+                imglib.bundle(r"write-off"),
+                imglib.bundle(r"write-refresh"),
+            ),
+        )
+
+        self.threads = {}
+        for thread in [thread_1, thread_2]:
+            thread.daemon = True
+            thread.start()
+            self.threads[thread.name] = thread
+            logger.debug("Thread '%s' started.", thread.name)
+
+    def terminate_threads(self) -> None:
+        while self.threads:
+            name, thread = self.threads.popitem()
+            if thread:
+                thread.terminate()
+                thread.join()
+                logger.debug("Thread '%s' terminated.", name)
+
+    # ========== #
+
+    def notify_time(self) -> None:
+        st = ubase.uts(datetime.datetime.now(), conf.DT_FORM_STD_LONG)
+        self.sb.SetStatusText(st, 2)
+
+    def get_cur_work_dir(self) -> str:
+        return conf.opt["lastDir"]
+
+    def set_progress(
+        self, curval: int = 0, maxval: int = 0, reset: bool = False
+    ) -> None:
+        if maxval:
+            self.progressbar.reset(maxval)
+            self.g1.Show()
+            self.g1.Refresh()
+        elif reset:
+            self.g1.Hide()
+        else:
+            self.progressbar.set(curval)
+
+    def build_lmm_import_submenu(self) -> wx.Menu:
+        submenu = wx.Menu()
+
+        item = wx.MenuItem(submenu, -1, _("Auto detect language..."))
+        submenu.Append(item)
+        self.Bind(wx.EVT_MENU, self.import_lm_meetings, item)
+
+        submenu.AppendSeparator()
+        tparser = [
+            (i18n.get_lang_name(p), p) for p in epubparser.SUPPORTED_LANGUAGES
+        ]
+        for n, p in sorted(tparser, key=lambda x: x[0]):
+            item = wx.MenuItem(submenu, -1, f"{n}...")
+            submenu.Append(item)
+            self.Bind(
+                wx.EVT_MENU, ablib.etc.rfunc(self.import_lm_meetings, p), item
+            )
+
+        return submenu
+
+    def create_backup(self, fpath: str) -> None:
+        if not conf.opt["backup/dirs"]:
+            return
+        try:
+            backupdirs = []
+            for backupdir in conf.opt["backup/dirs"]:
+                if not backupdir or backupdir.startswith("#"):
+                    continue
+                backupdir = ubase.get_abs_dir(
+                    backupdir, cwd=conf.CONFIGDIR_USER
+                )
+                if fpath.lower().startswith(backupdir.lower()):
+                    return  # file is already a backup!
+                elif backupdir not in backupdirs:
+                    backupdirs.append(backupdir)
+
+            maxnum = conf.opt["backup/maxnum"]
+            dtstr = ubase.uts(datetime.datetime.now(), "%Y-%m-%d-%H-%M-%S")
+            for backupdir in backupdirs:
+                if maxnum and not Path(backupdir).exists():
+                    Path(backupdir).mkdir(parents=True)
+
+                if backupdir and Path(backupdir).exists():
+                    path = str(Path(fpath).with_suffix(""))
+                    base = Path(path).name
+                    subdir = re.sub(r"[\\/:]+", "-", path)
+                    name = f"{base}_{dtstr}.backup.tmo"
+
+                    # Ensure the backup path will be no longer than 260 chars
+                    max_subdir_len = 260 - len(backupdir) - len(name) - 2
+                    subdir = ablib.ospath.trimname(
+                        subdir, max_subdir_len, side="C"
+                    )
+
+                    # Extend backup dir with subdir and create it
+                    backupdir = str(Path(backupdir, subdir))
+                    if maxnum and not Path(backupdir).exists():
+                        Path(backupdir).mkdir(parents=True)
+
+                    # Check if last file would changed; skip hidden files
+                    # like glob.glob did
+                    backups = [
+                        str(p)
+                        for p in Path(backupdir).glob("*.backup.tmo")
+                        if not p.name.startswith(".")
+                    ]
+                    backups = sorted(
+                        backups, key=lambda x: Path(x).stat().st_mtime
+                    )
+
+                    if (maxnum and not backups) or int(
+                        Path(fpath).stat().st_mtime
+                    ) != int(Path(backups[-1]).stat().st_mtime):
+                        backupfname = str(Path(backupdir, name))
+                        shutil.copy2(fpath, backupfname)
+                        backups.append(backupfname)
+
+                    # Delete existing files until max num; start by the oldest
+                    while backups and len(backups) > maxnum:
+                        ubase.remove_path(backups.pop(0))
+
+        except OSError as err:
+            msgdlg = wx.MessageDialog(
+                self,
+                _("Backup creation error:") + f"\n{err}",
+                _("Backup error"),
+                wx.OK | wx.ICON_ERROR,
+            )
+            msgdlg.ShowModal()
+
+    def show_alloc_filter_dialog(
+        self,
+        updatefunc: Callable[[], None] | None = None,
+        close: bool = False,
+    ) -> None:
+        # Show or Close the dialog; it is also closed when the project
+        # is closed. A destroyed dialog is falsy.
+        dlg = self.alloc_filter_dlg
+        if dlg or close:
+            if dlg and close:
+                dlg.Close()
+                self.alloc_filter_dlg = None
+            return
+        dlg = allocfilterdlg.AllocFilterDialog(self, updatefunc=updatefunc)
+        self.alloc_filter_dlg = dlg
+        dlg.Show()
 
     def multi_allocate(self, allocators: list[agents.Allocator]) -> None:
         sellevels = self.scheduletree.get_selected_levels()
@@ -1488,12 +2398,10 @@ class BaseFrame(wx.Frame):
                 wx.GetApp().Yield()
                 return canceled
 
-        # Set working variables
         modified = False
         go_forward = True
         lpos, apos = 0, 0  # level-pos and allocator-pos
 
-        # Initialize the allocation dialog and obtain results
         adlg = allocdlg.AllocDialog(self, multimode=True)
         adlg_return_id = adlg.ShowModal()
         if adlg_return_id not in (
@@ -1515,7 +2423,6 @@ class BaseFrame(wx.Frame):
             if adlg_return_id == allocdlg.ID_AUTO and not upd_progress(lpos):
                 break
 
-            # Find the next student
             visited, last_apos = 0, apos
             while not end_of_sel and visited <= len(allocators):
                 try:
@@ -1531,7 +2438,6 @@ class BaseFrame(wx.Frame):
                 dropdata = agents.get_allocator(level.get_data())
                 adlg.init_work_mode(dragdata, dropdata)
 
-                # Check which students are allowed at all
                 isabsent = allocator.s.get_absence(level.get_data().get_dt())
                 allowed = (
                     not isabsent
@@ -1577,12 +2483,10 @@ class BaseFrame(wx.Frame):
                 )
                 msgdlg.ShowModal()
 
-            # Do allocate
             if not skip or adlg.IsShown():
                 curitem = self.scheduletree.level_to_item(level)
                 last_warn_mode = conf.opt["adlg/warnMode"]
 
-                # Get and evaluate dialog results
                 if adlg_return_id != allocdlg.ID_AUTO:
                     self.scheduletree.SetCurrentItem(curitem)
                     self.scheduletree.EnsureVisible(curitem)
@@ -1611,7 +2515,6 @@ class BaseFrame(wx.Frame):
                 else:
                     go_forward, newnode = True, adlg.get_node()
 
-                # Update node and views
                 if newnode is not None and not skip:
                     # Check if original student is allocated; if wasn't,
                     # decrease the allocator-pos, for using the current student
@@ -1626,7 +2529,6 @@ class BaseFrame(wx.Frame):
                     self.scheduletree.refresh_item(curitem)
                     modified = True
 
-            # Go to next level-pos and level
             try:
                 if go_forward:
                     level = sellevels[lpos + 1]
@@ -1652,11 +2554,9 @@ class BaseFrame(wx.Frame):
                 )
                 msgdlg.ShowModal()
 
-        # Close progress dialog
         if pdlg:
             pdlg.Destroy()
 
-        # Update remain views and buffer at allocation finish
         adlg.Destroy()
         if modified:
             self.update_main_view(tree=False)
@@ -1666,7 +2566,6 @@ class BaseFrame(wx.Frame):
     # ========== #
 
     def update_toolbar(self, upd_mgr: bool = True) -> None:
-        # Update/refresh the toolbar
         self.tb1.Freeze()
         self.tb1.Realize()
         self.tb1.Thaw()
@@ -1678,7 +2577,6 @@ class BaseFrame(wx.Frame):
         self.mtypes = [0, *sorted(defaults)]
         self.mtypes.extend(sorted(conf.get_active_project().mmodels.models))
 
-        # Build item list
         items = [defaults.get(t, t) or _("All") for t in self.mtypes]
 
         # Ensure correct selection
@@ -1687,12 +2585,10 @@ class BaseFrame(wx.Frame):
             sel = _("All")
         conf.opt["meetingContext"] = sel
 
-        # Set combobox items
         bmp = imglib.bundle(r"mnode")
         ubase.set_combo_box_items(self.cmb1, items, sel, bmp=bmp)
 
     def update_schedule_tree(self) -> None:
-        # Update schedule panel
         meeting_types = []
         try:
             meeting_typ = self.mtypes[self.cmb1.GetSelection()]
@@ -1703,7 +2599,6 @@ class BaseFrame(wx.Frame):
         self.schedulepanel.update_tree(self.cur_year, meeting_types)
 
     def update_allocation_list(self) -> None:
-        # Update allocation panel
         self.allocationpanel.update_list()
 
         # Update caption afterwards; because of correct indication of
@@ -1751,7 +2646,6 @@ class BaseFrame(wx.Frame):
     def update_node_list(self) -> None:
         name: tuple = ("", "")
 
-        # Get name from allocation list selection
         if self.globsel.get("alist") is not None:
             item = self.allocationlist.GetFirstSelected()
             if item != -1:
@@ -1790,7 +2684,6 @@ class BaseFrame(wx.Frame):
                     num=0, name=_("No name")
                 )
 
-        # Update node panel
         self.nodelist.update_list(nodeset)
         self.mgr.GetPane(self.nodelist).Caption(caption)
 
@@ -1801,7 +2694,6 @@ class BaseFrame(wx.Frame):
         combi = None
         from_alist = False
 
-        # Get data from allocation list selection
         if self.globsel.get("alist") is not None:
             item = self.allocationlist.GetFirstSelected()
             if item != -1:
@@ -1809,7 +2701,6 @@ class BaseFrame(wx.Frame):
                 allocator = self.allocationlist.get_data_from_index(item)
                 combi = agents.Combi(allocator.s, allocator.n)
 
-        # Get data from node list selection
         elif self.globsel.get("nlist") is not None:
             item = self.nodelist.GetFirstSelected()
             if item != -1:
@@ -1821,19 +2712,16 @@ class BaseFrame(wx.Frame):
             if node:
                 combi = node.get_as_combi()
 
-        # Build details and caption
         if combi:
             mapping = combi.get_unique_attr(True)
             replacer = replagent.Replacer(0, escape_var_chars=True)
             replacer.set_mapping(mapping)
 
             if from_alist:
-                # Set details dependent to allocation list
                 msg, _used_vars = replacer.replace(conf.DETAILS_S_TEMPLATE)
                 values = [combi.s.get_name_str(), combi.s.get_mode_str()]
                 title = " – ".join(values)
             else:
-                # Set details dependent to schedule tree
                 if combi.n.is_blocked():
                     msg, _used_vars = replacer.replace(
                         conf.DETAILS_N_TEMPLATE_WITH_BLOCKER
@@ -1858,7 +2746,6 @@ class BaseFrame(wx.Frame):
                 title=_("Unspecific selection")
             )
 
-        # Update detail panel
         self.detailswin.set_page(msg)
         self.mgr.GetPane(self.detailswin).Caption(caption)
 
@@ -1894,7 +2781,6 @@ class BaseFrame(wx.Frame):
         self.mgr.LoadPerspective(self.perspectives[0], False)
         self.mgr.LoadPerspective(conf.opt["perspective"][1], False)
         if not self.mgr.GetPane(self.schedulepanel).IsShown():
-            # Load default perspective
             active = conf.opt["perspective"][0]
             conf.opt["perspective"] = [active, self.perspectives[active]]
             self.mgr.LoadPerspective(conf.opt["perspective"][1], False)
@@ -1982,128 +2868,6 @@ class BaseFrame(wx.Frame):
             item.Enable(state)
         self.update_toolbar()
 
-    # ========== #
-
-    def show_perspective1(self, evt: wx.CommandEvent) -> None:
-        conf.opt["perspective"] = [1, self.perspectives[1]]
-        self.show_main_view()
-
-    def show_perspective2(self, evt: wx.CommandEvent) -> None:
-        conf.opt["perspective"] = [2, self.perspectives[2]]
-        self.show_main_view()
-
-    def show_perspective3(self, evt: wx.CommandEvent) -> None:
-        conf.opt["perspective"] = [3, self.perspectives[3]]
-        self.show_main_view()
-
-    def show_perspective4(self, evt: wx.CommandEvent) -> None:
-        conf.opt["perspective"] = [4, self.perspectives[4]]
-        self.show_main_view()
-
-    def show_perspective5(self, evt: wx.CommandEvent) -> None:
-        conf.opt["perspective"] = [5, self.perspectives[5]]
-        self.show_main_view()
-
-    def show_perspective6(self, evt: wx.CommandEvent) -> None:
-        conf.opt["perspective"] = [6, self.perspectives[6]]
-        self.show_main_view()
-
-    def show_perspective7(self, evt: wx.CommandEvent) -> None:
-        conf.opt["perspective"] = [7, self.perspectives[7]]
-        self.show_main_view()
-
-    def show_perspective_free(self, evt: wx.CommandEvent) -> None:
-        conf.opt["perspective"] = ["free", self.perspectives["free"]]
-        self.show_main_view()
-
-    def fold_unfold_tree(self, evt: wx.CommandEvent) -> None:
-        self.scheduletree.Freeze()
-
-        # Search all folded and unfolded items
-        folded = []
-        unfolded = []
-        for item, level in self.scheduletree.iter_tree():
-            if level.children:
-                if self.scheduletree.IsExpanded(item):
-                    folded.append(item)
-                else:
-                    unfolded.append(item)
-
-        # Do folding/unfolding
-        if not folded:
-            self.scheduletree.smart_expand()
-        elif unfolded:
-            for item in unfolded:
-                self.scheduletree.Expand(item)  # expand all items
-        else:
-            for item, _level in self.scheduletree.iter_children():
-                self.scheduletree.Collapse(item)  # collapse only top items
-
-        # Ensure the selection is visible
-        selitems = self.scheduletree.get_selected_items()
-        if selitems and self.scheduletree.IsSelected(selitems[0]):
-            self.scheduletree.EnsureVisible(selitems[0])
-
-        self.scheduletree.Thaw()
-
-    def toggle_details(self, evt: wx.CommandEvent) -> None:
-        state = not self.mgr.GetPane(self.detailswin).IsShown()
-        conf.opt["view/showDetails"] = state
-
-        # Before hide save current size of detail pane for later restore
-        if not conf.opt["view/showDetails"]:
-            conf.opt["perspective"][1] = self.mgr.SavePerspective()
-
-        self.mgr.GetPane(self.detailswin).Show(state)
-        self.menu_items["toggle"][0].Check(state)
-        self.tb1.ToggleTool(self.tbar_items["toggle"][0], state)
-        self.reset_menu_and_toolbar_states(True)
-        self.update_main_view(tree=False, alist=False, nlist=False)
-
-    def toggle_grid_style(self, evt: wx.CommandEvent) -> None:
-        state = conf.opt["view/showGrid"] ^ 1
-        conf.opt["view/showGrid"] = state
-        for win in [self.allocationlist, self.scheduletree, self.nodelist]:
-            win.enable_grid_style(state)
-            win.Refresh()
-
-    def toggle_zebra_style(self, evt: wx.CommandEvent) -> None:
-        state = conf.opt["view/showZebra"] ^ 1
-        conf.opt["view/showZebra"] = state
-        for win in [self.allocationlist, self.scheduletree, self.nodelist]:
-            win.enable_zebra_style(state)
-            win.Refresh()
-
-    # ========== #
-
-    def new_project(self, evt: wx.CommandEvent) -> None:
-        if conf.p and not self.is_modify:
-            msgdlg = wx.MessageDialog(
-                self,
-                _("Close opened TMO-Project?"),
-                _("Close?"),
-                wx.YES_NO | wx.ICON_INFORMATION,
-            )
-            if msgdlg.ShowModal() != wx.ID_YES:
-                return
-        elif not self.close_project(None):
-            return
-
-        # Create new
-        self.show_main_view()
-        self.SetTitle("{} [{}]".format(self.win_title, _("*New TMO-Project")))
-        conf.set_activ_project(project.Project(None, True))
-        conf.get_active_project().open()
-        conf.get_active_project().set_progress_func(self.set_progress)
-
-        # Load nodes in listctrl
-        self.update_main_view()
-        self.set_modify()
-        self.schedulepanel.reset_copy_buffer()
-
-        # (re)starts thread
-        self.start_threads()
-
     def open_project_direct(self, path: str) -> None:
         path = ubase.get_abs_dir(path)
         if not Path(path).exists():
@@ -2113,7 +2877,6 @@ class BaseFrame(wx.Frame):
         conf.opt["lastDir"] = str(Path(path).parent)
         self.SetTitle(f"{self.win_title} [{path}]")
 
-        # Open project
         self.Enable(False)
         try:
             self.create_backup(path)  # evt. create a backup
@@ -2134,10 +2897,8 @@ class BaseFrame(wx.Frame):
         # steps
         self.cur_year = None
 
-        # Reset/Update the meeting context
         self.update_meeting_context()
 
-        # Load nodes in tree
         today = datetime.datetime.today()
         self.schedulepanel.reset_copy_buffer()
         if conf.opt["general/go2curWeekAtOpen"]:
@@ -2148,95 +2909,10 @@ class BaseFrame(wx.Frame):
         # (re)starts thread
         self.start_threads()
 
-        # Open notes contingently
         if conf.opt[
             "props/showNotesAtOpen"
         ] and conf.get_active_project().properties.get("notes", ""):
             wx.CallAfter(self.edit_properties, None, 3)
-
-    def open_project(self, evt: wx.CommandEvent) -> None:
-        # Open new
-        opendir = self.get_cur_work_dir()
-        fdlg = wx.FileDialog(
-            self,
-            _("Open TMO-Project"),
-            opendir,
-            wildcard=ubase.get_fd_wildcards("TMO"),
-            style=wx.FD_OPEN | wx.FD_FILE_MUST_EXIST,
-        )
-        if fdlg.ShowModal() != wx.ID_OK:
-            return
-        if not self.close_project(None):
-            return
-        self.open_project_direct(fdlg.GetPath())
-
-    def save_project(
-        self, evt: wx.CommandEvent | None, called_at_closing: bool = False
-    ) -> bool:
-        if not conf.get_active_project().fname:
-            return self.save_project_as(None, called_at_closing)
-        elif not self.permissions.write and not self.check_permissions(None):
-            return False
-
-        # Check permissions again (could be updated in above clause)
-        if self.is_modify and self.permissions.write:
-            self.Enable(False)
-            self.set_progress(maxval=conf.get_active_project().get_elem_num())
-            if conf.get_active_project().save():
-                self.set_modify(False)
-            self.set_progress(reset=True)
-            self.Enable(True)
-        return True
-
-    def save_project_as(
-        self, evt: wx.CommandEvent | None, called_at_closing: bool = False
-    ) -> bool:
-        opendir = self.get_cur_work_dir()
-        fdlg = wx.FileDialog(
-            self,
-            _("Save TMO-Project as"),
-            opendir,
-            wildcard=ubase.get_fd_wildcards("TMO"),
-            style=wx.FD_SAVE,
-        )
-        if fdlg.ShowModal() != wx.ID_OK:
-            return False
-
-        path = fdlg.GetPath()
-        path = str(Path(path).with_suffix(".tmo"))
-        fdlg.Destroy()
-
-        # Ask, if file exist
-        if Path(path).exists():
-            msgdlg = wx.MessageDialog(
-                self,
-                _("This TMO-Project exist already. Overwrite?"),
-                _("Overwrite?"),
-                wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION,
-            )
-            if msgdlg.ShowModal() != wx.ID_YES:
-                return False
-
-        # Close running threads
-        self.terminate_threads()
-
-        # Save project as
-        conf.get_active_project().unlock()
-        conf.get_active_project().set_fname(path)
-        self.Enable(False)
-        self.set_progress(maxval=conf.get_active_project().get_elem_num())
-        if conf.get_active_project().save():
-            self.set_modify(False)
-        self.set_progress(reset=True)
-        self.Enable(True)
-
-        # (re)starts thread if application is not at closing
-        if not called_at_closing:
-            self.start_threads()
-
-        conf.opt["lastDir"] = str(Path(path).parent)
-        self.SetTitle(f"{self.win_title} [{path}]")
-        return True
 
     def save_project_at_closing(self) -> bool:
         if conf.p and self.is_modify and self.permissions.write:
@@ -2256,56 +2932,24 @@ class BaseFrame(wx.Frame):
                 return False
         return True
 
-    def close_project(self, evt: wx.CommandEvent | None) -> bool:
-        if not self.save_project_at_closing():
-            return False
-
-        if conf.p:
-            fname = conf.get_active_project().fname
-            conf.opt["lastFile"] = fname
-            if fname and conf.opt["backup/atClosing"]:
-                self.create_backup(fname)  # evt. make backup
-
-            # Restore the pane before save perspective
-            centerpane = self.mgr.GetPane(self.schedulepanel)
-            self.mgr.RestorePane(centerpane)
-            conf.opt["perspective"][1] = self.mgr.SavePerspective()
-
-            conf.get_active_project().unlock()
-        else:
-            conf.opt["lastFile"] = None
-
-        # Reset list and project
-        self.flush_project()
-
-        # Clear project linkage.
-        conf.p = None
-        return True
-
     def flush_project(self) -> bool:
-        # Close running threads
         self.terminate_threads()
 
-        # Close possible opened filter dialog
         self.show_alloc_filter_dialog(close=True)
 
-        # Reset global selection buffer
         self.reset_global_selection_buffer()
 
         # Reset meeting context in toolbar.
         self.mtypes.clear()
         self.cmb1.Clear()
 
-        # Clear search field and match number label
         self.searchc1.ChangeValue("")
         self.reset_match_num_label()
 
-        # Reset notify item
         self.tb1.SetToolBitmap(
             self.tbar_items["notify"][0], imglib.bundle(r"notify")
         )
 
-        # Reset list and project, ergo flush it
         conf.set_activ_project(project.Project(None, True))
         conf.get_active_project().open()
         self.update_main_view()
@@ -2317,81 +2961,10 @@ class BaseFrame(wx.Frame):
         self.SetTitle(self.win_title)
         return True
 
-    # ========== #
-
-    def print_nodes(self, evt: aui.AuiToolBarEvent) -> None:
-        if not conf.p:
-            return
-
-        if evt.IsDropDownClicked():
-            tb = cast("aui.AuiToolBar", evt.GetEventObject())
-            tb.SetToolSticky(evt.GetId(), True)
-
-            # Create the popup menu
-            popupmenu = wx.Menu()
-            self.schedulepanel.print_submenu(popupmenu)
-
-            # Line up our menu with the button
-            rect = tb.GetToolRect(evt.GetId())
-            pt = tb.ClientToScreen(rect.GetBottomLeft())
-            pt = self.ScreenToClient(pt)
-
-            self.PopupMenu(popupmenu, pt)
-
-            # Make sure the button is "un-stuck"
-            tb.SetToolSticky(evt.GetId(), False)
-
-        else:
-            self.schedulepanel.choose_print_template(None)
-
-    def select_nodes(self, evt: aui.AuiToolBarEvent) -> None:
-        if not conf.p:
-            return
-
-        if evt.IsDropDownClicked():
-            tb = cast("aui.AuiToolBar", evt.GetEventObject())
-            tb.SetToolSticky(evt.GetId(), True)
-
-            # Create the popup menu
-            popupmenu = wx.Menu()
-            item = wx.MenuItem(popupmenu, -1, _("Select until end"))
-            popupmenu.Append(item)
-            self.Bind(wx.EVT_MENU, self.select_nodes_until_end, item)
-
-            item = wx.MenuItem(popupmenu, -1, _("Select all open weeks"))
-            popupmenu.Append(item)
-            self.Bind(wx.EVT_MENU, self.select_nodes_to_open_weeks, item)
-
-            item = wx.MenuItem(
-                popupmenu, -1, _("Select all open, occupied weeks")
-            )
-            popupmenu.Append(item)
-            self.Bind(
-                wx.EVT_MENU,
-                ablib.etc.rfunc(self.select_nodes_to_open_weeks, True),
-                item,
-            )
-
-            # Line up our menu with the button
-            rect = tb.GetToolRect(evt.GetId())
-            pt = tb.ClientToScreen(rect.GetBottomLeft())
-            pt = self.ScreenToClient(pt)
-
-            self.PopupMenu(popupmenu, pt)
-
-            # Make sure the button is "un-stuck"
-            tb.SetToolSticky(evt.GetId(), False)
-
-        else:
-            self.goto_nearest_meeting(datetime.datetime.today())
-
-    # ========== #
-
     def goto_first_meeting_of_year(self, year: int) -> None:
         if not conf.p:
             return
 
-        # Reset filter and set current year
         if self.cur_year != year or self.searchc1.GetValue():
             if self.cur_year != year:
                 self.cur_year = year
@@ -2407,7 +2980,6 @@ class BaseFrame(wx.Frame):
                     selitem = item
                     break
 
-        # Select and make item visible
         self.scheduletree.Freeze()
         if selitem:
             self.scheduletree.ensure_visible_at_display_line(selitem)
@@ -2421,7 +2993,6 @@ class BaseFrame(wx.Frame):
         if not conf.p:
             return
 
-        # Reset filter and set current year
         year = today.year
         if self.cur_year != year or self.searchc1.GetValue():
             if self.cur_year != year:
@@ -2430,7 +3001,6 @@ class BaseFrame(wx.Frame):
             self.searchc1.ChangeValue("")
             self.update_main_view()
 
-        # Find start and end of current week
         start = ubase.conv_dt(today - datetime.timedelta(today.weekday()))
         end = ubase.conv_dt(start + datetime.timedelta(6), 23, 59, 59)
 
@@ -2443,7 +3013,6 @@ class BaseFrame(wx.Frame):
                 if meeting_dt >= today:
                     break
 
-        # Select and make item visible
         if selitem:
             self.scheduletree.Freeze()
             self.scheduletree.ensure_visible_at_display_line(selitem)
@@ -2458,66 +3027,6 @@ class BaseFrame(wx.Frame):
                 wx.OK | wx.ICON_EXCLAMATION,
             )
             msgdlg.ShowModal()
-
-    def select_nodes_until_end(self, evt: wx.CommandEvent) -> None:
-        if not conf.p:
-            return
-
-        # Select all with and above the first founded selected item
-        self.scheduletree.Freeze()
-        selitems = self.scheduletree.get_selected_items()
-        if selitems:
-            selitem = selitems[0]
-            self.scheduletree.UnselectAll()
-            for item, _level in self.scheduletree.iter_tree():
-                if self.scheduletree.HasSelection() or item == selitem:
-                    self.scheduletree.Select(item)
-        else:
-            self.scheduletree.SelectAll()
-
-        self.scheduletree.Thaw()
-        self.scheduletree.SetFocus()
-
-    def select_nodes_to_open_weeks(
-        self, evt: wx.CommandEvent, check_occupation: bool = False
-    ) -> None:
-        if not conf.p:
-            return
-
-        # Find start of current week
-        today = datetime.datetime.today()
-        start = ubase.conv_dt(today - datetime.timedelta(today.weekday()))
-
-        # Select all open or all open occupied weeks, depending on the calling
-        # mode (occupied = weeks that have at least one name allocated)
-        self.scheduletree.Freeze()
-        self.scheduletree.UnselectAll()
-        for item, level in self.scheduletree.iter_children():
-            data = level.get_data()
-            meeting_dt = data.get_dt()
-            if meeting_dt >= start:
-                # Collect sub children
-                items = [item]
-                is_occupied = data.has_name() or data.assistants
-                for subitem, sublevel in self.scheduletree.iter_tree(item):
-                    subdata = sublevel.get_data()
-                    items.append(subitem)
-                    if not is_occupied:
-                        is_occupied = subdata.has_name() or subdata.assistants
-
-                # Do select
-                if not check_occupation or is_occupied:
-                    for item in items:
-                        if not self.scheduletree.HasSelection():
-                            self.scheduletree.ensure_visible_at_display_line(
-                                item
-                            )
-                        self.scheduletree.Select(item)
-
-        self.scheduletree.Thaw()
-        self.scheduletree.SetFocus()
-
-    # ========== #
 
     def update_search_menu(self, popupmenu: wx.Menu) -> None:
         call = ablib.etc.rfunc
@@ -2552,68 +3061,6 @@ class BaseFrame(wx.Frame):
         self.Bind(wx.EVT_MENU, call(setoption, "inverse"), item)
         item.Check(conf.opt["tree/searchOpt"]["inverse"])
 
-    def set_filter_columns(
-        self, evt: wx.CommandEvent | None, init_id: wx.WindowIDRef | None = None
-    ) -> None:
-        if init_id is not None:
-            item = init_id.GetValue()
-        elif evt is not None:
-            item = evt.GetId()
-        else:
-            return
-
-        choices = [c.label for c in scheduletree.COLUMNS]
-        if init_id is None:
-            dlg = checkdlg.CheckDialog(self, _("Columns"), choices)
-            dlg.set_selection(self.search_cols)
-            if dlg.ShowModal() != wx.ID_OK:
-                return
-
-            sel = dlg.get_selection()
-            dlg.Destroy()
-            if sel == self.search_cols:
-                return
-            self.search_cols.clear()
-            if len(sel) < len(choices):
-                self.search_cols.extend(sel)
-
-        # Reset button label
-        label = ""
-        if self.search_cols:
-            label = f"'{choices[self.search_cols[0]]}'"
-            if len(self.search_cols) > 1:
-                label += f" + {len(self.search_cols) - 1} ..."
-        self.tb1.SetToolLabel(item, label)
-        self.Layout()
-
-        # Update list
-        if init_id is None:
-            self.update_toolbar()
-            if self.searchc1.GetValue():
-                self.search_in_schedule()
-
-    # ========== #
-
-    def mark_all_matches(self, evt: wx.CommandEvent | None = None) -> None:
-        self.search_in_schedule(default="*")
-        self.scheduletree.SetFocus()
-        evt and evt.Skip()
-
-    def clear_all_matches(self, evt: wx.CommandEvent | None = None) -> None:
-        self.reset_match_num_label()  # clear label
-        self.scheduletree.UnselectAll()
-        if evt:
-            self.scheduletree.SetFocus()
-        evt and evt.Skip()
-
-    def goto_prev_match(self, evt: wx.CommandEvent | None = None) -> None:
-        self.search_in_schedule(-1, default="*")
-        self.scheduletree.SetFocus()
-
-    def goto_next_match(self, evt: wx.CommandEvent | None = None) -> None:
-        self.search_in_schedule(1, default="*")
-        self.scheduletree.SetFocus()
-
     def search_in_schedule(self, direction: int = 0, default: str = "") -> None:
         if not conf.p:
             return
@@ -2621,7 +3068,6 @@ class BaseFrame(wx.Frame):
         # Check direction: 0=mark all, -1=go back, 1=go ahead
         markall = not direction
 
-        # Initialize search mode
         searchmode = conf.opt["tree/searchOpt"]["mode"]
         start_dt, until_end = None, False
         if searchmode == 1:
@@ -2653,7 +3099,6 @@ class BaseFrame(wx.Frame):
             curitem = cursel[0]
         self.scheduletree.UnselectAll()
 
-        # Set search columns
         columns = self.search_cols
         if not columns:
             columns = range(self.scheduletree.GetColumnCount())
@@ -2690,7 +3135,6 @@ class BaseFrame(wx.Frame):
         else:
             searchbuf = area1 + area2
 
-        # Do mark
         total, selpos = len(searchbuf), None
         if searchbuf:
             if markall:
@@ -2719,7 +3163,6 @@ class BaseFrame(wx.Frame):
         else:
             self.update_main_view(tree=False, alist=False)
 
-        # Update toolbar search-info label
         labelform = ngettext(
             "[{num} match, {mode}]", "[{num} matches, {mode}]", total
         )
@@ -2732,327 +3175,6 @@ class BaseFrame(wx.Frame):
             )
 
         self.reset_match_num_label(label)
-
-    # ========== #
-
-    def import_students_from_project(self, evt: wx.CommandEvent) -> None:
-        if not conf.p:
-            return
-
-        opendir = self.get_cur_work_dir()
-        fdlg = wx.FileDialog(
-            self,
-            _("Import students from TMO-Project"),
-            opendir,
-            wildcard=ubase.get_fd_wildcards("TMO"),
-            style=wx.FD_OPEN | wx.FD_FILE_MUST_EXIST,
-        )
-        if fdlg.ShowModal() != wx.ID_OK:
-            return
-
-        importpath = fdlg.GetPath()
-        fname = conf.get_active_project().fname
-        if fname:
-            self.create_backup(fname)  # evt. create a backup
-
-        # Importing students
-        try:
-            imp_project = project.Project(importpath)
-            if not imp_project.read(imp_project.read_students):
-                return
-            imp_students = imp_project.get_students()
-            del imp_project
-
-            # Check update state
-            new_students = set()
-            upd_students = set()
-            sgroups = set(
-                conf.get_active_project().properties["categories"].sgroups
-            )
-            for student in imp_students:
-                # Remove 'bad' groups before importing!
-                student.groups.intersection_update(sgroups)
-                if conf.get_active_project().students.has(student):
-                    upd_students.add(student)
-                else:
-                    new_students.add(student)
-
-            # Show import choice
-            msg_n = ngettext(
-                "add one new", "add {num} new", len(new_students)
-            ).format(num=len(new_students))
-            msg_u = ngettext(
-                "overwrite one existing",
-                "overwrite {num} existing",
-                len(upd_students),
-            ).format(num=len(upd_students))
-
-            msgdlg = ablib.ui.msgdialog.MsgDlg(
-                self,
-                _("Select, which students you want to import ..."),
-                _("Import choice"),
-                checks=[(msg_n, bool(new_students)), (msg_u, False)],
-                style=wx.OK | wx.CANCEL | wx.ICON_QUESTION,
-            )
-            msgdlg.CenterOnParent()
-            if msgdlg.ShowModal() == wx.ID_CANCEL:
-                return
-
-            # Do import
-            if msgdlg.get_check_box_state(0):
-                conf.get_active_project().students.update(new_students)
-            else:
-                new_students.clear()
-            if msgdlg.get_check_box_state(1):
-                conf.get_active_project().students.update(upd_students)
-            else:
-                upd_students.clear()
-
-        except Exception as err:
-            msgdlg = wx.MessageDialog(
-                self, f"{err}", _("Import error"), wx.OK | wx.ICON_ERROR
-            )
-            msgdlg.ShowModal()
-            return
-
-        # Update listctrl
-        if new_students or upd_students:
-            self.update_main_view(tree=False)
-            self.set_modify()
-
-        # State info message
-        msg = _("Imported students: {add} added and {mod} updated!")
-        msg = msg.format(add=len(new_students), mod=len(upd_students))
-        dlg = wx.MessageDialog(
-            self, msg, _("Summary"), wx.OK | wx.ICON_INFORMATION
-        )
-        dlg.ShowModal()
-
-    # ========== #
-
-    def import_meetings_from_csv(self, evt: wx.Event) -> None:
-        # Note: Just a temporary function to import meetings from csv.
-        mmodel_name = "Öffentlicher Vortrag und WT-Studium"
-        mmodel = conf.get_active_project().mmodels.models.get(mmodel_name)
-        if mmodel is None:
-            return
-
-        # Read themes
-        themes = conf.get_active_project().properties["topics"][
-            "Öffentliche Vorträge"
-        ]
-        themes_map = {i + 1: t for i, t in enumerate(themes)}
-
-        # Read csv-file.
-        opendir = str(Path.home() / "Downloads")
-        fdlg = wx.FileDialog(
-            self,
-            _("Import Meetings from csv-file"),
-            opendir,
-            wildcard=ubase.get_fd_wildcards("CSV"),
-            style=wx.FD_OPEN | wx.FD_FILE_MUST_EXIST,
-        )
-        if fdlg.ShowModal() == wx.ID_OK:
-            path = fdlg.GetPath()
-        else:
-            return
-
-        with Path(path).open(newline="", encoding="utf-8") as csvfile:
-            reader = csv.DictReader(csvfile, delimiter=";")
-            impdata = list(reader)
-
-        # Create meetings for each import row by model data.
-        skip_nums = (34, 47)
-        for row in impdata:
-            dt = datetime.datetime.fromisoformat(row["Date"])
-            num = int(row["Number"] or 0)
-            theme = row["Theme"]
-            song = row["Song"]
-            chair = row["Chair"]
-            speaker = row["Speaker"]
-            congregation = row["Congregation"]
-            time_tuple = (9, 30) if dt.month < 10 and dt.month > 3 else (17, 30)
-            dt = dt.replace(hour=time_tuple[0], minute=time_tuple[1])
-            if num and num not in skip_nums:
-                theme = themes_map[num]
-
-            # Get/Create students
-            chair_id = tuple(ubase.validname(chair, split=True))
-            if chair:
-                chair_student = conf.get_active_project().students.get(chair_id)
-                if chair_student is None:
-                    chair_student = units.Student(chair_id)
-                    chair_student.extern = True
-                    chair_student.male = True
-                    chair_student.groups.add(1)
-                    conf.get_active_project().students.set(chair_student)
-            speaker_id = tuple(ubase.validname(speaker, split=True))
-            if speaker:
-                speaker_student = conf.get_active_project().students.get(
-                    speaker_id
-                )
-                if speaker_student is None:
-                    speaker_student = units.Student(speaker_id)
-                    speaker_student.congregation = congregation
-                    speaker_student.extern = True
-                    speaker_student.male = True
-                    speaker_student.groups.add(1)
-                    conf.get_active_project().students.set(speaker_student)
-
-            # Meeting => dt: dt, name: chair
-            #  0 => title: Lied <song> und Gebet
-            #  1 => title: theme, name: speaker, scheme: "Essen:"
-            meeting = mmodel.get_deepcopy()
-            meeting.mtyp = mmodel_name
-            meeting.title = mmodel_name
-            meeting.dt = dt
-
-            meeting_exists = False
-            if conf.get_active_project().meetings.has(meeting):
-                if meeting.mtyp != mmodel_name:
-                    raise ValueError("Existing meeting has different type.")
-                existing = conf.get_active_project().meetings.get(
-                    meeting.get_id()
-                )
-                if existing is not None:
-                    meeting = existing
-                    meeting_exists = True
-
-            meeting.name = chair_id
-            node_0 = meeting.children[0]
-            node_0.title = f"Lied {song or '???'} und Gebet"
-            node_1 = meeting.children[1]
-            node_1.title = theme or "Thema"
-            node_1.title_id = num
-            node_1.name = speaker_id
-            node_1.scheme = ""
-
-            if not meeting_exists:
-                conf.get_active_project().meetings.set(meeting)
-
-        # Update views
-        conf.get_active_project().meetings.update_core_buffers()
-        self.update_meeting_context(mmodel_name)
-        self.update_main_view()
-        self.set_modify(True)
-
-    def add_new_meetings(self, evt: wx.CommandEvent) -> None:
-        if not conf.p:
-            return
-        self.schedulepanel.add_new_meetings(None)
-
-    def import_lm_meetings(self, evt: wx.CommandEvent, lang: str = "") -> None:
-        opendir = str(Path.home())
-        fdlg = wx.FileDialog(
-            self,
-            _("Import Life and Ministry Meetings"),
-            opendir,
-            wildcard=ubase.get_fd_wildcards("EPUB"),
-            style=wx.FD_OPEN | wx.FD_MULTIPLE | wx.FD_FILE_MUST_EXIST,
-        )
-        if fdlg.ShowModal() == wx.ID_OK:
-            paths = fdlg.GetPaths()
-
-            # Import meetings from given epub files
-            try:
-                epubdata = []  # list of tuples => [(meeting, metadata), ..]
-                for path in paths:
-                    epub = epubparser.EpubImporter(Path(path))
-                    metadata = epub.get_metadata()
-                    for meeting in epub.get_meetings(lang):
-                        epubdata.append((meeting, metadata))
-            except Exception as err:
-                contact_info = _(
-                    "Please contact the author of {app} in case "
-                    "of unsolvable problems."
-                ).format(app=PKG_INFO["title"])
-                msgdlg = wx.MessageDialog(
-                    self,
-                    _("Import error:") + f"\n{err}\n\n{contact_info}",
-                    _("Import error"),
-                    wx.OK | wx.ICON_ERROR,
-                )
-                msgdlg.ShowModal()
-                return
-
-            # Open meeting import dialog
-            mtyp = 1  # see conf.MEETING_TYPES
-            dlg = importdlg.ImportDialog(
-                self, _("Import meetings"), epubdata, mtyp
-            )
-            if dlg.ShowModal() == wx.ID_OK:
-                new_meetings, upd_meetings = dlg.get_sel_sep_meetings()[:2]
-
-                # Set new meetings
-                for meeting in new_meetings:
-                    conf.get_active_project().meetings.set(meeting)
-
-                # Update existing meetings
-                for meeting in upd_meetings:
-                    conf.get_active_project().meetings.update(meeting)
-
-                # Update views
-                self.update_main_view(alist=False)
-                self.scheduletree.select_to_data(new_meetings + upd_meetings)
-                self.set_modify()
-
-                # Show import result message
-                msg = _("Imported meetings: {add} added and {mod} updated!")
-                msg = msg.format(add=len(new_meetings), mod=len(upd_meetings))
-                msgdlg = wx.MessageDialog(
-                    self,
-                    msg,
-                    _("Meeting import report"),
-                    wx.OK | wx.ICON_INFORMATION,
-                )
-                msgdlg.ShowModal()
-
-    # ========== #
-
-    def export_nwscheduler_csv_files(self, evt: wx.CommandEvent) -> None:
-        dname = str(Path.home())
-        dlg = wx.DirDialog(
-            self,
-            _("Select an export directory for the csv-files"),
-            dname,
-            style=wx.DD_DEFAULT_STYLE,
-        )
-        if dlg.ShowModal() != wx.ID_OK:
-            return
-        outdir = dlg.GetPath()
-
-        # Output students csv-file.
-        name = "{}-persons.csv".format(PKG_INFO["name"])
-        outpath = Path(outdir, name)
-        students = [
-            s for s in conf.get_active_project().students if not s.extern
-        ]
-        fileio.write_nwscheduler_csv_persons(outpath, students)
-
-        # Output public talk schedule csv-file.
-        name = "{}-public_talk_schedule.csv".format(PKG_INFO["name"])
-        outpath = Path(outdir, name)
-        nodes = conf.get_active_project().meetings.sorted(subnodes=True)
-        fileio.write_nwscheduler_csv_public_talk_schedule(outpath, nodes)
-
-        # Output public speakers csv-file, for each topic category.
-        for category in conf.get_active_project().properties["topics"]:
-            suffix = category.lower().replace(" ", "_")
-            name = f"{PKG_INFO['name']}-public_speakers_{suffix}.csv"
-            outpath = Path(outdir, name)
-            nodes = conf.get_active_project().meetings.sorted(subnodes=True)
-            students = conf.get_active_project().students
-            fileio.write_nwscheduler_csv_public_speakers(
-                outpath, nodes, students, category
-            )
-
-        # Output LMM schedule csv-file.
-        name = "{}-lmm_schedule.csv".format(PKG_INFO["name"])
-        outpath = Path(outdir, name)
-        mnodes = conf.get_active_project().meetings.sorted(subnodes=False)
-        fileio.write_nwscheduler_csv_lmm_schedule(outpath, mnodes)
-
-    # ========== #
 
     def get_pending_notify_nodes(self) -> list[units.Node]:
         if conf.p:
@@ -3086,7 +3208,6 @@ class BaseFrame(wx.Frame):
                 self.tb1.SetToolBitmap(item, bitmaps[bmp_num])
                 self.RefreshRect(self.tb1.GetToolRect(item))
 
-        # Start observing signalizing
         try:
             thread.wait(1)
             while not thread.terminated:
@@ -3106,7 +3227,8 @@ class BaseFrame(wx.Frame):
                         thread.wait(5)
                 thread.wait(1)
 
-        except Exception as err:
+        # Thread boundary: log any error, keep the app alive.
+        except Exception as err:  # noqa: BLE001
             logger.error("NotifyAutomaticError: %s", err)
 
     def cloud_checker(
@@ -3120,7 +3242,6 @@ class BaseFrame(wx.Frame):
         item = self.tbar_items["user"][1]
         check_interval = 20
 
-        # Change bitmap
         def change_bmp(bmp_num: int) -> None:
             if self.tb1.GetToolEnabled(item):
                 self.tb1.SetToolBitmap(item, bitmaps[bmp_num])
@@ -3147,7 +3268,6 @@ class BaseFrame(wx.Frame):
             dlg.ShowModal()
             dlg.Destroy()
 
-        # Start cloud checking
         try:
             self.permissions.update(False, in_progress=True)
             wx.CallAfter(change_bmp, 2)
@@ -3253,268 +3373,21 @@ class BaseFrame(wx.Frame):
                 else:
                     wx.CallAfter(change_bmp, 0)
 
-        except Exception as err:
+        # Thread boundary: log any error, keep the app alive.
+        except Exception as err:  # noqa: BLE001
             logger.error("CloudCheckerError: %s", err)
-
-    def notify_pending_students(self, evt: wx.CommandEvent) -> None:
-        pending_nodes = self.get_pending_notify_nodes()
-
-        # Check pending notifications
-        if not pending_nodes:
-            dlg = wx.MessageDialog(
-                self,
-                _("No pending notifications!"),
-                _("Information"),
-                wx.OK | wx.ICON_INFORMATION,
-            )
-            dlg.ShowModal()
-            return
-
-        server = mailing.EmailNotification(self)
-        if server.arrange_and_send(pending_nodes):
-            self.scheduletree.refresh_tree()
-            self.scheduletree.SetFocus()
-            self.set_modify()
-
-    # ========== #
-
-    def show_help(self, evt: wx.CommandEvent) -> None:
-        subpath = "index.html"
-        ubase.open_docu_path(subpath)
-
-    def show_changelog(self, evt: wx.CommandEvent) -> None:
-        subpath = Path("pages", "md-includes", "changelog.html")
-        ubase.open_docu_path(subpath)
-
-    def show_user_configdir(self, evt: wx.CommandEvent) -> None:
-        ablib.ospath.startfile(conf.CONFIGDIR_USER)
-
-    def show_application_dir(self, evt: wx.CommandEvent) -> None:
-        ablib.ospath.startfile(conf.APPDIR)
-
-    def open_homepage(self, evt: wx.CommandEvent) -> None:
-        ablib.ospath.open_default_webbrowser(ubase.get_web_url_lang_domain())
-
-    def check_for_updates(
-        self,
-        evt: wx.CommandEvent | None = None,
-        consider_interval: bool = False,
-    ) -> None:
-        sec2epoche = time.time()
-
-        # If consider_interval is true, then do checking only when necessary
-        if (
-            consider_interval
-            and not conf.opt["newUpdAvailable"]
-            and conf.opt["lastUpdCheck"] + (3600 * 24 * 1) >= sec2epoche
-        ):
-            return
-        conf.opt["lastUpdCheck"] = sec2epoche
-
-        # Start update checking in a separate thread
-        updater = asynchro.UpdaterThread()
-        updater.daemon = True
-        updater.start()
-
-        pdlg = None
-        keep_going = True
-        while keep_going:
-            wx.GetApp().Yield()
-            updater.join(0.1)
-            if not updater.is_alive():
-                break
-
-            if not pdlg:
-                # Show first after two cycles
-                pdlg = wx.ProgressDialog(
-                    _("Checking for updates"),
-                    _("Wait until update check is finished ..."),
-                    parent=self,
-                    style=wx.PD_APP_MODAL | wx.PD_CAN_ABORT,
-                )
-            elif pdlg:
-                keep_going, _skip = pdlg.Pulse()
-
-        if pdlg:
-            wx.MilliSleep(100)  # wait for closing the progress dialog
-            pdlg.Destroy()
-
-        # Check results
-        if updater.upd_err:
-            msgdlg = wx.RichMessageDialog(
-                self,
-                _("The update check has failed!"),
-                _("Error"),
-                wx.OK | wx.ICON_ERROR,
-            )
-            msgdlg.ShowDetailedText(f"{updater.upd_err}")
-            msgdlg.ShowModal()
-            return
-        elif updater.upd_version:
-            latestversion = ablib.pkginfo.Version(updater.upd_version)
-        else:
-            return
-
-        # Show results and reset version dependent options if necassary
-        curversion = ablib.pkginfo.Version(PKG_INFO["version"])
-        is_upd = latestversion > curversion
-        conf.opt["newUpdAvailable"] = is_upd
-        if not is_upd and not evt:
-            # Don't show No-Version-Msg if method starts without 'evt' and no
-            # update is available.
-            return
-        elif not is_upd:
-            msg = _("No new version found!\nThe {app} is up to date.").format(
-                app=PKG_INFO["title"]
-            )
-        else:
-            msg = _(
-                "There is an update for the {app} available!\n"
-                "You can download it from the homepage."
-            ).format(app=PKG_INFO["title"])
-
-        # Show update-message
-        msg = ubase.escape_html(msg, {ord("\n"): "<br>"})
-        htmlmsg = conf.UPDATE_INFO_TEMPLATE.format(
-            message=msg,
-            newversion=str(latestversion),
-            downloadurl=ubase.get_web_url_lang_domain("download.html"),
-            iconfile=conf.UPDICON,
-        )
-
-        title = _("Update info")
-        dlg = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
-            self,
-            title,
-            theme.adapt_html(htmlmsg),
-            msgmode="HTML",
-            size=dlu(self, (250, 95)),
-        )
-        dlg.set_font(ubase.get_font())
-        dlg.show_view_pos_button(False)
-        if os.name == "nt" and is_upd:
-            # Allow auto-updating for MS-Windows. For other platforms the button
-            # is simply hidden.
-            dlg.show_extra_button(True)
-            dlg.set_extra_button_text(_("Auto-update"))
-        dlg.CenterOnParent()
-        if dlg.ShowModal() != wx.ID_MORE:
-            # Auto-update not selected or not needed.
-            return
-
-        # Trigger auto updating
-        try:
-            msg = _(
-                "The new version will be installed. "
-                "Please wait until it is downloaded..."
-            )
-            busycursor = wx.BusyCursor()
-            busydlg = ablib.ui.busywin.BusyWindow(self, msg)
-            update_func = auto_update.do_update(str(latestversion))
-        except Exception as err:
-            msgdlg = wx.RichMessageDialog(
-                self,
-                _(
-                    "The auto-update process failed!\n"
-                    "Please try to download and install it manually."
-                ),
-                _("Error"),
-                wx.OK | wx.ICON_ERROR,
-            )
-            msgdlg.ShowDetailedText(str(err))
-            msgdlg.ShowModal()
-            return
-        finally:
-            del busycursor
-            busydlg.Destroy()
-
-        self.close_window(None, update_func=update_func)
-
-    def open_jw_org(self, evt: wx.CommandEvent) -> None:
-        ablib.ospath.open_default_webbrowser("https://www.jw.org")
-
-    def show_about(self, evt: wx.CommandEvent) -> None:
-        try:
-            build = time.strftime(
-                "%a-%d-%b-%Y-%H:%M:%S", time.localtime(int(PKG_INFO["build"]))
-            )
-        except (OSError, ValueError):
-            build = _("Unknown")
-
-        htmlmsg = conf.ABOUT_INFO_TEMPLATE.format(
-            name=PKG_INFO["title"],
-            version=PKG_INFO["version"],
-            build=build,
-            web_url=ubase.get_web_url_lang_domain(),
-            email=f"mailto:{conf.SUPPORT_EMAIL}",
-            licfile=Path(conf.LICENSEFILE).as_uri(),
-            iconfile=conf.APPICON,
-        )
-
-        title = _("About {app}").format(app=PKG_INFO["title"])
-        dlg = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
-            self,
-            title,
-            theme.adapt_html(htmlmsg),
-            msgmode="HTML",
-            size=dlu(self, (200, 145)),
-        )
-        dlg.set_font(ubase.get_font())
-        dlg.show_view_pos_button(False)
-        dlg.CenterOnParent()
-        dlg.ShowModal()
-
-    # ========== #
 
     def restart(self) -> None:
         """Close the application and restart it (see 'launcher')."""
         self.close_window(None, restart=True)
 
-    def close_window(
-        self,
-        evt: wx.Event | None,
-        update_func: Callable[[], None] | None = None,
-        restart: bool = False,
-    ) -> None:
-        # Check user intervention
-        if not self.close_project(None) and not update_func:
-            # If user canceled the intervention we skip closing the application,
-            # except 'update_func' is given.
-            return
-
-        # Terminate allocation list lrt scheduler
-        self.allocationpanel.lrt_scheduler.terminate()
-
-        # Stop the timer
-        self.timer.Stop()
-
-        # Save dimension
-        conf.opt["dimensions"].save_dim(self)
-
-        # Save last file relative to appdir (if relative!)
-        if conf.opt["lastFile"]:
-            with contextlib.suppress(ValueError):
-                conf.opt["lastFile"] = str(
-                    Path(conf.opt["lastFile"]).relative_to(conf.APPDIR)
-                )
-
-        # Keep the last clipboard data after exit
-        ablib.ui.clipboard.flush_data()
-
-        # Exit
-        if restart:
-            ablib.ui.restart.request()  # see 'launcher'
-        self.Destroy()
-
-        # Update the application
-        if update_func:
-            update_func()
-
 
 # ============================================================================ #
+# Application
 
 
 class BaseApp(wx.App):
+    @override
     def OnInit(self) -> bool:
         """Overwrites original wx-method."""
         # Piping logging messages
@@ -3527,7 +3400,6 @@ class BaseApp(wx.App):
         # App naming
         appid = "{}-{}".format(PKG_INFO["name"], wx.GetUserId())
 
-        # Show frame
         tempdir = wx.StandardPaths.Get().GetTempDir()
         self.instance = wx.SingleInstanceChecker(appid, path=tempdir)
         if not self.instance.IsAnotherRunning():
@@ -3545,12 +3417,14 @@ class BaseApp(wx.App):
 
         return True
 
+    @override
     def OnExit(self) -> int:
         """Overwrites original wx-method."""
         # Ensure to remove the related file of the instance checker
         del self.instance
         return super().OnExit()
 
+    @override
     def InitLocale(self) -> None:
         """Overwrites original wx-method."""
         super().InitLocale()

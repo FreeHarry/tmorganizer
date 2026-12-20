@@ -1,13 +1,8 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Shows a dialog for sending student notifications."""
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, override
 
 import ablib.ui.pwddialog
 import wx
@@ -66,6 +61,10 @@ COLUMNS = (
 )
 
 
+# ============================================================================ #
+# Helpers
+
+
 def get_students_name_and_email(data: Combi) -> str:
     name = data.n.get_name_str()
     if not name:
@@ -82,6 +81,7 @@ def get_assistant_names_and_emails(data: Combi) -> str:
 
 
 # ============================================================================ #
+# Notify list and dialog
 
 
 class NotifyList(baselist.BaseList):
@@ -93,6 +93,7 @@ class NotifyList(baselist.BaseList):
 
     # ========== #
 
+    @override
     def OnGetItemImage(self, item: int) -> int:
         """Overwrites original wx-method."""
         data = self.get_data_from_index(item)
@@ -123,7 +124,6 @@ class MailDialog(wx.Dialog):
         self.combis = combis
         self.auto_select = auto_select
 
-        # Create widgets
         self.notifylist = NotifyList(self)
 
         # The first control hide the pwd, second shows it
@@ -187,10 +187,8 @@ class MailDialog(wx.Dialog):
         self.SetSizerAndFit(sizer4)
         self.Layout()
 
-        # Set last dimension
         conf.opt["dimensions"].load_dim(self)
 
-        # Update list and set objects
         wx.CallAfter(self.notifylist.update_list, combis)
         if globalcomment:
             wx.CallAfter(self.show_comment_field)
@@ -209,18 +207,6 @@ class MailDialog(wx.Dialog):
         self.Layout()
         self.Refresh()
 
-    def get_password(self) -> str:
-        return self.pwd_field.get_password()
-
-    def get_global_comment(self) -> str:
-        return self.tc1.GetValue()
-
-    def get_selection_data(self) -> list:
-        return self.notifylist.get_selections_data()
-
-    def is_mail_cc(self) -> bool:
-        return self.cb1.GetValue()
-
     def commit(self, evt: wx.CommandEvent) -> None:
         if self.notifylist.GetSelectedItemCount():
             self.close_window(evt, wx.ID_OK)
@@ -238,12 +224,24 @@ class MailDialog(wx.Dialog):
         evt: wx.Event,
         returnid: int | None = None,
     ) -> None:
-        # Save last pos, size and col widhts and states
         conf.opt["dimensions"].save_dim(self)
         conf.opt["email/mailToCc"] = self.is_mail_cc()
 
-        # Close
         if self.parent:
             self.EndModal(returnid or evt.GetId())
         else:
             self.Destroy()
+
+    # ========== #
+
+    def get_password(self) -> str:
+        return self.pwd_field.get_password()
+
+    def get_global_comment(self) -> str:
+        return self.tc1.GetValue()
+
+    def get_selection_data(self) -> list:
+        return self.notifylist.get_selections_data()
+
+    def is_mail_cc(self) -> bool:
+        return self.cb1.GetValue()

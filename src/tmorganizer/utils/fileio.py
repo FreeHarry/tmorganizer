@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Functionality to import/export specific files."""
 
 from __future__ import annotations
@@ -23,6 +18,7 @@ if TYPE_CHECKING:
     from tmorganizer.core.units import JNode, MNode, Node, Student
 
 # ============================================================================ #
+# Import
 
 
 def read_csv(
@@ -152,6 +148,7 @@ def read_vcard_contacts(*paths: str | Path) -> list:
 
 
 # ============================================================================ #
+# Export
 
 
 def write_nwscheduler_csv_persons(path: Path, students: list) -> None:
@@ -421,7 +418,6 @@ def write_nwscheduler_csv_lmm_schedule(path: Path, mnodes: list) -> None:
         elif nindex == (4, 6):
             part_types = ["Living6"]
 
-        # Fill rows
         for part_type in part_types:
             if part_type.endswith("Assistant"):
                 if node.assistants:

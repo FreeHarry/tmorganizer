@@ -8,6 +8,9 @@ from tmorganizer.core import project, units
 from tmorganizer.ui.dialogs.studentimportdlg import STATE_IGNORE
 from tmorganizer.utils import fileio
 
+# ============================================================================ #
+# Helpers
+
 
 def write(path: Path, text: str) -> Path:
     """Write ``text`` to ``path`` and return the path."""

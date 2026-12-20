@@ -93,7 +93,7 @@ def test_save_as_other_file(proj: project.Project, tmp_path: Path) -> None:
 def test_invalid_file_raises(tmp_path: Path) -> None:
     path = tmp_path / "bad.tmo"
     path.write_text("no zip", encoding="utf-8")
-    with pytest.raises(project.ProjectDatabaseError, match="Invalid"):
+    with pytest.raises(ValueError, match="Invalid"):
         project.Project(str(path)).open()
 
 
@@ -107,13 +107,13 @@ def test_invalid_file_shows_error(tmp_path: Path, modals: Modals) -> None:
 
 def test_future_version_is_refused() -> None:
     p = project.Project(str(ERROR_CASES / "test-future-version.tmo"))
-    with pytest.raises(project.ProjectDatabaseError, match="newer"):
+    with pytest.raises(ValueError, match="newer"):
         p.open()
 
 
 def test_missing_version_is_refused() -> None:
     p = project.Project(str(ERROR_CASES / "test-without-version.tmo"))
-    with pytest.raises(project.ProjectDatabaseError, match="outdated"):
+    with pytest.raises(ValueError, match="outdated"):
         p.open()
 
 

@@ -13,6 +13,9 @@ from tmorganizer.core import project, units
 from tmorganizer.ui.dialogs import checkdlg, nodeeditdlg
 from tmorganizer.ui.manager import nodemanager
 
+# ============================================================================ #
+# Fixtures
+
 
 @pytest.fixture
 def manager(
@@ -49,6 +52,7 @@ def pick(dlg: nodemanager.NodeManager, name: tuple[str, str]) -> units.Node:
 
 
 # ============================================================================ #
+# Tests
 
 
 def test_lists_and_filters(manager: nodemanager.NodeManager) -> None:

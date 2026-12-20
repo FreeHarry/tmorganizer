@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Stores common base utilities for this package."""
 
 from __future__ import annotations
@@ -58,7 +53,7 @@ def get_pc_user() -> str:
     """Return the 'login name' of the pc-user."""
     try:
         return getpass.getuser()
-    except Exception:
+    except OSError:
         return ""
 
 
@@ -421,10 +416,8 @@ def abbrevname(
                 pos += 1
             yield level
 
-    # Split name in single words
     words = [w for w in name.split(" ") if w.rstrip()]
 
-    # Iterate over the generated levels
     for level in _gen_levels(
         min_length, len(max(words, key=len)) + 1, len(words)
     ):
@@ -433,10 +426,8 @@ def abbrevname(
         # Iterate over the words and current level char positions
         for word, charpos in zip(words, level, strict=False):
             if charpos >= len(word) or word.endswith(cutter):
-                # Append already full word or word ends with a cutter
                 awords.append(word)
             else:
-                # Append abbreviated word
                 awords.append(word[:charpos] + cutter)
 
         # Build complete name and check it to exclude; if there is no match,
@@ -707,7 +698,7 @@ def set_combo_box_items(
     sel: int | str | None = None,
     bmp: list | wx.Bitmap | wx.BitmapBundle | None = None,
 ) -> None:
-    """Initialize and fill a combobox according the given parameter.
+    """Initialize and fill a combobox according to the given parameters.
 
     :param cmb: the combobox widget.
     :param items: a list of strings.

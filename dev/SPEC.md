@@ -10,7 +10,7 @@
 
 - `__main__` / `launcher`: entry point `tmorganizer`; starts `ui.mainwin`.
 - `conf`: constants, option defaults, active project `conf.p`.
-- `i18n`, `imglib`: translations; icons and bitmap bundles.
+- `i18n`: translations.
 - `core.units`: nodes (`MNode` meeting, `FNode` section, `JNode` part) and
   `Student`.
 - `core.sets`: collections of meetings, students, models, blockers.
@@ -21,8 +21,8 @@
 - `mailing`: e-mail notifications via SMTP; password in keyring.
 - `utils`: helpers (`ubase`), file import/export, variable replacer,
   threads, Windows auto-update.
-- `ui`: main window, panels, lists, trees, drag and drop, dialogs, managers;
-  only `ui` imports `wx` at module level.
+- `ui`: main window, panels, lists, trees, drag and drop, dialogs, managers,
+  icons (`ui.imglib`); only `ui` holds visible wx parts.
 
 ## Data flow
 

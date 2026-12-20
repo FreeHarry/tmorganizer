@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Initialize this package/project.
 
 The package represents an organizer for theocratic meetings of Jehovah's
@@ -11,6 +6,8 @@ Witnesses.
 Pay attention to have this metadata not in contradiction to the information
 within ``pyproject.toml``.
 """
+
+from __future__ import annotations
 
 import contextlib
 import importlib.metadata
@@ -57,18 +54,6 @@ if not VERSION:
         raise AttributeError("Version info is inaccessible!")
 
 
-class PkgInfo(TypedDict):
-    name: str
-    title: str
-    version: str
-    brand: str
-    build: str
-    initfile: Path
-    initdir: Path
-    pkgdir: Path
-    projdir: Path
-
-
 # Combine metadata in one single map and provide it project wide.
 PKG_INFO: PkgInfo = {
     "name": PKGNAME,
@@ -81,3 +66,18 @@ PKG_INFO: PkgInfo = {
     "pkgdir": PKGDIR,
     "projdir": PROJDIR,
 }
+
+# ============================================================================ #
+# Types
+
+
+class PkgInfo(TypedDict):
+    name: str
+    title: str
+    version: str
+    brand: str
+    build: str
+    initfile: Path
+    initdir: Path
+    pkgdir: Path
+    projdir: Path

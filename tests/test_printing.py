@@ -20,6 +20,10 @@ printf '%%PDF' > "$3"
 """
 
 
+# ============================================================================ #
+# Fixtures
+
+
 @pytest.fixture(autouse=True)
 def templates(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     """Use a temp copy of the templates; printing writes next to them."""
@@ -208,7 +212,7 @@ def test_print_missing_output_dir_fails(
     conf.opt["print/ignColors"] = False
     conf.opt["print/outputPaths"] = {xsl: str(tmp_path / "no" / "x.pdf")}
     template = printing.PrintTemplate(frame, "x", nodes)
-    with pytest.raises(printing.PrintError, match="does not exist"):
+    with pytest.raises(FileNotFoundError, match="does not exist"):
         template._print_xsl2pdf(xsl, "list", "<a/>")
 
 

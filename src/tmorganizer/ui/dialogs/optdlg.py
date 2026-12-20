@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Shows an options dialog."""
 
 from __future__ import annotations
@@ -27,6 +22,7 @@ if TYPE_CHECKING:
 _lastpage = [0]
 
 # ============================================================================ #
+# Dialog
 
 
 class OptionDlg(wx.Dialog):
@@ -86,6 +82,8 @@ class OptionDlg(wx.Dialog):
 
         self.CenterOnParent()
 
+    # ========== #
+
     def commit(self, evt: wx.CommandEvent) -> None:
         self.win1.reset_vars()
         self.win2.reset_vars()
@@ -104,6 +102,7 @@ class OptionDlg(wx.Dialog):
 
 
 # ============================================================================ #
+# Pages
 
 
 class General(wx.Panel):
@@ -230,6 +229,8 @@ class General(wx.Panel):
 
         self.SetSizer(sizer6)
 
+    # ========== #
+
     def check_box10(self, evt: wx.CommandEvent | None = None) -> None:
         state = self.cb10.GetValue()
         self.tc1.Enable(state)
@@ -256,13 +257,13 @@ class General(wx.Panel):
 
         evt and evt.Skip()
 
+    # ========== #
+
     def reset_language(self) -> None:
-        # Set gui language
         lang = i18n.LANGS[self.cmb1.GetSelection()]
         if conf.transl.language != lang:
             conf.transl.set_language(lang, write_to_file=True)
 
-        # Set print language
         printlang = i18n.LANGS_PRINTING[self.cmb2.GetSelection()]
         conf.opt["print/language"] = printlang
 
@@ -382,10 +383,14 @@ class Display(wx.Panel):
 
         self.SetSizer(sizer4)
 
+    # ========== #
+
     def check_box5(self, evt: wx.CommandEvent) -> None:
         state = self.cb11.GetValue()
         self.sc1.Enable(state)
         evt.Skip()
+
+    # ========== #
 
     def reset_vars(self) -> None:
         conf.opt["display/hideMtgTitle"] = self.cb1.GetValue()
@@ -464,10 +469,14 @@ class Printing(wx.Panel):
 
         self.SetSizer(sizer3)
 
+    # ========== #
+
     def check_box3(self, evt: wx.CommandEvent) -> None:
         state = self.cb3.GetValue()
         self.cb4.Enable(state)
         evt.Skip()
+
+    # ========== #
 
     def reset_vars(self) -> None:
         conf.opt["print/userTempDir"] = self.tc1.GetValue()
@@ -580,6 +589,8 @@ class Warnings(wx.Panel):
         sizer4.Add(sizer3, 1, wx.EXPAND | wx.ALL, 5)
 
         self.SetSizer(sizer4)
+
+    # ========== #
 
     def reset_vars(self) -> None:
         conf.opt["warning/stdntInPeriod"] = self.cb1.GetValue()
@@ -742,6 +753,8 @@ class Email(wx.Panel):
 
         self.SetSizer(sizer8)
 
+    # ========== #
+
     def edit_email_format(self, evt: wx.CommandEvent) -> None:
         dlg = mailformatdlg.MailFormatDialog(
             self,
@@ -770,6 +783,8 @@ class Email(wx.Panel):
         dlg.set_font(ubase.get_mono_font())
         dlg.ShowModal()
 
+    # ========== #
+
     def reset_vars(self) -> None:
         conf.opt["email/userName"] = self.tc1.GetValue()
         conf.opt["email/address"] = self.tc2.GetValue().strip()
@@ -779,7 +794,6 @@ class Email(wx.Panel):
         conf.opt["email/attachIcs"] = self.cb2.GetValue()
         conf.opt["email/period"] = int(self.sc1.GetValue())
 
-        # Change password if necessary
         pwdstore = admin.PwdStore(
             conf.opt["email/address"], conf.opt["email/pwdFile"]
         )
@@ -857,15 +871,19 @@ class Backup(wx.Panel):
 
         self.SetSizer(sizer4)
 
+    # ========== #
+
+    def size_change(self, event: wx.SizeEvent) -> None:
+        event.Skip()
+        wx.CallAfter(self.rewrap_info)
+
+    # ========== #
+
     def wrap_info(self, width: int) -> None:
         """Wrap the info text to width, keeping a small min width."""
         self.st1.SetLabel(self.st1_text)
         self.st1.Wrap(width)
         self.st1.SetMinSize((dlu(self, 200), self.st1.GetBestSize().height))
-
-    def size_change(self, event: wx.SizeEvent) -> None:
-        event.Skip()
-        wx.CallAfter(self.rewrap_info)
 
     def rewrap_info(self) -> None:
         """Rewrap the info text to the width of the text field above."""

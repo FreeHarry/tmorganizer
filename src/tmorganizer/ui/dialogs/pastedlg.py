@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Shows a dialog for pasting copied/cut nodes within schedule panel."""
 
 from __future__ import annotations
@@ -11,11 +6,16 @@ from typing import TYPE_CHECKING
 
 import wx
 
-from tmorganizer import imglib, ui
+from tmorganizer import ui
 from tmorganizer.core import units
+from tmorganizer.ui import imglib
 
 if TYPE_CHECKING:
     from tmorganizer.ui.panels.schedulepanel import SchedulePanel
+
+
+# ============================================================================ #
+# Dialog
 
 
 class PasteDialog(wx.Dialog):
@@ -140,23 +140,6 @@ class PasteDialog(wx.Dialog):
             self.close_window(evt)
         evt.Skip()
 
-    def get_amount(self) -> int:
-        return int(self.sc1.GetValue())
-
-    def get_ntyp(self) -> type[units.FNode] | type[units.JNode] | None:
-        sel = self.cmb1.GetSelection()
-        if sel == 0:
-            return units.FNode
-        elif sel == 1:
-            return units.JNode
-        return None
-
-    def get_pmode(self) -> int:
-        return self.pmode_selection
-
-    def get_title(self) -> str:
-        return self.tc1.GetValue().strip()
-
     def commit(self, evt: wx.CommandEvent) -> None:
         if not self.get_title():
             return
@@ -176,3 +159,22 @@ class PasteDialog(wx.Dialog):
             self.EndModal(evt.GetId())
         else:
             self.Destroy()
+
+    # ========== #
+
+    def get_amount(self) -> int:
+        return int(self.sc1.GetValue())
+
+    def get_ntyp(self) -> type[units.FNode] | type[units.JNode] | None:
+        sel = self.cmb1.GetSelection()
+        if sel == 0:
+            return units.FNode
+        elif sel == 1:
+            return units.JNode
+        return None
+
+    def get_pmode(self) -> int:
+        return self.pmode_selection
+
+    def get_title(self) -> str:
+        return self.tc1.GetValue().strip()

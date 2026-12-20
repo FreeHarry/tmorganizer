@@ -1,20 +1,15 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Shows a dialog for handling meeting blockers (add, edit, remove, ...)."""
 
 from __future__ import annotations
 
 import datetime
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, override
 
 import wx
 from ablib.ui.scaling import dlu
 
-from tmorganizer import conf, imglib, ui
-from tmorganizer.ui import baselist
+from tmorganizer import conf, ui
+from tmorganizer.ui import baselist, imglib
 from tmorganizer.ui.dialogs import blockereditdlg
 from tmorganizer.utils import ubase
 
@@ -48,6 +43,10 @@ COLUMNS = (
 )
 
 
+# ============================================================================ #
+# Helpers
+
+
 def get_date_str(dt: datetime.date) -> str:
     return ubase.uts(dt, conf.DATE_FORM_STD)
 
@@ -57,6 +56,7 @@ def get_mtyp_str(mtyp: int | str) -> str:
 
 
 # ============================================================================ #
+# Blocker list and manager
 
 
 class BlockerData:
@@ -71,6 +71,8 @@ class BlockerData:
         self.start = start
         self.end = end
         self.comment = comment
+
+    # ========== #
 
     def get_id(self) -> tuple:
         return (self.mtyp, self.start, self.end)
@@ -91,10 +93,12 @@ class BlockerList(baselist.BaseList):
 
     # ========== #
 
+    @override
     def OnGetItemImage(self, item: int) -> int:
         """Overwrites original wx-method."""
         return imglib.pos("mnode-block")
 
+    @override
     def OnGetItemAttr(self, item: int) -> wx.ItemAttr | None:
         """Overwrites original wx-method."""
         data = self.get_data_from_index(item)
@@ -124,7 +128,6 @@ class BlockerManager(wx.Dialog):
         self.parent = parent
         self.is_modify = False
 
-        # Create widgets
         self.blockerlist = BlockerList(self)
         self.blockerlist.Bind(wx.EVT_LIST_ITEM_ACTIVATED, self.edit_blockers)
         self.blockerlist.Bind(wx.EVT_KEY_DOWN, self.blocker_list_key)
@@ -175,10 +178,8 @@ class BlockerManager(wx.Dialog):
         self.SetSizerAndFit(sizer2)
         self.Layout()
 
-        # Set last dimension
         conf.opt["dimensions"].load_dim(self)
 
-        # Initialize the list
         wx.CallAfter(self.update_blocker_list)
 
     # ========== #
@@ -192,6 +193,164 @@ class BlockerManager(wx.Dialog):
         elif key == wx.WXK_F5:
             self.update_blocker_list()
         evt.Skip()
+
+    def insert_blocker(self, evt: wx.CommandEvent | None) -> None:
+        today = datetime.date.today()
+        dlg = blockereditdlg.BlockerEditDialog(
+            self, _("Add blocker"), mtyp=0, start=today, end=today
+        )
+        if dlg.ShowModal() != wx.ID_OK:
+            return
+
+        mtyp = dlg.get_mtyp()
+        start = dlg.get_start_date()
+        end = dlg.get_end_date()
+        comment = dlg.get_comment()
+        dlg.Destroy()
+        if start is None or end is None:
+            return  # not possible, the dialog starts with both dates
+        end = max(start, end)  # avoid end < start
+
+        selids = []
+        block_id = (mtyp, start, end)
+        if (
+            block_id in conf.get_active_project().mblocker.blockers
+            and not self.is_overwrite_ok(block_id)
+        ):
+            return
+
+        selids.append(BlockerData(mtyp, start, end, comment).get_id())
+        conf.get_active_project().mblocker.blockers[block_id] = comment
+        conf.get_active_project().mblocker.update_core_buffers()
+
+        self.update_blocker_list(selfunc=lambda x: x.get_id() in selids)
+        self.is_modify = True
+
+    def edit_blockers(self, evt: wx.CommandEvent | None) -> None:
+        sel = self.blockerlist.get_selections_data()
+        if not sel:
+            return
+
+        mtyp0 = ubase.common_value([d.mtyp for d in sel], conf.JOKER)
+        start0 = ubase.common_value([d.start for d in sel], None)
+        end0 = ubase.common_value([d.end for d in sel], None)
+        comment0 = ubase.common_value([d.comment for d in sel], conf.JOKER)
+        attrs = {
+            "mtyp": mtyp0,
+            "start": start0,
+            "end": end0,
+            "comment": comment0,
+        }
+
+        title = ngettext(
+            "Edit blocker", "Edit {num} blockers", len(sel)
+        ).format(num=len(sel))
+        dlg = blockereditdlg.BlockerEditDialog(
+            self, title, mtyp=mtyp0, start=start0, end=end0, comment=comment0
+        )
+        if dlg.ShowModal() != wx.ID_OK:
+            return
+
+        mtyp = dlg.get_mtyp()
+        start = dlg.get_start_date()
+        end = dlg.get_end_date()
+        comment = dlg.get_comment()
+        dlg.Destroy()
+
+        newattrs = {
+            "mtyp": mtyp,
+            "start": start,
+            "end": end,
+            "comment": comment,
+        }
+        if newattrs == attrs:
+            return
+
+        # Avoid end < start
+        if end and start and start > end:
+            end = start
+
+        dates_enabled = None not in (start, end)
+        modified = False
+        selids = []
+        for data in sel:
+            old_block_id = (data.mtyp, data.start, data.end)
+
+            new_mtyp = mtyp if mtyp != conf.JOKER else data.mtyp
+            if dates_enabled:
+                block_id = (new_mtyp, start, end)
+            else:
+                block_id = (new_mtyp, data.start, data.end)
+
+            if block_id != old_block_id:
+                if (
+                    block_id in conf.get_active_project().mblocker.blockers
+                    and not self.is_overwrite_ok(block_id)
+                ):
+                    selids.append(block_id)
+                    continue
+                conf.get_active_project().mblocker.blockers.pop(
+                    old_block_id, ""
+                )
+                modified = True
+
+            if data.comment != comment != conf.JOKER:
+                conf.get_active_project().mblocker.blockers[block_id] = comment
+                modified = True
+            else:
+                conf.get_active_project().mblocker.blockers[block_id] = (
+                    data.comment
+                )
+            selids.append(block_id)
+
+        if modified:
+            conf.get_active_project().mblocker.update_core_buffers()
+            self.update_blocker_list(selfunc=lambda x: x.get_id() in selids)
+            self.is_modify = True
+
+    def del_blockers(self, evt: wx.CommandEvent | None) -> None:
+        sel = self.blockerlist.get_selections_data_tuple()
+        if not sel:
+            return
+
+        # Second user query for safety
+        msg = ngettext(
+            "Remove blocker?", "Remove {num} blockers?", len(sel)
+        ).format(num=len(sel))
+        msgdlg = wx.MessageDialog(
+            self,
+            msg,
+            _("Remove?"),
+            wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION,
+        )
+        if msgdlg.ShowModal() != wx.ID_YES:
+            return
+
+        # Do remove the selected blockers from the students
+        self.blockerlist.Freeze()
+        while sel:
+            item_id, data = sel.pop(-1)
+            block_id = data.get_id()
+            self.blockerlist.delete_virtual_item(item_id)
+            conf.get_active_project().mblocker.blockers.pop(block_id, None)
+
+        conf.get_active_project().mblocker.update_core_buffers()
+
+        self.blockerlist.Thaw()
+        self.blockerlist.Refresh()
+        self.is_modify = True
+
+    def show_expired_blocker(self, evt: wx.CommandEvent | None) -> None:
+        conf.opt["blist/showExpired"] = self.show_expired_item.IsToggled()
+        self.update_blocker_list()
+
+    def close_window(self, evt: wx.Event) -> None:
+        conf.opt["dimensions"].save_dim(self)
+
+        if self.parent:
+            self.EndModal(evt.GetId())
+        else:
+            self.Destroy()
 
     # ========== #
 
@@ -236,172 +395,3 @@ class BlockerManager(wx.Dialog):
             wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION,
         )
         return msgdlg.ShowModal() == wx.ID_YES
-
-    # ========== #
-
-    def insert_blocker(self, evt: wx.CommandEvent | None) -> None:
-        today = datetime.date.today()
-        dlg = blockereditdlg.BlockerEditDialog(
-            self, _("Add blocker"), mtyp=0, start=today, end=today
-        )
-        if dlg.ShowModal() != wx.ID_OK:
-            return
-
-        mtyp = dlg.get_mtyp()
-        start = dlg.get_start_date()
-        end = dlg.get_end_date()
-        comment = dlg.get_comment()
-        dlg.Destroy()
-        if start is None or end is None:
-            return  # not possible, the dialog starts with both dates
-        end = max(start, end)  # avoid end < start
-
-        # Add blocker to the list
-        selids = []
-        block_id = (mtyp, start, end)
-        if (
-            block_id in conf.get_active_project().mblocker.blockers
-            and not self.is_overwrite_ok(block_id)
-        ):
-            return
-
-        selids.append(BlockerData(mtyp, start, end, comment).get_id())
-        conf.get_active_project().mblocker.blockers[block_id] = comment
-        conf.get_active_project().mblocker.update_core_buffers()
-
-        self.update_blocker_list(selfunc=lambda x: x.get_id() in selids)
-        self.is_modify = True
-
-    def edit_blockers(self, evt: wx.CommandEvent | None) -> None:
-        sel = self.blockerlist.get_selections_data()
-        if not sel:
-            return
-
-        # Collect defaults
-        mtyp0 = ubase.common_value([d.mtyp for d in sel], conf.JOKER)
-        start0 = ubase.common_value([d.start for d in sel], None)
-        end0 = ubase.common_value([d.end for d in sel], None)
-        comment0 = ubase.common_value([d.comment for d in sel], conf.JOKER)
-        attrs = {
-            "mtyp": mtyp0,
-            "start": start0,
-            "end": end0,
-            "comment": comment0,
-        }
-
-        # Show edit dialog
-        title = ngettext(
-            "Edit blocker", "Edit {num} blockers", len(sel)
-        ).format(num=len(sel))
-        dlg = blockereditdlg.BlockerEditDialog(
-            self, title, mtyp=mtyp0, start=start0, end=end0, comment=comment0
-        )
-        if dlg.ShowModal() != wx.ID_OK:
-            return
-
-        mtyp = dlg.get_mtyp()
-        start = dlg.get_start_date()
-        end = dlg.get_end_date()
-        comment = dlg.get_comment()
-        dlg.Destroy()
-
-        # Check if something was changed
-        newattrs = {
-            "mtyp": mtyp,
-            "start": start,
-            "end": end,
-            "comment": comment,
-        }
-        if newattrs == attrs:
-            return
-
-        # Avoid end < start
-        if end and start and start > end:
-            end = start
-
-        # Update the selected student blockers
-        dates_enabled = None not in (start, end)
-        modified = False
-        selids = []
-        for data in sel:
-            old_block_id = (data.mtyp, data.start, data.end)
-
-            # Change existing blocker
-            new_mtyp = mtyp if mtyp != conf.JOKER else data.mtyp
-            if dates_enabled:
-                block_id = (new_mtyp, start, end)
-            else:
-                block_id = (new_mtyp, data.start, data.end)
-
-            if block_id != old_block_id:
-                if (
-                    block_id in conf.get_active_project().mblocker.blockers
-                    and not self.is_overwrite_ok(block_id)
-                ):
-                    selids.append(block_id)
-                    continue
-                conf.get_active_project().mblocker.blockers.pop(
-                    old_block_id, ""
-                )
-                modified = True
-
-            if data.comment != comment != conf.JOKER:
-                conf.get_active_project().mblocker.blockers[block_id] = comment
-                modified = True
-            else:
-                conf.get_active_project().mblocker.blockers[block_id] = (
-                    data.comment
-                )
-            selids.append(block_id)
-
-        # Do update the listctrl
-        if modified:
-            conf.get_active_project().mblocker.update_core_buffers()
-            self.update_blocker_list(selfunc=lambda x: x.get_id() in selids)
-            self.is_modify = True
-
-    def del_blockers(self, evt: wx.CommandEvent | None) -> None:
-        sel = self.blockerlist.get_selections_data_tuple()
-        if not sel:
-            return
-
-        # Second user query for safety
-        msg = ngettext(
-            "Remove blocker?", "Remove {num} blockers?", len(sel)
-        ).format(num=len(sel))
-        msgdlg = wx.MessageDialog(
-            self,
-            msg,
-            _("Remove?"),
-            wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION,
-        )
-        if msgdlg.ShowModal() != wx.ID_YES:
-            return
-
-        # Do remove the selected blockers from the students
-        self.blockerlist.Freeze()
-        while sel:
-            item_id, data = sel.pop(-1)
-            block_id = data.get_id()
-            self.blockerlist.delete_virtual_item(item_id)
-            conf.get_active_project().mblocker.blockers.pop(block_id, None)
-
-        conf.get_active_project().mblocker.update_core_buffers()
-
-        self.blockerlist.Thaw()
-        self.blockerlist.Refresh()
-        self.is_modify = True
-
-    def show_expired_blocker(self, evt: wx.CommandEvent | None) -> None:
-        conf.opt["blist/showExpired"] = self.show_expired_item.IsToggled()
-        self.update_blocker_list()
-
-    def close_window(self, evt: wx.Event) -> None:
-        # Save last dimensions
-        conf.opt["dimensions"].save_dim(self)
-
-        # Close
-        if self.parent:
-            self.EndModal(evt.GetId())
-        else:
-            self.Destroy()

@@ -16,7 +16,7 @@ from tmorganizer.core import agents, project, sets, units
 
 
 def test_student2node_needs_project() -> None:
-    with pytest.raises(units.NoProjectError):
+    with pytest.raises(RuntimeError, match="No project"):
         units.get_student2node(("a", "b"))
 
 
@@ -35,7 +35,7 @@ def test_study_id_str() -> None:
 
 
 def test_study_str_needs_project() -> None:
-    with pytest.raises(units.NoProjectError):
+    with pytest.raises(RuntimeError, match="No project"):
         units.get_study_str("th", 1)
 
 
@@ -62,7 +62,7 @@ def test_study_str_without_name(proj: project.Project) -> None:
 
 
 def test_blocker_needs_project() -> None:
-    with pytest.raises(units.NoProjectError):
+    with pytest.raises(RuntimeError, match="No project"):
         units.get_blocker(units.MNode())
 
 

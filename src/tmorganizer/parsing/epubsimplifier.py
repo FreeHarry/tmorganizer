@@ -1,14 +1,12 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Reduces the size of epub files by removing unneeded files."""
 
 import fnmatch
 import io
 import zipfile
 from pathlib import Path
+
+# ============================================================================ #
+# Simplifier
 
 
 class EpubSimplifier:
@@ -18,6 +16,8 @@ class EpubSimplifier:
         :param fname: the filename of the epub file.
         """
         self.fname = fname
+
+    # ========== #
 
     def squeeze(self, path_pattern: list[str] | None = None) -> None:
         """Remove all paths matching one of the glob patterns from the file."""

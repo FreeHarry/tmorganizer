@@ -1,28 +1,24 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Drag and drop support."""
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, override
 
 import wx
 from ablib.ui.scaling import dlu
 
-from tmorganizer import conf, imglib
+from tmorganizer import conf
+from tmorganizer.ui import imglib
 
 if TYPE_CHECKING:
     import wx.dataview
 
     from tmorganizer.core.agents import Allocator
 
-myEVT_DRAG_OVER = wx.NewEventType()
-EVT_DRAG_OVER = wx.PyEventBinder(myEVT_DRAG_OVER, 1)
-myEVT_DROP = wx.NewEventType()
-EVT_DROP = wx.PyEventBinder(myEVT_DROP, 1)
+EVT_TYPE_DRAG_OVER = wx.NewEventType()
+EVT_DRAG_OVER = wx.PyEventBinder(EVT_TYPE_DRAG_OVER, 1)
+EVT_TYPE_DROP = wx.NewEventType()
+EVT_DROP = wx.PyEventBinder(EVT_TYPE_DROP, 1)
 
 # The data object is not in use for the implemented dnd-support in this module,
 # but it is necessary to define it for a correct functionality.
@@ -32,6 +28,10 @@ DATA_FORMAT = wx.DataFormat("NotInUse")
 DRAG_WINDOW_ALPHA = 220
 
 
+# ============================================================================ #
+# Helpers
+
+
 def create_data_object() -> wx.CustomDataObject:
     dataobj = wx.CustomDataObject(DATA_FORMAT)
     dataobj.SetData(b"-")
@@ -39,6 +39,7 @@ def create_data_object() -> wx.CustomDataObject:
 
 
 # ============================================================================ #
+# Events, drop source and targets
 
 
 class DragAndDropEvent(wx.PyCommandEvent):
@@ -58,6 +59,8 @@ class DragAndDropEvent(wx.PyCommandEvent):
         self.point = point
         self.from_outside = from_outside
         self.is_ctrl_down = is_ctrl_down
+
+    # ========== #
 
     def is_allowed(self) -> bool:
         return self.notify.IsAllowed()
@@ -106,6 +109,9 @@ class TreeDropTarget(wx.DropTarget):
         self.dataobj = create_data_object()
         self.SetDataObject(self.dataobj)
 
+    # ========== #
+
+    @override
     def OnDragOver(
         self, x: int, y: int, defResult: wx.DragResult | int
     ) -> wx.DragResult:
@@ -121,7 +127,7 @@ class TreeDropTarget(wx.DropTarget):
 
         # Make the drag-over operation catchable with an event
         evt = DragAndDropEvent(
-            myEVT_DRAG_OVER,
+            EVT_TYPE_DRAG_OVER,
             self.parent.GetId(),
             item,
             point,
@@ -134,6 +140,7 @@ class TreeDropTarget(wx.DropTarget):
             return wx.DragResult(defResult)
         return wx.DragNone
 
+    @override
     def OnDrop(self, x: int, y: int) -> bool:
         """Overwrites original wx-method."""
         if self.is_outside:
@@ -144,7 +151,7 @@ class TreeDropTarget(wx.DropTarget):
 
         # Make the drop operation catchable with an event
         evt = DragAndDropEvent(
-            myEVT_DROP,
+            EVT_TYPE_DROP,
             self.parent.GetId(),
             item,
             point,
@@ -156,6 +163,7 @@ class TreeDropTarget(wx.DropTarget):
 
         return bool(event_handler and evt.is_allowed())
 
+    @override
     def OnData(
         self, x: int, y: int, defResult: wx.DragResult | int
     ) -> wx.DragResult:
@@ -176,6 +184,9 @@ class DragWindowDropTarget(wx.DropTarget):
         self.dataobj = create_data_object()
         self.SetDataObject(self.dataobj)
 
+    # ========== #
+
+    @override
     def OnDragOver(
         self, x: int, y: int, defResult: wx.DragResult | int
     ) -> wx.DragResult:
@@ -183,11 +194,13 @@ class DragWindowDropTarget(wx.DropTarget):
         point = self.get_target_point()
         return self.droptarget.OnDragOver(point.x, point.y, defResult)
 
+    @override
     def OnDrop(self, x: int, y: int) -> bool:
         """Overwrites original wx-method."""
         point = self.get_target_point()
         return self.droptarget.OnDrop(point.x, point.y)
 
+    @override
     def OnData(
         self, x: int, y: int, defResult: wx.DragResult | int
     ) -> wx.DragResult:
@@ -201,6 +214,7 @@ class DragWindowDropTarget(wx.DropTarget):
 
 
 # ============================================================================ #
+# Drag window
 
 
 class DragWindow(wx.Frame):
@@ -301,7 +315,6 @@ class DragWindow(wx.Frame):
             groups = student.get_groups_str()
             availability = "{}: {}".format(_("Group"), groups)
 
-            # Build details
             if conf.opt["display/detailsAtDnd"]:
                 prio = student.get_aprio_str()
                 absences = student.get_absences_str()
@@ -321,7 +334,6 @@ class DragWindow(wx.Frame):
 
         text = f"{name}\n{availability}{details}"
 
-        # Get proper student bitmap
         if not self.from_outside and assistants:
             path = "group-male_female"
         elif student and student.is_female():
@@ -381,7 +393,6 @@ class DragWindow(wx.Frame):
             )
         memdc.SelectObject(wx.NullBitmap)
 
-        # Set alpha
         img = dragbitmap.ConvertToImage()
         if not img.HasAlpha():
             img.InitAlpha()
@@ -407,7 +418,6 @@ class DragWindow(wx.Frame):
         p = wp = 0  # current point; wrap point
         seps = tuple(word_seps)
 
-        # Build the lines and calculate the text height
         lines = []
         while True:
             part, remain = text[:p], text[p:]

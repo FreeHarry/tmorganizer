@@ -7,12 +7,19 @@ from tmorganizer import conf
 from tmorganizer.core import project, units
 from tmorganizer.ui.dialogs import studenteditdlg as sed
 
+# ============================================================================ #
+# Helpers
+
 
 def student(proj: project.Project, name: tuple[str, str]) -> units.Student:
     """Return the project student ``name``."""
     found = proj.students.get(name)
     assert found is not None
     return found
+
+
+# ============================================================================ #
+# Tests
 
 
 def test_prio_string() -> None:

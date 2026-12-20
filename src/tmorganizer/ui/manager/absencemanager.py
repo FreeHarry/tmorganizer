@@ -1,20 +1,15 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Shows a dialog for handling student absences (add, edit, remove, ...)."""
 
 from __future__ import annotations
 
 import datetime
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, override
 
 import wx
 from ablib.ui.scaling import dlu
 
-from tmorganizer import conf, imglib, ui
-from tmorganizer.ui import baselist
+from tmorganizer import conf, ui
+from tmorganizer.ui import baselist, imglib
 from tmorganizer.ui.dialogs import absenceeditdlg
 from tmorganizer.utils import ubase
 
@@ -49,11 +44,16 @@ COLUMNS = (
 )
 
 
+# ============================================================================ #
+# Helpers
+
+
 def get_date_str(dt: datetime.date) -> str:
     return ubase.uts(dt, conf.DATE_FORM_STD)
 
 
 # ============================================================================ #
+# Absence list and manager
 
 
 class AbsenceData:
@@ -68,6 +68,8 @@ class AbsenceData:
         self.start = start
         self.end = end
         self.comment = comment
+
+    # ========== #
 
     def get_id(self) -> tuple:
         return (self.student.name, self.start, self.end)
@@ -88,11 +90,13 @@ class AbsenceList(baselist.BaseList):
 
     # ========== #
 
+    @override
     def OnGetItemImage(self, item: int) -> int:
         """Overwrites original wx-method."""
         data = self.get_data_from_index(item)
         return data.student.get_gui_img()
 
+    @override
     def OnGetItemAttr(self, item: int) -> wx.ItemAttr | None:
         """Overwrites original wx-method."""
         data = self.get_data_from_index(item)
@@ -120,7 +124,6 @@ class AbsenceManager(wx.Dialog):
         self.parent = parent
         self.is_modify = False
 
-        # Create widgets
         self.absencelist = AbsenceList(self)
         self.absencelist.Bind(wx.EVT_LIST_ITEM_ACTIVATED, self.edit_absences)
         self.absencelist.Bind(wx.EVT_KEY_DOWN, self.absence_list_key)
@@ -165,10 +168,8 @@ class AbsenceManager(wx.Dialog):
         self.SetSizerAndFit(sizer2)
         self.Layout()
 
-        # Set last dimension
         conf.opt["dimensions"].load_dim(self)
 
-        # Initialize the list
         wx.CallAfter(self.update_absence_list)
 
     # ========== #
@@ -182,6 +183,205 @@ class AbsenceManager(wx.Dialog):
         elif key == wx.WXK_F5:
             self.update_absence_list()
         evt.Skip()
+
+    def insert_absences(self, evt: wx.CommandEvent | None) -> None:
+        sel = self.absencelist.get_selections_data()
+        students = [data.student for data in sel]
+        today = datetime.date.today()
+
+        dlg = absenceeditdlg.AbsenceEditDialog(
+            self, _("Add absences"), start=today, end=today, students=students
+        )
+        if dlg.ShowModal() != wx.ID_OK:
+            return
+
+        students = dlg.get_students()
+        start = dlg.get_start_date()
+        end = dlg.get_end_date()
+        comment = dlg.get_comment()
+        dlg.Destroy()
+        if start is None or end is None:
+            return  # not possible, the dialog starts with both dates
+        end = max(start, end)  # avoid end < start
+
+        selids = []
+        dt_range = (start, end)
+        for student in students:
+            if dt_range in student.absences and not self.is_overwrite_ok(
+                student, dt_range
+            ):
+                continue
+
+            selids.append(AbsenceData(student, start, end, comment).get_id())
+            student.absences[dt_range] = comment
+
+        self.update_absence_list(selfunc=lambda x: x.get_id() in selids)
+        self.is_modify = True
+
+    def edit_absences(self, evt: wx.CommandEvent | None) -> None:
+        sel = self.absencelist.get_selections_data()
+        if not sel:
+            return
+
+        students = [data.student for data in sel]
+        start0 = ubase.common_value([d.start for d in sel], None)
+        end0 = ubase.common_value([d.end for d in sel], None)
+        comment0 = ubase.common_value([d.comment for d in sel], conf.JOKER)
+        attrs = {"start": start0, "end": end0, "comment": comment0}
+
+        title = ngettext(
+            "Edit absence", "Edit {num} absences", len(sel)
+        ).format(num=len(sel))
+        dlg = absenceeditdlg.AbsenceEditDialog(
+            self,
+            title,
+            start=start0,
+            end=end0,
+            comment=comment0,
+            students=students,
+        )
+        if dlg.ShowModal() != wx.ID_OK:
+            return
+
+        newstudents = dlg.get_students()
+        start = dlg.get_start_date()
+        end = dlg.get_end_date()
+        comment = dlg.get_comment()
+        dlg.Destroy()
+
+        newattrs = {"start": start, "end": end, "comment": comment}
+        if set(newstudents) == set(students) and newattrs == attrs:
+            return
+
+        # Avoid end < start
+        if end and start and start > end:
+            end = start
+
+        modified = False
+        selids = []
+        for data in sel:
+            old_dt_range = (data.start, data.end)
+
+            if data.student not in newstudents:
+                data.student.absences.pop(old_dt_range, None)
+                modified = True
+                continue
+
+            if data.start != start is not None and data.end != end is not None:
+                dt_range = (start, end)
+            elif data.start != start is not None:
+                dt_range = (start, max(data.end, start))  # avoid end < start
+            elif data.end != end is not None:
+                # avoid end < start
+                dt_range = (data.start, max(end, data.start))
+            else:
+                dt_range = old_dt_range
+
+            if dt_range != old_dt_range:
+                if (
+                    dt_range in data.student.absences
+                    and not self.is_overwrite_ok(data.student, dt_range)
+                ):
+                    selids.append((data.student.name, *old_dt_range))
+                    continue
+                data.student.absences.pop(old_dt_range, "")
+                modified = True
+
+            if data.comment != comment != conf.JOKER:
+                data.student.absences[dt_range] = comment
+                modified = True
+            else:
+                data.student.absences[dt_range] = data.comment
+            selids.append((data.student.name, *dt_range))
+
+        last_student = sel[-1]
+        dt_range = (start or last_student.start, end or last_student.end)
+        if None not in dt_range:
+            for student in newstudents:
+                if student not in students:
+                    if (
+                        dt_range in student.absences
+                        and not self.is_overwrite_ok(student, dt_range)
+                    ):
+                        continue
+                    student.absences[dt_range] = comment
+                    selids.append((student.name, *dt_range))
+                    modified = True
+
+        if modified:
+            self.update_absence_list(selfunc=lambda x: x.get_id() in selids)
+            self.is_modify = True
+
+    def del_absences(self, evt: wx.CommandEvent | None) -> None:
+        sel = self.absencelist.get_selections_data_tuple()
+        if not sel:
+            return
+
+        # Second user query for safety
+        msg = ngettext(
+            "Remove absence?", "Remove {num} absences?", len(sel)
+        ).format(num=len(sel))
+        msgdlg = wx.MessageDialog(
+            self,
+            msg,
+            _("Remove?"),
+            wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION,
+        )
+        if msgdlg.ShowModal() != wx.ID_YES:
+            return
+
+        # Do remove the selected absences from the students
+        self.absencelist.Freeze()
+        while sel:
+            item_id, data = sel.pop(-1)
+            dt_range = (data.start, data.end)
+            self.absencelist.delete_virtual_item(item_id)
+            data.student.absences.pop(dt_range, None)
+        self.absencelist.Thaw()
+        self.absencelist.Refresh()
+
+        self.is_modify = True
+
+    def clear_absences(self, evt: wx.CommandEvent | None) -> None:
+        expired_absences = []
+        today = datetime.date.today()
+        for data in self.absencelist.get_all_data():
+            if data.end < today:
+                expired_absences.append(data)
+
+        if not expired_absences:
+            return
+
+        # User query for safety
+        msg = ngettext(
+            "Remove one expired absence?",
+            "Remove {num} expired absences?",
+            len(expired_absences),
+        ).format(num=len(expired_absences))
+        msgdlg = wx.MessageDialog(
+            self,
+            msg,
+            _("Remove?"),
+            wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION,
+        )
+        if msgdlg.ShowModal() != wx.ID_YES:
+            return
+
+        # Do remove the expired absences from the students
+        for data in expired_absences:
+            dt_range = (data.start, data.end)
+            data.student.absences.pop(dt_range, None)
+
+        self.is_modify = True
+        self.update_absence_list()
+
+    def close_window(self, evt: wx.Event) -> None:
+        conf.opt["dimensions"].save_dim(self)
+
+        if self.parent:
+            self.EndModal(evt.GetId())
+        else:
+            self.Destroy()
 
     # ========== #
 
@@ -218,216 +418,3 @@ class AbsenceManager(wx.Dialog):
             wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION,
         )
         return msgdlg.ShowModal() == wx.ID_YES
-
-    # ========== #
-
-    def insert_absences(self, evt: wx.CommandEvent | None) -> None:
-        sel = self.absencelist.get_selections_data()
-        students = [data.student for data in sel]
-        today = datetime.date.today()
-
-        dlg = absenceeditdlg.AbsenceEditDialog(
-            self, _("Add absences"), start=today, end=today, students=students
-        )
-        if dlg.ShowModal() != wx.ID_OK:
-            return
-
-        students = dlg.get_students()
-        start = dlg.get_start_date()
-        end = dlg.get_end_date()
-        comment = dlg.get_comment()
-        dlg.Destroy()
-        if start is None or end is None:
-            return  # not possible, the dialog starts with both dates
-        end = max(start, end)  # avoid end < start
-
-        # Add absences to the selected students
-        selids = []
-        dt_range = (start, end)
-        for student in students:
-            if dt_range in student.absences and not self.is_overwrite_ok(
-                student, dt_range
-            ):
-                continue
-
-            selids.append(AbsenceData(student, start, end, comment).get_id())
-            student.absences[dt_range] = comment
-
-        self.update_absence_list(selfunc=lambda x: x.get_id() in selids)
-        self.is_modify = True
-
-    def edit_absences(self, evt: wx.CommandEvent | None) -> None:
-        sel = self.absencelist.get_selections_data()
-        if not sel:
-            return
-
-        # Collect defaults
-        students = [data.student for data in sel]
-        start0 = ubase.common_value([d.start for d in sel], None)
-        end0 = ubase.common_value([d.end for d in sel], None)
-        comment0 = ubase.common_value([d.comment for d in sel], conf.JOKER)
-        attrs = {"start": start0, "end": end0, "comment": comment0}
-
-        # Show edit dialog
-        title = ngettext(
-            "Edit absence", "Edit {num} absences", len(sel)
-        ).format(num=len(sel))
-        dlg = absenceeditdlg.AbsenceEditDialog(
-            self,
-            title,
-            start=start0,
-            end=end0,
-            comment=comment0,
-            students=students,
-        )
-        if dlg.ShowModal() != wx.ID_OK:
-            return
-
-        newstudents = dlg.get_students()
-        start = dlg.get_start_date()
-        end = dlg.get_end_date()
-        comment = dlg.get_comment()
-        dlg.Destroy()
-
-        # Check if something was changed
-        newattrs = {"start": start, "end": end, "comment": comment}
-        if set(newstudents) == set(students) and newattrs == attrs:
-            return
-
-        # Avoid end < start
-        if end and start and start > end:
-            end = start
-
-        # Update the selected student absences
-        modified = False
-        selids = []
-        for data in sel:
-            old_dt_range = (data.start, data.end)
-
-            # Remove rejected absence
-            if data.student not in newstudents:
-                data.student.absences.pop(old_dt_range, None)
-                modified = True
-                continue
-
-            # Change existing absence
-            if data.start != start is not None and data.end != end is not None:
-                dt_range = (start, end)
-            elif data.start != start is not None:
-                dt_range = (start, max(data.end, start))  # avoid end < start
-            elif data.end != end is not None:
-                # avoid end < start
-                dt_range = (data.start, max(end, data.start))
-            else:
-                dt_range = old_dt_range
-
-            if dt_range != old_dt_range:
-                if (
-                    dt_range in data.student.absences
-                    and not self.is_overwrite_ok(data.student, dt_range)
-                ):
-                    selids.append((data.student.name, *old_dt_range))
-                    continue
-                data.student.absences.pop(old_dt_range, "")
-                modified = True
-
-            if data.comment != comment != conf.JOKER:
-                data.student.absences[dt_range] = comment
-                modified = True
-            else:
-                data.student.absences[dt_range] = data.comment
-            selids.append((data.student.name, *dt_range))
-
-        # Add new absences
-        last_student = sel[-1]
-        dt_range = (start or last_student.start, end or last_student.end)
-        if None not in dt_range:
-            for student in newstudents:
-                if student not in students:
-                    if (
-                        dt_range in student.absences
-                        and not self.is_overwrite_ok(student, dt_range)
-                    ):
-                        continue
-                    student.absences[dt_range] = comment
-                    selids.append((student.name, *dt_range))
-                    modified = True
-
-        # Do update the listctrl
-        if modified:
-            self.update_absence_list(selfunc=lambda x: x.get_id() in selids)
-            self.is_modify = True
-
-    def del_absences(self, evt: wx.CommandEvent | None) -> None:
-        sel = self.absencelist.get_selections_data_tuple()
-        if not sel:
-            return
-
-        # Second user query for safety
-        msg = ngettext(
-            "Remove absence?", "Remove {num} absences?", len(sel)
-        ).format(num=len(sel))
-        msgdlg = wx.MessageDialog(
-            self,
-            msg,
-            _("Remove?"),
-            wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION,
-        )
-        if msgdlg.ShowModal() != wx.ID_YES:
-            return
-
-        # Do remove the selected absences from the students
-        self.absencelist.Freeze()
-        while sel:
-            item_id, data = sel.pop(-1)
-            dt_range = (data.start, data.end)
-            self.absencelist.delete_virtual_item(item_id)
-            data.student.absences.pop(dt_range, None)
-        self.absencelist.Thaw()
-        self.absencelist.Refresh()
-
-        self.is_modify = True
-
-    def clear_absences(self, evt: wx.CommandEvent | None) -> None:
-        # Collect expired absences
-        expired_absences = []
-        today = datetime.date.today()
-        for data in self.absencelist.get_all_data():
-            if data.end < today:
-                expired_absences.append(data)
-
-        if not expired_absences:
-            return
-
-        # User query for safety
-        msg = ngettext(
-            "Remove one expired absence?",
-            "Remove {num} expired absences?",
-            len(expired_absences),
-        ).format(num=len(expired_absences))
-        msgdlg = wx.MessageDialog(
-            self,
-            msg,
-            _("Remove?"),
-            wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION,
-        )
-        if msgdlg.ShowModal() != wx.ID_YES:
-            return
-
-        # Do remove the expired absences from the students
-        for data in expired_absences:
-            dt_range = (data.start, data.end)
-            data.student.absences.pop(dt_range, None)
-
-        self.is_modify = True
-        self.update_absence_list()
-
-    def close_window(self, evt: wx.Event) -> None:
-        # Save last dimensions
-        conf.opt["dimensions"].save_dim(self)
-
-        # Close
-        if self.parent:
-            self.EndModal(evt.GetId())
-        else:
-            self.Destroy()

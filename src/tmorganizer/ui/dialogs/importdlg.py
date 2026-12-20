@@ -1,20 +1,16 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Shows the dialog for importing meetings from epub-files."""
 
 import datetime
+from typing import override
 
 import wx
 import wx.adv
 from ablib.ui.scaling import dlu
 from wx.adv import TimePickerCtrl
 
-from tmorganizer import conf, imglib, ui
+from tmorganizer import conf, ui
 from tmorganizer.core import units
-from tmorganizer.ui import baselist
+from tmorganizer.ui import baselist, imglib
 from tmorganizer.utils import ubase
 
 COLUMNS = (
@@ -45,12 +41,15 @@ COLUMNS = (
 )
 
 # ============================================================================ #
+# Import list and dialog
 
 
 class ImportData:
     def __init__(self, meeting: units.MNode, lang: str) -> None:
         self.meeting = meeting
         self.lang = lang
+
+    # ========== #
 
     def get_state(self) -> int:
         existmeeting = conf.get_active_project().meetings.get(
@@ -81,10 +80,14 @@ class ImportList(baselist.BaseList):
 
         self.set_auto_resize_columns(0)
 
+    # ========== #
+
+    @override
     def OnGetItemImage(self, item: int) -> int:
         """Overwrites original wx-method."""
         return imglib.pos(r"date")
 
+    @override
     def OnGetItemAttr(self, item: int) -> wx.ItemAttr | None:
         """Overwrites original wx-method."""
         data = self.get_data_from_index(item)
@@ -120,7 +123,6 @@ class ImportDialog(wx.Dialog):
             .get(mtyp, (0, "19:00", 5, 1))
         )
 
-        # Create widgets
         stbox1 = wx.StaticBox(self)
         self.importlist = ImportList(stbox1)
         self.importlist.Bind(wx.EVT_LIST_CACHE_HINT, self.cache_changed)
@@ -217,10 +219,8 @@ class ImportDialog(wx.Dialog):
         self.SetSizerAndFit(sizer5)
         self.Layout()
 
-        # Set last dimension
         conf.opt["dimensions"].load_dim(self)
 
-        # Build importdata object list
         importdata = []
         for meeting, metadata in self.epubdata:
             lang = metadata.get("language", [_("Unknown")])[0]
@@ -263,59 +263,6 @@ class ImportDialog(wx.Dialog):
         self.update_meetings(importdata)
         self.importlist.Refresh()
         evt.Skip()
-
-    def update_meetings(self, importdata: list) -> None:
-        # Correct meeting mtyp and dt
-        for data in importdata:
-            meeting = data.meeting
-            meeting.mtyp = self.mtyp
-
-            # Reset dt to week start date
-            dt = meeting.dt
-            dt -= datetime.timedelta(dt.weekday())  # reset to
-
-            # Update dt to current
-            wday = datetime.timedelta(self.get_weekday())
-            h, m = self.get_hm_tuple()
-            meeting.dt = dt.replace(hour=h, minute=m) + wday
-
-    def get_weekday(self) -> int:
-        return self.cmb1.GetSelection()
-
-    def get_hm_tuple(self) -> tuple:
-        value = self.timectrl.GetTime()
-        hm = value[:2]
-        if value[2] != 0:
-            # We will ignore the seconds and reset them always to zero.
-            self.timectrl.SetTime(*hm, 0)
-        return hm
-
-    def get_minutes(self) -> int:
-        return self.cmb2.GetSelection()
-
-    def get_gap(self) -> int:
-        return self.cmb3.GetSelection()
-
-    def get_sel_meetings(self) -> list:
-        importdata = self.importlist.get_selections_data()
-        return [data.meeting for data in importdata]
-
-    def get_sel_sep_meetings(self) -> tuple:
-        importdata = self.importlist.get_selections_data()
-
-        new_meetings = []
-        upd_meetings = []
-        unequal_meetings = []
-        for data in importdata:
-            state = data.get_state()
-            if state == 0:
-                new_meetings.append(data.meeting)
-            elif state == 1:
-                upd_meetings.append(data.meeting)
-            else:
-                unequal_meetings.append(data.meeting)
-
-        return new_meetings, upd_meetings, unequal_meetings
 
     def commit(self, evt: wx.CommandEvent) -> None:
         selcount = self.importlist.GetSelectedItemCount()
@@ -383,10 +330,8 @@ class ImportDialog(wx.Dialog):
         evt: wx.Event,
         returnid: int | None = None,
     ) -> None:
-        # Save last pos and size
         conf.opt["dimensions"].save_dim(self)
 
-        # Set last meeting import time value settings
         tvalues = (
             self.get_weekday(),
             ubase.uts(self.timectrl.GetValue(), "%H:%M"),
@@ -397,8 +342,60 @@ class ImportDialog(wx.Dialog):
             tvalues
         )
 
-        # Close
         if self.parent:
             self.EndModal(returnid or evt.GetId())
         else:
             self.Destroy()
+
+    # ========== #
+
+    def update_meetings(self, importdata: list) -> None:
+        # Correct meeting mtyp and dt
+        for data in importdata:
+            meeting = data.meeting
+            meeting.mtyp = self.mtyp
+
+            dt = meeting.dt
+            dt -= datetime.timedelta(dt.weekday())  # reset to
+
+            wday = datetime.timedelta(self.get_weekday())
+            h, m = self.get_hm_tuple()
+            meeting.dt = dt.replace(hour=h, minute=m) + wday
+
+    def get_weekday(self) -> int:
+        return self.cmb1.GetSelection()
+
+    def get_hm_tuple(self) -> tuple:
+        value = self.timectrl.GetTime()
+        hm = value[:2]
+        if value[2] != 0:
+            # We will ignore the seconds and reset them always to zero.
+            self.timectrl.SetTime(*hm, 0)
+        return hm
+
+    def get_minutes(self) -> int:
+        return self.cmb2.GetSelection()
+
+    def get_gap(self) -> int:
+        return self.cmb3.GetSelection()
+
+    def get_sel_meetings(self) -> list:
+        importdata = self.importlist.get_selections_data()
+        return [data.meeting for data in importdata]
+
+    def get_sel_sep_meetings(self) -> tuple:
+        importdata = self.importlist.get_selections_data()
+
+        new_meetings = []
+        upd_meetings = []
+        unequal_meetings = []
+        for data in importdata:
+            state = data.get_state()
+            if state == 0:
+                new_meetings.append(data.meeting)
+            elif state == 1:
+                upd_meetings.append(data.meeting)
+            else:
+                unequal_meetings.append(data.meeting)
+
+        return new_meetings, upd_meetings, unequal_meetings

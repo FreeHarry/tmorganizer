@@ -26,6 +26,10 @@ DAY = datetime.date(2027, 3, 1)
 OLD = (datetime.date(2025, 1, 1), datetime.date(2025, 1, 1))
 
 
+# ============================================================================ #
+# Helpers
+
+
 def dates(
     start: datetime.date | None, end: datetime.date | None, comment: str = ""
 ) -> Callable[[wx.Dialog], int]:
@@ -64,6 +68,10 @@ def absences(frame: wx.Frame) -> absencemanager.AbsenceManager:
     dlg = absencemanager.AbsenceManager(frame)
     dlg.update_absence_list()
     return dlg
+
+
+# ============================================================================ #
+# Tests
 
 
 def test_absence_insert_and_overwrite(

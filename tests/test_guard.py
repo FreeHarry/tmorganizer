@@ -16,6 +16,10 @@ from tmorganizer.utils import ubase
 PROBE = REPO / "no-such-guard-probe"
 
 
+# ============================================================================ #
+# Tests
+
+
 @pytest.mark.parametrize(
     "action",
     [
@@ -29,6 +33,10 @@ PROBE = REPO / "no-such-guard-probe"
         lambda: shutil.move("x", PROBE),
     ],
 )
+# ============================================================================ #
+# Tests
+
+
 def test_guard_blocks_repo_writes(action: Callable[[], object]) -> None:
     assert not PROBE.exists()
     try:

@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Shows a dialog for listing and editing project properties."""
 
 from __future__ import annotations
@@ -18,8 +13,8 @@ from ablib.ui.scaling import dlu, fit_notebook_pages
 from wx import stc as stc
 from wx.adv import BitmapComboBox
 
-from tmorganizer import conf, imglib, ui
-from tmorganizer.ui import categorylist
+from tmorganizer import conf, ui
+from tmorganizer.ui import categorylist, imglib
 from tmorganizer.ui.dialogs import renamedlg
 from tmorganizer.utils import ubase
 
@@ -30,6 +25,7 @@ if TYPE_CHECKING:
 _lastpage = [0]
 
 # ============================================================================ #
+# Helpers
 
 
 def set_stc_linenum_margin_width(
@@ -41,6 +37,7 @@ def set_stc_linenum_margin_width(
 
 
 # ============================================================================ #
+# Dialog
 
 
 class PropertiesDialog(wx.Dialog):
@@ -101,8 +98,9 @@ class PropertiesDialog(wx.Dialog):
         fit_notebook_pages(self, self.nb)
         self.Layout()
 
-        # Set last dimension
         conf.opt["dimensions"].load_dim(self)
+
+    # ========== #
 
     def page_changed(self, evt: wx.BookCtrlEvent) -> None:
         focus = getattr(self.nb.GetCurrentPage(), "focus_text_view", None)
@@ -117,7 +115,6 @@ class PropertiesDialog(wx.Dialog):
         self.win4.reset_topics()
         self.win5.reset_notes()
 
-        # Set update state
         if not ubase.is_equal(self.properties, self.org_properties):
             self.is_modify = True
 
@@ -136,6 +133,7 @@ class PropertiesDialog(wx.Dialog):
 
 
 # ============================================================================ #
+# Pages
 
 
 class General(wx.Panel):
@@ -176,6 +174,8 @@ class General(wx.Panel):
         sizer3.Add(sizer2, 1, wx.EXPAND | wx.ALL, 5)
 
         self.SetSizer(sizer3)
+
+    # ========== #
 
     def reset_general(self) -> None:
         congregation_old = self.properties.get("congregation", "")
@@ -305,24 +305,19 @@ class Categories(wx.Panel):
             (2, _("Assistant types"), asstypes),
         ]
 
-        # Build data lines
         for category, title, buf in sections:
-            # Add title line
             data = categorylist.CategoryData(category, 0, title)
             datalist.append(data)
 
-            # Add value lines
             for value, state in buf.items():
                 data = categorylist.CategoryData(category, 1, value)
                 datalist.append(data)
                 item_id_states.append((len(datalist) - 1, state))
 
-            # Add separator line
             if category < 2:
                 data = categorylist.CategoryData(category, 2, "")
                 datalist.append(data)
 
-        # Build the list
         self.categorylist.update_list(datalist)
         for item_id, state in item_id_states:
             self.categorylist.set_item_image_state(item_id, state)
@@ -388,7 +383,6 @@ class Categories(wx.Panel):
         self.categorylist.Refresh()
 
     def rename_item(self) -> None:
-        # Do some checks
         sel = self.categorylist.get_selections_data()
         if len(sel) != 1:
             return
@@ -406,7 +400,6 @@ class Categories(wx.Panel):
         elif data.is_std():
             return
 
-        # Show dialog
         if category == 0:
             title = _("Rename student group")
         elif category == 1:
@@ -419,18 +412,15 @@ class Categories(wx.Panel):
         if dlg.ShowModal() == wx.ID_OK:
             newname = dlg.get_value()
 
-            # Do rename
             if not self.is_list_name_existing(category, data.typ, newname):
                 data.value = newname
                 self.categorylist.Refresh()
 
-                # Add modification to the queue
                 self.mod_queue[category].append([oldname, newname])
 
         dlg.Destroy()
 
     def delete_items(self) -> None:
-        # Collect, separate and check
         item_ids = []
         sgroups = set()
         atypes = set()
@@ -448,7 +438,6 @@ class Categories(wx.Panel):
         if not item_ids:
             return
 
-        # Show dialog
         msg = ngettext("Delete item?", "Delete {num} items?", len(item_ids))
         msgdlg = wx.MessageDialog(
             self,
@@ -459,14 +448,12 @@ class Categories(wx.Panel):
         if msgdlg.ShowModal() != wx.ID_YES:
             return
 
-        # Do delete
         self.categorylist.Freeze()
         for item_id in sorted(item_ids, reverse=True):
             self.categorylist.delete_virtual_item(item_id)
         self.categorylist.Thaw()
         self.categorylist.Refresh()
 
-        # Add modifications to the queue
         for n, delbuf in enumerate([sgroups, atypes, asstypes]):
             if delbuf:
                 self.mod_queue[n].append([delbuf, None])
@@ -478,7 +465,6 @@ class Categories(wx.Panel):
         # queue. Only needful delete operations are executed, that means if the
         # name is really exist anymore at this point.
 
-        # Do modify student groups
         for oldvalue, newvalue in self.mod_queue[0]:
             if newvalue is None:
                 delvalue = oldvalue.difference(sgroups)
@@ -491,7 +477,6 @@ class Categories(wx.Panel):
                         student.groups.remove(oldvalue)
                         student.groups.add(newvalue)
 
-        # Do modify assignment types
         for oldvalue, newvalue in self.mod_queue[1]:
             if newvalue is None:
                 delvalue = oldvalue.difference(atypes)
@@ -510,7 +495,6 @@ class Categories(wx.Panel):
                     if node.typ == oldvalue:
                         node.typ = newvalue
 
-        # Do modify assistant types
         for oldvalue, newvalue in self.mod_queue[2]:
             if newvalue is None:
                 delvalue = oldvalue.difference(asstypes)
@@ -615,10 +599,11 @@ class Studies(wx.Panel):
 
         self.SetSizer(sizer4)
 
-        # Do apply initial states
         self.fill_combo_box1()
         self.load_studies(self.cursel)
         wx.CallAfter(self.focus_text_view)
+
+    # ========== #
 
     def combo_box1(self, evt: wx.CommandEvent) -> None:
         cursel = self.cursel
@@ -638,6 +623,22 @@ class Studies(wx.Panel):
         state = (evt.IsChecked() and conf.STUDY_SOURCES_LIST[self.cursel]) or ""
         self.active_study_src = state
         evt.Skip()
+
+    def trim_studies(self, evt: wx.CommandEvent | None) -> None:
+        lines = []
+        for line in self.tview.GetValue().splitlines():
+            line = line.strip()
+            while line:
+                if not line[0].isalpha():
+                    line = line[1:]
+                else:
+                    break
+            if line:
+                line = re.sub(r"\s+", " ", line)
+                lines.append(line)
+        self.tview.SetValue("\n".join(lines))
+
+    # ========== #
 
     def fill_combo_box1(self) -> None:
         bmp = imglib.bundle("study-src")
@@ -671,20 +672,6 @@ class Studies(wx.Panel):
         linebuf.clear()
         for line in self.tview.GetValue().splitlines():
             linebuf.append(line)
-
-    def trim_studies(self, evt: wx.CommandEvent | None) -> None:
-        lines = []
-        for line in self.tview.GetValue().splitlines():
-            line = line.strip()
-            while line:
-                if not line[0].isalpha():
-                    line = line[1:]
-                else:
-                    break
-            if line:
-                line = re.sub(r"\s+", " ", line)
-                lines.append(line)
-        self.tview.SetValue("\n".join(lines))
 
     def reset_studies(self) -> None:
         self.save_studies(self.cursel)
@@ -767,9 +754,10 @@ class Topics(wx.Panel):
 
         self.SetSizer(sizer4)
 
-        # Do apply initial states
         self.update_view()
         wx.CallAfter(self.focus_text_view)
+
+    # ========== #
 
     def combo_box1(self, evt: wx.CommandEvent) -> None:
         cursel = self.cursel
@@ -780,6 +768,18 @@ class Topics(wx.Panel):
         self.load_topics(newsel)
 
         evt.Skip()
+
+    def trim_topics(self, evt: wx.CommandEvent | None) -> None:
+        lines = []
+        for line in self.tview.GetValue().splitlines():
+            line = line.strip()
+            if line:
+                line = re.sub(r"^[\d\s\.]+", "", line)
+                line = re.sub(r"\s+", " ", line)
+                lines.append(line)
+        self.tview.SetValue("\n".join(lines))
+
+    # ========== #
 
     def update_view(self, category: str | None = None) -> None:
         bmp = imglib.bundle("topic-catalog")
@@ -831,7 +831,6 @@ class Topics(wx.Panel):
         if dlg.ShowModal() == wx.ID_OK:
             newname = dlg.get_value()
             if newname != oldname:
-                # Do rename
                 self.save_topics(oldname)
                 self.topics[newname] = self.topics.pop(oldname)
                 self.update_view(newname)
@@ -840,7 +839,6 @@ class Topics(wx.Panel):
     def delete_category(self) -> None:
         if self.cursel not in self.topics and self.tview.IsEmpty():
             return
-        # Show dialog
         msgdlg = wx.MessageDialog(
             self,
             _("Really delete the category?"),
@@ -869,16 +867,6 @@ class Topics(wx.Panel):
         linebuf.clear()
         for line in self.tview.GetValue().splitlines():
             linebuf.append(line)
-
-    def trim_topics(self, evt: wx.CommandEvent | None) -> None:
-        lines = []
-        for line in self.tview.GetValue().splitlines():
-            line = line.strip()
-            if line:
-                line = re.sub(r"^[\d\s\.]+", "", line)
-                line = re.sub(r"\s+", " ", line)
-                lines.append(line)
-        self.tview.SetValue("\n".join(lines))
 
     def reset_topics(self) -> None:
         if self.topics or not self.tview.IsEmpty():
@@ -922,6 +910,8 @@ class Notes(wx.Panel):
         sizer3.Add(sizer2, 1, wx.EXPAND | wx.ALL, 5)
 
         self.SetSizer(sizer3)
+
+    # ========== #
 
     def reset_notes(self) -> None:
         self.properties["notes"] = self.tc1.GetValue()

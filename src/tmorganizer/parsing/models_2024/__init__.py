@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """The language specific model definitions; all submodules are loaded.
 
 Remarks:
@@ -17,5 +12,4 @@ format:
 - 'Title:Scheme'
 """
 
-# Load all sub modules in the namespace
 from . import en, de, pt, tr  # isort: skip # noqa: F401

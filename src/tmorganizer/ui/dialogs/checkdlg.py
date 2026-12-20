@@ -1,22 +1,22 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Contains an checklistbox panel, dialog and popup window."""
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, override
 
 import wx
 from ablib.ui.checklist import CheckList
 from ablib.ui.scaling import dlu
 
-from tmorganizer import conf, imglib, ui
+from tmorganizer import conf, ui
+from tmorganizer.ui import imglib
 
 if TYPE_CHECKING:
     from collections.abc import Callable
+
+
+# ============================================================================ #
+# Check panel, dialog and popup
 
 
 class CheckPanel(wx.Panel):
@@ -29,7 +29,6 @@ class CheckPanel(wx.Panel):
 
         self.parent = parent
 
-        # Create widgets
         self.lcb1 = CheckList(self, -1, choices=choices)
         self.lcb1.get_item_window().Bind(wx.EVT_LEFT_UP, self.list_box_left_up)
         self.lcb1.SetFocus()
@@ -50,6 +49,8 @@ class CheckPanel(wx.Panel):
         sizer1.Add(sizer, 0, wx.EXPAND | wx.TOP, 2)
 
         self.SetSizer(sizer1)
+
+    # ========== #
 
     def list_box_left_up(self, evt: wx.MouseEvent) -> None:
         if evt.ControlDown():
@@ -94,7 +95,6 @@ class CheckDialog(wx.Dialog):
 
         self.parent = parent
 
-        # Create widgets
         self.check_panel = CheckPanel(self, choices)
 
         # Ok and cancel buttons
@@ -122,19 +122,21 @@ class CheckDialog(wx.Dialog):
         self.SetSizerAndFit(sizer3)
         self.Layout()
 
-        # Set last dimension
         conf.opt["dimensions"].load_dim(self)
+
+    # ========== #
 
     def commit(self, evt: wx.CommandEvent) -> None:
         self.close_window(evt, wx.ID_OK)
 
     def close_window(self, evt: wx.Event, returnid: int | None = None) -> None:
-        # Save last pos, size
         conf.opt["dimensions"].save_dim(self)
         if self.parent:
             self.EndModal(returnid or evt.GetId())
         else:
             self.Destroy()
+
+    # ========== #
 
     def set_selection(self, items: list) -> None:
         self.check_panel.set_selection(items)
@@ -160,7 +162,6 @@ class CheckPopup(wx.PopupTransientWindow):
         # will be called at closing the popup window.
         self.endfunc = endfunc
 
-        # Create widgets
         self.check_panel = CheckPanel(self, choices)
 
         # Another events
@@ -179,6 +180,7 @@ class CheckPopup(wx.PopupTransientWindow):
 
     # ========== #
 
+    @override
     def OnDismiss(self) -> None:
         """Overwrites original wx-method from wx.PopupTransientWindow."""
         if self.endfunc:
@@ -187,11 +189,12 @@ class CheckPopup(wx.PopupTransientWindow):
     # ========== #
 
     def key_stroke(self, evt: wx.KeyEvent) -> None:
-        # Do updating after releasing ctrl-key
         key = evt.GetKeyCode()
         if key == wx.WXK_RETURN or key == wx.WXK_ESCAPE:
             self.Dismiss()
         evt.Skip()
+
+    # ========== #
 
     def set_selection(self, items: list) -> None:
         self.check_panel.set_selection(items)

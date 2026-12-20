@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Shows a dialog that allows the formatting of mail/notification templates."""
 
 import tempfile
@@ -17,6 +12,7 @@ from tmorganizer import conf, mailing, ui
 from tmorganizer.utils import ubase
 
 # ============================================================================ #
+# HTML editor
 
 
 class StcHtmlTextCtrl(stc.StyledTextCtrl):
@@ -34,6 +30,8 @@ class StcHtmlTextCtrl(stc.StyledTextCtrl):
         self.SetUseHorizontalScrollBar(False)
         self.SetIndent(2)
         self.SetUseTabs(False)
+
+    # ========== #
 
     def set_lex_html(self) -> None:
         self.SetLexer(stc.STC_LEX_HTML)
@@ -57,6 +55,7 @@ class StcHtmlTextCtrl(stc.StyledTextCtrl):
 
 
 # ============================================================================ #
+# Dialog
 
 
 class MailFormatDialog(wx.Dialog):
@@ -74,7 +73,6 @@ class MailFormatDialog(wx.Dialog):
         # Some variables
         self.parent = parent
 
-        # Build widgets now
         stbox1 = wx.StaticBox(self, -1, _("Subject"))
         self.subject_view = wx.TextCtrl(stbox1, -1, subject, style=wx.TE_RICH)
 
@@ -130,8 +128,9 @@ class MailFormatDialog(wx.Dialog):
         self.SetSizerAndFit(sizer4)
         self.Layout()
 
-        # Set last dimension
         conf.opt["dimensions"].load_dim(self)
+
+    # ========== #
 
     def preview_html(self, evt: wx.CommandEvent | None) -> None:
         buf = self.textview.GetTextRaw()
@@ -150,19 +149,10 @@ class MailFormatDialog(wx.Dialog):
         self.textview.SetText(conf.NOTIFY_MSG_HTML)
         self.textview.SetFocus()
 
-    # ========== #
-
-    def get_subject(self) -> str:
-        return self.subject_view.GetValue()
-
-    def get_html_message(self) -> str:
-        return self.textview.GetText()
-
     def commit(self, evt: wx.CommandEvent) -> None:
         self.close_window(evt)
 
     def close_window(self, evt: wx.Event) -> None:
-        # Save last pos, size and col widhts
         conf.opt["dimensions"].save_dim(self)
 
         if self.parent and self.IsModal():
@@ -170,3 +160,11 @@ class MailFormatDialog(wx.Dialog):
         else:
             self.SetReturnCode(evt.GetId())
             self.Destroy()
+
+    # ========== #
+
+    def get_subject(self) -> str:
+        return self.subject_view.GetValue()
+
+    def get_html_message(self) -> str:
+        return self.textview.GetText()

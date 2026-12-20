@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Implement the mailing service for student notifications."""
 
 from __future__ import annotations
@@ -34,6 +29,8 @@ if TYPE_CHECKING:
 
     from tmorganizer.core.agents import Combi
     from tmorganizer.ui.mainwin import BaseFrame
+
+logger = logging.getLogger(__name__)
 
 # Template definitions
 HTML_WRAPPER = """
@@ -118,6 +115,8 @@ class MsgStream:
         self.stream: list[str] = []
         self.buf: list[str] = []
 
+    # ========== #
+
     def get_stream(self) -> str:
         return "".join(self.stream + self.buf)
 
@@ -165,7 +164,6 @@ logfrm = logging.Formatter(
     "%(asctime)s [%(levelname)-8s] %(message)s", "%Y-%m-%d %H:%M:%S"
 )
 
-logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
 logger.propagate = False
 
@@ -175,6 +173,7 @@ sh.setFormatter(logfrm)
 logger.addHandler(sh)
 
 # ============================================================================ #
+# Session state and mailing
 
 _password = [""]
 _globalcomment = [""]
@@ -186,6 +185,8 @@ class Email:
         self.port = port
         self.username = username
         self.server: smtplib.SMTP_SSL | None = None
+
+    # ========== #
 
     def __get_server(self) -> smtplib.SMTP_SSL:
         if self.server is None:
@@ -230,7 +231,6 @@ class Email:
             outer["cc"] = ", ".join(ccaddr_list)
             toaddr_list.extend(ccaddr_list)  # add cc addresses to recipients
 
-        # Add attachments
         outer.attach(msg_part)
         if ics_part is not None:
             ics_part.add_header(
@@ -250,7 +250,7 @@ class Email:
                     fromaddr, ", ".join(toaddr_list)
                 ),
             )
-        except Exception:
+        except (OSError, ValueError):
             err = traceback.format_exc(limit=0)
             log(
                 logger.error,
@@ -312,35 +312,28 @@ class EmailNotification(Email):
           look like: "COMMENT: $n_comment $79:9?2"
         """
 
-        # Reset mapping for the replacer
         if mapping is None:
             mapping = {}
         self.replacer.set_mapping(mapping)
 
-        # Split message to lines
         lines = msg.splitlines()
 
         # Tidy and maybe wrap message lines
         tidylines = []
         ignore_lines = 0
         for line in lines:
-            # Check if line ignoring mode is active
             if ignore_lines:
                 ignore_lines -= 1
                 continue
 
-            # Remove trailing white spaces
             line = line.rstrip()
 
-            # Add empty line
             if not line:
                 tidylines.append(line)
                 continue
 
-            # Check formatting options and add formatted line(s)
             match = self._find_options.search(line)
             if match:
-                # Find and set options
                 pureline, width, indent, ignore = match.groups()
                 pureline = pureline.rstrip()
                 width = int(width or 0)
@@ -358,7 +351,6 @@ class EmailNotification(Email):
                 ignore_lines = ignore - 1
                 continue
 
-            # Check wrapping mode and add lines
             flines = replline.splitlines()  # maybe var values have line sep's
             if wrap and width > 0:
                 for n, fline in enumerate(flines):
@@ -368,7 +360,6 @@ class EmailNotification(Email):
                     elif n:
                         fline = " " * indent + fline  # set indent from line 1
 
-                    # Do wrapping
                     wlines = textwrap.wrap(
                         fline, width=width, subsequent_indent=" " * indent
                     )
@@ -376,7 +367,6 @@ class EmailNotification(Email):
             else:
                 tidylines.extend(flines)
 
-        # Build text
         if return_html:
             font = ubase.get_font()  # as default font in html
             code = [f"    <span>{s}</span><br>" for s in tidylines]
@@ -391,7 +381,6 @@ class EmailNotification(Email):
         return text
 
     def form_html(self, msg: str, mapping: dict | None = None) -> str:
-        # Reset mapping for the replacer
         if mapping is None:
             mapping = {}
         self.html_replacer.set_mapping(mapping)
@@ -401,7 +390,6 @@ class EmailNotification(Email):
     def form_ics(
         self, combi: Combi, mailfrom: str, mapping: dict | None = None
     ) -> str:
-        # Build ics keywords
         if mapping is None:
             mapping = {}
         dtform = "%Y%m%dT%H%M%SZ"
@@ -441,7 +429,6 @@ class EmailNotification(Email):
                 formed_description += " "
             formed_description += f"{line}\\n\n"
 
-        # Build ics mapping
         ics_mapping = {
             "DTSTART": dtstart,
             "ORGANIZER": sender,
@@ -491,7 +478,6 @@ class EmailNotification(Email):
         if not selcombis:
             return
 
-        # Show message view
         msgtitle = _("Wait for sending e-mail notifications ...")
         msgview = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
             self.parent, msgtitle, "", size=dlu(self.parent, (425, 210))
@@ -501,14 +487,12 @@ class EmailNotification(Email):
         msgview.Disable()
         msgview.Show()
 
-        # Initialize logging
         mailed_names = []
         mailed_names_problems = []
         msg_stream.truncate()
         msg_stream.write(("*" * LOG_WIDTH) + "\n")
         log(logger.info, "Start e-mail notification")
 
-        # Update message view
         msgview.append_message(msg_stream.read_and_flush())
         wx.GetApp().Yield(onlyIfNeeded=False)
         try:
@@ -518,11 +502,9 @@ class EmailNotification(Email):
             # Send notifications to students, by combi information
             notify_again = wx.ID_YES
             for combi in selcombis:
-                # Update message view
                 msgview.append_message(msg_stream.read_and_flush())
                 wx.GetApp().Yield(onlyIfNeeded=False)
 
-                # Check data for notification
                 name = combi.n.get_name_str()
                 dtstr = combi.n.get_dt_str(conf.DT_FORM_NODE)
                 blocked = combi.n.is_blocked()
@@ -621,7 +603,6 @@ class EmailNotification(Email):
                     )
                     log(logger.info, "Adding iCalendar (.ics) information")
 
-                # Send message to server
                 self.send(
                     conf.opt["email/address"],
                     mailto,
@@ -631,7 +612,6 @@ class EmailNotification(Email):
                     ics_part,
                 )
 
-                # Set combi state
                 combi.n.notified.append(datetime.datetime.today())
                 mailed_names.append(name)
 
@@ -651,7 +631,8 @@ class EmailNotification(Email):
                     ),
                 )
 
-        except Exception:
+        # Boundary of a user action: any error goes to the user.
+        except Exception:  # noqa: BLE001
             err = traceback.format_exc(limit=0)
             log(
                 logger.critical,
@@ -664,20 +645,17 @@ class EmailNotification(Email):
                 self.quit()
                 self.server = None
 
-        # Update message view
         msgview.append_message(msg_stream.read_and_flush())
         msgview.SetTitle(_("E-mail notification report"))
         msgview.Hide()
         msgview.Enable()
         msgview.ShowModal()
 
-        # Write logging messages to logfile
         self.write_logfile()
 
         return bool(mailed_names)
 
     def write_logfile(self) -> None:
-        # Build header
         header = ""
         if (
             not conf.EMAIL_LOGFILE.exists()
@@ -689,14 +667,13 @@ class EmailNotification(Email):
             sep = "*" * len(title)
             header = f"{sep}\n{title}\n{sep}\n\n"
 
-        # Write logging to file
         try:
             logmsg = msg_stream.get_stream()
             with conf.EMAIL_LOGFILE.open("a", encoding="utf-8") as f:
                 if header:
                     f.write(header)
                 f.write(logmsg)
-        except Exception:
+        except OSError:
             err = traceback.format_exc(limit=0)
             log(
                 logger.critical,

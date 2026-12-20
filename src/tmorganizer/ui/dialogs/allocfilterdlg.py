@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """A dialog to filter the students in the allocation panel."""
 
 from __future__ import annotations
@@ -11,14 +6,18 @@ from typing import TYPE_CHECKING
 
 import wx
 
-from tmorganizer import conf, imglib, ui
-from tmorganizer.ui import categorylist
+from tmorganizer import conf, ui
+from tmorganizer.ui import categorylist, imglib
 
 if TYPE_CHECKING:
     import types
     from collections.abc import Callable
 
     from tmorganizer.ui.mainwin import BaseFrame
+
+
+# ============================================================================ #
+# Dialog
 
 
 class AllocFilterDialog(wx.Dialog):
@@ -127,7 +126,6 @@ class AllocFilterDialog(wx.Dialog):
         self.SetSizerAndFit(sizer2)
         self.Layout()
 
-        # Set last dimension
         conf.opt["dimensions"].load_dim(self)
 
         self.update_list()
@@ -159,7 +157,6 @@ class AllocFilterDialog(wx.Dialog):
                     cur_all_item_id = item_id
                 continue
 
-            # Update the buffers to the current values
             buf = self.get_category_buffer(data.category)
             state = self.categorylist.get_item_image_state(item_id)
             buf[data.value] = state
@@ -172,116 +169,6 @@ class AllocFilterDialog(wx.Dialog):
             self.categorylist.Refresh()
 
         self.update_allocation_list()
-
-    # ========== #
-
-    def merge_data_buffers(self) -> None:
-        categories = conf.get_active_project().properties["categories"]
-        for last, active in [
-            [conf.opt["alist/sgroupsSel"], categories.get_active_sgroups()],
-            [conf.opt["alist/atypesSel"], categories.get_active_atypes()],
-            [conf.opt["alist/asstypesSel"], categories.get_active_asstypes()],
-        ]:
-            last_copy = last.copy()
-            active_list = [0, *active]  # add zero value!
-            if list(last) != active_list:
-                last.clear()
-                last.update((g, last_copy.get(g, 0)) for g in active_list)
-
-    def update_list(self) -> None:
-        datalist = []  # a list of instances CategoryData
-        item_id_states = []
-
-        connector = f" {conf.SYM_FILTER} "
-        sections = [
-            # Category, title
-            (0, _("Name") + connector + _("Student group")),
-            (1, _("Next allocation") + connector + _("Assignment type")),
-            (2, _("Next allocation") + connector + _("Assistant type")),
-        ]
-
-        # Build data lines
-        for category, title in sections:
-            buf = self.get_category_buffer(category)
-
-            # Add title line
-            data = categorylist.CategoryData(category, 0, title)
-            datalist.append(data)
-
-            # Add 'All' line
-            data = categorylist.CategoryData(category, 1, -1)
-            state = self.get_combined_state(buf)
-            datalist.append(data)
-            item_id_states.append((len(datalist) - 1, state))
-
-            # Add value lines
-            for value, state in buf.items():
-                data = categorylist.CategoryData(category, 1, value)
-                datalist.append(data)
-                item_id_states.append((len(datalist) - 1, state))
-
-            # Add empty line
-            if category < 2:
-                data = categorylist.CategoryData(category, 2, "")
-                datalist.append(data)
-
-        # Build the list
-        self.categorylist.update_list(datalist)
-        for item_id, state in item_id_states:
-            self.categorylist.set_item_image_state(item_id, state)
-        self.categorylist.SetFocus()
-
-    def set_item_state_img(self, *categories: int, state: int = 0) -> None:
-        for item_id, data in self.categorylist.iter_data():
-            if data.category in categories and data.typ == 1:
-                self.categorylist.set_item_image_state(item_id, state)
-        self.categorylist.Refresh()
-
-    # ========== #
-
-    def get_category_buffer(self, category: int) -> dict:
-        if category == 0:
-            return conf.opt["alist/sgroupsSel"]
-        elif category == 1:
-            return conf.opt["alist/atypesSel"]
-        else:
-            return conf.opt["alist/asstypesSel"]
-
-    def get_combined_state(self, buf: dict) -> int:
-        state = set(buf.values())
-        if len(state) == 1:
-            return state.pop()
-        return 0
-
-    def get_logical_op_bmp(self, state: int) -> wx.BitmapBundle:
-        if state == 1:
-            return imglib.bundle(r"logical-and")
-        else:
-            return imglib.bundle(r"logical-or")
-
-    def get_student_scope_bmp(self, state: int) -> wx.BitmapBundle:
-        if state == 1:
-            return imglib.bundle(r"intern")
-        elif state == 2:
-            return imglib.bundle(r"extern")
-        else:
-            return imglib.bundle(r"global")
-
-    def get_gender_bmp(self, state: int) -> wx.BitmapBundle:
-        if state == 1:
-            return imglib.bundle(r"student-male")
-        elif state == 2:
-            return imglib.bundle(r"student-female")
-        else:
-            return imglib.bundle(r"group-male_female")
-
-    def get_student_mode_bmp(self, state: int) -> wx.BitmapBundle:
-        if state == 1:
-            return imglib.bundle(r"show-hidden")
-        else:
-            return imglib.bundle(r"show-hidden", True)
-
-    # ========== #
 
     def toggle_op_mode(self, evt: wx.CommandEvent | None) -> None:
         state = conf.opt["alist/sgroupsLogicOp"] + 1
@@ -345,15 +232,115 @@ class AllocFilterDialog(wx.Dialog):
 
         self.update_allocation_list()
 
-    def update_allocation_list(self) -> None:
-        if self.updatefunc:
-            self.updatefunc()
-
-    # ========== #
-
     def close_window(self, evt: wx.Event) -> None:
         conf.opt["dimensions"].save_dim(self)  # save dimension
         if self.parent and self.IsModal():
             self.EndModal(evt.GetId())
         else:
             self.Destroy()
+
+    # ========== #
+
+    def merge_data_buffers(self) -> None:
+        categories = conf.get_active_project().properties["categories"]
+        for last, active in [
+            [conf.opt["alist/sgroupsSel"], categories.get_active_sgroups()],
+            [conf.opt["alist/atypesSel"], categories.get_active_atypes()],
+            [conf.opt["alist/asstypesSel"], categories.get_active_asstypes()],
+        ]:
+            last_copy = last.copy()
+            active_list = [0, *active]  # add zero value!
+            if list(last) != active_list:
+                last.clear()
+                last.update((g, last_copy.get(g, 0)) for g in active_list)
+
+    def update_list(self) -> None:
+        datalist = []  # a list of instances CategoryData
+        item_id_states = []
+
+        connector = f" {conf.SYM_FILTER} "
+        sections = [
+            # Category, title
+            (0, _("Name") + connector + _("Student group")),
+            (1, _("Next allocation") + connector + _("Assignment type")),
+            (2, _("Next allocation") + connector + _("Assistant type")),
+        ]
+
+        for category, title in sections:
+            buf = self.get_category_buffer(category)
+
+            data = categorylist.CategoryData(category, 0, title)
+            datalist.append(data)
+
+            data = categorylist.CategoryData(category, 1, -1)
+            state = self.get_combined_state(buf)
+            datalist.append(data)
+            item_id_states.append((len(datalist) - 1, state))
+
+            for value, state in buf.items():
+                data = categorylist.CategoryData(category, 1, value)
+                datalist.append(data)
+                item_id_states.append((len(datalist) - 1, state))
+
+            if category < 2:
+                data = categorylist.CategoryData(category, 2, "")
+                datalist.append(data)
+
+        self.categorylist.update_list(datalist)
+        for item_id, state in item_id_states:
+            self.categorylist.set_item_image_state(item_id, state)
+        self.categorylist.SetFocus()
+
+    def set_item_state_img(self, *categories: int, state: int = 0) -> None:
+        for item_id, data in self.categorylist.iter_data():
+            if data.category in categories and data.typ == 1:
+                self.categorylist.set_item_image_state(item_id, state)
+        self.categorylist.Refresh()
+
+    # ========== #
+
+    def get_category_buffer(self, category: int) -> dict:
+        if category == 0:
+            return conf.opt["alist/sgroupsSel"]
+        elif category == 1:
+            return conf.opt["alist/atypesSel"]
+        else:
+            return conf.opt["alist/asstypesSel"]
+
+    def get_combined_state(self, buf: dict) -> int:
+        state = set(buf.values())
+        if len(state) == 1:
+            return state.pop()
+        return 0
+
+    def get_logical_op_bmp(self, state: int) -> wx.BitmapBundle:
+        if state == 1:
+            return imglib.bundle(r"logical-and")
+        else:
+            return imglib.bundle(r"logical-or")
+
+    def get_student_scope_bmp(self, state: int) -> wx.BitmapBundle:
+        if state == 1:
+            return imglib.bundle(r"intern")
+        elif state == 2:
+            return imglib.bundle(r"extern")
+        else:
+            return imglib.bundle(r"global")
+
+    def get_gender_bmp(self, state: int) -> wx.BitmapBundle:
+        if state == 1:
+            return imglib.bundle(r"student-male")
+        elif state == 2:
+            return imglib.bundle(r"student-female")
+        else:
+            return imglib.bundle(r"group-male_female")
+
+    def get_student_mode_bmp(self, state: int) -> wx.BitmapBundle:
+        if state == 1:
+            return imglib.bundle(r"show-hidden")
+        else:
+            return imglib.bundle(r"show-hidden", True)
+
+    def update_allocation_list(self) -> None:
+        if self.updatefunc:
+            self.updatefunc()

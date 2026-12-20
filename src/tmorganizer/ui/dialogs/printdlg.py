@@ -1,14 +1,9 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Contains some print-specific dialogs."""
 
 from __future__ import annotations
 
 from pathlib import Path
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING, cast, override
 
 import ablib.ui.console
 import ablib.ui.msgdialog
@@ -17,8 +12,8 @@ import wx.adv
 from ablib.ui.scaling import dlu
 from wx.adv import BitmapComboBox, DatePickerCtrl
 
-from tmorganizer import conf, imglib, ui
-from tmorganizer.ui import baselist
+from tmorganizer import conf, ui
+from tmorganizer.ui import baselist, imglib
 from tmorganizer.ui.dialogs import checkdlg
 from tmorganizer.utils import ubase
 
@@ -41,6 +36,7 @@ COLUMNS = (
 )
 
 # ============================================================================ #
+# Selection history
 
 
 class SelectionHistory:
@@ -50,6 +46,8 @@ class SelectionHistory:
         self.history = history  # {template: {prio: [[atype, ..], ..]}}
         self.default_prio = 1
         self.clean()
+
+    # ========== #
 
     def clean(self) -> None:
         """Remove the assignment types no longer in the categories."""
@@ -121,6 +119,7 @@ class SelectionHistory:
 
 
 # ============================================================================ #
+# Template list
 
 
 class TemplateListCtrl(baselist.BaseList):
@@ -132,10 +131,12 @@ class TemplateListCtrl(baselist.BaseList):
 
     # ========== #
 
+    @override
     def OnGetItemImage(self, item: int) -> int:
         """Overwrites original wx-method."""
         return imglib.pos(r"stylesheet")
 
+    @override
     def OnGetItemAttr(self, item: int) -> wx.ItemAttr | None:
         """Overwrites original wx-method."""
         data = self.get_data_from_index(item)
@@ -146,6 +147,7 @@ class TemplateListCtrl(baselist.BaseList):
 
 
 # ============================================================================ #
+# Dialogs
 
 
 class ChoiceTemplateDialog(wx.Dialog):
@@ -169,7 +171,6 @@ class ChoiceTemplateDialog(wx.Dialog):
         self.templates = templates  # list like [(path, name, isstd), ..]
         self.sel_history = SelectionHistory(conf.opt["print/selHistory"])
 
-        # Create widgets
         self.printlist = TemplateListCtrl(self)
         self.Bind(
             wx.EVT_LIST_ITEM_ACTIVATED, self.set_output_path, self.printlist
@@ -178,7 +179,6 @@ class ChoiceTemplateDialog(wx.Dialog):
         self.printlist.Bind(wx.EVT_LIST_ITEM_SELECTED, self.list_item_selection)
         self.printlist.Bind(wx.EVT_LIST_CACHE_HINT, self.cache_changed)
 
-        # Typ row
         self.cmb1 = BitmapComboBox(
             self, -1, "", size=dlu(self, (75, -1)), style=wx.CB_READONLY
         )
@@ -271,10 +271,8 @@ class ChoiceTemplateDialog(wx.Dialog):
         self.SetSizerAndFit(sizer5)
         self.Layout()
 
-        # Set last dimension
         conf.opt["dimensions"].load_dim(self)
 
-        # Update list
         wx.CallAfter(self.update_list)
 
     # ========== #
@@ -340,14 +338,12 @@ class ChoiceTemplateDialog(wx.Dialog):
 
         btn = cast("wx.Window", evt.GetEventObject())
 
-        # Find current active assignment types
         categories = conf.get_active_project().properties["categories"]
         active_atypes = list(categories.get_active_atypes())
         active_atypes_str = [
             conf.ASSIGNMENT_TYPES.get(t, t) for t in active_atypes
         ]
 
-        # Find current combobox selection
         cursel = [i for i, t in enumerate(active_atypes) if t in last_atypes]
 
         # Define execution function after closing the popup window
@@ -357,7 +353,6 @@ class ChoiceTemplateDialog(wx.Dialog):
                 self.sel_history.add(template, last_prio, atypes)
                 self.build_atype_list()
 
-        # Show the popup right below or above the button
         pos, size = btn.ClientToScreen((0, 0)), btn.GetSize()
         win = checkdlg.CheckPopup(self, active_atypes_str, endfunc=_endfunc)
         win.set_selection(cursel)
@@ -427,6 +422,31 @@ class ChoiceTemplateDialog(wx.Dialog):
         self.Refresh()
         self.printlist.SetFocus()
 
+    def commit(self, evt: wx.CommandEvent) -> None:
+        templpath = self.get_template_path()
+        if templpath:
+            self.close_window(evt, wx.ID_OK)
+        else:
+            msgdlg = wx.MessageDialog(
+                self,
+                _("You must select a template!"),
+                _("Information"),
+                wx.OK | wx.ICON_INFORMATION,
+            )
+            msgdlg.ShowModal()
+
+    def close_window(
+        self,
+        evt: wx.Event,
+        returnid: int | None = None,
+    ) -> None:
+        conf.opt["dimensions"].save_dim(self)  # save dimension
+
+        if self.parent:
+            self.EndModal(returnid or evt.GetId())
+        else:
+            self.Destroy()
+
     # ========== #
 
     def update_list(self) -> None:
@@ -439,14 +459,12 @@ class ChoiceTemplateDialog(wx.Dialog):
         atypes = self.sel_history.atypes(template, last_prio)
         sel = atypes.index(last_atypes)
 
-        # Build combo list items
         items = []
         for typs in atypes:
             items.append(
                 ", ".join(conf.ASSIGNMENT_TYPES.get(t, t) for t in typs)
             )
 
-        # Update combobox items
         self.cmb2.Freeze()
         self.cmb2.Clear()
         for item in items:
@@ -478,31 +496,6 @@ class ChoiceTemplateDialog(wx.Dialog):
     def is_save_pdf_to_path(self) -> bool:
         return bool(self.cb2.GetValue())
 
-    def commit(self, evt: wx.CommandEvent) -> None:
-        templpath = self.get_template_path()
-        if templpath:
-            self.close_window(evt, wx.ID_OK)
-        else:
-            msgdlg = wx.MessageDialog(
-                self,
-                _("You must select a template!"),
-                _("Information"),
-                wx.OK | wx.ICON_INFORMATION,
-            )
-            msgdlg.ShowModal()
-
-    def close_window(
-        self,
-        evt: wx.Event,
-        returnid: int | None = None,
-    ) -> None:
-        conf.opt["dimensions"].save_dim(self)  # save dimension
-
-        if self.parent:
-            self.EndModal(returnid or evt.GetId())
-        else:
-            self.Destroy()
-
 
 class ChoiceDatesDialog(wx.Dialog):
     def __init__(
@@ -528,7 +521,6 @@ class ChoiceDatesDialog(wx.Dialog):
             wxdtlow = ubase.conv_pydt2wxdt(dlow)
             wxdthigh = ubase.conv_pydt2wxdt(dhigh)
 
-        # Create widgets
         stbox1 = wx.StaticBox(self)
 
         self.dpc1 = DatePickerCtrl(stbox1, -1, style=wx.adv.DP_DROPDOWN)
@@ -576,13 +568,6 @@ class ChoiceDatesDialog(wx.Dialog):
 
     # ========== #
 
-    def get_min_max_date(self) -> tuple:
-        wxdt1 = self.dpc1.GetValue()
-        date1 = ubase.conv_wxdt2pydt(wxdt1)
-        wxdt2 = self.dpc2.GetValue()
-        date2 = ubase.conv_wxdt2pydt(wxdt2, 23, 59, 59)
-        return date1, date2
-
     def commit(self, evt: wx.CommandEvent) -> None:
         self.close_window(evt, wx.ID_OK)
 
@@ -595,6 +580,15 @@ class ChoiceDatesDialog(wx.Dialog):
             self.EndModal(returnid or evt.GetId())
         else:
             self.Destroy()
+
+    # ========== #
+
+    def get_min_max_date(self) -> tuple:
+        wxdt1 = self.dpc1.GetValue()
+        date1 = ubase.conv_wxdt2pydt(wxdt1)
+        wxdt2 = self.dpc2.GetValue()
+        date2 = ubase.conv_wxdt2pydt(wxdt2, 23, 59, 59)
+        return date1, date2
 
 
 class ConsoleDialog(wx.Dialog):
@@ -625,7 +619,6 @@ class ConsoleDialog(wx.Dialog):
         self.SetMinSize(dlu(self, (125, 65)))
         self.Layout()
 
-        # Set last dimension
         conf.opt["dimensions"].load_dim(self)
 
     # ========== #
@@ -636,6 +629,12 @@ class ConsoleDialog(wx.Dialog):
             self.close_window(None)
         evt.Skip()
 
+    def close_window(self, evt: wx.Event | None) -> None:
+        conf.opt["dimensions"].save_dim(self)
+        self.Destroy()
+
+    # ========== #
+
     def fit_window_to_text(self, charlength: int) -> None:
         diff = self.GetSize().width - self.console.GetSize().width
         width = self.console.GetTextExtent("W" * charlength)[0]
@@ -645,11 +644,6 @@ class ConsoleDialog(wx.Dialog):
         if self.GetSize() != optsize:
             self.SetSize(optsize)
         self.CenterOnParent()
-
-    def close_window(self, evt: wx.Event | None) -> None:
-        # Save dimension
-        conf.opt["dimensions"].save_dim(self)
-        self.Destroy()
 
 
 class FilePickerDialog(wx.Dialog):
@@ -713,9 +707,6 @@ class FilePickerDialog(wx.Dialog):
 
     # ========== #
 
-    def get_path(self) -> str:
-        return self.fbrowse1.GetPath().strip()
-
     def commit(self, evt: wx.CommandEvent) -> None:
         self.close_window(evt)
 
@@ -724,3 +715,8 @@ class FilePickerDialog(wx.Dialog):
             self.EndModal(evt.GetId())
         else:
             self.Destroy()
+
+    # ========== #
+
+    def get_path(self) -> str:
+        return self.fbrowse1.GetPath().strip()

@@ -9,7 +9,7 @@ import requests
 
 from tmorganizer import conf
 from tmorganizer.core import units
-from tmorganizer.parsing import epubparser, epubsimplifier, treeparser
+from tmorganizer.parsing import epubparser, epubsimplifier
 
 # Epub test files are downloaded from jw.org and cached here
 CACHE_DIR = Path(__file__).parent / "cache" / "epub"
@@ -253,14 +253,14 @@ def test_importer_without_year_fails(tmp_path: Path) -> None:
     importer = epubparser.EpubImporter(
         write_epub(tmp_path / "a.epub", title="Workbook")
     )
-    with pytest.raises(epubparser.EpubImporterError, match="unique year"):
+    with pytest.raises(ValueError, match="unique year"):
         importer.get_year()
 
 
 def test_importer_without_title_fails(tmp_path: Path) -> None:
     importer = epubparser.EpubImporter(write_epub(tmp_path / "a.epub"))
     del importer.metadata["title"]
-    with pytest.raises(epubparser.EpubImporterError, match="unique year"):
+    with pytest.raises(ValueError, match="unique year"):
         importer.get_year()
 
 
@@ -268,7 +268,7 @@ def test_importer_unknown_language_fails(tmp_path: Path) -> None:
     importer = epubparser.EpubImporter(
         write_epub(tmp_path / "a.epub", lang="xx")
     )
-    with pytest.raises(treeparser.TreeParserError, match="<xx>"):
+    with pytest.raises(ValueError, match="<xx>"):
         importer.get_meetings()
 
 
@@ -276,7 +276,7 @@ def test_importer_without_meetings_fails(tmp_path: Path) -> None:
     importer = epubparser.EpubImporter(
         write_epub(tmp_path / "a.epub", lang="de")
     )
-    with pytest.raises(epubparser.EpubImporterError, match="not be verified"):
+    with pytest.raises(ValueError, match="not be verified"):
         importer.get_meetings()
 
 
@@ -284,7 +284,7 @@ def test_importer_missing_file_in_archive_fails(tmp_path: Path) -> None:
     path = tmp_path / "a.epub"
     with zipfile.ZipFile(path, "w") as zf:
         zf.writestr("mimetype", "application/epub+zip")
-    with pytest.raises(epubparser.EpubImporterError, match=r"container\.xml"):
+    with pytest.raises(ValueError, match=r"container\.xml"):
         epubparser.EpubImporter(path)
 
 
@@ -309,10 +309,9 @@ def test_page_parser_marks_and_stops() -> None:
         return epubparser.STOP_MODE_NONE
 
     parser = epubparser.EpubPageParser(stopper, marker)
-    with pytest.raises(epubparser.EpubPageParserStop):
-        parser.feed(
-            "<body><ul><li> one</li><li>two</li></ul><p id='end'>x</p></body>"
-        )
+    parser.feed(
+        "<body><ul><li> one</li><li>two</li></ul><p id='end'>x</p></body>"
+    )
     assert parser.get_text().strip() == ">one\n>two"
 
 
@@ -323,8 +322,7 @@ def test_page_parser_stops_after_element() -> None:
         return epubparser.STOP_MODE_NONE
 
     parser = epubparser.EpubPageParser(stopper)
-    with pytest.raises(epubparser.EpubPageParserStop):
-        parser.feed("<body><div>in</div><p>out</p></body>")
+    parser.feed("<body><div>in</div><p>out</p></body>")
     assert parser.get_text().strip() == "in"
 
 

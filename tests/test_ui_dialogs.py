@@ -18,6 +18,9 @@ from tmorganizer.ui.dialogs import (
     renamedlg,
 )
 
+# ============================================================================ #
+# Helpers
+
 
 def epub_meetings(proj: project.Project) -> list:
     """Return import data: one new, one equal and one unequal meeting."""

@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Download third-party files, which are not part of the repository, if missing.
 
 - Microsoft Visual C++ Redistributable (for the Windows installer)
@@ -52,6 +47,7 @@ FOP_SHA512 = (
 FOP_DIR = BIN_DIR / "fop"
 
 # ============================================================================ #
+# Downloads
 
 
 def download(url: str, dst: Path) -> None:
@@ -194,6 +190,7 @@ def main() -> None:
 
 
 # ============================================================================ #
+# Entry point
 
 if __name__ == "__main__":
     main()

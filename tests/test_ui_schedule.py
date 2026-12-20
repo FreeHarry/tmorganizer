@@ -18,6 +18,9 @@ from tmorganizer.ui.dialogs import (
 )
 from tmorganizer.ui.panels import schedulepanel
 
+# ============================================================================ #
+# Helpers
+
 
 def week(n: int) -> list:
     """Return the meeting and nodes of week ``n`` of the open project."""
@@ -61,6 +64,7 @@ def panel_of(win: mainwin.BaseFrame) -> schedulepanel.SchedulePanel:
 
 
 # ============================================================================ #
+# Tests
 
 
 def test_edit_nodes(mainframe: mainwin.BaseFrame, modals: Modals) -> None:

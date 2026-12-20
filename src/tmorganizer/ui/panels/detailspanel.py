@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Builds the details panel that is shown on the mainview."""
 
 from __future__ import annotations
@@ -20,6 +15,7 @@ if TYPE_CHECKING:
     from tmorganizer.ui.mainwin import BaseFrame
 
 # ============================================================================ #
+# Panel
 
 
 class DetailsPanel(wx.Panel):

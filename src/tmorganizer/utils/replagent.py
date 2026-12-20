@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """A replace engine for variables."""
 
 import re
@@ -16,6 +11,10 @@ DEFAULT_REPLACE_LEVELS = [
     re.compile(">[^<]+<", re.S),
     re.compile(r"(?P<esc>\$?)" r"(?P<id>\$)" "(?P<var>[a-zA-Z0-9_]+)"),
 ]
+
+
+# ============================================================================ #
+# Replacer
 
 
 class Replacer:
@@ -52,6 +51,8 @@ class Replacer:
         self.__max_level = len(replace_levels) - 1
         self.__used_vars: dict = {}
 
+    # ========== #
+
     def __replacer(self, matchobj: re.Match, level: int) -> str:
         """Replace function for re.sub; recurses into the replace levels.
 
@@ -59,7 +60,6 @@ class Replacer:
         :param level: the current replace level.
         """
         if level >= self.__max_level:
-            # Do replacing in current level
             var = matchobj.group("var")
             if var not in self.mapping:
                 value = matchobj.group()
@@ -71,7 +71,6 @@ class Replacer:
             if self.escape_var_chars:
                 value = ubase.escape_html(value, self.additional_esc_seq)
         else:
-            # Open new level
             value = matchobj.group()
             if value:
                 level += 1
@@ -80,6 +79,8 @@ class Replacer:
                 )
 
         return value
+
+    # ========== #
 
     def set_mapping(self, mapping: dict) -> None:
         """Set the mapping {variable: value, ..} used for replacing."""

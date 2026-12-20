@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Shows a dialog for editing student absences."""
 
 from __future__ import annotations
@@ -15,7 +10,8 @@ from ablib.ui import theme
 from ablib.ui.scaling import dlu
 from wx.adv import DatePickerCtrl
 
-from tmorganizer import conf, imglib, ui
+from tmorganizer import conf, ui
+from tmorganizer.ui import imglib
 from tmorganizer.ui.dialogs import nameeditdlg
 from tmorganizer.utils import ubase
 
@@ -23,6 +19,10 @@ if TYPE_CHECKING:
     import datetime
 
     from tmorganizer.ui.manager.absencemanager import AbsenceManager
+
+
+# ============================================================================ #
+# Dialog
 
 
 class AbsenceEditDialog(wx.Dialog):
@@ -47,14 +47,12 @@ class AbsenceEditDialog(wx.Dialog):
         )
         self.SetIcon(ui.get_main_frame().GetIcon())
 
-        # Set variables
         self.parent = parent
         self.start = start
         self.end = end
         self.comment = comment
         self.students = list(set(students))  # remove duplicate students here!
 
-        # Create widgets
         stbox1 = wx.StaticBox(self, -1, _("Students and date range"))
         self.tc1 = wx.TextCtrl(
             stbox1, -1, "", style=wx.TE_RICH2 | wx.TE_READONLY
@@ -157,7 +155,6 @@ class AbsenceEditDialog(wx.Dialog):
         self.SetSizerAndFit(sizer7)
         self.Layout()
 
-        # Set last dimension
         conf.opt["dimensions"].load_dim(self)
 
     # ========== #
@@ -173,10 +170,6 @@ class AbsenceEditDialog(wx.Dialog):
         wxdt1 = self.dpc1.GetValue()
         self.dpc2.SetValue(wxdt1)
         evt.Skip()
-
-    def update_names(self) -> None:
-        namestr = ", ".join(s.get_name_str() for s in self.students)
-        self.tc1.SetValue(namestr)
 
     def edit_names(self, evt: wx.CommandEvent | None) -> None:
         students = list(conf.get_active_project().students)
@@ -194,7 +187,30 @@ class AbsenceEditDialog(wx.Dialog):
 
         dlg.Destroy()
 
+    def commit(self, evt: wx.CommandEvent) -> None:
+        # No selection info
+        if not self.students:
+            msg = _("You must select at least one student!")
+            dlg = wx.MessageDialog(
+                self, msg, _("Information"), wx.OK | wx.ICON_INFORMATION
+            )
+            dlg.ShowModal()
+            return
+        self.close_window(evt)
+
+    def close_window(self, evt: wx.Event) -> None:
+        conf.opt["dimensions"].save_dim(self)
+
+        if self.parent:
+            self.EndModal(evt.GetId())
+        else:
+            self.Destroy()
+
     # ========== #
+
+    def update_names(self) -> None:
+        namestr = ", ".join(s.get_name_str() for s in self.students)
+        self.tc1.SetValue(namestr)
 
     def get_students(self) -> list:
         return self.students
@@ -213,23 +229,3 @@ class AbsenceEditDialog(wx.Dialog):
 
     def get_comment(self) -> str:
         return self.tc2.GetValue().strip()
-
-    def commit(self, evt: wx.CommandEvent) -> None:
-        # No selection info
-        if not self.students:
-            msg = _("You must select at least one student!")
-            dlg = wx.MessageDialog(
-                self, msg, _("Information"), wx.OK | wx.ICON_INFORMATION
-            )
-            dlg.ShowModal()
-            return
-        self.close_window(evt)
-
-    def close_window(self, evt: wx.Event) -> None:
-        # Save last pos and size
-        conf.opt["dimensions"].save_dim(self)
-
-        if self.parent:
-            self.EndModal(evt.GetId())
-        else:
-            self.Destroy()

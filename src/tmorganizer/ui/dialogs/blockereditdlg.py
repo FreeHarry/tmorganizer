@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Shows a dialog for editing meeting blocker."""
 
 from __future__ import annotations
@@ -15,7 +10,8 @@ from ablib.ui import theme
 from ablib.ui.scaling import dlu
 from wx.adv import BitmapComboBox, DatePickerCtrl
 
-from tmorganizer import conf, imglib, ui
+from tmorganizer import conf, ui
+from tmorganizer.ui import imglib
 from tmorganizer.utils import ubase
 
 if TYPE_CHECKING:
@@ -23,6 +19,10 @@ if TYPE_CHECKING:
 
     from tmorganizer.ui.manager.blockermanager import BlockerManager
     from tmorganizer.ui.panels.schedulepanel import SchedulePanel
+
+
+# ============================================================================ #
+# Dialog
 
 
 class BlockerEditDialog(wx.Dialog):
@@ -45,7 +45,6 @@ class BlockerEditDialog(wx.Dialog):
         )
         self.SetIcon(ui.get_main_frame().GetIcon())
 
-        # Set variables
         self.parent = parent
         self.mtyp = mtyp
         self.start = start
@@ -57,7 +56,6 @@ class BlockerEditDialog(wx.Dialog):
         # They are filled later
         self.mtypes: list[int | str] = []
 
-        # Create widgets
         stbox1 = wx.StaticBox(self, -1, _("Meeting type and date range"))
         self.cmb1 = BitmapComboBox(stbox1, -1, "", style=wx.CB_READONLY)
         self.build_mtype_list()
@@ -153,7 +151,6 @@ class BlockerEditDialog(wx.Dialog):
         self.SetSizerAndFit(sizer7)
         self.Layout()
 
-        # Set last dimension
         conf.opt["dimensions"].load_dim(self)
 
     # ========== #
@@ -170,6 +167,19 @@ class BlockerEditDialog(wx.Dialog):
         self.dpc2.SetValue(wxdt1)
         evt.Skip()
 
+    def commit(self, evt: wx.CommandEvent) -> None:
+        self.close_window(evt)
+
+    def close_window(self, evt: wx.Event) -> None:
+        conf.opt["dimensions"].save_dim(self)
+
+        if self.parent:
+            self.EndModal(evt.GetId())
+        else:
+            self.Destroy()
+
+    # ========== #
+
     def build_mtype_list(self) -> None:
         curtyp = self.mtyp
         defaults = conf.MEETING_TYPES
@@ -178,11 +188,9 @@ class BlockerEditDialog(wx.Dialog):
         if curtyp not in self.mtypes:
             self.mtypes.append(curtyp)
 
-        # Build item list
         sel = self.mtypes.index(curtyp)
         items = [defaults.get(t, t) or _("All") for t in self.mtypes]
 
-        # Set combobox items
         bmp = imglib.bundle(r"mnode")
         ubase.set_combo_box_items(self.cmb1, items, sel, bmp)
 
@@ -210,15 +218,3 @@ class BlockerEditDialog(wx.Dialog):
 
     def get_comment(self) -> str:
         return self.tc2.GetValue().strip()
-
-    def commit(self, evt: wx.CommandEvent) -> None:
-        self.close_window(evt)
-
-    def close_window(self, evt: wx.Event) -> None:
-        # Save last pos and size
-        conf.opt["dimensions"].save_dim(self)
-
-        if self.parent:
-            self.EndModal(evt.GetId())
-        else:
-            self.Destroy()

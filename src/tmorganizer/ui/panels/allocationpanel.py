@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """The panel with the allocation list and the search field."""
 
 from __future__ import annotations
@@ -14,15 +9,19 @@ import ablib.etc
 import ablib.lrtscheduler
 import wx
 
-from tmorganizer import conf, imglib
+from tmorganizer import conf
 from tmorganizer.core import agents
-from tmorganizer.ui import allocationlist, searchctrl
+from tmorganizer.ui import allocationlist, imglib, searchctrl
 from tmorganizer.ui.manager import studentmanager
 from tmorganizer.utils import ubase
 
 if TYPE_CHECKING:
     from tmorganizer.core.units import Node, Student
     from tmorganizer.ui.mainwin import BaseFrame
+
+
+# ============================================================================ #
+# Panel
 
 
 class AllocationPanel(wx.Panel):
@@ -32,10 +31,8 @@ class AllocationPanel(wx.Panel):
         # Variables
         self.parent = parent  # mainwin; must be instance of mainwin.BaseFrame
 
-        # Create LRT-Scheduler
         self.lrt_scheduler = ablib.lrtscheduler.LrtScheduler()
 
-        # Build widgets
         self.allocationlist = allocationlist.AllocationList(self)
         self.allocationlist.Bind(wx.EVT_RIGHT_DOWN, self.popup_list)
         self.allocationlist.Bind(
@@ -142,6 +139,52 @@ class AllocationPanel(wx.Panel):
         self.Update()
         evt.Skip()
 
+    def multi_allocate(self, evt: wx.CommandEvent) -> None:
+        if not conf.p:
+            return
+
+        data = self.allocationlist.get_selections_data()
+        if not data:
+            data = self.allocationlist.get_all_data()
+        self.parent.multi_allocate(data)
+
+    def show_passive_students(self, evt: wx.CommandEvent) -> None:
+        state = conf.opt["alist/studentMode"] ^ 1
+        conf.opt["alist/studentMode"] = state
+        self.group_or_typ_is_changed()
+
+    def show_student_manager(self, evt: wx.CommandEvent | None) -> None:
+        if not conf.p:
+            return
+
+        names = self.allocationlist.get_selections_names()
+        dlg = studentmanager.StudentManager(self.parent, names)
+        dlg.ShowModal()
+
+        if dlg.is_modify:
+            self.parent.update_main_view(tree_only_refresh=True)
+            self.parent.set_modify()
+        dlg.Destroy()
+
+    def select_all_allocations_to_name(
+        self, evt: wx.CommandEvent | None
+    ) -> None:
+        names = self.allocationlist.get_selections_names()
+        if not names:
+            return
+        self.parent.searchc1.SetValue("|".join(names))
+        self.parent.mark_all_matches()
+
+    def select_all_allocations_to_famname(
+        self, evt: wx.CommandEvent | None
+    ) -> None:
+        data = self.allocationlist.get_selections_data()
+        if not data:
+            return
+        family_names = [ubase.dispname((d.s.name[0], "*"), "") for d in data]
+        self.parent.searchc1.SetValue("|".join(family_names))
+        self.parent.mark_all_matches()
+
     # ========== #
 
     def group_or_typ_is_changed(self) -> None:
@@ -164,7 +207,6 @@ class AllocationPanel(wx.Panel):
             def name_filter(x: Student) -> re.Match | None:
                 return regex.match(x.get_name_str())
 
-        # Build gender filter function
         gender = conf.opt["alist/gender"]
 
         def gender_filter(x: Student) -> bool:
@@ -174,13 +216,11 @@ class AllocationPanel(wx.Panel):
                 or (gender == 2 and x.is_female())
             )
 
-        # Build mode filter function
         mode = conf.opt["alist/studentMode"]
 
         def mode_filter(x: Student) -> int:
             return x.is_active() or (mode and not x.is_archived())
 
-        # Build student scope filter function
         scope = conf.opt["alist/studentScope"]
 
         def scope_filter(x: Student) -> bool:
@@ -248,7 +288,6 @@ class AllocationPanel(wx.Panel):
                 and name_filter(s)
             )
 
-        # Build assignment type filter function
         atypes = conf.opt["alist/atypesSel"]
         active_atypes = set(categories.get_active_atypes()).union([0])
 
@@ -274,7 +313,6 @@ class AllocationPanel(wx.Panel):
                     not exclude2 or x.typ not in exclude2
                 )
 
-        # Build assistant type filter function
         asstypes = conf.opt["alist/asstypesSel"]
         active_asstypes = set(categories.get_active_asstypes()).union([0])
 
@@ -300,7 +338,6 @@ class AllocationPanel(wx.Panel):
                     not exclude3 or x not in exclude3
                 )
 
-        # Build node filter function
         node2name = {}
 
         def _node_filter(node: Node) -> bool:
@@ -321,13 +358,11 @@ class AllocationPanel(wx.Panel):
                 return ismatch
             return False
 
-        # Do filter students
         filt_students = conf.get_active_project().students.find(_student_filter)
 
         # Do iterate filtered nodes to build 'node2name' dict
         conf.get_active_project().meetings.find_nodes(_node_filter)
 
-        # Build allocation agents
         student_num = len(filt_students)
         allocators = []
         for student in filt_students:
@@ -338,54 +373,5 @@ class AllocationPanel(wx.Panel):
             allocator.detect_estimated_next_alloc(student_num)
             allocators.append(allocator)
 
-        # Update listctrl with a list of inter students
         self.allocationlist.update_list(allocators)
         self.allocationlist.post_item_selected_event()  # post item_id -1!
-
-    # ========== #
-
-    def multi_allocate(self, evt: wx.CommandEvent) -> None:
-        if not conf.p:
-            return
-
-        data = self.allocationlist.get_selections_data()
-        if not data:
-            data = self.allocationlist.get_all_data()
-        self.parent.multi_allocate(data)
-
-    def show_passive_students(self, evt: wx.CommandEvent) -> None:
-        state = conf.opt["alist/studentMode"] ^ 1
-        conf.opt["alist/studentMode"] = state
-        self.group_or_typ_is_changed()
-
-    def show_student_manager(self, evt: wx.CommandEvent | None) -> None:
-        if not conf.p:
-            return
-
-        names = self.allocationlist.get_selections_names()
-        dlg = studentmanager.StudentManager(self.parent, names)
-        dlg.ShowModal()
-
-        if dlg.is_modify:
-            self.parent.update_main_view(tree_only_refresh=True)
-            self.parent.set_modify()
-        dlg.Destroy()
-
-    def select_all_allocations_to_name(
-        self, evt: wx.CommandEvent | None
-    ) -> None:
-        names = self.allocationlist.get_selections_names()
-        if not names:
-            return
-        self.parent.searchc1.SetValue("|".join(names))
-        self.parent.mark_all_matches()
-
-    def select_all_allocations_to_famname(
-        self, evt: wx.CommandEvent | None
-    ) -> None:
-        data = self.allocationlist.get_selections_data()
-        if not data:
-            return
-        family_names = [ubase.dispname((d.s.name[0], "*"), "") for d in data]
-        self.parent.searchc1.SetValue("|".join(family_names))
-        self.parent.mark_all_matches()

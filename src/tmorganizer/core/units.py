@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Stores the base objects/units for usage in this package."""
 
 from __future__ import annotations
@@ -16,8 +11,9 @@ from typing import TYPE_CHECKING, Literal, Self, overload
 import ablib.etc
 import ablib.ospath
 
-from tmorganizer import conf, imglib
+from tmorganizer import conf
 from tmorganizer.core import agents
+from tmorganizer.ui import imglib
 from tmorganizer.utils import ubase
 
 if TYPE_CHECKING:
@@ -29,6 +25,7 @@ if TYPE_CHECKING:
     from tmorganizer.core.project import Studies
 
 # ============================================================================ #
+# Helpers
 
 
 def get_student2node(
@@ -39,9 +36,7 @@ def get_student2node(
     :param node_or_name: instance of class Node or a name tuple.
     :param students: if None use it from current active project.
     """
-    if not conf.p and students is None:
-        raise NoProjectError("no project is opened")
-    elif students is None:
+    if students is None:
         students = conf.get_active_project().students
 
     if isinstance(node_or_name, tuple):
@@ -78,9 +73,7 @@ def get_study_str(
         id); 2: source, number, point and name; 3: source, number and name.
     :param studies: if None use it from current active project.
     """
-    if not conf.p and studies is None:
-        raise NoProjectError("no project is opened")
-    elif studies is None:
+    if studies is None:
         studies = conf.get_active_project().properties["studies"]
 
     study_names = studies.get(study_src, [])
@@ -114,9 +107,7 @@ def get_blocker(
 
     :param mblocker: if None use it from current active project.
     """
-    if not conf.p and mblocker is None:
-        raise NoProjectError("no project is opened")
-    elif mblocker is None:
+    if mblocker is None:
         mblocker = conf.get_active_project().mblocker
 
     mtyp = node.get_mtyp()
@@ -143,15 +134,7 @@ def week_of_month(dt: datetime.datetime, full: bool = True) -> int:
 
 
 # ============================================================================ #
-
-
-class NoProjectError(Exception):
-    """Represents an no project error."""
-
-    pass
-
-
-# ============================================================================ #
+# Base class
 
 
 class Base(ablib.etc.Comparable):
@@ -252,6 +235,7 @@ class Base(ablib.etc.Comparable):
 
 
 # ============================================================================ #
+# Students
 
 
 class Student(Base):
@@ -426,7 +410,7 @@ class Student(Base):
         return getter(name, not self.is_active())
 
     def get_fgcolor(self) -> wx.Colour:
-        """Returns the text color for gui lists, depended on the student."""
+        """Returns the text colour for GUI lists, depending on the student."""
         if not self.is_active():
             return conf.FG_COLOR_PASSIVE
         return conf.FG_COLOR_DEFAULT
@@ -494,6 +478,7 @@ class Student(Base):
 
 
 # ============================================================================ #
+# Nodes
 
 
 class Node(Base):
@@ -1084,7 +1069,7 @@ class Node(Base):
         return imglib.pos(r"jnode-std" + mnemonic)
 
     def get_fgcolor(self) -> wx.Colour:
-        """Returns the gui foreground color, depended on the node state."""
+        """Returns the GUI foreground colour, depending on the node state."""
         if self.is_blocked():
             return conf.FG_COLOR_BLOCKED
         elif isinstance(self, FNode):
@@ -1204,6 +1189,7 @@ class Node(Base):
 
 
 # ============================================================================ #
+# Folder nodes
 
 
 class FNode(Node):
@@ -1211,6 +1197,7 @@ class FNode(Node):
 
 
 # ============================================================================ #
+# Part nodes
 
 
 class JNode(Node):
@@ -1262,6 +1249,7 @@ class JNode(Node):
 
 
 # ============================================================================ #
+# Meeting nodes
 
 
 class MNode(Node):

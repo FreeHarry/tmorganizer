@@ -8,27 +8,6 @@ import wx
 from tests.conftest import flush_events
 from tmorganizer.ui import mainwin
 
-
-def menu_items(
-    menu: wx.Menu, path: str = ""
-) -> Iterator[tuple[str, wx.MenuItem]]:
-    """Yield (path, item) for all command items of ``menu``, recursively."""
-    for item in menu.GetMenuItems():
-        label = f"{path}/{item.GetItemLabelText()}"
-        if item.GetSubMenu():
-            yield from menu_items(item.GetSubMenu(), label)
-        elif not item.IsSeparator():
-            yield label, item
-
-
-def fire(win: wx.Frame, item: wx.MenuItem) -> None:
-    """Fire the menu command of ``item`` on ``win``."""
-    evt = wx.CommandEvent(wx.wxEVT_MENU, item.GetId())
-    evt.SetEventObject(win)
-    win.GetEventHandler().ProcessEvent(evt)
-    flush_events()
-
-
 MENUS = [
     "File/New...",
     "File/Open...",
@@ -73,6 +52,29 @@ MENUS = [
     "Info/About",
 ]
 
+# ============================================================================ #
+# Helpers
+
+
+def menu_items(
+    menu: wx.Menu, path: str = ""
+) -> Iterator[tuple[str, wx.MenuItem]]:
+    """Yield (path, item) for all command items of ``menu``, recursively."""
+    for item in menu.GetMenuItems():
+        label = f"{path}/{item.GetItemLabelText()}"
+        if item.GetSubMenu():
+            yield from menu_items(item.GetSubMenu(), label)
+        elif not item.IsSeparator():
+            yield label, item
+
+
+def fire(win: wx.Frame, item: wx.MenuItem) -> None:
+    """Fire the menu command of ``item`` on ``win``."""
+    evt = wx.CommandEvent(wx.wxEVT_MENU, item.GetId())
+    evt.SetEventObject(win)
+    win.GetEventHandler().ProcessEvent(evt)
+    flush_events()
+
 
 def find_menu(win: mainwin.BaseFrame, path: str) -> wx.MenuItem:
     """Return the menu bar item at ``path``, like "File/Save"."""
@@ -82,6 +84,10 @@ def find_menu(win: mainwin.BaseFrame, path: str) -> wx.MenuItem:
             if label == path:
                 return item
     raise LookupError(path)
+
+
+# ============================================================================ #
+# Tests
 
 
 @pytest.mark.parametrize("path", MENUS)

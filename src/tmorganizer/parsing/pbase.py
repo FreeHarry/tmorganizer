@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """This is the parsing base module."""
 
 from __future__ import annotations
@@ -74,7 +69,7 @@ def re_search(
 # Classes
 
 
-class TPM_Pattern:
+class TpmPattern:
     def __init__(
         self,
         level: int,
@@ -108,6 +103,8 @@ class TPM_Pattern:
         self.greedy = greedy
         self.splitter = splitter
         self.cleaner = cleaner
+
+    # ========== #
 
     def get_data(self) -> tuple:
         """Return all data attributes as tuple in arguments order."""

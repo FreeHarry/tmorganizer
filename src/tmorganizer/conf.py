@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Stores global environment options, settings, variables and constants."""
 
 from __future__ import annotations
@@ -27,7 +22,7 @@ import wx.dataview
 import wx.html
 from ablib.g11n import Translation
 from ablib.ui import theme
-from wx.lib import scrolledpanel as scrollPanel
+from wx.lib import scrolledpanel
 
 from tmorganizer import PKG_INFO
 
@@ -68,6 +63,56 @@ COLORS = {
 }
 theme.add_colors(COLORS)
 
+# Web access and Email url's
+WEB_URL = "https://www.tmorganizer.4hy.de"
+WEB_VERSION_CHECK_URL = f"{WEB_URL}/builds/latestversion"
+WEB_TIMEOUT = 10  # seconds
+WEB_DOWNLOAD_PATTERN = f"{WEB_URL}/builds/tmorganizer-{{version}}-setup-x64.exe"
+SUPPORT_EMAIL = "support@tmorganizer.4hy.de"
+
+# Wxpython specific
+MAX_COL_WIDTH = 250  # in dialog units
+EXT_SCROLLING_WINS = (
+    wx.ListCtrl,
+    wx.CheckListBox,
+    wx.dataview.DataViewCtrl,
+    wx.html.HtmlWindow,
+    scrolledpanel.ScrolledPanel,
+)
+
+# Default date formats and ranges
+DATE_FORM_STD = "%x"
+TIME_FORM_STD = "%X"
+TIME_FORM_HM = "%H:%M"
+DT_FORM_STD_LONG = "%a, %x %X"
+DT_FORM_NODE = "%a, %x %H:%M"
+DT_FORM_MEETING = "%a, %d-%b-%Y %H:%M"
+
+EPOCHE_DATE = datetime.datetime.fromtimestamp(0, tz=datetime.UTC)
+MIN_DATE = datetime.datetime(2016, 1, 4)  # first day of first full week
+MAX_DATE = datetime.datetime(2099, 12, 31, 23, 59, 59)
+MIN_OUT_DATE = MIN_DATE - datetime.timedelta(seconds=1)
+MAX_OUT_DATE = MAX_DATE + datetime.timedelta(seconds=1)
+
+# Some default special unicode symbols
+SYM_BULLET = "•"  # \u2022
+SYM_CHECKMARK = "✔"  # \u2714
+SYM_LINESEP = "↩"  # \u21a9  ... Alternatives: ↩ ⮐ ⮒ ␊␤ ⏎ ↵ ␍
+SYM_ELLIPSIS = "…"  # \u2026
+SYM_BOX = "☐"  # \u2610
+SYM_BOX_CHECKED = "☑"  # \u2611
+SYM_BOX_X = "☒"  # \u2612
+SYM_ARROW_LEFT = "←"  # \u2190
+SYM_ARROW_UP = "↑"  # \u2191
+SYM_ARROW_RIGHT = "→"  # \u2192
+SYM_ARROW_DOWN = "↓"  # \u2193
+SYM_NOT_IN = "∌"  # \u220C
+SYM_FILTER = "↣"  # \u21A3
+JOKER = SYM_ELLIPSIS
+
+# Some global used regular expressions
+FIND_MINUTES = re.compile("[0-9]+")
+
 # ============================================================================ #
 # Bootstrap functions
 
@@ -90,11 +135,9 @@ def load_options(
     opt.load(default, sort=True)
     # opt.reset(default, "dimensions", "perspective")
 
-    # Set the application Id if it not already exists
     if not opt["appId"]:
         opt["appId"] = str(uuid.uuid4())
 
-    # Update options if saved version is outdated
     curversion = ablib.pkginfo.Version(version)
     savedversion = ablib.pkginfo.Version(opt.get("version") or version)
     if curversion != savedversion:
@@ -109,7 +152,6 @@ def load_options(
             opt.rename(old2new_names)
             opt.reset(default, "print/userTempDir", "print/convCmd")
 
-            # Remove old dirs and files
             for path in (
                 Path(APPDIR, "backup"),
                 TEMPLDIR / "user",
@@ -151,6 +193,7 @@ def load_options(
 
 
 # ============================================================================ #
+# Paths, logging and translation
 
 # Default paths
 APPDIR = PKG_INFO["initdir"]
@@ -170,11 +213,9 @@ if hasattr(sys, "frozen"):
 else:
     DOC_DIR = Path(PKG_INFO["projdir"], "docs", "build")
 
-# Build user config and template directories
 for path in [CONFIGDIR_USER, TEMPLDIR_USER]:
     path.mkdir(parents=True, exist_ok=True)
 
-# Create logging base configuration
 ablib.logkit.init_logging(sys.stdout)
 
 # Language, locale and translation settings
@@ -184,6 +225,7 @@ transl = Translation(LANGFILE, LOCALEDIR, PKG_INFO["name"])
 transl.init_translation()
 
 # ============================================================================ #
+# Message schemes and default options
 
 
 def get_msg_scheme(name: str) -> str:
@@ -328,8 +370,8 @@ OPT_DEFAULT = {
 }
 
 # ============================================================================ #
+# Options and active project
 
-# Set current options
 opt = load_options(CONFIGFILE, OPT_DEFAULT, PKG_INFO["version"])
 opt["dimensions"] = ablib.ui.dim.Dimension(opt["dimensions"])  # initialize it
 
@@ -354,23 +396,8 @@ def get_active_project() -> Project:
 
 
 # ============================================================================ #
+# Translated constants
 
-# Web access and Email url's
-WEB_URL = "https://www.tmorganizer.4hy.de"
-WEB_VERSION_CHECK_URL = f"{WEB_URL}/builds/latestversion"
-WEB_TIMEOUT = 10  # seconds
-WEB_DOWNLOAD_PATTERN = f"{WEB_URL}/builds/tmorganizer-{{version}}-setup-x64.exe"
-SUPPORT_EMAIL = "support@tmorganizer.4hy.de"
-
-# Wxpython specific
-MAX_COL_WIDTH = 250  # in dialog units
-EXT_SCROLLING_WINS = (
-    wx.ListCtrl,
-    wx.CheckListBox,
-    wx.dataview.DataViewCtrl,
-    wx.html.HtmlWindow,
-    scrollPanel.ScrolledPanel,
-)
 
 # Wildcard settings for file choosers
 WILDCARDS = {
@@ -408,23 +435,11 @@ MW_SEARCH_MODES = {
 }
 
 # ============================================================================ #
+# Locale names and theme colours
 
-# Default date formats and ranges
-DATE_FORM_STD = "%x"
-TIME_FORM_STD = "%X"
-TIME_FORM_HM = "%H:%M"
-DT_FORM_STD_LONG = "%a, %x %X"
-DT_FORM_NODE = "%a, %x %H:%M"
-DT_FORM_MEETING = "%a, %d-%b-%Y %H:%M"
 
 DAYNAMES = list(calendar.day_name)
 DAYABBR = list(calendar.day_abbr)
-
-EPOCHE_DATE = datetime.datetime.fromtimestamp(0, tz=datetime.UTC)
-MIN_DATE = datetime.datetime(2016, 1, 4)  # first day of first full week
-MAX_DATE = datetime.datetime(2099, 12, 31, 23, 59, 59)
-MIN_OUT_DATE = MIN_DATE - datetime.timedelta(seconds=1)
-MAX_OUT_DATE = MAX_DATE + datetime.timedelta(seconds=1)
 
 
 # Default colors like 'FG_COLOR_TITLE' or 'BG_COLOR_MEETING'. They are resolved
@@ -435,26 +450,8 @@ def __getattr__(name: str) -> wx.Colour:
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
-# Some default special unicode symbols
-SYM_BULLET = "•"  # \u2022
-SYM_CHECKMARK = "✔"  # \u2714
-SYM_LINESEP = "↩"  # \u21a9  ... Alternatives: ↩ ⮐ ⮒ ␊␤ ⏎ ↵ ␍
-SYM_ELLIPSIS = "…"  # \u2026
-SYM_BOX = "☐"  # \u2610
-SYM_BOX_CHECKED = "☑"  # \u2611
-SYM_BOX_X = "☒"  # \u2612
-SYM_ARROW_LEFT = "←"  # \u2190
-SYM_ARROW_UP = "↑"  # \u2191
-SYM_ARROW_RIGHT = "→"  # \u2192
-SYM_ARROW_DOWN = "↓"  # \u2193
-SYM_NOT_IN = "∌"  # \u220C
-SYM_FILTER = "↣"  # \u21A3
-JOKER = SYM_ELLIPSIS
-
-# Some global used regular expressions
-FIND_MINUTES = re.compile("[0-9]+")
-
 # ============================================================================ #
+# Built-in types
 
 # Global typ definitions (student groups, assignment types, ..)
 # DON'T DELETE OR CHANGE POSITIONS OF THIS TYPES; THEY ARE COMPLEX INTEGRATED

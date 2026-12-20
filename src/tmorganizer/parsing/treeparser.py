@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """A tree parser: matches text to a tree model and builds the node tree."""
 
 from __future__ import annotations
@@ -21,7 +16,7 @@ if TYPE_CHECKING:
     from tmorganizer.parsing.models_2016 import mbase as mbase16
     from tmorganizer.parsing.models_2024 import mbase as mbase24
 
-    type TreeModel = mbase16.TPM_LMM_Base | mbase24.TPM_LMM_Base
+    type TreeModel = mbase16.TpmLmmBase | mbase24.TpmLmmBase
 
 logger = logging.getLogger(__name__)
 
@@ -32,10 +27,8 @@ NODE_SUBLINE_MATCH = 1
 NODE_MISS_MATCH = 2
 
 
-class TreeParserError(Exception):
-    """Represents an tree parser error."""
-
-    pass
+# ============================================================================ #
+# Tree parser
 
 
 def _regex_key(regex: re.Pattern[str] | list | None) -> object:
@@ -89,6 +82,8 @@ class TreeParserNode:
         typ = self.typ.__name__ if self.typ is not None else None
         s = f"TreeParserNode(typ={typ}, pos={self.pos}, pattern={self.regex!r})"
         return s
+
+    # ========== #
 
     def iter_childnodes(self) -> Iterator[TreeParserNode]:
         """Iter through all child nodes."""
@@ -196,6 +191,8 @@ class TreeParser:
 
         self.__tree = TreeParserNode()
 
+    # ========== #
+
     def __reset(self) -> None:
         """Reset the tree parser to its initial state."""
         self.__tree = TreeParserNode()
@@ -204,7 +201,7 @@ class TreeParser:
     def __gen_tree(
         self,
         parent: TreeParserNode,
-        tree: list[pbase.TPM_Pattern],
+        tree: list[pbase.TpmPattern],
         curlevel: int = 0,
     ) -> None:
         """Generate the initial tree dependent on the tree model."""
@@ -219,7 +216,7 @@ class TreeParser:
                 cleaner,
             ) = data.get_data()
             if typ != units.JNode and splitter is not None:
-                raise TreeParserError(
+                raise ValueError(
                     f"Node splitting not allowed for nodes of type '{typ}'!"
                 )
 
@@ -229,13 +226,12 @@ class TreeParser:
 
             # Error, if object level is negative
             if level < 0:
-                raise TreeParserError(f"Illegal level: {level}!")
+                raise ValueError(f"Illegal level: {level}!")
 
             # Error, if index is 0 and object level > curlevel
             elif not index and level > curlevel:
-                raise TreeParserError(f"Illegal initial level: {level}!")
+                raise ValueError(f"Illegal initial level: {level}!")
 
-            # Build tree recursive
             elif level == curlevel:
                 for copy in range(copies[1]):
                     node = TreeParserNode(
@@ -253,7 +249,7 @@ class TreeParser:
                     if rest:
                         nextlevel = rest[0].level
                         if nextlevel > curlevel + 1:
-                            raise TreeParserError(
+                            raise ValueError(
                                 "Illegal level jump from "
                                 f"{curlevel} to {nextlevel}!"
                             )
@@ -297,7 +293,6 @@ class TreeParser:
                     if not postnode:
                         break
 
-                    # Check greediness to remaining tree
                     for *_pre_items, node_state in self.__walk_node(
                         postnode, lines[lineno + 1 :], False
                     ):
@@ -337,7 +332,6 @@ class TreeParser:
                 node = leftnode
                 continue
 
-            # Do final steps for this node position
             if precedingnode:
                 # Yield trailing/subsequent lines of the preceding node. Note
                 # that the preceding node can also be the root node of the tree,
@@ -348,7 +342,6 @@ class TreeParser:
                 # Yield current line of the new matching node
                 yield node, line, NODE_FIRSTLINE_MATCH
 
-                # Prepare for the next iteration
                 precedingnode = node
                 lines = lines[lineno + 1 :]
                 node = node.nextnode()
@@ -375,7 +368,7 @@ class TreeParser:
                     month = i + 1
                     break
         if month is None:
-            raise TreeParserError("Couldn't detect month!")
+            raise ValueError("Couldn't detect month!")
 
         # Detect day
         firstweekday = int(match.group("firstweekday"))
@@ -405,7 +398,6 @@ class TreeParser:
             return ""
         scheme = match.group("scheme")
 
-        # Remove and reject length and study definition
         length = self.__extract_length(text)
         if scheme.endswith(length):
             scheme = scheme.replace(length, "").strip()
@@ -484,7 +476,6 @@ class TreeParser:
             elif node_state == NODE_SUBLINE_MATCH:
                 nodes_with_lines[-1][1].append(line)
 
-        # Do parsing
         for node, node_lines in nodes_with_lines:
             text = "\n".join(node_lines)
 

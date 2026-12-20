@@ -32,6 +32,10 @@ END:VCARD
 """
 
 
+# ============================================================================ #
+# Fixtures
+
+
 @pytest.fixture
 def manager(
     frame: wx.Frame, proj: project.Project
@@ -78,6 +82,7 @@ def with_checks(code: int, *states: bool) -> Callable[[wx.Dialog], int]:
 
 
 # ============================================================================ #
+# Tests
 
 
 def test_lists_active_students(

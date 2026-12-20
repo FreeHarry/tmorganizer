@@ -1,17 +1,13 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Base of the LMM (life and ministry meeting) models from 2024."""
 
 from tmorganizer.core.units import MNode, Node
-from tmorganizer.parsing.pbase import PatternSpec, TPM_Pattern
+from tmorganizer.parsing.pbase import PatternSpec, TpmPattern
 
 # ============================================================================ #
+# Tree model base
 
 
-class TPM_LMM_Base:
+class TpmLmmBase:
     """Base of the language specific tree models."""
 
     # Set by the language models; the patterns are regular expressions.
@@ -23,7 +19,7 @@ class TPM_LMM_Base:
     length: PatternSpec
     study: PatternSpec
     study_src_repl: dict[str, str]
-    tree: list[TPM_Pattern]
+    tree: list[TpmPattern]
 
     def _determine_fixed_atype(self, topnode: Node) -> list[list]:
         """Set the language independent assignment types of the nodes.
@@ -68,6 +64,8 @@ class TPM_LMM_Base:
             else:
                 remaining.append([nindex, node])
         return remaining
+
+    # ========== #
 
     def determine_atype(self, topnode: Node) -> None:
         """Determine the assignment type of *topnode* and its subnodes."""

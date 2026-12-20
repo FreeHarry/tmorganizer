@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """A grid-like dialog to edit and import student information."""
 
 from __future__ import annotations
@@ -26,6 +21,7 @@ STATE_COMBINE = "COMBINE"
 STATE_IGNORE = "IGNORE"
 
 # ============================================================================ #
+# Import data
 
 
 class StudentImpData(list):
@@ -37,6 +33,7 @@ class StudentImpData(list):
 
 
 # ============================================================================ #
+# Grid and dialog
 
 
 class DataGrid(wx.grid.Grid):
@@ -48,7 +45,6 @@ class DataGrid(wx.grid.Grid):
         self.states = {}
         self.fgcolors = {}
 
-        # Create grid
         rownum = max(len(self.studentdata) + 5, 25)
         self.CreateGrid(rownum, 4)
         self.SetColLabelValue(0, _("Name"))
@@ -73,7 +69,6 @@ class DataGrid(wx.grid.Grid):
         self.Bind(wx.grid.EVT_GRID_LABEL_LEFT_CLICK, self.label_left_click)
         self.Bind(wx.grid.EVT_GRID_LABEL_RIGHT_CLICK, self.label_right_click)
 
-        # Fill data
         self.set_studentdata()
         wx.CallAfter(self.fit_cols2window)
 
@@ -188,6 +183,22 @@ class DataGrid(wx.grid.Grid):
                 wx.CallAfter(self.AutoSizeColumn, col)
         evt.Skip()
 
+    def set_alloc_state(self, evt: wx.CommandEvent | None) -> None:
+        self.__set_state(STATE_ALLOCATE)
+        self.ClearSelection()
+
+    def set_replace_state(self, evt: wx.CommandEvent | None) -> None:
+        self.__set_state(STATE_REPLACE)
+        self.ClearSelection()
+
+    def set_combine_state(self, evt: wx.CommandEvent | None) -> None:
+        self.__set_state(STATE_COMBINE)
+        self.ClearSelection()
+
+    def set_ignore_state(self, evt: wx.CommandEvent | None) -> None:
+        self.__set_state(STATE_IGNORE)
+        self.ClearSelection()
+
     # ========== #
 
     def set_colors(self) -> None:
@@ -255,22 +266,6 @@ class DataGrid(wx.grid.Grid):
         for row, col in self.get_all_selected_cells(True):
             self.SetCellValue(row, col, "")
 
-    def set_alloc_state(self, evt: wx.CommandEvent | None) -> None:
-        self.__set_state(STATE_ALLOCATE)
-        self.ClearSelection()
-
-    def set_replace_state(self, evt: wx.CommandEvent | None) -> None:
-        self.__set_state(STATE_REPLACE)
-        self.ClearSelection()
-
-    def set_combine_state(self, evt: wx.CommandEvent | None) -> None:
-        self.__set_state(STATE_COMBINE)
-        self.ClearSelection()
-
-    def set_ignore_state(self, evt: wx.CommandEvent | None) -> None:
-        self.__set_state(STATE_IGNORE)
-        self.ClearSelection()
-
 
 class ImportDialog(wx.Dialog):
     def __init__(
@@ -294,7 +289,6 @@ class ImportDialog(wx.Dialog):
         self.parent = parent
         self.studentdata = studentdata
 
-        # Create widgets
         self.grid = DataGrid(self, studentdata)
 
         stbox1 = wx.StaticBox(self, -1, "")
@@ -389,26 +383,6 @@ class ImportDialog(wx.Dialog):
             self.reload_all()
         evt.Skip()
 
-    def reload_all(self) -> None:
-        msg = _("Would you really reset and reload all data?")
-        msgdlg = wx.MessageDialog(
-            self, msg, _("Reload data?"), wx.YES_NO | wx.ICON_INFORMATION
-        )
-        if msgdlg.ShowModal() == wx.ID_YES:
-            self.grid.ClearGrid()
-            self.grid.set_studentdata()
-            self.grid.fit_cols2window()
-
-    def get_student_data(self) -> list:
-        return self.grid.get_studentdata()
-
-    def is_student_data(self) -> bool | None:
-        for student in self.grid.get_studentdata():
-            _name, name_state = student[0]
-            _firstname, firstname_state = student[1]
-            if name_state != STATE_IGNORE or firstname_state != STATE_IGNORE:
-                return True
-
     def commit(self, evt: wx.CommandEvent) -> None:
         if not self.is_student_data():
             msg = _(
@@ -434,3 +408,25 @@ class ImportDialog(wx.Dialog):
                 self.EndModal(return_id)
         else:
             self.Destroy()
+
+    # ========== #
+
+    def reload_all(self) -> None:
+        msg = _("Would you really reset and reload all data?")
+        msgdlg = wx.MessageDialog(
+            self, msg, _("Reload data?"), wx.YES_NO | wx.ICON_INFORMATION
+        )
+        if msgdlg.ShowModal() == wx.ID_YES:
+            self.grid.ClearGrid()
+            self.grid.set_studentdata()
+            self.grid.fit_cols2window()
+
+    def get_student_data(self) -> list:
+        return self.grid.get_studentdata()
+
+    def is_student_data(self) -> bool | None:
+        for student in self.grid.get_studentdata():
+            _name, name_state = student[0]
+            _firstname, firstname_state = student[1]
+            if name_state != STATE_IGNORE or firstname_state != STATE_IGNORE:
+                return True

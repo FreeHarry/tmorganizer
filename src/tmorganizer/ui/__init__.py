@@ -10,6 +10,10 @@ if TYPE_CHECKING:
     from tmorganizer.ui.mainwin import BaseFrame
 
 
+# ============================================================================ #
+# Main window access
+
+
 def get_main_frame() -> BaseFrame:
     """Return the application's main window.
 

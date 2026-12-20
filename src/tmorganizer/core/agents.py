@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Stores the agent objects for usage in this package."""
 
 from __future__ import annotations
@@ -33,6 +28,7 @@ def get_allocator(data: Allocator | units.Student | units.Node) -> Allocator:
 
 
 # ============================================================================ #
+# Allocator
 
 
 class Allocator:
@@ -58,13 +54,12 @@ class Allocator:
     # ========== #
 
     def detect_estimated_next_alloc(self, student_num: int) -> None:
-        """Detect and set the estimate next allocation.
+        """Detect and set the estimated next allocation.
 
-        :param student_num: number of students for calculation the next
+        :param student_num: number of students for calculating the next
             allocation.
         """
         prio = self.s.get_prio_abs()
-        # calc one assignm. per week
         add_a = datetime.timedelta(7 * student_num)
         if prio != 100:
             # Simple algorithm for priority calculation
@@ -129,6 +124,7 @@ class Allocator:
 
 
 # ============================================================================ #
+# Node and student combination
 
 
 class Combi:
@@ -147,8 +143,8 @@ class Combi:
         :param node: instance or inheritance of class Node.
         :param deepcopy: if True, make a deepcopy from node and student object
             while building the combi object. If False, it offers access to the
-            original node and student object. In this case modifications become
-            apply.
+            original node and student object, so modifications apply to
+            them.
         """
         if deepcopy:
             self.s = student.get_deepcopy()
@@ -156,6 +152,8 @@ class Combi:
         else:
             self.s = student
             self.n = node
+
+    # ========== #
 
     @overload
     def get_unique_attr(self, as_dict: Literal[True]) -> dict[str, str]: ...
@@ -170,14 +168,12 @@ class Combi:
     ) -> dict[str, str] | list[tuple[str, str]]:
         """Return the unique attributes of node and student as pairs.
 
-        :param as_dict: if True, returns it as a ordered dict.
+        :param as_dict: if True, return it as a dict.
         """
         unique_attr: list[tuple[str, str]] = []
 
-        # Add node unique attributes
         unique_attr.extend(self.n.get_unique_attr())
 
-        # Add student unique attributes
         unique_attr.extend(self.s.get_unique_attr())
 
         if as_dict:

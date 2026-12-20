@@ -34,6 +34,7 @@ WRITABLE = [ROOT, REPO / "tests" / "cache", REPO / ".hypothesis"]
 WRITE_FLAGS = os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND
 GUARD = {"on": False}
 GUARD_VIOLATIONS: list[str] = []
+PROCESS_EVENTS = {"os.system", "os.exec", "os.posix_spawn", "os.spawn"}
 
 
 def _writable(path: str | bytes | os.PathLike | int) -> bool:
@@ -66,9 +67,6 @@ def _targets(event: str, args: tuple) -> list:
     if event in {"shutil.move", "os.link", "os.symlink"}:
         return [args[0], args[1]] if event == "shutil.move" else [args[1]]
     return []
-
-
-PROCESS_EVENTS = {"os.system", "os.exec", "os.posix_spawn", "os.spawn"}
 
 
 def _launches(event: str, args: tuple) -> list:
@@ -141,6 +139,8 @@ class MemoryKeyring(keyring.backend.KeyringBackend):
         super().__init__()
         self.store: dict[tuple[str, str], str] = {}
 
+    # ========== #
+
     def get_password(self, service: str, username: str) -> str | None:
         """Return the stored password or None."""
         return self.store.get((service, username))
@@ -171,6 +171,8 @@ class Modals:
         self.menus: list[list[str]] = []
         self.menu_picks: deque[str] = deque()
         self.default = wx.ID_CANCEL
+
+    # ========== #
 
     def push(self, *answers: Answer) -> None:
         """Queue answers for the next dialogs, in order."""
@@ -231,17 +233,21 @@ class FakeProgressDialog:
     def __init__(self, *args: object, **kwargs: object) -> None:
         self.values: list[object] = []
 
-    def Update(self, value: int, msg: str = "") -> tuple[bool, bool]:
+    def __getattr__(self, name: str) -> Callable[..., None]:
+        return lambda *args, **kwargs: None
+
+    # ========== #
+
+    def Update(  # noqa: N802 - mirrors the wx API
+        self, value: int, msg: str = ""
+    ) -> tuple[bool, bool]:
         """Record the value; never cancel."""
         self.values.append(value)
         return True, False
 
-    def Pulse(self, msg: str = "") -> tuple[bool, bool]:
+    def Pulse(self, msg: str = "") -> tuple[bool, bool]:  # noqa: N802 - mirrors the wx API
         """Never cancel."""
         return True, False
-
-    def __getattr__(self, name: str) -> Callable[..., None]:
-        return lambda *args, **kwargs: None
 
 
 class Evt:
@@ -257,7 +263,9 @@ class Evt:
     def __getattr__(self, name: str) -> Callable[..., object]:
         return lambda *args, **kwargs: self.values.get(name)
 
-    def Skip(self, skip: bool = True) -> None:
+    # ========== #
+
+    def Skip(self, skip: bool = True) -> None:  # noqa: N802 - mirrors the wx API
         """Record the skip."""
         self.skipped = skip
 
@@ -273,6 +281,8 @@ class StandInFrame(wx.Frame):
     def __init__(self) -> None:
         super().__init__(None)
         self.modified: list[bool] = []
+
+    # ========== #
 
     def set_modify(self, state: bool = True) -> None:
         """Record the state."""

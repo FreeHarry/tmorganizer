@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Shows a dialog for adding/insert new meetings."""
 
 from __future__ import annotations
@@ -15,13 +10,18 @@ import wx.adv
 from ablib.ui import theme
 from wx.adv import BitmapComboBox, DatePickerCtrl, TimePickerCtrl
 
-from tmorganizer import conf, imglib, ui
+from tmorganizer import conf, ui
 from tmorganizer.core import units
+from tmorganizer.ui import imglib
 from tmorganizer.ui.dialogs import checkdlg
 from tmorganizer.utils import ubase
 
 if TYPE_CHECKING:
     from tmorganizer.ui.panels.schedulepanel import SchedulePanel
+
+
+# ============================================================================ #
+# Dialog
 
 
 class AddMeetingDialog(wx.Dialog):
@@ -44,7 +44,6 @@ class AddMeetingDialog(wx.Dialog):
         self.parent = parent
         self.is_modify = False
 
-        # Build start
         today = datetime.datetime.today()
         if not pydt_start:
             pydt_start = today
@@ -54,7 +53,6 @@ class AddMeetingDialog(wx.Dialog):
             )
         wxdt_start = ubase.conv_pydt2wxdt(pydt_start)
 
-        # Build end
         if not pydt_end:
             pydt_end = today
         else:
@@ -67,7 +65,6 @@ class AddMeetingDialog(wx.Dialog):
         self.cur_mweeks = [0]
         self.cur_wdays = [pydt_start.weekday()]
 
-        # Create widgets
         stbox1 = wx.StaticBox(self, -1, _("Model"))
         theme.set_fg(stbox1, "FG_COLOR_TITLE")
 
@@ -235,7 +232,6 @@ class AddMeetingDialog(wx.Dialog):
 
         self.sizer4 = sizer4
 
-        # Initialize all widget states and summary
         self.update_buttons()
         self.check_box(None, self.cb1)
 
@@ -292,7 +288,6 @@ class AddMeetingDialog(wx.Dialog):
 
         items = [f"{i}." for i in range(1, 5)] + [_("Last")]
 
-        # Show the popup right below or above the button
         pos, size = btn.ClientToScreen((0, 0)), btn.GetSize()
         win = checkdlg.CheckPopup(self, items, endfunc=_endfunc)
         win.set_selection(self.cur_mweeks)
@@ -311,7 +306,6 @@ class AddMeetingDialog(wx.Dialog):
 
         items = conf.DAYNAMES
 
-        # Show the popup right below or above the button
         pos, size = btn.ClientToScreen((0, 0)), btn.GetSize()
         win = checkdlg.CheckPopup(self, items, endfunc=_endfunc)
         win.set_selection(self.cur_wdays)
@@ -337,7 +331,6 @@ class AddMeetingDialog(wx.Dialog):
                 num=len(dates), time=timestr, date1=date1, date2=date2
             )
 
-        # Do update summary label
         self.st1.SetLabel(ubase.uts(self.get_start(), "%a"))
         self.st5.SetLabel(ubase.uts(self.get_end(), "%a"))
         self.st6.SetLabel(summary)
@@ -346,13 +339,47 @@ class AddMeetingDialog(wx.Dialog):
         self.Fit()
         evt and evt.Skip()
 
+    def commit(self, evt: wx.CommandEvent) -> None:
+        name, mmodel = self.get_mmodel_item()
+        if not name:
+            msg = _("Meeting model has no name.")
+            msgdlg = wx.MessageDialog(
+                self,
+                msg,
+                _("Information"),
+                wx.OK | wx.ICON_INFORMATION,
+            )
+            msgdlg.ShowModal()
+            return
+
+        dates = self.get_dates()
+        if not dates:
+            msg = _("Current configuration produce no dates!")
+            dlg = wx.MessageDialog(
+                self, msg, _("Information"), wx.OK | wx.ICON_INFORMATION
+            )
+            dlg.ShowModal()
+            return
+
+        # Update meeting models if a new meeting model was entered.
+        if name not in conf.get_active_project().mmodels.models:
+            conf.get_active_project().mmodels.models[name] = mmodel
+            self.is_modify = True  # mark modification
+
+        self.close_window(evt, wx.ID_OK)
+
+    def close_window(self, evt: wx.Event, returnid: int | None = None) -> None:
+        if self.parent:
+            self.EndModal(returnid or evt.GetId())
+        else:
+            self.Destroy()
+
     # ========== #
 
     def update_buttons(self) -> None:
         mode = self.get_interval_mode()
         self.btn_mweeks.Show(bool(mode))  # show only if month-mode is ON
 
-        # Update label of month-week button
         if mode:
             mweeks = self.get_month_weeks()
             items = []
@@ -364,7 +391,6 @@ class AddMeetingDialog(wx.Dialog):
                     items.append(f"{w}.")
             self.btn_mweeks.SetLabel("|".join(items) or _("None"))
 
-        # Update label of weekdays button
         wdays = self.get_week_days()
         if len(wdays) > 1:
             items = [conf.DAYABBR[d] for d in wdays]
@@ -434,11 +460,9 @@ class AddMeetingDialog(wx.Dialog):
         endmode = self.get_end_mode()
         iterations = self.get_iterations()
 
-        # Return empty list, if no days or weeks are given
         if not wdays or (imode == 1 and not mweeks):
             return dates
 
-        # Define end-checker
         if endmode == 0:
 
             def is_end(curdt: datetime.date) -> bool:
@@ -511,38 +535,3 @@ class AddMeetingDialog(wx.Dialog):
                 meetings.append(meeting)
 
         return meetings
-
-    def commit(self, evt: wx.CommandEvent) -> None:
-        name, mmodel = self.get_mmodel_item()
-        if not name:
-            msg = _("Meeting model has no name.")
-            msgdlg = wx.MessageDialog(
-                self,
-                msg,
-                _("Information"),
-                wx.OK | wx.ICON_INFORMATION,
-            )
-            msgdlg.ShowModal()
-            return
-
-        dates = self.get_dates()
-        if not dates:
-            msg = _("Current configuration produce no dates!")
-            dlg = wx.MessageDialog(
-                self, msg, _("Information"), wx.OK | wx.ICON_INFORMATION
-            )
-            dlg.ShowModal()
-            return
-
-        # Update meeting models if a new meeting model was entered.
-        if name not in conf.get_active_project().mmodels.models:
-            conf.get_active_project().mmodels.models[name] = mmodel
-            self.is_modify = True  # mark modification
-
-        self.close_window(evt, wx.ID_OK)
-
-    def close_window(self, evt: wx.Event, returnid: int | None = None) -> None:
-        if self.parent:
-            self.EndModal(returnid or evt.GetId())
-        else:
-            self.Destroy()

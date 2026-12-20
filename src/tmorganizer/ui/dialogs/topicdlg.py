@@ -1,23 +1,18 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Shows a dialog for choosing a topic from the topic catalog."""
 
 from __future__ import annotations
 
 import datetime
 import fnmatch
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, override
 
 import ablib.lrtscheduler
 import wx
 from ablib.ui.scaling import dlu
 from wx.adv import BitmapComboBox
 
-from tmorganizer import conf, imglib, ui
-from tmorganizer.ui import baselist, nodelist, searchctrl
+from tmorganizer import conf, ui
+from tmorganizer.ui import baselist, imglib, nodelist, searchctrl
 from tmorganizer.utils import ubase
 
 if TYPE_CHECKING:
@@ -58,6 +53,7 @@ COLUMNS = (
 )
 
 # ============================================================================ #
+# Topic list and dialog
 
 
 class TopicData:
@@ -76,6 +72,8 @@ class TopicData:
         self.nodes = nodes
         #
         self.dates = sorted((n.get_dt() for n in nodes), reverse=True)
+
+    # ========== #
 
     def get_sort_key(self) -> float:
         return self.idn if isinstance(self.idn, int) else float("inf")
@@ -105,6 +103,7 @@ class TopicList(baselist.BaseList):
 
     # ========== #
 
+    @override
     def OnGetItemImage(self, item: int) -> int:
         """Overwrites original wx-method."""
         return imglib.pos(r"topic")
@@ -124,18 +123,14 @@ class TopicChoiceDialog(wx.Dialog):
         )
         self.SetIcon(ui.get_main_frame().GetIcon())
 
-        # Set title
         self.SetTitle(_("Topic catalog - Choose a default topic"))
 
-        # Set variables
         self.parent = parent
         self.node = node
         self.mtypes: list[int | str] = []
 
-        # Create LRT-Scheduler
         self.lrt_scheduler = ablib.lrtscheduler.LrtScheduler()
 
-        # Create widgets
         stbox1 = wx.StaticBox(self, -1, _("Meeting context and Topic category"))
 
         # Meeting context selection
@@ -209,10 +204,8 @@ class TopicChoiceDialog(wx.Dialog):
         self.SetSizerAndFit(sizer4)
         self.Layout()
 
-        # Set last dimension
         conf.opt["dimensions"].load_dim(self)
 
-        # Update list
         self.build_mtyp_title_map()
         self.update_topic_list([self.node.title])
         self.topiclist.SetFocus()
@@ -232,6 +225,25 @@ class TopicChoiceDialog(wx.Dialog):
     def topic_sel_changed(self, evt: wx.ListEvent) -> None:
         self.update_node_list()
         evt.Skip()
+
+    def search(self, evt: wx.CommandEvent) -> None:
+        self.lrt_scheduler.add_wx(self.update_topic_list)
+        evt.Skip()
+
+    def commit(self, evt: wx.CommandEvent) -> None:
+        if self.btn_ok.IsShown():
+            self.close_window(evt, wx.ID_OK)
+
+    def close_window(self, evt: wx.Event, returnid: int | None = None) -> None:
+        # Save last pos, size and topic selection.
+        conf.opt["dimensions"].save_dim(self)
+        conf.opt["tdlg/meetingContext"] = self.cmb1.GetStringSelection()
+        conf.opt["tdlg/categorySel"] = self.cmb2.GetStringSelection()
+
+        if self.parent:
+            self.EndModal(returnid or evt.GetId())
+        else:
+            self.Destroy()
 
     # ========== #
 
@@ -265,18 +277,11 @@ class TopicChoiceDialog(wx.Dialog):
                     nodes.extend(title_map[title])
         return nodes_by_title
 
-    # ========== #
-
-    def search(self, evt: wx.CommandEvent) -> None:
-        self.lrt_scheduler.add_wx(self.update_topic_list)
-        evt.Skip()
-
     def update_meeting_context(self, sel: str | None = None) -> None:
         defaults = conf.MEETING_TYPES
         self.mtypes = [0, *sorted(defaults)]
         self.mtypes.extend(sorted(conf.get_active_project().mmodels.models))
 
-        # Build item list
         items = [defaults.get(t, t) or _("All") for t in self.mtypes]
 
         # Ensure correct selection
@@ -285,7 +290,6 @@ class TopicChoiceDialog(wx.Dialog):
             sel = _("All")
         conf.opt["tdlg/meetingContext"] = sel
 
-        # Set combobox items
         bmp = imglib.bundle(r"mnode")
         ubase.set_combo_box_items(self.cmb1, items, sel, bmp=bmp)
 
@@ -359,27 +363,10 @@ class TopicChoiceDialog(wx.Dialog):
         data = self.topiclist.get_selection_data()
         return (data and data.idn) or self.node.title_id
 
-    def commit(self, evt: wx.CommandEvent) -> None:
-        if self.btn_ok.IsShown():
-            self.close_window(evt, wx.ID_OK)
-
-    def close_window(self, evt: wx.Event, returnid: int | None = None) -> None:
-        # Save last pos, size and topic selection.
-        conf.opt["dimensions"].save_dim(self)
-        conf.opt["tdlg/meetingContext"] = self.cmb1.GetStringSelection()
-        conf.opt["tdlg/categorySel"] = self.cmb2.GetStringSelection()
-
-        # Close
-        if self.parent:
-            self.EndModal(returnid or evt.GetId())
-        else:
-            self.Destroy()
-
 
 class TopicListDialog(TopicChoiceDialog):
     def __init__(self, parent: BaseFrame, node: MNode) -> None:
         super().__init__(parent, node)
-        # Update title and view
         self.SetTitle(_("Topic catalog - Allocated default topics"))
         self.btn_ok.Hide()
         self.btn_close.SetLabelText(_("Close"))

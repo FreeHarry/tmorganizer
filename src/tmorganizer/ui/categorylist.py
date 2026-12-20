@@ -1,18 +1,13 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """The list of the categories defined in the project properties."""
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, override
 
 import wx
 
-from tmorganizer import conf, imglib
-from tmorganizer.ui import baselist
+from tmorganizer import conf
+from tmorganizer.ui import baselist, imglib
 from tmorganizer.ui.baselist import (
     EVT_LIST_ITEM_STATE_IMG_CHANGED,  # noqa: F401
 )
@@ -31,6 +26,7 @@ COLUMNS = (
 )
 
 # ============================================================================ #
+# Category list
 
 
 class CategoryData:
@@ -45,6 +41,8 @@ class CategoryData:
         self.category = category
         self.typ = typ
         self.value = value
+
+    # ========== #
 
     def is_std(self) -> bool:
         return isinstance(self.value, int) and self.value > 0
@@ -83,6 +81,7 @@ class CategoryList(baselist.BaseList):
 
     # ========== #
 
+    @override
     def OnGetItemImage(self, item: int) -> int:
         """Overwrites original wx-method."""
         data = self.get_data_from_index(item)
@@ -98,6 +97,7 @@ class CategoryList(baselist.BaseList):
         else:
             return super().OnGetItemImage(item)
 
+    @override
     def OnGetItemAttr(self, item: int) -> wx.ItemAttr | None:
         """Overwrites original wx-method."""
         data = self.get_data_from_index(item)

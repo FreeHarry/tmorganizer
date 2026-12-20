@@ -1,11 +1,7 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """The base listctrl of most listctrls in this package."""
 
 from collections.abc import Container
+from typing import override
 
 import wx
 from ablib.ui.listctrl import (  # noqa: F401
@@ -17,7 +13,11 @@ from ablib.ui.listctrl import (  # noqa: F401
 )
 from ablib.ui.scaling import dlu
 
-from tmorganizer import conf, imglib
+from tmorganizer import conf
+from tmorganizer.ui import imglib
+
+# ============================================================================ #
+# Base list
 
 
 class BaseList(VListCtrl):
@@ -53,6 +53,7 @@ class BaseList(VListCtrl):
 
     # ========== #
 
+    @override
     def OnGetItemAttr(self, item: int) -> wx.ItemAttr | None:
         """Overwrites original wx-method."""
         color = conf.FG_COLOR_DEFAULT

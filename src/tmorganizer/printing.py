@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Implement the printing service."""
 
 from __future__ import annotations
@@ -64,6 +59,7 @@ XSL_SEARCHER = {
 }
 
 # ============================================================================ #
+# Temporary files
 
 # Cache for created temporary files or dirs which should be removed at exit
 _temporary_paths = []
@@ -78,6 +74,7 @@ def _remove_temp() -> None:
 atexit.register(_remove_temp)
 
 # ============================================================================ #
+# Helpers
 
 
 def clear_colors(xsldata: str) -> str:
@@ -126,6 +123,7 @@ def get_top_nodes(nodes: Iterable[units.Node]) -> set[units.MNode]:
 
 
 # ============================================================================ #
+# XML building
 
 
 class XMLBase:
@@ -135,6 +133,8 @@ class XMLBase:
         self.data = xmldata
         self.indent = indent
         self.level = 0
+
+    # ========== #
 
     def __conv_attr_dict2str(self, attr: dict) -> str:
         if not attr:
@@ -149,7 +149,6 @@ class XMLBase:
     def add(
         self, tag: str, text: str | None = None, attr: dict | None = None
     ) -> None:
-        # Build xml line
         if attr is None:
             attr = {}
         if text is None and not attr:
@@ -167,7 +166,6 @@ class XMLBase:
         if closing_tag:
             self.level -= 1
 
-        # Add to data buffer
         self.data.append(
             "{}{}\n".format((self.level * self.indent) * " ", line)
         )
@@ -198,10 +196,7 @@ class ContextNode:
 
 
 # ============================================================================ #
-
-
-class PrintError(Exception):
-    pass
+# Printing
 
 
 class PrintBase:
@@ -225,7 +220,6 @@ class PrintBase:
     def _print_xsl2pdf(
         self, templatepath: str | None, template_name: str, xmltext: str
     ) -> None:
-        # Print/save xml
         if not templatepath:
             fdlg = wx.FileDialog(
                 self.parent,
@@ -242,14 +236,11 @@ class PrintBase:
             Path(xmlpath).write_text(xmltext, encoding="utf-8")
             return
 
-        # Clear colors when ignore option is set
         if self.ign_fgbgcolors:
-            # Read and convert
             encoding = find_xml_encoding(templatepath)
             xsldata = clear_colors(
                 Path(templatepath).read_text(encoding=encoding)
             )
-            # Write
             templatepath = f"{templatepath}_no_colors.tmp"
             Path(templatepath).write_text(xsldata, encoding=encoding)
             _temporary_paths.append(templatepath)
@@ -262,7 +253,7 @@ class PrintBase:
             if Path(converter).exists():
                 break
         else:
-            raise PrintError(
+            raise FileNotFoundError(
                 "Converter '{}' does not exist!".format(
                     conf.opt["print/convCmd"]
                 )
@@ -273,7 +264,6 @@ class PrintBase:
             if not Path(templ).exists():
                 conf.opt["print/outputPaths"].pop(templ, None)
 
-        # Create a tempdir
         tempdir = tempfile.mkdtemp()
         _temporary_paths.append(tempdir)
 
@@ -302,11 +292,12 @@ class PrintBase:
 
         pdfdir = Path(pdfpath).parent
         if not pdfdir.exists():
-            raise PrintError(f"Pdf output dir '{pdfdir}' does not exist!")
+            raise FileNotFoundError(
+                f"Pdf output dir '{pdfdir}' does not exist!"
+            )
         elif Path(pdfpath).exists():
             ubase.remove_path(pdfpath, silent=False)
 
-        # Write xml file
         xmlpath = str(Path(tempdir, template_name + ".xml"))
         Path(xmlpath).write_text(xmltext, encoding="utf-8")
 
@@ -346,7 +337,6 @@ class PrintBase:
             def echo(s: str) -> None:
                 textout.write(s + "\n")
 
-            # Print header
             echo("=" * 41)
             echo("Call converter with following options ...")
             echo("=" * 41)
@@ -363,7 +353,6 @@ class PrintBase:
             echo("=" * 17)
             echo("")
 
-            # Print status messages
             for line in proc.stdout or ():
                 echo(line.rstrip())
                 wx.GetApp().Yield(onlyIfNeeded=False)
@@ -411,6 +400,8 @@ class PrintTemplate(PrintBase):
         """
         super().__init__(parent, title, data)
 
+    # ========== #
+
     def _get_xmltext(
         self, template_head: str, selprio: int = 0, atypes: set | None = None
     ) -> str:
@@ -419,7 +410,6 @@ class PrintTemplate(PrintBase):
         topnodes = get_top_nodes(self.data)
         selnodes = set(self.data)
 
-        # Collect containing students
         students = set()
         for topnode in topnodes:
             students.add(topnode.get_student())
@@ -432,18 +422,15 @@ class PrintTemplate(PrintBase):
         # Xml adder
         xml = XMLBase([template_head.lstrip()])
 
-        # Build xml tree
         xml.add(r"")
         xml.add(r"tmodata", attr={"xmlns": XMLNS})
 
-        # Add project elements
         xml.add(r"project")
         attr = conf.get_active_project().get_unique_attr()
         for key, value in attr:
             xml.add(key, value)
         xml.add(r"/project")
 
-        # Add student elements
         xml.add(r"students")
         for student in sorted(students):
             xml.add(r"student")
@@ -453,12 +440,10 @@ class PrintTemplate(PrintBase):
             xml.add(r"/student")
         xml.add(r"/students")
 
-        # Add meeting and its subnode elements
         def walk_node(node: units.Node, level: int = 0) -> None:
             objtyp = node.get_objtype_str()
             attr = node.get_unique_attr()
 
-            # Check if selected and in assignment types
             selected = int(
                 (selprio == 0 or node in selnodes)
                 and (not atypes or node.typ in atypes)
@@ -467,13 +452,11 @@ class PrintTemplate(PrintBase):
             xml.add(r"node", attr={"selected": str(selected), "typ": objtyp})
             for key, value in attr:
                 if isinstance(value, list):
-                    # Create subelements if a list of tuples is given
                     xml.add(key)
                     for subkey, subvalue in value:
                         xml.add(subkey, subvalue)
                     xml.add(rf"/{key}")
                 else:
-                    # Create the element
                     xml.add(key, value)
 
             if node.children:
@@ -497,7 +480,6 @@ class PrintTemplate(PrintBase):
         topnodes = get_top_nodes(self.data)
         selnodes = set(self.data)
 
-        # Collect containing students
         students = set()
         for topnode in topnodes:
             students.add(topnode.get_student())
@@ -510,13 +492,11 @@ class PrintTemplate(PrintBase):
         # Context is a mapping.
         context = {}
 
-        # Add project elements
         rootctxnode = context["project"] = ContextNode()
         rootctxnode.data = conf.get_active_project().get_unique_attr(
             as_dict=True
         )
 
-        # Add student elements
         rootctxnode = context["students"] = ContextNode()
         for student in sorted(students):
             ctxnode = ContextNode()
@@ -531,7 +511,6 @@ class PrintTemplate(PrintBase):
         ) -> None:
             objtyp = node.get_objtype_str()
 
-            # Check if selected and in assignment types
             selected = int(
                 (selprio == 0 or node in selnodes)
                 and (not atypes or node.typ in atypes)
@@ -566,7 +545,6 @@ class PrintTemplate(PrintBase):
         selprio = 0
         atypes = set()
 
-        # Check existing of printing template
         if not self.data or whole_weeks:
             dlg = printdlg.ChoiceDatesDialog(self.parent, self.data)
             if dlg.ShowModal() != wx.ID_OK:
@@ -575,7 +553,6 @@ class PrintTemplate(PrintBase):
             mindt, maxdt = dlg.get_min_max_date()
             dlg.Destroy()
 
-            # Get time bounded data
             self.data = conf.get_active_project().meetings.get_nodes2period(
                 mindt, maxdt
             )
@@ -598,7 +575,6 @@ class PrintTemplate(PrintBase):
                 stem = str(Path(templ).with_suffix(""))
                 templates.append((path, stem, False))
 
-            # Open choice dialog
             dlg = printdlg.ChoiceTemplateDialog(
                 self.parent, _("Choose printing template"), templates
             )
@@ -613,7 +589,6 @@ class PrintTemplate(PrintBase):
             atypes = set(dlg.get_atypes())
             dlg.Destroy()
 
-        # Check the template path
         if template:
             templatepath = str(Path(usertempdir, template))
             if not Path(templatepath).is_file():
@@ -625,17 +600,15 @@ class PrintTemplate(PrintBase):
         base = Path(template).name
         templatename = Path(snames.get(base, base)).stem
 
-        # Print template
         try:
             # Form xml text according to the given print data
             xmltext = self._get_xmltext(XMLHEAD, selprio, atypes)
-            # Do print
             self._print_xsl2pdf(templatepath, templatename, xmltext)
-        except Exception as err:
+        # Boundary of a user action: any error goes to the user.
+        except Exception as err:  # noqa: BLE001
             self._err_message(err)
 
     ### TESTING NEW PRINT FUNCTIONALITY ###
-
     def print_it_new(
         self,
         template: str = "",
@@ -645,7 +618,6 @@ class PrintTemplate(PrintBase):
         selprio = 0
         atypes = set()
 
-        # Check existing of printing template
         if not self.data or whole_weeks:
             dlg = printdlg.ChoiceDatesDialog(self.parent, self.data)
             if dlg.ShowModal() != wx.ID_OK:
@@ -654,7 +626,6 @@ class PrintTemplate(PrintBase):
             mindt, maxdt = dlg.get_min_max_date()
             dlg.Destroy()
 
-            # Get time bounded data
             self.data = conf.get_active_project().meetings.get_nodes2period(
                 mindt, maxdt
             )
@@ -665,7 +636,6 @@ class PrintTemplate(PrintBase):
         template_dir = conf.TEMPLDIR.parent / "templates_jinja"
         template_name = "lmm-agenda-a4.html.jinja"
 
-        # Build jinja template environment
         env = Environment(
             loader=FileSystemLoader(template_dir),
             trim_blocks=True,
@@ -680,7 +650,6 @@ class PrintTemplate(PrintBase):
         context = self._get_context(selprio, atypes)
         result = jtemplate.render(context)
 
-        # Write to storage
         outputpath = Path(template_dir, template_name).with_suffix("")
         outputpath.write_text(result, encoding="utf-8")
         print("File is saved!")
@@ -711,22 +680,21 @@ class PrintStudents(PrintBase):
         # Overwrite default values
         self.save_pdf2path = False
 
+    # ========== #
+
     def _get_xmltext(self, template_head: str) -> str:
         # Xml adder
         xml = XMLBase([template_head.lstrip()])
 
-        # Build xml tree
         xml.add(r"")
         xml.add(r"tmodata", attr={"xmlns": XMLNS})
 
-        # Add project elements
         xml.add(r"project")
         attr = conf.get_active_project().get_unique_attr()
         for key, value in attr:
             xml.add(key, value)
         xml.add(r"/project")
 
-        # Add student elements
         xml.add(r"students")
         for student in sorted(conf.get_active_project().students):
             selected = str(int(student in self.data))
@@ -749,7 +717,7 @@ class PrintStudents(PrintBase):
         try:
             # Form xml text according to the given print data
             xmltext = self._get_xmltext(XMLHEAD)
-            # Do print
             self._print_xsl2pdf(templatepath, templatename, xmltext)
-        except Exception as err:
+        # Boundary of a user action: any error goes to the user.
+        except Exception as err:  # noqa: BLE001
             self._err_message(err)

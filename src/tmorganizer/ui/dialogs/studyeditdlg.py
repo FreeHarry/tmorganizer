@@ -1,22 +1,17 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Shows a dialog for finding and selecting assignment studies."""
 
 from __future__ import annotations
 
 import datetime
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, override
 
 import wx
 from ablib.ui.scaling import dlu
 from wx.adv import BitmapComboBox
 
-from tmorganizer import conf, imglib, ui
+from tmorganizer import conf, ui
 from tmorganizer.core import units
-from tmorganizer.ui import baselist
+from tmorganizer.ui import baselist, imglib
 from tmorganizer.utils import ubase
 
 if TYPE_CHECKING:
@@ -49,6 +44,7 @@ COLUMNS = (
 )
 
 # ============================================================================ #
+# Study list and dialog
 
 
 class StudyData:
@@ -63,6 +59,8 @@ class StudyData:
         self.student = student
 
         self.dt = self.node.get_dt(default=None)
+
+    # ========== #
 
     def get_sort_key(self) -> float:
         study = self.node.study
@@ -80,10 +78,12 @@ class StudyList(baselist.BaseList):
 
     # ========== #
 
+    @override
     def OnGetItemImage(self, item: int) -> int:
         """Overwrites original wx-method."""
         return imglib.pos(r"study")
 
+    @override
     def OnGetItemAttr(self, item: int) -> wx.ItemAttr | None:
         """Overwrites original wx-method."""
         data = self.get_data_from_index(item)
@@ -111,17 +111,14 @@ class StudyEditDialog(wx.Dialog):
         )
         self.SetIcon(ui.get_main_frame().GetIcon())
 
-        # Set title
         self.SetTitle(
             _("Edit study for {name}").format(name=student.get_name_str())
         )
 
-        # Set variables
         self.parent = parent
         self.student = student
         self.node = node
 
-        # Create widgets
         stbox1 = wx.StaticBox(self, -1, _("Study source"))
         self.cmb1 = BitmapComboBox(stbox1, -1, "", style=wx.CB_READONLY)
         self.cmb1.Bind(wx.EVT_COMBOBOX, self.combo_box1)
@@ -183,10 +180,8 @@ class StudyEditDialog(wx.Dialog):
         self.SetSizerAndFit(sizer5)
         self.Layout()
 
-        # Set last dimension
         conf.opt["dimensions"].load_dim(self)
 
-        # Update list
         self.update_list([self.node.get_study_str(mode=3)])
 
     # ========== #
@@ -194,6 +189,22 @@ class StudyEditDialog(wx.Dialog):
     def combo_box1(self, evt: wx.CommandEvent) -> None:
         self.update_list()
         evt.Skip()
+
+    def clear_study(self, evt: wx.CommandEvent) -> None:
+        self.studylist.select_all(False)
+
+    def commit(self, evt: wx.CommandEvent) -> None:
+        self.close_window(evt, wx.ID_OK)
+
+    def close_window(self, evt: wx.Event, returnid: int | None = None) -> None:
+        conf.opt["dimensions"].save_dim(self)
+
+        if self.parent:
+            self.EndModal(returnid or evt.GetId())
+        else:
+            self.Destroy()
+
+    # ========== #
 
     def fill_combo_box1(self) -> None:
         bmp = imglib.bundle(r"study-src")
@@ -217,9 +228,6 @@ class StudyEditDialog(wx.Dialog):
 
         self.cmb1.SetSelection(selindex)
         self.cmb1.Thaw()
-
-    def clear_study(self, evt: wx.CommandEvent) -> None:
-        self.studylist.select_all(False)
 
     def update_list(self, selnames: list | None = None) -> None:
         if selnames is None:
@@ -290,16 +298,3 @@ class StudyEditDialog(wx.Dialog):
         except ValueError:
             study_point = 0
         return study_point
-
-    def commit(self, evt: wx.CommandEvent) -> None:
-        self.close_window(evt, wx.ID_OK)
-
-    def close_window(self, evt: wx.Event, returnid: int | None = None) -> None:
-        # Save last pos, size
-        conf.opt["dimensions"].save_dim(self)
-
-        # Close
-        if self.parent:
-            self.EndModal(returnid or evt.GetId())
-        else:
-            self.Destroy()

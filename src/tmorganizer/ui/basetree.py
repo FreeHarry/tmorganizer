@@ -1,19 +1,15 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """The base dataviewctrl of most dataviewctrls in this package."""
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING, cast, override
 
 import wx
 import wx.dataview
 from ablib.ui.scaling import dlu
 
-from tmorganizer import conf, imglib
+from tmorganizer import conf
+from tmorganizer.ui import imglib
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
@@ -22,6 +18,7 @@ if TYPE_CHECKING:
     from tmorganizer.ui.panels.schedulepanel import SchedulePanel
 
 # ============================================================================ #
+# Tree base classes
 
 
 class Column:
@@ -63,6 +60,8 @@ class Level:
 
         self.children: list[Level] = []
         self.child_pos = 0  # the position of the level in parents children
+
+    # ========== #
 
     def is_container(self) -> bool:
         return self.container
@@ -135,14 +134,9 @@ class BaseTreeModel(wx.dataview.PyDataViewModel):
         self.images = imglib.bundles()
         self.UseWeakRefs(True)
 
-    def GetColumnCount(self) -> int:
-        """Overwrites original wx-method."""
-        return len(self.columns)
+    # ========== #
 
-    def GetColumnType(self, col: int) -> str:
-        """Overwrites original wx-method."""
-        return self.columns[col].typ
-
+    @override
     def GetChildren(
         self,
         item: wx.dataview.DataViewItem,
@@ -158,6 +152,7 @@ class BaseTreeModel(wx.dataview.PyDataViewModel):
             return len(level.children)
         return 0
 
+    @override
     def IsContainer(self, item: wx.dataview.DataViewItem) -> bool:
         """Overwrites original wx-method."""
         if not item:
@@ -166,10 +161,12 @@ class BaseTreeModel(wx.dataview.PyDataViewModel):
         level = self.item_to_level(item)
         return bool(level.is_container())
 
+    @override
     def HasContainerColumns(self, item: wx.dataview.DataViewItem) -> bool:
         """Overwrites original wx-method."""
         return True
 
+    @override
     def GetParent(
         self, item: wx.dataview.DataViewItem
     ) -> wx.dataview.DataViewItem:
@@ -183,6 +180,7 @@ class BaseTreeModel(wx.dataview.PyDataViewModel):
         else:
             return self.level_to_item(level.parent)
 
+    @override
     def GetValue(
         self, item: wx.dataview.DataViewItem, col: int, only_text: bool = False
     ) -> str | bool | wx.dataview.DataViewIconText:
@@ -208,14 +206,22 @@ class BaseTreeModel(wx.dataview.PyDataViewModel):
             if not value:
                 func = self.columns[col].getter
                 result = func(level.get_data())
-                if self.GetColumnType(col) == "bool":
+                if self.get_column_type(col) == "bool":
                     return bool(result)
                 value = str(result)
-            elif self.GetColumnType(col) == "bool":
+            elif self.get_column_type(col) == "bool":
                 return bool(value)
             return value.replace("\n", conf.SYM_LINESEP)  # replace line seps
 
     # ========== #
+
+    def get_column_count(self) -> int:
+        """Return the number of columns."""
+        return len(self.columns)
+
+    def get_column_type(self, col: int) -> str:
+        """Return the value type of column *col*."""
+        return self.columns[col].typ
 
     def item_to_level(self, item: wx.dataview.DataViewItem) -> Level:
         return cast("Level", self.ItemToObject(item))
@@ -224,7 +230,7 @@ class BaseTreeModel(wx.dataview.PyDataViewModel):
         return self.ObjectToItem(level)
 
     def get_str_value(self, item: wx.dataview.DataViewItem, col: int) -> str:
-        if self.GetColumnType(col) == "string":
+        if self.get_column_type(col) == "string":
             return str(self.GetValue(item, col, only_text=True))
         return ""
 
@@ -252,18 +258,21 @@ class BaseTree(wx.dataview.DataViewCtrl):
 
     # ========== #
 
+    @override
     def SelectAll(self, raise_event: bool = True) -> None:
         """Overwrites original wx-method."""
         super().SelectAll()
         if raise_event:
             self.post_selection_changed_event()
 
+    @override
     def UnselectAll(self, raise_event: bool = True) -> None:
         """Overwrites original wx-method."""
         super().UnselectAll()
         if raise_event:
             self.post_selection_changed_event()
 
+    @override
     def GetSelections(self) -> wx.dataview.DataViewItemArray:
         """Overwrites original wx-method."""
         # Before call it, bind it to a class variable. It seems that currently
@@ -273,6 +282,7 @@ class BaseTree(wx.dataview.DataViewCtrl):
         self._sel = super().GetSelections()
         return self._sel
 
+    @override
     def SetCurrentItem(self, item: wx.dataview.DataViewItem) -> None:
         """Overwrites original wx-method."""
         if "gtk3" not in wx.PlatformInfo:
@@ -318,7 +328,6 @@ class BaseTree(wx.dataview.DataViewCtrl):
             # selections can cause inpredictable errors!
             self.UnselectAll()
 
-            # Remove old model
             del self.pymodel
 
         # Associate new model

@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Supports i18n for this package."""
 
 import xml.etree.ElementTree
@@ -16,6 +11,7 @@ LANGS = ["en", "de"]
 LANGS_PRINTING = ["en", "de", "pt_PT", "tr"]
 
 # ============================================================================ #
+# Languages
 
 
 def get_installed_lang_names() -> list:
@@ -45,6 +41,7 @@ def get_lang_name(language: str) -> str:
 
 
 # ============================================================================ #
+# Studies
 
 
 def get_studies_from_xml() -> dict[int, str | None]:

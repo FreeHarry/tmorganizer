@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Build the Windows executable and installer with cx_Freeze.
 
 See https://cx-freeze.readthedocs.io/en/latest/index.html
@@ -40,6 +35,7 @@ PKG_DATA_MAP: pkginfo.DataMap = {
 }
 
 # ============================================================================ #
+# Build steps
 
 
 def post_process() -> None:
@@ -64,6 +60,7 @@ def post_process() -> None:
 
 
 # ============================================================================ #
+# Build
 
 # Download missing third-party files (VC_redist, Saxon-HE, FOP).
 # Only our own interpreter and script

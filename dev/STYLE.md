@@ -64,8 +64,9 @@ Rules ruff and ty cannot enforce. Line length 80 (ruff).
 
 ## Text
 
-1. Comments, docstrings and messages in British English with correct
-   grammar; fix errors in lines you touch. Spelling: codespell (gate).
+1. Comments, docstrings and messages in British or American English with
+   correct grammar; fix errors in lines you touch. Spelling: codespell
+   (gate).
 
 ## Code
 
@@ -84,8 +85,9 @@ Rules ruff and ty cannot enforce. Line length 80 (ruff).
 1. Method order: magics → nonpublic (`__name`, `_name`) → wx overrides →
    event handlers → own public methods.
 2. Icons: `wx.ArtProvider` or SVG. No Unicode glyphs.
-3. Import `wx` at module level only in `ui/`; elsewhere only inside the
-   functions that need it (`PLC0415`). Entry point imports `ui` lazily.
+3. Visible wx parts (windows, dialogs, images) only in `ui/`; import
+   non-visual wx elsewhere only where needed. Entry point imports `ui`
+   lazily.
 
 ## Tests
 

@@ -17,6 +17,10 @@ from tmorganizer.ui.dialogs import maildlg
 TODAY = factory.FIRST_MEETING - datetime.timedelta(days=7)
 
 
+# ============================================================================ #
+# Fakes and helpers
+
+
 class FakeSMTP:
     """Record logins and mails instead of sending them."""
 
@@ -25,6 +29,8 @@ class FakeSMTP:
 
     def __init__(self, host: str) -> None:
         self.host = host
+
+    # ========== #
 
     def connect(self, host: str, port: int) -> None:
         """Pretend to connect."""
@@ -83,6 +89,7 @@ def week(proj: project.Project, n: int) -> list:
 
 
 # ============================================================================ #
+# Tests
 
 
 def test_notify_texts_per_language() -> None:

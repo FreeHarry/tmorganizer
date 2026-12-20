@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Stores the project: the top data object, saved as one project file.
 
 Project database version history:
@@ -113,14 +108,21 @@ DATA_VERSION = (1, 12, 1)
 PICKLE_PROTOCOL = 5
 FILE_ATTRIBUTE_HIDDEN = 2
 
-# ============================================================================ #
-
-
-class ProjectDatabaseError(Exception):
-    """Represents an project database error."""
-
-    pass
-
+# A set of allowed objects in the form of module names or of tuples
+# as (module, class/function name). Be very careful with what you allow
+# to be unpickled!!!
+SAVE_OBJECTS = {
+    "__main__",
+    "tmodata",  # deprecated from db version 1.7.0; remove in a future release
+    "tmorganizer.core.units",
+    "tmorganizer.core.sets",
+    "tmorganizer.core.project",
+    ("__builtin__", "object"),
+    ("__builtin__", "set"),
+    ("copy_reg", "_reconstructor"),
+    ("datetime", "datetime"),
+    ("datetime", "date"),
+}
 
 # ============================================================================ #
 # Data records
@@ -183,6 +185,8 @@ class Project:
 
         self.__is_open = False
         self.__is_read = False
+
+    # ========== #
 
     def __reset_initdata(self) -> None:
         """Reset initialization data to defaults."""
@@ -278,7 +282,6 @@ class Project:
             data.__dict__.setdefault("nstudy", None)
         if self.version < (1, 7, 0):
             if typ == "properties" and isinstance(data, dict):
-                # Remove/update the following attributes
                 data["categories"].__dict__.pop("atype_rel", None)
                 data["categories"].__dict__.pop("studycat_rel", None)
                 upd_sgroups: dict[int | str, int] = dict.fromkeys(
@@ -291,7 +294,6 @@ class Project:
                 upd_sgroups.update(data["categories"].sgroups)
                 data["categories"].sgroups = upd_sgroups
             elif isinstance(data, units.Student):
-                # Remove/update the following attributes
                 for attr in ("smode", "lstudies", "nstudy", "estudies"):
                     data.__dict__.pop(attr, None)
                 if 7 in data.groups:
@@ -403,17 +405,17 @@ class Project:
         try:
             if self.fname:
                 if zipfile.is_zipfile(self.fname):
-                    # Read initialization data from existing zipfile
                     with zipfile.ZipFile(self.fname, "r") as zfile_obj:
                         self.read_initdata(zfile_obj)
                 else:
-                    raise ProjectDatabaseError("Invalid database file!")
+                    raise ValueError("Invalid database file!")
 
             # Open flag is also set when no filename was given. This allows to
-            # work with a file that wouldn't still saved.
+            # work with a file that is not saved yet.
             self.__is_open = True
             return True
 
+        # Boundary of a user action: any error goes to the user.
         except Exception as err:
             if self.show_err_msg:
                 self.__show_err_msg(err, _("Project opening error"))
@@ -430,7 +432,6 @@ class Project:
         :param funcs: one or more of the self.read_* functions; if None, all
             are read.
         """
-        # Check if object is in open state
         if not self.__is_open and not self.open():
             return None
 
@@ -449,7 +450,6 @@ class Project:
                 readfuncs = funcs
 
             with zipfile.ZipFile(self.fname, "r") as zfile_obj:
-                # Read data
                 for readfunc in readfuncs:
                     readfunc(zfile_obj)
 
@@ -460,7 +460,8 @@ class Project:
             self.__is_read = True
             return True
 
-        except Exception as err:
+        # Boundary of a user action: any error goes to the user.
+        except Exception as err:  # noqa: BLE001
             if self.show_err_msg:
                 self.__show_err_msg(err, _("Project reading error"))
         return None
@@ -479,17 +480,14 @@ class Project:
                 else:
                     raise FileNotFoundError("No file given")
 
-            # Write data
             elem_num = 0
             with zipfile.ZipFile(fname, "w", zipfile.ZIP_DEFLATED) as zfile_obj:
                 for writefunc in (self.write_students, self.write_meetings):
                     elem_num += writefunc(zfile_obj)
 
-                # Reset version info and element number
                 self.version = DATA_VERSION
                 self.attributes[r"elem_number"] = elem_num
 
-                # Write additionally data
                 self.write_version(zfile_obj)
                 self.write_revision(zfile_obj)
                 self.write_attributes(zfile_obj)
@@ -503,7 +501,8 @@ class Project:
 
             return True
 
-        except Exception as err:
+        # Boundary of a user action: any error goes to the user.
+        except Exception as err:  # noqa: BLE001
             if self.show_err_msg:
                 self.__show_err_msg(err, _("Project writing error"))
         return None
@@ -545,7 +544,7 @@ class Project:
                     appid = f.readline().strip()
                     user = f.readline().strip()
                     access[path] = Revision(date, appid, user)
-            except Exception as err:
+            except (OSError, ValueError) as err:
                 logger.error("AccessFileReadError: %s", err)
         return access
 
@@ -584,7 +583,7 @@ class Project:
                     f.write(self.get_new_revision(True))
                 hide_file(access_file)
                 return True
-            except Exception as err:
+            except OSError as err:
                 logger.error("AccessFileWriteError: %s", err)
                 time.sleep(interval)
         return None
@@ -667,7 +666,7 @@ class Project:
         except KeyError as err:
             # This message appears if the version info can't be read as
             # zipfile object. Normally it indicates a db-version < 1.3
-            raise ProjectDatabaseError(
+            raise ValueError(
                 "The database version seems to be "
                 "outdated or corrupted.\nIn important cases, please contact "
                 "the author of {app} for support!".format(app=PKG_INFO["title"])
@@ -675,7 +674,7 @@ class Project:
 
         # Check if opened database can be read with this application version
         if self.version > DATA_VERSION:
-            raise ProjectDatabaseError(
+            raise ValueError(
                 "Database version is newer than "
                 "application version.\nPlease update to the latest "
                 "{app} version!".format(app=PKG_INFO["title"])
@@ -928,22 +927,7 @@ class Project:
 
 
 # ============================================================================ #
-
-# A set of allowed objects in the form of module names or of tuples
-# as (module, class/function name). Be very careful with what you allow
-# to be unpickled!!!
-SAVE_OBJECTS = {
-    "__main__",
-    "tmodata",  # deprecated from db version 1.7.0; remove in a future release
-    "tmorganizer.core.units",
-    "tmorganizer.core.sets",
-    "tmorganizer.core.project",
-    ("__builtin__", "object"),
-    ("__builtin__", "set"),
-    ("copy_reg", "_reconstructor"),
-    ("datetime", "datetime"),
-    ("datetime", "date"),
-}
+# Restricted unpickling
 
 
 class RestrictedUnpickler(pickle.Unpickler):
@@ -981,6 +965,7 @@ def restricted_loads(s: bytes) -> object:
 
 
 # ============================================================================ #
+# Property collections
 
 
 class Categories:

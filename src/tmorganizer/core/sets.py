@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Stores the data sets objects for usage in this package."""
 
 from __future__ import annotations
@@ -17,6 +12,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
 
 # ============================================================================ #
+# Helpers
 
 
 def get_min_max_dt2year(year: int, scope_extension: int = 0) -> tuple:
@@ -42,6 +38,7 @@ def msorter(mnode: units.MNode) -> tuple:
 
 
 # ============================================================================ #
+# Students
 
 
 class Students:
@@ -188,6 +185,7 @@ class Students:
 
 
 # ============================================================================ #
+# Meetings
 
 
 class Meetings:
@@ -263,14 +261,12 @@ class Meetings:
             self.set(newmeeting)  # if there is no existing, set it directly
             return True
 
-        # Check equality of existing and new structure
         if check_equality and (
             existmeeting.mtyp != newmeeting.mtyp
             or not existmeeting.is_equal_structure(newmeeting, True)
         ):
             return False
 
-        # Update meeting type
         if newmeeting.mtyp:
             existmeeting.mtyp = newmeeting.mtyp
 
@@ -374,18 +370,15 @@ class Meetings:
                 buf[key] = []
             buf[key].append(value)
 
-        # Check given attributes
         if not reset_quick_access:
             reset_quick_access = (0, 1, 2)  # reset all
 
-        # Update reset buffer
         self.__core_buf_upd_queue.update(reset_quick_access)
 
         # Reset meetings to ids; actuality-id = 0
         if 0 in self.__core_buf_upd_queue:
             self.meetings = {m.get_id(): m for m in self}
 
-        # Sort it for next buffer building
         sorted_meetings = sorted(self.meetings.values(), key=msorter)
 
         # Reset nodes to names; actuality-id = 1
@@ -569,7 +562,6 @@ class Meetings:
         """
         ignored = set(ign_nodes or ())  # a set is faster to check
 
-        # Collect nodes from one student
         nodes2name = self.get_nodes2name(name)
         checker = set()  # checks studies at same datetime
         nodes2studies: dict[tuple, list[units.JNode]] = {}
@@ -635,6 +627,7 @@ class Meetings:
 
 
 # ============================================================================ #
+# Meeting models
 
 
 class MeetingModels:

@@ -1,14 +1,10 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Builds a specific listctrl for showing student objects."""
+
+from typing import override
 
 import wx
 
-from tmorganizer import imglib
-from tmorganizer.ui import baselist
+from tmorganizer.ui import baselist, imglib
 
 COLUMNS = (
     baselist.Column(
@@ -100,6 +96,7 @@ COLUMNS = (
 )
 
 # ============================================================================ #
+# Student list
 
 
 class StudentList(baselist.BaseList):
@@ -112,11 +109,13 @@ class StudentList(baselist.BaseList):
 
     # ========== #
 
+    @override
     def OnGetItemImage(self, item: int) -> int:
         """Overwrites original wx-method."""
         data = self.get_data_from_index(item)
         return data.get_gui_img()
 
+    @override
     def OnGetItemAttr(self, item: int) -> wx.ItemAttr | None:
         """Overwrites original wx-method."""
         data = self.get_data_from_index(item)

@@ -1,13 +1,12 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Implement a search control field."""
 
 from collections.abc import Callable
+from typing import override
 
 import wx
+
+# ============================================================================ #
+# Search control
 
 
 class SearchCtrl(wx.SearchCtrl):
@@ -20,10 +19,15 @@ class SearchCtrl(wx.SearchCtrl):
         self.Bind(wx.EVT_TEXT, self.search_text)
         self.Bind(wx.EVT_CHILD_FOCUS, self.search_text)
 
+    # ========== #
+
+    @override
     def ChangeValue(self, value: str) -> None:
         """Overwrites original wx-method."""
         super().ChangeValue(value)
         self.search_text()
+
+    # ========== #
 
     def search_text(
         self, evt: wx.ChildFocusEvent | wx.CommandEvent | None = None
@@ -33,7 +37,7 @@ class SearchCtrl(wx.SearchCtrl):
             wx.CallAfter(self.ShowCancelButton, state)
         evt and evt.Skip()
 
-    # ==========#
+    # ========== #
 
     def init_search_menu(self, func: Callable[[wx.Menu], None]) -> None:
         """Init the search menu; ``func`` fills it at every call.

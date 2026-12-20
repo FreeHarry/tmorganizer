@@ -1,20 +1,15 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Shows an conflict warning dialog."""
 
 from __future__ import annotations
 
 import datetime
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, override
 
 import wx
 from ablib.ui.scaling import dlu
 
-from tmorganizer import conf, imglib, ui
-from tmorganizer.ui import baselist
+from tmorganizer import conf, ui
+from tmorganizer.ui import baselist, imglib
 from tmorganizer.utils import ubase
 
 if TYPE_CHECKING:
@@ -59,6 +54,7 @@ COLUMNS = (
 )
 
 # ============================================================================ #
+# Conflict list and dialog
 
 
 class ConflictData:
@@ -75,6 +71,8 @@ class ConflictData:
         self.name = name
         self.is_assistant = is_assistant
         self.student = student
+
+    # ========== #
 
     def get_name2typ(self) -> str:
         if self.ctyp == 2:
@@ -118,6 +116,7 @@ class ConflictList(baselist.BaseList):
 
     # ========== #
 
+    @override
     def OnGetItemImage(self, item: int) -> int:
         """Overwrites original wx-method."""
         data = self.get_data_from_index(item)
@@ -152,7 +151,6 @@ class ConflictDialog(wx.Dialog):
         self.parent = parent
         self.conflicts = conflicts
 
-        # Create widgets
         self.conflictlist = ConflictList(self)
 
         bmp = imglib.bundle(r"state-warning")
@@ -189,10 +187,8 @@ class ConflictDialog(wx.Dialog):
         self.SetSizerAndFit(sizer3)
         self.Layout()
 
-        # Set last dimension
         conf.opt["dimensions"].load_dim(self)
 
-        # Update list and set objects
         self.conflictlist.update_list(conflicts)
 
     # ========== #
@@ -205,10 +201,8 @@ class ConflictDialog(wx.Dialog):
         evt: wx.Event,
         returnid: int | None = None,
     ) -> None:
-        # Save last pos, size and col widhts
         conf.opt["dimensions"].save_dim(self)
 
-        # Close
         if self.parent:
             self.EndModal(returnid or evt.GetId())
         else:
@@ -216,6 +210,7 @@ class ConflictDialog(wx.Dialog):
 
 
 # ============================================================================ #
+# Conflict detection
 
 
 def find_conflicts(
@@ -226,10 +221,8 @@ def find_conflicts(
     if len(newnodes) > 2:
         raise Exception("More than 2 nodes currently not supported!")
 
-    # Build a list of names2node tuples
     names2newnode = []
     for newnode in newnodes:
-        # Build name checking buffers
         names = {**{newnode.name: 1}, **newnode.assistants}  # all names
 
         # Check, if only new assigned names should used; a node without a
@@ -256,7 +249,6 @@ def find_conflicts(
     conflicts3 = set()
     conflicts4 = set()
 
-    # Find conflicts dependent on nodes and settings
     wperiod = conf.opt["warning/period"]
     for names, newnode in names2newnode:
         dt = newnode.get_dt()
@@ -266,7 +258,6 @@ def find_conflicts(
             conf.get_active_project().students.get(name) for name in names
         ]
 
-        # Do collect period and family warnings
         for node in conf.get_active_project().meetings.get_nodes2period(
             min_dt, max_dt
         ):
@@ -295,20 +286,17 @@ def find_conflicts(
                             if name[0] == a[0]:
                                 conflicts2.add((node, a, True))
 
-        # Do collect student dependent warnings
         for student in students:
             if not student:
                 continue
             name = student.name
 
-            # Do collect student absences
             if student.get_absence(dt):
                 if name == newnode.name:
                     conflicts3.add((newnode, name, False, student))
                 if name in newnode.assistants:
                     conflicts3.add((newnode, name, True, student))
 
-            # Do collect student allocation notes
             if not ign_amsg and student.amsg:
                 if conf.opt["warning/stdntAllocMsg"] and name == newnode.name:
                     conflicts4.add((newnode, name, False, student))
@@ -328,7 +316,6 @@ def find_conflicts(
     for conflict in conflicts4:
         conflictdata.append(ConflictData(4, *conflict))
 
-    # Show conflicts in a dialog
     if conflictdata:
         if parent is None:
             return True

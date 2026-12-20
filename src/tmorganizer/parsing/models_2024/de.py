@@ -1,16 +1,14 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Contains the language specific LMM-model for GERMAN of year 2024 upwards."""
 
 from tmorganizer.core.units import FNode, JNode, MNode, Node
-from tmorganizer.parsing.models_2024.mbase import TPM_LMM_Base
-from tmorganizer.parsing.pbase import NODE_MARK, TPM_Pattern, re_search
+from tmorganizer.parsing.models_2024.mbase import TpmLmmBase
+from tmorganizer.parsing.pbase import NODE_MARK, TpmPattern, re_search
+
+# ============================================================================ #
+# German tree model
 
 
-class TPM_LMM(TPM_LMM_Base):
+class TpmLmm(TpmLmmBase):
     """Tree model parser."""
 
     def __init__(self) -> None:
@@ -71,9 +69,9 @@ class TPM_LMM(TPM_LMM_Base):
 
         # Proper tree model representation with treenode-title-regex searchers
         self.tree = [
-            TPM_Pattern(0, MNode, 1, common.copy()),
-            TPM_Pattern(1, JNode, 1, "^" + NODE_MARK, splitter=r" *\| *"),
-            TPM_Pattern(
+            TpmPattern(0, MNode, 1, common.copy()),
+            TpmPattern(1, JNode, 1, "^" + NODE_MARK, splitter=r" *\| *"),
+            TpmPattern(
                 1,
                 FNode,
                 3,
@@ -81,9 +79,11 @@ class TPM_LMM(TPM_LMM_Base):
                 "UNS IM DIENST VERBESSERN|"
                 "UNSER LEBEN ALS CHRIST)$",
             ),
-            TPM_Pattern(2, JNode, (1, 5), "^" + NODE_MARK, greedy=True),
-            TPM_Pattern(1, JNode, 1, "^" + NODE_MARK, splitter=r" *\| *"),
+            TpmPattern(2, JNode, (1, 5), "^" + NODE_MARK, greedy=True),
+            TpmPattern(1, JNode, 1, "^" + NODE_MARK, splitter=r" *\| *"),
         ]
+
+    # ========== #
 
     def determine_atype(self, topnode: Node) -> None:
         """Language specific determination of the assignment type."""

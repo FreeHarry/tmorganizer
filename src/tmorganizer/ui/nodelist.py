@@ -1,19 +1,14 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Builds a specific listctrl for showing node objects."""
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, override
 
 import wx
 
-from tmorganizer import conf, imglib
+from tmorganizer import conf
 from tmorganizer.core import units
-from tmorganizer.ui import baselist
+from tmorganizer.ui import baselist, imglib
 
 if TYPE_CHECKING:
     from tmorganizer.ui.mainwin import BaseFrame
@@ -123,6 +118,7 @@ REDUCED_COLUMNS = (
 )
 
 # ============================================================================ #
+# Node list
 
 
 class NodeList(baselist.BaseList):
@@ -140,11 +136,13 @@ class NodeList(baselist.BaseList):
 
     # ========== #
 
+    @override
     def OnGetItemImage(self, item: int) -> int:
         """Overwrites original wx-method."""
         data = self.get_data_from_index(item)
         return data.get_gui_img(is_assistant=self.is_assistant(data))
 
+    @override
     def OnGetItemAttr(self, item: int) -> wx.ItemAttr | None:
         """Overwrites original wx-method."""
         data = self.get_data_from_index(item)

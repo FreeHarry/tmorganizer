@@ -18,7 +18,8 @@ import wx
 from keyring.errors import KeyringError
 
 import tmorganizer
-from tmorganizer import conf, i18n, imglib, launcher
+from tmorganizer import conf, i18n, launcher
+from tmorganizer.ui import imglib
 from tmorganizer.utils import admin, asynchro, auto_update, replagent, ubase
 
 # ============================================================================ #
@@ -112,6 +113,8 @@ class Response:
         self.text = text
         self.chunks = chunks or []
 
+    # ========== #
+
     def iter_content(self, chunk_size: int) -> list[bytes]:
         return self.chunks
 
@@ -151,7 +154,7 @@ def test_download_app_checks_installer(
     monkeypatch.setattr(
         requests, "get", lambda url, stream, timeout: Response(chunks=[b"MZ"])
     )
-    with pytest.raises(auto_update.UpdateError):
+    with pytest.raises(RuntimeError):
         auto_update.download_app(tmp_path, "2.8")
 
 
@@ -179,7 +182,7 @@ def test_update_script_needs_comspec(
         subprocess, "CREATE_NEW_PROCESS_GROUP", 0, raising=False
     )
     monkeypatch.delenv("COMSPEC", raising=False)
-    with pytest.raises(auto_update.UpdateError):
+    with pytest.raises(RuntimeError):
         auto_update.run_update_script(tmp_path, Path("setup.exe"))
     script = (tmp_path / "update.cmd").read_text(encoding="utf-8")
     assert "set installer=setup.exe" in script
@@ -319,7 +322,7 @@ def test_launcher_runs_main_loop(monkeypatch: pytest.MonkeyPatch) -> None:
         def __init__(self, redirect: bool) -> None:
             self.redirect = redirect
 
-        def GetTopWindow(self) -> object:
+        def GetTopWindow(self) -> object:  # noqa: N802 - mirrors the wx API
             return object()
 
     monkeypatch.setattr(launcher.mainwin, "BaseApp", App)

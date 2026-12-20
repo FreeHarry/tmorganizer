@@ -2,6 +2,7 @@
 
 from collections.abc import Callable
 from types import SimpleNamespace
+from typing import override
 
 import pytest
 import wx
@@ -19,6 +20,9 @@ from tmorganizer.ui.dialogs import (
     conflictdlg,
     nameeditdlg,
 )
+
+# ============================================================================ #
+# Helpers
 
 
 def week(n: int) -> list:
@@ -192,7 +196,7 @@ def test_drag_window_bitmaps(frame: wx.Frame, proj: project.Project) -> None:
 
 def test_drag_events_and_targets(frame: wx.Frame) -> None:
     point = wx.Point(1, 2)
-    evt = dragging.DragAndDropEvent(dragging.myEVT_DROP, -1, 7, point)
+    evt = dragging.DragAndDropEvent(dragging.EVT_TYPE_DROP, -1, 7, point)
     assert evt.get_item() == 7
     assert evt.get_point() == point
     evt.veto()
@@ -248,7 +252,7 @@ def drop_event(
 ) -> dragging.DragAndDropEvent:
     """Return a drag event over ``item`` of the tree."""
     evt = dragging.DragAndDropEvent(
-        dragging.myEVT_DRAG_OVER, tree.GetId(), item, wx.Point(5, 5), outside
+        dragging.EVT_TYPE_DRAG_OVER, tree.GetId(), item, wx.Point(5, 5), outside
     )
     evt.SetEventObject(tree)
     return evt
@@ -342,6 +346,7 @@ def test_mouse_drag_states(
     class Pressed(wx.MouseState):
         """A mouse state with the left button held down."""
 
+        @override
         def LeftIsDown(self) -> bool:
             return True
 

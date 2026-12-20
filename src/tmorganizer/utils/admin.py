@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Permission messages and password storage in the keyring."""
 
 import base64
@@ -19,6 +14,10 @@ from tmorganizer.utils import ubase
 KEYRING_SERVICE = "TMOrganizer"
 
 
+# ============================================================================ #
+# Password store and permissions
+
+
 class PwdStore:
     def __init__(self, account: str, legacy_file: bytes | str = "") -> None:
         """Load and store a password in the keyring of the operating system.
@@ -33,26 +32,7 @@ class PwdStore:
         self.account = account or "default"
         self.legacy_file = legacy_file
 
-    def get_pwd(self) -> str:
-        """Returns the password or an empty string."""
-        try:
-            pwd = keyring.get_password(KEYRING_SERVICE, self.account) or ""
-        except KeyringError:
-            pwd = ""
-        if not pwd and self.legacy_file:
-            pwd = self.__migrate_legacy_file()
-        return pwd
-
-    def set_pwd(self, pwd: str) -> bool:
-        """Sets or (if empty) deletes the password; returns True on success."""
-        try:
-            if pwd:
-                keyring.set_password(KEYRING_SERVICE, self.account, pwd)
-            elif keyring.get_password(KEYRING_SERVICE, self.account):
-                keyring.delete_password(KEYRING_SERVICE, self.account)
-        except KeyringError:
-            return False
-        return True
+    # ========== #
 
     def __migrate_legacy_file(self) -> str:
         """Move the password of an old password file into the keyring."""
@@ -76,9 +56,32 @@ class PwdStore:
                 if self.set_pwd(pwd):
                     ubase.remove_path(name)
                     conf.opt["email/pwdFile"] = ""
-        except Exception:
+        except (OSError, ValueError):
             pwd = ""
         return pwd
+
+    # ========== #
+
+    def get_pwd(self) -> str:
+        """Returns the password or an empty string."""
+        try:
+            pwd = keyring.get_password(KEYRING_SERVICE, self.account) or ""
+        except KeyringError:
+            pwd = ""
+        if not pwd and self.legacy_file:
+            pwd = self.__migrate_legacy_file()
+        return pwd
+
+    def set_pwd(self, pwd: str) -> bool:
+        """Sets or (if empty) deletes the password; returns True on success."""
+        try:
+            if pwd:
+                keyring.set_password(KEYRING_SERVICE, self.account, pwd)
+            elif keyring.get_password(KEYRING_SERVICE, self.account):
+                keyring.delete_password(KEYRING_SERVICE, self.account)
+        except KeyringError:
+            return False
+        return True
 
 
 class Permissions:
@@ -89,6 +92,8 @@ class Permissions:
         :param msg: a message to the current permissions.
         """
         self.update(write, msg)
+
+    # ========== #
 
     def update(
         self,

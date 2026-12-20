@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Parses and imports meeting workbooks from the epub files on jw.org."""
 
 from __future__ import annotations
@@ -37,18 +32,18 @@ DEBUG = False
 
 # Registered tree models for year 2016 to 2023 (use correct language codes!)
 REGISTERED_TP_MODELS_2016 = {
-    "en": models_2016.en.TPM_LMM,
-    "de": models_2016.de.TPM_LMM,
-    "pt": models_2016.pt.TPM_LMM,
-    "tr": models_2016.tr.TPM_LMM,
+    "en": models_2016.en.TpmLmm,
+    "de": models_2016.de.TpmLmm,
+    "pt": models_2016.pt.TpmLmm,
+    "tr": models_2016.tr.TpmLmm,
 }
 
 # Registered tree models for year 2024 and upwards (use correct language codes!)
 REGISTERED_TP_MODELS_2024 = {
-    "en": models_2024.en.TPM_LMM,
-    "de": models_2024.de.TPM_LMM,
-    "pt": models_2024.pt.TPM_LMM,
-    "tr": models_2024.tr.TPM_LMM,
+    "en": models_2024.en.TpmLmm,
+    "de": models_2024.de.TpmLmm,
+    "pt": models_2024.pt.TpmLmm,
+    "tr": models_2024.tr.TpmLmm,
 }
 
 # Supported languages over all years.
@@ -124,12 +119,7 @@ def get_weeks2month(year: int, month: int) -> list[list[int]]:
 
 
 # ============================================================================ #
-
-
-class EpubPageParserStop(Exception):
-    """Represents an epub page parser stop."""
-
-    pass
+# Page parser
 
 
 class EpubPageParser(html.parser.HTMLParser):
@@ -163,6 +153,7 @@ class EpubPageParser(html.parser.HTMLParser):
         self._tagmark: str | None = None  # current active marker or None
         self._taghide: int | None = None  # level where output is hidden
         self._tagbody: bool | None = None  # True if inside body tag
+        self._stopped = False  # ignore all input after the stop
 
         self._hidetags = ["head", "script", "style", "title"]
         self._blockleveltags = [
@@ -183,6 +174,8 @@ class EpubPageParser(html.parser.HTMLParser):
             "blockquote",
         ]
 
+    # ========== #
+
     def is_stopp(self) -> bool:
         """Returns True if the parser shall stop."""
         return self._tagstop == self._taglevel
@@ -199,6 +192,8 @@ class EpubPageParser(html.parser.HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: list) -> None:
         """Overridden method. See python base class for more details."""
+        if self._stopped:
+            return
         self._taglevel += 1
         self._tagpath.append(tag)
 
@@ -206,7 +201,8 @@ class EpubPageParser(html.parser.HTMLParser):
             stop_mode = self._stopper(self, tag, attrs)
             if stop_mode == STOP_MODE_BEFORE:
                 self._tagstop = self._taglevel
-                raise EpubPageParserStop
+                self._stopped = True
+                return
             elif stop_mode == STOP_MODE_AFTER:
                 self._tagstop = self._taglevel
 
@@ -224,11 +220,15 @@ class EpubPageParser(html.parser.HTMLParser):
 
     def handle_startendtag(self, tag: str, attrs: list) -> None:
         """Overridden method. See python base class for more details."""
+        if self._stopped:
+            return
         if not self.is_hide() and tag == "br":
             self._buf.append("\n")
 
     def handle_endtag(self, tag: str) -> None:
         """Overridden method. See python base class for more details."""
+        if self._stopped:
+            return
         if self.is_hide() and tag in self._hidetags:
             self._taghide = None
         elif tag in self._blockleveltags:
@@ -238,7 +238,8 @@ class EpubPageParser(html.parser.HTMLParser):
             self._tagbody = None
 
         if self.is_stopp():
-            raise EpubPageParserStop
+            self._stopped = True
+            return
 
         self._taglevel -= 1
         if self._tagpath:
@@ -246,6 +247,8 @@ class EpubPageParser(html.parser.HTMLParser):
 
     def handle_data(self, data: str) -> None:
         """Overridden method. See python base class for more details."""
+        if self._stopped:
+            return
         if not self.is_hide() and data:
             text = correct_whitespaces(data)
             if self._tagmark:
@@ -255,12 +258,16 @@ class EpubPageParser(html.parser.HTMLParser):
 
     def handle_entityref(self, name: str) -> None:
         """Overridden method. See python base class for more details."""
+        if self._stopped:
+            return
         if not self.is_hide() and name in html.entities.name2codepoint:
             value = html.entities.name2codepoint[name]
             self._buf.append(chr(value))
 
     def handle_charref(self, name: str) -> None:
         """Overridden method. See python base class for more details."""
+        if self._stopped:
+            return
         if not self.is_hide():
             value = int(name[1:], 16) if name.startswith("x") else int(name)
             self._buf.append(chr(value))
@@ -271,12 +278,7 @@ class EpubPageParser(html.parser.HTMLParser):
 
 
 # ============================================================================ #
-
-
-class EpubImporterError(Exception):
-    """Represents an epub importer error."""
-
-    pass
+# Importer
 
 
 class EpubImporter:
@@ -295,6 +297,8 @@ class EpubImporter:
         """Return a snapshot of the imported epub file."""
         return self.get_snapshot(trim_longtext=True)
 
+    # ========== #
+
     def __read_zip_archive(
         self, name: str, zip_archive: zipfile.ZipFile
     ) -> bytes:
@@ -302,7 +306,7 @@ class EpubImporter:
         try:
             return zip_archive.read(name)
         except KeyError as err:
-            raise EpubImporterError(f"Can not find file {name!r}") from err
+            raise ValueError(f"Can not find file {name!r}") from err
 
     def __strip_ns(self, name: str) -> str:
         """Strip the name space from the given tag name."""
@@ -310,7 +314,9 @@ class EpubImporter:
 
     def __get_page_str(self, page: bytes) -> str:
         """Returns the given page as text string depend to its encoding."""
-        match = XML_ENCODING.search(page[:256])  # search fist 256 bytes
+        match = XML_ENCODING.search(
+            page[:256]
+        )  # the declaration is at the start
 
         encoding = "utf-8"
         if match:
@@ -360,11 +366,8 @@ class EpubImporter:
             return result
 
         parser = EpubPageParser(stopper, marker)
-        try:
-            parser.feed(xhtml)
-            parser.close()
-        except EpubPageParserStop:
-            pass
+        parser.feed(xhtml)
+        parser.close()
         return parser.get_text()
 
     def __read_pages(
@@ -396,7 +399,7 @@ class EpubImporter:
                 break
         debug(f"[CONTAINER FILE]\n{containerfile}")
         if containerfile is None:
-            raise EpubImporterError("Can not find the container file")
+            raise ValueError("Can not find the container file")
         containerdir = posixpath.dirname(containerfile)
 
         # Read in container file (opf) and get metadata and navigation file
@@ -431,9 +434,8 @@ class EpubImporter:
         debug(f"[NAVIGATION FILE]\n{navfile}")
         debug(f"[METADATA]\n{metadata!s}")
         if navfile is None:
-            raise EpubImporterError("Can not find the navigation file")
+            raise ValueError("Can not find the navigation file")
 
-        # Read in navigation file and get pages
         nav = self.__read_zip_archive(navfile, zip_archive)
         # Expat >= 2.4.1 resists entity expansion; no external entities
         tree = xml.etree.ElementTree.fromstring(nav)  # noqa: S314
@@ -545,7 +547,7 @@ class EpubImporter:
             and year_publication
             and year_metadata != year_publication
         ):
-            raise EpubImporterError(
+            raise ValueError(
                 "Could not detect a unique year specification in "
                 f"file '{fbase}'!"
             )
@@ -556,23 +558,23 @@ class EpubImporter:
         """Parse and return the meetings with the tree model of the language.
 
         :param lang: the language; if not given, it will be auto detected.
-        :raises TreeParserError: If no tree model is registered for it.
+        :raises ValueError: If no tree model is registered for it.
         """
         fbase = Path(self.fname).name
 
         # Detect the year of the meeting workbook and select the model buffer.
         year = self.get_year()
         if year < 2024:
-            REGISTERED_TP_MODELS = REGISTERED_TP_MODELS_2016
+            registered_models = REGISTERED_TP_MODELS_2016
         else:
-            REGISTERED_TP_MODELS = REGISTERED_TP_MODELS_2024
+            registered_models = REGISTERED_TP_MODELS_2024
 
-        # Choose the right tree model according the detected language
+        # Choose the tree model for the detected language
         lang = self.get_lang(lang)
-        treemodel_cls = REGISTERED_TP_MODELS.get(lang)
+        treemodel_cls = registered_models.get(lang)
         debug(f"[CHOSEN PARSER LANG]\n{lang}")
         if treemodel_cls is None:
-            raise treeparser.TreeParserError(
+            raise ValueError(
                 f"No tree model found for language <{lang}> of file '{fbase}'"
             )
         treemodel = treemodel_cls()
@@ -582,7 +584,7 @@ class EpubImporter:
         # from English to the destination language in epub file.
         treemodel2 = None
         if lang != "en":
-            treemodel2 = REGISTERED_TP_MODELS["en"]()
+            treemodel2 = registered_models["en"]()
 
         def page_checker(tm_attr: str, s: str) -> re.Match[str] | None:
             """Check given string to given treemodel(s) regex attribute."""
@@ -608,10 +610,9 @@ class EpubImporter:
                 lines = text.splitlines()
                 debug(f"[PAGE TEXT]\n{text.strip()}")
 
-                # Do parsing
                 for meeting in parser.parse(lines, year):
                     if not isinstance(meeting, units.MNode):
-                        raise EpubImporterError(
+                        raise ValueError(
                             "Root object must be an instance of MNode"
                         )
                     debug(f"[SNAPSHOT]\n{self.get_snapshot([meeting])}")
@@ -622,7 +623,7 @@ class EpubImporter:
 
         # Additional checks
         if not meetings:
-            raise EpubImporterError(f"File '{fbase}' could not be verified!")
+            raise ValueError(f"File '{fbase}' could not be verified!")
 
         # The parser assumes that meetings in an epubfile are imported in blocks
         # of months. So we will check if all weeks within these month blocks was

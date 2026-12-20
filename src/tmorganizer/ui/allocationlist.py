@@ -1,18 +1,12 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """The list of the filtered students in the main view."""
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, override
 
 import wx
 
-from tmorganizer import imglib
-from tmorganizer.ui import baselist
+from tmorganizer.ui import baselist, imglib
 
 if TYPE_CHECKING:
     from tmorganizer.ui.panels.allocationpanel import AllocationPanel
@@ -51,6 +45,7 @@ COLUMNS = (
 )
 
 # ============================================================================ #
+# Allocation list
 
 
 class AllocationList(baselist.BaseList):
@@ -62,6 +57,7 @@ class AllocationList(baselist.BaseList):
 
     # ========== #
 
+    @override
     def OnGetItemImage(self, item: int) -> int:
         """Overwrites original wx-method."""
         data = self.get_data_from_index(item)

@@ -1,8 +1,3 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Some threading classes for asynchronous processes."""
 
 # Import encoding now, to avoid implicit import later.
@@ -15,6 +10,9 @@ from collections.abc import Callable
 import requests
 
 from tmorganizer import conf
+
+# ============================================================================ #
+# Threads
 
 
 class MonitorThread(threading.Thread):
@@ -32,6 +30,8 @@ class MonitorThread(threading.Thread):
         self.stop = threading.Event()
         self.release()  # Start with no blocking
         super().__init__(target=target, name=name, args=args, kwargs=kwargs)
+
+    # ========== #
 
     def wait(self, timeout: float | None = None) -> bool:
         """Block until release() is called; return False on a timeout.
@@ -62,6 +62,8 @@ class UpdaterThread(MonitorThread):
         self.upd_err: Exception | None = None
         super().__init__(target=None)
 
+    # ========== #
+
     def run(self) -> None:
         """Do checking the version from website."""
         for _i in range(5):
@@ -74,7 +76,7 @@ class UpdaterThread(MonitorThread):
                 if info:
                     self.upd_info = info[0]
                 break
-            except Exception as err:
+            except requests.RequestException as err:
                 # On error, try it 4 times again, before finally canceling
                 self.upd_err = err
                 self.wait(0.2)

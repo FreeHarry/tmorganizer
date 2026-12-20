@@ -1,22 +1,17 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
 """Shows a dialog for managing meeting templates."""
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, override
 
 import ablib.ui.scrollmsgdialog
 import wx
 from ablib.ui import theme
 from ablib.ui.scaling import dlu
 
-from tmorganizer import conf, imglib, ui
+from tmorganizer import conf, ui
 from tmorganizer.core import units
-from tmorganizer.ui import baselist
+from tmorganizer.ui import baselist, imglib
 from tmorganizer.ui.dialogs import renamedlg
 from tmorganizer.utils import ubase
 
@@ -51,6 +46,7 @@ COLUMNS = (
 )
 
 # ============================================================================ #
+# Model list
 
 
 class MModelList(baselist.BaseList):
@@ -61,12 +57,14 @@ class MModelList(baselist.BaseList):
 
     # ========== #
 
+    @override
     def OnGetItemImage(self, item: int) -> int:
         """Overwrites original wx-method."""
         return imglib.pos(r"mnode")
 
 
 # ============================================================================ #
+# Manager
 
 
 class MModelManager(wx.Dialog):
@@ -84,7 +82,6 @@ class MModelManager(wx.Dialog):
         self.parent = parent
         self.is_modify = False
 
-        # Create widgets
         self.modellist = MModelList(self)
         self.modellist.Bind(wx.EVT_LIST_ITEM_ACTIVATED, self.rename_item)
 
@@ -112,7 +109,6 @@ class MModelManager(wx.Dialog):
 
         self.tb1.Realize()
 
-        # Close button
         self.btn_close = wx.Button(self, wx.ID_CANCEL, _("Close"))
 
         # Another events
@@ -137,10 +133,8 @@ class MModelManager(wx.Dialog):
         self.SetSizerAndFit(sizer3)
         self.Layout()
 
-        # Set last dimension
         conf.opt["dimensions"].load_dim(self)
 
-        # Update list
         wx.CallAfter(self.update_list)
 
     # ========== #
@@ -168,29 +162,9 @@ class MModelManager(wx.Dialog):
         dlg.CenterOnParent()
         dlg.ShowModal()
 
-    def update_list(self) -> None:
-        data = sorted(conf.get_active_project().mmodels.models.items())
-        self.modellist.update_list(data)
-        self.modellist.SetFocus()
-
-    def is_name_existing(self, typ: str) -> bool:
-        if typ not in conf.get_active_project().mmodels.models:
-            return False
-        msgdlg = wx.MessageDialog(
-            self,
-            _("The item exist already!"),
-            _("Error"),
-            wx.OK | wx.ICON_ERROR,
-        )
-        msgdlg.ShowModal()
-        return True
-
-    # ========== #
-
     def add_item(self, evt: wx.CommandEvent | None) -> None:
         title = _("Add model")
 
-        # Show dialog
         dlg = renamedlg.NameDialog(self, title, _("New"))
         if dlg.ShowModal() == wx.ID_OK:
             newmtyp = dlg.get_value()
@@ -214,7 +188,6 @@ class MModelManager(wx.Dialog):
         oldmtyp, mnode = data
         title = _("Rename model type")
 
-        # Show dialog
         dlg = renamedlg.NameDialog(self, title, oldmtyp)
         if dlg.ShowModal() == wx.ID_OK:
             newmtyp = dlg.get_value()
@@ -227,12 +200,10 @@ class MModelManager(wx.Dialog):
                 self.modellist.set_data_to_index(item_id, data)
                 self.modellist.RefreshItem(item_id)
 
-                # Update types in all real meetings
                 for mnode in conf.get_active_project().meetings:
                     if mnode.mtyp == oldmtyp:
                         mnode.mtyp = newmtyp
 
-                # Update types in all blockers
                 for block_id in list(
                     conf.get_active_project().mblocker.blockers
                 ):
@@ -258,7 +229,6 @@ class MModelManager(wx.Dialog):
         if not sel:
             return
 
-        # Show info message
         msg = ngettext(
             "Delete the model?", "Delete {num} models?", len(sel)
         ).format(num=len(sel))
@@ -269,7 +239,6 @@ class MModelManager(wx.Dialog):
             wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION,
         )
         if msgdlg.ShowModal() == wx.ID_YES:
-            # Do deleting
             self.modellist.Freeze()
             itemnames = set()
             while sel:
@@ -281,12 +250,10 @@ class MModelManager(wx.Dialog):
             self.modellist.Thaw()
             self.modellist.Refresh()
 
-            # Update types in all real meetings
             for mnode in conf.get_active_project().meetings:
                 if mnode.mtyp in itemnames:
                     mnode.mtyp = 0
 
-            # Update types in all blockers
             for block_id in list(conf.get_active_project().mblocker.blockers):
                 mtyp, start, end = block_id
                 if mtyp in itemnames:
@@ -311,3 +278,22 @@ class MModelManager(wx.Dialog):
             self.EndModal(returnid or (evt.GetId() if evt else wx.ID_CANCEL))
         else:
             self.Destroy()
+
+    # ========== #
+
+    def update_list(self) -> None:
+        data = sorted(conf.get_active_project().mmodels.models.items())
+        self.modellist.update_list(data)
+        self.modellist.SetFocus()
+
+    def is_name_existing(self, typ: str) -> bool:
+        if typ not in conf.get_active_project().mmodels.models:
+            return False
+        msgdlg = wx.MessageDialog(
+            self,
+            _("The item exist already!"),
+            _("Error"),
+            wx.OK | wx.ICON_ERROR,
+        )
+        msgdlg.ShowModal()
+        return True
