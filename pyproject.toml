@@ -53,7 +53,6 @@ docs = [
   "sphinx>=9.2.0",
 ]
 lint = [
-  "codespell>=2.4.3",
   "ruff>=0.17.7",
   "ty>=1.4.0",
 ]
@@ -91,17 +90,6 @@ select = [
 [tool.pytest.ini_options]
 addopts = "-q --strict-markers"
 testpaths = ["tests"]
-
-[tool.codespell]
-ignore-words-list = "assistent,flate,fo"
-skip = """\
-./build,./dist,./docs/build,./uv.lock,*.egg-info,*.po,./web/de,./setup.iss,\
-./src/tmorganizer/bin,./src/tmorganizer/config/schemes/de,\
-./src/tmorganizer/config/FreeMono.xml,\
-./src/tmorganizer/templates/messages.xml,\
-./src/tmorganizer/templates_jinja/lmm-agenda-a4.html.jinja,\
-./src/tmorganizer/parsing/models_*/de.py,\
-./src/tmorganizer/parsing/models_*/pt.py"""
 
 [tool.coverage.run]
 branch = true
