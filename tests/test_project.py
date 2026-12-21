@@ -280,7 +280,7 @@ def test_upgrade_from_1_3(tmp_path: Path) -> None:
     assert s.mode == 2
     assert s.groups == {"Assistant", "Reader", "Chairman", "Prayer"}
     assert s.absences == {
-        (datetime.date(2018, 1, 1), datetime.date(2018, 1, 1)): "x"
+        (datetime.date(2018, 1, 1), datetime.date(2018, 1, 2)): "x"
     }
     assert not hasattr(s, "smode")
     m = factory.kind(p.meetings.sorted()[0], units.MNode)

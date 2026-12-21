@@ -306,7 +306,7 @@ class Project:
                     data.groups.discard(10)
                     data.groups.add(_("Prayer"))
                 data.absences = {
-                    (d[0].date(), d[0].date()): c
+                    (d[0].date(), d[-1].date()): c
                     for d, c in data.__dict__["absences"].items()
                 }
             elif isinstance(data, units.MNode | sets.MeetingModels):

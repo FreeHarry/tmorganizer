@@ -137,6 +137,16 @@ def test_edit_several_assignments(
     assert talks[1].scheme == "Other"
 
 
+def test_edit_parts_with_different_studies(
+    frame: wx.Frame, proj: project.Project
+) -> None:
+    parts = [factory.kind(week(proj, n)[4], units.JNode) for n in (0, 2)]
+    parts[0].set_study_id(("th", 1, 0))
+    parts[1].set_study_id(("th", 2, 3))
+    dlg = nodeeditdlg.NodeEditDialog(frame, parts)
+    assert dlg.win1.tc5.GetValue() == f"th-{conf.JOKER} §{conf.JOKER}"
+
+
 def test_edit_assistants_of_several_nodes(
     frame: wx.Frame, proj: project.Project
 ) -> None:

@@ -281,7 +281,7 @@ class StudyEditDialog(wx.Dialog):
 
     # ========== #
 
-    def get_selected_study_id(self) -> tuple[str, int, int | str]:
+    def get_selected_study_id(self) -> tuple[str, int | str, int | str]:
         """Return (source, study, point); all empty without a study."""
         study_src = self.get_selected_study_source()
         study = self.get_selected_study()
@@ -299,8 +299,8 @@ class StudyEditDialog(wx.Dialog):
             study_src = conf.JOKER
         return study_src
 
-    def get_selected_study(self) -> int:
-        """Return the chosen study number, or 0."""
+    def get_selected_study(self) -> int | str:
+        """Return the chosen study number, the joker, or 0."""
         if not self.studylist.GetItemCount():
             return self.node.study
         data = self.studylist.get_selection_data()

@@ -31,7 +31,7 @@ type Name = tuple[str, str]  # family name, first name
 type NodeIndex = tuple[int, ...]  # child positions from the top down
 type MeetingType = int | str  # built-in or user-defined
 type MeetingId = tuple[datetime.datetime, MeetingType]
-type StudyId = tuple[str, int]  # source, number
+type StudyId = tuple[str, int | str]  # source, number or joker
 
 
 # ============================================================================ #
@@ -61,7 +61,7 @@ def get_student2node(
 
 
 def get_study_id_str(
-    study_src: str, study: int | None, point: int | str = 0
+    study_src: str, study: int | str | None, point: int | str = 0
 ) -> str:
     """Get the study source, number and point as combined id string."""
     if not (study_src and study):
@@ -74,7 +74,7 @@ def get_study_id_str(
 
 def get_study_str(
     study_src: str,
-    study: int | None,
+    study: int | str | None,
     point: int | str = 0,
     mode: int = 0,
     studies: Studies | None = None,
@@ -88,15 +88,15 @@ def get_study_str(
     - 2: source, number, point and name
     - 3: source, number and name
 
-    An unknown study has no name. Without ``studies``, those of the active
-    project are used.
+    An unknown study and the joker of mixed studies have no name. Without
+    ``studies``, those of the active project are used.
     """
     if studies is None:
         studies = conf.get_active_project().properties["studies"]
 
     study_names = studies.get(study_src, [])
     study_name = ""
-    if study is not None:
+    if isinstance(study, int):
         with contextlib.suppress(IndexError):
             study_name = study_names[study - 1]
 
@@ -370,26 +370,14 @@ class Student(Base):
         """Return the group names; separated with semicolons."""
         return "; ".join(self.get_groups_str_list())
 
-    @overload
-    def get_groups_str_list(
-        self, only_user_defined: Literal[False] = False
-    ) -> list[str]: ...
-
-    @overload
-    def get_groups_str_list(
-        self, only_user_defined: Literal[True]
-    ) -> list[int | str]: ...
-
-    def get_groups_str_list(
-        self, only_user_defined: bool = False
-    ) -> list[str] | list[int | str]:
+    def get_groups_str_list(self, only_user_defined: bool = False) -> list[str]:
         """Return the group names, optionally only the user-defined ones."""
         slist = []
         for g in self.groups:
-            if not only_user_defined and isinstance(g, int):
-                slist.append(conf.STUDENT_GROUPS[g])
-            else:
+            if isinstance(g, str):
                 slist.append(g)
+            elif not only_user_defined:
+                slist.append(conf.STUDENT_GROUPS[g])
         return slist
 
     def get_mode_str(self) -> str:
@@ -1223,7 +1211,7 @@ class JNode(Node):
         super().__init__(title, name, scheme, comment, length)
 
         self.study_src = ""  # study source; string
-        self.study = 0  # study number; int
+        self.study: int | str = 0  # study number; or a joker
         self.study_point: int | str = 0  # study point number; or a joker
 
     # ========== #
@@ -1244,14 +1232,14 @@ class JNode(Node):
     @overload
     def get_study_id(
         self, with_point: Literal[True]
-    ) -> tuple[str, int, int | str]: ...
+    ) -> tuple[str, int | str, int | str]: ...
 
     @overload
     def get_study_id(self, with_point: Literal[False] = False) -> StudyId: ...
 
     def get_study_id(
         self, with_point: bool = False
-    ) -> StudyId | tuple[str, int, int | str]:
+    ) -> StudyId | tuple[str, int | str, int | str]:
         """Get (source, number), optionally with the point, as study id."""
         if with_point:
             return (self.study_src, self.study, self.study_point)
@@ -1266,7 +1254,7 @@ class JNode(Node):
         """Return the study as text; see the module function."""
         return get_study_str(self.study_src, self.study, self.study_point, mode)
 
-    def set_study_id(self, study_id: tuple[str, int, int | str]) -> None:
+    def set_study_id(self, study_id: tuple[str, int | str, int | str]) -> None:
         """Set the study source, number and point via the given id-tuple."""
         self.study_src, self.study, self.study_point = study_id
 

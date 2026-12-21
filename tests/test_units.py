@@ -61,6 +61,12 @@ def test_study_str_without_name(proj: project.Project) -> None:
     assert units.get_study_str("be", None) == ""
 
 
+def test_study_str_of_mixed_studies(proj: project.Project) -> None:
+    joker = conf.JOKER
+    assert units.get_study_str("th", joker, joker) == ""
+    assert units.get_study_str("th", joker, joker, mode=2) == f"th-{joker} §…"
+
+
 def test_blocker_needs_project() -> None:
     with pytest.raises(RuntimeError, match="No project"):
         units.get_blocker(units.MNode())
@@ -102,7 +108,7 @@ def test_student_attributes(proj: project.Project) -> None:
     assert attrs["s_female"] == "1"
     assert attrs["s_aprio"] == "-50%"
     assert "Readers" in attrs["s_groups_str"]
-    assert s.get_groups_str_list(only_user_defined=True) == list(s.groups)
+    assert s.get_groups_str_list(only_user_defined=True) == ["Readers"]
     assert s.get_unique_attr()[0] == ("s_name", "Dogwood Dora")
 
 
