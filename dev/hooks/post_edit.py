@@ -20,7 +20,7 @@ subprocess.run(["ruff", "format", "--quiet", path], check=False)
 commands = [["ruff", "check", "--fix", "--quiet", path]]
 if any(Path(path).resolve().is_relative_to(d) for d in DOCSTRING_DIRS):
     script = str(ROOT / "dev" / "docstrings.py")
-    commands.insert(0, [sys.executable, script, "--fix", path])
+    commands.append([sys.executable, script, path])
 results = [
     subprocess.run(cmd, capture_output=True, text=True, check=False)
     for cmd in commands

@@ -625,7 +625,7 @@ class AllocDialog(wx.Dialog):
         return self.node
 
     def is_unchanged(self) -> bool:
-        """Return True if the edited copy equals the original node."""
+        """Return `True` if the edited copy equals the original node."""
         if self.orgnode is None:
             return False
         attr_names = [

@@ -142,7 +142,7 @@ class MemoryKeyring(keyring.backend.KeyringBackend):
     # ========== #
 
     def get_password(self, service: str, username: str) -> str | None:
-        """Return the stored password or None."""
+        """Return the stored password or `None`."""
         return self.store.get((service, username))
 
     def set_password(self, service: str, username: str, password: str) -> None:
@@ -157,9 +157,9 @@ class MemoryKeyring(keyring.backend.KeyringBackend):
 class Modals:
     """Answer modal dialogs and popup menus from a script, never blocking.
 
-    Each answer is a return code or a callable that gets the dialog, may fill
-    it in and returns the code. Without a scripted answer a dialog returns
-    ``default``.
+    Each answer is a return code or a callable that gets the dialog, may fill it
+    in and returns the code. Without a scripted answer a dialog returns
+    'default'.
     """
 
     def __init__(self) -> None:
@@ -188,9 +188,9 @@ class Modals:
             self.answers.append(wx.ID_OK)
 
     def next_path(self, dlg: wx.Dialog) -> str:
-        """Stand in for ``GetPath`` of file and dir dialogs.
+        """Stand in for :meth:`wx.FileDialog.GetPath` and that of dir dialogs.
 
-        :raises AssertionError: If no path is queued; never return "".
+        Raise :exc:`AssertionError` if no path is queued; never return "".
         """
         if not self.paths:
             msg = f"unscripted path of dialog {dlg.GetTitle()!r}"
@@ -202,7 +202,7 @@ class Modals:
         self.menu_picks.extend(labels)
 
     def show_modal(self, dlg: wx.Dialog) -> int:
-        """Stand in for ``ShowModal``."""
+        """Stand in for :meth:`wx.Dialog.ShowModal`."""
         self.shown.append(dlg)
         text = dlg.GetTitle()
         if isinstance(dlg, wx.MessageDialog | wx.RichMessageDialog):
@@ -212,7 +212,7 @@ class Modals:
         return answer if isinstance(answer, int) else answer(dlg)
 
     def popup_menu(self, win: wx.Window, menu: wx.Menu, *_args: object) -> bool:
-        """Stand in for ``PopupMenu``; fire the queued item, if any."""
+        """Stand in for :meth:`wx.Window.PopupMenu`; fire a queued item."""
         self.menus.append([i.GetItemLabelText() for i in menu.GetMenuItems()])
         if self.menu_picks:
             label = self.menu_picks.popleft()
@@ -253,7 +253,7 @@ class FakeProgressDialog:
 class Evt:
     """Stand in for a wx event: each keyword is a getter's return value.
 
-    Getters not given return None; ``Skip`` and similar calls do nothing.
+    Getters not given return `None`; 'Skip' and similar calls do nothing.
     """
 
     def __init__(self, **values: object) -> None:
@@ -271,12 +271,12 @@ class Evt:
 
 
 def fake[E: wx.Event](kind: type[E], **values: object) -> E:
-    """Return an ``Evt`` typed as the event class ``kind`` a handler takes."""
+    """Return an :class:`Evt`, typed as the event class ``kind``."""
     return cast("E", Evt(**values))
 
 
 class StandInFrame(wx.Frame):
-    """Top window standing in for the main window; records ``set_modify``."""
+    """Top window standing in for the main window; records 'set_modify'."""
 
     def __init__(self) -> None:
         super().__init__(None)
@@ -290,9 +290,9 @@ class StandInFrame(wx.Frame):
 
 
 def button_id(dlg: wx.Window, label: str) -> int:
-    """Return the id of the button in ``dlg`` labelled ``label``.
+    """Return the id of the button ``label``.
 
-    :raises LookupError: If no button matches.
+    Raise :exc:`LookupError` if there is none.
     """
     for child in dlg.GetChildren():
         if isinstance(child, wx.Button) and child.GetLabel() == label:
@@ -303,7 +303,7 @@ def button_id(dlg: wx.Window, label: str) -> int:
 def find_menu_item(menu: wx.Menu, label: str) -> wx.MenuItem:
     """Return the item whose label starts with ``label``, submenus included.
 
-    :raises LookupError: If no item matches.
+    Raise :exc:`LookupError` if no item matches.
     """
     for item in menu.GetMenuItems():
         if item.GetItemLabelText().startswith(label):
@@ -450,7 +450,7 @@ def proj(tmp_path: Path) -> project.Project:
 def frame() -> StandInFrame:
     """Return the top window, a stand-in for the main window.
 
-    Dialogs call ``set_modify`` on it; the calls are kept in ``modified``.
+    Dialogs call 'set_modify' on it; the calls are kept in 'modified'.
     """
     win = StandInFrame()
     win.Show()
@@ -514,7 +514,7 @@ def flush_events() -> None:
 def wait_for(condition: Callable[[], object], timeout: float = 3) -> None:
     """Process events until ``condition()`` is true.
 
-    :raises AssertionError: If it stays false for ``timeout`` seconds.
+    Raise :exc:`AssertionError` if it stays false for ``timeout`` seconds.
     """
     end = time.monotonic() + timeout
     while not condition():

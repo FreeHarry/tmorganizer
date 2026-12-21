@@ -35,7 +35,7 @@ def dates(
 ) -> Callable[[wx.Dialog], int]:
     """Return an answer for an absence or blocker edit dialog.
 
-    A ``None`` date keeps the picker value.
+    A `None` date keeps the picker value.
     """
 
     def answer(dlg: wx.Dialog) -> int:

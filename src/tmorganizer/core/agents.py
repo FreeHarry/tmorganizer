@@ -41,9 +41,7 @@ class Allocator:
     ) -> None:
         """Link ``student`` to ``node``; allocation data starts empty.
 
-        :param student: Instance of class Student.
-        :param node: Instance or inheritance of class Node. If it is None, an
-            empty Node will be created and set automatically.
+        Without ``node``, an empty one is created.
         """
         self.s = student
         self.n = node or units.Node()
@@ -58,8 +56,7 @@ class Allocator:
     def detect_estimated_next_alloc(self, student_num: int) -> None:
         """Detect and set the estimated next allocation.
 
-        :param student_num: Number of students for calculating the next
-            allocation.
+        ``student_num`` is the number of students to calculate with.
         """
         prio = self.s.get_prio_abs()
         add_a = datetime.timedelta(7 * student_num)
@@ -69,12 +66,9 @@ class Allocator:
         self.estimated_next_alloc = self.last_alloc + add_a
 
     def detect_common_alloc(self, name: tuple, meetings: Meetings) -> None:
-        """Detect and set all common allocations and the last one.
+        """Detect and set all common allocations with ``name`` and the last one.
 
         Allocations count in both directions, name to assistant and back.
-
-        :param name: The name of the other student.
-        :param meetings: Instance of class Meetings.
         """
         nodes = meetings.get_nodes2common_allocations(name, self.s.name, True)
         self.common_alloc = sorted([n.get_dt() for n in nodes], reverse=True)
@@ -130,7 +124,7 @@ class Allocator:
 
 
 class Combi:
-    """A node and its student in one object, as ``n`` and ``s``."""
+    """A node and its student in one object, as :attr:`n` and :attr:`s`."""
 
     def __init__(
         self,
@@ -140,11 +134,8 @@ class Combi:
     ) -> None:
         """Combine ``student`` and ``node``, optionally as deep copies.
 
-        :param student: Instance of class Student.
-        :param node: Instance or inheritance of class Node.
-        :param deepcopy: If True, make a deepcopy from node and student object
-            while building the combi object. If False, it offers access to the
-            original node and student object, so modifications apply to them.
+        Without ``deepcopy``, the originals are used, so modifications apply to
+        them.
         """
         if deepcopy:
             self.s = student.get_deepcopy()
@@ -166,9 +157,9 @@ class Combi:
     def get_unique_attr(
         self, as_dict: bool = False
     ) -> dict[str, str] | list[tuple[str, str]]:
-        """Return the unique attributes of node and student as pairs.
+        """Return the unique attributes of node and student.
 
-        :param as_dict: If True, return it as a dict.
+        Return (name, value) pairs, or a dict of them with ``as_dict``.
         """
         unique_attr: list[tuple[str, str]] = []
 

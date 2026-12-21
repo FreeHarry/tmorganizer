@@ -37,7 +37,7 @@ class FakeSMTP:
         """Pretend to log in."""
 
     def sendmail(self, fromaddr: str, toaddrs: list[str], msg: str) -> None:
-        """Record the mail, or fail for addresses in ``fail_to``."""
+        """Record the mail, or fail for addresses in 'fail_to'."""
         if self.fail_to & set(toaddrs):
             raise smtplib.SMTPRecipientsRefused({})
         self.sent.append((fromaddr, toaddrs, msg))

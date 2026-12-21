@@ -48,7 +48,10 @@ echo Finished!
 
 
 def run_update_script(dest_dir: Path, installer_path: Path) -> None:
-    """Run the installer by an update script written to ``dest_dir``."""
+    """Run the installer by an update script written to ``dest_dir``.
+
+    Raise :exc:`RuntimeError` if the command shell is not found.
+    """
     update_script = Path(dest_dir, "update.cmd")
     with update_script.open(mode="w", encoding=CMD_SCRIPT_ENCODING) as fobj:
         content = CMD_SCRIPT.format(
@@ -68,7 +71,10 @@ def run_update_script(dest_dir: Path, installer_path: Path) -> None:
 
 
 def download_app(dest_dir: Path, version: str) -> Path:
-    """Download the installer of ``version`` into ``dest_dir``; return it."""
+    """Download the installer of ``version`` into ``dest_dir``; return it.
+
+    Raise :exc:`RuntimeError` if the file is no valid installer.
+    """
     url = conf.WEB_DOWNLOAD_PATTERN.format(version=version)
     name = Path(url).name
     installer_path = Path(dest_dir, name)

@@ -7,57 +7,57 @@ Project database version history:
 - Start version
 
 1.1.0
-- Add student attributes ``male`` and ``female``.
+- Add student attributes 'male' and 'female'.
 
 1.2.0
-- Add node attributes ``length`` and ``gap``.
-- Add student attribute ``afname`` attributes.
-- Extend the dict values of option ``cur_mimp_tvalues`` to 4 values.
+- Add node attributes 'length' and 'gap'.
+- Add student attribute 'afname' attributes.
+- Extend the dict values of option 'cur_mimp_tvalues' to 4 values.
 
 1.3.0
 - Use py3 and newest pickle protocol.
 - Version info now available as string info in a separate zfile object.
-- Add student attribute ``absences``.
+- Add student attribute 'absences'.
 
 1.4.0
 - Remove support of database version < 1.3.0 because of compatibility and
 security reasons.
-- Separate the attribute ``relations`` in categories into two attributes
-``atype_rel`` and ``studycat_rel`` for a better distinction.
+- Separate the attribute 'relations' in categories into two attributes
+'atype_rel' and 'studycat_rel' for a better distinction.
 
 1.5.0
 - Add revision info.
-- Rename student attribute ``active`` to ``mode``.
+- Rename student attribute 'active' to 'mode'.
 
 1.6.0
-- Add student attribute ``nstudy``.
+- Add student attribute 'nstudy'.
 
 1.7.0
 - Version info is now checked before all other loading calls.
-- Rename the module ``tmodata`` to ``core`` and reorganize it to submodules.
+- Rename the module 'tmodata' to 'core' and reorganize it to submodules.
 - Rename the class MModels to MeetingModels.
 - Make adaptions to support LMM changes for 2019.
-- Remove attributes ``atype_rel`` and ``studycat_rel`` from categories.
-- Remove student attributes ``smode``, ``lstudies``, ``nstudy`` and
-``estudies``.
-- Change datetime to date objects in student attribute ``absences``.
-- Remove node attributes ``sdone`` and ``edone``.
+- Remove attributes 'atype_rel' and 'studycat_rel' from categories.
+- Remove student attributes 'smode', 'lstudies', 'nstudy' and
+'estudies'.
+- Change datetime to date objects in student attribute 'absences'.
+- Remove node attributes 'sdone' and 'edone'.
 - Remove assignment type 0 ('Other').
 - Remove 'Chairman', 'Prayer', 'Reader' and 'Assistant' from student default
 groups.
 - Change the assistant type outside of teaching assignments to 'Reader'.
-- Add node attribute ``study_src`` for JNode.
-- Add attribute ``studies`` to project properties.
-- Change the type of node attribute ``assistants`` from set to dict.
+- Add node attribute 'study_src' for JNode.
+- Add attribute 'studies' to project properties.
+- Change the type of node attribute 'assistants' from set to dict.
 - Move study parts in assignment scheme to the node study. This must be done
 manually at re-import the affected meetings again if they were already
 imported before switching to this data version.
 - Add mblockers to initdata.
-- Move the message from node attribute ``block`` to mblockers.
+- Move the message from node attribute 'block' to mblockers.
 
 1.8.0
 - Try to correct the right type for all existing assignments.
-- Correct wrong meeting model attribute ``mtyp``.
+- Correct wrong meeting model attribute 'mtyp'.
 
 1.9.0
 - Use newest pickle protocol (protocol 5; introduced with python 3.8).
@@ -66,14 +66,14 @@ imported before switching to this data version.
 - Support having meetings at the same date and time, if type is different.
 
 1.11.0
-- Add node attribute ``study_point`` for JNode.
+- Add node attribute 'study_point' for JNode.
 
 1.12.0
-- Add attribute ``topics`` to project properties.
-- Add student attributes ``extern`` and ``congregation``.
+- Add attribute 'topics' to project properties.
+- Add student attributes 'extern' and 'congregation'.
 
 1.12.1
-- Add node attribute ``title_id`` for all *Node classes.
+- Add node attribute 'title_id' for all *Node classes.
 """
 
 from __future__ import annotations
@@ -173,9 +173,8 @@ class Project:
     ) -> None:
         """Set the file name and reset all data to defaults.
 
-        :param fname: The filename path.
-        :param show_err_msg: If True, shows an error message dialog when open,
-            read or write processes are failed.
+        With ``show_err_msg``, a dialog reports failed open, read and write
+        processes.
         """
         self.show_err_msg = show_err_msg
         self.progress_func: Callable[[int], object] = lambda value: None
@@ -216,11 +215,7 @@ class Project:
         self.meetings = sets.Meetings()
 
     def __show_err_msg(self, err: Exception, title: str) -> None:
-        """Show an error message.
-
-        :param err: The error description.
-        :param title: The error caption.
-        """
+        """Show an error message with ``title`` as its caption."""
         msgdlg = wx.MessageDialog(None, str(err), title, wx.OK | wx.ICON_ERROR)
         msgdlg.ShowModal()
 
@@ -245,11 +240,9 @@ class Project:
         return msg
 
     def __verify_version_updates[T](self, data: T, typ: str | None = None) -> T:
-        """Upgrade loaded data to the current version and return it.
+        """Upgrade loaded ``data`` to the current version and return it.
 
-        :param data: Any object data.
-        :param typ: A string that can be used to designate a special type of
-            data.
+        ``typ`` designates a special type of data, such as 'properties'.
         """
         if (
             self.version < (1, 4, 0)
@@ -400,7 +393,7 @@ class Project:
     # ========== #
 
     def open(self) -> bool:
-        """Open the project and read its init data; return True on success.
+        """Open the project and read its init data; return `True` on success.
 
         Without a file name the project is open, but nothing is read.
         """
@@ -429,10 +422,10 @@ class Project:
     def read(
         self, funcs: ReadFunc | Sequence[ReadFunc] | None = None
     ) -> bool | None:
-        """Load data from file, opening it first; return True on success.
+        """Load data from file, opening it first.
 
-        :param funcs: One or more of the self.read_* functions; if None, all are
-            read.
+        ``funcs`` are one or more of the 'read_*' methods; by default, students
+        and meetings are read. Return `True` on success, else `None`.
         """
         if not self.__is_open and not self.open():
             return None
@@ -469,11 +462,10 @@ class Project:
         return None
 
     def save(self, fname: str | None = None) -> bool | None:
-        """Save all data to file; return True if it was successful.
+        """Save all data to ``fname``, by default to the current file.
 
         Writes a temporary file first, so a failed save keeps the old file.
-
-        :param fname: The filename path; if None, the set fname is taken.
+        Return `True` on success, else `None`.
         """
         tmp_path = None
         try:
@@ -539,8 +531,8 @@ class Project:
     ) -> dict[str, Revision] | None:
         """Return the revision of each current access file by its path.
 
-        :param exclude_self: If True, the access info linked to this instance is
-            excluded.
+        ``exclude_self`` leaves out the access file of this instance. Return
+        `None` if the project has no file.
         """
         if not self.fname:
             return None
@@ -564,8 +556,14 @@ class Project:
     ) -> bool | None:
         """Lock the project for this appid and user with an access file.
 
-        :param upd_mode: 0: create a new access file; 1: create it only if it
-            doesn't exist; 2: only update id and user of an existing one.
+        ``upd_mode`` is one of:
+
+        - 0: create a new access file
+        - 1: create it only if it doesn't exist
+        - 2: only update id and user of an existing one
+
+        Writing is tried ``attempts`` times, with ``interval`` seconds in
+        between. Return `True` if the file was written, else `None`.
         """
         access_file = self.access_file
         if (
@@ -613,11 +611,8 @@ class Project:
     ) -> None:
         """Purge the project's access files that match the given patterns.
 
-        :param appid_pattern: Glob style pattern for the appid you wish to
-            purge.
-        :param user_pattern: Glob style pattern for the user you wish to purge.
-        :param exclude_self: If True, the access info linked to this instance is
-            excluded.
+        The patterns are glob style. ``exclude_self`` keeps the access file of
+        this instance.
         """
         if not self.fname:
             return
@@ -630,11 +625,7 @@ class Project:
     # ========== #
 
     def read_object(self, zfile_obj: zipfile.ZipFile, typ: str) -> None:
-        """Read the ``typ`` objects from the zip file.
-
-        :param zfile_obj: The open zipfile.ZipFile instance.
-        :param typ: "students" or "meetings".
-        """
+        """Read the ``typ``, 'students' or 'meetings', from the zip file."""
         pobj = zfile_obj.read(typ)
         pobj_stream = io.BytesIO(pobj)
         subdata = getattr(self, typ)  # for types see self.__reset_data
@@ -651,23 +642,18 @@ class Project:
         pobj_stream.close()
 
     def read_students(self, zfile_obj: zipfile.ZipFile) -> None:
-        """Read students from zipfile.
-
-        :param zfile_obj: The open zipfile.ZipFile instance.
-        """
+        """Read the students from the open zip file."""
         self.read_object(zfile_obj, "students")
 
     def read_meetings(self, zfile_obj: zipfile.ZipFile) -> None:
-        """Read meetings from zipfile.
-
-        :param zfile_obj: The open zipfile.ZipFile instance.
-        """
+        """Read the meetings from the open zip file."""
         self.read_object(zfile_obj, "meetings")
 
     def read_initdata(self, zfile_obj: zipfile.ZipFile) -> None:
-        """Read initialization data from zipfile.
+        """Read the initialization data from the open zip file.
 
-        :param zfile_obj: The open zipfile.ZipFile instance.
+        Raise :exc:`ValueError` if the database version is unreadable or too
+        new.
         """
         # First read the database version
         try:
@@ -719,10 +705,9 @@ class Project:
                 setattr(self, typ, current_pobj)
 
     def write(self, zfile_obj: zipfile.ZipFile, typ: str) -> int:
-        """Write the ``typ`` objects to the zip file; return their count.
+        """Write the ``typ``, 'students' or 'meetings', to the zip file.
 
-        :param zfile_obj: The open zipfile.ZipFile instance.
-        :param typ: "students" or "meetings".
+        Return the number of written objects.
         """
         pobj_stream = io.BytesIO()
         subdata = getattr(self, typ)
@@ -735,74 +720,50 @@ class Project:
         return len(subdata)
 
     def write_students(self, zfile_obj: zipfile.ZipFile) -> int:
-        """Write students to zipfile and return the number of written students.
-
-        :param zfile_obj: The open zipfile.ZipFile instance.
-        """
+        """Write the students to the zip file and return their count."""
         return self.write(zfile_obj, "students")
 
     def write_meetings(self, zfile_obj: zipfile.ZipFile) -> int:
-        """Write meetings to zipfile and return the number of written meetings.
-
-        :param zfile_obj: The open zipfile.ZipFile instance.
-        """
+        """Write the meetings to the zip file and return their count."""
         return self.write(zfile_obj, "meetings")
 
     def write_version(self, zfile_obj: zipfile.ZipFile) -> None:
-        """Write version info to zipfile.
-
-        :param zfile_obj: The open zipfile.ZipFile instance.
-        """
+        """Write the version info to the open zip file."""
         bytstr = self.get_version(True).encode()
         zfile_obj.writestr("version", bytstr)
 
     def write_revision(self, zfile_obj: zipfile.ZipFile) -> None:
-        """Write revision info to zipfile.
-
-        :param zfile_obj: The open zipfile.ZipFile instance.
-        """
+        """Write the revision info to the open zip file."""
         self.revision = self.get_new_revision()  # update current state!
         bytstr = self.get_revision(True).encode()
         zfile_obj.writestr("revision", bytstr)
 
     def write_attributes(self, zfile_obj: zipfile.ZipFile) -> None:
-        """Write attributes to zipfile.
-
-        :param zfile_obj: The open zipfile.ZipFile instance.
-        """
+        """Write the attributes to the open zip file."""
         pobj = pickle.dumps(self.attributes, PICKLE_PROTOCOL)
         zfile_obj.writestr("attributes", pobj)
 
     def write_properties(self, zfile_obj: zipfile.ZipFile) -> None:
-        """Write properties to zipfile.
-
-        :param zfile_obj: The open zipfile.ZipFile instance.
-        """
+        """Write the properties to the open zip file."""
         pobj = pickle.dumps(self.properties, PICKLE_PROTOCOL)
         zfile_obj.writestr("properties", pobj)
 
     def write_mmodels(self, zfile_obj: zipfile.ZipFile) -> None:
-        """Write mmodels to zipfile.
-
-        :param zfile_obj: The open zipfile.ZipFile instance.
-        """
+        """Write the meeting models to the open zip file."""
         pobj = pickle.dumps(self.mmodels, PICKLE_PROTOCOL)
         zfile_obj.writestr("mmodels", pobj)
 
     def write_mblocker(self, zfile_obj: zipfile.ZipFile) -> None:
-        """Write mblocker to zipfile.
-
-        :param zfile_obj: The open zipfile.ZipFile instance.
-        """
+        """Write the meeting blockers to the open zip file."""
         pobj = pickle.dumps(self.mblocker, PICKLE_PROTOCOL)
         zfile_obj.writestr("mblocker", pobj)
 
     # ========== #
 
     def set_progress_func(self, func: Callable[[int], object]) -> None:
-        """Set progress function for reading and writing zipfile.
+        """Set the progress function for reading and writing the file.
 
-        :param func: Function that takes one arg, the current progress value.
+        ``func`` takes one argument, the current progress value.
         """
         self.progress_func = func
 
@@ -909,11 +870,9 @@ class Project:
     def get_unique_attr(
         self, as_dict: bool = False
     ) -> dict[str, str] | list[tuple[str, str]]:
-        """Return the project's unique attributes as (name, value) pairs.
+        """Return the project's unique attributes, named 'p_*'.
 
-        Each unique attribute name starts with 'p_'.
-
-        :param as_dict: If True, return it as a dict.
+        Return (name, value) pairs, or a dict of them with ``as_dict``.
         """
         dt = datetime.datetime.today()
         unique_attr = [
@@ -945,7 +904,10 @@ class RestrictedUnpickler(pickle.Unpickler):
     """An unpickler restricted to SAVE_OBJECTS against malicious data."""
 
     def find_class(self, module: str, name: str) -> object:
-        """Load only the classes and modules allowed by SAVE_OBJECTS."""
+        """Load only what :data:`SAVE_OBJECTS` allows.
+
+        Raise :exc:`pickle.UnpicklingError` for anything else.
+        """
         if module in SAVE_OBJECTS or (module, name) in SAVE_OBJECTS:
             # The following code piece is deprecated starting from
             # db version 1.7.0. It will be removed in one of the succeeding
@@ -1048,8 +1010,8 @@ class Studies(dict[str, list[str]]):
     def __getstate__(self) -> Studies:
         """Return the object to pickle as the instance's contents.
 
-        ``__getstate__`` is needed, since by default it returns ``None`` for
-        ``dict`` classes and then ``__setstate__`` would not be called.
+        This method is needed, since by default it returns `None` for `dict`
+        classes and then '__setstate__' would not be called.
         """
         return self
 
@@ -1069,7 +1031,7 @@ class Topics(dict[str, list]):
     def __getstate__(self) -> Topics:
         """Return the object to pickle as the instance's contents.
 
-        ``__getstate__`` is needed, since by default it returns ``None`` for
-        ``dict`` classes and then ``__setstate__`` would not be called.
+        This method is needed, since by default it returns `None` for `dict`
+        classes and then '__setstate__' would not be called.
         """
         return self

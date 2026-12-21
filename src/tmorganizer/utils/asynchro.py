@@ -36,7 +36,7 @@ class MonitorThread(threading.Thread):
     # ========== #
 
     def wait(self, timeout: float | None = None) -> bool:
-        """Block until release() is called; return False on a timeout.
+        """Block until release() is called; return `False` on a timeout.
 
         The release flag is cleared before returning.
         """
@@ -51,7 +51,10 @@ class MonitorThread(threading.Thread):
         self.stop.set()
 
     def terminate(self) -> None:
-        """Terminate the thread, unblock all waits and set ``terminated``."""
+        """Terminate the thread and unblock all waits.
+
+        This sets :attr:`terminated`.
+        """
         self.terminated = True
         self.stop.set()
 

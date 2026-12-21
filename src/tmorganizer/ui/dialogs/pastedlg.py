@@ -21,7 +21,7 @@ if TYPE_CHECKING:
 class PasteDialog(wx.Dialog):
     """Dialog to choose where to paste: before, in or after the node.
 
-    :param do_add: Also ask for title, amount and type of new nodes.
+    With ``do_add``, it also asks for title, amount and type of new nodes.
     """
 
     def __init__(

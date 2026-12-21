@@ -1,4 +1,4 @@
-"""Test suite; puts ``src`` on ``sys.path`` so the package imports."""
+"""Test suite; puts 'src' on :data:`sys.path` so the package imports."""
 
 import sys
 from pathlib import Path

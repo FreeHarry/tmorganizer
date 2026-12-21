@@ -186,7 +186,7 @@ class NodeManager(wx.Dialog):
     ) -> None:
         """Let the user choose the columns the search looks into.
 
-        :param init: Only set the label of the tool.
+        With ``init``, only the label of the tool is set.
         """
         choices = [c.label for c in self.nodelist.columns]
         if not init:
@@ -561,9 +561,9 @@ class NodeManager(wx.Dialog):
     def get_search_func(
         self, filterstr: str
     ) -> Callable[[str], re.Match[str] | None] | None:
-        """Return the match function for ``filterstr``, or None.
+        """Return the match function for ``filterstr``, or `None`.
 
-        None means no text filter, or an invalid regular expression.
+        `None` means no text filter, or an invalid regular expression.
         """
         flags = 0
         if not conf.opt["nlist/searchOpt"]["matchcase"]:
@@ -602,7 +602,7 @@ class NodeManager(wx.Dialog):
         self.SetTitle(f"{self.stdtitle} [{subtitle}]")
 
     def get_filter_func(self, func_id: int) -> Callable[[Node], bool] | None:
-        """Return the date filter for ``func_id``; None filters nothing."""
+        """Return the date filter for ``func_id``; `None` filters nothing."""
         today = datetime.date.today()
         curweek = today - datetime.timedelta(today.weekday())
         if func_id == 0:

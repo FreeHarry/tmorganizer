@@ -23,8 +23,8 @@ if TYPE_CHECKING:
 class AllocFilterDialog(wx.Dialog):
     """Non-modal dialog to filter the students of the allocation list.
 
-    :param updatefunc: Called without arguments after each change, to apply it
-        at once.
+    ``updatefunc`` is called without arguments after each change, to apply it
+    at once.
     """
 
     def __init__(

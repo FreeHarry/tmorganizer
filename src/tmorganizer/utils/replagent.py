@@ -27,16 +27,15 @@ class Replacer:
         escape_var_chars: bool = False,
         additional_esc_seq: dict | None = None,
     ) -> None:
-        r"""Set the replace levels and escaping.
+        """Set the replace levels and escaping.
 
-        :param initial_level: The initial (start) level.
-        :param replace_levels: The compiled patterns of the increasing replace
-            levels.
-        :param escape_var_chars: If True, escape the chars inside variable
-            values.
-        :param additional_esc_seq: Additional escape sequences in text, like
-            {char code point: replacement, ..}; '&', '<' and '>' are always
-            replaced. Default is {ord("\n"): "<br>"}.
+        ``replace_levels`` are the compiled patterns of the increasing levels,
+        ``initial_level`` is the first to use. With ``escape_var_chars``, the
+        chars inside variable values are escaped.
+
+        ``additional_esc_seq`` holds more escape sequences like {char code
+        point: replacement, ..}; '&', '<' and '>' are always replaced. The
+        default replaces newlines with '<br>'.
         """
         if additional_esc_seq is None:
             additional_esc_seq = {ord("\n"): "<br>"}
@@ -55,10 +54,9 @@ class Replacer:
     # ========== #
 
     def __replacer(self, matchobj: re.Match, level: int) -> str:
-        """Replace function for re.sub; recurses into the replace levels.
+        """Return the replacement for a match; recurses into the replace levels.
 
-        :param matchobj: The current regex match object.
-        :param level: The current replace level.
+        Used as function for :func:`re.sub`. ``level`` is the current level.
         """
         if level >= self.__max_level:
             var = matchobj.group("var")

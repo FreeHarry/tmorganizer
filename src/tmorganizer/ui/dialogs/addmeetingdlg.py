@@ -27,8 +27,7 @@ if TYPE_CHECKING:
 class AddMeetingDialog(wx.Dialog):
     """Dialog to add meetings from a model in a weekly or monthly pattern.
 
-    :param pydt_start: The first date; today if None.
-    :param pydt_end: The last date; today if None.
+    The first and last date default to today.
     """
 
     def __init__(

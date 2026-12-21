@@ -161,7 +161,7 @@ class NodeList(baselist.BaseList):
             self.assistant_checker = name
 
     def is_assistant(self, data: units.Node) -> bool | None:
-        """Return True if the checked name is an assistant of ``data``."""
+        """Return `True` if the checked name is an assistant of ``data``."""
         if (
             self.assistant_checker
             and self.assistant_checker in data.assistants

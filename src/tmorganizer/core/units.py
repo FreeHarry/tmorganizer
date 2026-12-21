@@ -31,10 +31,10 @@ if TYPE_CHECKING:
 def get_student2node(
     node_or_name: Node | tuple, students: sets.Students | None = None
 ) -> Student:
-    """Return the referenced student to the given node or name.
+    """Return the student of the given node or name.
 
-    :param node_or_name: Instance of class Node or a name tuple.
-    :param students: If None use it from current active project.
+    An unknown name gets a new student. Without ``students``, those of the
+    active project are used.
     """
     if students is None:
         students = conf.get_active_project().students
@@ -67,11 +67,17 @@ def get_study_str(
     mode: int = 0,
     studies: Studies | None = None,
 ) -> str:
-    """Return the study string to the given study source and number.
+    """Return the text for a study.
 
-    :param mode: 0: only the study name; 1: source, number and point (the id);
-        2: source, number, point and name; 3: source, number and name.
-    :param studies: If None use it from current active project.
+    ``study`` starts at 1; ``point`` is 0 if there is none. ``mode`` is one of:
+
+    - 0: only the study name
+    - 1: source, number and point (the id)
+    - 2: source, number, point and name
+    - 3: source, number and name
+
+    An unknown study has no name. Without ``studies``, those of the active
+    project are used.
     """
     if studies is None:
         studies = conf.get_active_project().properties["studies"]
@@ -103,9 +109,9 @@ def get_study_str(
 def get_blocker(
     node: Node, mblocker: sets.MeetingBlocker | None = None
 ) -> str | None:
-    """Return the blocker comment if the given node is blocked. Otherwise None.
+    """Return the blocker comment of ``node``, or `None` if not blocked.
 
-    :param mblocker: If None use it from current active project.
+    Without ``mblocker``, that of the active project is used.
     """
     if mblocker is None:
         mblocker = conf.get_active_project().mblocker
@@ -116,10 +122,10 @@ def get_blocker(
 
 
 def week_of_month(dt: datetime.datetime, full: bool = True) -> int:
-    """Return the week of the month to the given date.
+    """Return the week of a date within its month, starting at 1.
 
-    :param full: If True, the first week have to be a full week and the days
-        before are counted to the last week of the previous month.
+    With ``full``, the first week has to be a full week; the days before count
+    to the last week of the previous month.
     """
     firstdaydate = dt.replace(day=1)
     weekday = firstdaydate.weekday()
@@ -160,7 +166,7 @@ class Base(ablib.etc.Comparable):
     # ========== #
 
     def _cmpkey(self) -> int | tuple:
-        """Return the key that ``ablib.etc.Comparable`` compares."""
+        """Return the key that :class:`ablib.etc.Comparable` compares."""
         return self.get_id()
 
     # ========== #
@@ -179,12 +185,11 @@ class Base(ablib.etc.Comparable):
         exclude: bool = False,
         respect_dict_order: bool = False,
     ) -> list:
-        """Return a compare buffer (list) object of attribute values.
+        """Return the attribute values for comparing, sorted by attribute name.
 
-        :param attr_names: If not empty, only the given names are considered.
-        :param exclude: If True, the given attributes are excluded; else they
-            are included.
-        :param respect_dict_order: If True the order of dict is also respected.
+        With ``attr_names``, only these attributes are included, or left out
+        with ``exclude``. ``respect_dict_order`` also compares the order of
+        dicts.
         """
         if attr_names is None:
             attr_names = []
@@ -224,7 +229,7 @@ class Base(ablib.etc.Comparable):
         return self.get_name_lower() == (name[0].lower(), name[1].lower())
 
     def has_name(self) -> bool:
-        """Return True if object has a name and False if not."""
+        """Return `True` if object has a name and `False` if not."""
         return bool(self.name[0] or self.name[1])
 
     # ========== #
@@ -250,12 +255,10 @@ class Student(Base):
     ) -> None:
         """Set the given attributes; all others start empty.
 
-        :param name: Tuple of students familyname and firstname.
-        :param phone_no: Phone number as string.
-        :param mailto: Mail address (various can be separated with ',').
-        :param groups: A set of strings that define the groups to that belongs
-            the student. If the group name is a number, it represents one of the
-            standard groups; see conf.STUDENT_GROUPS.
+        ``name`` is a tuple of family name and first name. ``mailto`` can hold
+        several addresses, separated with ','. A number in ``groups`` stands for
+        one of the :data:`conf.STUDENT_GROUPS`, a string for a user-defined
+        group.
         """
         self.name = name
         self.phone_no = phone_no
@@ -301,11 +304,9 @@ class Student(Base):
     def get_unique_attr(
         self, as_dict: bool = False
     ) -> dict[str, str] | list[tuple[str, str]]:
-        """Return the student's unique attributes as (name, value) pairs.
+        """Return the student's unique attributes, named 's_*'.
 
-        Each unique attribute name starts with 's_'.
-
-        :param as_dict: If True, return it as a dict.
+        Return (name, value) pairs, or a dict of them with ``as_dict``.
         """
         unique_attr = [
             (r"s_name", self.get_name_str()),
@@ -358,10 +359,7 @@ class Student(Base):
         return "; ".join(self.get_groups_str_list())
 
     def get_groups_str_list(self, only_user_defined: bool = False) -> list:
-        """Return the group names as list.
-
-        :param only_user_defined: If True, returns only user defined groups.
-        """
+        """Return the group names, optionally only the user-defined ones."""
         slist = []
         for g in self.groups:
             if not only_user_defined and isinstance(g, int):
@@ -395,10 +393,10 @@ class Student(Base):
     def get_gui_img(
         self, getter: Callable[[str, bool], int] = imglib.pos
     ) -> int:
-        """Return the correct image for a gui control.
+        """Return the student's image for a gui control.
 
-        :param getter: The getter of the module ``imglib`` to control the type
-            of the returned image. Default is ``imglib.pos``.
+        ``getter`` is a function of :mod:`imglib` and controls the type of the
+        image.
         """
         if self.is_female():
             name = "student-female"
@@ -428,9 +426,9 @@ class Student(Base):
         return None
 
     def get_absences_str(self, with_expired: bool = False) -> str:
-        """Return a string representing all absence dates.
+        """Return all absence dates as text.
 
-        :param with_expired: If True expired absences are included.
+        Expired absences are only included with ``with_expired``.
         """
         if not self.absences:
             return ""
@@ -450,31 +448,31 @@ class Student(Base):
     # ========== #
 
     def is_empty(self) -> bool:
-        """Check whether object is empty; True if student has no name."""
+        """Check whether object is empty; `True` if student has no name."""
         return not (self.name[0] or self.name[1])
 
     def is_active(self) -> bool:
-        """Return True if the student is in active mode."""
+        """Return `True` if the student is in active mode."""
         return self.mode == 1
 
     def is_passive(self) -> bool:
-        """Return True if the student is in passive mode."""
+        """Return `True` if the student is in passive mode."""
         return self.mode == 2
 
     def is_archived(self) -> bool:
-        """Return True if the student is in archived mode."""
+        """Return `True` if the student is in archived mode."""
         return self.mode == 3
 
     def is_male(self) -> bool:
-        """Return True if student is male."""
+        """Return `True` if student is male."""
         return self.male and not self.female
 
     def is_female(self) -> bool:
-        """Return True if student is female."""
+        """Return `True` if student is female."""
         return self.female and not self.male
 
     def is_undefined(self) -> bool:
-        """Return True if student is undefined."""
+        """Return `True` if student is undefined."""
         return not self.female and not self.male
 
 
@@ -495,11 +493,8 @@ class Node(Base):
     ) -> None:
         """Set the given attributes; the node starts without relatives.
 
-        :param title: The title of the node.
-        :param name: Tuple of students familyname and firstname.
-        :param scheme: The node scheme.
-        :param comment: The node comment.
-        :param length: See method Node.reset_length() for details.
+        ``name`` is a tuple of family name and first name. See
+        :meth:`reset_length` for ``length``.
         """
         self.title = title
         self.title_id = 0  # The id of the title if set from topic catalog
@@ -546,10 +541,7 @@ class Node(Base):
     # ========== #
 
     def iter_all(self, include_self: bool = False) -> Iterator[Node]:
-        """Iterate through all children and sub children from this object.
-
-        :param include_self: Include the current node.
-        """
+        """Iterate through all descendants, optionally after this node."""
         if include_self:
             yield self
         for child in self.children:
@@ -559,10 +551,10 @@ class Node(Base):
     def iter_all2(
         self, index: tuple = (), include_self: bool = False
     ) -> Iterator[tuple[tuple, Node]]:
-        """Iterate through all descendants, yielding (index, node) tuples.
+        """Iterate through all descendants as (index, node) tuples.
 
-        :param index: The start index; is normally an empty tuple.
-        :param include_self: Include the current node.
+        ``index`` is the start index, normally an empty tuple. With
+        ``include_self``, this node comes first.
         """
         if include_self:
             yield self.get_index(), self
@@ -584,11 +576,9 @@ class Node(Base):
         self.assistants = {}
 
     def add_child(self, child: Node, pos: int | None = None) -> None:
-        """Add a child to this object and become the child's parent.
+        """Add a child to this node and become the child's parent.
 
-        :param child: Any object that inherited from Node().
-        :param pos: The inserting position; if None child will be append.
-            Negative indices are forbidden.
+        Without ``pos``, it is appended. Negative positions are forbidden.
         """
         child.parent = self
         if pos is not None:
@@ -599,10 +589,7 @@ class Node(Base):
             self.children.append(child)
 
     def delete_child(self, child: Node) -> None:
-        """Delete the given child from children.
-
-        :param child: Any object that inherited from Node().
-        """
+        """Delete the given child from the children."""
         self.children.remove(child)
         self.reset_children_pos(child.pos)
 
@@ -643,10 +630,9 @@ class Node(Base):
         self.assistants.update(assistant_tuples)
 
     def reset_length(self, str_or_int: int | str = 0) -> None:
-        """Set/reset the assignment length as a tuple like (minutes, lstring).
+        """Set the assignment length as a tuple like (minutes, lstring).
 
-        :param str_or_int: Can be a length string or a number of minutes as
-            integer. Is the value a pure number the lstring is set as empty!
+        If ``str_or_int`` is a pure number of minutes, lstring is set as empty!
         """
         try:
             self.length = (int(str_or_int or 0), "")
@@ -667,11 +653,9 @@ class Node(Base):
     def get_unique_attr(
         self, as_dict: bool = False
     ) -> dict[str, str] | list[tuple[str, str]]:
-        """Return the node's unique attributes as (name, value) pairs.
+        """Return the node's unique attributes, named 'n_*'.
 
-        Each unique attribute name starts with 'n_'.
-
-        :param as_dict: If True, return it as a dict.
+        Return (name, value) pairs, or a dict of them with ``as_dict``.
         """
         dt = self.get_dt()
         exact_dt = self.get_exact_dt()
@@ -776,10 +760,7 @@ class Node(Base):
         return (*self.parent.get_relation_id(), idstr)
 
     def get_relation_id_str(self, sep: str = "/") -> str:
-        """Get the relation id of this node as string.
-
-        :param sep: Separator between the relation id parts.
-        """
+        """Return the parts of the relation id, joined with ``sep``."""
         return sep.join(str(i) for i in self.get_relation_id())
 
     def get_room(self) -> int:
@@ -800,9 +781,9 @@ class Node(Base):
         return ""
 
     def get_top(self) -> Node:
-        """Return the top level node for this object.
+        """Return the top level node.
 
-        :raises AttributeError: If the node has no parent.
+        Raise :exc:`AttributeError` if this node has no parent.
         """
         if not self.parent:
             raise AttributeError("Node has no top node.")
@@ -839,10 +820,9 @@ class Node(Base):
         to_fwd: bool = False,
         default: datetime.datetime | None = conf.MIN_OUT_DATE,
     ) -> datetime.datetime | None:
-        """Return the datetime of the top level node.
+        """Return the datetime of the top level node, or ``default``.
 
-        :param to_fwd: If True, returns dt reduced to the first weekday.
-        :param default: The default returned if no datetime was found.
+        With ``to_fwd``, it is reduced to the first day of the week.
         """
         dt = getattr(self.__get_top_or_self("dt"), "dt", None)
         if dt is None:
@@ -873,9 +853,9 @@ class Node(Base):
         return top.get_dt() + datetime.timedelta(minutes=minutes)
 
     def get_wx_dt(self, to_fwd: bool = False) -> wx.DateTime:
-        """Return dt as wx.DateTime object.
+        """Return dt as :class:`wx.DateTime`.
 
-        :param to_fwd: See self.get_dt().
+        See :meth:`get_dt` for ``to_fwd``.
         """
         return ubase.conv_pydt2wxdt(self.get_dt(to_fwd))
 
@@ -884,9 +864,9 @@ class Node(Base):
         return ubase.conv_pydt2wxdt(self.get_exact_dt())
 
     def get_dt_str(self, form: str, to_fwd: bool = False) -> str:
-        """Return dt as string formed with given format.
+        """Return dt formatted with ``form``.
 
-        :param to_fwd: See self.get_dt().
+        See :meth:`get_dt` for ``to_fwd``.
         """
         return ubase.uts(self.get_dt(to_fwd), form)
 
@@ -957,12 +937,14 @@ class Node(Base):
         return fullname
 
     def get_trimmed_title(self, dt_mode: int = 0, t_mode: int = 0) -> str:
-        """Return the trimmed title with meeting type, length and time.
+        """Join meeting type, title and length, optionally with the time.
 
-        :param dt_mode: 0> without dt string 1> with dt string for meeting
-            nodes.
-        :param t_mode: 0> without time string, except it is set globally 1> with
-            time string for all nodes 2> no time string at all.
+        With 1 as ``dt_mode``, meeting nodes start with their datetime.
+        ``t_mode`` is one of:
+
+        - 0: with time only if it is set globally
+        - 1: with time for all nodes
+        - 2: without time
         """
         is_mnode = isinstance(self, MNode)
         hide_title = is_mnode and conf.opt["display/hideMtgTitle"]
@@ -1089,27 +1071,27 @@ class Node(Base):
     def get_as_combi(
         self, deepcopy: bool = False, students: sets.Students | None = None
     ) -> agents.Combi:
-        """Get this node as a combi node-student object.
+        """Combine this node with its student.
 
-        :param deepcopy: If True build a deepcopy of it inside the Combi object.
-        :param students: See function get_student2node().
+        ``deepcopy`` makes copies of both. See :func:`get_student2node` for
+        ``students``.
         """
         student = get_student2node(self, students)
         return agents.Combi(student, self, deepcopy)
 
     def get_student(self, students: sets.Students | None = None) -> Student:
-        """Get the referenced student to this node.
+        """Return the student of this node.
 
-        :param students: See function get_student2node().
+        See :func:`get_student2node` for ``students``.
         """
         return get_student2node(self, students)
 
     def get_assistant_students(
         self, students: sets.Students | None = None
     ) -> list[Student]:
-        """Get the referenced students to the node assistants.
+        """Return the students of the assistants.
 
-        :param students: See function get_student2node().
+        See :func:`get_student2node` for ``students``.
         """
         if not self.assistants:
             return []
@@ -1122,18 +1104,17 @@ class Node(Base):
         return not ((self.name[0] or self.name[1]) or self.assistants)
 
     def is_blocked(self) -> bool:
-        """Return True if the object is blocked."""
+        """Return `True` if the object is blocked."""
         return get_blocker(self) is not None
 
     def is_equal_structure(
         self, node: Node, ign_duplicates: bool = False
     ) -> bool:
-        """Check whether the own structure equals that of ``node``.
+        """Check whether types and indexes equal those below ``node``.
 
-        Only the common part is compared: a structure with extra nodes at
-        the end still counts as equal, since an update adds them.
-
-        :param ign_duplicates: If True, ignore duplicates for checking.
+        Only the common part is compared: a structure with extra nodes at the
+        end still counts as equal, since an update adds them. ``ign_duplicates``
+        leaves duplicates out.
         """
 
         def checker(n: Node) -> bool:
@@ -1147,34 +1128,25 @@ class Node(Base):
         return True
 
     def is_dt_in_future(self, tolerance: int | None = None) -> bool:
-        """Check whether dt is in future.
-
-        :param tolerance: Tolerance in days (positive or negative).
-        """
+        """Check whether dt plus ``tolerance`` days is in the future."""
         dt = self.get_dt()
         if tolerance:
             dt += datetime.timedelta(tolerance)
         return dt > datetime.datetime.today()
 
     def is_dt_in_past(self, tolerance: int | None = None) -> bool:
-        """Check whether dt is in past.
-
-        :param tolerance: Tolerance in days (positive or negative).
-        """
+        """Check whether dt minus ``tolerance`` days is in the past."""
         dt = self.get_dt()
         if tolerance:
             dt -= datetime.timedelta(tolerance)
         return dt < datetime.datetime.today()
 
     def is_notified(self) -> bool:
-        """Return True if node's notifications are mailed."""
+        """Return `True` if node's notifications are mailed."""
         return bool(self.notified)
 
     def is_notified_in_period(self, days_before_node: int) -> bool:
-        """Return True if notified within the given days before the node.
-
-        :param days_before_node: Number of days.
-        """
+        """Check for a notification in the given days before the node."""
         if self.notified:
             period_start = self.get_dt() - datetime.timedelta(days_before_node)
             for d in self.notified:
@@ -1228,7 +1200,10 @@ class JNode(Node):
     # ========== #
 
     def build_duplicate(self) -> JNode | None:
-        """Build and returns a duplicate of itself, or None if not possible."""
+        """Add a duplicate of this node as its child.
+
+        Return the duplicate, or `None` if not possible.
+        """
         if not isinstance(self.parent, JNode) and len(self.children) < 2:
             dnode = self.get_deepcopy()
             dnode.children = []
@@ -1273,9 +1248,9 @@ class MNode(Node):
         comment: str = "",
         length: int | str = "",
     ) -> None:
-        """Set the given attributes; see class Node for the others.
+        """Set the given attributes; see :class:`Node` for the others.
 
-        :param dt: A datetime.datetime object.
+        Without ``dt``, it is :data:`conf.MIN_OUT_DATE`.
         """
         super().__init__(title, name, scheme, comment, length)
 

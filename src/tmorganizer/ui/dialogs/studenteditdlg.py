@@ -89,7 +89,7 @@ def build_combined_student_groups(students: list) -> dict:
 class StudentEditDialog(wx.Dialog):
     """Dialog to create or edit ``students``; mixed values show as jokers.
 
-    :param duplicate: The student is a copy, so it is always new.
+    ``duplicate`` means that the student is a copy, so it is always new.
     """
 
     def __init__(
@@ -191,9 +191,10 @@ class StudentEditDialog(wx.Dialog):
         self.SetTitle(title)
 
     def reset_students(self) -> int:
-        """Apply the changes; mixed values stay untouched.
+        """Apply the changes and return a dialog code; mixed values stay.
 
-        :return: ``ID_UPDATE``, ``ID_UNCHANGED`` or ``ID_CANCEL`` if refused.
+        It is :data:`ID_UPDATE`, :data:`ID_UNCHANGED`, or :data:`ID_CANCEL` if
+        refused.
         """
         (
             name,

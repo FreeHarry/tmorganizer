@@ -466,11 +466,11 @@ class EmailNotification(Email):
     ) -> bool | None:
         """Let the user choose notifications for ``nodes`` and send them.
 
-        Return True if at least one mail was sent, False if none, and None if
-        the user cancelled or chose nothing.
+        With ``check_notify_state``, only nodes not notified yet are
+        preselected, and the user is asked before notifying again.
 
-        :param check_notify_state: If True, preselect only nodes not notified
-            yet and ask before notifying again.
+        Return `True` if at least one mail was sent, `False` if none, and `None`
+        if the user cancelled or chose nothing.
         """
         combis = [n.get_as_combi() for n in nodes]
 

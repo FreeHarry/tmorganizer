@@ -44,7 +44,7 @@ def set_stc_linenum_margin_width(
 class PropertiesDialog(wx.Dialog):
     """Dialog to edit the project properties, one page per topic.
 
-    :param page: The page to show; the last one if None.
+    Without ``page``, the last one is shown.
     """
 
     def __init__(
@@ -340,7 +340,7 @@ class Categories(wx.Panel):
         self.categorylist.SetFocus()
 
     def is_list_name_existing(self, category: int, typ: int, name: str) -> bool:
-        """Return True and tell the user if ``name`` exists already."""
+        """Return `True` and tell the user if ``name`` exists already."""
         names = []
         for _item_id, data in self.categorylist.iter_data():
             if (
@@ -842,7 +842,7 @@ class Topics(wx.Panel):
         self.cmb1.Thaw()
 
     def is_category_existing(self, category: str) -> bool:
-        """Return True and tell the user if ``category`` exists already."""
+        """Return `True` and tell the user if ``category`` exists already."""
         if category not in self.topics:
             return False
         msgdlg = wx.MessageDialog(

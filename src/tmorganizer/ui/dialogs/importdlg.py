@@ -106,8 +106,7 @@ class ImportList(baselist.BaseList):
 class ImportDialog(wx.Dialog):
     """Dialog to choose the meetings to import, with day, time and lengths.
 
-    :param epubdata: The (meeting, metadata) tuples of the workbooks.
-    :param mtyp: The meeting type of the imported meetings.
+    ``epubdata`` holds the (meeting, metadata) tuples of the workbooks.
     """
 
     def __init__(

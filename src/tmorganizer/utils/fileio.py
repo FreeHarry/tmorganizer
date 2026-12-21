@@ -24,12 +24,10 @@ if TYPE_CHECKING:
 def read_csv(
     path: str | Path, row_visitor: Callable[[dict[str, str]], list | None]
 ) -> list:
-    """Read the given ``csv-file`` with ``row_visitor``.
+    """Return the processed rows of a csv file as a two-dimensional list.
 
-    The ``row_visitor`` takes a row and returns its processed cells, or
-    ``None`` to skip the row.
-
-    Return a two-dimensional list of processed rows.
+    ``row_visitor`` takes a row and returns its processed cells, or `None` to
+    skip the row.
     """
     rows = []
     with Path(path).open(newline="", encoding="utf-8") as csvfile:

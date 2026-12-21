@@ -3,7 +3,7 @@
 Remarks:
 - The regular expressions within the models can also be a list of regular
 expressions!
-- Searching for ``title`` and ``scheme`` based on the following text assumptions
+- Searching for 'title' and 'scheme' based on the following text assumptions
 regarding the assignment definition in the meeting program. It can have the
 format:
 - 'Title(Minutes):Scheme' or

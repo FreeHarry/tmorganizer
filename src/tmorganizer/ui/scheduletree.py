@@ -183,7 +183,7 @@ class ScheduleTree(basetree.BaseTree):
     def __get_dragwin(self) -> dragging.DragWindow:
         """Return the drag window.
 
-        :raises RuntimeError: If no drag is in progress.
+        Raise :exc:`RuntimeError` if there is no drag.
         """
         if self.dragwin is None:
             raise RuntimeError("No dragging in progress.")
@@ -345,7 +345,10 @@ class ScheduleTree(basetree.BaseTree):
         srcwin: AllocationList | ScheduleTree,
         item: int | wx.dataview.DataViewItem,
     ) -> bool:
-        """Create the drag window. Returns False if there is nothing to drag."""
+        """Create the drag window.
+
+        Return `False` if there is nothing to drag.
+        """
         if not wx.GetMouseState().LeftIsDown():
             return False  # already released
         # Tree items come from the tree, indices from the allocation list.
@@ -482,9 +485,8 @@ class ScheduleTree(basetree.BaseTree):
     ) -> bool:
         """Copy type, names and study of ``srcnode`` to ``dstnode``.
 
-        A node in the future becomes unnotified.
-
-        :param title: Copy the title too.
+        A node in the future becomes unnotified. With ``title``, the title is
+        copied too.
         """
         dstnode.typ = srcnode.typ
         dstnode.name = srcnode.name
@@ -510,7 +512,7 @@ class ScheduleTree(basetree.BaseTree):
     ) -> bool | None:
         """Swap the chosen attributes of two nodes.
 
-        Return True if swapped, False if stopped by conflicts, None if
+        Return `True` if swapped, `False` if stopped by conflicts, `None` if
         cancelled.
         """
         node1 = srcnode.get_deepcopy()
@@ -567,10 +569,10 @@ class ScheduleTree(basetree.BaseTree):
         dragdata: agents.Allocator | None = None,
         force_allocate: bool = False,
     ) -> None:
-        """Allocate or swap the dragged data onto ``dropdata``.
+        """Allocate or swap the dragged data onto ``dropdata`` at ``dropitem``.
 
-        :param dragdata: The dragged data; the drag window's data if None.
-        :param force_allocate: Allocate inside the tree instead of swapping.
+        Without ``dragdata``, that of the drag window is used.
+        ``force_allocate`` allocates inside the tree instead of swapping.
         """
         dragwin = self.__get_dragwin()
         if dragdata is None:
@@ -602,7 +604,7 @@ class ScheduleTree(basetree.BaseTree):
         self.mainwin.set_modify(True)
 
     def is_valid_drop_data(self, dropdata: agents.Allocator) -> bool:
-        """Return False for a drop on itself or on the student's absence."""
+        """Return `False` for a drop on itself or on the student's absence."""
         dragwin = self.__get_dragwin()
         dragdata = dragwin.data
         dragstudent = dragdata.s

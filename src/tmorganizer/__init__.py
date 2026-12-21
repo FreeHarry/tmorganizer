@@ -4,7 +4,7 @@ The package represents an organizer for theocratic meetings of Jehovah's
 Witnesses.
 
 Pay attention to have this metadata not in contradiction to the information
-within ``pyproject.toml``.
+within 'pyproject.toml'.
 """
 
 from __future__ import annotations
@@ -72,7 +72,7 @@ PKG_INFO: PkgInfo = {
 
 
 class PkgInfo(TypedDict):
-    """The package metadata, see ``PKG_INFO``."""
+    """The package metadata, see :data:`PKG_INFO`."""
 
     name: str
     title: str

@@ -108,7 +108,7 @@ class NameDialog(wx.Dialog):
     def set_name_collision_func(
         self, func: Callable[[str], bool] | None = None
     ) -> None:
-        """Set ``func``, which returns True if the new name is taken."""
+        """Set ``func``, which returns `True` if the new name is taken."""
         self.name_collision_func = func
 
     def get_value(self) -> str:

@@ -28,8 +28,8 @@ if TYPE_CHECKING:
 class AbsenceEditDialog(wx.Dialog):
     """Dialog to edit students, date range and comment of absences.
 
-    No start or end date means the selected absences differ there. A
-    ``conf.JOKER`` comment means differing comments.
+    No start or end date means the selected absences differ there. The comment
+    :data:`conf.JOKER` means differing comments.
     """
 
     def __init__(
@@ -227,14 +227,14 @@ class AbsenceEditDialog(wx.Dialog):
         return self.students
 
     def get_start_date(self) -> datetime.date | None:
-        """Return the start date, or None if unset."""
+        """Return the start date, or `None` if unset."""
         wxdt1 = self.dpc1.GetValue()
         if not wxdt1.IsValid():
             return None
         return ubase.conv_wxdt2pydt(wxdt1).date()
 
     def get_end_date(self) -> datetime.date | None:
-        """Return the end date, or None if unset."""
+        """Return the end date, or `None` if unset."""
         wxdt2 = self.dpc2.GetValue()
         if not wxdt2.IsValid():
             return None

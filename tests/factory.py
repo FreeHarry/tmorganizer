@@ -31,7 +31,7 @@ TOPICS = {"Public talks": ["Hope for everyone", "Joy in giving", "Peace"]}
 
 
 def present[T](value: T | None) -> T:
-    """Return ``value``; fail the test if it is ``None``."""
+    """Return ``value``; fail the test if it is `None`."""
     assert value is not None
     return value
 

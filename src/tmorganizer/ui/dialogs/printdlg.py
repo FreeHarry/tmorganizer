@@ -163,7 +163,7 @@ class TemplateListCtrl(baselist.BaseList):
 class ChoiceTemplateDialog(wx.Dialog):
     """Dialog to choose a print template and what to print.
 
-    :param templates: Tuples (path, name, is standard).
+    ``templates`` holds tuples (path, name, is standard).
     """
 
     def __init__(
@@ -523,11 +523,11 @@ class ChoiceTemplateDialog(wx.Dialog):
         return self.sel_history.last_atypes(template, last_prio)
 
     def is_ignore_fg_bg_colors(self) -> bool:
-        """Return True to print without colours."""
+        """Return `True` to print without colours."""
         return bool(self.cb1.GetValue())
 
     def is_save_pdf_to_path(self) -> bool:
-        """Return True to save the PDF to a path."""
+        """Return `True` to save the PDF to a path."""
         return bool(self.cb2.GetValue())
 
 

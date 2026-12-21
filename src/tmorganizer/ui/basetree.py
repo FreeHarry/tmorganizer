@@ -24,8 +24,9 @@ if TYPE_CHECKING:
 class Column:
     """Column of a tree: label, width, alignment and value accessors.
 
-    :param typ: The value type, "string" or "bool".
-    :param bmp_name: The name of the header image in ``imglib``.
+    ``getter`` and ``setter`` read and change the value of a node. ``typ`` is
+    the value type, 'string' or 'bool'. ``bmp_name`` is the header image in
+    :mod:`imglib`.
     """
 
     def __init__(
@@ -50,8 +51,9 @@ class Column:
 class Level:
     """Tree item that links a data object to its position in the tree.
 
-    :param pos: The indentation level; the root is 0.
-    :param container: If True, the level may have children.
+    ``pos`` is the indentation level; the root is 0. Without ``name``, the
+    column getters provide the text. Only a ``container`` may have children.
+    ``image`` is used if ``data`` has none.
     """
 
     def __init__(
@@ -81,17 +83,14 @@ class Level:
     def get_data(self) -> Node:
         """Return the data object; only the root level has none.
 
-        :raises ValueError: If the level has no data.
+        Raise :exc:`ValueError` if there is none.
         """
         if self.data is None:
             raise ValueError("The level has no data.")
         return self.data
 
     def add_child(self, child: Level) -> None:
-        """Append ``child``.
-
-        :raises TypeError: If this level is no container.
-        """
+        """Append ``child``; raise :exc:`TypeError` if this is no container."""
         if not self.is_container():
             raise TypeError("Object isn't a container")
         self.children.append(child)
@@ -114,7 +113,7 @@ class Level:
         yield from self.children
 
     def right(self) -> Level | None:
-        """Return the first child, or None."""
+        """Return the first child, or `None`."""
         try:
             return self.children[0]
         except IndexError:
@@ -534,7 +533,7 @@ class BaseTree(wx.dataview.DataViewCtrl):
             self.post_selection_changed_event(item)
 
     def get_selected_item(self) -> wx.dataview.DataViewItem | None:
-        """Return the selected item, or None."""
+        """Return the selected item, or `None`."""
         item = self.GetSelection()
         if not item.IsOk():
             return None
@@ -547,7 +546,7 @@ class BaseTree(wx.dataview.DataViewCtrl):
         return [item for item, level in self.iter_selection_tops()]
 
     def get_selected_level(self) -> Level | None:
-        """Return the level of the selected item, or None."""
+        """Return the level of the selected item, or `None`."""
         item = self.GetSelection()
         if not item.IsOk():
             return None
@@ -560,7 +559,7 @@ class BaseTree(wx.dataview.DataViewCtrl):
         return [level for item, level in self.iter_selection_tops()]
 
     def get_selected_level_data(self) -> Node | None:
-        """Return the data of the selected item, or None."""
+        """Return the data of the selected item, or `None`."""
         item = self.GetSelection()
         if not item.IsOk():
             return None

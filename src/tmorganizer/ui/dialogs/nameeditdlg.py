@@ -553,8 +553,8 @@ class NameEditDialog(wx.Dialog):
 class NameChoiceDialog(wx.Dialog):
     """Dialog to choose names from ``students``.
 
-    :param node: Shows the common assignments with its student if given.
-    :param hide_archived: Leaves archived students out.
+    With ``node``, the common assignments with its student are shown.
+    ``hide_archived`` leaves archived students out.
     """
 
     def __init__(

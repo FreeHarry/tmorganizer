@@ -242,8 +242,7 @@ class StudyEditDialog(wx.Dialog):
     def update_list(self, selnames: list | None = None) -> None:
         """Fill the list with the studies and the student's history.
 
-        :param selnames: The study texts to select; the current selection if
-            empty.
+        Without ``selnames``, the current selection is kept.
         """
         if selnames is None:
             selnames = []
@@ -292,7 +291,7 @@ class StudyEditDialog(wx.Dialog):
         return (study_src, study, study_point)
 
     def get_selected_study_source(self) -> str:
-        """Return the chosen source, or ``conf.JOKER`` for mixed ones."""
+        """Return the chosen source, or :data:`conf.JOKER` for mixed ones."""
         study_sources = conf.STUDY_SOURCES_LIST
         try:
             study_src = study_sources[self.cmb1.GetSelection()]

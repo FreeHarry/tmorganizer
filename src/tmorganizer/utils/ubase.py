@@ -67,7 +67,7 @@ _escape_map = {ord("&"): "&amp;", ord("<"): "&lt;", ord(">"): "&gt;"}
 def escape_html(s: str, additional_map: dict | None = None) -> str:
     """Return ``s`` with '&<>' escaped for safe use in html.
 
-    :param additional_map: A mapping extending the standard map.
+    ``additional_map`` extends the standard map.
     """
     if additional_map is None:
         additional_map = {}
@@ -83,7 +83,7 @@ def escape_html(s: str, additional_map: dict | None = None) -> str:
 
 
 def is_web_accessible(host: str, port: int = 80, timeout: int = 3) -> bool:
-    """Return True if the given host and port is currently accessible."""
+    """Return `True` if the given host and port is currently accessible."""
     try:
         with socket.create_connection((host, port), timeout=timeout):
             return True
@@ -92,7 +92,7 @@ def is_web_accessible(host: str, port: int = 80, timeout: int = 3) -> bool:
 
 
 def is_cloud_accessible(path: str) -> bool:
-    """Return True if the cloud of ``path`` is presumably accessible."""
+    """Return `True` if the cloud of ``path`` is presumably accessible."""
     path_lower = path.lower()
     if "dropbox" in path_lower:
         host = "www.dropbox.com"
@@ -107,9 +107,9 @@ def is_cloud_accessible(path: str) -> bool:
 
 
 def is_cloud_dir(path: str) -> bool:
-    """Return True if ``path`` is a cloud synchronized directory.
+    """Return `True` if ``path`` is a cloud synchronized directory.
 
-    Always False, if the cloud check is off in the application settings.
+    Always `False`, if the cloud check is off in the application settings.
     """
     if not conf.opt["general/cloudCheck"]:
         return False
@@ -117,7 +117,7 @@ def is_cloud_dir(path: str) -> bool:
 
 
 def is_cloud_app_running(appname: str) -> bool:
-    """Return True if ``appname`` (shell-style wildcards) is running."""
+    """Return `True` if ``appname`` (shell-style wildcards) is running."""
     _fnmatch = fnmatch.fnmatch if os.name == "nt" else fnmatch.fnmatchcase
     for p in psutil.process_iter(["name"]):
         procname = p.info["name"]
@@ -130,7 +130,7 @@ def get_cloud_dir_match(path: str) -> tuple[str, str] | tuple[None, None]:
     """Return (cloud_dir_pattern, cloud_app_name) of the first match.
 
     The patterns of cloud synchronized directories come from the application
-    settings. Without a match (None, None) is returned.
+    settings. Without a match (`None`, `None`) is returned.
     """
     _fnmatch = fnmatch.fnmatch if os.name == "nt" else fnmatch.fnmatchcase
     for line in conf.opt["general/cloudDirs"]:
@@ -141,9 +141,9 @@ def get_cloud_dir_match(path: str) -> tuple[str, str] | tuple[None, None]:
 
 
 def get_web_url_lang_domain(page: str = "") -> str:
-    """Return the tmorganizer web url for the current language.
+    """Return the web url of ``page`` for the current language.
 
-    :param page: A specific page on the domain.
+    Without ``page``, it is the url of the start page.
     """
     lang = conf.transl.language
     domain = "en"
@@ -161,8 +161,7 @@ def get_web_url_lang_domain(page: str = "") -> str:
 def get_abs_dir(path: str, cwd: Path | None = None) -> str:
     """Return ``path`` made absolute to ``cwd``; environment variables expand.
 
-    :param path: The relative path.
-    :param cwd: The wanted current working directory.
+    Without ``cwd``, the base is :data:`conf.APPDIR`.
     """
     base = str(conf.APPDIR if cwd is None else cwd)
     if os.name == "nt":
@@ -182,9 +181,9 @@ def get_files2dir(
 ) -> list[str]:
     """Return the files in a directory; environment variables expand.
 
-    :param path: The directory path.
-    :param sublevel: The sub levels for researching.
-    :param pattern: Regular expression as file filter or None.
+    ``sublevel`` is the depth of subdirectories to search. ``pattern`` is a
+    regular expression that filters the file names. The paths are relative to
+    ``path``; there are none if it doesn't exist.
     """
     absdir = Path(get_abs_dir(path))
     if absdir.exists():
@@ -212,7 +211,7 @@ def get_files2dir(
 def glob_visible(base: Path, pattern: str) -> list[Path]:
     """Return the paths below base matching pattern, without hidden ones.
 
-    ``Path.glob`` matches hidden files, unlike ``glob.glob``.
+    :meth:`pathlib.Path.glob` matches hidden files, unlike :func:`glob.glob`.
     """
     return [
         path
@@ -228,10 +227,9 @@ def remove_path(
 ) -> None:
     """Remove the given file or directory.
 
-    :param path: File or directory path.
-    :param pattern: If given, use glob for find matching files or directories.
-        More pattern can be separated with a vertical bar (|).
-    :param silent: If True, do removing in silent mode (without error raising).
+    With ``pattern``, all matching files and directories below ``path`` are
+    removed; separate several glob patterns with '|'. Without ``silent``, errors
+    are raised.
     """
     if pattern:
         paths = []
@@ -279,8 +277,7 @@ def get_tolerant_findstr(findstr: str) -> str:
 def get_enhanced_findstr(findstr: str, tolerant: bool = True) -> str:
     """Return fnmatch strings, separated with '|', as one regex pattern.
 
-    :param tolerant: If True, make it more tolerant (embedded in ``*``), if
-        needed.
+    With ``tolerant``, they are embedded in ``*``, if needed.
     """
     parts = findstr.split("|")
     if tolerant:
@@ -321,9 +318,7 @@ def validname(
 ) -> list[str] | str | tuple[str, str]:
     """Return ``name`` stripped, with space runs collapsed to one space.
 
-    :param split: If True, split the name at the first space in two components
-        and return them.
-    :param lowercase: If True, make the name lowercase.
+    With ``split``, it is split at the first space into two components.
     """
     name = re.sub(" +", " ", name.strip())
     if lowercase:
@@ -336,21 +331,14 @@ def validname(
 
 
 def joinname(names: list | tuple, sep: str = " ") -> str:
-    """Return the given names joined with ``sep``, stripped.
-
-    :param names: A tuple or list of names to be joined.
-    :param sep: The separator.
-    """
+    """Return ``names`` joined with ``sep``, stripped."""
     return sep.join(names).strip()
 
 
 def dispname(name: tuple, sep: str = " ") -> str:
-    """Return the display name; its order follows the application settings.
+    """Return the (familyname, firstname) tuple joined with ``sep``.
 
-    The order is either family name first, or first name first.
-
-    :param name: The name tuple in form of (familyname, firstname).
-    :param sep: The separator.
+    The application settings decide which name comes first.
     """
     if not conf.opt["display/familyNameFirst"]:
         name = (name[1], name[0])
@@ -360,8 +348,7 @@ def dispname(name: tuple, sep: str = " ") -> str:
 def splitname(name: str, sep: str = " ") -> list[str]:
     """Return the stripped name parts, without empty or duplicate ones.
 
-    :param name: The full name string.
-    :param sep: A string of separators. Each char will operate as a separator.
+    Each character of ``sep`` is a separator.
     """
     names = []
     for n in re.split(f"[{sep}]", name):
@@ -377,12 +364,11 @@ def abbrevname(
     cutter: str = ".",
     min_length: int = 1,
 ) -> str:
-    """Return the shortest abbreviation of all words of ``name``.
+    """Return the shortest free abbreviation of all words of ``name``.
 
-    :param name: The name string.
-    :param exclude: Abbreviations that are already taken.
-    :param cutter: A string used as cutter.
-    :param min_length: The minimal abbreviation length.
+    Abbreviations in ``exclude`` are taken; if none is free, return ``name``
+    itself. ``cutter`` ends each shortened word, which keeps at least
+    ``min_length`` chars.
     """
     if exclude is None:
         exclude = set()
@@ -527,12 +513,11 @@ def add_month2dt(
 
 
 def is_equal(obj1: object, obj2: object, _memo: set | None = None) -> bool:
-    """Return True if obj1 equals obj2, compared recursively.
+    """Return `True` if obj1 equals obj2, compared recursively.
 
-    Tuples, lists, dicts, sets and the __dict__ of objects are compared.
-
-    :param _memo: Only used internally for avoiding endless recursions, because
-        of later references to the same object or references to themselves.
+    Tuples, lists, dicts, sets and the '__dict__' of objects are compared.
+    ``_memo`` is internal: it avoids endless recursion for objects that
+    reference each other or themselves.
     """
     if _memo is None:
         _memo = set()
@@ -570,7 +555,7 @@ def is_equal(obj1: object, obj2: object, _memo: set | None = None) -> bool:
 def common_value[T](values: Sequence[T], default: T) -> T:
     """Return the value all ``values`` share, else ``default``.
 
-    :raises IndexError: If ``values`` is empty.
+    Empty ``values`` raise an :exc:`IndexError`.
     """
     first = values[0]
     return first if all(v == first for v in values[1:]) else default
@@ -611,12 +596,10 @@ def tol_sorted(items: Iterable, reverse: bool = False) -> list:
 def get_neighbor_value(
     elements: list, v: int, higher: bool = True
 ) -> int | None:
-    """Return the neighbor of ``v`` in the sorted ``elements``, or None.
+    """Return the neighbor of ``v`` in the sorted ``elements``, or `None`.
 
-    :param elements: Sorted list or tuple.
-    :param v: Current value; it need not be in ``elements``.
-    :param higher: If True return the next higher value, else the next lower
-        one.
+    It is the next higher value, or the next lower one without ``higher``.
+    ``v`` need not be in ``elements``.
     """
     down, up = None, None
     for nv in elements:
@@ -667,12 +650,8 @@ def update_history(
 ) -> None:
     """Insert or move ``item`` to ``pos`` and cut the history to ``length``.
 
-    :param items: Current history buffer (list object).
-    :param item: The new item.
-    :param length: Maximal length of history.
-    :param pos: The inserting position.
-    :param normcase: If True, treat items as paths and drop duplicates that
-        differ only in case (on Windows).
+    With ``normcase``, items are paths and duplicates that differ only in case
+    are dropped (on Windows).
     """
     if item in items:
         items.remove(item)
@@ -697,13 +676,10 @@ def set_combo_box_items(
     sel: int | str | None = None,
     bmp: list | wx.Bitmap | wx.BitmapBundle | None = None,
 ) -> None:
-    """Initialize and fill a combobox according to the given parameters.
+    """Fill a combobox with ``items`` and select one.
 
-    :param cmb: The combobox widget.
-    :param items: A list of strings.
-    :param sel: The selection (int or string).
-    :param bmp: The bitmap (a single bitmap or a list of bitmaps with the same
-        length as items).
+    ``sel`` is an index or a text. ``bmp`` is one bitmap for all items or a list
+    with one for each.
     """
     cmb.Freeze()
     if sel is None:

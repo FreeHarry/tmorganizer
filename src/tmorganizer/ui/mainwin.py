@@ -1008,7 +1008,7 @@ class BaseFrame(wx.Frame):
     def check_permissions(self, evt: wx.CommandEvent | None) -> bool:
         """Show the write permission state; offer to retry or force it.
 
-        Return True if the project may be written.
+        Return `True` if the project may be written.
         """
         if not conf.p:
             return False
@@ -1397,7 +1397,7 @@ class BaseFrame(wx.Frame):
     ) -> bool:
         """Save the project if it is modified and writable.
 
-        Without a file name it asks for one. Return False if cancelled.
+        Without a file name it asks for one. Return `False` if cancelled.
         """
         if not conf.get_active_project().fname:
             return self.save_project_as(None, called_at_closing)
@@ -1419,7 +1419,7 @@ class BaseFrame(wx.Frame):
     ) -> bool:
         """Ask for a file name and save the project there.
 
-        Return False if cancelled.
+        Return `False` if cancelled.
         """
         opendir = self.get_cur_work_dir()
         fdlg = wx.FileDialog(
@@ -1467,7 +1467,10 @@ class BaseFrame(wx.Frame):
         return True
 
     def close_project(self, evt: wx.CommandEvent | None) -> bool:
-        """Close the project after asking to save; return False if cancelled."""
+        """Close the project after asking to save.
+
+        Return `False` if the user cancelled.
+        """
         if not self.save_project_at_closing():
             return False
 
@@ -1582,7 +1585,7 @@ class BaseFrame(wx.Frame):
     ) -> None:
         """Select all weeks from the current one.
 
-        :param check_occupation: If True, only weeks with an allocated name.
+        With ``check_occupation``, only weeks with an allocated name.
         """
         if not conf.p:
             return
@@ -1622,7 +1625,7 @@ class BaseFrame(wx.Frame):
     ) -> None:
         """Let the user choose the columns the search looks into.
 
-        :param init_id: The toolbar id; only set the label of the tool.
+        With ``init_id``, the toolbar id, only the label of the tool is set.
         """
         if init_id is not None:
             item = init_id.GetValue()
@@ -1778,7 +1781,10 @@ class BaseFrame(wx.Frame):
     # ========== #
 
     def import_meetings_from_csv(self, evt: wx.Event) -> None:
-        """Import public talks from a csv file; temporary, not in the menu."""
+        """Import public talks from a csv file; temporary, not in the menu.
+
+        Raise :exc:`ValueError` if a meeting exists with another type.
+        """
         mmodel_name = "Öffentlicher Vortrag und WT-Studium"
         mmodel = conf.get_active_project().mmodels.models.get(mmodel_name)
         if mmodel is None:
@@ -1888,7 +1894,7 @@ class BaseFrame(wx.Frame):
     def import_lm_meetings(self, evt: wx.CommandEvent, lang: str = "") -> None:
         """Import meetings from workbook epub files.
 
-        :param lang: The workbook language; detected if empty.
+        Without ``lang``, the workbook language is detected.
         """
         opendir = str(Path.home())
         fdlg = wx.FileDialog(
@@ -2042,9 +2048,8 @@ class BaseFrame(wx.Frame):
     ) -> None:
         """Look for a new version on the website and report it.
 
-        On Windows, the update can be installed right away.
-
-        :param consider_interval: If True, check at most once a day.
+        On Windows, the update can be installed right away. With
+        ``consider_interval``, it checks at most once a day.
         """
         sec2epoche = time.time()
 
@@ -2216,8 +2221,8 @@ class BaseFrame(wx.Frame):
     ) -> None:
         """Close the project and the window.
 
-        :param update_func: Run after closing; installs an update.
-        :param restart: If True, the application starts again.
+        ``update_func`` runs after closing and installs an update. With
+        ``restart``, the application starts again.
         """
         if not self.close_project(None) and not update_func:
             # If user canceled the intervention we skip closing the application,
@@ -2851,7 +2856,7 @@ class BaseFrame(wx.Frame):
     ) -> None:
         """Update the chosen views of the main window.
 
-        :param tree_only_refresh: If True, refresh the tree, keeping its items.
+        With ``tree_only_refresh``, the tree is refreshed and keeps its items.
         """
         self.reset_main_view_pane_captions(tree, alist, nlist, details)
         if conf.p:
@@ -3019,7 +3024,7 @@ class BaseFrame(wx.Frame):
             wx.CallAfter(self.edit_properties, None, 3)
 
     def save_project_at_closing(self) -> bool:
-        """Ask to save a modified project; return False if cancelled."""
+        """Ask to save a modified project; return `False` if cancelled."""
         if conf.p and self.is_modify and self.permissions.write:
             msgdlg = wx.MessageDialog(
                 self,
@@ -3171,11 +3176,10 @@ class BaseFrame(wx.Frame):
         item.Check(conf.opt["tree/searchOpt"]["inverse"])
 
     def search_in_schedule(self, direction: int = 0, default: str = "") -> None:
-        """Search the tree for the search text.
+        """Search the tree for the search text, or ``default`` if it is empty.
 
-        :param direction: 0 marks all matches, 1 goes to the next, -1 to the
-            previous one.
-        :param default: The search text if the field is empty.
+        ``direction`` 0 marks all matches, 1 goes to the next, -1 to the
+        previous one.
         """
         if not conf.p:
             return
@@ -3502,7 +3506,10 @@ class BaseFrame(wx.Frame):
             logger.error("CloudCheckerError: %s", err)
 
     def restart(self) -> None:
-        """Close the application and restart it (see ``launcher``)."""
+        """Close the application and restart it.
+
+        See :mod:`tmorganizer.launcher`.
+        """
         self.close_window(None, restart=True)
 
 

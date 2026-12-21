@@ -33,7 +33,7 @@ _filter_cols = []
 class StudentManager(wx.Dialog):
     """Dialog to filter, add, edit, import and print the students.
 
-    :param select_names: The names to select at start.
+    ``select_names`` are selected at start.
     """
 
     def __init__(
@@ -233,7 +233,7 @@ class StudentManager(wx.Dialog):
     ) -> None:
         """Let the user choose the columns the search looks into.
 
-        :param init: Only set the label of the tool.
+        With ``init``, only the label of the tool is set.
         """
         choices = [c.label for c in self.studentlist.columns]
         if not init:
@@ -628,8 +628,8 @@ class StudentManager(wx.Dialog):
     def search_to_filter(self, selection: int | list | None = None) -> None:
         """Fill the list with the filtered students and restore a selection.
 
-        :param selection: Names, or an index, to select; the current selection
-            if None.
+        ``selection`` holds names or an index; by default, the current one is
+        kept.
         """
         # Build search filter function; filters can separated with "|"
         findstr = self.searchc1.GetValue()
@@ -728,8 +728,8 @@ class StudentManager(wx.Dialog):
     ) -> None:
         """Import names, phone numbers and e-mails from contact files.
 
-        :param imp_func: The reader for the chosen files.
-        :param wildcards: The file types for the file dialog.
+        ``imp_func`` reads the files; ``wildcards`` are their types in the file
+        dialog.
         """
         # Choose import files
         opendir = str(Path.home())

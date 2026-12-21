@@ -287,7 +287,7 @@ class MModelManager(wx.Dialog):
         self.modellist.SetFocus()
 
     def is_name_existing(self, typ: str) -> bool:
-        """Return True and tell the user, if model ``typ`` exists."""
+        """Return `True` and tell the user, if model ``typ`` exists."""
         if typ not in conf.get_active_project().mmodels.models:
             return False
         msgdlg = wx.MessageDialog(

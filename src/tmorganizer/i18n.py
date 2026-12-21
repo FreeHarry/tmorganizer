@@ -45,7 +45,10 @@ def get_lang_name(language: str) -> str:
 
 
 def get_studies_from_xml() -> dict[int, str | None]:
-    """Return the studies as {num:name, ..} from messages.xml."""
+    """Return the studies as {num:name, ..} from messages.xml.
+
+    Raise :exc:`ValueError` if their number is wrong.
+    """
     path = conf.TEMPLDIR / "messages.xml"
     # Bundled with the application, not untrusted input.
     etree = xml.etree.ElementTree.parse(path)  # noqa: S314

@@ -234,7 +234,8 @@ class PrintBase:
     ) -> None:
         """Convert ``xmltext`` with the xsl template into a pdf and open it.
 
-        Without a template path the xml is saved to a chosen file instead.
+        Without a template path the xml is saved to a chosen file instead. Raise
+        :exc:`FileNotFoundError` if the converter is missing.
         """
         if not templatepath:
             fdlg = wx.FileDialog(
@@ -416,11 +417,9 @@ class PrintTemplate(PrintBase):
         title: str,
         data: list,
     ) -> None:
-        """Hold the nodes to print.
+        """Hold the nodes to print, in any order.
 
-        :param parent: A widget object that works as a parent.
-        :param title: The title of the template.
-        :param data: A [unsorted] list of node objects.
+        ``title`` is the title of the template.
         """
         super().__init__(parent, title, data)
 
@@ -431,8 +430,9 @@ class PrintTemplate(PrintBase):
     ) -> str:
         """Return the xml data of the project, students and meetings.
 
-        :param selprio: 0 selects all nodes; else only the given nodes.
-        :param atypes: If not empty, only nodes of these types are selected.
+        The document starts with ``template_head``. If ``selprio`` is 0, all
+        nodes are selected, else only the given ones; ``atypes`` limits them to
+        these types.
         """
         if atypes is None:
             atypes = set()
@@ -574,9 +574,8 @@ class PrintTemplate(PrintBase):
     ) -> None:
         """Let the user choose a template and print the nodes with it.
 
-        :param template: The template path; if empty, a dialog asks for it.
-        :param whole_weeks: If True, a dialog asks for the date range.
-        :param xml_output: If True, save the xml data instead of a pdf.
+        With ``template``, a path, there is no choice. ``whole_weeks`` asks for
+        the date range. ``xml_output`` saves the xml data instead of a pdf.
         """
         usertempdir = ubase.get_abs_dir(
             conf.opt["print/userTempDir"], cwd=conf.CONFIGDIR_USER
@@ -717,9 +716,7 @@ class PrintStudents(PrintBase):
     ) -> None:
         """Hold the students to print.
 
-        :param parent: A widget object that works as a parent.
-        :param title: The title of the template.
-        :param data: A list of students.
+        ``title`` is the title of the template.
         """
         super().__init__(parent, title, data)
 

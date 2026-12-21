@@ -70,7 +70,7 @@ def re_search(
 
 
 class TpmPattern:
-    """A tree model pattern: how a text part becomes a node."""
+    """A tree parser model (TPM) pattern: how a text part becomes a node."""
 
     def __init__(
         self,
@@ -84,19 +84,15 @@ class TpmPattern:
     ) -> None:
         """Set the pattern data.
 
-        :param level: The level of the node within the target tree.
-        :param typ: The class of the node; one of the units.*Node classes.
-        :param copies: The number of consecutive matching nodes. It can also be
-            a tuple like (min_num, max_num), where nodes greater than the
-            minimum become optional.
-        :param pattern: A regular expression pattern that a matching node
-            satisfies.
-        :param greedy: If True the pattern is greedy and is used as much as
-            possible.
-        :param splitter: An optional regular expression pattern, used to split
-            the detected node into multiple nodes.
-        :param cleaner: An optional regular expression pattern, used to clean
-            unwanted chars within the node title.
+        :param level: Level of the node within the target tree.
+        :param typ: The node class to create.
+        :param copies: Number of consecutive matching nodes, or a tuple
+            (minimum, maximum), where nodes above the minimum are optional.
+        :param pattern: Regular expression that a matching node satisfies.
+        :param greedy: Use the pattern as much as possible.
+        :param splitter: Regular expression that splits the detected node into
+            multiple nodes.
+        :param cleaner: Regular expression for unwanted chars in the node title.
         """
         self.level = level
         self.typ = typ

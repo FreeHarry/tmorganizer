@@ -76,9 +76,9 @@ XML_ENCODING = re.compile(
 
 
 def debug(msg: str, truncate: bool = False) -> None:
-    """Do logging the given message to the debugfile, if DEBUG is True.
+    """Log ``msg`` to the debug file, if DEBUG is `True`.
 
-    :param truncate: If True, truncate the debug file before writing.
+    With ``truncate``, the file is emptied first.
     """
     if not DEBUG or (not msg and not truncate):
         return
@@ -99,9 +99,8 @@ def debug(msg: str, truncate: bool = False) -> None:
 def correct_whitespaces(text: str, strip: bool = False) -> str:
     """Collapse whitespace runs to one space; drop soft hyphens and ZWSP.
 
-    Whitespace includes no-break spaces.
-
-    :param strip: If True, remove leading and trailing whitespaces.
+    Whitespace includes no-break spaces. With ``strip``, it is also removed at
+    both ends.
     """
     text = re.sub(r"\s+", " ", text, flags=re.I)
     text = re.sub(r"[\u00AD\u200B]+", "", text, flags=re.I)
@@ -132,17 +131,13 @@ class EpubPageParser(html.parser.HTMLParser):
     ) -> None:
         """Set the optional stop and mark hooks.
 
-        The text gets whitespace (see :func:`correct_whitespaces`), strips
-        lines and removes empty lines.
+        The text gets whitespace (see :func:`correct_whitespaces`), strips lines
+        and removes empty lines.
 
-        :param stopper: A function, taking three args (parser, tag, attrs)
-            representing the current element of processing. It must return a
-            STOP_MODE_* for controlling how the parsing should be stopped or
-            False if no stop is required at this element.
-        :param marker: A function, taking three args (parser, tag, attrs)
-            representing the current element of processing. It must return a
-            marker, that will be added ahead to the current text of the element
-            or False if no marker is needed at this element.
+        Both hooks take the args (parser, tag, attrs) of the current element and
+        return `False` if there is nothing to do. Else ``stopper`` returns a
+        STOP_MODE_* that controls how the parsing stops, and ``marker`` a text
+        that is put ahead of the element's text.
         """
         super().__init__()
         self._stopper = stopper
@@ -179,15 +174,15 @@ class EpubPageParser(html.parser.HTMLParser):
     # ========== #
 
     def is_stopp(self) -> bool:
-        """Return True if the parser shall stop."""
+        """Return `True` if the parser shall stop."""
         return self._tagstop == self._taglevel
 
     def is_mark(self) -> bool:
-        """Return True if a marker is currently active."""
+        """Return `True` if a marker is currently active."""
         return bool(self._tagmark)
 
     def is_hide(self) -> bool:
-        """Return True if the output at the current level is hidden."""
+        """Return `True` if the output at the current level is hidden."""
         return not self._tagbody or (
             self._taghide is not None and self._taglevel >= self._taghide
         )
@@ -304,7 +299,10 @@ class EpubImporter:
     def __read_zip_archive(
         self, name: str, zip_archive: zipfile.ZipFile
     ) -> bytes:
-        """Read the name from the given open zip archive."""
+        """Read ``name`` from the open archive.
+
+        Raise :exc:`ValueError` if it is missing.
+        """
         try:
             return zip_archive.read(name)
         except KeyError as err:
@@ -375,14 +373,15 @@ class EpubImporter:
     def __read_pages(
         self, zip_archive: zipfile.ZipFile
     ) -> tuple[dict[str, list[str]], list[tuple[str, str, str]]]:
-        """Read the epub's XML files; return (metadata, pages).
+        """Return the metadata and pages of the epub's XML files.
 
-        XML namespaces are ignored; that is enough for the later steps.
+        The metadata is {tag: [values], ..}, the pages are (name, text, file)
+        tuples. XML namespaces are ignored; that is enough for the later steps.
 
         Page names and metadata values get their whitespace corrected (see
         :func:`correct_whitespaces`) and stripped.
 
-        :param zip_archive: The opened zip archive object for reading.
+        Raise :exc:`ValueError` if the container or navigation file is missing.
         """
         # Read in container.xml and get container file (opf)
         metainf = self.__read_zip_archive("META-INF/container.xml", zip_archive)
@@ -524,7 +523,10 @@ class EpubImporter:
         return lang
 
     def get_year(self) -> int:
-        """Return the publication year of the epubfile."""
+        """Return the publication year of the epub file.
+
+        Raise :exc:`ValueError` if it is missing or not unique.
+        """
         fbase = Path(self.fname).name
 
         # Find year in metadata.
@@ -556,10 +558,10 @@ class EpubImporter:
         return year
 
     def get_meetings(self, lang: str = "") -> list[units.MNode]:
-        """Parse and return the meetings with the tree model of the language.
+        """Return the meetings, parsed with the tree model of the language.
 
-        :param lang: The language; if not given, it will be auto detected.
-        :raises ValueError: If no tree model is registered for it.
+        Without ``lang``, the language is detected. Raise :exc:`ValueError` if
+        no tree model is registered for it.
         """
         fbase = Path(self.fname).name
 

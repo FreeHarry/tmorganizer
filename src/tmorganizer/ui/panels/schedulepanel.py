@@ -541,7 +541,7 @@ class SchedulePanel(wx.Panel):
     ) -> None:
         """Put the selected top nodes into the copy buffer.
 
-        :param do_copy: False marks them as cut; pasting then moves them.
+        Without ``do_copy``, they are marked as cut; pasting then moves them.
         """
         topnodes = self.scheduletree.get_selected_top_levels_data()
         if not topnodes:
@@ -764,9 +764,9 @@ class SchedulePanel(wx.Panel):
     ) -> tuple[units.Node, int] | tuple[None, None]:
         """Return the parent and position for pasting at ``node``.
 
-        :param pmode: 0 before, 1 in, 2 after ``node``.
-        :param show_err_msg: Tell the user if ``pmode`` is not allowed there.
-        :return: (parent, position), or (None, None) if not allowed.
+        ``pmode`` is 0 for before, 1 for in and 2 for after the node. If it is
+        not allowed there, return (`None`, `None`); ``show_err_msg`` also tells
+        the user.
         """
         reference: tuple[units.Node, int] | tuple[None, None] = (None, None)
         if isinstance(node.parent, units.JNode):

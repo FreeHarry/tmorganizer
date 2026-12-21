@@ -60,7 +60,9 @@ COLUMNS = (
 class ConflictData:
     """One conflict of a node and a name.
 
-    :param ctyp: The conflict type, see ``conf.CONFLICT_TYPES``.
+    ``ctyp`` is one of the :data:`conf.CONFLICT_TYPES`. With ``is_assistant``,
+    the name is an assistant of the node. ``student`` is `None` if the name is
+    unknown.
     """
 
     def __init__(
@@ -227,14 +229,11 @@ class ConflictDialog(wx.Dialog):
 def find_conflicts(
     parent: wx.Window | None, *newnodes: Node, **kwargs: bool
 ) -> bool:
-    """Return True if the user stops the allocation of ``newnodes``.
+    """Return `True` if a conflict stops the allocation of ``newnodes``.
 
+    Pass one node to allocate or two to swap; more raise a :exc:`ValueError`.
     Without ``parent``, any conflict stops it; else the user decides in a
-    dialog.
-
-    :param newnodes: One node to allocate, or two to swap.
-    :param kwargs: ``ign_amsg`` ignores the allocation messages.
-    :raises ValueError: For more than two nodes.
+    dialog. The option 'ign_amsg' in ``kwargs`` ignores the allocation messages.
     """
     ign_amsg = kwargs.get("ign_amsg")
     if len(newnodes) > 2:

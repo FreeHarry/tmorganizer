@@ -32,9 +32,9 @@ COLUMNS = (
 class CategoryData:
     """One line of the category list.
 
-    :param category: 0 student groups, 1 assignment types, 2 assistant types.
-    :param typ: 0 title, 1 value, 2 separator.
-    :param value: The built-in (int) or user-defined (str) value.
+    ``category`` is 0 for student groups, 1 for assignment types and 2 for
+    assistant types. ``typ`` is 0 for a title, 1 for a value and 2 for a
+    separator. A built-in ``value`` is an `int`, a user-defined one a `str`.
     """
 
     def __init__(self, category: int, typ: int, value: int | str) -> None:
@@ -45,7 +45,7 @@ class CategoryData:
     # ========== #
 
     def is_std(self) -> bool:
-        """Return True for a built-in value."""
+        """Return `True` for a built-in value."""
         return isinstance(self.value, int) and self.value > 0
 
     def value_str(self) -> str:

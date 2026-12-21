@@ -98,9 +98,11 @@ def fetch_zip(
 ) -> None:
     """Download and verify a zip file; unpack members into ``dst_dir``.
 
-    ``map_member`` returns the target path relative to ``dst_dir``, or None to
+    ``map_member`` returns the target path relative to ``dst_dir``, or `None` to
     skip the member. ``clean`` is a glob pattern of old files, which are removed
     from ``dst_dir`` after the download is verified.
+
+    Raise :exc:`RuntimeError` if the hash or a path in the zip file is wrong.
     """
     with tempfile.TemporaryDirectory() as tmpdir:
         zip_path = Path(tmpdir) / "download.zip"

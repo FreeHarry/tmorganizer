@@ -381,16 +381,13 @@ p: Project | None = None
 
 
 def set_activ_project(project: Project | None) -> None:
-    """Set the active project; ``None`` closes it."""
+    """Set the active project; `None` closes it."""
     global p
     p = project
 
 
 def get_active_project() -> Project:
-    """Return the active project.
-
-    :raises RuntimeError: If no project is open.
-    """
+    """Return the active project; raise :exc:`RuntimeError` if none is open."""
     if p is None:
         raise RuntimeError("No project is open.")
     return p
@@ -446,7 +443,11 @@ DAYABBR = list(calendar.day_abbr)
 # Default colors like 'FG_COLOR_TITLE' or 'BG_COLOR_MEETING'. They are resolved
 # dynamically, because they depend on the current system theme.
 def __getattr__(name: str) -> wx.Colour:
-    """Resolve the theme colours, such as ``FG_COLOR_TITLE``, on access."""
+    """Resolve the theme colours on access.
+
+    Their names are the keys of :data:`theme.COLORS`; others raise an
+    :exc:`AttributeError`.
+    """
     if name in theme.COLORS:
         return theme.get_color(name)
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

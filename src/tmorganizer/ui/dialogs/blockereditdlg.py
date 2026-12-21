@@ -28,9 +28,8 @@ if TYPE_CHECKING:
 class BlockerEditDialog(wx.Dialog):
     """Dialog to edit meeting type, date range and comment of blockers.
 
-    No start or end date means the selected blockers differ there; the
-    dates are then disabled. A ``conf.JOKER`` comment means differing
-    comments.
+    No start or end date means the selected blockers differ there; the dates are
+    then disabled. The comment :data:`conf.JOKER` means differing comments.
     """
 
     def __init__(
@@ -216,14 +215,14 @@ class BlockerEditDialog(wx.Dialog):
         return self.mtypes[self.cmb1.GetSelection()]
 
     def get_start_date(self) -> datetime.date | None:
-        """Return the start date, or None if unset."""
+        """Return the start date, or `None` if unset."""
         wxdt1 = self.dpc1.GetValue()
         if not wxdt1.IsValid():
             return None
         return ubase.conv_wxdt2pydt(wxdt1).date()
 
     def get_end_date(self) -> datetime.date | None:
-        """Return the end date, or None if unset."""
+        """Return the end date, or `None` if unset."""
         wxdt2 = self.dpc2.GetValue()
         if not wxdt2.IsValid():
             return None

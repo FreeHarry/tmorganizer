@@ -446,7 +446,7 @@ class ImportDialog(wx.Dialog):
         return self.grid.get_studentdata()
 
     def is_student_data(self) -> bool | None:
-        """Return True if a row has a name that is not ignored."""
+        """Return `True` if a row has a name that is not ignored."""
         for student in self.grid.get_studentdata():
             _name, name_state = student[0]
             _firstname, firstname_state = student[1]

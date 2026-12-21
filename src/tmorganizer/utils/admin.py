@@ -27,10 +27,9 @@ class PwdStore:
     def __init__(self, account: str, legacy_file: bytes | str = "") -> None:
         """Set the account and an optional old password file.
 
-        :param account: The account name the password belongs to (e.g. the
-            address).
-        :param legacy_file: The encoded path of an old password file; its
-            password is moved once into the keyring and the file is deleted.
+        ``account`` is the name the password belongs to, e.g. the address. The
+        password in ``legacy_file`` is moved once into the keyring and the file
+        is deleted.
         """
         self.account = account or "default"
         self.legacy_file = legacy_file
@@ -76,7 +75,7 @@ class PwdStore:
         return pwd
 
     def set_pwd(self, pwd: str) -> bool:
-        """Set or (if empty) deletes the password; returns True on success."""
+        """Set or (if empty) deletes the password; returns `True` on success."""
         try:
             if pwd:
                 keyring.set_password(KEYRING_SERVICE, self.account, pwd)
@@ -91,11 +90,7 @@ class Permissions:
     """The current write permission and its info message."""
 
     def __init__(self, write: bool = False, msg: str | None = None) -> None:
-        """Set the initial permission state.
-
-        :param write: The write permission flag; True or False.
-        :param msg: A message to the current permissions.
-        """
+        """Set the initial write permission and a message about it."""
         self.update(write, msg)
 
     # ========== #

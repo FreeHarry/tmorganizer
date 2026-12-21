@@ -56,16 +56,13 @@ class TreeParserNode:
     ) -> None:
         """Set the matching rules; the node starts without relatives.
 
-        :param typ: The units.*Node class to create on a match.
-        :param regex: A compiled regular expression that a matching line
-            satisfies.
-        :param optional: Whether the node is optional or mandatory.
-        :param greedy: If True, the node is greedy. It has only an effect when
-            also ``optional`` is True.
-        :param splitter: A compiled regular expression, used to split the found
-            node into multiple nodes.
-        :param cleaner: An optional compiled regular expression, used to clean
-            unwanted chars within the node title.
+        :param typ: The node class to create on a match.
+        :param regex: Regular expression that a matching line satisfies.
+        :param optional: The node may be missing in the lines.
+        :param greedy: Use the node as much as possible; has only an effect if
+            ``optional`` is set, too.
+        :param splitter: Splits the found node into multiple nodes.
+        :param cleaner: Matches unwanted chars in the node title.
         """
         self.typ = typ
         self.regex = regex
@@ -117,9 +114,9 @@ class TreeParserNode:
             node = node.nextnode()
 
     def rightnode(self, optionals: bool = True) -> TreeParserNode | None:
-        """Return the first child or None if there is none.
+        """Return the first child, or `None`.
 
-        :param optionals: If True, consider optional nodes, too.
+        Without ``optionals``, an optional first child counts as none.
         """
         try:
             node = self.children[0]
@@ -130,9 +127,9 @@ class TreeParserNode:
         return None
 
     def leftnode(self, optionals: bool = True) -> TreeParserNode | None:
-        """Return the next sibling, else that of an ancestor, or None.
+        """Return the next sibling, else that of an ancestor, or `None`.
 
-        :param optionals: If True, consider optional nodes, too.
+        Without ``optionals``, optional nodes are skipped.
         """
         if self.parent:
             try:
@@ -146,9 +143,9 @@ class TreeParserNode:
         return None
 
     def nextnode(self, optionals: bool = True) -> TreeParserNode | None:
-        """Return the next node in tree order or None.
+        """Return the next node in tree order or `None`.
 
-        :param optionals: If True, consider optional nodes, too.
+        See :meth:`rightnode` and :meth:`leftnode` for ``optionals``.
         """
         node = self.rightnode(optionals)
         if node:
@@ -175,7 +172,7 @@ class TreeParserNode:
         self.children.append(node)
 
     def is_same_regex(self, node: TreeParserNode) -> bool:
-        """Return True if the given node has the same pattern."""
+        """Return `True` if the given node has the same pattern."""
         return _regex_key(self.regex) == _regex_key(node.regex)
 
     def is_match(self, text: str) -> re.Match[str] | None:
@@ -207,7 +204,11 @@ class TreeParser:
         tree: list[pbase.TpmPattern],
         curlevel: int = 0,
     ) -> None:
-        """Generate the initial tree dependent on the tree model."""
+        """Generate the initial tree dependent on the tree model.
+
+        Raise :exc:`ValueError` if a level or a splitter of the model is not
+        allowed.
+        """
         for index, data in enumerate(tree):
             (
                 level,
@@ -273,15 +274,14 @@ class TreeParser:
         lines: list[str],
         greedy_mode: bool = True,
     ) -> Iterator[tuple[TreeParserNode, str, int]]:
-        """Match ``lines`` from ``node`` on; yield (node, line, match_state).
+        """Match ``lines`` from ``node`` on as (node, line, match_state) tuples.
 
-        :param greedy_mode: True or False; set the greedy mode for a walk. If
-            ``greedy`` is allowed and a node is greedy, the optional nodes are
-            used (if matching) as long as the remaining nodes of tree model are
-            matching the remaining lines. If this mode is False, the optional
-            nodes are only used, before the next non-optional left node is
-            matching the same line. Caution: The greedy mode can intensely
-            increase the runtime!
+        If ``greedy_mode`` is set and a node is greedy, optional nodes are used
+        (if matching) as long as the remaining nodes of the tree model match the
+        remaining lines. Else they are only used before the next non-optional
+        left node matches the same line.
+
+        Caution: The greedy mode can intensely increase the runtime!
         """
         precedingnode = None
         while node:
@@ -357,7 +357,11 @@ class TreeParser:
                 yield precedingnode, trailingline, NODE_SUBLINE_MATCH
 
     def __extract_dt(self, text: str, year: int) -> datetime.datetime:
-        """Extract and return the datetime from the given text and year."""
+        """Return the datetime from the given text and year.
+
+        Without a match, it is now. Raise :exc:`ValueError` if the month is
+        unknown.
+        """
         match = pbase.re_search(self.treemodel.dt, text)
         if not match:
             return datetime.datetime.today()
@@ -409,10 +413,7 @@ class TreeParser:
         return scheme
 
     def __extract_length(self, text: str, group: int | str = 0) -> str:
-        """Extract and return the length from the given text.
-
-        :param group: The group of the match whose result is returned.
-        """
+        """Return the ``group`` of the length's match in ``text``."""
         return self.__extract_text(self.treemodel.length, text, group)
 
     def __extract_study(self, text: str) -> str:
@@ -449,12 +450,10 @@ class TreeParser:
     def parse(
         self, lines: list[str], year: int, allow_uncomplete: bool = False
     ) -> list[units.Node]:
-        """Parse ``lines`` with the tree model and return the top nodes.
+        """Parse ``lines`` and return the top nodes, usually meetings.
 
-        Dates are set relative to ``year``. The top nodes are usually MNodes.
-
-        :param allow_uncomplete: If True, keep the nodes parsed before the tree
-            model stopped matching; else return no nodes.
+        Dates are set relative to ``year``. If the tree model stops matching, no
+        nodes are returned, or those parsed before with ``allow_uncomplete``.
         """
         self.__reset()
         top_linked_objs = []

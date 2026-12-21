@@ -240,9 +240,10 @@ class NodeEditDialog(wx.Dialog):
     # ========== #
 
     def reset_node(self) -> int:
-        """Apply the changes to all nodes.
+        """Apply the changes to all nodes and return a dialog code.
 
-        :return: ``ID_UPDATE``, ``ID_UNCHANGED`` or ``ID_CANCEL`` if refused.
+        It is :data:`ID_UPDATE`, :data:`ID_UNCHANGED`, or :data:`ID_CANCEL` if
+        refused.
         """
         self.win1.reset_node()
         self.win2.reset_node()

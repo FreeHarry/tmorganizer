@@ -66,7 +66,7 @@ class DragAndDropEvent(wx.PyCommandEvent):
     # ========== #
 
     def is_allowed(self) -> bool:
-        """Return False if a handler vetoed the event."""
+        """Return `False` if a handler vetoed the event."""
         return self.notify.IsAllowed()
 
     def allow(self) -> None:
@@ -233,11 +233,8 @@ class DragWindowDropTarget(wx.DropTarget):
 class DragWindow(wx.Frame):
     """Show the dragged data next to the mouse pointer.
 
-    :param srcwin: The source window of the dragging.
-    :param data: The dragged allocator object.
-    :param item: The dragged item of the ListCtrl or DataViewCtrl.
-    :param droptarget: The drop target, which gets the dragging over this
-        window.
+    ``item`` is the dragged item of the list or tree in ``srcwin``. Dragging
+    over this window is passed to ``droptarget``.
     """
 
     def __init__(
@@ -295,10 +292,8 @@ class DragWindow(wx.Frame):
     def move_to_pointer(self, point: wx.Point) -> None:
         """Move the window above right of the pointer; show it at first move.
 
-        So it doesn't hide the drop target.
-
-        :param point: The pointer position in client coordinates of the source
-            window.
+        So it doesn't hide the drop target. ``point`` is in client coordinates
+        of the source window.
         """
         offset = self.srcwin.FromDIP(wx.Point(4, 4))
         pos = self.srcwin.ClientToScreen(point)
@@ -320,7 +315,7 @@ class DragWindow(wx.Frame):
     def create_bmp(self, allowed: bool) -> wx.Bitmap:
         """Return the bitmap with name, group and details of the dragged data.
 
-        :param allowed: Show the drop-allowed or the drop-blocked symbol.
+        ``allowed`` chooses the drop-allowed or the drop-blocked symbol.
         """
         student = self.data.s
         node = self.data.n
@@ -433,9 +428,8 @@ class DragWindow(wx.Frame):
     ) -> str:
         """Wrap ``text`` at word separators to fit ``width``.
 
-        :param width: The maximum width; 200 dialog units if None.
-        :param maxlines: The line limit; the last line ends with "...". -1 means
-            no limit.
+        ``memdc`` measures the text. The default width is 200 dialog units.
+        Beyond ``maxlines``, the last line ends with '...'; -1 means no limit.
         """
         if width is None:
             width = dlu(self.srcwin, 200)

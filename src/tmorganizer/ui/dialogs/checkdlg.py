@@ -154,7 +154,7 @@ class CheckDialog(wx.Dialog):
 class CheckPopup(wx.PopupTransientWindow):
     """Popup with a check list.
 
-    :param endfunc: Called with the checked items at closing.
+    ``endfunc`` is called with the checked items at closing.
     """
 
     def __init__(
