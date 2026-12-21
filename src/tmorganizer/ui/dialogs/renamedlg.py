@@ -21,8 +21,8 @@ class NameDialog(wx.Dialog):
         value: str = "",
         msg: str = "",
         checkbox: str = "",
-        pos: tuple = (-1, -1),
-        size: tuple = (-1, -1),
+        pos: tuple[int, int] = (-1, -1),
+        size: tuple[int, int] = (-1, -1),
     ) -> None:
         super().__init__(
             parent, -1, title, pos, size, style=wx.DEFAULT_DIALOG_STYLE

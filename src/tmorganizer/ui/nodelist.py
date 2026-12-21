@@ -121,13 +121,13 @@ REDUCED_COLUMNS = (
 # Node list
 
 
-class NodeList(baselist.BaseList):
+class NodeList(baselist.BaseList[units.Node]):
     """List of nodes with date, title, names and state."""
 
     def __init__(
         self,
         parent: BaseFrame | NodeManager | wx.StaticBox,
-        columns: tuple = COLUMNS,
+        columns: tuple[baselist.Column[units.Node], ...] = COLUMNS,
         size: wx.Size = wx.DefaultSize,
     ) -> None:
         super().__init__(parent, columns, size=size)
@@ -153,7 +153,7 @@ class NodeList(baselist.BaseList):
 
     # ========== #
 
-    def set_assistant_checker(self, name: tuple | None = None) -> None:
+    def set_assistant_checker(self, name: units.Name | None = None) -> None:
         """Mark the nodes where ``name`` is an assistant, not the student."""
         if name is None:
             self.assistant_checker = None

@@ -11,7 +11,7 @@ import wx
 from tests import factory
 from tests.conftest import Modals, button_id, fake, flush_events
 from tmorganizer import conf, printing
-from tmorganizer.core import project
+from tmorganizer.core import project, units
 from tmorganizer.ui.dialogs import checkdlg, printdlg
 
 CONVERTER = """#!/bin/sh
@@ -47,13 +47,13 @@ def converter(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> list[str]:
 
 
 @pytest.fixture
-def nodes(proj: project.Project) -> list:
+def nodes(proj: project.Project) -> list[units.Node]:
     """Return the nodes of the first two meetings."""
     return proj.meetings.sorted(subnodes=True)[:20]
 
 
 def choose_template(
-    name: str, prio: int = 0, atypes: tuple = ()
+    name: str, prio: int = 0, atypes: tuple[int, ...] = ()
 ) -> Callable[[printdlg.ChoiceTemplateDialog], int]:
     """Return a dialog answer that picks the standard template ``name``."""
 
@@ -135,7 +135,7 @@ def test_remove_temp(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_xml_contains_project_students_and_nodes(
-    frame: wx.Frame, nodes: list
+    frame: wx.Frame, nodes: list[units.Node]
 ) -> None:
     template = printing.PrintTemplate(frame, "x", nodes[1:3])
     xml = template._get_xmltext(printing.XMLHEAD, selprio=1, atypes={1})
@@ -146,7 +146,7 @@ def test_xml_contains_project_students_and_nodes(
     assert '<node selected="0" typ="MNode">' in xml
 
 
-def test_context_for_jinja(frame: wx.Frame, nodes: list) -> None:
+def test_context_for_jinja(frame: wx.Frame, nodes: list[units.Node]) -> None:
     template = printing.PrintTemplate(frame, "x", [nodes[0], nodes[3]])
     context = template._get_context()
     assert context["project"].data["p_congregation"] == "Example Congregation"
@@ -157,7 +157,10 @@ def test_context_for_jinja(frame: wx.Frame, nodes: list) -> None:
 
 
 def test_print_template_runs_converter(
-    frame: wx.Frame, nodes: list, converter: list[str], modals: Modals
+    frame: wx.Frame,
+    nodes: list[units.Node],
+    converter: list[str],
+    modals: Modals,
 ) -> None:
     conf.opt["print/autoCloseStatus"] = True
     modals.push(choose_template("lmm-agenda-a4.xsl", 1, (6,)))
@@ -169,7 +172,10 @@ def test_print_template_runs_converter(
 
 
 def test_print_without_status_and_colours(
-    frame: wx.Frame, nodes: list, converter: list[str], tmp_path: Path
+    frame: wx.Frame,
+    nodes: list[units.Node],
+    converter: list[str],
+    tmp_path: Path,
 ) -> None:
     conf.opt["print/showStatus"] = False
     conf.opt["print/ignColors"] = True
@@ -192,7 +198,7 @@ def test_print_without_status_and_colours(
 
 def test_print_save_dialog_and_cancel(
     frame: wx.Frame,
-    nodes: list,
+    nodes: list[units.Node],
     converter: list[str],
     modals: Modals,
     tmp_path: Path,
@@ -209,7 +215,10 @@ def test_print_save_dialog_and_cancel(
 
 
 def test_print_missing_output_dir_fails(
-    frame: wx.Frame, nodes: list, converter: list[str], tmp_path: Path
+    frame: wx.Frame,
+    nodes: list[units.Node],
+    converter: list[str],
+    tmp_path: Path,
 ) -> None:
     xsl = str(conf.TEMPLDIR / "uni-list-a4.xsl")
     conf.opt["print/ignColors"] = False
@@ -220,7 +229,7 @@ def test_print_missing_output_dir_fails(
 
 
 def test_print_missing_converter_shows_error(
-    frame: wx.Frame, nodes: list, modals: Modals
+    frame: wx.Frame, nodes: list[units.Node], modals: Modals
 ) -> None:
     conf.opt["print/convCmd"] = "no-such-converter"
     modals.push(choose_template("uni-tree-a4.xsl"))
@@ -229,7 +238,7 @@ def test_print_missing_converter_shows_error(
 
 
 def test_print_xml_output(
-    frame: wx.Frame, nodes: list, modals: Modals, tmp_path: Path
+    frame: wx.Frame, nodes: list[units.Node], modals: Modals, tmp_path: Path
 ) -> None:
     target = tmp_path / "data.xml"
     modals.choose(target)
@@ -241,14 +250,14 @@ def test_print_xml_output(
 
 
 def test_print_unknown_template_shows_error(
-    frame: wx.Frame, nodes: list, modals: Modals
+    frame: wx.Frame, nodes: list[units.Node], modals: Modals
 ) -> None:
     printing.PrintTemplate(frame, "x", nodes).print_it("missing.xsl")
     assert modals.titles() == ["Print error: Printing template doesn't exist!"]
 
 
 def test_print_without_selected_template_shows_error(
-    frame: wx.Frame, nodes: list, modals: Modals
+    frame: wx.Frame, nodes: list[units.Node], modals: Modals
 ) -> None:
     modals.push(wx.ID_OK)
     printing.PrintTemplate(frame, "x", nodes).print_it()
@@ -258,7 +267,7 @@ def test_print_without_selected_template_shows_error(
 
 
 def test_print_cancel_template_choice(
-    frame: wx.Frame, nodes: list, modals: Modals, tmp_path: Path
+    frame: wx.Frame, nodes: list[units.Node], modals: Modals, tmp_path: Path
 ) -> None:
     usertemplates = tmp_path / "user"
     (usertemplates / "sub").mkdir(parents=True)
@@ -270,7 +279,10 @@ def test_print_cancel_template_choice(
 
 
 def test_print_whole_weeks(
-    frame: wx.Frame, nodes: list, modals: Modals, proj: project.Project
+    frame: wx.Frame,
+    nodes: list[units.Node],
+    modals: Modals,
+    proj: project.Project,
 ) -> None:
     modals.push(wx.ID_OK, wx.ID_CANCEL)
     template = printing.PrintTemplate(frame, "x", nodes[:1])
@@ -298,7 +310,7 @@ def test_print_dates_without_data(
 
 def test_print_new_renders_jinja(
     frame: wx.Frame,
-    nodes: list,
+    nodes: list[units.Node],
     tmp_path: Path,
     modals: Modals,
 ) -> None:
@@ -323,7 +335,7 @@ def test_print_students(
     converter: list[str],
     modals: Modals,
 ) -> None:
-    students = [proj.students.get(("Alder", "Anna"))]
+    students = [factory.present(proj.students.get(("Alder", "Anna")))]
     printer = printing.PrintStudents(frame, "x", students)
     xml = printer._get_xmltext(printing.XMLHEAD)
     assert xml.count('<student selected="1">') == 1

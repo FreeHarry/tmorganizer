@@ -49,7 +49,7 @@ COLUMNS = (
 # Model list
 
 
-class MModelList(baselist.BaseList):
+class MModelList(baselist.BaseList[tuple[str, units.MNode]]):
     """List of the meeting models."""
 
     def __init__(self, parent: MModelManager) -> None:

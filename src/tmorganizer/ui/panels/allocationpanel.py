@@ -220,7 +220,7 @@ class AllocationPanel(wx.Panel):
         else:
             regex = re.compile(ubase.get_enhanced_findstr(findstr), re.I)
 
-            def name_filter(x: Student) -> re.Match | None:
+            def name_filter(x: Student) -> re.Match[str] | None:
                 return regex.match(x.get_name_str())
 
         gender = conf.opt["alist/gender"]

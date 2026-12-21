@@ -64,7 +64,7 @@ def get_pc_user() -> str:
 _escape_map = {ord("&"): "&amp;", ord("<"): "&lt;", ord(">"): "&gt;"}
 
 
-def escape_html(s: str, additional_map: dict | None = None) -> str:
+def escape_html(s: str, additional_map: dict[int, str] | None = None) -> str:
     """Return ``s`` with '&<>' escaped for safe use in html.
 
     ``additional_map`` extends the standard map.
@@ -198,7 +198,7 @@ def get_files2dir(
             ):
                 files.append(name)
 
-        def ext_first(name: str) -> tuple:
+        def ext_first(name: str) -> tuple[str, str]:
             name = name.lower()
             ext = Path(name).suffix
             return ext, name.removesuffix(ext)
@@ -330,12 +330,12 @@ def validname(
     return name
 
 
-def joinname(names: list | tuple, sep: str = " ") -> str:
+def joinname(names: Iterable[str], sep: str = " ") -> str:
     """Return ``names`` joined with ``sep``, stripped."""
     return sep.join(names).strip()
 
 
-def dispname(name: tuple, sep: str = " ") -> str:
+def dispname(name: tuple[str, str], sep: str = " ") -> str:
     """Return the (familyname, firstname) tuple joined with ``sep``.
 
     The application settings decide which name comes first.
@@ -512,7 +512,9 @@ def add_month2dt(
 # Object checker and manipulators
 
 
-def is_equal(obj1: object, obj2: object, _memo: set | None = None) -> bool:
+def is_equal(
+    obj1: object, obj2: object, _memo: set[tuple[int, int]] | None = None
+) -> bool:
     """Return `True` if obj1 equals obj2, compared recursively.
 
     Tuples, lists, dicts, sets and the '__dict__' of objects are compared.
@@ -561,7 +563,7 @@ def common_value[T](values: Sequence[T], default: T) -> T:
     return first if all(v == first for v in values[1:]) else default
 
 
-def flatten(nested_elem: Iterable) -> list:
+def flatten(nested_elem: Iterable[object]) -> list[object]:
     """Return a nested list/tuple/set as a one single flatten list."""
     flatten_list = []
     for elem in nested_elem:
@@ -572,13 +574,13 @@ def flatten(nested_elem: Iterable) -> list:
     return flatten_list
 
 
-def tol_sorted(items: Iterable, reverse: bool = False) -> list:
+def tol_sorted[T](items: Iterable[T], reverse: bool = False) -> list[T]:
     """Return items sorted, which may mix numbers and strings.
 
     Tuples and lists are sorted by their first item. Numbers come first.
     """
 
-    def _sort(x: object) -> list:
+    def _sort(x: object) -> list[object]:
         if isinstance(x, (int, float)):
             return [
                 x,
@@ -594,7 +596,7 @@ def tol_sorted(items: Iterable, reverse: bool = False) -> list:
 
 
 def get_neighbor_value(
-    elements: list, v: int, higher: bool = True
+    elements: Iterable[int], v: int, higher: bool = True
 ) -> int | None:
     """Return the neighbor of ``v`` in the sorted ``elements``, or `None`.
 
@@ -641,9 +643,9 @@ def get_mono_font(size: int = 0) -> wx.Font:
     return get_font(size, "Consolas")
 
 
-def update_history(
-    items: list,
-    item: list | str,
+def update_history[T](
+    items: list[T],
+    item: T,
     length: int = 30,
     pos: int = 0,
     normcase: bool = False,
@@ -672,9 +674,13 @@ def update_history(
 
 def set_combo_box_items(
     cmb: wx.adv.BitmapComboBox | wx.ComboBox,
-    items: list,
+    items: list[str],
     sel: int | str | None = None,
-    bmp: list | wx.Bitmap | wx.BitmapBundle | None = None,
+    bmp: list[wx.Bitmap]
+    | list[wx.BitmapBundle]
+    | wx.Bitmap
+    | wx.BitmapBundle
+    | None = None,
 ) -> None:
     """Fill a combobox with ``items`` and select one.
 

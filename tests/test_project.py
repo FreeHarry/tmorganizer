@@ -5,6 +5,7 @@ import io
 import os
 import pickle
 import zipfile
+from collections.abc import Iterable
 from pathlib import Path
 from typing import cast
 
@@ -169,7 +170,7 @@ def test_missing_init_data_keeps_defaults(
 
 def test_new_property_keys_are_added(tmp_path: Path) -> None:
     p = project.Project(str(tmp_path / "a.tmo"))
-    cast("dict", p.properties).pop("topics")
+    cast("dict[str, object]", p.properties).pop("topics")
     p.save()
     fresh = project.Project(str(tmp_path / "a.tmo"))
     fresh.open()
@@ -207,14 +208,14 @@ def test_sample_project_reads() -> None:
 def write_old(
     path: Path,
     version: str,
-    students: list,
-    meetings: list,
-    properties: dict | None = None,
+    students: list[units.Student],
+    meetings: list[units.MNode],
+    properties: dict[str, object] | None = None,
     mmodels: object = None,
 ) -> None:
     """Write a project file in an old data version."""
 
-    def dump(objs: list) -> bytes:
+    def dump(objs: Iterable[object]) -> bytes:
         stream = io.BytesIO()
         for obj in objs:
             pickle.dump(obj, stream)

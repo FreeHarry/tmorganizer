@@ -81,7 +81,7 @@ COLUMNS = (
 # Names list and dialog
 
 
-class NamesList(baselist.BaseList):
+class NamesList(baselist.BaseList[agents.Allocator]):
     """List of students with their last and common assignments."""
 
     def __init__(self, parent: wx.StaticBox) -> None:
@@ -289,7 +289,7 @@ class NameEditPanel(wx.Panel):
         self.sizer.Add(self.btn_edit, 0, wx.EXPAND | wx.RIGHT, 0)
         self.sizer.Add(self.btn_menu, 0, wx.EXPAND | wx.RIGHT, 0)
 
-    def add_assistant_line(self, name: tuple = ("", "")) -> None:
+    def add_assistant_line(self, name: units.Name = ("", "")) -> None:
         """Add name, type, counter and buttons for an assistant."""
         namestr = ubase.dispname(name)
         asstyp = self.node.assistants.get(name, 0)
@@ -356,7 +356,7 @@ class NameEditPanel(wx.Panel):
         self.Thaw()
 
     def update_common_assignment_counter(
-        self, st_win: wx.StaticText, assistant: tuple
+        self, st_win: wx.StaticText, assistant: units.Name
     ) -> None:
         """Show the common assignments of the student and ``assistant``.
 
@@ -382,14 +382,14 @@ class NameEditPanel(wx.Panel):
             theme.set_fg(st_win, None)
         st_win.SetLabel(str(common_alloc_num))
 
-    def replace_assistant(self, name: tuple, newname: tuple) -> None:
+    def replace_assistant(self, name: units.Name, newname: units.Name) -> None:
         """Replace assistant ``name``; the empty slot gets type 1."""
         self.node.replace_assistant(name, newname)
         if not self.node.assistants[newname]:
             self.node.assistants[newname] = 1
         self.update_assistant_lines()
 
-    def get_name_list(self) -> list:
+    def get_name_list(self) -> list[units.Name]:
         """Return the student's name, then the assistants' names."""
         names = [self.node.name]
         names.extend(self.node.assistants.keys())
@@ -433,7 +433,7 @@ class NameEditPanel(wx.Panel):
         dlg.select_names([name])
         if dlg.ShowModal() == wx.ID_OK:
             selnames = dlg.get_selected_names()
-            newname: tuple = selnames[0] if selnames else ("", "")
+            newname: units.Name = selnames[0] if selnames else ("", "")
             student = units.get_student2node(newname)
             if name == newname:
                 pass
@@ -540,11 +540,11 @@ class NameEditDialog(wx.Dialog):
 
     # ========== #
 
-    def get_name(self) -> tuple:
+    def get_name(self) -> units.Name:
         """Return the student's name."""
         return self.node.name
 
-    def get_assistants(self) -> dict:
+    def get_assistants(self) -> dict[units.Name, int | str]:
         """Return the assistants without the empty one."""
         self.node.assistants.pop(("", ""), None)  # remove empty one
         return self.node.assistants
@@ -560,7 +560,7 @@ class NameChoiceDialog(wx.Dialog):
     def __init__(
         self,
         parent: AbsenceEditDialog | NameEditPanel | wx.Frame | None,
-        students: list,
+        students: list[units.Student],
         node: units.Node | None = None,
         hide_archived: bool = True,
     ) -> None:
@@ -723,14 +723,13 @@ class NameChoiceDialog(wx.Dialog):
 
     # ========== #
 
-    def select_names(self, names: list) -> None:
+    def select_names(self, names: list[units.Name]) -> None:
         """Select the students ``names``."""
-        names = [ubase.dispname(a) for a in names]
-        self.namelist.select_names(*names)
+        self.namelist.select_names(*[ubase.dispname(a) for a in names])
         self.namelist.ensure_selection_visible()
         self.namelist.SetFocus()
 
-    def update_list(self, selnames: list | None = None) -> None:
+    def update_list(self, selnames: list[str] | None = None) -> None:
         """Fill the list with the students in scope; select ``selnames``."""
         if selnames is None:
             selnames = []
@@ -776,10 +775,10 @@ class NameChoiceDialog(wx.Dialog):
         else:
             return imglib.bundle(r"global")
 
-    def get_selected_students(self) -> list:
+    def get_selected_students(self) -> list[units.Student]:
         """Return the selected students."""
         return [a.s for a in self.namelist.get_selections_data()]
 
-    def get_selected_names(self) -> list:
+    def get_selected_names(self) -> list[units.Name]:
         """Return the names of the selected students."""
         return [a.s.name for a in self.namelist.get_selections_data()]

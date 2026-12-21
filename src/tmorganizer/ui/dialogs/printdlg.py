@@ -18,7 +18,10 @@ from tmorganizer.ui.dialogs import checkdlg
 from tmorganizer.utils import ubase
 
 if TYPE_CHECKING:
-    pass
+    import datetime
+    from collections.abc import Sequence
+
+    from tmorganizer.core.units import Node
 
 COLUMNS = (
     baselist.Column(
@@ -45,7 +48,9 @@ class SelectionHistory:
     The dict ``history`` is changed in place, so the option keeps it.
     """
 
-    def __init__(self, history: dict | None = None) -> None:
+    def __init__(
+        self, history: dict[str, dict[int, list[list[int | str]]]] | None = None
+    ) -> None:
         if history is None:
             history = {}
         self.history = history  # {template: {prio: [[atype, ..], ..]}}
@@ -84,14 +89,14 @@ class SelectionHistory:
                 if atypes_level:
                     atypes_level.clear()
 
-    def add(self, template: str, prio: int, atypes: list) -> None:
+    def add(self, template: str, prio: int, atypes: list[int | str]) -> None:
         """Set a history item and update the history order."""
         prio_level = self.history.setdefault(template, {})
         atypes_level = prio_level.pop(prio, [[]])
         ubase.update_history(atypes_level, atypes.copy(), 10)
         prio_level[prio] = atypes_level
 
-    def atypes(self, template: str, prio: int) -> list:
+    def atypes(self, template: str, prio: int) -> list[list[int | str]]:
         """Return all assignment type sets in the history.
 
         The atypes of ``template`` and ``prio`` come first, then all others.
@@ -116,7 +121,7 @@ class SelectionHistory:
             return list(prio_level.keys())[-1]
         return self.default_prio
 
-    def last_atypes(self, template: str, prio: int) -> list:
+    def last_atypes(self, template: str, prio: int) -> list[int | str]:
         """Return the last assignment types of ``template`` and ``prio``."""
         prio_level = self.history.get(template)
         if prio_level:
@@ -130,7 +135,7 @@ class SelectionHistory:
 # Template list
 
 
-class TemplateListCtrl(baselist.BaseList):
+class TemplateListCtrl(baselist.BaseList[tuple[str, str, bool]]):
     """List of print templates; standard ones in their own colour."""
 
     def __init__(self, parent: ChoiceTemplateDialog) -> None:
@@ -170,7 +175,7 @@ class ChoiceTemplateDialog(wx.Dialog):
         self,
         parent: wx.Window,
         title: str,
-        templates: list,
+        templates: list[tuple[str, str, bool]],
     ) -> None:
         super().__init__(
             parent,
@@ -362,13 +367,13 @@ class ChoiceTemplateDialog(wx.Dialog):
         categories = conf.get_active_project().properties["categories"]
         active_atypes = list(categories.get_active_atypes())
         active_atypes_str = [
-            conf.ASSIGNMENT_TYPES.get(t, t) for t in active_atypes
+            str(conf.ASSIGNMENT_TYPES.get(t, t)) for t in active_atypes
         ]
 
         cursel = [i for i, t in enumerate(active_atypes) if t in last_atypes]
 
         # Define execution function after closing the popup window
-        def _endfunc(sel: list) -> None:
+        def _endfunc(sel: list[int]) -> None:
             if sel != cursel:
                 atypes = [active_atypes[i] for i in sel]
                 self.sel_history.add(template, last_prio, atypes)
@@ -491,7 +496,7 @@ class ChoiceTemplateDialog(wx.Dialog):
         items = []
         for typs in atypes:
             items.append(
-                ", ".join(conf.ASSIGNMENT_TYPES.get(t, t) for t in typs)
+                ", ".join(str(conf.ASSIGNMENT_TYPES.get(t, t)) for t in typs)
             )
 
         self.cmb2.Freeze()
@@ -516,7 +521,7 @@ class ChoiceTemplateDialog(wx.Dialog):
         template = self.get_template_path()
         return self.sel_history.last_prio(template)
 
-    def get_atypes(self) -> list:
+    def get_atypes(self) -> list[int | str]:
         """Return the assignment types to print."""
         template = self.get_template_path()
         last_prio = self.sel_history.last_prio(template)
@@ -537,7 +542,7 @@ class ChoiceDatesDialog(wx.Dialog):
     def __init__(
         self,
         parent: wx.Window | None,
-        printdata: list | None = None,
+        printdata: Sequence[Node] | None = None,
     ) -> None:
         if printdata is None:
             printdata = []
@@ -619,7 +624,7 @@ class ChoiceDatesDialog(wx.Dialog):
 
     # ========== #
 
-    def get_min_max_date(self) -> tuple:
+    def get_min_max_date(self) -> tuple[datetime.datetime, datetime.datetime]:
         """Return the start of the first and the end of the last day."""
         wxdt1 = self.dpc1.GetValue()
         date1 = ubase.conv_wxdt2pydt(wxdt1)

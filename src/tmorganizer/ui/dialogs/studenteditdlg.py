@@ -34,7 +34,7 @@ def get_prio_string(prio_id: int) -> str:
     return label
 
 
-def build_combined_student(students: list) -> units.Student:
+def build_combined_student(students: list[units.Student]) -> units.Student:
     """Return the only student, or a new one with jokers for differences."""
     if len(students) <= 1:
         return students[0]
@@ -64,7 +64,9 @@ def build_combined_student(students: list) -> units.Student:
     return combined_student
 
 
-def build_combined_student_groups(students: list) -> dict:
+def build_combined_student_groups(
+    students: list[units.Student],
+) -> dict[int | str, int | None]:
     """Return {group: state}; mixed groups are undetermined."""
     categories = conf.get_active_project().properties.get("categories")
     groups = dict.fromkeys(categories.sgroups)
@@ -95,7 +97,7 @@ class StudentEditDialog(wx.Dialog):
     def __init__(
         self,
         parent: wx.Window | None,
-        students: list,
+        students: list[units.Student],
         title: str = pgettext("Singular", "Edit student"),
         duplicate: bool = False,
         style: int = wx.DEFAULT_DIALOG_STYLE,
@@ -207,7 +209,7 @@ class StudentEditDialog(wx.Dialog):
             mailto,
             comment,
         ) = self.win1.get_values()
-        name = tuple([ubase.validname(n) for n in name])
+        name = (ubase.validname(name[0]), ubase.validname(name[1]))
         groups = self.win2.get_values()
         mode, aprio, amsg = self.win3.get_values()
 
@@ -242,13 +244,14 @@ class StudentEditDialog(wx.Dialog):
             cmp_attr = self.student.get_cmp_buffer()
             self.student.name = name
             self.student.afname = afname
-            self.student.male = male
-            self.student.female = female
-            self.student.extern = extern
+            self.student.male = bool(male)
+            self.student.female = bool(female)
+            self.student.extern = bool(extern)
             self.student.congregation = congregation
             self.student.phone_no = phone_no
             self.student.mailto = mailto
-            self.student.mode = mode
+            if isinstance(mode, int):  # no joker for a single student
+                self.student.mode = mode
             self.student.groups = {g for g, s in groups.items() if s}
             self.student.aprio = aprio
             self.student.amsg = amsg
@@ -290,18 +293,18 @@ class StudentEditDialog(wx.Dialog):
                 if afname != conf.JOKER:
                     student.afname = afname
                 if male != wx.CHK_UNDETERMINED:
-                    student.male = male
+                    student.male = bool(male)
                 if female != wx.CHK_UNDETERMINED:
-                    student.female = female
+                    student.female = bool(female)
                 if extern != wx.CHK_UNDETERMINED:
-                    student.extern = extern
+                    student.extern = bool(extern)
                 if congregation != conf.JOKER:
                     student.congregation = congregation
                 if phone_no != conf.JOKER:
                     student.phone_no = phone_no
                 if mailto != conf.JOKER:
                     student.mailto = mailto
-                if mode != conf.JOKER:
+                if isinstance(mode, int):  # no joker
                     student.mode = mode
                 if aprio > -310:
                     student.aprio = aprio
@@ -557,7 +560,9 @@ class Student(wx.Panel):
         for ctrl in [self.tc1, self.tc2, self.btn_gen_af]:
             ctrl.Enable(state)
 
-    def get_values(self) -> tuple:
+    def get_values(
+        self,
+    ) -> tuple[units.Name, str, int, int, int, str, str, str, str]:
         """Return the entered values in a fixed order."""
         name = (self.tc1.GetValue().strip(), self.tc2.GetValue().strip())
         afname = self.tc3.GetValue().strip()
@@ -585,7 +590,10 @@ class StudentGroups(wx.Panel):
     """Page for the student groups."""
 
     def __init__(
-        self, parent: wx.Notebook, student: units.Student, groups: dict
+        self,
+        parent: wx.Notebook,
+        student: units.Student,
+        groups: dict[int | str, int | None],
     ) -> None:
         super().__init__(parent, -1)
 
@@ -635,7 +643,7 @@ class StudentGroups(wx.Panel):
         if state == wx.CHK_UNDETERMINED:
             style = style | wx.CHK_ALLOW_3RD_STATE_FOR_USER
         cb = wx.CheckBox(self.spanel, -1, group, style=style)
-        cb.Set3StateValue(state)
+        cb.Set3StateValue(state or wx.CHK_UNCHECKED)
         if not global_state:
             theme.set_fg(cb, "FG_COLOR_DISABLED")
         self.sizer2.Add(cb)
@@ -656,7 +664,7 @@ class StudentGroups(wx.Panel):
                 )
             self.add_group(group)
 
-    def get_groups(self) -> dict:
+    def get_groups(self) -> dict[int | str, int]:
         """Return {group: state} from the check boxes."""
         groups = {}
         for group, cb in zip(self.groups, self.ctrls, strict=True):
@@ -666,7 +674,7 @@ class StudentGroups(wx.Panel):
             groups[group] = state
         return groups
 
-    def get_values(self) -> dict:
+    def get_values(self) -> dict[int | str, int]:
         """Return the group states."""
         return self.get_groups()
 
@@ -780,7 +788,7 @@ class StudentAllocation(wx.Panel):
         self.cmb1.Select(sel)
         self.cmb1.Thaw()
 
-    def get_values(self) -> tuple:
+    def get_values(self) -> tuple[int | str, int, str]:
         """Return mode, priority and allocation note."""
         mode = self.modes[self.cmb1.GetSelection()]
         aprio = self.slider.GetValue() * 10

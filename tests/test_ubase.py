@@ -275,7 +275,9 @@ def test_splitname_drops_empty_and_double() -> None:
     st.lists(words, min_size=1, max_size=3),
     st.sets(st.text(alphabet="abcdefghij. ", max_size=8), max_size=5),
 )
-def test_abbrevname_avoids_excluded(parts: list[str], exclude: set) -> None:
+def test_abbrevname_avoids_excluded(
+    parts: list[str], exclude: set[str]
+) -> None:
     name = " ".join(parts)
     abbrev = ubase.abbrevname(name, exclude)
     assert abbrev not in exclude or abbrev == name
@@ -384,9 +386,9 @@ def test_is_equal_compares_mixed_sets() -> None:
 
 
 def test_is_equal_handles_cycles() -> None:
-    a: list = [1]
+    a: list[object] = [1]
     a.append(a)
-    b: list = [1]
+    b: list[object] = [1]
     b.append(b)
     assert ubase.is_equal(a, b)
     assert ubase.is_equal(None, None)
@@ -406,7 +408,7 @@ def test_common_value_needs_values() -> None:
 
 @given(st.recursive(st.integers(), lambda c: st.lists(c, max_size=3)))
 def test_flatten_keeps_order(nested: object) -> None:
-    def expected(x: object) -> list:
+    def expected(x: object) -> list[object]:
         return (
             [i for y in x for i in expected(y)] if isinstance(x, list) else [x]
         )

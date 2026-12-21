@@ -141,7 +141,8 @@ class Attributes(TypedDict):
     """Internal project attributes."""
 
     elem_number: int
-    cur_mimp_tvalues: dict  # like {mtyp: (weekday, time, length)}
+    # like {mtyp: (weekday, time, length, gap)}
+    cur_mimp_tvalues: dict[int, tuple[int, str, int, int]]
 
 
 class Properties(TypedDict):
@@ -306,7 +307,7 @@ class Project:
                     data.groups.add(_("Prayer"))
                 data.absences = {
                     (d[0].date(), d[0].date()): c
-                    for d, c in data.absences.items()
+                    for d, c in data.__dict__["absences"].items()
                 }
             elif isinstance(data, units.MNode | sets.MeetingModels):
                 # Structure changes because of new study settings, adding
@@ -815,9 +816,11 @@ class Project:
     def get_version(self, as_string: Literal[True]) -> str: ...
 
     @overload
-    def get_version(self, as_string: Literal[False] = False) -> tuple: ...
+    def get_version(
+        self, as_string: Literal[False] = False
+    ) -> tuple[int, ...]: ...
 
-    def get_version(self, as_string: bool = False) -> str | tuple:
+    def get_version(self, as_string: bool = False) -> str | tuple[int, ...]:
         """Return database version."""
         if as_string:
             return ".".join(map(str, self.version))
@@ -953,7 +956,7 @@ class Categories:
 
     # ========== #
 
-    def __setstate__(self, state: dict) -> None:
+    def __setstate__(self, state: dict[str, dict[int | str, int]]) -> None:
         """Ensure the category buffers exist and hold the defaults.
 
         Called on unpickling and on initializing.
@@ -985,15 +988,15 @@ class Categories:
 
     # ========== #
 
-    def get_active_sgroups(self) -> dict:
+    def get_active_sgroups(self) -> dict[int | str, int]:
         """Return the current active student groups."""
         return {g: v for g, v in self.sgroups.items() if v}
 
-    def get_active_atypes(self) -> dict:
+    def get_active_atypes(self) -> dict[int | str, int]:
         """Return the current active assignment types."""
         return {t: v for t, v in self.atypes.items() if v}
 
-    def get_active_asstypes(self) -> dict:
+    def get_active_asstypes(self) -> dict[int | str, int]:
         """Return the current active assistant types."""
         return {t: v for t, v in self.asstypes.items() if v}
 
@@ -1001,7 +1004,9 @@ class Categories:
 class Studies(dict[str, list[str]]):
     """Study names per study source."""
 
-    def __init__(self, *args: dict, **kwargs: list[str]) -> None:
+    def __init__(
+        self, *args: dict[str, list[str]], **kwargs: list[str]
+    ) -> None:
         super().__init__(*args, **kwargs)
         self.__setstate__(self)  # initialize defaults
 
@@ -1023,7 +1028,7 @@ class Studies(dict[str, list[str]]):
         self.update(state)
 
 
-class Topics(dict[str, list]):
+class Topics(dict[str, list[str]]):
     """User-defined topics per category."""
 
     # ========== #

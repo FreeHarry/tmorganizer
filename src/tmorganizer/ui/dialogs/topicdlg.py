@@ -64,7 +64,7 @@ class TopicData:
         idn: int | str,
         topic: str,
         number: int = 0,
-        nodes: set | None = None,
+        nodes: set[Node] | None = None,
     ) -> None:
         if nodes is None:
             nodes = set()
@@ -98,7 +98,7 @@ class TopicData:
         return ""
 
 
-class TopicList(baselist.BaseList):
+class TopicList(baselist.BaseList[TopicData]):
     """List of the topics of a category."""
 
     def __init__(self, parent: wx.StaticBox) -> None:
@@ -283,7 +283,7 @@ class TopicChoiceDialog(wx.Dialog):
                 nodes = meetings.setdefault(node.title_id, [])
                 nodes.append(node)
 
-    def get_nodes_by_title(self) -> dict:
+    def get_nodes_by_title(self) -> dict[int | str, list[Node]]:
         """Return the title map of the context; all contexts merged for 0."""
         try:
             mtyp = self.mtypes[self.cmb1.GetSelection()]
@@ -305,7 +305,7 @@ class TopicChoiceDialog(wx.Dialog):
         self.mtypes = [0, *sorted(defaults)]
         self.mtypes.extend(sorted(conf.get_active_project().mmodels.models))
 
-        items = [defaults.get(t, t) or _("All") for t in self.mtypes]
+        items = [str(defaults.get(t, t) or _("All")) for t in self.mtypes]
 
         # Ensure correct selection
         sel = conf.opt["tdlg/meetingContext"] if sel is None else sel
@@ -334,7 +334,7 @@ class TopicChoiceDialog(wx.Dialog):
         self.cmb2.SetStringSelection(sel)
         self.cmb2.Thaw()
 
-    def update_topic_list(self, selnames: list | None = None) -> None:
+    def update_topic_list(self, selnames: list[str] | None = None) -> None:
         """Fill the list with the filtered topics; select ``selnames``."""
         if selnames is None:
             selnames = []
@@ -382,14 +382,14 @@ class TopicChoiceDialog(wx.Dialog):
         if not self.topiclist.GetItemCount():
             return self.node.title
         data = self.topiclist.get_selection_data()
-        return (data and data.topic) or self.node.title
+        return (data.topic if data else "") or self.node.title
 
-    def get_selected_topic_id(self) -> int:
+    def get_selected_topic_id(self) -> int | str:
         """Return the selected topic id, or the node's one."""
         if not self.topiclist.GetItemCount():
             return 0
         data = self.topiclist.get_selection_data()
-        return (data and data.idn) or self.node.title_id
+        return (data.idn if data else 0) or self.node.title_id
 
 
 class TopicListDialog(TopicChoiceDialog):

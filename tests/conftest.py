@@ -13,7 +13,7 @@ from collections import deque
 from collections.abc import Callable, Iterator
 from pathlib import Path
 from types import TracebackType
-from typing import cast
+from typing import Any, cast
 
 # The app writes below home, config and temp dirs, partly at import time;
 # point them all to a throwaway root before anything imports the app.
@@ -37,7 +37,7 @@ GUARD_VIOLATIONS: list[str] = []
 PROCESS_EVENTS = {"os.system", "os.exec", "os.posix_spawn", "os.spawn"}
 
 
-def _writable(path: str | bytes | os.PathLike | int) -> bool:
+def _writable(path: str | bytes | os.PathLike[str] | int) -> bool:
     if isinstance(path, int):
         return True  # a file descriptor; opened and checked before
     full = Path(os.path.abspath(os.fsdecode(path)))  # noqa: PTH100 - no I/O
@@ -48,7 +48,7 @@ def _writable(path: str | bytes | os.PathLike | int) -> bool:
     return any(full.is_relative_to(root) for root in WRITABLE)
 
 
-def _targets(event: str, args: tuple) -> list:
+def _targets(event: str, args: tuple[Any, ...]) -> list[Any]:
     """Return the paths an audit event writes to, moves or deletes."""
     if event == "open":
         path, mode, flags = args
@@ -69,7 +69,7 @@ def _targets(event: str, args: tuple) -> list:
     return []
 
 
-def _launches(event: str, args: tuple) -> list:
+def _launches(event: str, args: tuple[Any, ...]) -> list[Any]:
     """Return the programs an audit event starts, except temp ones."""
     if event == "subprocess.Popen":
         program = args[0] or args[1][0]
@@ -86,7 +86,7 @@ def _launches(event: str, args: tuple) -> list:
     return [program]
 
 
-def _guard_hook(event: str, args: tuple) -> None:
+def _guard_hook(event: str, args: tuple[Any, ...]) -> None:
     if not GUARD["on"]:
         return
     for program in _launches(event, args):

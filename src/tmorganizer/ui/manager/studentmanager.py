@@ -39,7 +39,7 @@ class StudentManager(wx.Dialog):
     def __init__(
         self,
         parent: wx.Window,
-        select_names: list | None = None,
+        select_names: list[str] | None = None,
         title: str = _("Manage students"),
     ) -> None:
         super().__init__(
@@ -621,11 +621,13 @@ class StudentManager(wx.Dialog):
 
         return popupmenu
 
-    def update_student_list(self, *args: int | list) -> None:
+    def update_student_list(self, *args: int | list[str]) -> None:
         """Run the filtering in the background; see search_to_filter."""
         self.lrt_scheduler.add_wx(self.search_to_filter, *args)
 
-    def search_to_filter(self, selection: int | list | None = None) -> None:
+    def search_to_filter(
+        self, selection: int | list[str] | None = None
+    ) -> None:
         """Fill the list with the filtered students and restore a selection.
 
         ``selection`` holds names or an index; by default, the current one is
@@ -724,7 +726,9 @@ class StudentManager(wx.Dialog):
             return imglib.bundle(r"global")
 
     def import_student_data(
-        self, imp_func: Callable[..., list], *wildcards: str
+        self,
+        imp_func: Callable[..., list[studentimportdlg.StudentImpData]],
+        *wildcards: str,
     ) -> None:
         """Import names, phone numbers and e-mails from contact files.
 

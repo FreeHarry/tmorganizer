@@ -141,7 +141,7 @@ def test_updater_retries_on_error(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_updater_retry_success_clears_error(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    answers: list = [requests.ConnectionError("down"), Response("2.8")]
+    answers: list[object] = [requests.ConnectionError("down"), Response("2.8")]
 
     def get(url: str, timeout: float) -> object:
         answer = answers.pop(0)

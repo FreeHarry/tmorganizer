@@ -25,7 +25,7 @@ class Replacer:
         initial_level: int = -1,
         replace_levels: list[re.Pattern[str]] = DEFAULT_REPLACE_LEVELS,
         escape_var_chars: bool = False,
-        additional_esc_seq: dict | None = None,
+        additional_esc_seq: dict[int, str] | None = None,
     ) -> None:
         """Set the replace levels and escaping.
 
@@ -46,14 +46,14 @@ class Replacer:
         self.escape_var_chars = escape_var_chars
         self.additional_esc_seq = additional_esc_seq
 
-        self.mapping: dict = {}
+        self.mapping: dict[str, str] = {}
 
         self.__max_level = len(replace_levels) - 1
-        self.__used_vars: dict = {}
+        self.__used_vars: dict[str, str] = {}
 
     # ========== #
 
-    def __replacer(self, matchobj: re.Match, level: int) -> str:
+    def __replacer(self, matchobj: re.Match[str], level: int) -> str:
         """Return the replacement for a match; recurses into the replace levels.
 
         Used as function for :func:`re.sub`. ``level`` is the current level.
@@ -81,11 +81,11 @@ class Replacer:
 
     # ========== #
 
-    def set_mapping(self, mapping: dict) -> None:
+    def set_mapping(self, mapping: dict[str, str]) -> None:
         """Set the mapping {variable: value, ..} used for replacing."""
         self.mapping = mapping
 
-    def replace(self, text: str) -> tuple:
+    def replace(self, text: str) -> tuple[str, dict[str, str]]:
         """Replace the variables in ``text``.
 
         Returns the new text and the used variables as {variable: value, ..}.

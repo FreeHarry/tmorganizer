@@ -66,7 +66,8 @@ def descendants(win: wx.Window) -> list[wx.Window]:
 def select(dlg: studentmanager.StudentManager, name: tuple[str, str]) -> None:
     """Select only the student ``name`` in the list."""
     dlg.studentlist.select_all(False)
-    dlg.studentlist.select_data(conf.get_active_project().students.get(name))
+    student = factory.present(conf.get_active_project().students.get(name))
+    dlg.studentlist.select_data(student)
 
 
 def with_checks(code: int, *states: bool) -> Callable[[wx.Dialog], int]:

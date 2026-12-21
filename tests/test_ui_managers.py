@@ -9,7 +9,7 @@ import wx.adv
 from tests import factory
 from tests.conftest import Evt, Modals, fake
 from tmorganizer import conf
-from tmorganizer.core import project
+from tmorganizer.core import project, units
 from tmorganizer.ui.dialogs import (
     absenceeditdlg,
     blockereditdlg,
@@ -54,9 +54,9 @@ def dates(
     return answer
 
 
-def named(proj: project.Project, *names: tuple[str, str]) -> list:
+def named(proj: project.Project, *names: units.Name) -> list[units.Student]:
     """Return the students called ``names``."""
-    return [proj.students.get(n) for n in names]
+    return [factory.present(proj.students.get(n)) for n in names]
 
 
 # ============================================================================ #
@@ -82,7 +82,9 @@ def test_absence_insert_and_overwrite(
 
     def with_berta(edit: wx.Dialog) -> int:
         assert isinstance(edit, absenceeditdlg.AbsenceEditDialog)
-        edit.students.append(proj.students.get(("Birch", "Berta")))
+        edit.students.append(
+            factory.present(proj.students.get(("Birch", "Berta")))
+        )
         return dates(DAY, DAY, "Holiday")(edit)
 
     modals.push(with_berta)

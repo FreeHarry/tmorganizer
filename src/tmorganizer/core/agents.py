@@ -65,7 +65,7 @@ class Allocator:
             add_a = add_a * ((100 + 7 * student_num) / (prio + 7 * student_num))
         self.estimated_next_alloc = self.last_alloc + add_a
 
-    def detect_common_alloc(self, name: tuple, meetings: Meetings) -> None:
+    def detect_common_alloc(self, name: units.Name, meetings: Meetings) -> None:
         """Detect and set all common allocations with ``name`` and the last one.
 
         Allocations count in both directions, name to assistant and back.

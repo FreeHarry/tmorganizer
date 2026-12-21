@@ -12,18 +12,18 @@ from tmorganizer import conf
 from tmorganizer.ui.dialogs.studentimportdlg import STATE_IGNORE, StudentImpData
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
+    from collections.abc import Callable, Iterable
 
     from tmorganizer.core.sets import Students
-    from tmorganizer.core.units import JNode, MNode, Node, Student
+    from tmorganizer.core.units import MNode, Node, NodeIndex, Student
 
 # ============================================================================ #
 # Import
 
 
 def read_csv(
-    path: str | Path, row_visitor: Callable[[dict[str, str]], list | None]
-) -> list:
+    path: str | Path, row_visitor: Callable[[dict[str, str]], list[str] | None]
+) -> list[list[str]]:
     """Return the processed rows of a csv file as a two-dimensional list.
 
     ``row_visitor`` takes a row and returns its processed cells, or `None` to
@@ -39,10 +39,10 @@ def read_csv(
     return rows
 
 
-def read_google_csv_contacts(*paths: str | Path) -> list:
+def read_google_csv_contacts(*paths: str | Path) -> list[StudentImpData]:
     """Read and return student data from from Google Csv-contact files."""
 
-    def row_visitor(row: dict) -> list | None:
+    def row_visitor(row: dict[str, str]) -> list[str] | None:
         phoneno = []
         email = []
         for key, value in row.items():
@@ -79,10 +79,10 @@ def read_google_csv_contacts(*paths: str | Path) -> list:
     return studentdata
 
 
-def read_outlook_csv_contacts(*paths: str | Path) -> list:
+def read_outlook_csv_contacts(*paths: str | Path) -> list[StudentImpData]:
     """Read and return student data from from Outlook Csv-contact files."""
 
-    def row_visitor(row: dict) -> list | None:
+    def row_visitor(row: dict[str, str]) -> list[str] | None:
         phoneno = []
         email = []
         for key, value in row.items():
@@ -125,7 +125,7 @@ def read_outlook_csv_contacts(*paths: str | Path) -> list:
     return studentdata
 
 
-def read_vcard_contacts(*paths: str | Path) -> list:
+def read_vcard_contacts(*paths: str | Path) -> list[StudentImpData]:
     """Read and return student data from from vCard-contact files."""
     studentdata = []
     vcardreader = ablib.vcard.LimitedVcardReader()
@@ -149,7 +149,9 @@ def read_vcard_contacts(*paths: str | Path) -> list:
 # Export
 
 
-def write_nwscheduler_csv_persons(path: Path, students: list) -> None:
+def write_nwscheduler_csv_persons(
+    path: Path, students: Iterable[Student]
+) -> None:
     """Write ``students`` to a csv-file for importing in NwScheduler."""
     # We only set field, that we are really use here.
     fieldnames = [
@@ -189,7 +191,7 @@ def write_nwscheduler_csv_persons(path: Path, students: list) -> None:
         "UseForDuty3",
     ]
 
-    def get_row(student: Student) -> dict:
+    def get_row(student: Student) -> dict[str, str]:
         """Return data row for a specific student."""
         row = {}
         row["FirstName"] = student.name[1]
@@ -265,7 +267,9 @@ def write_nwscheduler_csv_persons(path: Path, students: list) -> None:
             writer.writerow(get_row(student))
 
 
-def write_nwscheduler_csv_public_talk_schedule(path: Path, nodes: list) -> None:
+def write_nwscheduler_csv_public_talk_schedule(
+    path: Path, nodes: Iterable[Node]
+) -> None:
     """Write ``nodes`` to a csv-file for importing in NwScheduler."""
     # We only set field, that we are really use here.
     fieldnames = [
@@ -277,7 +281,7 @@ def write_nwscheduler_csv_public_talk_schedule(path: Path, nodes: list) -> None:
         "Confirmed",
     ]
 
-    def get_row(node: JNode | MNode) -> dict:
+    def get_row(node: Node) -> dict[str, str]:
         """Return data row for a specific node."""
         row = {}
         if node.typ != 3 or node.is_empty():
@@ -307,7 +311,7 @@ def write_nwscheduler_csv_public_talk_schedule(path: Path, nodes: list) -> None:
 
 
 def write_nwscheduler_csv_public_speakers(
-    path: Path, nodes: list, students: Students, category: str
+    path: Path, nodes: Iterable[Node], students: Students, category: str
 ) -> None:
     """Write the speakers to a csv-file for importing in NwScheduler."""
     # We only set field, that we are really use here.
@@ -337,7 +341,7 @@ def write_nwscheduler_csv_public_speakers(
             if title_id not in title_ids:
                 title_ids.append(title_id)
 
-    def get_row(student: Student) -> dict:
+    def get_row(student: Student) -> dict[str, str]:
         """Return data row for a specific student."""
         row = {}
         row["Congregation"] = student.congregation or "UNDEFINIERT"
@@ -367,7 +371,9 @@ def write_nwscheduler_csv_public_speakers(
                 writer.writerow(row)
 
 
-def write_nwscheduler_csv_lmm_schedule(path: Path, mnodes: list) -> None:
+def write_nwscheduler_csv_lmm_schedule(
+    path: Path, mnodes: Iterable[MNode]
+) -> None:
     """Write ``mnodes`` to a csv-file for importing in NwScheduler."""
     # We only set field, that we are really use here.
     fieldnames = [
@@ -378,7 +384,7 @@ def write_nwscheduler_csv_lmm_schedule(path: Path, mnodes: list) -> None:
         "School",
     ]
 
-    def get_rows(nindex: tuple, node: Node) -> list:
+    def get_rows(nindex: NodeIndex, node: Node) -> list[dict[str, str]]:
         """Return data rows for a specific node."""
         rows = []
         if node.is_empty():

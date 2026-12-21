@@ -323,10 +323,18 @@ def test_page_parser_keeps_body_text_only() -> None:
 
 
 def test_page_parser_marks_and_stops() -> None:
-    def marker(p: epubparser.EpubPageParser, tag: str, attrs: list) -> str:
+    def marker(
+        p: epubparser.EpubPageParser,
+        tag: str,
+        attrs: list[tuple[str, str | None]],
+    ) -> str:
         return ">" if tag == "li" else ""
 
-    def stopper(p: epubparser.EpubPageParser, tag: str, attrs: list) -> int:
+    def stopper(
+        p: epubparser.EpubPageParser,
+        tag: str,
+        attrs: list[tuple[str, str | None]],
+    ) -> int:
         if dict(attrs).get("id") == "end":
             return epubparser.STOP_MODE_BEFORE
         return epubparser.STOP_MODE_NONE
@@ -339,7 +347,11 @@ def test_page_parser_marks_and_stops() -> None:
 
 
 def test_page_parser_stops_after_element() -> None:
-    def stopper(p: epubparser.EpubPageParser, tag: str, attrs: list) -> int:
+    def stopper(
+        p: epubparser.EpubPageParser,
+        tag: str,
+        attrs: list[tuple[str, str | None]],
+    ) -> int:
         if tag == "div":
             return epubparser.STOP_MODE_AFTER
         return epubparser.STOP_MODE_NONE

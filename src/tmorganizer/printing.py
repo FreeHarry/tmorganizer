@@ -80,7 +80,7 @@ atexit.register(_remove_temp)
 def clear_colors(xsldata: str) -> str:
     """Clear all fg-, bg- and border-colors from given xsldata."""
 
-    def _sub(matchobj: re.Match) -> str:
+    def _sub(matchobj: re.Match[str]) -> str:
         value = matchobj.group()
         if value.lower().startswith("<xsl:attribute"):
             onelinevalue = XSL_SEARCHER["sep"].sub("", value)
@@ -129,7 +129,9 @@ def get_top_nodes(nodes: Iterable[units.Node]) -> set[units.MNode]:
 class XMLBase:
     """Build xml text line by line, indented by the nesting level."""
 
-    def __init__(self, xmldata: list | None = None, indent: int = 2) -> None:
+    def __init__(
+        self, xmldata: list[str] | None = None, indent: int = 2
+    ) -> None:
         if xmldata is None:
             xmldata = []
         self.data = xmldata
@@ -138,7 +140,7 @@ class XMLBase:
 
     # ========== #
 
-    def __conv_attr_dict2str(self, attr: dict) -> str:
+    def __conv_attr_dict2str(self, attr: dict[str, str]) -> str:
         if not attr:
             return ""
         sl = []
@@ -149,7 +151,10 @@ class XMLBase:
     # ========== #
 
     def add(
-        self, tag: str, text: str | None = None, attr: dict | None = None
+        self,
+        tag: str,
+        text: str | None = None,
+        attr: dict[str, str] | None = None,
     ) -> None:
         """Add a line: an opening tag, an element with text, or a closing tag.
 
@@ -184,7 +189,7 @@ class XMLBase:
         """Reset the indentation level to the top."""
         self.level = 0
 
-    def get_data(self) -> list:
+    def get_data(self) -> list[str]:
         """Return the lines built so far."""
         return self.data
 
@@ -194,8 +199,8 @@ class ContextNode:
 
     def __init__(self) -> None:
         self.children: list[ContextNode] = []
-        self.data: dict = {}
-        self.attr: dict = {}
+        self.data: dict[str, str] = {}
+        self.attr: dict[str, str] = {}
 
     def __iter__(self) -> Iterator[ContextNode]:
         return iter(self.children)
@@ -208,10 +213,10 @@ class ContextNode:
 # Printing
 
 
-class PrintBase:
+class PrintBase[T: (units.Node, units.Student)]:
     """Base of the printing jobs: run the converter and show the pdf."""
 
-    def __init__(self, parent: wx.Window, title: str, data: list) -> None:
+    def __init__(self, parent: wx.Window, title: str, data: list[T]) -> None:
         self.parent = parent
         self.title = title
         self.data = data  # a list of data objects
@@ -408,14 +413,14 @@ class PrintBase:
             ablib.ospath.startfile(pdfpath)
 
 
-class PrintTemplate(PrintBase):
+class PrintTemplate(PrintBase[units.Node]):
     """Print nodes with a meeting template."""
 
     def __init__(
         self,
         parent: NodeManager | SchedulePanel | wx.Frame,
         title: str,
-        data: list,
+        data: list[units.Node],
     ) -> None:
         """Hold the nodes to print, in any order.
 
@@ -426,7 +431,10 @@ class PrintTemplate(PrintBase):
     # ========== #
 
     def _get_xmltext(
-        self, template_head: str, selprio: int = 0, atypes: set | None = None
+        self,
+        template_head: str,
+        selprio: int = 0,
+        atypes: set[int | str] | None = None,
     ) -> str:
         """Return the xml data of the project, students and meetings.
 
@@ -503,7 +511,9 @@ class PrintTemplate(PrintBase):
 
         return "".join(xml.get_data())
 
-    def _get_context(self, selprio: int = 0, atypes: set | None = None) -> dict:
+    def _get_context(
+        self, selprio: int = 0, atypes: set[int | str] | None = None
+    ) -> dict[str, ContextNode]:
         """Return the Jinja context of the project, students and meetings.
 
         See :meth:`_get_xmltext` for the parameters.
@@ -708,11 +718,14 @@ class PrintTemplate(PrintBase):
     ### TESTING NEW PRINT FUNCTIONALITY ###
 
 
-class PrintStudents(PrintBase):
+class PrintStudents(PrintBase[units.Student]):
     """Print students with a student template."""
 
     def __init__(
-        self, parent: StudentManager | wx.Frame, title: str, data: list
+        self,
+        parent: StudentManager | wx.Frame,
+        title: str,
+        data: list[units.Student],
     ) -> None:
         """Hold the students to print.
 

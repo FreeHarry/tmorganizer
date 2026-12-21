@@ -78,7 +78,7 @@ def select_all(cc: bool = True) -> Callable[[maildlg.MailDialog], int]:
     return answer
 
 
-def week(proj: project.Project, n: int) -> list:
+def week(proj: project.Project, n: int) -> list[units.Node]:
     """Return the nodes of meeting week ``n``."""
     meetings = [
         m for m in proj.meetings.sorted() if m.get_mtyp() == factory.LMM

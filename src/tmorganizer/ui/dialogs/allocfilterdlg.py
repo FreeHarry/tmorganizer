@@ -312,7 +312,7 @@ class AllocFilterDialog(wx.Dialog):
 
     # ========== #
 
-    def get_category_buffer(self, category: int) -> dict:
+    def get_category_buffer(self, category: int) -> dict[int | str, int]:
         """Return the stored filter states of ``category``."""
         if category == 0:
             return conf.opt["alist/sgroupsSel"]
@@ -321,7 +321,7 @@ class AllocFilterDialog(wx.Dialog):
         else:
             return conf.opt["alist/asstypesSel"]
 
-    def get_combined_state(self, buf: dict) -> int:
+    def get_combined_state(self, buf: dict[int | str, int]) -> int:
         """Return the common state of ``buf``, or 0 if they differ."""
         state = set(buf.values())
         if len(state) == 1:

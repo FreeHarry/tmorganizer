@@ -246,10 +246,10 @@ class SchedulePanel(wx.Panel):
             return
 
         node = nodes[0]
-        if node.is_blocked():
+        mtyp = node.get_mtyp()
+        if mtyp is None or node.is_blocked():
             return
 
-        mtyp = node.get_mtyp()
         start = node.get_dt().date()
         end = start
 
@@ -522,7 +522,7 @@ class SchedulePanel(wx.Panel):
                 for node in topnodes:
                     if isinstance(node, units.MNode):
                         conf.get_active_project().meetings.delete(node)
-                    else:
+                    elif node.parent:
                         node.parent.delete_child(node)
                 conf.get_active_project().meetings.update_core_buffers()
                 self.parent.update_main_view()
@@ -610,7 +610,8 @@ class SchedulePanel(wx.Panel):
             if not do_copy:
                 if pastenode.parent == parentnode and pastenode.pos < ppos:
                     ppos -= 1  # correct pos at cutting, if parents equal
-                pastenode.parent.delete_child(pastenode)
+                if pastenode.parent:
+                    pastenode.parent.delete_child(pastenode)
             parentnode.add_child(pastenode, ppos + i)
 
         if not do_copy:
@@ -715,7 +716,7 @@ class SchedulePanel(wx.Panel):
         self.parent.Bind(wx.EVT_MENU, self.save_as_xml_file, item)
 
     def update_tree(
-        self, year: int | None, meeting_types: list | None = None
+        self, year: int | None, meeting_types: list[int | str] | None = None
     ) -> None:
         """Show the meetings of ``year``, filtered by ``meeting_types``."""
         if meeting_types is None:

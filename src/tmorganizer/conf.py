@@ -27,6 +27,8 @@ from wx.lib import scrolledpanel
 from tmorganizer import PKG_INFO
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
+
     from tmorganizer.core.project import Project
 
 # The color definitions like {name: (light theme, dark theme)}. Instead of a
@@ -129,7 +131,7 @@ def get_user_config_dir() -> Path:
 
 
 def load_options(
-    fname: Path, default: dict, version: str
+    fname: Path, default: Mapping[str, object], version: str
 ) -> ablib.cfgfile.CfgFile:
     """Load the options from ``fname`` and upgrade those of older versions."""
     opt = ablib.cfgfile.CfgFile(fname, PKG_INFO["title"])

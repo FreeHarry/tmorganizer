@@ -9,11 +9,12 @@ import wx
 from ablib.ui.scaling import dlu
 
 from tmorganizer import conf, ui
+from tmorganizer.core import units
 from tmorganizer.ui import baselist, imglib
 from tmorganizer.utils import ubase
 
 if TYPE_CHECKING:
-    from tmorganizer.core.units import Node, Student
+    from tmorganizer.core.units import Name, Node, Student
 
 COLUMNS = (
     baselist.Column(
@@ -69,7 +70,7 @@ class ConflictData:
         self,
         ctyp: int,
         node: Node,
-        name: tuple,
+        name: Name,
         is_assistant: bool,
         student: Student | None = None,
     ) -> None:
@@ -111,7 +112,7 @@ class ConflictData:
         return ""
 
 
-class ConflictList(baselist.BaseList):
+class ConflictList(baselist.BaseList[ConflictData]):
     """List of conflicts with an icon per conflict type."""
 
     def __init__(self, parent: ConflictDialog) -> None:
@@ -149,7 +150,9 @@ class ConflictList(baselist.BaseList):
 class ConflictDialog(wx.Dialog):
     """Dialog that shows the conflicts and asks whether to allocate."""
 
-    def __init__(self, parent: wx.Window, title: str, conflicts: list) -> None:
+    def __init__(
+        self, parent: wx.Window, title: str, conflicts: list[ConflictData]
+    ) -> None:
         super().__init__(
             parent,
             -1,
@@ -246,9 +249,12 @@ def find_conflicts(
         # Check, if only new assigned names should used; a node without a
         # meeting has no old names.
         if not conf.opt["warning/forAssigned"] and newnode.parent:
-            oldnode = conf.get_active_project().meetings.get_node(
-                newnode.get_top().get_id(), newnode.get_index()
-            )
+            oldnode = None
+            top = newnode.get_top()
+            if isinstance(top, units.MNode):
+                oldnode = conf.get_active_project().meetings.get_node(
+                    top.get_id(), newnode.get_index()
+                )
             if oldnode:
                 names = {}
                 if newnode.name != oldnode.name:

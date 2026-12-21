@@ -106,6 +106,9 @@ skip_covered = true
 python = ".venv"
 python-platform = "all"
 
+[tool.ty.rules]
+missing-type-argument = "error"
+
 [tool.uv]
 required-version = ">=0.13"
 preview-features = ["audit-command", "centralized-project-envs"]

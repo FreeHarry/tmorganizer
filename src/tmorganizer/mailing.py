@@ -28,6 +28,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
     from tmorganizer.core.agents import Combi
+    from tmorganizer.core.units import Node
     from tmorganizer.ui.mainwin import BaseFrame
 
 logger = logging.getLogger(__name__)
@@ -297,7 +298,7 @@ class EmailNotification(Email):
         wrap: bool = False,
         return_html: bool = False,
         linesep: str = "\n",
-        mapping: dict | None = None,
+        mapping: dict[str, str] | None = None,
     ) -> str:
         """Return ``msg`` with variables replaced, wrapped by its line rules.
 
@@ -393,7 +394,7 @@ class EmailNotification(Email):
 
         return text
 
-    def form_html(self, msg: str, mapping: dict | None = None) -> str:
+    def form_html(self, msg: str, mapping: dict[str, str] | None = None) -> str:
         """Return the html message ``msg`` with its variables replaced."""
         if mapping is None:
             mapping = {}
@@ -402,7 +403,7 @@ class EmailNotification(Email):
         return replmsg
 
     def form_ics(
-        self, combi: Combi, mailfrom: str, mapping: dict | None = None
+        self, combi: Combi, mailfrom: str, mapping: dict[str, str] | None = None
     ) -> str:
         """Return the iCalendar entry for the node of ``combi``."""
         if mapping is None:
@@ -462,7 +463,7 @@ class EmailNotification(Email):
         return ics
 
     def arrange_and_send(
-        self, nodes: list, check_notify_state: bool = False
+        self, nodes: list[Node], check_notify_state: bool = False
     ) -> bool | None:
         """Let the user choose notifications for ``nodes`` and send them.
 

@@ -4,6 +4,7 @@ from typing import override
 
 import wx
 
+from tmorganizer.core.units import Student
 from tmorganizer.ui import baselist, imglib
 
 COLUMNS = (
@@ -99,11 +100,13 @@ COLUMNS = (
 # Student list
 
 
-class StudentList(baselist.BaseList):
+class StudentList(baselist.BaseList[Student]):
     """List of students with their properties."""
 
     def __init__(
-        self, parent: wx.SplitterWindow, columns: tuple = COLUMNS
+        self,
+        parent: wx.SplitterWindow,
+        columns: tuple[baselist.Column[Student], ...] = COLUMNS,
     ) -> None:
         super().__init__(parent, columns)
 

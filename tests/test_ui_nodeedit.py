@@ -23,7 +23,7 @@ def ok() -> wx.CommandEvent:
     return wx.CommandEvent(wx.wxEVT_BUTTON, wx.ID_OK)
 
 
-def week(proj: project.Project, n: int) -> list:
+def week(proj: project.Project, n: int) -> list[units.Node]:
     """Return the meeting and nodes of meeting week ``n``."""
     meetings = [
         m for m in proj.meetings.sorted() if m.get_mtyp() == factory.LMM
@@ -155,7 +155,7 @@ def test_edit_assistants_of_several_nodes(
 def test_edit_meeting_date_and_type(
     frame: wx.Frame, proj: project.Project, modals: Modals
 ) -> None:
-    meeting = week(proj, 3)[0]
+    meeting = factory.kind(week(proj, 3)[0], units.MNode)
     dlg = nodeeditdlg.NodeEditDialog(frame, [meeting])
     assert dlg.GetTitle() == "Edit meeting"
     page = dlg.win1
@@ -176,7 +176,8 @@ def test_edit_meeting_date_and_type(
 def test_edit_meeting_onto_another_fails(
     frame: wx.Frame, proj: project.Project, modals: Modals
 ) -> None:
-    meeting, other = week(proj, 3)[0], week(proj, 4)[0]
+    meeting = week(proj, 3)[0]
+    other = factory.kind(week(proj, 4)[0], units.MNode)
     dlg = nodeeditdlg.NodeEditDialog(frame, [meeting])
     dlg.win1.dpc1.SetValue(ubase.conv_pydt2wxdt(other.dt))
     dlg.commit(ok())
@@ -190,7 +191,7 @@ def test_edit_meeting_onto_another_fails(
 def test_edit_time_of_several_meetings(
     frame: wx.Frame, proj: project.Project
 ) -> None:
-    meetings = [week(proj, 1)[0], week(proj, 3)[0]]
+    meetings = [factory.kind(week(proj, n)[0], units.MNode) for n in (1, 3)]
     dlg = nodeeditdlg.NodeEditDialog(frame, meetings)
     assert dlg.GetTitle() == "Edit 2 meetings"
     dlg.win1.timectrl.SetTime(18, 0, 0)

@@ -29,7 +29,7 @@ _lastpage = [0]
 
 
 def set_stc_linenum_margin_width(
-    stc_ctrl: stc.StyledTextCtrl, lines: list
+    stc_ctrl: stc.StyledTextCtrl, lines: list[str]
 ) -> None:
     """Fit the line number margin to the number of ``lines``."""
     pos = len(str(len(lines) + 1)) + 1
@@ -431,7 +431,7 @@ class Categories(wx.Panel):
         else:
             title = _("Rename assistant type")
 
-        oldname = data.value
+        oldname = str(data.value)
         dlg = renamedlg.NameDialog(self, title, oldname)
         if dlg.ShowModal() == wx.ID_OK:
             newname = dlg.get_value()
@@ -486,7 +486,10 @@ class Categories(wx.Panel):
                 self.mod_queue[n].append([delbuf, None])
 
     def apply_modifications(
-        self, sgroups: dict, atypes: dict, asstypes: dict
+        self,
+        sgroups: dict[int | str, int],
+        atypes: dict[int | str, int],
+        asstypes: dict[int | str, int],
     ) -> None:
         """Apply the queued renames and deletions to students and nodes.
 

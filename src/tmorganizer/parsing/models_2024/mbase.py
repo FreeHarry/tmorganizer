@@ -1,6 +1,6 @@
 """Base of the LMM (life and ministry meeting) models from 2024."""
 
-from tmorganizer.core.units import MNode, Node
+from tmorganizer.core.units import MNode, Node, NodeIndex
 from tmorganizer.parsing.pbase import PatternSpec, TpmPattern
 
 # ============================================================================ #
@@ -21,10 +21,12 @@ class TpmLmmBase:
     study_src_repl: dict[str, str]
     tree: list[TpmPattern]
 
-    def _determine_fixed_atype(self, topnode: Node) -> list[list]:
+    def _determine_fixed_atype(
+        self, topnode: Node
+    ) -> list[tuple[NodeIndex, Node]]:
         """Set the language independent assignment types of the nodes.
 
-        Returns the remaining nodes as [[node index, node], ..]; the language
+        Returns the remaining nodes as [(node index, node), ..]; the language
         specific models determine their types.
         """
         if isinstance(topnode, MNode):
@@ -62,7 +64,7 @@ class TpmLmmBase:
             elif nindex == (6,):
                 node.typ = 1
             else:
-                remaining.append([nindex, node])
+                remaining.append((nindex, node))
         return remaining
 
     # ========== #

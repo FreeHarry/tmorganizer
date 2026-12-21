@@ -16,7 +16,7 @@ from tmorganizer.utils import ubase
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from tmorganizer.core.units import Student
+    from tmorganizer.core.units import Name, Student
     from tmorganizer.ui.mainwin import BaseFrame
 
 COLUMNS = (
@@ -74,7 +74,7 @@ class AbsenceData:
 
     # ========== #
 
-    def get_id(self) -> tuple:
+    def get_id(self) -> tuple[Name, datetime.date, datetime.date]:
         return (self.student.name, self.start, self.end)
 
     def get_dt_range_str(self) -> str:
@@ -84,7 +84,7 @@ class AbsenceData:
         return f"{date1} {conf.SYM_ARROW_RIGHT} {date2}"
 
 
-class AbsenceList(baselist.BaseList):
+class AbsenceList(baselist.BaseList[AbsenceData]):
     """List of the absences; expired ones are greyed."""
 
     def __init__(self, parent: AbsenceManager) -> None:
@@ -422,7 +422,9 @@ class AbsenceManager(wx.Dialog):
             self.absencelist.ensure_selection_visible()
         self.absencelist.SetFocus()
 
-    def is_overwrite_ok(self, student: Student, dt_range: tuple) -> bool:
+    def is_overwrite_ok(
+        self, student: Student, dt_range: tuple[datetime.date, datetime.date]
+    ) -> bool:
         """Ask whether to overwrite ``student``'s absence in ``dt_range``."""
         name = student.get_name_str()
         date1, date2 = get_date_str(dt_range[0]), get_date_str(dt_range[1])

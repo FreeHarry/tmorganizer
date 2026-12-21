@@ -25,11 +25,21 @@ if TYPE_CHECKING:
     from tmorganizer.core.project import Studies
 
 # ============================================================================ #
+# Types
+
+type Name = tuple[str, str]  # family name, first name
+type NodeIndex = tuple[int, ...]  # child positions from the top down
+type MeetingType = int | str  # built-in or user-defined
+type MeetingId = tuple[datetime.datetime, MeetingType]
+type StudyId = tuple[str, int]  # source, number
+
+
+# ============================================================================ #
 # Helpers
 
 
 def get_student2node(
-    node_or_name: Node | tuple, students: sets.Students | None = None
+    node_or_name: Node | Name, students: sets.Students | None = None
 ) -> Student:
     """Return the student of the given node or name.
 
@@ -50,7 +60,9 @@ def get_student2node(
     return student
 
 
-def get_study_id_str(study_src: str, study: int | None, point: int = 0) -> str:
+def get_study_id_str(
+    study_src: str, study: int | None, point: int | str = 0
+) -> str:
     """Get the study source, number and point as combined id string."""
     if not (study_src and study):
         return ""
@@ -63,7 +75,7 @@ def get_study_id_str(study_src: str, study: int | None, point: int = 0) -> str:
 def get_study_str(
     study_src: str,
     study: int | None,
-    point: int = 0,
+    point: int | str = 0,
     mode: int = 0,
     studies: Studies | None = None,
 ) -> str:
@@ -146,7 +158,7 @@ def week_of_month(dt: datetime.datetime, full: bool = True) -> int:
 class Base(ablib.etc.Comparable):
     """Base of the data classes in this module; not for direct use."""
 
-    name: tuple
+    name: Name
 
     def __str__(self) -> str:
         return str(self.get_id())
@@ -157,21 +169,21 @@ class Base(ablib.etc.Comparable):
     def __hash__(self) -> int:
         return hash(self.get_id())
 
-    def __setstate__(self, state: dict) -> None:
+    def __setstate__(self, state: dict[str, object]) -> None:
         self.__dict__.update(state)
 
-    def __getstate__(self) -> dict:
+    def __getstate__(self) -> dict[str, object]:
         return self.__dict__
 
     # ========== #
 
-    def _cmpkey(self) -> int | tuple:
+    def _cmpkey(self) -> int | tuple[object, ...]:
         """Return the key that :class:`ablib.etc.Comparable` compares."""
         return self.get_id()
 
     # ========== #
 
-    def get_id(self) -> int | tuple:
+    def get_id(self) -> int | tuple[object, ...]:
         """Return the id for this object; it is overwriteable."""
         return id(self)
 
@@ -181,10 +193,10 @@ class Base(ablib.etc.Comparable):
 
     def get_cmp_buffer(
         self,
-        attr_names: list | None = None,
+        attr_names: list[str] | None = None,
         exclude: bool = False,
         respect_dict_order: bool = False,
-    ) -> list:
+    ) -> list[object]:
         """Return the attribute values for comparing, sorted by attribute name.
 
         With ``attr_names``, only these attributes are included, or left out
@@ -214,7 +226,7 @@ class Base(ablib.etc.Comparable):
         """Return the full name; family name and first name space-separated."""
         return ubase.dispname(self.name)
 
-    def get_name_lower(self) -> tuple:
+    def get_name_lower(self) -> Name:
         """Return the name tuple (familyname, firstname) in lower case."""
         return (self.name[0].lower(), self.name[1].lower())
 
@@ -224,7 +236,7 @@ class Base(ablib.etc.Comparable):
         """Check whether object is empty; it is overwriteable."""
         return False
 
-    def is_same_name(self, name: tuple) -> bool:
+    def is_same_name(self, name: Name) -> bool:
         """Check case-insensitively whether ``name`` equals the own name."""
         return self.get_name_lower() == (name[0].lower(), name[1].lower())
 
@@ -248,10 +260,10 @@ class Student(Base):
 
     def __init__(
         self,
-        name: tuple = ("", ""),
+        name: Name = ("", ""),
         phone_no: str = "",
         mailto: str = "",
-        groups: set | None = None,
+        groups: set[int | str] | None = None,
     ) -> None:
         """Set the given attributes; all others start empty.
 
@@ -282,7 +294,7 @@ class Student(Base):
         self.comment = ""
 
         # Student absences like {(start_date, end_date): comment,..}
-        self.absences: dict[tuple, str] = {}
+        self.absences: dict[tuple[datetime.date, datetime.date], str] = {}
 
         # Congregation info
         self.congregation = ""
@@ -335,8 +347,8 @@ class Student(Base):
             return dict(unique_attr)
         return unique_attr
 
-    def get_id(self) -> tuple:
-        """Return the id for this object; a tuple like (name, firstname)."""
+    def get_id(self) -> Name:
+        """Return the id for this object: the name."""
         return self.name
 
     def get_name_str_trimmed(self) -> str:
@@ -358,7 +370,19 @@ class Student(Base):
         """Return the group names; separated with semicolons."""
         return "; ".join(self.get_groups_str_list())
 
-    def get_groups_str_list(self, only_user_defined: bool = False) -> list:
+    @overload
+    def get_groups_str_list(
+        self, only_user_defined: Literal[False] = False
+    ) -> list[str]: ...
+
+    @overload
+    def get_groups_str_list(
+        self, only_user_defined: Literal[True]
+    ) -> list[int | str]: ...
+
+    def get_groups_str_list(
+        self, only_user_defined: bool = False
+    ) -> list[str] | list[int | str]:
         """Return the group names, optionally only the user-defined ones."""
         slist = []
         for g in self.groups:
@@ -414,15 +438,17 @@ class Student(Base):
             return conf.FG_COLOR_PASSIVE
         return conf.FG_COLOR_DEFAULT
 
-    def get_absence(self, dt: datetime.datetime) -> list | None:
-        """Return [start, end, comment] if the student is absent at ``dt``."""
+    def get_absence(
+        self, dt: datetime.datetime
+    ) -> tuple[datetime.date, datetime.date, str] | None:
+        """Return (start, end, comment) if the student is absent at ``dt``."""
         if not self.absences:
             return None
         date = dt.date()
         for dt_range, comment in self.absences.items():
             start, end = dt_range
             if start <= date <= end:
-                return [start, end, comment]
+                return (start, end, comment)
         return None
 
     def get_absences_str(self, with_expired: bool = False) -> str:
@@ -486,7 +512,7 @@ class Node(Base):
     def __init__(
         self,
         title: str = "",
-        name: tuple = ("", ""),
+        name: Name = ("", ""),
         scheme: str = "",
         comment: str = "",
         length: int | str = "",
@@ -497,7 +523,8 @@ class Node(Base):
         :meth:`reset_length` for ``length``.
         """
         self.title = title
-        self.title_id = 0  # The id of the title if set from topic catalog
+        # The id of the title if set from topic catalog; or a joker
+        self.title_id: int | str = 0
         self.name = name
         self.scheme = scheme
         self.comment = comment
@@ -512,7 +539,7 @@ class Node(Base):
 
         # Dict of {(familyname, firstname): Assistant type}.
         # Assistant type 0 means unspecific; see conf.ASSISTANT_TYPES
-        self.assistants: dict[tuple, int | str] = {}
+        self.assistants: dict[Name, int | str] = {}
 
     def __iter__(self) -> Iterator[Node]:
         """Iterate through all descendants, without the node itself."""
@@ -549,8 +576,8 @@ class Node(Base):
             yield from child.iter_all()
 
     def iter_all2(
-        self, index: tuple = (), include_self: bool = False
-    ) -> Iterator[tuple[tuple, Node]]:
+        self, index: NodeIndex = (), include_self: bool = False
+    ) -> Iterator[tuple[NodeIndex, Node]]:
         """Iterate through all descendants as (index, node) tuples.
 
         ``index`` is the start index, normally an empty tuple. With
@@ -598,11 +625,11 @@ class Node(Base):
         for pos, child in enumerate(self.children[start:]):
             child.pos = start + pos
 
-    def remove_assistant(self, assistant: tuple) -> int | str | None:
+    def remove_assistant(self, assistant: Name) -> int | str | None:
         """Remove the given assistant from the assistants and return it."""
         return self.assistants.pop(assistant, None)
 
-    def replace_assistant(self, oldname: tuple, newname: tuple) -> None:
+    def replace_assistant(self, oldname: Name, newname: Name) -> None:
         """Replace the given assistant with the other."""
         assistant_tuples = []
         for name, typ in self.assistants.items():
@@ -612,7 +639,7 @@ class Node(Base):
         self.assistants.clear()
         self.assistants.update(assistant_tuples)
 
-    def swap_assistants(self, name1: tuple, name2: tuple) -> None:
+    def swap_assistants(self, name1: Name, name2: Name) -> None:
         """Swap the given assistants if both exist."""
         typ1 = self.assistants.get(name1)
         typ2 = self.assistants.get(name2)
@@ -730,11 +757,13 @@ class Node(Base):
         attrs = self.get_unique_attr(as_dict=True)
         return msg.format(**attrs)
 
-    def get_id(self) -> tuple:
+    def get_id(
+        self,
+    ) -> tuple[datetime.datetime | None, NodeIndex | MeetingType]:
         """Return the id for this object; a tuple like (dt, index)."""
         return (self.get_dt(), self.get_index())
 
-    def get_index(self) -> tuple:
+    def get_index(self) -> NodeIndex:
         """Get the index of the node: its child positions from the top down."""
         if not self.parent:
             return ()
@@ -744,7 +773,7 @@ class Node(Base):
         """Get the index of the current node as string."""
         return "-".join(str(i) for i in self.get_index())
 
-    def get_relation_id(self) -> tuple:
+    def get_relation_id(self) -> tuple[MeetingType | None, *tuple[str, ...]]:
         """Get the relation id of this node inside its structure.
 
         It returns a tuple like (mtyp, *"pos:maxpos", .. ). The position
@@ -1000,7 +1029,7 @@ class Node(Base):
             a.get_name_str_trimmed() for a in self.get_assistant_students()
         )
 
-    def get_assistants_str_list(self) -> list:
+    def get_assistants_str_list(self) -> list[str]:
         """Return a list of assistant names."""
         if not self.assistants:
             return []
@@ -1018,7 +1047,7 @@ class Node(Base):
                 "\n", conf.SYM_LINESEP
             )
 
-        def iter_object(obj: Node, level: int = 1) -> list:
+        def iter_object(obj: Node, level: int = 1) -> list[str]:
             indent = (level * 2) * " "
             lines = [f"{indent}{conf.SYM_BULLET} {trim(obj.title, 70)}"]
             if extended:
@@ -1185,7 +1214,7 @@ class JNode(Node):
     def __init__(
         self,
         title: str = "",
-        name: tuple = ("", ""),
+        name: Name = ("", ""),
         scheme: str = "",
         comment: str = "",
         length: int | str = "",
@@ -1195,7 +1224,7 @@ class JNode(Node):
 
         self.study_src = ""  # study source; string
         self.study = 0  # study number; int
-        self.study_point = 0  # study point number; int
+        self.study_point: int | str = 0  # study point number; or a joker
 
     # ========== #
 
@@ -1212,7 +1241,17 @@ class JNode(Node):
             return dnode
         return None
 
-    def get_study_id(self, with_point: bool = False) -> tuple:
+    @overload
+    def get_study_id(
+        self, with_point: Literal[True]
+    ) -> tuple[str, int, int | str]: ...
+
+    @overload
+    def get_study_id(self, with_point: Literal[False] = False) -> StudyId: ...
+
+    def get_study_id(
+        self, with_point: bool = False
+    ) -> StudyId | tuple[str, int, int | str]:
         """Get (source, number), optionally with the point, as study id."""
         if with_point:
             return (self.study_src, self.study, self.study_point)
@@ -1227,7 +1266,7 @@ class JNode(Node):
         """Return the study as text; see the module function."""
         return get_study_str(self.study_src, self.study, self.study_point, mode)
 
-    def set_study_id(self, study_id: tuple) -> None:
+    def set_study_id(self, study_id: tuple[str, int, int | str]) -> None:
         """Set the study source, number and point via the given id-tuple."""
         self.study_src, self.study, self.study_point = study_id
 
@@ -1243,7 +1282,7 @@ class MNode(Node):
         self,
         dt: datetime.datetime | None = None,
         title: str = "",
-        name: tuple = ("", ""),
+        name: Name = ("", ""),
         scheme: str = "",
         comment: str = "",
         length: int | str = "",
@@ -1259,6 +1298,6 @@ class MNode(Node):
 
     # ========== #
 
-    def get_id(self) -> tuple:
+    def get_id(self) -> MeetingId:
         """Return the id for this object; a tuple like (dt, mtyp)."""
         return (self.dt, self.mtyp)

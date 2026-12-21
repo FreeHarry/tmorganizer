@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, override
 
 import wx
 
+from tmorganizer.core import agents
 from tmorganizer.ui import baselist, imglib
 
 if TYPE_CHECKING:
@@ -48,7 +49,7 @@ COLUMNS = (
 # Allocation list
 
 
-class AllocationList(baselist.BaseList):
+class AllocationList(baselist.BaseList[agents.Allocator]):
     """List of the students that may be allocated to the selection."""
 
     def __init__(self, parent: AllocationPanel) -> None:

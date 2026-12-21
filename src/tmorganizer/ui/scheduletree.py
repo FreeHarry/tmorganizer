@@ -16,6 +16,8 @@ from tmorganizer.ui import basetree, dragging
 from tmorganizer.ui.dialogs import allocdlg, checkdlg, conflictdlg
 
 if TYPE_CHECKING:
+    from collections.abc import Iterable
+
     import wx.dataview
 
     from tmorganizer.ui.allocationlist import AllocationList
@@ -96,7 +98,10 @@ class TreeModel(basetree.BaseTreeModel):
     """Tree model of the meetings; toggle columns edit the nodes."""
 
     def __init__(
-        self, data: basetree.Level, columns: tuple, mainwin: BaseFrame
+        self,
+        data: basetree.Level,
+        columns: tuple[basetree.Column, ...],
+        mainwin: BaseFrame,
     ) -> None:
         super().__init__(data, columns)
         self.mainwin = mainwin  # mainwin; must be instance of mainwin.BaseFrame
@@ -289,10 +294,12 @@ class ScheduleTree(basetree.BaseTree):
     # ========== #
 
     # @ablib.etc.timeit_decorator
-    def update_tree(self, meetings: list) -> None:
+    def update_tree(self, meetings: Iterable[units.MNode]) -> None:
         """Rebuild the tree from ``meetings`` and fold it by the options."""
 
-        def fill_levels(level: basetree.Level, datalist: list) -> None:
+        def fill_levels(
+            level: basetree.Level, datalist: Iterable[units.Node]
+        ) -> None:
             for node in datalist:
                 name = ""  # always empty on schedule tree!
                 if isinstance(node, (units.MNode, units.FNode)):

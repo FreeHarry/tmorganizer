@@ -70,7 +70,7 @@ class StudyData:
         return study if isinstance(study, int) else float("inf")
 
 
-class StudyList(baselist.BaseList):
+class StudyList(baselist.BaseList[StudyData]):
     """List of studies; studies planned in the future are marked."""
 
     def __init__(self, parent: wx.StaticBox) -> None:
@@ -239,7 +239,7 @@ class StudyEditDialog(wx.Dialog):
         self.cmb1.SetSelection(selindex)
         self.cmb1.Thaw()
 
-    def update_list(self, selnames: list | None = None) -> None:
+    def update_list(self, selnames: list[str] | None = None) -> None:
         """Fill the list with the studies and the student's history.
 
         Without ``selnames``, the current selection is kept.
@@ -281,7 +281,7 @@ class StudyEditDialog(wx.Dialog):
 
     # ========== #
 
-    def get_selected_study_id(self) -> tuple:
+    def get_selected_study_id(self) -> tuple[str, int, int | str]:
         """Return (source, study, point); all empty without a study."""
         study_src = self.get_selected_study_source()
         study = self.get_selected_study()
@@ -304,7 +304,7 @@ class StudyEditDialog(wx.Dialog):
         if not self.studylist.GetItemCount():
             return self.node.study
         data = self.studylist.get_selection_data()
-        return (data and data.node.study) or 0
+        return data.node.study if data else 0
 
     def get_selected_study_point(self) -> int | str:
         """Return the entered point; 0 if invalid."""

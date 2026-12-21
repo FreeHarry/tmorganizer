@@ -25,7 +25,7 @@ from tmorganizer.ui.dialogs import (
 # Helpers
 
 
-def week(n: int) -> list:
+def week(n: int) -> list[units.Node]:
     """Return the meeting and nodes of week ``n`` of the open project."""
     meetings = [
         m
@@ -482,7 +482,7 @@ def listed(win: mainwin.BaseFrame, **options: object) -> set[str]:
     return {a.s.get_name_str() for a in panel.allocationlist.get_all_data()}
 
 
-def states(kind: str, **picked: int) -> dict:
+def states(kind: str, **picked: int) -> dict[int | str, int]:
     """Return a filter buffer of the active ``kind`` with ``picked`` states."""
     categories = conf.get_active_project().properties["categories"]
     active = getattr(categories, f"get_active_{kind}")()

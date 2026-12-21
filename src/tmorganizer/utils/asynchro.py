@@ -22,8 +22,8 @@ class MonitorThread(threading.Thread):
         self,
         target: Callable[..., object] | None,
         name: str | None = None,
-        args: tuple = (),
-        kwargs: dict | None = None,
+        args: tuple[object, ...] = (),
+        kwargs: dict[str, object] | None = None,
     ) -> None:
         """Prepare the thread to run ``target``; nothing blocks at first."""
         if kwargs is None:

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import datetime
-from typing import TYPE_CHECKING, overload
+from typing import TYPE_CHECKING, Literal, overload
 
 from tmorganizer import conf
 from tmorganizer.core import units
@@ -15,7 +15,9 @@ if TYPE_CHECKING:
 # Helpers
 
 
-def get_min_max_dt2year(year: int, scope_extension: int = 0) -> tuple:
+def get_min_max_dt2year(
+    year: int, scope_extension: int = 0
+) -> tuple[datetime.datetime, datetime.datetime]:
     """Return the first and the last datetime of ``year``.
 
     ``scope_extension`` is a number of days that extends both ends.
@@ -28,7 +30,7 @@ def get_min_max_dt2year(year: int, scope_extension: int = 0) -> tuple:
     return min_date, max_date
 
 
-def msorter(mnode: units.MNode) -> tuple:
+def msorter(mnode: units.MNode) -> tuple[object, ...]:
     """Return the sort key of a meeting: dt, then meeting type name."""
     dt, mtyp = mnode.get_id()
     if isinstance(mtyp, int):
@@ -43,11 +45,13 @@ def msorter(mnode: units.MNode) -> tuple:
 class Students:
     """Manage Student objects by id; iterating yields the students."""
 
-    def __init__(self, students: dict | None = None) -> None:
+    def __init__(
+        self, students: dict[units.Name, units.Student] | None = None
+    ) -> None:
         """Hold the given ``students``, a dict like {id: student, ..}."""
         if students is None:
             students = {}
-        self.students: dict[tuple, units.Student] = students
+        self.students: dict[units.Name, units.Student] = students
 
     def __iter__(self) -> Iterator[units.Student]:
         return iter(self.students.values())
@@ -57,7 +61,7 @@ class Students:
 
     # ========== #
 
-    def has(self, student_or_name: tuple | units.Student) -> bool:
+    def has(self, student_or_name: units.Name | units.Student) -> bool:
         """Check the existence of student or student name."""
         if isinstance(student_or_name, units.Student):
             return student_or_name.get_id() in self.students
@@ -80,7 +84,7 @@ class Students:
         self.students = {s.get_id(): s for s in self}
 
     def get(
-        self, idn: tuple, default: units.Student | None = None
+        self, idn: units.Name, default: units.Student | None = None
     ) -> units.Student | None:
         """Return the student named ``idn``, or ``default``.
 
@@ -114,35 +118,35 @@ class Students:
 
     # ========== #
 
-    def get_all(self) -> list:
+    def get_all(self) -> list[units.Student]:
         """Return all students."""
         return sorted(self)
 
-    def get_all_names(self) -> list:
+    def get_all_names(self) -> list[str]:
         """Return all student name strings."""
         return [s.get_name_str() for s in sorted(self)]
 
-    def get_males(self) -> list:
+    def get_males(self) -> list[units.Student]:
         """Return all male students."""
         return [s for s in sorted(self) if s.is_male()]
 
-    def get_male_names(self) -> list:
+    def get_male_names(self) -> list[str]:
         """Return all male student name strings."""
         return [s.get_name_str() for s in sorted(self) if s.is_male()]
 
-    def get_females(self) -> list:
+    def get_females(self) -> list[units.Student]:
         """Return all female students."""
         return [s for s in sorted(self) if s.is_female()]
 
-    def get_female_names(self) -> list:
+    def get_female_names(self) -> list[str]:
         """Return all female student name strings."""
         return [s.get_name_str() for s in sorted(self) if s.is_female()]
 
-    def get_undefined(self) -> list:
+    def get_undefined(self) -> list[units.Student]:
         """Return all undefined students."""
         return [s for s in sorted(self) if s.is_undefined()]
 
-    def get_undefined_names(self) -> list:
+    def get_undefined_names(self) -> list[str]:
         """Return all undefined student name strings."""
         return [s.get_name_str() for s in sorted(self) if s.is_undefined()]
 
@@ -153,7 +157,7 @@ class Students:
         student: units.Student,
         familyname: str | None = None,
         incl_student: bool = False,
-    ) -> list:
+    ) -> list[str]:
         """Return the non-empty first name abbreviations used in a family.
 
         ``familyname`` defaults to that of ``student``, whose own abbreviation
@@ -177,21 +181,23 @@ class Students:
 class Meetings:
     """Manage meetings (MNode objects) in a dict by their ids."""
 
-    def __init__(self, meetings: dict | None = None) -> None:
+    def __init__(
+        self, meetings: dict[units.MeetingId, units.MNode] | None = None
+    ) -> None:
         """Hold the given meetings and build the quick access buffers.
 
         ``meetings`` is a dict like {id: meeting, ..}.
         """
         if meetings is None:
             meetings = {}
-        self.meetings: dict[tuple, units.MNode] = meetings
+        self.meetings: dict[units.MeetingId, units.MNode] = meetings
 
         # Set and initialize core buffers. They also used for fast access to
         # some meeting attributes. The queue contains the buffer ids that
         # must be updated before accessing.
         self.__core_buf_upd_queue: set[int] = set()
-        self.__nodes2names: dict[tuple, list[units.Node]] = {}
-        self.__nodes2assistants: dict[tuple, list[units.Node]] = {}
+        self.__nodes2names: dict[units.Name, list[units.Node]] = {}
+        self.__nodes2assistants: dict[units.Name, list[units.Node]] = {}
         self.update_core_buffers()
 
     def __iter__(self) -> Iterator[units.MNode]:
@@ -294,9 +300,19 @@ class Meetings:
         self.__core_buf_upd_queue.update((0, 1, 2))
         return True
 
+    @overload
+    def sorted(
+        self, subnodes: Literal[False] = False, reverse: bool = False
+    ) -> list[units.MNode]: ...
+
+    @overload
+    def sorted(
+        self, subnodes: bool, reverse: bool = False
+    ) -> list[units.Node]: ...
+
     def sorted(
         self, subnodes: bool = False, reverse: bool = False
-    ) -> list[units.Node]:
+    ) -> list[units.MNode] | list[units.Node]:
         """Return all meetings, sorted.
 
         With ``subnodes``, each meeting is followed by its subnodes. ``reverse``
@@ -338,8 +354,8 @@ class Meetings:
 
         # Adder
         def add(
-            buf: dict,
-            key: tuple,
+            buf: dict[units.Name, list[units.Node]],
+            key: units.Name,
             value: units.Node,
         ) -> None:
             if key not in buf:
@@ -378,21 +394,26 @@ class Meetings:
         self.__core_buf_upd_queue = set()
 
     def get(
-        self, idn: tuple, default: units.MNode | None = None
+        self, idn: units.MeetingId, default: units.MNode | None = None
     ) -> units.MNode | None:
         """Return the meeting with the id ``idn``, or ``default``."""
         return self.meetings.get(idn, default)
 
     @overload
-    def get_node(self, idn: tuple, index: tuple) -> units.Node | None: ...
+    def get_node(
+        self, idn: units.MeetingId, index: units.NodeIndex
+    ) -> units.Node | None: ...
 
     @overload
     def get_node[D](
-        self, idn: tuple, index: tuple, default: D
+        self, idn: units.MeetingId, index: units.NodeIndex, default: D
     ) -> units.Node | D: ...
 
     def get_node(
-        self, idn: tuple, index: tuple, default: object = None
+        self,
+        idn: units.MeetingId,
+        index: units.NodeIndex,
+        default: object = None,
     ) -> object:
         """Return the node at ``index`` of meeting ``idn``, or ``default``.
 
@@ -411,7 +432,7 @@ class Meetings:
         self,
         year: int | str,
         scope_extension: int = 0,
-        meeting_types: list | None = None,
+        meeting_types: list[units.MeetingType] | None = None,
     ) -> list[units.MNode]:
         """Return the meetings of the given year, sorted by dt.
 
@@ -440,25 +461,25 @@ class Meetings:
             meetings.append(meeting)
         return years
 
-    def get_nodes2name(self, name: tuple) -> list[units.Node]:
+    def get_nodes2name(self, name: units.Name) -> list[units.Node]:
         """Return all nodes that ``name`` is assigned to as master."""
         if self.__core_buf_upd_queue or not self.__nodes2names:
             self.update_core_buffers(1)
         return self.__nodes2names.get(name, [])
 
-    def get_nodes2names(self) -> dict[tuple, list[units.Node]]:
+    def get_nodes2names(self) -> dict[units.Name, list[units.Node]]:
         """Return a dict like {name:nodes, ..}."""
         if self.__core_buf_upd_queue or not self.__nodes2names:
             self.update_core_buffers(1)
         return self.__nodes2names
 
-    def get_nodes2assistant(self, name: tuple) -> list[units.Node]:
+    def get_nodes2assistant(self, name: units.Name) -> list[units.Node]:
         """Return all nodes that ``name`` is assigned to as assistant."""
         if self.__core_buf_upd_queue or not self.__nodes2assistants:
             self.update_core_buffers(2)
         return self.__nodes2assistants.get(name, [])
 
-    def get_nodes2assistants(self) -> dict[tuple, list[units.Node]]:
+    def get_nodes2assistants(self) -> dict[units.Name, list[units.Node]]:
         """Return a dict like {name:nodes, ..}."""
         if self.__core_buf_upd_queue or not self.__nodes2assistants:
             self.update_core_buffers(2)
@@ -486,7 +507,10 @@ class Meetings:
         return nodes
 
     def get_nodes2common_allocations(
-        self, name1: tuple, name2: tuple, both_directions: bool = False
+        self,
+        name1: units.Name,
+        name2: units.Name,
+        both_directions: bool = False,
     ) -> list[units.Node]:
         """Return the nodes where ``name2`` assists ``name1``.
 
@@ -505,10 +529,10 @@ class Meetings:
 
     def get_nodes2studies(
         self,
-        name: tuple,
+        name: units.Name,
         at_same_dt: bool = False,
         ign_nodes: Iterable[units.Node] | None = None,
-    ) -> dict[tuple, list[units.JNode]]:
+    ) -> dict[units.StudyId, list[units.JNode]]:
         """Group the nodes of a student by study.
 
         Return a dict like {(study_src, study_num): [nodes], ..}. With
@@ -519,7 +543,7 @@ class Meetings:
 
         nodes2name = self.get_nodes2name(name)
         checker = set()  # checks studies at same datetime
-        nodes2studies: dict[tuple, list[units.JNode]] = {}
+        nodes2studies: dict[units.StudyId, list[units.JNode]] = {}
 
         # Get used studies and save them in a dict {study:[nodes]}
         for node in nodes2name:
@@ -545,7 +569,7 @@ class Meetings:
         self,
         node1: units.Node,
         node2: units.Node,
-        attributes: list | None = None,
+        attributes: list[str] | None = None,
     ) -> None:
         """Swap the ``attributes`` of two nodes, by default the name."""
         if attributes is None:
@@ -558,7 +582,7 @@ class Meetings:
                 setattr(node2, attr, node1value)
         self.__core_buf_upd_queue.update((0, 1, 2))
 
-    def change_name(self, oldname: tuple, newname: tuple) -> None:
+    def change_name(self, oldname: units.Name, newname: units.Name) -> None:
         """Change the name (student and assistants) in all nodes.
 
         Both names are tuples of family name and first name.
@@ -581,7 +605,7 @@ class MeetingModels:
 
     def __init__(self) -> None:
         # like {meeting typ: meeting, ..}
-        self.models: dict[int | str, units.MNode] = {}
+        self.models: dict[str, units.MNode] = {}
 
     def __iter__(self) -> Iterator[units.Node]:
         """Iterate through all models and their nodes."""
@@ -599,7 +623,7 @@ class MeetingModels:
         """Iterate through all models."""
         yield from self.models.values()
 
-    def change_name(self, oldname: tuple, newname: tuple) -> None:
+    def change_name(self, oldname: units.Name, newname: units.Name) -> None:
         """Change the student and assistant name in all models and subnodes.
 
         Both names are tuples of family name and first name.
@@ -617,21 +641,25 @@ class MeetingBlocker:
 
     def __init__(self) -> None:
         # Like {(meeting typ, start_date, end_date): comment}
-        self.blockers: dict[tuple, str] = {}
+        self.blockers: dict[
+            tuple[units.MeetingType, datetime.date, datetime.date], str
+        ] = {}
 
         # This is a temporary and dynamically buffer storing a flat map of all
         # blocker date ranges. It allows much faster access when checking
         # blocked dates.
-        self._flat_blockers: dict[tuple, str] = {}
+        self._flat_blockers: dict[
+            tuple[units.MeetingType | None, datetime.date], str
+        ] = {}
 
     # ========== #
 
-    def __setstate__(self, state: dict) -> None:
+    def __setstate__(self, state: dict[str, object]) -> None:
         """Update the core buffers after unpickling."""
         self.__dict__.update(state)
         self.update_core_buffers()
 
-    def __getstate__(self) -> dict:
+    def __getstate__(self) -> dict[str, object]:
         """Exclude temporary flat blockers buffer from pickling."""
         state = self.__dict__.copy()
         del state["_flat_blockers"]

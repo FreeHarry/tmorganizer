@@ -22,7 +22,9 @@ from tmorganizer.parsing import models_2016, models_2024, pbase, treeparser
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    type TagHook[T] = Callable[[EpubPageParser, str, list], T]
+    type TagHook[T] = Callable[
+        [EpubPageParser, str, list[tuple[str, str | None]]], T
+    ]
 
 logger = logging.getLogger(__name__)
 
@@ -187,7 +189,9 @@ class EpubPageParser(html.parser.HTMLParser):
             self._taghide is not None and self._taglevel >= self._taghide
         )
 
-    def handle_starttag(self, tag: str, attrs: list) -> None:
+    def handle_starttag(
+        self, tag: str, attrs: list[tuple[str, str | None]]
+    ) -> None:
         """Overridden method. See python base class for more details."""
         if self._stopped:
             return
@@ -215,7 +219,9 @@ class EpubPageParser(html.parser.HTMLParser):
             if self._marker and not self.is_mark():
                 self._tagmark = self._marker(self, tag, attrs)
 
-    def handle_startendtag(self, tag: str, attrs: list) -> None:
+    def handle_startendtag(
+        self, tag: str, attrs: list[tuple[str, str | None]]
+    ) -> None:
         """Overridden method. See python base class for more details."""
         if self._stopped:
             return
@@ -328,7 +334,9 @@ class EpubImporter:
         # The stopper and marker functions are taking 3 arguments:
         # => parser, tag, attrs
 
-        def stopper(p: EpubPageParser, t: str, a: list) -> int:
+        def stopper(
+            p: EpubPageParser, t: str, a: list[tuple[str, str | None]]
+        ) -> int:
             if year < 2024:
                 # Stop after <div> element with id='section4'
                 result = (
@@ -345,7 +353,9 @@ class EpubImporter:
                 )
             return result
 
-        def marker(p: EpubPageParser, t: str, a: list) -> str | None:
+        def marker(
+            p: EpubPageParser, t: str, a: list[tuple[str, str | None]]
+        ) -> str | None:
             if year < 2024:
                 # Mark first-order <li> elements with a marker symbol
                 result = (

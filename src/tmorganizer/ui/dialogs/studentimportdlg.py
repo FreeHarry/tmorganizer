@@ -12,6 +12,8 @@ from ablib.ui.scaling import dlu
 from tmorganizer import conf, ui
 
 if TYPE_CHECKING:
+    from collections.abc import Sequence
+
     from tmorganizer.ui.manager.studentmanager import StudentManager
 
 # Cell states, which are defining the import mode
@@ -24,7 +26,7 @@ STATE_IGNORE = "IGNORE"
 # Import data
 
 
-class StudentImpData(list):
+class StudentImpData(list[tuple[str, str]]):
     """Imported student data as a 2-dimensional array, four cells per row.
 
     - The cells are: [0] Family name, [1] First name, [2] Phone, [3] Email
@@ -39,7 +41,11 @@ class StudentImpData(list):
 class DataGrid(wx.grid.Grid):
     """Grid of imported names, phones and e-mails with import states."""
 
-    def __init__(self, parent: ImportDialog, studentdata: list) -> None:
+    def __init__(
+        self,
+        parent: ImportDialog,
+        studentdata: Sequence[Sequence[tuple[str, str]]],
+    ) -> None:
         super().__init__(parent, -1, style=wx.BORDER_THEME)
         self.studentdata = studentdata
 
@@ -226,10 +232,12 @@ class DataGrid(wx.grid.Grid):
         for col, width in enumerate([20, 15, 25, 40]):
             self.SetColSize(col, int(width * colwidth * 0.01))
 
-    def get_cursor_cell(self) -> tuple:
+    def get_cursor_cell(self) -> tuple[int, int]:
         return self.GetGridCursorRow(), self.GetGridCursorCol()
 
-    def get_all_selected_cells(self, add_cursor_cell: bool = False) -> list:
+    def get_all_selected_cells(
+        self, add_cursor_cell: bool = False
+    ) -> list[tuple[int, int]]:
         """Return the selected cells, optionally with the cursor cell."""
         selcells = []
         for row in range(self.GetNumberRows()):
@@ -240,7 +248,7 @@ class DataGrid(wx.grid.Grid):
             cursor_cell = self.get_cursor_cell()
             if cursor_cell not in selcells:
                 selcells.append(cursor_cell)
-                self.SelectBlock(*(2 * cursor_cell + (True,)))
+                self.SelectBlock(*cursor_cell, *cursor_cell, True)
         return selcells
 
     # ========== #
@@ -265,7 +273,7 @@ class DataGrid(wx.grid.Grid):
         self.AutoSizeColumns()
         self.SetFocus()
 
-    def get_studentdata(self) -> list:
+    def get_studentdata(self) -> list[list[tuple[str, str]]]:
         """Return the rows with a family name as (value, state) cells."""
         studentdata = []
         for row in range(self.GetNumberRows()):
@@ -290,9 +298,9 @@ class ImportDialog(wx.Dialog):
         self,
         parent: StudentManager | wx.Frame,
         title: str,
-        studentdata: list,
-        pos: tuple = (-1, -1),
-        size: tuple = (325, 190),
+        studentdata: Sequence[Sequence[tuple[str, str]]],
+        pos: tuple[int, int] = (-1, -1),
+        size: tuple[int, int] = (325, 190),
     ) -> None:
         super().__init__(
             parent,
@@ -442,7 +450,7 @@ class ImportDialog(wx.Dialog):
             self.grid.set_studentdata()
             self.grid.fit_cols2window()
 
-    def get_student_data(self) -> list:
+    def get_student_data(self) -> list[list[tuple[str, str]]]:
         return self.grid.get_studentdata()
 
     def is_student_data(self) -> bool | None:

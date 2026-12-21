@@ -5,7 +5,10 @@ from pathlib import Path
 
 from tests import factory
 from tmorganizer.core import project, units
-from tmorganizer.ui.dialogs.studentimportdlg import STATE_IGNORE
+from tmorganizer.ui.dialogs.studentimportdlg import (
+    STATE_IGNORE,
+    StudentImpData,
+)
 from tmorganizer.utils import fileio
 
 # ============================================================================ #
@@ -18,7 +21,7 @@ def write(path: Path, text: str) -> Path:
     return path
 
 
-def values(data: list) -> list[list[str]]:
+def values(data: list[StudentImpData]) -> list[list[str]]:
     """Return the cell values of imported student data."""
     return [[value for value, _state in row] for row in data]
 

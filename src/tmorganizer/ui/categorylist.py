@@ -70,7 +70,7 @@ class CategoryData:
             return str(conf.ASSISTANT_TYPES.get(self.value, self.value))
 
 
-class CategoryList(baselist.BaseList):
+class CategoryList(baselist.BaseList[CategoryData]):
     """List of student groups, assignment and assistant types to filter by."""
 
     def __init__(

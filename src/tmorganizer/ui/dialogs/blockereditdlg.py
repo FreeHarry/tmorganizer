@@ -198,7 +198,7 @@ class BlockerEditDialog(wx.Dialog):
             self.mtypes.append(curtyp)
 
         sel = self.mtypes.index(curtyp)
-        items = [defaults.get(t, t) or _("All") for t in self.mtypes]
+        items = [str(defaults.get(t, t) or _("All")) for t in self.mtypes]
 
         bmp = imglib.bundle(r"mnode")
         ubase.set_combo_box_items(self.cmb1, items, sel, bmp)

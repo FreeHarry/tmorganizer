@@ -22,7 +22,7 @@ from tmorganizer.ui.panels import schedulepanel
 # Helpers
 
 
-def week(n: int) -> list:
+def week(n: int) -> list[units.Node]:
     """Return the meeting and nodes of week ``n`` of the open project."""
     meetings = [
         m

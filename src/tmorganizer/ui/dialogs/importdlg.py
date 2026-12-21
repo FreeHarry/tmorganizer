@@ -78,7 +78,7 @@ class ImportData:
         return ubase.uts(self.meeting.get_dt(), conf.DT_FORM_NODE)
 
 
-class ImportList(baselist.BaseList):
+class ImportList(baselist.BaseList[ImportData]):
     """List of the imported meetings; unequal ones are marked."""
 
     def __init__(self, parent: wx.StaticBox) -> None:
@@ -110,7 +110,11 @@ class ImportDialog(wx.Dialog):
     """
 
     def __init__(
-        self, parent: wx.Frame, title: str, epubdata: list, mtyp: int
+        self,
+        parent: wx.Frame,
+        title: str,
+        epubdata: list[tuple[units.MNode, dict[str, list[str]]]],
+        mtyp: int,
     ) -> None:
         super().__init__(
             parent,
@@ -336,7 +340,9 @@ class ImportDialog(wx.Dialog):
                         subnode.reset_length(minutes)  # default length
                     index = subnode.get_index()
                     if index == (2, 2) or (
-                        index[0] == 3 and len(subnode.parent.children) > 1
+                        index[0] == 3
+                        and subnode.parent
+                        and len(subnode.parent.children) > 1
                     ):
                         subnode.gap = gap  # default extra gap
 
@@ -367,7 +373,7 @@ class ImportDialog(wx.Dialog):
 
     # ========== #
 
-    def update_meetings(self, importdata: list) -> None:
+    def update_meetings(self, importdata: list[ImportData]) -> None:
         """Set type, weekday and time of the meetings in ``importdata``."""
         # Correct meeting mtyp and dt
         for data in importdata:
@@ -384,7 +390,7 @@ class ImportDialog(wx.Dialog):
     def get_weekday(self) -> int:
         return self.cmb1.GetSelection()
 
-    def get_hm_tuple(self) -> tuple:
+    def get_hm_tuple(self) -> tuple[int, int]:
         """Return the chosen (hour, minute); seconds are reset to zero."""
         value = self.timectrl.GetTime()
         hm = value[:2]
@@ -401,11 +407,13 @@ class ImportDialog(wx.Dialog):
         """Return the default length of the counsel."""
         return self.cmb3.GetSelection()
 
-    def get_sel_meetings(self) -> list:
+    def get_sel_meetings(self) -> list[units.MNode]:
         importdata = self.importlist.get_selections_data()
         return [data.meeting for data in importdata]
 
-    def get_sel_sep_meetings(self) -> tuple:
+    def get_sel_sep_meetings(
+        self,
+    ) -> tuple[list[units.MNode], list[units.MNode], list[units.MNode]]:
         """Return the selected meetings as (new, existing, unequal) lists."""
         importdata = self.importlist.get_selections_data()
 

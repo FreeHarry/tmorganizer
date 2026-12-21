@@ -74,8 +74,8 @@ class BaseFrame(wx.Frame):
         self,
         parent: wx.Window | None,
         title: str,
-        pos: tuple = (-1, -1),
-        size: tuple = (350, 210),
+        pos: tuple[int, int] = (-1, -1),
+        size: tuple[int, int] = (350, 210),
     ) -> None:
         super().__init__(parent, -1, title, pos, style=wx.DEFAULT_FRAME_STYLE)
         self.SetSize(dlu(self, size))
@@ -1828,7 +1828,8 @@ class BaseFrame(wx.Frame):
             if num and num not in skip_nums:
                 theme = themes_map[num]
 
-            chair_id = tuple(ubase.validname(chair, split=True))
+            familyname, firstname = ubase.validname(chair, split=True)
+            chair_id = (familyname, firstname)
             if chair:
                 chair_student = conf.get_active_project().students.get(chair_id)
                 if chair_student is None:
@@ -1837,7 +1838,8 @@ class BaseFrame(wx.Frame):
                     chair_student.male = True
                     chair_student.groups.add(1)
                     conf.get_active_project().students.set(chair_student)
-            speaker_id = tuple(ubase.validname(speaker, split=True))
+            familyname, firstname = ubase.validname(speaker, split=True)
+            speaker_id = (familyname, firstname)
             if speaker:
                 speaker_student = conf.get_active_project().students.get(
                     speaker_id
@@ -2669,7 +2671,7 @@ class BaseFrame(wx.Frame):
         self.mtypes = [0, *sorted(defaults)]
         self.mtypes.extend(sorted(conf.get_active_project().mmodels.models))
 
-        items = [defaults.get(t, t) or _("All") for t in self.mtypes]
+        items = [str(defaults.get(t, t) or _("All")) for t in self.mtypes]
 
         # Ensure correct selection
         sel = conf.opt["meetingContext"] if sel is None else sel
@@ -2739,7 +2741,7 @@ class BaseFrame(wx.Frame):
 
     def update_node_list(self) -> None:
         """Show the nodes of the selected student or node name."""
-        name: tuple = ("", "")
+        name: units.Name = ("", "")
         node = None
 
         if self.globsel.get("alist") is not None:

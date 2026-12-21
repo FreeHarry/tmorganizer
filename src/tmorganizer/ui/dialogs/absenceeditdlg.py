@@ -18,6 +18,7 @@ from tmorganizer.utils import ubase
 if TYPE_CHECKING:
     import datetime
 
+    from tmorganizer.core.units import Student
     from tmorganizer.ui.manager.absencemanager import AbsenceManager
 
 
@@ -39,7 +40,7 @@ class AbsenceEditDialog(wx.Dialog):
         start: datetime.date | None = None,
         end: datetime.date | None = None,
         comment: str = "",
-        students: list | None = None,
+        students: list[Student] | None = None,
     ) -> None:
         if students is None:
             students = []
@@ -223,7 +224,7 @@ class AbsenceEditDialog(wx.Dialog):
         namestr = ", ".join(s.get_name_str() for s in self.students)
         self.tc1.SetValue(namestr)
 
-    def get_students(self) -> list:
+    def get_students(self) -> list[Student]:
         return self.students
 
     def get_start_date(self) -> datetime.date | None:

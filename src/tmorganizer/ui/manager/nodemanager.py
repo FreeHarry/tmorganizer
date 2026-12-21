@@ -379,7 +379,7 @@ class NodeManager(wx.Dialog):
                     self.nodelist.delete_virtual_item(item_id)
                     if isinstance(node, units.MNode):
                         conf.get_active_project().meetings.delete(node)
-                    else:
+                    elif node.parent:
                         node.parent.delete_child(node)
                 self.nodelist.Thaw()
                 self.nodelist.Refresh()
@@ -488,7 +488,7 @@ class NodeManager(wx.Dialog):
         self.mtypes = [0, *sorted(defaults)]
         self.mtypes.extend(sorted(conf.get_active_project().mmodels.models))
 
-        items = [defaults.get(t, t) or _("All") for t in self.mtypes]
+        items = [str(defaults.get(t, t) or _("All")) for t in self.mtypes]
 
         # Ensure correct selection
         sel = conf.opt["nlist/meetingContext"] if sel is None else sel

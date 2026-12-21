@@ -20,13 +20,13 @@ from tmorganizer.ui import imglib
 # Base list
 
 
-class BaseList(VListCtrl):
+class BaseList[T](VListCtrl[T]):
     """Virtual list with the project images, styles and column sizing."""
 
     def __init__(
         self,
         parent: wx.Window,
-        columns: tuple,
+        columns: tuple[Column[T], ...],
         pos: wx.Point = wx.DefaultPosition,
         size: tuple[int, int] | wx.Size = wx.DefaultSize,
         style: int = 0,
@@ -79,7 +79,7 @@ class BaseList(VListCtrl):
             self.lrt_scheduler.interrupt(wx_yield=True)
 
     def column_sort_wrapper(
-        self, dataagent: DataAgent, column_sorter: Sorter
+        self, dataagent: DataAgent[T], column_sorter: Sorter
     ) -> object:
         """Interrupt a running background task before sorting."""
         self.interrupt_if_new_task()

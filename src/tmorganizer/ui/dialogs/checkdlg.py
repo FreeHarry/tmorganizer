@@ -23,7 +23,7 @@ class CheckPanel(wx.Panel):
     """Check list with a button to check or uncheck all."""
 
     def __init__(
-        self, parent: CheckDialog | CheckPopup, choices: list | None = None
+        self, parent: CheckDialog | CheckPopup, choices: list[str] | None = None
     ) -> None:
         if choices is None:
             choices = []
@@ -70,10 +70,10 @@ class CheckPanel(wx.Panel):
 
     # ========== #
 
-    def set_selection(self, items: list) -> None:
+    def set_selection(self, items: list[int]) -> None:
         self.lcb1.SetCheckedItems(items)
 
-    def get_selection(self) -> list:
+    def get_selection(self) -> list[int]:
         return list(self.lcb1.GetCheckedItems())
 
 
@@ -84,8 +84,8 @@ class CheckDialog(wx.Dialog):
         self,
         parent: wx.Window,
         title: str,
-        choices: list | None = None,
-        size: tuple = (125, 105),
+        choices: list[str] | None = None,
+        size: tuple[int, int] = (125, 105),
     ) -> None:
         if choices is None:
             choices = []
@@ -144,10 +144,10 @@ class CheckDialog(wx.Dialog):
 
     # ========== #
 
-    def set_selection(self, items: list) -> None:
+    def set_selection(self, items: list[int]) -> None:
         self.check_panel.set_selection(items)
 
-    def get_selection(self) -> list:
+    def get_selection(self) -> list[int]:
         return self.check_panel.get_selection()
 
 
@@ -160,8 +160,8 @@ class CheckPopup(wx.PopupTransientWindow):
     def __init__(
         self,
         parent: wx.Window,
-        choices: list | None = None,
-        endfunc: Callable[[list], None] | None = None,
+        choices: list[str] | None = None,
+        endfunc: Callable[[list[int]], None] | None = None,
     ) -> None:
         if choices is None:
             choices = []
@@ -206,5 +206,5 @@ class CheckPopup(wx.PopupTransientWindow):
 
     # ========== #
 
-    def set_selection(self, items: list) -> None:
+    def set_selection(self, items: list[int]) -> None:
         self.check_panel.set_selection(items)

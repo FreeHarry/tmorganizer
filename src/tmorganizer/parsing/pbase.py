@@ -104,7 +104,17 @@ class TpmPattern:
 
     # ========== #
 
-    def get_data(self) -> tuple:
+    def get_data(
+        self,
+    ) -> tuple[
+        int,
+        type[Node],
+        int | tuple[int, int],
+        PatternSpec,
+        bool,
+        str | None,
+        str | None,
+    ]:
         """Return all data attributes as tuple in arguments order."""
         return (
             self.level,

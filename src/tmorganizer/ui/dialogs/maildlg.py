@@ -86,7 +86,7 @@ def get_assistant_names_and_emails(data: Combi) -> str:
 # Notify list and dialog
 
 
-class NotifyList(baselist.BaseList):
+class NotifyList(baselist.BaseList["Combi"]):
     """List of the notifications to send."""
 
     def __init__(self, parent: MailDialog) -> None:
@@ -115,7 +115,7 @@ class MailDialog(wx.Dialog):
         self,
         parent: BaseFrame | wx.Frame,
         title: str,
-        combis: list,
+        combis: list[Combi],
         password: str = "",
         globalcomment: str = "",
         auto_select: bool = False,
@@ -252,7 +252,7 @@ class MailDialog(wx.Dialog):
     def get_global_comment(self) -> str:
         return self.tc1.GetValue()
 
-    def get_selection_data(self) -> list:
+    def get_selection_data(self) -> list[Combi]:
         return self.notifylist.get_selections_data()
 
     def is_mail_cc(self) -> bool:

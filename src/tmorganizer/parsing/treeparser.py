@@ -31,7 +31,7 @@ NODE_MISS_MATCH = 2
 # Tree parser
 
 
-def _regex_key(regex: re.Pattern[str] | list | None) -> object:
+def _regex_key(regex: re.Pattern[str] | list[str] | None) -> object:
     """Return a comparable key for a compiled pattern."""
     if isinstance(regex, re.Pattern):
         return (regex.pattern, regex.flags)

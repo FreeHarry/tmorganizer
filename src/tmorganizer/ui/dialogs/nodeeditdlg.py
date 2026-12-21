@@ -23,6 +23,8 @@ from tmorganizer.ui.dialogs import (
 from tmorganizer.utils import ubase
 
 if TYPE_CHECKING:
+    from collections.abc import Sequence
+
     from tmorganizer.ui.manager.nodemanager import NodeManager
     from tmorganizer.ui.panels.schedulepanel import SchedulePanel
 
@@ -37,7 +39,7 @@ _lastpage = [0]
 # Helpers
 
 
-def build_combined_node(nodes: list) -> units.Node:
+def build_combined_node(nodes: Sequence[units.Node]) -> units.Node:
     """Return a copy of the first node; differing values become jokers."""
     first_node = nodes[0]
     remaining_nodes = nodes[1:]
@@ -83,7 +85,7 @@ def build_combined_node(nodes: list) -> units.Node:
     # Deal with assistants attribute in a more specific way
     default = {(conf.JOKER, ""): conf.JOKER}
     default_names = list(default.keys())
-    default_types = list(default.values())
+    default_types: list[int | str] = list(default.values())
 
     names = list(first_node.assistants.keys())
     types = list(first_node.assistants.values())
@@ -129,7 +131,9 @@ class NodeEditDialog(wx.Dialog):
     """Dialog to edit ``nodes``; differing values show as jokers."""
 
     def __init__(
-        self, parent: NodeManager | SchedulePanel | wx.Frame | None, nodes: list
+        self,
+        parent: NodeManager | SchedulePanel | wx.Frame | None,
+        nodes: Sequence[units.Node],
     ) -> None:
         super().__init__(
             parent,
@@ -292,10 +296,10 @@ class NodeEditDialog(wx.Dialog):
                         dt = node.get_dt().replace(
                             hour=dt.hour, minute=dt.minute
                         )
-                    if self.node.mtyp == conf.JOKER:
-                        idn = (dt, node.mtyp)
-                    else:
-                        idn = (dt, self.node.mtyp)
+                    mtyp = self.node.mtyp
+                    if mtyp == conf.JOKER and isinstance(node, units.MNode):
+                        mtyp = node.mtyp
+                    idn = (dt, mtyp)
                     existnode = conf.get_active_project().meetings.get(idn)
                     if existnode in (None, node) and idn not in newidns:
                         newidns.append(idn)
@@ -372,7 +376,7 @@ class Description(wx.Panel):
         self,
         parent: wx.Notebook,
         node: units.Node,
-        nodes: list,
+        nodes: Sequence[units.Node],
         is_mnode: bool,
         is_fnode: bool,
         is_jnode: bool,
@@ -672,7 +676,7 @@ class Description(wx.Panel):
             self.mtypes.append(curtyp)
 
         sel = self.mtypes.index(curtyp)
-        items = [defaults.get(t, t) or "" for t in self.mtypes]
+        items = [str(defaults.get(t, t) or "") for t in self.mtypes]
 
         bmp = imglib.bundle(r"mnode")
         ubase.set_combo_box_items(self.cmb1, items, sel, bmp)
@@ -687,12 +691,12 @@ class Description(wx.Panel):
             self.atypes.append(curtyp)
 
         sel = self.atypes.index(curtyp)
-        items = [defaults.get(t, t) or "" for t in self.atypes]
+        items = [str(defaults.get(t, t) or "") for t in self.atypes]
 
         bmp = imglib.bundle(r"atype")
         ubase.set_combo_box_items(self.cmb2, items, sel, bmp)
 
-    def get_hm_tuple(self) -> tuple:
+    def get_hm_tuple(self) -> tuple[int, int]:
         """Return the chosen (hour, minute)."""
         value = self.timectrl.GetTime()
         hm = value[:2]

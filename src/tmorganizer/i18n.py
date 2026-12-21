@@ -14,7 +14,7 @@ LANGS_PRINTING = ["en", "de", "pt_PT", "tr"]
 # Languages
 
 
-def get_installed_lang_names() -> list:
+def get_installed_lang_names() -> list[str]:
     """Return the english names of installed gui languages."""
     languages = []
     for lang in LANGS:
@@ -23,7 +23,7 @@ def get_installed_lang_names() -> list:
     return languages
 
 
-def get_install_printlang_names() -> list:
+def get_install_printlang_names() -> list[str]:
     """Return the english names of installed printtemplate languages."""
     languages = []
     for lang in LANGS_PRINTING:

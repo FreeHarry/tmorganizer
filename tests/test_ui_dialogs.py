@@ -22,7 +22,9 @@ from tmorganizer.ui.dialogs import (
 # Helpers
 
 
-def epub_meetings(proj: project.Project) -> list:
+def epub_meetings(
+    proj: project.Project,
+) -> list[tuple[units.MNode, dict[str, list[str]]]]:
     """Return import data: one new, one equal and one unequal meeting."""
     existing = sorted(m for m in proj.meetings if m.mtyp == factory.LMM)
     later = factory.FIRST_MEETING + datetime.timedelta(weeks=52)
@@ -337,7 +339,7 @@ def test_mail_format_dialog(frame: wx.Frame, offline: list[str]) -> None:
 # Conflicts
 
 
-def lmm_week(proj: project.Project, n: int) -> list:
+def lmm_week(proj: project.Project, n: int) -> list[units.Node]:
     """Return the meeting and nodes of meeting week ``n``."""
     meetings = sorted(m for m in proj.meetings if m.mtyp == factory.LMM)
     return [meetings[n], *meetings[n]]

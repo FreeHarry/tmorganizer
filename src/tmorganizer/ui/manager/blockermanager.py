@@ -78,7 +78,7 @@ class BlockerData:
 
     # ========== #
 
-    def get_id(self) -> tuple:
+    def get_id(self) -> tuple[int | str, datetime.date, datetime.date]:
         return (self.mtyp, self.start, self.end)
 
     def get_dtrange_str(self) -> str:
@@ -88,7 +88,7 @@ class BlockerData:
         return f"{date1} {conf.SYM_ARROW_RIGHT} {date2}"
 
 
-class BlockerList(baselist.BaseList):
+class BlockerList(baselist.BaseList[BlockerData]):
     """List of the meeting blockers; expired ones are greyed."""
 
     def __init__(self, parent: BlockerManager) -> None:
@@ -283,14 +283,13 @@ class BlockerManager(wx.Dialog):
         if end and start and start > end:
             end = start
 
-        dates_enabled = None not in (start, end)
         modified = False
         selids = []
         for data in sel:
             old_block_id = (data.mtyp, data.start, data.end)
 
             new_mtyp = mtyp if mtyp != conf.JOKER else data.mtyp
-            if dates_enabled:
+            if start is not None and end is not None:
                 block_id = (new_mtyp, start, end)
             else:
                 block_id = (new_mtyp, data.start, data.end)
@@ -394,7 +393,9 @@ class BlockerManager(wx.Dialog):
             self.blockerlist.ensure_selection_visible()
         self.blockerlist.SetFocus()
 
-    def is_overwrite_ok(self, block_id: tuple) -> bool:
+    def is_overwrite_ok(
+        self, block_id: tuple[int | str, datetime.date, datetime.date]
+    ) -> bool:
         """Ask whether to overwrite the existing blocker ``block_id``."""
         mtyp, start, end = block_id
         mtyp = get_mtyp_str(mtyp)

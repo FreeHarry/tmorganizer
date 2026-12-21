@@ -149,7 +149,7 @@ class Level:
 class BaseTreeModel(wx.dataview.PyDataViewModel):
     """Data model of a tree built from Level objects."""
 
-    def __init__(self, data: Level, columns: tuple) -> None:
+    def __init__(self, data: Level, columns: tuple[Column, ...]) -> None:
         super().__init__()
         self.data = data  # instance of Level()
         self.columns = columns  # list of instances of Column()
@@ -365,7 +365,7 @@ class BaseTree(wx.dataview.DataViewCtrl):
         self.AssociateModel(self.pymodel)
         self.pymodel.DecRef()
 
-    def create_columns(self, columns: tuple) -> None:
+    def create_columns(self, columns: tuple[Column, ...]) -> None:
         """Append the columns; the first one shows an icon."""
         for col, data in enumerate(columns):
             if not col:
@@ -507,7 +507,7 @@ class BaseTree(wx.dataview.DataViewCtrl):
 
     def select_to_data(
         self,
-        data: list | tuple,
+        data: Iterable[Node],
         unselect_others: bool = False,
         raise_event: bool = True,
     ) -> None:
@@ -539,7 +539,7 @@ class BaseTree(wx.dataview.DataViewCtrl):
             return None
         return item
 
-    def get_selected_items(self) -> list:
+    def get_selected_items(self) -> list[wx.dataview.DataViewItem]:
         return [item for item, level in self.iter_selection()]
 
     def get_selected_top_items(self) -> list[wx.dataview.DataViewItem]:
@@ -565,11 +565,11 @@ class BaseTree(wx.dataview.DataViewCtrl):
             return None
         return self.pymodel.item_to_level(item).data
 
-    def get_selected_levels_data(self) -> list:
-        return [level.data for item, level in self.iter_selection()]
+    def get_selected_levels_data(self) -> list[Node]:
+        return [level.get_data() for item, level in self.iter_selection()]
 
-    def get_selected_top_levels_data(self) -> list:
-        return [level.data for item, level in self.iter_selection_tops()]
+    def get_selected_top_levels_data(self) -> list[Node]:
+        return [level.get_data() for item, level in self.iter_selection_tops()]
 
     # ========== #
 

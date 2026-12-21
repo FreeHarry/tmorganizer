@@ -204,11 +204,12 @@ def test_base_names() -> None:
 
 def test_cmp_buffer_filters_attributes() -> None:
     s = units.Student(("a", "b"))
-    s.absences = {("k",): "1"}
+    day = datetime.date(2026, 1, 1)
+    s.absences = {(day, day): "1"}
     assert s.get_cmp_buffer(["name"]) == [("a", "b")]
     assert ("a", "b") not in s.get_cmp_buffer(["name"], exclude=True)
     buf = s.get_cmp_buffer(["absences"], respect_dict_order=True)
-    assert [(("k",), "1")] in buf
+    assert [((day, day), "1")] in buf
 
 
 # ============================================================================ #
@@ -266,7 +267,7 @@ def test_assistants_replace_swap_remove() -> None:
     ("value", "length"),
     [("", (0, "")), (7, (7, "")), ("12", (12, "")), ("3 min.", (3, "3 min."))],
 )
-def test_reset_length(value: int | str, length: tuple) -> None:
+def test_reset_length(value: int | str, length: tuple[int, str]) -> None:
     n = units.Node(length=value)
     assert n.length == length
 
@@ -628,7 +629,7 @@ def test_meetings_node_lookup(proj: project.Project) -> None:
     node = factory.present(meetings.get_node(mid, (2, 0)))
     assert node.title == "Keep on the watch"
     assert meetings.get_node(mid, (9,), "none") == "none"
-    assert meetings.get_node(("x", 1), ()) is None
+    assert meetings.get_node((datetime.datetime(1999, 1, 1), 1), ()) is None
 
 
 def test_meetings_name_buffers(proj: project.Project) -> None:

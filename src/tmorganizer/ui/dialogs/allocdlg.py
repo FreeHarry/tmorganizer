@@ -339,7 +339,7 @@ class AllocDialog(wx.Dialog):
                 self.student.amsg = self.tc2.GetValue().strip()
 
                 # Find the right student according to the modifications
-                new_sname: tuple = ("", "")
+                new_sname: units.Name = ("", "")
                 if old_sname == new_name or old_sname in new_assistants:
                     new_sname = old_sname
                 elif new_name != old_nname and max(new_name):
@@ -547,7 +547,7 @@ class AllocDialog(wx.Dialog):
             self.atypes.append(curtyp)
 
         sel = self.atypes.index(curtyp)
-        items = [defaults.get(t, t) or "" for t in self.atypes]
+        items = [str(defaults.get(t, t) or "") for t in self.atypes]
 
         bmp = imglib.bundle(r"atype")
         ubase.set_combo_box_items(self.cmb1, items, sel, bmp)
