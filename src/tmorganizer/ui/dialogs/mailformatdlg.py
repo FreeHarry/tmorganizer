@@ -1,4 +1,4 @@
-"""Shows a dialog that allows the formatting of mail/notification templates."""
+"""A dialog to edit the subject and HTML message of notifications."""
 
 import tempfile
 import urllib.request
@@ -16,6 +16,8 @@ from tmorganizer.utils import ubase
 
 
 class StcHtmlTextCtrl(stc.StyledTextCtrl):
+    """Text editor with HTML syntax colouring."""
+
     def __init__(
         self,
         parent: wx.StaticBox,
@@ -34,6 +36,7 @@ class StcHtmlTextCtrl(stc.StyledTextCtrl):
     # ========== #
 
     def set_lex_html(self) -> None:
+        """Colour the text as HTML, adapted to the theme."""
         self.SetLexer(stc.STC_LEX_HTML)
         self.styles = {
             stc.STC_H_DEFAULT: "fore:#000000",
@@ -59,6 +62,8 @@ class StcHtmlTextCtrl(stc.StyledTextCtrl):
 
 
 class MailFormatDialog(wx.Dialog):
+    """Dialog to edit the notification subject and HTML message."""
+
     def __init__(
         self,
         parent: wx.Window,
@@ -133,6 +138,7 @@ class MailFormatDialog(wx.Dialog):
     # ========== #
 
     def preview_html(self, evt: wx.CommandEvent | None) -> None:
+        """Show the message in the web browser via a temporary file."""
         buf = self.textview.GetTextRaw()
 
         name = None
@@ -145,6 +151,7 @@ class MailFormatDialog(wx.Dialog):
             ablib.ospath.open_default_webbrowser(url)
 
     def set_defaults(self, evt: wx.CommandEvent | None) -> None:
+        """Reset subject and message to the defaults."""
         self.subject_view.ChangeValue(mailing.get_notify_subject())
         self.textview.SetText(conf.NOTIFY_MSG_HTML)
         self.textview.SetFocus()

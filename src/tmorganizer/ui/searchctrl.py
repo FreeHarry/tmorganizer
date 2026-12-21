@@ -1,4 +1,4 @@
-"""Implement a search control field."""
+"""The search field."""
 
 from collections.abc import Callable
 from typing import override
@@ -10,6 +10,8 @@ import wx
 
 
 class SearchCtrl(wx.SearchCtrl):
+    """Search field that shows its cancel button only with text."""
+
     def __init__(self, parent: wx.Window) -> None:
         super().__init__(parent, style=wx.TE_PROCESS_ENTER)
 
@@ -23,7 +25,7 @@ class SearchCtrl(wx.SearchCtrl):
 
     @override
     def ChangeValue(self, value: str) -> None:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         super().ChangeValue(value)
         self.search_text()
 
@@ -32,6 +34,7 @@ class SearchCtrl(wx.SearchCtrl):
     def search_text(
         self, evt: wx.ChildFocusEvent | wx.CommandEvent | None = None
     ) -> None:
+        """Show the cancel button only if there is text."""
         state = bool(self.GetValue())
         if state != self.IsCancelButtonVisible():
             wx.CallAfter(self.ShowCancelButton, state)

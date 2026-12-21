@@ -9,6 +9,8 @@ from tmorganizer.ui import mainwin
 
 
 class Launcher:
+    """Create the application with its main window."""
+
     def __init__(self) -> None:
         self.app = mainwin.BaseApp(redirect=False)
         self.frame = self.app.GetTopWindow()
@@ -16,6 +18,7 @@ class Launcher:
     # ========== #
 
     def run(self) -> None:
+        """Run the main loop; restart it if the application asks for it."""
         if self.frame:
             ablib.ui.restart.main_loop(self.app)  # restarts, if requested
 
@@ -27,6 +30,7 @@ launcher = None
 
 
 def launch() -> None:
+    """Start the application."""
     global launcher
     launcher = Launcher()
     launcher.run()

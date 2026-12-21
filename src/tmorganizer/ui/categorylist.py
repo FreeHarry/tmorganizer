@@ -30,14 +30,14 @@ COLUMNS = (
 
 
 class CategoryData:
-    def __init__(self, category: int, typ: int, value: int | str) -> None:
-        """Holds the data for the category list.
+    """One line of the category list.
 
-        :param category: the category of the data (0=Student groups,
-            1=Assignment types, 2=Assistant types).
-        :param typ: the typ of the line (0=Title, 1=Value, 2=Separator).
-        :param value: the original value (can be string or int).
-        """
+    :param category: 0 student groups, 1 assignment types, 2 assistant types.
+    :param typ: 0 title, 1 value, 2 separator.
+    :param value: The built-in (int) or user-defined (str) value.
+    """
+
+    def __init__(self, category: int, typ: int, value: int | str) -> None:
         self.category = category
         self.typ = typ
         self.value = value
@@ -45,9 +45,11 @@ class CategoryData:
     # ========== #
 
     def is_std(self) -> bool:
+        """Return True for a built-in value."""
         return isinstance(self.value, int) and self.value > 0
 
     def value_str(self) -> str:
+        """Return the display text of the value."""
         if self.typ != 1:
             return str(self.value)
         elif self.value == 0:
@@ -69,6 +71,8 @@ class CategoryData:
 
 
 class CategoryList(baselist.BaseList):
+    """List of student groups, assignment and assistant types to filter by."""
+
     def __init__(
         self,
         parent: AllocFilterDialog | wx.StaticBox,
@@ -83,7 +87,7 @@ class CategoryList(baselist.BaseList):
 
     @override
     def OnGetItemImage(self, item: int) -> int:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         data = self.get_data_from_index(item)
         if data.typ == 0:
             if data.category == 0:
@@ -99,7 +103,7 @@ class CategoryList(baselist.BaseList):
 
     @override
     def OnGetItemAttr(self, item: int) -> wx.ItemAttr | None:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         data = self.get_data_from_index(item)
         if data.typ == 0:
             fgcolor = None

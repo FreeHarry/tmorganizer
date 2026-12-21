@@ -16,6 +16,8 @@ from tmorganizer import conf
 
 
 class MonitorThread(threading.Thread):
+    """A thread for background work that can block, release and stop."""
+
     def __init__(
         self,
         target: Callable[..., object] | None,
@@ -23,7 +25,7 @@ class MonitorThread(threading.Thread):
         args: tuple = (),
         kwargs: dict | None = None,
     ) -> None:
-        """Monitoring class for running the given target in background."""
+        """Prepare the thread to run ``target``; nothing blocks at first."""
         if kwargs is None:
             kwargs = {}
         self.terminated = False
@@ -49,14 +51,15 @@ class MonitorThread(threading.Thread):
         self.stop.set()
 
     def terminate(self) -> None:
-        """Terminate the thread, unblock all waits and set 'terminated'."""
+        """Terminate the thread, unblock all waits and set ``terminated``."""
         self.terminated = True
         self.stop.set()
 
 
 class UpdaterThread(MonitorThread):
+    """Check the website for the latest version in background."""
+
     def __init__(self) -> None:
-        """This class is used for running the update check in background."""
         self.upd_version: str | None = None
         self.upd_info: str | None = None
         self.upd_err: Exception | None = None
@@ -65,7 +68,7 @@ class UpdaterThread(MonitorThread):
     # ========== #
 
     def run(self) -> None:
-        """Do checking the version from website."""
+        """Fetch the latest version and its info; retry on errors."""
         for _i in range(5):
             try:
                 response = requests.get(
@@ -75,6 +78,7 @@ class UpdaterThread(MonitorThread):
                 self.upd_version = version
                 if info:
                     self.upd_info = info[0]
+                self.upd_err = None  # a retry succeeded
                 break
             except requests.RequestException as err:
                 # On error, try it 4 times again, before finally canceling

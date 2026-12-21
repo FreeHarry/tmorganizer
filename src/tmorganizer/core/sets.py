@@ -1,4 +1,4 @@
-"""Stores the data sets objects for usage in this package."""
+"""Data sets: meetings, students, models and blockers."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ if TYPE_CHECKING:
 def get_min_max_dt2year(year: int, scope_extension: int = 0) -> tuple:
     """Return the first datetime and the last datetime to the given year.
 
-    :param scope_extension: number of days that extend the both scope
+    :param scope_extension: Number of days that extend the both scope
         directions.
     """
     min_date = datetime.datetime(year, 1, 1)
@@ -30,7 +30,7 @@ def get_min_max_dt2year(year: int, scope_extension: int = 0) -> tuple:
 
 
 def msorter(mnode: units.MNode) -> tuple:
-    """Meeting sort function."""
+    """Return the sort key of a meeting: dt, then meeting type name."""
     dt, mtyp = mnode.get_id()
     if isinstance(mtyp, int):
         mtyp = conf.MEETING_TYPES.get(mtyp, "")
@@ -42,10 +42,12 @@ def msorter(mnode: units.MNode) -> tuple:
 
 
 class Students:
-    def __init__(self, students: dict | None = None) -> None:
-        """Manage Student objects; iterating yields the students.
+    """Manage Student objects by id; iterating yields the students."""
 
-        :param students: a dictionary like {student id: Student object, ...}.
+    def __init__(self, students: dict | None = None) -> None:
+        """Hold the given students.
+
+        :param students: A dictionary like {student id: Student object, ...}.
         """
         if students is None:
             students = {}
@@ -60,7 +62,7 @@ class Students:
     # ========== #
 
     def has(self, student_or_name: tuple | units.Student) -> bool:
-        """Checks the existence of student or student name."""
+        """Check the existence of student or student name."""
         if isinstance(student_or_name, units.Student):
             return student_or_name.get_id() in self.students
         else:
@@ -84,21 +86,21 @@ class Students:
     def get(
         self, idn: tuple, default: units.Student | None = None
     ) -> units.Student | None:
-        """Returns a Student object from id.
+        """Return a Student object from id.
 
         :param idn: Student object id (tuple of students familyname and
             firstname).
-        :param default: if doesn't exist id return the value of default.
+        :param default: If doesn't exist id return the value of default.
         """
         return self.students.get(idn, default)
 
     def get2node(
         self, node: units.Node, default: units.Student | None = None
     ) -> units.Student | None:
-        """Returns the Student object named in the node.
+        """Return the Student object named in the node.
 
-        :param node: instance or inheritance of class Node.
-        :param default: if doesn't exist id return the value of default.
+        :param node: Instance or inheritance of class Node.
+        :param default: If doesn't exist id return the value of default.
         """
         return self.students.get(node.name, default)
 
@@ -115,7 +117,7 @@ class Students:
     ) -> Students:
         """Return a new instance of Students that hold filtered students.
 
-        :param filter_func: filter function that takes a student as argument.
+        :param filter_func: Filter function that takes a student as argument.
         """
         filter_students = Students()
         for student in self:
@@ -126,35 +128,35 @@ class Students:
     # ========== #
 
     def get_all(self) -> list:
-        """Returns all students."""
+        """Return all students."""
         return sorted(self)
 
     def get_all_names(self) -> list:
-        """Returns all student name strings."""
+        """Return all student name strings."""
         return [s.get_name_str() for s in sorted(self)]
 
     def get_males(self) -> list:
-        """Returns all male students."""
+        """Return all male students."""
         return [s for s in sorted(self) if s.is_male()]
 
     def get_male_names(self) -> list:
-        """Returns all male student name strings."""
+        """Return all male student name strings."""
         return [s.get_name_str() for s in sorted(self) if s.is_male()]
 
     def get_females(self) -> list:
-        """Returns all female students."""
+        """Return all female students."""
         return [s for s in sorted(self) if s.is_female()]
 
     def get_female_names(self) -> list:
-        """Returns all female student name strings."""
+        """Return all female student name strings."""
         return [s.get_name_str() for s in sorted(self) if s.is_female()]
 
     def get_undefined(self) -> list:
-        """Returns all undefined students."""
+        """Return all undefined students."""
         return [s for s in sorted(self) if s.is_undefined()]
 
     def get_undefined_names(self) -> list:
-        """Returns all undefined student name strings."""
+        """Return all undefined student name strings."""
         return [s.get_name_str() for s in sorted(self) if s.is_undefined()]
 
     # ========== #
@@ -165,12 +167,12 @@ class Students:
         familyname: str | None = None,
         incl_student: bool = False,
     ) -> list:
-        """Returns the non-empty first name abbreviations of a family name.
+        """Return the non-empty first name abbreviations of a family name.
 
-        :param student: instance of class Student.
-        :param familyname: defines the familyname; default is from given
+        :param student: Instance of class Student.
+        :param familyname: Defines the familyname; default is from given
             student.
-        :param incl_student: if True the abbreviation of the given student is
+        :param incl_student: If True the abbreviation of the given student is
             also included. Default is False.
         """
         if familyname is None:
@@ -189,12 +191,13 @@ class Students:
 
 
 class Meetings:
+    """Manage meetings (MNode objects) in a dict by their ids."""
+
     def __init__(self, meetings: dict | None = None) -> None:
-        """Manage meetings (MNode objects) in a dict by their ids.
+        """Hold the given meetings and build the quick access buffers.
 
-        :param meetings: a dict of meetings like {meeting id: MNode object, ..}.
+        :param meetings: A dict of meetings like {meeting id: MNode object, ..}.
         """
-
         if meetings is None:
             meetings = {}
         self.meetings: dict[tuple, units.MNode] = meetings
@@ -218,7 +221,7 @@ class Meetings:
     def has(self, meeting: units.Node) -> bool:
         """Return True if meeting is in meetings.
 
-        :param meeting: instance of class MNode().
+        :param meeting: Instance of class MNode().
         """
         if isinstance(meeting, units.MNode):
             return meeting.get_id() in self.meetings
@@ -228,7 +231,7 @@ class Meetings:
     def set(self, meeting: units.MNode) -> None:
         """Set meeting to meetings. Overwrite existing one.
 
-        :param meeting: instance of class MNode().
+        :param meeting: Instance of class MNode().
         """
         self.meetings[meeting.get_id()] = meeting
         self.__core_buf_upd_queue.update((0, 1, 2))
@@ -236,9 +239,8 @@ class Meetings:
     def delete(self, meeting: units.MNode) -> None:
         """Delete an existing meeting.
 
+        :param meeting: Instance of class MNode().
         :raises KeyError: If the meeting doesn't exist.
-
-        :param meeting: instance of class MNode().
         """
         del self.meetings[meeting.get_id()]
         self.__core_buf_upd_queue.update((1, 2))
@@ -246,13 +248,13 @@ class Meetings:
     def update(
         self, newmeeting: units.MNode, check_equality: bool = False
     ) -> bool:
-        """Update the meeting with *newmeeting*, or add it if it is new.
+        """Update the meeting with ``newmeeting``, or add it if it is new.
 
         Each node's typ, title, title_id, scheme, length, study, study_src,
         study_point and gap are updated.
 
-        :param newmeeting: instance of class MNode().
-        :param check_equality: if True, checks the equality of existing and new
+        :param newmeeting: Instance of class MNode().
+        :param check_equality: If True, checks the equality of existing and new
             structure. Update and return True if they are equal. Otherwise
             updating is cancelled and return False.
         """
@@ -320,9 +322,9 @@ class Meetings:
     def sorted(
         self, subnodes: bool = False, reverse: bool = False
     ) -> list[units.Node]:
-        """Returns a sorted list of all meetings.
+        """Return a sorted list of all meetings.
 
-        :param subnodes: if True, returns all subnodes of meetings, too.
+        :param subnodes: If True, returns all subnodes of meetings, too.
         """
         nodes: list[units.Node] = [*sorted(self.meetings.values(), key=msorter)]
         if subnodes:
@@ -338,8 +340,8 @@ class Meetings:
     def reproduce_for_testing(self, years: int = 10, minutes: int = 10) -> None:
         """Reproduce it for testing huge data.
 
-        :param years: the year multiplier.
-        :param minutes: the minute multiplier; max 59.
+        :param years: The year multiplier.
+        :param minutes: The minute multiplier; max 59.
         """
         testmeetings = []
         for m in self:
@@ -357,7 +359,7 @@ class Meetings:
 
         Needed after changing meeting ids or certain child attributes.
 
-        :param reset_quick_access: buffer ids, that should be reset.
+        :param reset_quick_access: Buffer ids, that should be reset.
         """
 
         # Adder
@@ -404,10 +406,10 @@ class Meetings:
     def get(
         self, idn: tuple, default: units.MNode | None = None
     ) -> units.MNode | None:
-        """Returns the meeting from id.
+        """Return the meeting from id.
 
-        :param idn: meeting id.
-        :param default: default return object, if meeting id is not in meetings.
+        :param idn: Meeting id.
+        :param default: Default return object, if meeting id is not in meetings.
         """
         return self.meetings.get(idn, default)
 
@@ -422,10 +424,10 @@ class Meetings:
     def get_node(
         self, idn: tuple, index: tuple, default: object = None
     ) -> object:
-        """Returns the node if it exist anywhere inside the meetings.
+        """Return the node if it exist anywhere inside the meetings.
 
-        :param idn: meeting id.
-        :param index: the node index.
+        :param idn: Meeting id.
+        :param index: The node index.
         """
         meeting = self.get(idn)
         if meeting is not None:
@@ -442,15 +444,14 @@ class Meetings:
         scope_extension: int = 0,
         meeting_types: list | None = None,
     ) -> list[units.MNode]:
-        """Returns the meetings of the given year, sorted by dt.
+        """Return the meetings of the given year, sorted by dt.
 
-        :param year: the year (string or int).
-        :param scope_extension: number of days that extend the both scope
+        :param year: The year (string or int).
+        :param scope_extension: Number of days that extend the both scope
             directions.
-        :param meeting_types: list of meeting types which should be considered.
+        :param meeting_types: List of meeting types which should be considered.
             If empty, all meetings are take into account.
         """
-
         if meeting_types is None:
             meeting_types = []
 
@@ -466,7 +467,7 @@ class Meetings:
         return sorted(meetings_per_year, key=msorter)
 
     def get2years(self) -> dict[int, list[units.MNode]]:
-        """Returns a dict like {year:meetings, ..}."""
+        """Return a dict like {year:meetings, ..}."""
         years: dict[int, list[units.MNode]] = {}
         for meeting in self:
             meetings = years.setdefault(meeting.dt.year, [])
@@ -476,14 +477,14 @@ class Meetings:
     def get_nodes2name(self, name: tuple) -> list[units.Node]:
         """Return a list of all nodes to the given name assigned as master.
 
-        :param name: student name.
+        :param name: Student name.
         """
         if self.__core_buf_upd_queue or not self.__nodes2names:
             self.update_core_buffers(1)
         return self.__nodes2names.get(name, [])
 
     def get_nodes2names(self) -> dict[tuple, list[units.Node]]:
-        """Returns a dict like {name:nodes, ..}."""
+        """Return a dict like {name:nodes, ..}."""
         if self.__core_buf_upd_queue or not self.__nodes2names:
             self.update_core_buffers(1)
         return self.__nodes2names
@@ -491,14 +492,14 @@ class Meetings:
     def get_nodes2assistant(self, name: tuple) -> list[units.Node]:
         """Return a list of all nodes to the given name assigned as assistant.
 
-        :param name: student name.
+        :param name: Student name.
         """
         if self.__core_buf_upd_queue or not self.__nodes2assistants:
             self.update_core_buffers(2)
         return self.__nodes2assistants.get(name, [])
 
     def get_nodes2assistants(self) -> dict[tuple, list[units.Node]]:
-        """Returns a dict like {name:nodes, ..}."""
+        """Return a dict like {name:nodes, ..}."""
         if self.__core_buf_upd_queue or not self.__nodes2assistants:
             self.update_core_buffers(2)
         return self.__nodes2assistants
@@ -511,9 +512,9 @@ class Meetings:
     ) -> list[units.Node]:
         """Return a list of all nodes to a time period.
 
-        :param min_dt: minimal datetime as instance of datetime.datetime object.
-        :param max_dt: maximal datetime as instance of datetime.datetime object.
-        :param only_meetings: if True, return only meeting nodes.
+        :param min_dt: Minimal datetime as instance of datetime.datetime object.
+        :param max_dt: Maximal datetime as instance of datetime.datetime object.
+        :param only_meetings: If True, return only meeting nodes.
         """
         nodes: list[units.Node] = []
         for meeting in sorted(self.meetings.values(), key=msorter):
@@ -528,11 +529,11 @@ class Meetings:
     def get_nodes2common_allocations(
         self, name1: tuple, name2: tuple, both_directions: bool = False
     ) -> list[units.Node]:
-        """Return the nodes where *name2* assists *name1*.
+        """Return the nodes where ``name2`` assists ``name1``.
 
-        :param name1: student name.
-        :param name2: the name of the student's assistant.
-        :param both_directions: if True, return common allocations in both
+        :param name1: Student name.
+        :param name2: The name of the student's assistant.
+        :param both_directions: If True, return common allocations in both
             directions, means 'name1=>name2' and 'name2=>name1'. By default only
             the first direction is considered.
         """
@@ -554,10 +555,10 @@ class Meetings:
     ) -> dict[tuple, list[units.JNode]]:
         """Return a dict like {(study_src, study_num):[nodes], ...}.
 
-        :param name: student name (name and firstname).
-        :param at_same_dt: if True, collect also nodes at same date with same
+        :param name: Student name (name and firstname).
+        :param at_same_dt: If True, collect also nodes at same date with same
             study. Else take only the first node of these.
-        :param ign_nodes: a set of nodes, that should be ignored at dictionary
+        :param ign_nodes: A set of nodes, that should be ignored at dictionary
             building. Default is None.
         """
         ignored = set(ign_nodes or ())  # a set is faster to check
@@ -585,7 +586,7 @@ class Meetings:
     ) -> list[units.Node]:
         """Return a list of filtered nodes.
 
-        :param filter_func: filter function that takes a node as argument.
+        :param filter_func: Filter function that takes a node as argument.
         """
         return [node for node in self.sorted(True) if filter_func(node)]
 
@@ -595,11 +596,11 @@ class Meetings:
         node2: units.Node,
         attributes: list | None = None,
     ) -> None:
-        """Swaps the given attributes of node 1 with node 2, if possible.
+        """Swap the given attributes of node 1 with node 2, if possible.
 
-        :param node1: instance or inheritance of class Node.
-        :param node2: instance or inheritance of class Node.
-        :param attributes: a list of attributes that should be swapped.
+        :param node1: Instance or inheritance of class Node.
+        :param node2: Instance or inheritance of class Node.
+        :param attributes: A list of attributes that should be swapped.
         """
         if attributes is None:
             attributes = ["name"]
@@ -614,8 +615,8 @@ class Meetings:
     def change_name(self, oldname: tuple, newname: tuple) -> None:
         """Change the name (student and assistants) in all nodes.
 
-        :param oldname: tuple of old familyname and firstname.
-        :param newname: tuple of new familyname and firstname.
+        :param oldname: Tuple of old familyname and firstname.
+        :param newname: Tuple of new familyname and firstname.
         """
         for node in self.sorted(True):
             if node.name == oldname:
@@ -631,32 +632,33 @@ class Meetings:
 
 
 class MeetingModels:
+    """Meeting models by meeting type; templates for new meetings."""
+
     def __init__(self) -> None:
-        """This class stores meeting models."""
         # like {meeting typ: meeting, ..}
         self.models: dict[int | str, units.MNode] = {}
 
     def __iter__(self) -> Iterator[units.Node]:
-        """Initialize iteration on the object itself."""
+        """Iterate through all models and their nodes."""
         return self.iter_all()
 
     # ========== #
 
     def iter_all(self) -> Iterator[units.Node]:
-        """Iter through all meetings and its subnode."""
+        """Iterate through all models and their nodes."""
         for meeting in self.models.values():
             yield meeting
             yield from meeting
 
     def iter_meetings(self) -> Iterator[units.MNode]:
-        """Iter through all meetings."""
+        """Iterate through all models."""
         yield from self.models.values()
 
     def change_name(self, oldname: tuple, newname: tuple) -> None:
         """Change the student and assistant name in all models and subnodes.
 
-        :param oldname: tuple of old familyname and firstname.
-        :param newname: tuple of new familyname and firstname.
+        :param oldname: Tuple of old familyname and firstname.
+        :param newname: Tuple of new familyname and firstname.
         """
         for node in self.iter_all():
             if node.name == oldname:
@@ -667,8 +669,9 @@ class MeetingModels:
 
 
 class MeetingBlocker:
+    """Date ranges per meeting type in which meetings are blocked."""
+
     def __init__(self) -> None:
-        """This class stores meeting blocker."""
         # Like {(meeting typ, start_date, end_date): comment}
         self.blockers: dict[tuple, str] = {}
 

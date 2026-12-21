@@ -1,4 +1,4 @@
-"""Shows a rename dialog for various types of data."""
+"""A dialog to enter a name."""
 
 from collections.abc import Callable
 
@@ -12,6 +12,8 @@ from tmorganizer import ui
 
 
 class NameDialog(wx.Dialog):
+    """Dialog to enter a name, with an optional check box and message."""
+
     def __init__(
         self,
         parent: wx.Window,
@@ -84,6 +86,7 @@ class NameDialog(wx.Dialog):
     # ========== #
 
     def commit(self, evt: wx.CommandEvent) -> None:
+        """Close with OK, unless the name is empty or taken."""
         newname = self.get_value()
         if (not self.allow_empty_value and not newname) or (
             self.name_collision_func and self.name_collision_func(newname)
@@ -105,8 +108,7 @@ class NameDialog(wx.Dialog):
     def set_name_collision_func(
         self, func: Callable[[str], bool] | None = None
     ) -> None:
-        # The functions takes the new name as parameter and returns 'True' for a
-        # name collision.
+        """Set ``func``, which returns True if the new name is taken."""
         self.name_collision_func = func
 
     def get_value(self) -> str:

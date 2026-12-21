@@ -19,14 +19,17 @@ KEYRING_SERVICE = "TMOrganizer"
 
 
 class PwdStore:
+    """Load and store a password in the keyring of the operating system.
+
+    E.g. the Windows Credential Locker or the Secret Service on Linux.
+    """
+
     def __init__(self, account: str, legacy_file: bytes | str = "") -> None:
-        """Load and store a password in the keyring of the operating system.
+        """Set the account and an optional old password file.
 
-        E.g. the Windows Credential Locker or the Secret Service on Linux.
-
-        :param account: the account name the password belongs to (e.g. the
+        :param account: The account name the password belongs to (e.g. the
             address).
-        :param legacy_file: the encoded path of an old password file; its
+        :param legacy_file: The encoded path of an old password file; its
             password is moved once into the keyring and the file is deleted.
         """
         self.account = account or "default"
@@ -63,7 +66,7 @@ class PwdStore:
     # ========== #
 
     def get_pwd(self) -> str:
-        """Returns the password or an empty string."""
+        """Return the password or an empty string."""
         try:
             pwd = keyring.get_password(KEYRING_SERVICE, self.account) or ""
         except KeyringError:
@@ -73,7 +76,7 @@ class PwdStore:
         return pwd
 
     def set_pwd(self, pwd: str) -> bool:
-        """Sets or (if empty) deletes the password; returns True on success."""
+        """Set or (if empty) deletes the password; returns True on success."""
         try:
             if pwd:
                 keyring.set_password(KEYRING_SERVICE, self.account, pwd)
@@ -85,11 +88,13 @@ class PwdStore:
 
 
 class Permissions:
-    def __init__(self, write: bool = False, msg: str | None = None) -> None:
-        """This class stores current permissions and dependent info messages.
+    """The current write permission and its info message."""
 
-        :param write: the write permission flag; True or False.
-        :param msg: a message to the current permissions.
+    def __init__(self, write: bool = False, msg: str | None = None) -> None:
+        """Set the initial permission state.
+
+        :param write: The write permission flag; True or False.
+        :param msg: A message to the current permissions.
         """
         self.update(write, msg)
 
@@ -111,6 +116,6 @@ class Permissions:
         self.in_progress = in_progress
 
     def add_msg(self, *messages: str) -> None:
-        """Add additionally messages to the info message."""
+        """Append ``messages`` to the info message."""
         for msg in messages:
             self.msg += msg

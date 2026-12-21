@@ -138,6 +138,25 @@ def test_updater_retries_on_error(monkeypatch: pytest.MonkeyPatch) -> None:
     assert thread.upd_version is None
 
 
+def test_updater_retry_success_clears_error(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    answers: list = [requests.ConnectionError("down"), Response("2.8")]
+
+    def get(url: str, timeout: float) -> object:
+        answer = answers.pop(0)
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
+
+    monkeypatch.setattr(requests, "get", get)
+    thread = asynchro.UpdaterThread()
+    monkeypatch.setattr(thread, "wait", lambda timeout: True)
+    thread.run()
+    assert thread.upd_err is None
+    assert thread.upd_version == "2.8"
+
+
 # ============================================================================ #
 # Auto update
 
@@ -236,7 +255,7 @@ def test_language_names() -> None:
 
 
 def test_studies_from_messages_xml_wrong_count() -> None:
-    with pytest.raises(Exception, match="Wrong number"):
+    with pytest.raises(ValueError, match="Wrong number"):
         i18n.get_studies_from_xml()
 
 

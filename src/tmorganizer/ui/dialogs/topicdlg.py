@@ -1,4 +1,4 @@
-"""Shows a dialog for choosing a topic from the topic catalog."""
+"""Dialogs to choose a topic from the topic catalog."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from tmorganizer.ui import baselist, imglib, nodelist, searchctrl
 from tmorganizer.utils import ubase
 
 if TYPE_CHECKING:
-    from tmorganizer.core.units import MNode, Node
+    from tmorganizer.core.units import Node
     from tmorganizer.ui.dialogs.allocdlg import AllocDialog
     from tmorganizer.ui.dialogs.nodeeditdlg import Description
     from tmorganizer.ui.mainwin import BaseFrame
@@ -57,6 +57,8 @@ COLUMNS = (
 
 
 class TopicData:
+    """One topic of the catalog with the nodes it is allocated to."""
+
     def __init__(
         self,
         idn: int | str,
@@ -76,23 +78,29 @@ class TopicData:
     # ========== #
 
     def get_sort_key(self) -> float:
+        """Return the topic id; others sort last."""
         return self.idn if isinstance(self.idn, int) else float("inf")
 
     def get_dates_str(self) -> str:
+        """Return the allocation dates, newest first."""
         return ", ".join(ubase.uts(d, conf.DATE_FORM_STD) for d in self.dates)
 
     def get_max_date(self) -> datetime.datetime:
+        """Return the last allocation date, or the epoch."""
         if self.dates:
             return max(self.dates)
         return conf.EPOCHE_DATE
 
     def get_max_date_str(self) -> str:
+        """Return the last allocation date, or an empty string."""
         if self.dates:
             return ubase.uts(max(self.dates), conf.DATE_FORM_STD)
         return ""
 
 
 class TopicList(baselist.BaseList):
+    """List of the topics of a category."""
+
     def __init__(self, parent: wx.StaticBox) -> None:
         super().__init__(
             parent, COLUMNS, size=dlu(parent, (215, 85)), style=wx.LC_SINGLE_SEL
@@ -105,13 +113,20 @@ class TopicList(baselist.BaseList):
 
     @override
     def OnGetItemImage(self, item: int) -> int:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         return imglib.pos(r"topic")
 
 
 class TopicChoiceDialog(wx.Dialog):
+    """Dialog to choose a topic from the catalog for ``node``.
+
+    Counter and last date show its allocations in the meeting context.
+    """
+
     def __init__(
-        self, parent: AllocDialog | Description | BaseFrame, node: Node
+        self,
+        parent: AllocDialog | Description | BaseFrame | wx.Frame,
+        node: Node,
     ) -> None:
         super().__init__(
             parent,
@@ -213,28 +228,34 @@ class TopicChoiceDialog(wx.Dialog):
     # ========== #
 
     def meeting_context_sel_changed(self, evt: wx.CommandEvent) -> None:
+        """Recount the topics for the chosen meeting context."""
         self.update_topic_list()
         self.topiclist.SetFocus()
         evt.Skip()
 
     def topic_category_sel_changed(self, evt: wx.CommandEvent) -> None:
+        """Show the topics of the chosen category."""
         self.update_topic_list()
         self.topiclist.SetFocus()
         evt.Skip()
 
     def topic_sel_changed(self, evt: wx.ListEvent) -> None:
+        """Show the nodes of the selected topic."""
         self.update_node_list()
         evt.Skip()
 
     def search(self, evt: wx.CommandEvent) -> None:
+        """Filter the topics in the background."""
         self.lrt_scheduler.add_wx(self.update_topic_list)
         evt.Skip()
 
     def commit(self, evt: wx.CommandEvent) -> None:
+        """Close with OK, unless the dialog only lists."""
         if self.btn_ok.IsShown():
             self.close_window(evt, wx.ID_OK)
 
     def close_window(self, evt: wx.Event, returnid: int | None = None) -> None:
+        """Remember size, context and category, then close."""
         # Save last pos, size and topic selection.
         conf.opt["dimensions"].save_dim(self)
         conf.opt["tdlg/meetingContext"] = self.cmb1.GetStringSelection()
@@ -248,7 +269,7 @@ class TopicChoiceDialog(wx.Dialog):
     # ========== #
 
     def build_mtyp_title_map(self) -> None:
-        # A dictionary like {mtyp: {title: [node, ..], title_id: [node, ..]}}
+        """Map {mtyp: {title or title_id: [node, ..]}} of titled nodes."""
         self.mtyp_title_map = {}
         for node in conf.get_active_project().meetings.sorted(
             True, reverse=True
@@ -263,6 +284,7 @@ class TopicChoiceDialog(wx.Dialog):
                 nodes.append(node)
 
     def get_nodes_by_title(self) -> dict:
+        """Return the title map of the context; all contexts merged for 0."""
         try:
             mtyp = self.mtypes[self.cmb1.GetSelection()]
         except IndexError:
@@ -278,6 +300,7 @@ class TopicChoiceDialog(wx.Dialog):
         return nodes_by_title
 
     def update_meeting_context(self, sel: str | None = None) -> None:
+        """Fill the meeting context box with the meeting types and models."""
         defaults = conf.MEETING_TYPES
         self.mtypes = [0, *sorted(defaults)]
         self.mtypes.extend(sorted(conf.get_active_project().mmodels.models))
@@ -294,6 +317,7 @@ class TopicChoiceDialog(wx.Dialog):
         ubase.set_combo_box_items(self.cmb1, items, sel, bmp=bmp)
 
     def update_topic_category_list(self, category: str) -> None:
+        """Fill the category box and select ``category`` or the first one."""
         bmp = imglib.bundle("topic-catalog")
         self.cmb2.Freeze()
         self.cmb2.Clear()
@@ -311,6 +335,7 @@ class TopicChoiceDialog(wx.Dialog):
         self.cmb2.Thaw()
 
     def update_topic_list(self, selnames: list | None = None) -> None:
+        """Fill the list with the filtered topics; select ``selnames``."""
         if selnames is None:
             selnames = []
         category = self.cmb2.GetStringSelection()
@@ -335,8 +360,8 @@ class TopicChoiceDialog(wx.Dialog):
             # Create topic data.
             data = TopicData(idn + 1, topic, number=len(nodes), nodes=nodes)
             datalist.append(data)
-        if is_joker:
-            # Set idn as joker, too.
+        if is_joker and datalist and datalist[-1].topic == conf.JOKER:
+            # The search may have dropped the joker entry
             datalist[-1].idn = conf.JOKER
 
         self.topiclist.update_list(datalist)
@@ -345,6 +370,7 @@ class TopicChoiceDialog(wx.Dialog):
         self.update_node_list()
 
     def update_node_list(self) -> None:
+        """Show the nodes of the selected topic."""
         data = self.topiclist.get_selection_data()
         nodes = [] if data is None else data.nodes
         self.nodelist.update_list(nodes)
@@ -352,12 +378,14 @@ class TopicChoiceDialog(wx.Dialog):
     # ========== #
 
     def get_selected_topic(self) -> str:
+        """Return the selected topic, or the node's title."""
         if not self.topiclist.GetItemCount():
             return self.node.title
         data = self.topiclist.get_selection_data()
         return (data and data.topic) or self.node.title
 
     def get_selected_topic_id(self) -> int:
+        """Return the selected topic id, or the node's one."""
         if not self.topiclist.GetItemCount():
             return 0
         data = self.topiclist.get_selection_data()
@@ -365,7 +393,9 @@ class TopicChoiceDialog(wx.Dialog):
 
 
 class TopicListDialog(TopicChoiceDialog):
-    def __init__(self, parent: BaseFrame, node: MNode) -> None:
+    """Topic catalog that only lists the allocated topics."""
+
+    def __init__(self, parent: BaseFrame | wx.Frame, node: Node) -> None:
         super().__init__(parent, node)
         self.SetTitle(_("Topic catalog - Allocated default topics"))
         self.btn_ok.Hide()

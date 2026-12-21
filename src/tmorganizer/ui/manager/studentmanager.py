@@ -22,7 +22,7 @@ from tmorganizer.ui.dialogs.studentimportdlg import (
 from tmorganizer.ui.panels import detailspanel
 from tmorganizer.utils import fileio, replagent, ubase
 
-# Temporary buffer for last column and filer settings
+# Temporary buffer for last column and filter settings
 _column_width = []
 _filter_cols = []
 
@@ -31,6 +31,11 @@ _filter_cols = []
 
 
 class StudentManager(wx.Dialog):
+    """Dialog to filter, add, edit, import and print the students.
+
+    :param select_names: The names to select at start.
+    """
+
     def __init__(
         self,
         parent: wx.Window,
@@ -96,6 +101,7 @@ class StudentManager(wx.Dialog):
             -1, "", bmp, _("Toggle student scope (All|Intern|Extern)")
         )
         self.Bind(wx.EVT_TOOL, self.toggle_student_scope, item)
+        self.scope_item = item
 
         bmp = imglib.bundle(r"show-hidden")
         item = self.tb3.AddTool(
@@ -200,6 +206,7 @@ class StudentManager(wx.Dialog):
     # ========== #
 
     def key_stroke(self, evt: wx.KeyEvent) -> None:
+        """Reload with F5; focus the search with F7."""
         key = evt.GetKeyCode()
         if key == wx.WXK_F5:
             self.update_student_list()
@@ -209,6 +216,7 @@ class StudentManager(wx.Dialog):
         evt.Skip()
 
     def student_list_key(self, evt: wx.KeyEvent) -> None:
+        """Delete students with Del; edit them with F2."""
         key = evt.GetKeyCode()
         if key == wx.WXK_DELETE:
             self.delete_students(None)
@@ -223,11 +231,16 @@ class StudentManager(wx.Dialog):
     def set_filter_columns(
         self, evt: wx.CommandEvent | None, init: bool = False
     ) -> None:
+        """Let the user choose the columns the search looks into.
+
+        :param init: Only set the label of the tool.
+        """
         choices = [c.label for c in self.studentlist.columns]
         if not init:
             dlg = checkdlg.CheckDialog(self, _("Columns"), choices)
             dlg.set_selection(self.filter_cols)
             if dlg.ShowModal() != wx.ID_OK:
+                dlg.Destroy()
                 return
 
             sel = dlg.get_selection()
@@ -253,6 +266,7 @@ class StudentManager(wx.Dialog):
     # ========== #
 
     def popup_studentlist(self, evt: wx.MouseEvent) -> None:
+        """Show the list menu, if the click hit no item."""
         pos = evt.GetPosition()
         sel = self.studentlist.select_item_from_point(pos, on_item_label=True)
         if sel:
@@ -291,6 +305,7 @@ class StudentManager(wx.Dialog):
             self.Update()
 
     def popup_student_list_item(self, evt: wx.ListEvent) -> None:
+        """Show the menu of the clicked students."""
         sel = self.studentlist.get_selections()
 
         popupmenu = wx.Menu()
@@ -341,6 +356,7 @@ class StudentManager(wx.Dialog):
         evt.Skip()
 
     def cache_changed(self, evt: wx.ListEvent | None) -> None:
+        """Update the details and the status line after a selection change."""
         sel = self.studentlist.get_selections()
         selnum = len(sel)
         if self.splitwin.IsSplit():
@@ -366,17 +382,18 @@ class StudentManager(wx.Dialog):
         evt and evt.Skip()
 
     def toggle_student_scope(self, evt: wx.CommandEvent) -> None:
-        item = self.tb3.GetToolByPos(evt.GetInt())
+        """Switch the scope: all, intern, extern students."""
         state = conf.opt["slist/studentScope"] + 1
         if state == 3:
             state = 0
         conf.opt["slist/studentScope"] = state
         bmp = self.get_student_scope_bmp(state)
-        item.SetNormalBitmap(bmp)
+        self.scope_item.SetNormalBitmap(bmp)
         self.tb3.Realize()
         self.update_student_list()
 
     def show_passive_students(self, evt: wx.CommandEvent | None) -> None:
+        """Toggle showing passive and archived students."""
         state = conf.opt["slist/showAllStudents"] ^ 1
         conf.opt["slist/showAllStudents"] = state
         self.show_all_item.Toggle(state)
@@ -384,6 +401,7 @@ class StudentManager(wx.Dialog):
         self.update_student_list()
 
     def toggle_details(self, evt: wx.CommandEvent | None) -> None:
+        """Show or hide the details panel."""
         sashpos = self.splitwin.GetSashPosition()
         if self.splitwin.IsSplit():
             self.splitwin.Unsplit(self.detailswin)
@@ -409,6 +427,7 @@ class StudentManager(wx.Dialog):
         self.import_student_data(imp_func, "VCF")
 
     def add_new_student(self, evt: wx.CommandEvent | None) -> None:
+        """Add a student entered in the edit dialog."""
         student = units.Student()
         dlg = studenteditdlg.StudentEditDialog(
             self, [student], _("Add new student")
@@ -422,6 +441,7 @@ class StudentManager(wx.Dialog):
         dlg.Destroy()
 
     def edit_students(self, evt: wx.CommandEvent | None) -> None:
+        """Edit the selected students."""
         sel = self.studentlist.get_selections_data()
         if sel:
             students = sel
@@ -436,6 +456,7 @@ class StudentManager(wx.Dialog):
         evt and evt.Skip()
 
     def duplicate_student(self, evt: wx.CommandEvent | None) -> None:
+        """Add a copy of the selected student under a numbered name."""
         sel = self.studentlist.get_selections_data()
         if sel:
             student = sel[0].get_deepcopy()
@@ -459,6 +480,7 @@ class StudentManager(wx.Dialog):
             dlg.Destroy()
 
     def delete_students(self, evt: wx.CommandEvent | None) -> None:
+        """Delete the selected students after a query."""
         sel = self.studentlist.get_selections_data_tuple()
         if sel:
             msg = ngettext(
@@ -482,6 +504,7 @@ class StudentManager(wx.Dialog):
                 self.studentlist.SetFocus()
 
     def gen_firstname_abbreviations(self, evt: wx.CommandEvent | None) -> None:
+        """Set first name abbreviations of the selected, or all, students."""
         if not self.studentlist.GetItemCount():
             return
 
@@ -540,6 +563,7 @@ class StudentManager(wx.Dialog):
     # ========== #
 
     def print_students(self, evt: wx.CommandEvent | None) -> None:
+        """Print the selected, or all, students."""
         if not self.studentlist.GetItemCount():
             return
 
@@ -555,6 +579,7 @@ class StudentManager(wx.Dialog):
     # ========== #
 
     def close_window(self, evt: wx.Event) -> None:
+        """Stop the background tasks, keep the column widths and close."""
         # Terminate lrt scheduler
         self.lrt_scheduler.terminate()
 
@@ -573,11 +598,13 @@ class StudentManager(wx.Dialog):
     # ========== #
 
     def print_submenu(self, popupmenu: wx.Menu) -> None:
+        """Fill ``popupmenu`` with the print commands."""
         item = wx.MenuItem(popupmenu, -1, _("Students A4"))
         popupmenu.Append(item)
         self.Bind(wx.EVT_MENU, self.print_students, item)
 
     def build_import_menu(self) -> wx.Menu:
+        """Return the menu of the contact import formats."""
         popupmenu = wx.Menu()
 
         item = wx.MenuItem(popupmenu, -1, _("Import from Google Csv-files"))
@@ -595,9 +622,15 @@ class StudentManager(wx.Dialog):
         return popupmenu
 
     def update_student_list(self, *args: int | list) -> None:
+        """Run the filtering in the background; see search_to_filter."""
         self.lrt_scheduler.add_wx(self.search_to_filter, *args)
 
     def search_to_filter(self, selection: int | list | None = None) -> None:
+        """Fill the list with the filtered students and restore a selection.
+
+        :param selection: Names, or an index, to select; the current selection
+            if None.
+        """
         # Build search filter function; filters can separated with "|"
         findstr = self.searchc1.GetValue()
         if not findstr:
@@ -658,6 +691,7 @@ class StudentManager(wx.Dialog):
         self.studentlist.Refresh()
 
     def update_details(self) -> None:
+        """Show the details of the focused student."""
         if self.focused_student:
             self.detailswin.Enable(True)
             mapping = self.focused_student.get_unique_attr(True)
@@ -681,6 +715,7 @@ class StudentManager(wx.Dialog):
     # ========== #
 
     def get_student_scope_bmp(self, state: int) -> wx.BitmapBundle:
+        """Return the image of scope ``state``."""
         if state == 1:
             return imglib.bundle(r"intern")
         elif state == 2:
@@ -691,6 +726,11 @@ class StudentManager(wx.Dialog):
     def import_student_data(
         self, imp_func: Callable[..., list], *wildcards: str
     ) -> None:
+        """Import names, phone numbers and e-mails from contact files.
+
+        :param imp_func: The reader for the chosen files.
+        :param wildcards: The file types for the file dialog.
+        """
         # Choose import files
         opendir = str(Path.home())
         fdlg = wx.FileDialog(

@@ -155,7 +155,7 @@ def test_public_speakers_export(tmp_path: Path, proj: project.Project) -> None:
     )
     rows = {r["LastName"]: r for r in read_rows(path)}
     assert set(rows) == {"Alder", "Gum"}
-    assert rows["Alder"]["PublicTalksCanGive"] == "1"
+    assert rows["Alder"]["PublicTalksCanGive"] == "2"
     assert rows["Alder"]["Privilege"] == "E"
     assert rows["Gum"]["PublicTalksCanGive"] == "2"
     assert rows["Gum"]["Congregation"] == "Example North"
@@ -171,7 +171,19 @@ def test_public_speakers_privilege_ms(
     )
     row = next(r for r in read_rows(path) if r["LastName"] == "Cedar")
     assert row["Privilege"] == "MS"
-    assert row["PublicTalksCanGive"] == "2"
+    assert row["PublicTalksCanGive"] == "3"
+
+
+def test_public_speakers_first_topic_counts(
+    tmp_path: Path, proj: project.Project
+) -> None:
+    node = units.JNode("Hope for everyone", name=("Cedar", "Carl"))
+    path = tmp_path / "speakers.csv"
+    fileio.write_nwscheduler_csv_public_speakers(
+        path, [node], proj.students, "Public talks"
+    )
+    row = next(r for r in read_rows(path) if r["LastName"] == "Cedar")
+    assert row["PublicTalksCanGive"] == "1"
 
 
 def test_lmm_schedule_export(tmp_path: Path, proj: project.Project) -> None:

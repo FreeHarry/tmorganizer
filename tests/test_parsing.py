@@ -249,6 +249,29 @@ def test_importer_year_from_metadata(tmp_path: Path) -> None:
     assert importer.get_year() == 2026
 
 
+PAGE_NAV = NAV.replace("p1.xhtml", "202025003.xhtml")
+
+
+def test_importer_year_from_page_name(tmp_path: Path) -> None:
+    path = write_epub(
+        tmp_path / "a.epub",
+        title="Workbook",
+        nav=PAGE_NAV,
+        extra={"OEBPS/202025003.xhtml": PAGE},
+    )
+    assert epubparser.EpubImporter(path).get_year() == 2025
+
+
+def test_importer_conflicting_years_fail(tmp_path: Path) -> None:
+    path = write_epub(
+        tmp_path / "a.epub",
+        nav=PAGE_NAV,
+        extra={"OEBPS/202025003.xhtml": PAGE},
+    )
+    with pytest.raises(ValueError, match="unique year"):
+        epubparser.EpubImporter(path).get_year()
+
+
 def test_importer_without_year_fails(tmp_path: Path) -> None:
     importer = epubparser.EpubImporter(
         write_epub(tmp_path / "a.epub", title="Workbook")

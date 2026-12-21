@@ -1,4 +1,4 @@
-"""Shows an options dialog."""
+"""The options dialog."""
 
 from __future__ import annotations
 
@@ -26,9 +26,11 @@ _lastpage = [0]
 
 
 class OptionDlg(wx.Dialog):
+    """Dialog with the user options, one page per topic."""
+
     def __init__(
         self,
-        parent: BaseFrame,
+        parent: BaseFrame | wx.Frame,
         title: str,
         style: int = wx.DEFAULT_DIALOG_STYLE,
     ) -> None:
@@ -85,6 +87,7 @@ class OptionDlg(wx.Dialog):
     # ========== #
 
     def commit(self, evt: wx.CommandEvent) -> None:
+        """Store the options of all pages and close."""
         self.win1.reset_vars()
         self.win2.reset_vars()
         self.win3.reset_vars()
@@ -94,6 +97,7 @@ class OptionDlg(wx.Dialog):
         self.close_window(evt)
 
     def close_window(self, evt: wx.Event) -> None:
+        """Remember the page, then close."""
         _lastpage[0] = self.nb.GetSelection()
         if self.parent:
             self.EndModal(evt.GetId())
@@ -106,6 +110,8 @@ class OptionDlg(wx.Dialog):
 
 
 class General(wx.Panel):
+    """Page for language, updates, theme and cloud folders."""
+
     def __init__(self, parent: wx.Notebook) -> None:
         super().__init__(parent, -1)
 
@@ -232,6 +238,7 @@ class General(wx.Panel):
     # ========== #
 
     def check_box10(self, evt: wx.CommandEvent | None = None) -> None:
+        """Enable the cloud folders; explain the check when turned on."""
         state = self.cb10.GetValue()
         self.tc1.Enable(state)
         if evt and state:
@@ -255,11 +262,13 @@ class General(wx.Panel):
             msgdlg.ShowModal()
             msgdlg.Destroy()
 
-        evt and evt.Skip()
+        if evt:
+            evt.Skip()
 
     # ========== #
 
     def reset_language(self) -> None:
+        """Store the user and printing language."""
         lang = i18n.LANGS[self.cmb1.GetSelection()]
         if conf.transl.language != lang:
             conf.transl.set_language(lang, write_to_file=True)
@@ -268,6 +277,7 @@ class General(wx.Panel):
         conf.opt["print/language"] = printlang
 
     def reset_vars(self) -> None:
+        """Store the options of the page."""
         self.reset_language()
         conf.opt["general/autoUpdCheck"] = self.cb1.GetValue()
         conf.opt["general/openLastFile"] = self.cb2.GetValue()
@@ -275,15 +285,17 @@ class General(wx.Panel):
         conf.opt["general/advScroll"] = self.cb4.GetValue()
         conf.opt["display/theme"] = list(theme.THEMES)[self.ch1.GetSelection()]
         conf.opt["general/cloudCheck"] = self.cb10.GetValue()
-        could_dirs = []
+        cloud_dirs = []
         for line in self.tc1.GetValue().splitlines():
             cline = line.strip("\t |")
             if cline:
-                could_dirs.append(cline)
-        conf.opt["general/cloudDirs"] = could_dirs
+                cloud_dirs.append(cline)
+        conf.opt["general/cloudDirs"] = cloud_dirs
 
 
 class Display(wx.Panel):
+    """Page for the display options."""
+
     def __init__(self, parent: wx.Notebook) -> None:
         super().__init__(parent, -1)
 
@@ -386,6 +398,7 @@ class Display(wx.Panel):
     # ========== #
 
     def check_box5(self, evt: wx.CommandEvent) -> None:
+        """Enable the age of meetings to fold."""
         state = self.cb11.GetValue()
         self.sc1.Enable(state)
         evt.Skip()
@@ -393,6 +406,7 @@ class Display(wx.Panel):
     # ========== #
 
     def reset_vars(self) -> None:
+        """Store the options of the page."""
         conf.opt["display/hideMtgTitle"] = self.cb1.GetValue()
         conf.opt["display/indicate_exact_time"] = self.cb2.GetValue()
         conf.opt["display/show_title_id"] = self.cb3.GetValue()
@@ -405,6 +419,8 @@ class Display(wx.Panel):
 
 
 class Printing(wx.Panel):
+    """Page for the printing options."""
+
     def __init__(self, parent: wx.Notebook) -> None:
         super().__init__(parent, -1)
 
@@ -472,6 +488,7 @@ class Printing(wx.Panel):
     # ========== #
 
     def check_box3(self, evt: wx.CommandEvent) -> None:
+        """Enable auto-closing only with a status window."""
         state = self.cb3.GetValue()
         self.cb4.Enable(state)
         evt.Skip()
@@ -479,6 +496,7 @@ class Printing(wx.Panel):
     # ========== #
 
     def reset_vars(self) -> None:
+        """Store the options of the page."""
         conf.opt["print/userTempDir"] = self.tc1.GetValue()
         conf.opt["print/convCmd"] = self.tc2.GetValue()
         conf.opt["print/ignColors"] = self.cb1.GetValue()
@@ -488,6 +506,8 @@ class Printing(wx.Panel):
 
 
 class Warnings(wx.Panel):
+    """Page for the conflict warnings."""
+
     def __init__(self, parent: wx.Notebook) -> None:
         super().__init__(parent, -1)
 
@@ -593,6 +613,7 @@ class Warnings(wx.Panel):
     # ========== #
 
     def reset_vars(self) -> None:
+        """Store the options of the page."""
         conf.opt["warning/stdntInPeriod"] = self.cb1.GetValue()
         conf.opt["warning/assistInPeriod"] = self.cb2.GetValue()
         conf.opt["warning/familyNameToStdnt"] = self.cb3.GetValue()
@@ -607,6 +628,8 @@ class Warnings(wx.Panel):
 
 
 class Email(wx.Panel):
+    """Page for the e-mail account and notifications."""
+
     def __init__(self, parent: wx.Notebook) -> None:
         super().__init__(parent, -1)
 
@@ -756,19 +779,20 @@ class Email(wx.Panel):
     # ========== #
 
     def edit_email_format(self, evt: wx.CommandEvent) -> None:
+        """Let the user edit the notification format."""
         dlg = mailformatdlg.MailFormatDialog(
             self,
             _("Edit e-mail notification format"),
             mailing.get_notify_subject(),
             mailing.get_notify_msg(),
         )
-        if dlg.ShowModal() != wx.ID_OK:
-            return
-
-        mailing.set_notify_subject(dlg.get_subject())
-        mailing.set_notify_msg(dlg.get_html_message())
+        if dlg.ShowModal() == wx.ID_OK:
+            mailing.set_notify_subject(dlg.get_subject())
+            mailing.set_notify_msg(dlg.get_html_message())
+        dlg.Destroy()
 
     def open_logfile(self, evt: wx.CommandEvent) -> None:
+        """Show the e-mail log."""
         logmsg = ""
         if conf.EMAIL_LOGFILE.exists():
             with contextlib.suppress(OSError):
@@ -782,10 +806,12 @@ class Email(wx.Panel):
         )
         dlg.set_font(ubase.get_mono_font())
         dlg.ShowModal()
+        dlg.Destroy()
 
     # ========== #
 
     def reset_vars(self) -> None:
+        """Store the options; a changed password goes to the keyring."""
         conf.opt["email/userName"] = self.tc1.GetValue()
         conf.opt["email/address"] = self.tc2.GetValue().strip()
         conf.opt["email/smtpHost"] = self.tc3.GetValue().strip()
@@ -805,6 +831,8 @@ class Email(wx.Panel):
 
 
 class Backup(wx.Panel):
+    """Page for backup folders and count."""
+
     def __init__(self, parent: wx.Notebook) -> None:
         super().__init__(parent, -1)
 
@@ -874,6 +902,7 @@ class Backup(wx.Panel):
     # ========== #
 
     def size_change(self, event: wx.SizeEvent) -> None:
+        """Rewrap the info text after a resize."""
         event.Skip()
         wx.CallAfter(self.rewrap_info)
 
@@ -896,6 +925,7 @@ class Backup(wx.Panel):
             self.Layout()
 
     def reset_vars(self) -> None:
+        """Store the options of the page."""
         conf.opt["backup/dirs"] = [
             s.strip() for s in self.tc1.GetValue().strip().split("\n")
         ]

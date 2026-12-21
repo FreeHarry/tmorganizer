@@ -1,4 +1,4 @@
-"""Parses and imports meeting workbooks from the epub files on jw.org."""
+"""Import of meeting workbooks from the epub files on jw.org."""
 
 from __future__ import annotations
 
@@ -78,7 +78,7 @@ XML_ENCODING = re.compile(
 def debug(msg: str, truncate: bool = False) -> None:
     """Do logging the given message to the debugfile, if DEBUG is True.
 
-    :param truncate: if True, truncate the debug file before writing.
+    :param truncate: If True, truncate the debug file before writing.
     """
     if not DEBUG or (not msg and not truncate):
         return
@@ -101,7 +101,7 @@ def correct_whitespaces(text: str, strip: bool = False) -> str:
 
     Whitespace includes no-break spaces.
 
-    :param strip: if True, remove leading and trailing whitespaces.
+    :param strip: If True, remove leading and trailing whitespaces.
     """
     text = re.sub(r"\s+", " ", text, flags=re.I)
     text = re.sub(r"[\u00AD\u200B]+", "", text, flags=re.I)
@@ -123,21 +123,23 @@ def get_weeks2month(year: int, month: int) -> list[list[int]]:
 
 
 class EpubPageParser(html.parser.HTMLParser):
+    """An XHTML to text parser for the pages of a workbook."""
+
     def __init__(
         self,
         stopper: TagHook[int] | None = None,
         marker: TagHook[str | None] | None = None,
     ) -> None:
-        """An XHTML to text parser.
+        """Set the optional stop and mark hooks.
 
-        It corrects whitespace (see :func:`correct_whitespaces`), strips
+        The text gets whitespace (see :func:`correct_whitespaces`), strips
         lines and removes empty lines.
 
-        :param stopper: a function, taking three args (parser, tag, attrs)
+        :param stopper: A function, taking three args (parser, tag, attrs)
             representing the current element of processing. It must return a
             STOP_MODE_* for controlling how the parsing should be stopped or
             False if no stop is required at this element.
-        :param marker: a function, taking three args (parser, tag, attrs)
+        :param marker: A function, taking three args (parser, tag, attrs)
             representing the current element of processing. It must return a
             marker, that will be added ahead to the current text of the element
             or False if no marker is needed at this element.
@@ -177,15 +179,15 @@ class EpubPageParser(html.parser.HTMLParser):
     # ========== #
 
     def is_stopp(self) -> bool:
-        """Returns True if the parser shall stop."""
+        """Return True if the parser shall stop."""
         return self._tagstop == self._taglevel
 
     def is_mark(self) -> bool:
-        """Returns True if a marker is currently active."""
+        """Return True if a marker is currently active."""
         return bool(self._tagmark)
 
     def is_hide(self) -> bool:
-        """Returns True if the current level is hide."""
+        """Return True if the output at the current level is hidden."""
         return not self._tagbody or (
             self._taghide is not None and self._taglevel >= self._taghide
         )
@@ -273,7 +275,7 @@ class EpubPageParser(html.parser.HTMLParser):
             self._buf.append(chr(value))
 
     def get_text(self) -> str:
-        """Returns the extracted text from the processed xhtml code."""
+        """Return the extracted text from the processed xhtml code."""
         return re.sub(r"\s*\n+\s*", "\n", "".join(self._buf), flags=re.I)
 
 
@@ -282,14 +284,14 @@ class EpubPageParser(html.parser.HTMLParser):
 
 
 class EpubImporter:
+    """Import the meetings of an epub workbook.
+
+    It detects the tree model by the file's language, then extracts and
+    parses the relevant pages.
+    """
+
     def __init__(self, fname: Path) -> None:
-        """Import the meetings of an epub file.
-
-        It detects the tree model by the file's language, then extracts and
-        parses the relevant pages.
-
-        :param fname: the filename of the epub file.
-        """
+        """Load the metadata and pages of the epub file ``fname``."""
         self.fname = fname
         self.__load()  # load metadata and pages
 
@@ -313,7 +315,7 @@ class EpubImporter:
         return name.split("}")[-1]
 
     def __get_page_str(self, page: bytes) -> str:
-        """Returns the given page as text string depend to its encoding."""
+        """Return the given page as text string depend to its encoding."""
         match = XML_ENCODING.search(
             page[:256]
         )  # the declaration is at the start
@@ -324,7 +326,7 @@ class EpubImporter:
         return page.decode(encoding)
 
     def __get_text2page(self, xhtml: str, year: int) -> str:
-        """Returns the text of *xhtml*, parsed by the publication year."""
+        """Return the text of ``xhtml``, parsed by the publication year."""
         # The stopper and marker functions are taking 3 arguments:
         # => parser, tag, attrs
 
@@ -377,11 +379,10 @@ class EpubImporter:
 
         XML namespaces are ignored; that is enough for the later steps.
 
-        Following things doing for Page names and Metadata values:
-        - Whitespace corrections (see :func:`correct_whitespaces`)
-        - Remove leading and trailing whitespaces
+        Page names and metadata values get their whitespace corrected (see
+        :func:`correct_whitespaces`) and stripped.
 
-        :param zip_archive: the opened zip archive object for reading.
+        :param zip_archive: The opened zip archive object for reading.
         """
         # Read in container.xml and get container file (opf)
         metainf = self.__read_zip_archive("META-INF/container.xml", zip_archive)
@@ -483,7 +484,7 @@ class EpubImporter:
         meetings: list[units.MNode] | None = None,
         trim_longtext: bool = False,
     ) -> str:
-        """Returns a pretty printed snapshot of the given or all meetings."""
+        """Return a pretty printed snapshot of the given or all meetings."""
         if meetings is None:
             meetings = self.get_meetings()
         snapshot = [
@@ -494,11 +495,11 @@ class EpubImporter:
         return "\n".join(snapshot)
 
     def get_metadata(self) -> dict[str, list[str]]:
-        """Returns the metadata of the epubfile."""
+        """Return the metadata of the epubfile."""
         return self.metadata
 
     def get_lang(self, lang: str = "") -> str:
-        """Returns the correct language id. If missing try to detect it."""
+        """Return the correct language id. If missing try to detect it."""
         if lang:
             return LANGUAGE_SYNONYMS.get(lang, lang)
 
@@ -532,10 +533,10 @@ class EpubImporter:
         if match:
             year_metadata = int(match.group())
 
-        # Find year in pages names.
+        # Find year in page names like '202024003.xhtml'
         year_publication = None
         for _name, _page, pagefile in self.pages:
-            match = pbase.re_search(r"20(?P<year>{\d}4){\d}3.xhtml", pagefile)
+            match = pbase.re_search(r"20(?P<year>\d{4})\d{3}\.xhtml", pagefile)
             if match:
                 year_publication = int(match.group("year"))
                 break
@@ -557,7 +558,7 @@ class EpubImporter:
     def get_meetings(self, lang: str = "") -> list[units.MNode]:
         """Parse and return the meetings with the tree model of the language.
 
-        :param lang: the language; if not given, it will be auto detected.
+        :param lang: The language; if not given, it will be auto detected.
         :raises ValueError: If no tree model is registered for it.
         """
         fbase = Path(self.fname).name

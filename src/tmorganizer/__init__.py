@@ -72,6 +72,8 @@ PKG_INFO: PkgInfo = {
 
 
 class PkgInfo(TypedDict):
+    """The package metadata, see ``PKG_INFO``."""
+
     name: str
     title: str
     version: str

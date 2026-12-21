@@ -1,4 +1,4 @@
-"""Shows the allocation dialog that is shown during drag-and-drop operation."""
+"""The allocation dialog shown when a student is dropped on a node."""
 
 from __future__ import annotations
 
@@ -40,6 +40,11 @@ ID_AUTO = wx.NewIdRef()
 
 
 class AllocDialog(wx.Dialog):
+    """Dialog to allocate a student to a node, in single or multi mode.
+
+    In multi mode it stays open and steps through the nodes.
+    """
+
     # Set by init_work_mode
     node: units.Node
     student: units.Student
@@ -239,6 +244,7 @@ class AllocDialog(wx.Dialog):
     # ========== #
 
     def combo_box1(self, evt: wx.CommandEvent | None = None) -> None:
+        """Set the assignment type; studies only for named parts."""
         sel = self.cmb1.GetSelection()
         self.node.typ = self.atypes[sel]
         name = self.node.name
@@ -252,9 +258,11 @@ class AllocDialog(wx.Dialog):
             if evt:
                 self.update_gui()
 
-        evt and evt.Skip()
+        if evt:
+            evt.Skip()
 
     def combo_box2(self, evt: wx.CommandEvent | None = None) -> None:
+        """Apply the chosen mode: student, assistant or reader."""
         sel = self.cmb2.GetSelection()
 
         # Correct names
@@ -263,9 +271,11 @@ class AllocDialog(wx.Dialog):
 
         self.update_gui()
 
-        evt and evt.Skip()
+        if evt:
+            evt.Skip()
 
     def control_menu(self, evt: wx.CommandEvent | None) -> None:
+        """Let the user choose how multi mode handles warnings."""
         popupmenu = wx.Menu()
 
         def switch_mode(mode: int) -> None:
@@ -298,6 +308,7 @@ class AllocDialog(wx.Dialog):
         self.Update()
 
     def show_multi_allocate_info(self, evt: wx.CommandEvent | None) -> None:
+        """Show how multi mode works."""
         title = _("Information")
         dlg = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
             self,
@@ -309,8 +320,10 @@ class AllocDialog(wx.Dialog):
         dlg.set_font(ubase.get_font())
         dlg.CenterOnParent()
         dlg.ShowModal()
+        dlg.Destroy()
 
     def edit_names(self, evt: wx.CommandEvent | None) -> None:
+        """Let the user edit student and assistants of the node."""
         dlg = nameeditdlg.NameEditDialog(self, self.node)
         if dlg.ShowModal() == wx.ID_OK:
             old_sname = self.student.name
@@ -353,6 +366,7 @@ class AllocDialog(wx.Dialog):
         dlg.Destroy()
 
     def edit_study(self, evt: wx.CommandEvent | None) -> None:
+        """Let the user choose the study of a part."""
         if not isinstance(self.node, units.JNode):
             return
 
@@ -367,6 +381,7 @@ class AllocDialog(wx.Dialog):
         dlg.Destroy()
 
     def edit_title(self, evt: wx.CommandEvent | None) -> None:
+        """Let the user choose the title from the topic catalog."""
         dlg = topicdlg.TopicChoiceDialog(self, self.node)
         if dlg.ShowModal() == wx.ID_OK:
             self.node.title = dlg.get_selected_topic()
@@ -375,6 +390,7 @@ class AllocDialog(wx.Dialog):
         dlg.Destroy()
 
     def commit(self, evt: wx.CommandEvent) -> None:
+        """Close, unless conflicts are found and the user goes back."""
         idn = evt.GetId()
 
         # Write [modified] allocation note back; always
@@ -406,6 +422,7 @@ class AllocDialog(wx.Dialog):
         self.close_window(evt)
 
     def close_window(self, evt: wx.Event) -> None:
+        """Save the size and end the modal loop."""
         conf.opt["dimensions"].save_dim(self)  # save dimension
         if self.parent:
             self.EndModal(evt.GetId())
@@ -415,6 +432,7 @@ class AllocDialog(wx.Dialog):
     # ========== #
 
     def enable_work_mode(self, state: bool = True) -> None:
+        """Enable the inputs, or show the idle multi mode text."""
         if self.multimode and not state:
             self.SetTitle(_("Multi-Allocate"))
             msg = _(
@@ -433,7 +451,7 @@ class AllocDialog(wx.Dialog):
         dragallocator: Allocator | None = None,
         dropallocator: Allocator | None = None,
     ) -> None:
-        # Initialize/set/update all settings and input fields for working.
+        """Load the dragged student and a copy of the dropped node."""
         if dragallocator is not None:
             self.student = dragallocator.s
         if dropallocator is not None:
@@ -455,6 +473,7 @@ class AllocDialog(wx.Dialog):
         self.combo_box1()
 
     def update_gui(self) -> None:
+        """Refresh all texts from the node and student."""
         self.update_title()
         self.update_names()
         self.update_common_assignment_counter()
@@ -462,6 +481,7 @@ class AllocDialog(wx.Dialog):
         self.update_alloc_msg()
 
     def update_title(self) -> None:
+        """Show the student in the title."""
         name = self.student.get_name_str()
         if self.multimode:
             msg = _("Multi-Allocate - {name}")
@@ -470,6 +490,7 @@ class AllocDialog(wx.Dialog):
         self.SetTitle(msg.format(name=name))
 
     def update_names(self) -> None:
+        """Show title, student and assistants of the node."""
         title = self.node.get_trimmed_title(1)
         name = self.node.get_name_str() or _("No name")
         assistants = self.node.get_assistants_str_full()
@@ -479,6 +500,7 @@ class AllocDialog(wx.Dialog):
         self.st1.SetLabel(msg)
 
     def update_common_assignment_counter(self) -> None:
+        """Show how often student and assistants were allocated together."""
         # Check common assignments; original node is EXCLUDED here.
         all_nodes = set()
         for assistant in self.node.assistants:
@@ -503,17 +525,20 @@ class AllocDialog(wx.Dialog):
         self.st2.SetLabel(str(common_alloc_num))
 
     def update_study_str(self) -> None:
+        """Show the study of the node."""
         studystr = ""
         if isinstance(self.node, units.JNode):
             studystr = self.node.get_study_str(mode=2)
         self.tc1.SetValue(studystr)
 
     def update_alloc_msg(self) -> None:
+        """Show the student's allocation note."""
         self.tc2.SetValue(self.student.amsg)
 
     # ========== #
 
     def build_atype_list(self) -> None:
+        """Fill the type box with the project's assignment types."""
         curtyp = self.node.typ
         defaults = conf.ASSIGNMENT_TYPES
         projecttypes = conf.get_active_project().properties["categories"].atypes
@@ -528,6 +553,7 @@ class AllocDialog(wx.Dialog):
         ubase.set_combo_box_items(self.cmb1, items, sel, bmp)
 
     def build_amode_list(self) -> None:
+        """Fill the mode box: student, each assistant slot, reader."""
         sname = self.student.name
         nname = self.node.name
 
@@ -581,7 +607,9 @@ class AllocDialog(wx.Dialog):
         bitmaps += [imglib.bundle(r"assistant")] * (len(items) - 1)
 
         sel = 0
-        if sname != nname:
+        if self.node.assistants.get(sname) == 2:
+            sel = len(items) - 1
+        elif sname != nname:
             try:
                 sel = list(self.node.assistants).index(sname) + 1
             except ValueError:
@@ -593,9 +621,11 @@ class AllocDialog(wx.Dialog):
     # ========== #
 
     def get_node(self) -> units.Node:
+        """Return the edited copy of the node."""
         return self.node
 
     def is_unchanged(self) -> bool:
+        """Return True if the edited copy equals the original node."""
         if self.orgnode is None:
             return False
         attr_names = [

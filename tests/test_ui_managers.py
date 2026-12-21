@@ -134,6 +134,24 @@ def test_absence_edit_students(
     assert carl.absences[OLD] == "Old"
 
 
+def test_absence_edit_adds_student_with_mixed_comments(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    dlg = absences(frame)
+    anton, carl = named(proj, ("Alder", "Anton"), ("Cedar", "Carl"))
+    dlg.absencelist.select_by_function(lambda d: d.student is anton)
+
+    def add_carl(edit: wx.Dialog) -> int:
+        assert isinstance(edit, absenceeditdlg.AbsenceEditDialog)
+        edit.students.append(carl)
+        return wx.ID_OK
+
+    modals.push(add_carl)
+    dlg.edit_absences(None)
+    assert len(carl.absences) == 1
+    assert next(iter(carl.absences.values())) in ("Old", "Trip")
+
+
 def test_absence_delete_and_clear(
     frame: wx.Frame, proj: project.Project, modals: Modals
 ) -> None:
@@ -177,6 +195,15 @@ def test_absence_edit_dialog(
     dlg.edit_names(None)
     assert dlg.tc1.GetValue()
     assert dlg.get_students() == named(proj, ("Dogwood", "Dora"))
+
+    def pick_all(choice: wx.Dialog) -> int:
+        assert isinstance(choice, nameeditdlg.NameChoiceDialog)
+        choice.select_names([s.name for s in proj.students])
+        return wx.ID_OK
+
+    modals.push(pick_all)
+    dlg.edit_names(None)
+    assert set(dlg.get_students()) == set(proj.students)
     dlg.commit(fake(wx.CommandEvent, GetId=wx.ID_OK))
     assert modals.ended[-1] == wx.ID_OK
     dlg.Destroy()
@@ -203,6 +230,7 @@ def test_blocker_insert(
     assert proj.mblocker.blockers[0, DAY, DAY] == "Convention"
     modals.push(dates(DAY, DAY, "Again"), wx.ID_NO)
     dlg.insert_blocker(None)
+    assert modals.titles()[-1].endswith(", All' exist already.\nOverwrite?")
     modals.push(dates(DAY, DAY, "Again"), wx.ID_YES)
     dlg.insert_blocker(None)
     assert proj.mblocker.blockers[0, DAY, DAY] == "Again"
@@ -297,16 +325,25 @@ def test_mmodel_add_rename_delete(
     proj.mblocker.blockers[factory.MODEL, day, day] = "Model blocker"
     meeting = next(iter(proj.meetings))
     meeting.mtyp = factory.MODEL
+    later = day + datetime.timedelta(1)
+    proj.mblocker.blockers[factory.MODEL, later, later] = "Old"
+    proj.mblocker.blockers["Weekday", later, later] = "Kept"
     dlg.modellist.select_by_function(lambda d: d[0] == factory.MODEL)
     modals.push(rename_to("Weekday"))
     dlg.key_stroke(fake(wx.KeyEvent, GetKeyCode=wx.WXK_F2))
     assert "Weekday" in proj.mmodels.models
     assert meeting.mtyp == "Weekday"
     assert ("Weekday", day, day) in proj.mblocker.blockers
+    assert proj.mblocker.blockers["Weekday", later, later] == "Kept"
+    assert (factory.MODEL, later, later) not in proj.mblocker.blockers
 
+    # A general blocker on the same days must not keep the model's one
+    proj.mblocker.blockers[0, day, day] = "General blocker"
     modals.push(wx.ID_YES)
     dlg.key_stroke(Evt(GetKeyCode=wx.WXK_DELETE))
     assert "Weekday" not in proj.mmodels.models
+    assert ("Weekday", day, day) not in proj.mblocker.blockers
+    assert (0, day, day) in proj.mblocker.blockers
     assert meeting.mtyp == 0
     assert dlg.is_modify
     dlg.key_stroke(Evt(GetKeyCode=wx.WXK_F5))

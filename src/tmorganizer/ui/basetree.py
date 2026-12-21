@@ -1,4 +1,4 @@
-"""The base dataviewctrl of most dataviewctrls in this package."""
+"""The base tree of the trees in this package."""
 
 from __future__ import annotations
 
@@ -22,6 +22,12 @@ if TYPE_CHECKING:
 
 
 class Column:
+    """Column of a tree: label, width, alignment and value accessors.
+
+    :param typ: The value type, "string" or "bool".
+    :param bmp_name: The name of the header image in ``imglib``.
+    """
+
     def __init__(
         self,
         label: str,
@@ -42,6 +48,12 @@ class Column:
 
 
 class Level:
+    """Tree item that links a data object to its position in the tree.
+
+    :param pos: The indentation level; the root is 0.
+    :param container: If True, the level may have children.
+    """
+
     def __init__(
         self,
         pos: int = 0,
@@ -76,17 +88,23 @@ class Level:
         return self.data
 
     def add_child(self, child: Level) -> None:
+        """Append ``child``.
+
+        :raises TypeError: If this level is no container.
+        """
         if not self.is_container():
             raise TypeError("Object isn't a container")
         self.children.append(child)
         child.child_pos = len(self.children) - 1
 
     def get_lowest_child(self) -> Level:
+        """Return the last level in this branch, or this level."""
         if self.children:
             return self.children[-1].get_lowest_child()
         return self
 
     def iter_all(self) -> Iterator[Level]:
+        """Yield all levels below this one, depth first."""
         for child in self.children:
             yield child
             if child.children:
@@ -96,12 +114,14 @@ class Level:
         yield from self.children
 
     def right(self) -> Level | None:
+        """Return the first child, or None."""
         try:
             return self.children[0]
         except IndexError:
             return None
 
     def left(self) -> Level | None:
+        """Return the next sibling, or the next sibling of an ancestor."""
         if self.parent:
             try:
                 return self.parent.children[self.child_pos + 1]
@@ -110,6 +130,7 @@ class Level:
         return None
 
     def before(self) -> Level | None:
+        """Return the level shown above this one."""
         pos = self.child_pos - 1
         if pos < 0 or self.parent is None:
             return self.parent
@@ -119,6 +140,7 @@ class Level:
         return level
 
     def after(self) -> Level | None:
+        """Return the level shown below this one."""
         level = self.right()
         if level:
             return level
@@ -126,6 +148,8 @@ class Level:
 
 
 class BaseTreeModel(wx.dataview.PyDataViewModel):
+    """Data model of a tree built from Level objects."""
+
     def __init__(self, data: Level, columns: tuple) -> None:
         super().__init__()
         self.data = data  # instance of Level()
@@ -142,7 +166,7 @@ class BaseTreeModel(wx.dataview.PyDataViewModel):
         item: wx.dataview.DataViewItem,
         children: wx.dataview.DataViewItemArray,
     ) -> int:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         level = self.data
         if item:
             level = self.item_to_level(item)
@@ -154,7 +178,7 @@ class BaseTreeModel(wx.dataview.PyDataViewModel):
 
     @override
     def IsContainer(self, item: wx.dataview.DataViewItem) -> bool:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         if not item:
             return True
 
@@ -163,14 +187,14 @@ class BaseTreeModel(wx.dataview.PyDataViewModel):
 
     @override
     def HasContainerColumns(self, item: wx.dataview.DataViewItem) -> bool:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         return True
 
     @override
     def GetParent(
         self, item: wx.dataview.DataViewItem
     ) -> wx.dataview.DataViewItem:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         if not item:
             return wx.dataview.NullDataViewItem
 
@@ -184,7 +208,7 @@ class BaseTreeModel(wx.dataview.PyDataViewModel):
     def GetValue(
         self, item: wx.dataview.DataViewItem, col: int, only_text: bool = False
     ) -> str | bool | wx.dataview.DataViewIconText:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         level = self.item_to_level(item)
         if not col:
             value = level.name  # level.name have the priority
@@ -220,7 +244,7 @@ class BaseTreeModel(wx.dataview.PyDataViewModel):
         return len(self.columns)
 
     def get_column_type(self, col: int) -> str:
-        """Return the value type of column *col*."""
+        """Return the value type of column ``col``."""
         return self.columns[col].typ
 
     def item_to_level(self, item: wx.dataview.DataViewItem) -> Level:
@@ -230,16 +254,20 @@ class BaseTreeModel(wx.dataview.PyDataViewModel):
         return self.ObjectToItem(level)
 
     def get_str_value(self, item: wx.dataview.DataViewItem, col: int) -> str:
+        """Return the text of a string column, else an empty string."""
         if self.get_column_type(col) == "string":
             return str(self.GetValue(item, col, only_text=True))
         return ""
 
     def recharge(self, data: Level) -> None:
+        """Replace the root level and reload the tree."""
         self.data = data
         self.Cleared()  # this currently doesn't work under linux!
 
 
 class BaseTree(wx.dataview.DataViewCtrl):
+    """Multi-selection tree with helpers for levels, selection and styles."""
+
     # Set by update_model, which subclasses call at construction.
     pymodel: BaseTreeModel
 
@@ -260,21 +288,21 @@ class BaseTree(wx.dataview.DataViewCtrl):
 
     @override
     def SelectAll(self, raise_event: bool = True) -> None:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         super().SelectAll()
         if raise_event:
             self.post_selection_changed_event()
 
     @override
     def UnselectAll(self, raise_event: bool = True) -> None:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         super().UnselectAll()
         if raise_event:
             self.post_selection_changed_event()
 
     @override
     def GetSelections(self) -> wx.dataview.DataViewItemArray:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         # Before call it, bind it to a class variable. It seems that currently
         # implicit calls inside other methods/functions will fail, especially
         # inside event callback functions.
@@ -284,7 +312,7 @@ class BaseTree(wx.dataview.DataViewCtrl):
 
     @override
     def SetCurrentItem(self, item: wx.dataview.DataViewItem) -> None:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         if "gtk3" not in wx.PlatformInfo:
             super().SetCurrentItem(item)
             return
@@ -304,6 +332,7 @@ class BaseTree(wx.dataview.DataViewCtrl):
     # ========== #
 
     def key_stroke(self, evt: wx.KeyEvent) -> None:
+        """Fit columns with Ctrl+Q; (un)select all with Ctrl(+Shift)+A."""
         key = evt.GetKeyCode()
         if evt.ControlDown():
             if key == ord("Q"):
@@ -316,6 +345,7 @@ class BaseTree(wx.dataview.DataViewCtrl):
         evt.Skip()
 
     def win_scroll(self, evt: wx.ScrollWinEvent) -> None:
+        """Scroll horizontally while Ctrl is down."""
         if wx.GetMouseState().ControlDown():
             evt.SetOrientation(wx.HORIZONTAL)
         evt.Skip()
@@ -323,6 +353,7 @@ class BaseTree(wx.dataview.DataViewCtrl):
     # ========== #
 
     def update_model(self, model: BaseTreeModel) -> None:
+        """Replace the model; clears the selection first."""
         if getattr(self, "pymodel", None) is not None:
             # Clear all selections before update the model. Otherwise 'old'
             # selections can cause inpredictable errors!
@@ -336,6 +367,7 @@ class BaseTree(wx.dataview.DataViewCtrl):
         self.pymodel.DecRef()
 
     def create_columns(self, columns: tuple) -> None:
+        """Append the columns; the first one shows an icon."""
         for col, data in enumerate(columns):
             if not col:
                 acol = self.AppendIconTextColumn(
@@ -385,6 +417,7 @@ class BaseTree(wx.dataview.DataViewCtrl):
     def iter_tree(
         self, item: wx.dataview.DataViewItem | None = None
     ) -> Iterator[tuple[wx.dataview.DataViewItem, Level]]:
+        """Yield (item, level) for all levels below ``item`` or the root."""
         data = self.pymodel.item_to_level(item) if item else self.pymodel.data
         for level in data.iter_all():
             yield self.pymodel.level_to_item(level), level
@@ -392,6 +425,7 @@ class BaseTree(wx.dataview.DataViewCtrl):
     def iter_children(
         self, item: wx.dataview.DataViewItem | None = None
     ) -> Iterator[tuple[wx.dataview.DataViewItem, Level]]:
+        """Yield (item, level) for the children of ``item`` or the root."""
         data = self.pymodel.item_to_level(item) if item else self.pymodel.data
         for level in data.iter_children():
             yield self.pymodel.level_to_item(level), level
@@ -399,6 +433,7 @@ class BaseTree(wx.dataview.DataViewCtrl):
     def iter_selection(
         self,
     ) -> Iterator[tuple[wx.dataview.DataViewItem, Level]]:
+        """Yield (item, level) for the selected items."""
         for item in self.GetSelections():
             level = self.pymodel.item_to_level(item)
             yield item, level
@@ -406,6 +441,7 @@ class BaseTree(wx.dataview.DataViewCtrl):
     def iter_selection_tops(
         self,
     ) -> Iterator[tuple[wx.dataview.DataViewItem, Level]]:
+        """Yield (item, level) for selected items with no selected ancestor."""
         sel = self.GetSelections()
         for item in sel:
             parent = self.pymodel.GetParent(item)
@@ -421,6 +457,7 @@ class BaseTree(wx.dataview.DataViewCtrl):
     def iter_selection_tree(
         self,
     ) -> Iterator[tuple[wx.dataview.DataViewItem, Level]]:
+        """Yield (item, level) for the selected items and their descendants."""
         items2levels = self.items_to_levels(self.GetSelections())
         for level, item in items2levels.items():
             yield item, level
@@ -432,6 +469,7 @@ class BaseTree(wx.dataview.DataViewCtrl):
     def post_selection_changed_event(
         self, item: wx.dataview.DataViewItem | None = None
     ) -> None:
+        """Post a selection changed event for ``item``."""
         if not item:
             item = wx.dataview.DataViewItem()
         evt = wx.dataview.DataViewEvent(
@@ -443,13 +481,13 @@ class BaseTree(wx.dataview.DataViewCtrl):
         wx.PostEvent(self.GetEventHandler(), evt)
 
     def get_selected_item_rect(self, to_screen: bool = False) -> wx.Rect:
+        """Return the rectangle of the selected item, or an empty one."""
         item = self.get_selected_item()
         if not item:
             return wx.Rect()
 
         rect = self.GetItemRect(item)
         if to_screen:
-            rect = self.GetItemRect(item)
             pos = self.ClientToScreen((rect.x, rect.y))
             rect.SetPosition(pos)
 
@@ -460,6 +498,7 @@ class BaseTree(wx.dataview.DataViewCtrl):
     def select_single(
         self, item: wx.dataview.DataViewItem, raise_event: bool = True
     ) -> None:
+        """Select only ``item`` and make it current and visible."""
         self.UnselectAll(False)
         self.Select(item)
         self.SetCurrentItem(item)
@@ -473,6 +512,7 @@ class BaseTree(wx.dataview.DataViewCtrl):
         unselect_others: bool = False,
         raise_event: bool = True,
     ) -> None:
+        """Select the items whose data is in ``data``."""
         if unselect_others:
             self.UnselectAll(False)
         wanted = set(data)  # a set is faster
@@ -488,11 +528,13 @@ class BaseTree(wx.dataview.DataViewCtrl):
     def unselect_single(
         self, item: wx.dataview.DataViewItem, raise_event: bool = True
     ) -> None:
+        """Unselect ``item``."""
         self.Unselect(item)
         if raise_event:
             self.post_selection_changed_event(item)
 
     def get_selected_item(self) -> wx.dataview.DataViewItem | None:
+        """Return the selected item, or None."""
         item = self.GetSelection()
         if not item.IsOk():
             return None
@@ -505,6 +547,7 @@ class BaseTree(wx.dataview.DataViewCtrl):
         return [item for item, level in self.iter_selection_tops()]
 
     def get_selected_level(self) -> Level | None:
+        """Return the level of the selected item, or None."""
         item = self.GetSelection()
         if not item.IsOk():
             return None
@@ -517,6 +560,7 @@ class BaseTree(wx.dataview.DataViewCtrl):
         return [level for item, level in self.iter_selection_tops()]
 
     def get_selected_level_data(self) -> Node | None:
+        """Return the data of the selected item, or None."""
         item = self.GetSelection()
         if not item.IsOk():
             return None
@@ -531,12 +575,14 @@ class BaseTree(wx.dataview.DataViewCtrl):
     # ========== #
 
     def expand_all(self, item: wx.dataview.DataViewItem | None = None) -> None:
+        """Expand ``item``, or the root, with all descendants."""
         item and self.Expand(item)
         for subitem, level in self.iter_tree(item):
             if level.children:
                 self.Expand(subitem)
 
     def expand_selection(self) -> None:
+        """Expand the selected items with all descendants."""
         for subitem, level in self.iter_selection_tops():
             if level.children:
                 self.expand_all(subitem)
@@ -544,12 +590,14 @@ class BaseTree(wx.dataview.DataViewCtrl):
     def collapse_all(
         self, item: wx.dataview.DataViewItem | None = None
     ) -> None:
+        """Collapse ``item``, or the root, with all descendants."""
         item and self.Collapse(item)
         for subitem, level in self.iter_tree(item):
             if level.children:
                 self.Collapse(subitem)
 
     def collapse_selection(self) -> None:
+        """Collapse the selected items."""
         for subitem, level in self.iter_selection_tops():
             if level.children:
                 self.Collapse(subitem)
@@ -557,16 +605,18 @@ class BaseTree(wx.dataview.DataViewCtrl):
     def refresh_tree(
         self, item: wx.dataview.DataViewItem | None = None
     ) -> None:
+        """Redraw ``item``, or the root, with all descendants."""
         item and self.pymodel.ItemChanged(item)
         for subitem, _level in self.iter_tree(item):
             self.pymodel.ItemChanged(subitem)
 
     def refresh_tree_selection(self) -> None:
+        """Redraw the selected items with all descendants."""
         items2levels = self.items_to_levels(self.GetSelections())
-        for level, item in items2levels.items():
+        for item in items2levels.values():
             self.pymodel.ItemChanged(item)
-            for subitem, level in self.iter_tree(item):
-                if level not in items2levels:
+            for subitem, sublevel in self.iter_tree(item):
+                if sublevel not in items2levels:
                     self.pymodel.ItemChanged(subitem)
 
     def refresh_item(self, item: wx.dataview.DataViewItem) -> None:
@@ -575,6 +625,7 @@ class BaseTree(wx.dataview.DataViewCtrl):
     def ensure_visible_at_display_line(
         self, item: wx.dataview.DataViewItem, lineno: int = 3
     ) -> None:
+        """Scroll ``item`` to about line ``lineno`` from the top."""
         self.EnsureVisible(self.get_last_top_expanded_item())
         self.EnsureVisible(item)
         self.ScrollLines(-lineno)
@@ -582,16 +633,19 @@ class BaseTree(wx.dataview.DataViewCtrl):
     def get_first_item(
         self, item: wx.dataview.DataViewItem | None = None
     ) -> wx.dataview.DataViewItem:
+        """Return the first child of ``item`` or of the root."""
         data = self.pymodel.item_to_level(item) if item else self.pymodel.data
         if data.children:
             return self.pymodel.level_to_item(data.children[0])
         return self.pymodel.level_to_item(data)
 
     def get_first_visible_item(self) -> wx.dataview.DataViewItem:
+        """Return the item at the top of the view."""
         item, _col = self.HitTest(wx.Point(0, 0))
         return item
 
     def get_last_visible_item(self) -> wx.dataview.DataViewItem:
+        """Return the item at the bottom of the view, or the last one."""
         size = self.GetClientSize()
         item, _col = self.HitTest(wx.Point(0, size.height))
         if not item:
@@ -601,10 +655,12 @@ class BaseTree(wx.dataview.DataViewCtrl):
     def get_last_item(
         self, item: wx.dataview.DataViewItem | None = None
     ) -> wx.dataview.DataViewItem:
+        """Return the last item below ``item`` or the root."""
         data = self.pymodel.item_to_level(item) if item else self.pymodel.data
         return self.pymodel.level_to_item(data.get_lowest_child())
 
     def get_last_top_item(self) -> wx.dataview.DataViewItem:
+        """Return the last top-level item."""
         data = self.pymodel.data
         children = data.children
         if children:
@@ -612,6 +668,7 @@ class BaseTree(wx.dataview.DataViewCtrl):
         return self.pymodel.level_to_item(data)
 
     def get_last_top_expanded_item(self) -> wx.dataview.DataViewItem:
+        """Return the last item shown, following expanded top items."""
         item = self.get_last_top_item()
         while self.IsExpanded(item):
             data = self.pymodel.item_to_level(item)
@@ -623,6 +680,7 @@ class BaseTree(wx.dataview.DataViewCtrl):
     # ========== #
 
     def enable_grid_style(self, state: bool = True) -> None:
+        """Show or hide the row and column rules."""
         style = self.GetWindowStyleFlag()
         extrastyle = wx.dataview.DV_HORIZ_RULES | wx.dataview.DV_VERT_RULES
         if state:
@@ -632,6 +690,7 @@ class BaseTree(wx.dataview.DataViewCtrl):
             self.ToggleWindowStyle(extrastyle)
 
     def enable_zebra_style(self, state: bool = True) -> None:
+        """Show or hide alternating row colours."""
         style = self.GetWindowStyleFlag()
         extrastyle = wx.dataview.DV_ROW_LINES
         if state:
@@ -641,6 +700,7 @@ class BaseTree(wx.dataview.DataViewCtrl):
             self.ToggleWindowStyle(extrastyle)
 
     def set_best_column_width(self) -> None:
+        """Fit all columns to their content, up to the maximum width."""
         for col in self.GetColumns():
             col.SetWidth(wx.COL_WIDTH_AUTOSIZE)
             # Ensure maxsize isn't exceeded and

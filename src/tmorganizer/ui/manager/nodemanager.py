@@ -51,6 +51,8 @@ _filter_cols = []
 
 
 class NodeManager(wx.Dialog):
+    """Dialog to filter, edit, delete and print all nodes of the project."""
+
     def __init__(
         self, parent: BaseFrame | wx.Frame, title: str = _("Manage assignments")
     ) -> None:
@@ -155,6 +157,7 @@ class NodeManager(wx.Dialog):
     # ========== #
 
     def key_stroke(self, evt: wx.KeyEvent) -> None:
+        """Focus the search with F7; reload with F5."""
         key = evt.GetKeyCode()
         if key == wx.WXK_F7:
             self.searchc1.SetFocus()
@@ -164,6 +167,7 @@ class NodeManager(wx.Dialog):
         evt.Skip()
 
     def key_node_list(self, evt: wx.KeyEvent) -> None:
+        """Delete nodes with Del; edit them with F2."""
         key = evt.GetKeyCode()
         if key == wx.WXK_DELETE:
             self.delete_nodes(None)
@@ -172,6 +176,7 @@ class NodeManager(wx.Dialog):
         evt.Skip()
 
     def meeting_sel_changed(self, evt: wx.CommandEvent) -> None:
+        """Show the nodes of the chosen meeting context."""
         conf.opt["nlist/meetingContext"] = evt.GetString()
         self.update_list()
         evt.Skip()
@@ -179,11 +184,16 @@ class NodeManager(wx.Dialog):
     def set_filter_columns(
         self, evt: wx.CommandEvent | None, init: bool = False
     ) -> None:
+        """Let the user choose the columns the search looks into.
+
+        :param init: Only set the label of the tool.
+        """
         choices = [c.label for c in self.nodelist.columns]
         if not init:
             dlg = checkdlg.CheckDialog(self, _("Columns"), choices)
             dlg.set_selection(self.filter_cols)
             if dlg.ShowModal() != wx.ID_OK:
+                dlg.Destroy()
                 return
 
             sel = dlg.get_selection()
@@ -207,6 +217,7 @@ class NodeManager(wx.Dialog):
             self.update_list()
 
     def popup_node_list(self, evt: wx.MouseEvent) -> None:
+        """Show the print menu, if the click hit no item."""
         pos = evt.GetPosition()
         sel = self.nodelist.select_item_from_point(pos, on_item_label=True)
         if sel:
@@ -223,6 +234,7 @@ class NodeManager(wx.Dialog):
             self.Update()
 
     def popup_node_list_item(self, evt: wx.ListEvent) -> None:
+        """Show the menu of the clicked nodes."""
         popupmenu = wx.Menu()
 
         item = wx.MenuItem(popupmenu, -1, _("Edit") + "\tF2")
@@ -281,6 +293,7 @@ class NodeManager(wx.Dialog):
         self.update_list()
 
     def cache_changed(self, evt: wx.ListEvent) -> None:
+        """Show the selection count and the selected node in the status line."""
         c = self.nodelist.GetItemCount()
         selcount = self.nodelist.GetSelectedItemCount()
         info = ngettext(
@@ -301,11 +314,13 @@ class NodeManager(wx.Dialog):
         evt.Skip()
 
     def set_filter_func_id(self, evt: wx.Event | None, func_id: int) -> None:
+        """Filter the nodes by date filter ``func_id`` (see FILTER_MODES)."""
         conf.opt["nlist/searchOpt"]["mode"] = func_id  # save
         self.update_title()
         self.update_list()
 
     def edit_nodes(self, evt: wx.CommandEvent | None) -> None:
+        """Edit the selected nodes."""
         nodes = self.nodelist.get_selections_data()
         if not nodes:
             return
@@ -319,6 +334,7 @@ class NodeManager(wx.Dialog):
         dlg.Destroy()
 
     def delete_nodes(self, evt: wx.CommandEvent | None) -> None:
+        """Clear the selected nodes, or delete them after a second query."""
         sel = self.nodelist.get_selections_data_tuple()
         if not sel:
             return
@@ -380,18 +396,21 @@ class NodeManager(wx.Dialog):
             self.is_modify = True
 
     def send_email_notification(self, evt: wx.CommandEvent | None) -> None:
+        """Send notifications for the selected nodes."""
         nodes = self.nodelist.get_selections_data()
         server = mailing.EmailNotification(self.parent)
         if server.arrange_and_send(nodes, True):
             self.is_modify = True
 
     def copy_assignment_to_clp(self, evt: wx.CommandEvent | None) -> None:
+        """Copy the info of the selected nodes to the clipboard."""
         nodes = self.nodelist.get_selections_data()
         ubase.set_clipbrd_text("\n".join(n.get_info_str() for n in nodes))
 
     def show_names_in_student_manager(
         self, evt: wx.CommandEvent | None
     ) -> None:
+        """Open the student manager with the names of the selection."""
         names = []
         for node in self.nodelist.get_selections_data():
             if node.has_name():
@@ -406,6 +425,7 @@ class NodeManager(wx.Dialog):
             dlg.Destroy()
 
     def show_ass_in_student_manager(self, evt: wx.CommandEvent | None) -> None:
+        """Open the student manager with the assistants of the selection."""
         names = []
         for node in self.nodelist.get_selections_data():
             if node.assistants:
@@ -422,18 +442,21 @@ class NodeManager(wx.Dialog):
     # ========== #
 
     def choose_print_template(self, evt: wx.CommandEvent | None) -> None:
+        """Print the selected nodes."""
         nodes = self.nodelist.get_selections_data()
         title = _("Print")
         prtmp = printing.PrintTemplate(self, title, nodes)
         prtmp.print_it()
 
     def print_range(self, evt: wx.CommandEvent | None) -> None:
+        """Print the whole weeks of the selected nodes."""
         nodes = self.nodelist.get_selections_data()
         title = _("Print range")
         prtmp = printing.PrintTemplate(self, title, nodes)
         prtmp.print_it(whole_weeks=True)
 
     def save_as_xml_file(self, evt: wx.CommandEvent | None) -> None:
+        """Save the selected nodes as print XML."""
         nodes = self.nodelist.get_selections_data()
         title = _("Save as XML file")
         prtmp = printing.PrintTemplate(self, title, nodes)
@@ -442,6 +465,7 @@ class NodeManager(wx.Dialog):
     # ========== #
 
     def close_window(self, evt: wx.Event) -> None:
+        """Stop the background tasks, keep the column widths and close."""
         # Terminate lrt scheduler
         self.lrt_scheduler.terminate()
 
@@ -459,6 +483,7 @@ class NodeManager(wx.Dialog):
     # ========== #
 
     def update_meeting_context(self, sel: str | None = None) -> None:
+        """Fill the meeting context box with the meeting types and models."""
         defaults = conf.MEETING_TYPES
         self.mtypes = [0, *sorted(defaults)]
         self.mtypes.extend(sorted(conf.get_active_project().mmodels.models))
@@ -475,6 +500,7 @@ class NodeManager(wx.Dialog):
         ubase.set_combo_box_items(self.cmb1, items, sel, bmp=bmp)
 
     def print_submenu(self, popupmenu: wx.Menu) -> None:
+        """Fill ``popupmenu`` with the print commands."""
         item = wx.MenuItem(popupmenu, -1, _("Print...") + "\tCtrl+P")
         popupmenu.Append(item)
         self.Bind(wx.EVT_MENU, self.choose_print_template, item)
@@ -491,6 +517,7 @@ class NodeManager(wx.Dialog):
     # ========== #
 
     def update_filter_menu(self, popupmenu: wx.Menu) -> None:
+        """Fill the search menu with the filters and options."""
         call = ablib.etc.rfunc
         curmode = conf.opt["nlist/searchOpt"]["mode"]
 
@@ -534,6 +561,10 @@ class NodeManager(wx.Dialog):
     def get_search_func(
         self, filterstr: str
     ) -> Callable[[str], re.Match[str] | None] | None:
+        """Return the match function for ``filterstr``, or None.
+
+        None means no text filter, or an invalid regular expression.
+        """
         flags = 0
         if not conf.opt["nlist/searchOpt"]["matchcase"]:
             flags = re.I
@@ -556,11 +587,13 @@ class NodeManager(wx.Dialog):
     def update_list(
         self, upd_func: Callable[..., object] | None = None, *args: object
     ) -> None:
+        """Run ``upd_func``, by default the filtering, in the background."""
         if not upd_func:
             upd_func = self.search_to_filter
         self.lrt_scheduler.add_wx(upd_func, *args)
 
     def update_title(self) -> None:
+        """Show the date filter and the empty-node option in the title."""
         subtitle = FILTER_MODES[conf.opt["nlist/searchOpt"]["mode"]] or ""
         if conf.opt["nlist/searchOpt"]["showempty"]:
             subtitle += "; {}".format(_("include empty"))
@@ -569,6 +602,7 @@ class NodeManager(wx.Dialog):
         self.SetTitle(f"{self.stdtitle} [{subtitle}]")
 
     def get_filter_func(self, func_id: int) -> Callable[[Node], bool] | None:
+        """Return the date filter for ``func_id``; None filters nothing."""
         today = datetime.date.today()
         curweek = today - datetime.timedelta(today.weekday())
         if func_id == 0:
@@ -610,6 +644,7 @@ class NodeManager(wx.Dialog):
         return None
 
     def search_to_filter(self) -> None:
+        """Fill the list with the nodes that pass all filters."""
         filterstr = self.searchc1.GetValue()
         filter_func = self.get_filter_func(conf.opt["nlist/searchOpt"]["mode"])
         showempty = conf.opt["nlist/searchOpt"]["showempty"]

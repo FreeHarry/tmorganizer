@@ -1,4 +1,4 @@
-"""Stores the project: the top data object, saved as one project file.
+"""The project: the top data object, saved as one project file.
 
 Project database version history:
 ---------------------------------
@@ -7,56 +7,57 @@ Project database version history:
 - Start version
 
 1.1.0
-- Add student attributes 'male' and 'female'.
+- Add student attributes ``male`` and ``female``.
 
 1.2.0
-- Add node attributes 'length' and 'gap'.
-- Add student attribute 'afname' attributes.
-- Extend the dict values of option 'cur_mimp_tvalues' to 4 values.
+- Add node attributes ``length`` and ``gap``.
+- Add student attribute ``afname`` attributes.
+- Extend the dict values of option ``cur_mimp_tvalues`` to 4 values.
 
 1.3.0
 - Use py3 and newest pickle protocol.
 - Version info now available as string info in a separate zfile object.
-- Add student attribute 'absences'.
+- Add student attribute ``absences``.
 
 1.4.0
 - Remove support of database version < 1.3.0 because of compatibility and
 security reasons.
-- Separate the attribute 'relations' in categories into two attributes
-'atype_rel' and 'studycat_rel' for a better distinction.
+- Separate the attribute ``relations`` in categories into two attributes
+``atype_rel`` and ``studycat_rel`` for a better distinction.
 
 1.5.0
 - Add revision info.
-- Rename student attribute 'active' to 'mode'.
+- Rename student attribute ``active`` to ``mode``.
 
 1.6.0
-- Add student attribute 'nstudy'.
+- Add student attribute ``nstudy``.
 
 1.7.0
 - Version info is now checked before all other loading calls.
-- Rename the module 'tmodata' to 'core' and reorganize it to submodules.
+- Rename the module ``tmodata`` to ``core`` and reorganize it to submodules.
 - Rename the class MModels to MeetingModels.
 - Make adaptions to support LMM changes for 2019.
-- Remove attributes 'atype_rel' and 'studycat_rel' from categories.
-- Remove student attributes 'smode', 'lstudies', 'nstudy' and 'estudies'.
-- Change datetime to date objects in student attribute 'absences'.
-- Remove node attributes 'sdone' and 'edone'.
+- Remove attributes ``atype_rel`` and ``studycat_rel`` from categories.
+- Remove student attributes ``smode``, ``lstudies``, ``nstudy`` and
+``estudies``.
+- Change datetime to date objects in student attribute ``absences``.
+- Remove node attributes ``sdone`` and ``edone``.
 - Remove assignment type 0 ('Other').
 - Remove 'Chairman', 'Prayer', 'Reader' and 'Assistant' from student default
 groups.
 - Change the assistant type outside of teaching assignments to 'Reader'.
-- Add node attribute 'study_src' for JNode.
-- Add attribute 'studies' to project properties.
-- Change the type of node attribute 'assistants' from set to dict.
+- Add node attribute ``study_src`` for JNode.
+- Add attribute ``studies`` to project properties.
+- Change the type of node attribute ``assistants`` from set to dict.
 - Move study parts in assignment scheme to the node study. This must be done
 manually at re-import the affected meetings again if they were already
 imported before switching to this data version.
 - Add mblockers to initdata.
-- Move the message from node attribute 'block' to mblockers.
+- Move the message from node attribute ``block`` to mblockers.
 
 1.8.0
 - Try to correct the right type for all existing assignments.
-- Correct wrong meeting model attribute 'mtyp'.
+- Correct wrong meeting model attribute ``mtyp``.
 
 1.9.0
 - Use newest pickle protocol (protocol 5; introduced with python 3.8).
@@ -65,14 +66,14 @@ imported before switching to this data version.
 - Support having meetings at the same date and time, if type is different.
 
 1.11.0
-- Add node attribute 'study_point' for JNode.
+- Add node attribute ``study_point`` for JNode.
 
 1.12.0
-- Add attribute 'topics' to project properties.
-- Add student attributes 'extern' and 'congregation'.
+- Add attribute ``topics`` to project properties.
+- Add student attributes ``extern`` and ``congregation``.
 
 1.12.1
-- Add node attribute 'title_id' for all *Node classes.
+- Add node attribute ``title_id`` for all *Node classes.
 """
 
 from __future__ import annotations
@@ -155,7 +156,7 @@ class Properties(TypedDict):
 
 
 def hide_file(path: str) -> None:
-    """Set the hidden attribute of *path* on Windows; no-op elsewhere."""
+    """Set the hidden attribute of ``path`` on Windows; no-op elsewhere."""
     if sys.platform == "win32":
         ctypes.windll.kernel32.SetFileAttributesW(path, FILE_ATTRIBUTE_HIDDEN)
 
@@ -165,13 +166,15 @@ def hide_file(path: str) -> None:
 
 
 class Project:
+    """Hold all project data; save it to and load it from one file."""
+
     def __init__(
         self, fname: str | None = None, show_err_msg: bool = False
     ) -> None:
-        """Hold all project data; save it to and load it from one file.
+        """Set the file name and reset all data to defaults.
 
-        :param fname: the filename path.
-        :param show_err_msg: if True, shows an error message dialog when open,
+        :param fname: The filename path.
+        :param show_err_msg: If True, shows an error message dialog when open,
             read or write processes are failed.
         """
         self.show_err_msg = show_err_msg
@@ -213,16 +216,16 @@ class Project:
         self.meetings = sets.Meetings()
 
     def __show_err_msg(self, err: Exception, title: str) -> None:
-        """Show's an error message.
+        """Show an error message.
 
-        :param err: the error description.
-        :param title: the error caption.
+        :param err: The error description.
+        :param title: The error caption.
         """
         msgdlg = wx.MessageDialog(None, str(err), title, wx.OK | wx.ICON_ERROR)
         msgdlg.ShowModal()
 
     def __get_project_info(self, mode: str, duration: float) -> str:
-        """Returns a project info message string."""
+        """Return a project info message string."""
         meetings = len(self.meetings)
         students = len(self.students)
         sgroups = len(self.properties["categories"].sgroups)
@@ -244,8 +247,8 @@ class Project:
     def __verify_version_updates[T](self, data: T, typ: str | None = None) -> T:
         """Upgrade loaded data to the current version and return it.
 
-        :param data: any object data.
-        :param typ: a string that can be used to designate a special type of
+        :param data: Any object data.
+        :param typ: A string that can be used to designate a special type of
             data.
         """
         if (
@@ -324,11 +327,10 @@ class Project:
                         if index and index != (2, 2) and index[0] != 3:
                             for a in data.assistants:
                                 data.assistants[a] = 2
-                    block = getattr(data, "block", None)
+                    block = data.__dict__.pop("block", None)
                     if block:
                         block_id = (data.mtyp, data.dt.date(), data.dt.date())
                         self.mblocker.blockers[block_id] = block
-                    delattr(data, "block")
 
                 switch_date = datetime.datetime(2019, 1, 7)
                 for subdata in data:
@@ -341,8 +343,8 @@ class Project:
                             for a in subdata.assistants:
                                 subdata.assistants[a] = 2
                     if isinstance(subdata, units.JNode):
-                        delattr(subdata, "sdone")
-                        delattr(subdata, "edone")
+                        subdata.__dict__.pop("sdone", None)
+                        subdata.__dict__.pop("edone", None)
                         if not subdata.study:
                             subdata.study_src = ""
                         elif subdata.get_dt() >= switch_date:
@@ -350,7 +352,7 @@ class Project:
                         else:
                             subdata.study_src = "be"
                     elif isinstance(subdata, units.MNode):
-                        delattr(subdata, "block")
+                        subdata.__dict__.pop("block", None)
         if self.version < (1, 8, 0) and isinstance(
             data, units.MNode | sets.MeetingModels
         ):
@@ -382,7 +384,7 @@ class Project:
             data.congregation = ""
         if self.version < (1, 12, 1):
             if isinstance(data, units.MNode):
-                # Add new attribute 'title_id' to every JNode.
+                # Add new attribute 'title_id' to every node.
                 data.title_id = 0
                 for subdata in data:
                     if isinstance(subdata, units.Node):
@@ -429,8 +431,8 @@ class Project:
     ) -> bool | None:
         """Load data from file, opening it first; return True on success.
 
-        :param funcs: one or more of the self.read_* functions; if None, all
-            are read.
+        :param funcs: One or more of the self.read_* functions; if None, all are
+            read.
         """
         if not self.__is_open and not self.open():
             return None
@@ -469,9 +471,11 @@ class Project:
     def save(self, fname: str | None = None) -> bool | None:
         """Save all data to file; return True if it was successful.
 
-        :param fname: the filename path; ifNone, already set fname will be
-            taken.
+        Writes a temporary file first, so a failed save keeps the old file.
+
+        :param fname: The filename path; if None, the set fname is taken.
         """
+        tmp_path = None
         try:
             tstart = time.perf_counter()
             if fname is None:
@@ -480,8 +484,12 @@ class Project:
                 else:
                     raise FileNotFoundError("No file given")
 
+            target = Path(fname)
+            tmp_path = target.with_name(f".{target.name}.tmp")
             elem_num = 0
-            with zipfile.ZipFile(fname, "w", zipfile.ZIP_DEFLATED) as zfile_obj:
+            with zipfile.ZipFile(
+                tmp_path, "w", zipfile.ZIP_DEFLATED
+            ) as zfile_obj:
                 for writefunc in (self.write_students, self.write_meetings):
                     elem_num += writefunc(zfile_obj)
 
@@ -494,6 +502,7 @@ class Project:
                 self.write_properties(zfile_obj)
                 self.write_mmodels(zfile_obj)
                 self.write_mblocker(zfile_obj)
+            tmp_path.replace(target)
 
             # Simple status output
             duration = time.perf_counter() - tstart
@@ -503,6 +512,8 @@ class Project:
 
         # Boundary of a user action: any error goes to the user.
         except Exception as err:  # noqa: BLE001
+            if tmp_path is not None:
+                tmp_path.unlink(missing_ok=True)
             if self.show_err_msg:
                 self.__show_err_msg(err, _("Project writing error"))
         return None
@@ -528,7 +539,7 @@ class Project:
     ) -> dict[str, Revision] | None:
         """Return the revision of each current access file by its path.
 
-        :param exclude_self: if True, the access info linked to this instance is
+        :param exclude_self: If True, the access info linked to this instance is
             excluded.
         """
         if not self.fname:
@@ -602,10 +613,10 @@ class Project:
     ) -> None:
         """Purge the project's access files that match the given patterns.
 
-        :param appid_pattern: glob style pattern for the appid you wish to
+        :param appid_pattern: Glob style pattern for the appid you wish to
             purge.
-        :param user_pattern: glob style pattern for the user you wish to purge.
-        :param exclude_self: if True, the access info linked to this instance is
+        :param user_pattern: Glob style pattern for the user you wish to purge.
+        :param exclude_self: If True, the access info linked to this instance is
             excluded.
         """
         if not self.fname:
@@ -619,9 +630,9 @@ class Project:
     # ========== #
 
     def read_object(self, zfile_obj: zipfile.ZipFile, typ: str) -> None:
-        """Common zipfile reader.
+        """Read the ``typ`` objects from the zip file.
 
-        :param zfile_obj: the open zipfile.ZipFile instance.
+        :param zfile_obj: The open zipfile.ZipFile instance.
         :param typ: "students" or "meetings".
         """
         pobj = zfile_obj.read(typ)
@@ -642,21 +653,21 @@ class Project:
     def read_students(self, zfile_obj: zipfile.ZipFile) -> None:
         """Read students from zipfile.
 
-        :param zfile_obj: the open zipfile.ZipFile instance.
+        :param zfile_obj: The open zipfile.ZipFile instance.
         """
         self.read_object(zfile_obj, "students")
 
     def read_meetings(self, zfile_obj: zipfile.ZipFile) -> None:
         """Read meetings from zipfile.
 
-        :param zfile_obj: the open zipfile.ZipFile instance.
+        :param zfile_obj: The open zipfile.ZipFile instance.
         """
         self.read_object(zfile_obj, "meetings")
 
     def read_initdata(self, zfile_obj: zipfile.ZipFile) -> None:
         """Read initialization data from zipfile.
 
-        :param zfile_obj: the open zipfile.ZipFile instance.
+        :param zfile_obj: The open zipfile.ZipFile instance.
         """
         # First read the database version
         try:
@@ -708,9 +719,9 @@ class Project:
                 setattr(self, typ, current_pobj)
 
     def write(self, zfile_obj: zipfile.ZipFile, typ: str) -> int:
-        """Common zipfile writer. Return the number of written elements.
+        """Write the ``typ`` objects to the zip file; return their count.
 
-        :param zfile_obj: the open zipfile.ZipFile instance.
+        :param zfile_obj: The open zipfile.ZipFile instance.
         :param typ: "students" or "meetings".
         """
         pobj_stream = io.BytesIO()
@@ -726,21 +737,21 @@ class Project:
     def write_students(self, zfile_obj: zipfile.ZipFile) -> int:
         """Write students to zipfile and return the number of written students.
 
-        :param zfile_obj: the open zipfile.ZipFile instance.
+        :param zfile_obj: The open zipfile.ZipFile instance.
         """
         return self.write(zfile_obj, "students")
 
     def write_meetings(self, zfile_obj: zipfile.ZipFile) -> int:
         """Write meetings to zipfile and return the number of written meetings.
 
-        :param zfile_obj: the open zipfile.ZipFile instance.
+        :param zfile_obj: The open zipfile.ZipFile instance.
         """
         return self.write(zfile_obj, "meetings")
 
     def write_version(self, zfile_obj: zipfile.ZipFile) -> None:
         """Write version info to zipfile.
 
-        :param zfile_obj: the open zipfile.ZipFile instance.
+        :param zfile_obj: The open zipfile.ZipFile instance.
         """
         bytstr = self.get_version(True).encode()
         zfile_obj.writestr("version", bytstr)
@@ -748,7 +759,7 @@ class Project:
     def write_revision(self, zfile_obj: zipfile.ZipFile) -> None:
         """Write revision info to zipfile.
 
-        :param zfile_obj: the open zipfile.ZipFile instance.
+        :param zfile_obj: The open zipfile.ZipFile instance.
         """
         self.revision = self.get_new_revision()  # update current state!
         bytstr = self.get_revision(True).encode()
@@ -757,7 +768,7 @@ class Project:
     def write_attributes(self, zfile_obj: zipfile.ZipFile) -> None:
         """Write attributes to zipfile.
 
-        :param zfile_obj: the open zipfile.ZipFile instance.
+        :param zfile_obj: The open zipfile.ZipFile instance.
         """
         pobj = pickle.dumps(self.attributes, PICKLE_PROTOCOL)
         zfile_obj.writestr("attributes", pobj)
@@ -765,7 +776,7 @@ class Project:
     def write_properties(self, zfile_obj: zipfile.ZipFile) -> None:
         """Write properties to zipfile.
 
-        :param zfile_obj: the open zipfile.ZipFile instance.
+        :param zfile_obj: The open zipfile.ZipFile instance.
         """
         pobj = pickle.dumps(self.properties, PICKLE_PROTOCOL)
         zfile_obj.writestr("properties", pobj)
@@ -773,7 +784,7 @@ class Project:
     def write_mmodels(self, zfile_obj: zipfile.ZipFile) -> None:
         """Write mmodels to zipfile.
 
-        :param zfile_obj: the open zipfile.ZipFile instance.
+        :param zfile_obj: The open zipfile.ZipFile instance.
         """
         pobj = pickle.dumps(self.mmodels, PICKLE_PROTOCOL)
         zfile_obj.writestr("mmodels", pobj)
@@ -781,7 +792,7 @@ class Project:
     def write_mblocker(self, zfile_obj: zipfile.ZipFile) -> None:
         """Write mblocker to zipfile.
 
-        :param zfile_obj: the open zipfile.ZipFile instance.
+        :param zfile_obj: The open zipfile.ZipFile instance.
         """
         pobj = pickle.dumps(self.mblocker, PICKLE_PROTOCOL)
         zfile_obj.writestr("mblocker", pobj)
@@ -791,7 +802,7 @@ class Project:
     def set_progress_func(self, func: Callable[[int], object]) -> None:
         """Set progress function for reading and writing zipfile.
 
-        :param func: function that takes one arg, the current progress value.
+        :param func: Function that takes one arg, the current progress value.
         """
         self.progress_func = func
 
@@ -882,7 +893,7 @@ class Project:
         return revision
 
     def get_elem_num(self) -> int:
-        """Returns the current element number."""
+        """Return the number of students and meetings."""
         if not self.__is_read:
             return self.attributes.get("elem_number", 0)
         return sum(map(len, (self.students, self.meetings)))
@@ -902,7 +913,7 @@ class Project:
 
         Each unique attribute name starts with 'p_'.
 
-        :param as_dict: if True, returns it as a ordered dict.
+        :param as_dict: If True, return it as a dict.
         """
         dt = datetime.datetime.today()
         unique_attr = [
@@ -969,12 +980,13 @@ def restricted_loads(s: bytes) -> object:
 
 
 class Categories:
+    """Student groups, assignment and assistant types, each with a state."""
+
     sgroups: dict[int | str, int]
     atypes: dict[int | str, int]
     asstypes: dict[int | str, int]
 
     def __init__(self) -> None:
-        """Stores student groups, assignment types and assistants types."""
         self.__setstate__({})  # initialize defaults
 
     # ========== #
@@ -1025,8 +1037,9 @@ class Categories:
 
 
 class Studies(dict[str, list[str]]):
+    """Study names per study source."""
+
     def __init__(self, *args: dict, **kwargs: list[str]) -> None:
-        """Stores the study units/lections for different sources."""
         super().__init__(*args, **kwargs)
         self.__setstate__(self)  # initialize defaults
 
@@ -1035,8 +1048,8 @@ class Studies(dict[str, list[str]]):
     def __getstate__(self) -> Studies:
         """Return the object to pickle as the instance's contents.
 
-        We need using '__getstate__', since by default it will return 'None' for
-        'dict' classes and then '__setstate__' would not be called.
+        ``__getstate__`` is needed, since by default it returns ``None`` for
+        ``dict`` classes and then ``__setstate__`` would not be called.
         """
         return self
 
@@ -1049,16 +1062,14 @@ class Studies(dict[str, list[str]]):
 
 
 class Topics(dict[str, list]):
-    def __init__(self, *args: dict, **kwargs: list) -> None:
-        """Stores the user defined topics by its category."""
-        super().__init__(*args, **kwargs)
+    """User-defined topics per category."""
 
     # ========== #
 
     def __getstate__(self) -> Topics:
         """Return the object to pickle as the instance's contents.
 
-        We need using '__getstate__', since by default it will return 'None' for
-        'dict' classes and then '__setstate__' would not be called.
+        ``__getstate__`` is needed, since by default it returns ``None`` for
+        ``dict`` classes and then ``__setstate__`` would not be called.
         """
         return self

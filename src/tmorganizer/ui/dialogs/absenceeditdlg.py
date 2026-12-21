@@ -1,4 +1,4 @@
-"""Shows a dialog for editing student absences."""
+"""A dialog to edit student absences."""
 
 from __future__ import annotations
 
@@ -26,6 +26,12 @@ if TYPE_CHECKING:
 
 
 class AbsenceEditDialog(wx.Dialog):
+    """Dialog to edit students, date range and comment of absences.
+
+    No start or end date means the selected absences differ there. A
+    ``conf.JOKER`` comment means differing comments.
+    """
+
     def __init__(
         self,
         parent: AbsenceManager | wx.Frame,
@@ -160,6 +166,7 @@ class AbsenceEditDialog(wx.Dialog):
     # ========== #
 
     def start_date_changed(self, evt: wx.adv.DateEvent) -> None:
+        """Move the end date up to a later start date."""
         value1 = self.dpc1.GetValue()
         value2 = self.dpc2.GetValue()
         if value1.IsValid() and value2.IsValid() and value1.IsLaterThan(value2):
@@ -167,11 +174,13 @@ class AbsenceEditDialog(wx.Dialog):
         evt.Skip()
 
     def duplicate_date(self, evt: wx.MouseEvent) -> None:
+        """Copy the start date to the end date."""
         wxdt1 = self.dpc1.GetValue()
         self.dpc2.SetValue(wxdt1)
         evt.Skip()
 
     def edit_names(self, evt: wx.CommandEvent | None) -> None:
+        """Let the user choose the students."""
         students = list(conf.get_active_project().students)
         for s in self.students:
             if not conf.get_active_project().students.has(s):
@@ -181,13 +190,14 @@ class AbsenceEditDialog(wx.Dialog):
         dlg.select_names([s.name for s in self.students])
         if dlg.ShowModal() == wx.ID_OK:
             newstudents = dlg.get_selected_students()
-            if set(students) != set(newstudents):
-                self.students = [s for s in newstudents if s]
+            if set(self.students) != set(newstudents):
+                self.students = newstudents
                 self.update_names()
 
         dlg.Destroy()
 
     def commit(self, evt: wx.CommandEvent) -> None:
+        """Close with OK, if at least one student is chosen."""
         # No selection info
         if not self.students:
             msg = _("You must select at least one student!")
@@ -209,6 +219,7 @@ class AbsenceEditDialog(wx.Dialog):
     # ========== #
 
     def update_names(self) -> None:
+        """Show the names of the chosen students."""
         namestr = ", ".join(s.get_name_str() for s in self.students)
         self.tc1.SetValue(namestr)
 
@@ -216,12 +227,14 @@ class AbsenceEditDialog(wx.Dialog):
         return self.students
 
     def get_start_date(self) -> datetime.date | None:
+        """Return the start date, or None if unset."""
         wxdt1 = self.dpc1.GetValue()
         if not wxdt1.IsValid():
             return None
         return ubase.conv_wxdt2pydt(wxdt1).date()
 
     def get_end_date(self) -> datetime.date | None:
+        """Return the end date, or None if unset."""
         wxdt2 = self.dpc2.GetValue()
         if not wxdt2.IsValid():
             return None

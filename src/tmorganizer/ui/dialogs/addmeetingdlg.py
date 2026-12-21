@@ -1,4 +1,4 @@
-"""Shows a dialog for adding/insert new meetings."""
+"""A dialog to add meetings from a model in a date pattern."""
 
 from __future__ import annotations
 
@@ -25,6 +25,12 @@ if TYPE_CHECKING:
 
 
 class AddMeetingDialog(wx.Dialog):
+    """Dialog to add meetings from a model in a weekly or monthly pattern.
+
+    :param pydt_start: The first date; today if None.
+    :param pydt_end: The last date; today if None.
+    """
+
     def __init__(
         self,
         parent: SchedulePanel,
@@ -246,6 +252,7 @@ class AddMeetingDialog(wx.Dialog):
     def check_box(
         self, evt: wx.CommandEvent | None, win: wx.CheckBox | None = None
     ) -> None:
+        """Switch the end mode between a count and a date."""
         if win is None:
             if evt is None:
                 return
@@ -270,6 +277,7 @@ class AddMeetingDialog(wx.Dialog):
             evt.Skip()
 
     def combo_box(self, evt: wx.CommandEvent) -> None:
+        """Update buttons and summary after a pattern change."""
         win = evt.GetEventObject()
         if win == self.cmb3:
             self.update_buttons()
@@ -277,6 +285,7 @@ class AddMeetingDialog(wx.Dialog):
         evt.Skip()
 
     def button_mweeks(self, evt: wx.CommandEvent) -> None:
+        """Let the user choose the weeks of the month."""
         btn = cast("wx.Window", evt.GetEventObject())
 
         # Define execution function after closing the popup window
@@ -295,6 +304,7 @@ class AddMeetingDialog(wx.Dialog):
         win.Popup()
 
     def button_wdays(self, evt: wx.CommandEvent) -> None:
+        """Let the user choose the weekdays."""
         btn = cast("wx.Window", evt.GetEventObject())
 
         # Define execution function after closing the popup window
@@ -315,6 +325,7 @@ class AddMeetingDialog(wx.Dialog):
     def update_summary(
         self, evt: wx.SpinEvent | wx.adv.DateEvent | None
     ) -> None:
+        """Show the number and range of the resulting meetings."""
         dates = self.get_dates()
         if not dates:
             summary = _("0 meetings")
@@ -340,6 +351,7 @@ class AddMeetingDialog(wx.Dialog):
         evt and evt.Skip()
 
     def commit(self, evt: wx.CommandEvent) -> None:
+        """Close with OK if a named model gives dates; add a new model."""
         name, mmodel = self.get_mmodel_item()
         if not name:
             msg = _("Meeting model has no name.")
@@ -377,6 +389,7 @@ class AddMeetingDialog(wx.Dialog):
     # ========== #
 
     def update_buttons(self) -> None:
+        """Show the chosen weeks and weekdays on the buttons."""
         mode = self.get_interval_mode()
         self.btn_mweeks.Show(bool(mode))  # show only if month-mode is ON
 
@@ -402,6 +415,7 @@ class AddMeetingDialog(wx.Dialog):
         self.Layout()
 
     def get_mmodel_item(self) -> tuple:
+        """Return (name, model); a new name gets an empty model."""
         name = self.cmb1.GetValue()
         if not name:
             item = (None, None)
@@ -414,11 +428,13 @@ class AddMeetingDialog(wx.Dialog):
         return item
 
     def get_start(self) -> datetime.datetime:
+        """Return the start date with the chosen time."""
         h, m = self.get_hm_tuple()
         wxdt1 = self.dpc1.GetValue()
         return ubase.conv_wxdt2pydt(wxdt1, h, m)
 
     def get_hm_tuple(self) -> tuple:
+        """Return the chosen (hour, minute); seconds are reset to zero."""
         value = self.timectrl.GetTime()
         hm = value[:2]
         if value[2] != 0:
@@ -430,15 +446,19 @@ class AddMeetingDialog(wx.Dialog):
         return int(self.cmb2.GetSelection()) + 1
 
     def get_interval_mode(self) -> int:
+        """Return 0 for a weekly, 1 for a monthly interval."""
         return int(self.cmb3.GetSelection())  # 0:Weekly, 1:Monthly
 
     def get_month_weeks(self) -> list:
+        """Return the weeks of the month, 0-3, and 4 for the last."""
         return self.cur_mweeks  # possible list values: 0-4 (4=last week)
 
     def get_week_days(self) -> list:
+        """Return the weekdays, 0 (Monday) to 6."""
         return self.cur_wdays  # possible list values: 0-6
 
     def get_end(self) -> datetime.datetime:
+        """Return the end date with the chosen time."""
         h, m = self.get_hm_tuple()
         wxdt2 = self.dpc2.GetValue()
         return ubase.conv_wxdt2pydt(wxdt2, h, m)
@@ -447,9 +467,11 @@ class AddMeetingDialog(wx.Dialog):
         return int(self.sc2.GetValue())
 
     def get_end_mode(self) -> int:
+        """Return 0 to end after a count, 1 to end at a date."""
         return int(self.cb2.GetValue())  # 0:Iteration, 1:Date
 
     def get_dates(self) -> list:
+        """Return the meeting dates of the chosen pattern."""
         dates = []
         start = self.get_start()
         interval = self.get_interval()
@@ -524,6 +546,7 @@ class AddMeetingDialog(wx.Dialog):
         return dates
 
     def get_new_meetings(self) -> list:
+        """Return copies of the model at the chosen dates."""
         meetings = []
         name, mmodel = self.get_mmodel_item()
         if name:

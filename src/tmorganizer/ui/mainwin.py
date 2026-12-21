@@ -1,4 +1,4 @@
-"""Contains the main window."""
+"""The main window and the application object."""
 
 import contextlib
 import csv
@@ -68,6 +68,8 @@ logger = logging.getLogger(__name__)
 
 
 class BaseFrame(wx.Frame):
+    """The main window: schedule tree, student list, node list and details."""
+
     def __init__(
         self,
         parent: wx.Window | None,
@@ -172,7 +174,7 @@ class BaseFrame(wx.Frame):
 
         item = wx.MenuItem(self.menu2, -1, _("Blockers..."))
         self.menu2.Append(item)
-        self.Bind(wx.EVT_MENU, self.open_blocker_manger, item)
+        self.Bind(wx.EVT_MENU, self.open_blocker_manager, item)
 
         self.menu2.AppendSeparator()
 
@@ -886,6 +888,7 @@ class BaseFrame(wx.Frame):
     # ========== #
 
     def key_stroke(self, evt: wx.KeyEvent) -> None:
+        """Handle the global shortcuts F3, Shift+F3, F7 and F9."""
         key = evt.GetKeyCode()
         if evt.ShiftDown() and key == wx.WXK_F3:
             self.goto_prev_match()
@@ -905,6 +908,7 @@ class BaseFrame(wx.Frame):
         evt.Skip()
 
     def app_mouse_wheel(self, evt: wx.MouseEvent) -> None:
+        """Scroll the list under the pointer, if advanced scrolling is on."""
         if conf.opt["general/advScroll"]:
             win2point, _mousepoint = wx.FindWindowAtPointer()
             if win2point and win2point.IsEnabled() and not win2point.HasFocus():
@@ -924,6 +928,7 @@ class BaseFrame(wx.Frame):
         evt.Skip()
 
     def spin_button(self, evt: wx.CommandEvent) -> None:
+        """Go to the chosen year, or to the next year that has meetings."""
         evt.Skip()
         year = self.sc1.GetValue()
         if year == self.cur_year:
@@ -944,11 +949,13 @@ class BaseFrame(wx.Frame):
             wx.CallAfter(self.scheduletree.SetFocus)
 
     def meeting_sel_changed(self, evt: wx.CommandEvent) -> None:
+        """Show the meetings of the chosen meeting context."""
         conf.opt["meetingContext"] = evt.GetString()
         self.update_main_view(alist=False)
         evt.Skip()
 
     def alist_sel_changed(self, evt: wx.ListEvent | wx.MouseEvent) -> None:
+        """Update the other views when the student selection changes."""
         evt.Skip()
 
         def _reset() -> None:
@@ -962,6 +969,7 @@ class BaseFrame(wx.Frame):
         wx.CallAfter(_reset)
 
     def nlist_sel_changed(self, evt: wx.ListEvent | wx.MouseEvent) -> None:
+        """Update the details when the node list selection changes."""
         evt.Skip()
 
         def _reset() -> None:
@@ -975,6 +983,7 @@ class BaseFrame(wx.Frame):
         wx.CallAfter(_reset)
 
     def search(self, evt: wx.KeyEvent) -> None:
+        """Search on Enter, or when the search field was cleared."""
         key = evt.GetKeyCode()
         is_enter = key in (wx.WXK_RETURN, wx.WXK_NUMPAD_ENTER)
         if is_enter or not self.searchc1.GetValue():
@@ -984,6 +993,7 @@ class BaseFrame(wx.Frame):
         evt.Skip()
 
     def set_user_name(self, evt: wx.CommandEvent) -> None:
+        """Ask for the user name that marks the project revisions."""
         toolid = evt.GetId()
         dlg = renamedlg.NameDialog(self, _("Set user name"), ubase.get_user())
         dlg.set_allow_empty_value()
@@ -996,6 +1006,10 @@ class BaseFrame(wx.Frame):
         dlg.Destroy()
 
     def check_permissions(self, evt: wx.CommandEvent | None) -> bool:
+        """Show the write permission state; offer to retry or force it.
+
+        Return True if the project may be written.
+        """
         if not conf.p:
             return False
 
@@ -1068,6 +1082,7 @@ class BaseFrame(wx.Frame):
         return self.permissions.write  # return the state
 
     def show_info_win(self, evt: wx.CommandEvent) -> None:
+        """Show the statistics of the open project."""
         categories = conf.get_active_project().properties["categories"]
         students = conf.get_active_project().students
 
@@ -1138,6 +1153,7 @@ class BaseFrame(wx.Frame):
         dlg.ShowModal()
 
     def open_option_dlg(self, evt: wx.CommandEvent) -> None:
+        """Edit the settings; offer a restart if language or theme changed."""
         lang = conf.transl.language
         theme_name = conf.opt["display/theme"]
         cloud_opt = (
@@ -1187,7 +1203,7 @@ class BaseFrame(wx.Frame):
             self.set_modify()
         dlg.Destroy()
 
-    def open_blocker_manger(self, evt: wx.CommandEvent) -> None:
+    def open_blocker_manager(self, evt: wx.CommandEvent) -> None:
         dlg = blockermanager.BlockerManager(self)
         dlg.ShowModal()
         if dlg.is_modify:
@@ -1198,6 +1214,7 @@ class BaseFrame(wx.Frame):
     def edit_properties(
         self, evt: wx.CommandEvent | None, page: int | None = None
     ) -> None:
+        """Edit the project properties, optionally on dialog page ``page``."""
         if not conf.p:
             return
         self.show_alloc_filter_dialog(close=True)  # close it!
@@ -1235,6 +1252,7 @@ class BaseFrame(wx.Frame):
         dlg.Destroy()
 
     def show_allocated_topics(self, evt: wx.CommandEvent) -> None:
+        """Show the topic catalog with the allocated topics."""
         mnode = units.MNode()
         mnode.mtyp = conf.opt["tdlg/meetingContext"]
         dlg = topicdlg.TopicListDialog(self, mnode)
@@ -1274,6 +1292,7 @@ class BaseFrame(wx.Frame):
         self.show_main_view()
 
     def fold_unfold_tree(self, evt: wx.CommandEvent) -> None:
+        """Expand the whole tree, or collapse it if it is fully expanded."""
         self.scheduletree.Freeze()
 
         folded = []
@@ -1331,7 +1350,8 @@ class BaseFrame(wx.Frame):
 
     # ========== #
 
-    def new_project(self, evt: wx.CommandEvent) -> None:
+    def new_project(self, evt: wx.CommandEvent | None) -> None:
+        """Close the open project and start a new, unsaved one."""
         if conf.p and not self.is_modify:
             msgdlg = wx.MessageDialog(
                 self,
@@ -1341,7 +1361,7 @@ class BaseFrame(wx.Frame):
             )
             if msgdlg.ShowModal() != wx.ID_YES:
                 return
-        elif not self.close_project(None):
+        if not self.close_project(None):
             return
 
         self.show_main_view()
@@ -1375,6 +1395,10 @@ class BaseFrame(wx.Frame):
     def save_project(
         self, evt: wx.CommandEvent | None, called_at_closing: bool = False
     ) -> bool:
+        """Save the project if it is modified and writable.
+
+        Without a file name it asks for one. Return False if cancelled.
+        """
         if not conf.get_active_project().fname:
             return self.save_project_as(None, called_at_closing)
         elif not self.permissions.write and not self.check_permissions(None):
@@ -1393,6 +1417,10 @@ class BaseFrame(wx.Frame):
     def save_project_as(
         self, evt: wx.CommandEvent | None, called_at_closing: bool = False
     ) -> bool:
+        """Ask for a file name and save the project there.
+
+        Return False if cancelled.
+        """
         opendir = self.get_cur_work_dir()
         fdlg = wx.FileDialog(
             self,
@@ -1439,6 +1467,7 @@ class BaseFrame(wx.Frame):
         return True
 
     def close_project(self, evt: wx.CommandEvent | None) -> bool:
+        """Close the project after asking to save; return False if cancelled."""
         if not self.save_project_at_closing():
             return False
 
@@ -1463,6 +1492,7 @@ class BaseFrame(wx.Frame):
         return True
 
     def print_nodes(self, evt: aui.AuiToolBarEvent) -> None:
+        """Print the selection, or show the print menu at the arrow."""
         if not conf.p:
             return
 
@@ -1487,6 +1517,7 @@ class BaseFrame(wx.Frame):
             self.schedulepanel.choose_print_template(None)
 
     def select_nodes(self, evt: aui.AuiToolBarEvent) -> None:
+        """Select the current week, or show the selection menu."""
         if not conf.p:
             return
 
@@ -1527,6 +1558,7 @@ class BaseFrame(wx.Frame):
             self.goto_nearest_meeting(datetime.datetime.today())
 
     def select_nodes_until_end(self, evt: wx.CommandEvent) -> None:
+        """Select everything from the first selected item to the end."""
         if not conf.p:
             return
 
@@ -1548,6 +1580,10 @@ class BaseFrame(wx.Frame):
     def select_nodes_to_open_weeks(
         self, evt: wx.CommandEvent, check_occupation: bool = False
     ) -> None:
+        """Select all weeks from the current one.
+
+        :param check_occupation: If True, only weeks with an allocated name.
+        """
         if not conf.p:
             return
 
@@ -1584,6 +1620,10 @@ class BaseFrame(wx.Frame):
     def set_filter_columns(
         self, evt: wx.CommandEvent | None, init_id: wx.WindowIDRef | None = None
     ) -> None:
+        """Let the user choose the columns the search looks into.
+
+        :param init_id: The toolbar id; only set the label of the tool.
+        """
         if init_id is not None:
             item = init_id.GetValue()
         elif evt is not None:
@@ -1622,16 +1662,19 @@ class BaseFrame(wx.Frame):
     # ========== #
 
     def mark_all_matches(self, evt: wx.CommandEvent | None = None) -> None:
+        """Select all search matches."""
         self.search_in_schedule(default="*")
         self.scheduletree.SetFocus()
-        evt and evt.Skip()
+        if evt:
+            evt.Skip()
 
     def clear_all_matches(self, evt: wx.CommandEvent | None = None) -> None:
+        """Clear the search matches and the selection."""
         self.reset_match_num_label()  # clear label
         self.scheduletree.UnselectAll()
         if evt:
             self.scheduletree.SetFocus()
-        evt and evt.Skip()
+            evt.Skip()
 
     def goto_prev_match(self, evt: wx.CommandEvent | None = None) -> None:
         self.search_in_schedule(-1, default="*")
@@ -1642,6 +1685,7 @@ class BaseFrame(wx.Frame):
         self.scheduletree.SetFocus()
 
     def import_students_from_project(self, evt: wx.CommandEvent) -> None:
+        """Import new or changed students from another project file."""
         if not conf.p:
             return
 
@@ -1734,7 +1778,7 @@ class BaseFrame(wx.Frame):
     # ========== #
 
     def import_meetings_from_csv(self, evt: wx.Event) -> None:
-        # Note: Just a temporary function to import meetings from csv.
+        """Import public talks from a csv file; temporary, not in the menu."""
         mmodel_name = "Öffentlicher Vortrag und WT-Studium"
         mmodel = conf.get_active_project().mmodels.models.get(mmodel_name)
         if mmodel is None:
@@ -1842,6 +1886,10 @@ class BaseFrame(wx.Frame):
         self.schedulepanel.add_new_meetings(None)
 
     def import_lm_meetings(self, evt: wx.CommandEvent, lang: str = "") -> None:
+        """Import meetings from workbook epub files.
+
+        :param lang: The workbook language; detected if empty.
+        """
         opendir = str(Path.home())
         fdlg = wx.FileDialog(
             self,
@@ -1905,6 +1953,7 @@ class BaseFrame(wx.Frame):
     # ========== #
 
     def export_nwscheduler_csv_files(self, evt: wx.CommandEvent) -> None:
+        """Export students and schedules as csv files for NW Scheduler."""
         dname = str(Path.home())
         dlg = wx.DirDialog(
             self,
@@ -1948,6 +1997,7 @@ class BaseFrame(wx.Frame):
         fileio.write_nwscheduler_csv_lmm_schedule(outpath, mnodes)
 
     def notify_pending_students(self, evt: wx.CommandEvent) -> None:
+        """Send the notifications that are due within the notify period."""
         pending_nodes = self.get_pending_notify_nodes()
 
         if not pending_nodes:
@@ -1990,6 +2040,12 @@ class BaseFrame(wx.Frame):
         evt: wx.CommandEvent | None = None,
         consider_interval: bool = False,
     ) -> None:
+        """Look for a new version on the website and report it.
+
+        On Windows, the update can be installed right away.
+
+        :param consider_interval: If True, check at most once a day.
+        """
         sec2epoche = time.time()
 
         # If consider_interval is true, then do checking only when necessary
@@ -2090,13 +2146,13 @@ class BaseFrame(wx.Frame):
             return
 
         # Trigger auto updating
+        msg = _(
+            "The new version will be installed. "
+            "Please wait until it is downloaded..."
+        )
+        busycursor = wx.BusyCursor()
+        busydlg = ablib.ui.busywin.BusyWindow(self, msg)
         try:
-            msg = _(
-                "The new version will be installed. "
-                "Please wait until it is downloaded..."
-            )
-            busycursor = wx.BusyCursor()
-            busydlg = ablib.ui.busywin.BusyWindow(self, msg)
             update_func = auto_update.do_update(str(latestversion))
         # Boundary of a user action: any error goes to the user.
         except Exception as err:  # noqa: BLE001
@@ -2158,6 +2214,11 @@ class BaseFrame(wx.Frame):
         update_func: Callable[[], None] | None = None,
         restart: bool = False,
     ) -> None:
+        """Close the project and the window.
+
+        :param update_func: Run after closing; installs an update.
+        :param restart: If True, the application starts again.
+        """
         if not self.close_project(None) and not update_func:
             # If user canceled the intervention we skip closing the application,
             # except 'update_func' is given.
@@ -2192,11 +2253,13 @@ class BaseFrame(wx.Frame):
     # ========== #
 
     def start_threads(self) -> None:
-        # Threads are only active at an opened project. They will be
-        # closed/restarted at closing/opening projects.
+        """Start the threads for notify signalling and cloud checking.
 
+        They only run while a project is open: closing a project stops them,
+        opening one restarts them.
+        """
         # 1. thread controls the notify automatic
-        # Loading bitmaps outside the thread; do it inside can cause a crash!
+        # Load bitmaps outside the thread; inside it can cause a crash!
         thread_1 = asynchro.MonitorThread(
             self.notify_automatic,
             "NotifyAutomatic",
@@ -2223,6 +2286,7 @@ class BaseFrame(wx.Frame):
             logger.debug("Thread '%s' started.", thread.name)
 
     def terminate_threads(self) -> None:
+        """Stop all threads and wait for them."""
         while self.threads:
             name, thread = self.threads.popitem()
             if thread:
@@ -2242,6 +2306,7 @@ class BaseFrame(wx.Frame):
     def set_progress(
         self, curval: int = 0, maxval: int = 0, reset: bool = False
     ) -> None:
+        """Set up, advance or hide the progress gauge in the status bar."""
         if maxval:
             self.progressbar.reset(maxval)
             self.g1.Show()
@@ -2252,6 +2317,7 @@ class BaseFrame(wx.Frame):
             self.progressbar.set(curval)
 
     def build_lmm_import_submenu(self) -> wx.Menu:
+        """Return the epub import menu with one item per language."""
         submenu = wx.Menu()
 
         item = wx.MenuItem(submenu, -1, _("Auto detect language..."))
@@ -2272,6 +2338,10 @@ class BaseFrame(wx.Frame):
         return submenu
 
     def create_backup(self, fpath: str) -> None:
+        """Copy ``fpath`` into each backup directory, keeping the newest ones.
+
+        No copy is made if the newest backup has the same modification time.
+        """
         if not conf.opt["backup/dirs"]:
             return
         try:
@@ -2346,8 +2416,9 @@ class BaseFrame(wx.Frame):
         updatefunc: Callable[[], None] | None = None,
         close: bool = False,
     ) -> None:
-        # Show or Close the dialog; it is also closed when the project
-        # is closed. A destroyed dialog is falsy.
+        """Show the allocation filter dialog, or close it with ``close``."""
+        # The dialog is also closed when the project is closed.
+        # A destroyed dialog is falsy.
         dlg = self.alloc_filter_dlg
         if dlg or close:
             if dlg and close:
@@ -2359,7 +2430,21 @@ class BaseFrame(wx.Frame):
         dlg.Show()
 
     def multi_allocate(self, allocators: list[agents.Allocator]) -> None:
+        """Allocate ``allocators`` to the selected nodes one after another.
+
+        The allocation dialog steps through the nodes; in auto mode, the
+        first student without conflicts is taken.
+        """
         sellevels = self.scheduletree.get_selected_levels()
+        if not allocators:
+            msgdlg = wx.MessageDialog(
+                self,
+                _("No students in the list!"),
+                _("Information"),
+                wx.OK | wx.ICON_INFORMATION,
+            )
+            msgdlg.ShowModal()
+            return
         if not len(sellevels):
             msgdlg = wx.MessageDialog(
                 self,
@@ -2566,6 +2651,7 @@ class BaseFrame(wx.Frame):
     # ========== #
 
     def update_toolbar(self, upd_mgr: bool = True) -> None:
+        """Re-layout the toolbar and optionally the docking manager."""
         self.tb1.Freeze()
         self.tb1.Realize()
         self.tb1.Thaw()
@@ -2573,6 +2659,7 @@ class BaseFrame(wx.Frame):
             self.mgr.Update()
 
     def update_meeting_context(self, sel: str | None = None) -> None:
+        """Fill the meeting context box with the meeting types and models."""
         defaults = conf.MEETING_TYPES
         self.mtypes = [0, *sorted(defaults)]
         self.mtypes.extend(sorted(conf.get_active_project().mmodels.models))
@@ -2589,6 +2676,7 @@ class BaseFrame(wx.Frame):
         ubase.set_combo_box_items(self.cmb1, items, sel, bmp=bmp)
 
     def update_schedule_tree(self) -> None:
+        """Rebuild the tree with the year and meeting context."""
         meeting_types = []
         try:
             meeting_typ = self.mtypes[self.cmb1.GetSelection()]
@@ -2599,6 +2687,7 @@ class BaseFrame(wx.Frame):
         self.schedulepanel.update_tree(self.cur_year, meeting_types)
 
     def update_allocation_list(self) -> None:
+        """Rebuild the student list and its caption with the filters."""
         self.allocationpanel.update_list()
 
         # Update caption afterwards; because of correct indication of
@@ -2644,7 +2733,9 @@ class BaseFrame(wx.Frame):
         self.mgr.GetPane(self.allocationpanel).Caption(caption)
 
     def update_node_list(self) -> None:
+        """Show the nodes of the selected student or node name."""
         name: tuple = ("", "")
+        node = None
 
         if self.globsel.get("alist") is not None:
             item = self.allocationlist.GetFirstSelected()
@@ -2688,6 +2779,7 @@ class BaseFrame(wx.Frame):
         self.mgr.GetPane(self.nodelist).Caption(caption)
 
     def update_details(self) -> None:
+        """Show the details of the current selection."""
         if not self.mgr.GetPane(self.detailswin).IsShown():
             return
 
@@ -2757,6 +2849,10 @@ class BaseFrame(wx.Frame):
         details: bool = True,
         tree_only_refresh: bool = False,
     ) -> None:
+        """Update the chosen views of the main window.
+
+        :param tree_only_refresh: If True, refresh the tree, keeping its items.
+        """
         self.reset_main_view_pane_captions(tree, alist, nlist, details)
         if conf.p:
             if tree:
@@ -2777,6 +2873,7 @@ class BaseFrame(wx.Frame):
         self.mgr.Update()
 
     def show_main_view(self) -> None:
+        """Show the views in the saved layout."""
         # First reset to empty
         self.mgr.LoadPerspective(self.perspectives[0], False)
         self.mgr.LoadPerspective(conf.opt["perspective"][1], False)
@@ -2795,12 +2892,14 @@ class BaseFrame(wx.Frame):
         self.update_main_view()
 
     def hide_main_view(self) -> None:
+        """Hide the views and disable the project commands."""
         if self.mgr.GetPane(self.schedulepanel).IsShown():
             conf.opt["perspective"][1] = self.mgr.SavePerspective()
             self.mgr.LoadPerspective(self.perspectives[0])
         self.reset_menu_and_toolbar_states(False)
 
     def reset_menu_and_toolbar_states(self, state: bool) -> None:
+        """Enable or disable the project commands."""
         for item in self.menu_items["project"]:
             item.Enable(state)
         for item in self.tbar_items["project"]:
@@ -2813,6 +2912,7 @@ class BaseFrame(wx.Frame):
         self.set_modify(self.is_modify)
 
     def reset_main_view_pane_icons(self) -> None:
+        """Set the icons of the panes."""
         self.mgr.GetPane(self.schedulepanel).Icon(imglib.bundle(r"mnode"))
         self.mgr.GetPane(self.allocationpanel).Icon(
             imglib.bundle(r"group-male_female")
@@ -2826,6 +2926,7 @@ class BaseFrame(wx.Frame):
         nlist: bool = True,
         details: bool = True,
     ) -> None:
+        """Reset the captions of the chosen panes."""
         # Allocation panel
         if alist:
             caption = _("Students")
@@ -2847,6 +2948,7 @@ class BaseFrame(wx.Frame):
             self.mgr.GetPane(self.detailswin).Caption(caption)
 
     def reset_match_num_label(self, label: str = "") -> None:
+        """Show ``label`` as the search match count."""
         self.match_num_label.SetLabel(label)
         min_size = (self.tb1.GetTextExtent(label)[0], -1)
         self.match_num_label.SetMinSize(min_size)
@@ -2856,6 +2958,7 @@ class BaseFrame(wx.Frame):
         self.globsel = {}
 
     def set_modify(self, state: bool = True) -> None:
+        """Set the modified state; saving is enabled only if allowed."""
         self.is_modify = state
         fname = conf.get_active_project().fname if conf.p else None
         if (not fname or ubase.is_cloud_dir(fname)) and (
@@ -2869,6 +2972,7 @@ class BaseFrame(wx.Frame):
         self.update_toolbar()
 
     def open_project_direct(self, path: str) -> None:
+        """Open the project at ``path`` and show its current year."""
         path = ubase.get_abs_dir(path)
         if not Path(path).exists():
             return
@@ -2915,6 +3019,7 @@ class BaseFrame(wx.Frame):
             wx.CallAfter(self.edit_properties, None, 3)
 
     def save_project_at_closing(self) -> bool:
+        """Ask to save a modified project; return False if cancelled."""
         if conf.p and self.is_modify and self.permissions.write:
             msgdlg = wx.MessageDialog(
                 self,
@@ -2933,6 +3038,7 @@ class BaseFrame(wx.Frame):
         return True
 
     def flush_project(self) -> bool:
+        """Stop the threads and clear the views of the closed project."""
         self.terminate_threads()
 
         self.show_alloc_filter_dialog(close=True)
@@ -2962,6 +3068,7 @@ class BaseFrame(wx.Frame):
         return True
 
     def goto_first_meeting_of_year(self, year: int) -> None:
+        """Show ``year`` and select its first meeting."""
         if not conf.p:
             return
 
@@ -2990,6 +3097,7 @@ class BaseFrame(wx.Frame):
         self.scheduletree.SetFocus()
 
     def goto_nearest_meeting(self, today: datetime.datetime) -> None:
+        """Select the meeting in ``today``'s week, preferably a later one."""
         if not conf.p:
             return
 
@@ -3029,6 +3137,7 @@ class BaseFrame(wx.Frame):
             msgdlg.ShowModal()
 
     def update_search_menu(self, popupmenu: wx.Menu) -> None:
+        """Fill the search options menu."""
         call = ablib.etc.rfunc
 
         def setmode(evt: wx.CommandEvent, mode: int) -> None:
@@ -3062,6 +3171,12 @@ class BaseFrame(wx.Frame):
         item.Check(conf.opt["tree/searchOpt"]["inverse"])
 
     def search_in_schedule(self, direction: int = 0, default: str = "") -> None:
+        """Search the tree for the search text.
+
+        :param direction: 0 marks all matches, 1 goes to the next, -1 to the
+            previous one.
+        :param default: The search text if the field is empty.
+        """
         if not conf.p:
             return
 
@@ -3177,6 +3292,7 @@ class BaseFrame(wx.Frame):
         self.reset_match_num_label(label)
 
     def get_pending_notify_nodes(self) -> list[units.Node]:
+        """Return the nodes whose notification is due and not sent yet."""
         if conf.p:
             mindt = datetime.datetime.today()
             maxdt = mindt + datetime.timedelta(conf.opt["email/period"])
@@ -3198,6 +3314,10 @@ class BaseFrame(wx.Frame):
     def notify_automatic(
         self, bmp_red: wx.BitmapBundle, bmp_green: wx.BitmapBundle
     ) -> None:
+        """Let the notify tool blink while notifications are pending.
+
+        Runs in its own thread; the bitmaps are loaded outside.
+        """
         thread = cast("asynchro.MonitorThread", threading.current_thread())
         bitmaps = [bmp_red, bmp_green]
         item = self.tbar_items["notify"][0]
@@ -3237,6 +3357,10 @@ class BaseFrame(wx.Frame):
         bmp_off: wx.BitmapBundle,
         bmp_refresh: wx.BitmapBundle,
     ) -> None:
+        """Check the write permission of a project in a cloud folder.
+
+        Runs in its own thread; the bitmaps are loaded outside.
+        """
         thread = cast("asynchro.MonitorThread", threading.current_thread())
         bitmaps = [bmp_on, bmp_off, bmp_refresh]
         item = self.tbar_items["user"][1]
@@ -3378,7 +3502,7 @@ class BaseFrame(wx.Frame):
             logger.error("CloudCheckerError: %s", err)
 
     def restart(self) -> None:
-        """Close the application and restart it (see 'launcher')."""
+        """Close the application and restart it (see ``launcher``)."""
         self.close_window(None, restart=True)
 
 
@@ -3387,9 +3511,11 @@ class BaseFrame(wx.Frame):
 
 
 class BaseApp(wx.App):
+    """The application; it allows only one running instance."""
+
     @override
     def OnInit(self) -> bool:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         # Piping logging messages
         wx.Log.SetActiveTarget(wx.LogStderr())
 
@@ -3419,13 +3545,13 @@ class BaseApp(wx.App):
 
     @override
     def OnExit(self) -> int:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         # Ensure to remove the related file of the instance checker
         del self.instance
         return super().OnExit()
 
     @override
     def InitLocale(self) -> None:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         super().InitLocale()
         self.locale = conf.transl.init_wx_locale()

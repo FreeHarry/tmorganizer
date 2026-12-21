@@ -1,12 +1,15 @@
 """Tests for the main window, driven through its menus and handlers."""
 
+import time
 from collections.abc import Iterator
 
 import pytest
 import wx
 
-from tests.conftest import flush_events
+from tests.conftest import Modals, flush_events
+from tmorganizer import conf
 from tmorganizer.ui import mainwin
+from tmorganizer.utils import asynchro, auto_update
 
 MENUS = [
     "File/New...",
@@ -94,3 +97,68 @@ def find_menu(win: mainwin.BaseFrame, path: str) -> wx.MenuItem:
 def test_menu_cancelled(mainframe: mainwin.BaseFrame, path: str) -> None:
     fire(mainframe, find_menu(mainframe, path))
     assert mainframe
+
+
+def test_new_project_closes_the_open_one(
+    mainframe: mainwin.BaseFrame, modals: Modals
+) -> None:
+    fname = conf.get_active_project().fname
+    conf.opt["lastFile"] = None
+    mainframe.set_modify(False)
+    modals.push(wx.ID_YES)
+    mainframe.new_project(None)
+    # Closing stores the file as the last one
+    assert conf.opt["lastFile"] == fname
+    assert conf.get_active_project().fname is None
+
+
+def test_multi_allocate_without_students(
+    mainframe: mainwin.BaseFrame, modals: Modals
+) -> None:
+    mainframe.multi_allocate([])
+    assert modals.titles()[-1] == "Information: No students in the list!"
+
+
+def test_update_check_reports_new_version(
+    mainframe: mainwin.BaseFrame,
+    modals: Modals,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def run(self: asynchro.UpdaterThread) -> None:
+        self.upd_version = "99.0"
+
+    def fail(version: str) -> None:
+        raise OSError("no download")
+
+    monkeypatch.setattr(asynchro.UpdaterThread, "run", run)
+    monkeypatch.setattr(auto_update, "do_update", fail)
+    modals.push(wx.ID_MORE)
+    mainframe.check_for_updates(None)
+    assert conf.opt["newUpdAvailable"]
+    assert modals.titles()[-1].startswith("Error: The auto-update process")
+
+
+def test_update_check_failure_is_shown(
+    mainframe: mainwin.BaseFrame,
+    modals: Modals,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def run(self: asynchro.UpdaterThread) -> None:
+        self.upd_err = OSError("offline")
+
+    monkeypatch.setattr(asynchro.UpdaterThread, "run", run)
+    mainframe.check_for_updates(None)
+    assert modals.titles()[-1] == "Error: The update check has failed!"
+
+
+def test_update_check_skipped_within_interval(
+    mainframe: mainwin.BaseFrame, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    started: list[bool] = []
+    monkeypatch.setattr(
+        asynchro.UpdaterThread, "start", lambda self: started.append(True)
+    )
+    conf.opt["newUpdAvailable"] = False
+    conf.opt["lastUpdCheck"] = time.time()
+    mainframe.check_for_updates(None, consider_interval=True)
+    assert not started

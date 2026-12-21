@@ -378,6 +378,11 @@ def test_is_equal_detects_differences(a: object, b: object) -> None:
     assert not ubase.is_equal(a, b)
 
 
+def test_is_equal_compares_mixed_sets() -> None:
+    assert ubase.is_equal({1, "Reader"}, {"Reader", 1})
+    assert not ubase.is_equal({1, "Reader"}, {2, "Reader"})
+
+
 def test_is_equal_handles_cycles() -> None:
     a: list = [1]
     a.append(a)
@@ -452,6 +457,15 @@ def test_update_history_normcase(monkeypatch: pytest.MonkeyPatch) -> None:
     items = ["A", "b"]
     ubase.update_history(items, "a", normcase=True)
     assert items == ["a", "b"]
+
+
+def test_update_history_normcase_drops_adjacent_duplicates(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(os.path, "normcase", str.lower)
+    items = ["A", "a", "B", "b"]
+    ubase.update_history(items, "c", normcase=True)
+    assert items == ["c", "A", "B"]
 
 
 def test_combo_box_items(frame: wx.Frame) -> None:

@@ -49,6 +49,8 @@ COLUMNS = (
 
 
 class AllocationList(baselist.BaseList):
+    """List of the students that may be allocated to the selection."""
+
     def __init__(self, parent: AllocationPanel) -> None:
         super().__init__(parent, COLUMNS)
 
@@ -59,6 +61,6 @@ class AllocationList(baselist.BaseList):
 
     @override
     def OnGetItemImage(self, item: int) -> int:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         data = self.get_data_from_index(item)
         return data.s.get_gui_img()

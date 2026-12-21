@@ -1,4 +1,4 @@
-"""The schedule treectrl that shows a project tree."""
+"""The schedule tree of the meetings."""
 
 from __future__ import annotations
 
@@ -93,6 +93,8 @@ MOUSE_DRAG_INTERVAL = 30
 
 
 class TreeModel(basetree.BaseTreeModel):
+    """Tree model of the meetings; toggle columns edit the nodes."""
+
     def __init__(
         self, data: basetree.Level, columns: tuple, mainwin: BaseFrame
     ) -> None:
@@ -103,7 +105,7 @@ class TreeModel(basetree.BaseTreeModel):
 
     @override
     def IsEnabled(self, item: wx.dataview.DataViewItem, col: int) -> bool:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         level = self.item_to_level(item)
         coldata = self.columns[col]
         if coldata.typ == "bool":
@@ -117,7 +119,7 @@ class TreeModel(basetree.BaseTreeModel):
         col: int,
         attr: wx.dataview.DataViewItemAttr,
     ) -> bool:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         level = self.item_to_level(item)
         color = level.get_data().get_fgcolor()
         attr.SetColour(color)
@@ -130,7 +132,7 @@ class TreeModel(basetree.BaseTreeModel):
     def SetValue(
         self, variant: object, item: wx.dataview.DataViewItem, col: int
     ) -> bool:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         level = self.item_to_level(item)
         if not level.is_container():
             coldata = self.columns[col]
@@ -147,6 +149,8 @@ class TreeModel(basetree.BaseTreeModel):
 
 
 class ScheduleTree(basetree.BaseTree):
+    """Tree of the meetings with drag and drop of students and nodes."""
+
     def __init__(self, parent: SchedulePanel, mainwin: BaseFrame) -> None:
         super().__init__(parent)
 
@@ -177,6 +181,10 @@ class ScheduleTree(basetree.BaseTree):
     # ========== #
 
     def __get_dragwin(self) -> dragging.DragWindow:
+        """Return the drag window.
+
+        :raises RuntimeError: If no drag is in progress.
+        """
         if self.dragwin is None:
             raise RuntimeError("No dragging in progress.")
         return self.dragwin
@@ -184,6 +192,7 @@ class ScheduleTree(basetree.BaseTree):
     # ========== #
 
     def begin_drag(self, evt: wx.dataview.DataViewEvent | wx.ListEvent) -> None:
+        """Start dragging from the tree or the allocation list."""
         if self.is_dragging():
             return
         srcwin = cast("AllocationList | ScheduleTree", evt.GetEventObject())
@@ -201,6 +210,7 @@ class ScheduleTree(basetree.BaseTree):
             self.start_drag(srcwin, item)
 
     def drag_over(self, evt: dragging.DragAndDropEvent) -> None:
+        """Validate the position and show the drop state."""
         self.validate_drag_over(evt)
         self.__get_dragwin().set_allowed(evt.is_allowed())
 
@@ -260,6 +270,7 @@ class ScheduleTree(basetree.BaseTree):
             evt.veto()
 
     def drop(self, evt: dragging.DragAndDropEvent) -> None:
+        """Allocate a dragged student, or offer swapping a dragged node."""
         dragwin = self.__get_dragwin()
         dragwin.Hide()
 
@@ -279,6 +290,8 @@ class ScheduleTree(basetree.BaseTree):
 
     # @ablib.etc.timeit_decorator
     def update_tree(self, meetings: list) -> None:
+        """Rebuild the tree from ``meetings`` and fold it by the options."""
+
         def fill_levels(level: basetree.Level, datalist: list) -> None:
             for node in datalist:
                 name = ""  # always empty on schedule tree!
@@ -289,7 +302,7 @@ class ScheduleTree(basetree.BaseTree):
                     if node.children:
                         container = True
                 else:
-                    raise Exception("Wrong type of data!")
+                    raise TypeError("Wrong type of data!")
 
                 sublevel = basetree.Level(
                     level.pos + 1, name, node, level, container
@@ -309,6 +322,7 @@ class ScheduleTree(basetree.BaseTree):
         self.smart_expand()
 
     def smart_expand(self) -> None:
+        """Expand all meetings, except expired or blocked ones if set."""
         collaps_dt = datetime.datetime.today() - datetime.timedelta(
             conf.opt["display/foldExpiredMtg"][1]
         )
@@ -406,7 +420,7 @@ class ScheduleTree(basetree.BaseTree):
             self.end_drag()
 
     def get_drop_target_window(self, pos: wx.Point) -> wx.Window | None:
-        """Returns this tree or the drag source under the screen position."""
+        """Return this tree or the drag source under the screen position."""
         for win in (self, self.__get_dragwin().srcwin):
             if win.IsShownOnScreen() and win.GetScreenRect().Contains(pos):
                 return win
@@ -424,6 +438,7 @@ class ScheduleTree(basetree.BaseTree):
         allocator: agents.Allocator,
         item: wx.dataview.DataViewItem,
     ) -> None:
+        """Offer swapping, or allocating a student of the dragged node."""
         dragdata = self.__get_dragwin().data
         args = (allocator, item)
 
@@ -440,7 +455,7 @@ class ScheduleTree(basetree.BaseTree):
             for s in (
                 [dragdata.n.get_student(), *dragdata.n.get_assistant_students()]
             )
-            if s
+            if any(s.name)  # a Student is always truthy
         ]
         if allocators:
             popupmenu.AppendSeparator()
@@ -465,6 +480,12 @@ class ScheduleTree(basetree.BaseTree):
     def update_node(
         self, srcnode: units.Node, dstnode: units.Node, title: bool = False
     ) -> bool:
+        """Copy type, names and study of ``srcnode`` to ``dstnode``.
+
+        A node in the future becomes unnotified.
+
+        :param title: Copy the title too.
+        """
         dstnode.typ = srcnode.typ
         dstnode.name = srcnode.name
         dstnode.assistants = srcnode.assistants
@@ -487,6 +508,11 @@ class ScheduleTree(basetree.BaseTree):
     def swap_nodes(
         self, srcnode: units.Node, dstnode: units.Node
     ) -> bool | None:
+        """Swap the chosen attributes of two nodes.
+
+        Return True if swapped, False if stopped by conflicts, None if
+        cancelled.
+        """
         node1 = srcnode.get_deepcopy()
         node2 = dstnode.get_deepcopy()
 
@@ -494,12 +520,13 @@ class ScheduleTree(basetree.BaseTree):
         dlg = checkdlg.CheckDialog(self.parent, _("Swap assignments"), choices)
         dlg.set_selection(conf.opt["tree/swapNodeAttr"])
         if dlg.ShowModal() != wx.ID_OK:
-            return
+            dlg.Destroy()
+            return None
 
         sel = conf.opt["tree/swapNodeAttr"] = dlg.get_selection()
         dlg.Destroy()
         if not sel:
-            return
+            return None
 
         swapmode = []
         for i in sel:
@@ -540,6 +567,11 @@ class ScheduleTree(basetree.BaseTree):
         dragdata: agents.Allocator | None = None,
         force_allocate: bool = False,
     ) -> None:
+        """Allocate or swap the dragged data onto ``dropdata``.
+
+        :param dragdata: The dragged data; the drag window's data if None.
+        :param force_allocate: Allocate inside the tree instead of swapping.
+        """
         dragwin = self.__get_dragwin()
         if dragdata is None:
             dragdata = dragwin.data
@@ -570,6 +602,7 @@ class ScheduleTree(basetree.BaseTree):
         self.mainwin.set_modify(True)
 
     def is_valid_drop_data(self, dropdata: agents.Allocator) -> bool:
+        """Return False for a drop on itself or on the student's absence."""
         dragwin = self.__get_dragwin()
         dragdata = dragwin.data
         dragstudent = dragdata.s

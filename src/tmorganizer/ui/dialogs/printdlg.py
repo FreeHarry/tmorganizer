@@ -1,4 +1,4 @@
-"""Contains some print-specific dialogs."""
+"""Dialogs to choose a print template, a date range and an output path."""
 
 from __future__ import annotations
 
@@ -40,6 +40,11 @@ COLUMNS = (
 
 
 class SelectionHistory:
+    """Recently printed assignment types per template and priority.
+
+    The dict ``history`` is changed in place, so the option keeps it.
+    """
+
     def __init__(self, history: dict | None = None) -> None:
         if history is None:
             history = {}
@@ -67,6 +72,7 @@ class SelectionHistory:
     def clear(
         self, template: str | None = None, prio: int | None = None
     ) -> None:
+        """Clear all, a ``template``'s, or a template's ``prio`` history."""
         if template is None and prio is None:
             self.history.clear()
         elif prio is None:
@@ -86,7 +92,7 @@ class SelectionHistory:
         prio_level[prio] = atypes_level
 
     def atypes(self, template: str, prio: int) -> list:
-        """Returns all atypes in the history.
+        """Return all assignment type sets in the history.
 
         The atypes of ``template`` and ``prio`` come first, then all others.
         """
@@ -104,12 +110,14 @@ class SelectionHistory:
         return atypes
 
     def last_prio(self, template: str) -> int:
+        """Return the last priority of ``template``, or the default."""
         prio_level = self.history.get(template)
         if prio_level:
             return list(prio_level.keys())[-1]
         return self.default_prio
 
     def last_atypes(self, template: str, prio: int) -> list:
+        """Return the last assignment types of ``template`` and ``prio``."""
         prio_level = self.history.get(template)
         if prio_level:
             atypes_level = prio_level.get(prio)
@@ -123,6 +131,8 @@ class SelectionHistory:
 
 
 class TemplateListCtrl(baselist.BaseList):
+    """List of print templates; standard ones in their own colour."""
+
     def __init__(self, parent: ChoiceTemplateDialog) -> None:
         super().__init__(parent, COLUMNS, style=wx.LC_SINGLE_SEL)
 
@@ -133,12 +143,12 @@ class TemplateListCtrl(baselist.BaseList):
 
     @override
     def OnGetItemImage(self, item: int) -> int:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         return imglib.pos(r"stylesheet")
 
     @override
     def OnGetItemAttr(self, item: int) -> wx.ItemAttr | None:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         data = self.get_data_from_index(item)
         if data[2]:
             return self.get_item_attr(item, fgcolor=self.std_color)
@@ -151,6 +161,11 @@ class TemplateListCtrl(baselist.BaseList):
 
 
 class ChoiceTemplateDialog(wx.Dialog):
+    """Dialog to choose a print template and what to print.
+
+    :param templates: Tuples (path, name, is standard).
+    """
+
     def __init__(
         self,
         parent: wx.Window,
@@ -278,6 +293,7 @@ class ChoiceTemplateDialog(wx.Dialog):
     # ========== #
 
     def cache_changed(self, evt: wx.ListEvent) -> None:
+        """Enable the selection inputs only with a template."""
         selcount = self.printlist.GetSelectedItemCount()
         selstate = bool(selcount)
         if selstate != self.cmb1.IsEnabled():
@@ -286,6 +302,7 @@ class ChoiceTemplateDialog(wx.Dialog):
         evt.Skip()
 
     def list_item_popup(self, evt: wx.ListEvent) -> None:
+        """Show the menu of a template."""
         popupmenu = wx.Menu()
 
         item = wx.MenuItem(popupmenu, -1, _("Edit output path"))
@@ -298,6 +315,7 @@ class ChoiceTemplateDialog(wx.Dialog):
         evt.Skip()
 
     def list_item_selection(self, evt: wx.ListEvent) -> None:
+        """Restore the last selection of the template."""
         template = self.get_template_path()
         last_prio = self.sel_history.last_prio(template)
         last_atypes = self.sel_history.last_atypes(template, last_prio)
@@ -309,6 +327,7 @@ class ChoiceTemplateDialog(wx.Dialog):
         evt.Skip()
 
     def combo_box1(self, evt: wx.CommandEvent) -> None:
+        """Switch between meetings and single nodes."""
         template = self.get_template_path()
         cur_prio = evt.GetSelection()
         last_atypes = self.sel_history.last_atypes(template, cur_prio)
@@ -319,6 +338,7 @@ class ChoiceTemplateDialog(wx.Dialog):
         evt.Skip()
 
     def combo_box2(self, evt: wx.CommandEvent) -> None:
+        """Use the chosen assignment types from the history."""
         template = self.get_template_path()
         last_prio = self.sel_history.last_prio(template)
         atypes = self.sel_history.atypes(template, last_prio)
@@ -330,6 +350,7 @@ class ChoiceTemplateDialog(wx.Dialog):
         evt.Skip()
 
     def select_atypes(self, evt: wx.CommandEvent) -> None:
+        """Let the user choose the assignment types to print."""
         template = self.get_template_path()
         last_prio = self.sel_history.last_prio(template)
         last_atypes = self.sel_history.last_atypes(template, last_prio)
@@ -360,6 +381,7 @@ class ChoiceTemplateDialog(wx.Dialog):
         win.Popup()
 
     def clear_selection_history(self, evt: wx.CommandEvent | None) -> None:
+        """Clear the selection history after a query."""
         template = self.get_template_path()
         last_prio = self.sel_history.last_prio(template)
         ids = [wx.NewIdRef() for i in range(2)]
@@ -394,6 +416,7 @@ class ChoiceTemplateDialog(wx.Dialog):
         self.build_atype_list()
 
     def set_output_path(self, evt: wx.CommandEvent | None) -> None:
+        """Let the user set the PDF path of the template; empty resets it."""
         item_id = self.printlist.GetFirstSelected()
         templpath, name, _isstd = self.printlist.get_data_from_index(item_id)
         path = conf.opt["print/outputPaths"].get(templpath)
@@ -407,11 +430,13 @@ class ChoiceTemplateDialog(wx.Dialog):
             newpath = dlg.get_path()
             if not newpath:
                 conf.opt["print/outputPaths"].pop(templpath, None)
-            conf.opt["print/outputPaths"][templpath] = newpath
+            else:
+                conf.opt["print/outputPaths"][templpath] = newpath
             self.printlist.Refresh()
         dlg.Destroy()
 
     def show_options(self, evt: wx.CommandEvent | None) -> None:
+        """Show or hide the print options."""
         state = not self.cb1.IsShown()
         if state:
             self.btn_opt.SetBitmap(imglib.bundle(r"options-open"))
@@ -423,6 +448,7 @@ class ChoiceTemplateDialog(wx.Dialog):
         self.printlist.SetFocus()
 
     def commit(self, evt: wx.CommandEvent) -> None:
+        """Close with OK if a template is selected."""
         templpath = self.get_template_path()
         if templpath:
             self.close_window(evt, wx.ID_OK)
@@ -434,6 +460,7 @@ class ChoiceTemplateDialog(wx.Dialog):
                 wx.OK | wx.ICON_INFORMATION,
             )
             msgdlg.ShowModal()
+            msgdlg.Destroy()
 
     def close_window(
         self,
@@ -450,9 +477,11 @@ class ChoiceTemplateDialog(wx.Dialog):
     # ========== #
 
     def update_list(self) -> None:
+        """Fill the list with the templates."""
         self.printlist.update_list(self.templates)
 
     def build_atype_list(self) -> None:
+        """Fill the assignment type box from the history."""
         template = self.get_template_path()
         last_prio = self.sel_history.last_prio(template)
         last_atypes = self.sel_history.last_atypes(template, last_prio)
@@ -476,28 +505,35 @@ class ChoiceTemplateDialog(wx.Dialog):
     # ========== #
 
     def get_template_path(self) -> str:
+        """Return the path of the selected template, or ""."""
         item_id = self.printlist.GetFirstSelected()
         if item_id >= 0:
             return self.printlist.get_data_from_index(item_id)[0]
         return ""
 
     def get_selection_prio(self) -> int:
+        """Return 0 for meetings, 1 for single nodes."""
         template = self.get_template_path()
         return self.sel_history.last_prio(template)
 
     def get_atypes(self) -> list:
+        """Return the assignment types to print."""
         template = self.get_template_path()
         last_prio = self.sel_history.last_prio(template)
         return self.sel_history.last_atypes(template, last_prio)
 
     def is_ignore_fg_bg_colors(self) -> bool:
+        """Return True to print without colours."""
         return bool(self.cb1.GetValue())
 
     def is_save_pdf_to_path(self) -> bool:
+        """Return True to save the PDF to a path."""
         return bool(self.cb2.GetValue())
 
 
 class ChoiceDatesDialog(wx.Dialog):
+    """Dialog to choose the date range; ``printdata`` sets the default."""
+
     def __init__(
         self,
         parent: wx.Window | None,
@@ -584,6 +620,7 @@ class ChoiceDatesDialog(wx.Dialog):
     # ========== #
 
     def get_min_max_date(self) -> tuple:
+        """Return the start of the first and the end of the last day."""
         wxdt1 = self.dpc1.GetValue()
         date1 = ubase.conv_wxdt2pydt(wxdt1)
         wxdt2 = self.dpc2.GetValue()
@@ -592,6 +629,8 @@ class ChoiceDatesDialog(wx.Dialog):
 
 
 class ConsoleDialog(wx.Dialog):
+    """Non-modal window that shows the converter output."""
+
     def __init__(self, parent: wx.Window, title: str) -> None:
         super().__init__(
             parent,
@@ -624,18 +663,21 @@ class ConsoleDialog(wx.Dialog):
     # ========== #
 
     def keystroke_all(self, evt: wx.KeyEvent) -> None:
+        """Close with Escape."""
         key = evt.GetKeyCode()
         if key == wx.WXK_ESCAPE:
             self.close_window(None)
         evt.Skip()
 
     def close_window(self, evt: wx.Event | None) -> None:
+        """Save the size and close."""
         conf.opt["dimensions"].save_dim(self)
         self.Destroy()
 
     # ========== #
 
     def fit_window_to_text(self, charlength: int) -> None:
+        """Fit the width to ``charlength`` characters."""
         diff = self.GetSize().width - self.console.GetSize().width
         width = self.console.GetTextExtent("W" * charlength)[0]
         w = min(width + diff + self.FromDIP(15), dlu(self, 500))
@@ -647,6 +689,8 @@ class ConsoleDialog(wx.Dialog):
 
 
 class FilePickerDialog(wx.Dialog):
+    """Dialog to enter or browse for a file path."""
+
     def __init__(
         self,
         parent: ChoiceTemplateDialog | None,
@@ -719,4 +763,5 @@ class FilePickerDialog(wx.Dialog):
     # ========== #
 
     def get_path(self) -> str:
+        """Return the entered path."""
         return self.fbrowse1.GetPath().strip()

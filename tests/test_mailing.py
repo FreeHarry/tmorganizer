@@ -27,13 +27,11 @@ class FakeSMTP:
     sent: ClassVar[list[tuple[str, list[str], str]]] = []
     fail_to: ClassVar[set[str]] = set()
 
-    def __init__(self, host: str) -> None:
+    def __init__(self, host: str, port: int) -> None:
         self.host = host
+        self.port = port
 
     # ========== #
-
-    def connect(self, host: str, port: int) -> None:
-        """Pretend to connect."""
 
     def login(self, user: str, password: str) -> None:
         """Pretend to log in."""
@@ -182,8 +180,10 @@ def test_send_skips_problem_nodes(
         [blocked, nodes[3], past, conversation, nodes[0]],
         check_notify_state=True,
     )
-    assert sent
+    # The only mail to send was refused
+    assert sent is False
     assert smtp.sent == []
+    assert not nodes[0].notified
     log = mailing.msg_stream.get_stream()
     assert "is blocked" in log
     assert "No existing email address" in log

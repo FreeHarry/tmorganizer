@@ -1,4 +1,4 @@
-"""Builds a specific listctrl for showing student objects."""
+"""The list of students."""
 
 from typing import override
 
@@ -100,6 +100,8 @@ COLUMNS = (
 
 
 class StudentList(baselist.BaseList):
+    """List of students with their properties."""
+
     def __init__(
         self, parent: wx.SplitterWindow, columns: tuple = COLUMNS
     ) -> None:
@@ -111,13 +113,13 @@ class StudentList(baselist.BaseList):
 
     @override
     def OnGetItemImage(self, item: int) -> int:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         data = self.get_data_from_index(item)
         return data.get_gui_img()
 
     @override
     def OnGetItemAttr(self, item: int) -> wx.ItemAttr | None:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         data = self.get_data_from_index(item)
         color = data.get_fgcolor()
         return self.get_item_attr(item, fgcolor=color)

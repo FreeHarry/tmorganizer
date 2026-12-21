@@ -21,6 +21,8 @@ from tmorganizer.ui import imglib
 
 
 class BaseList(VListCtrl):
+    """Virtual list with the project images, styles and column sizing."""
+
     def __init__(
         self,
         parent: wx.Window,
@@ -55,13 +57,14 @@ class BaseList(VListCtrl):
 
     @override
     def OnGetItemAttr(self, item: int) -> wx.ItemAttr | None:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         color = conf.FG_COLOR_DEFAULT
         return self.get_item_attr(item, fgcolor=color)
 
     # ========== #
 
     def key_stroke(self, evt: wx.KeyEvent) -> None:
+        """Fit the column widths with Ctrl+Q."""
         key = evt.GetKeyCode()
         if evt.ControlDown() and key == ord("Q"):
             self.calc_column_width()
@@ -71,16 +74,19 @@ class BaseList(VListCtrl):
     # ========== #
 
     def interrupt_if_new_task(self) -> None:
+        """Interrupt a running background task of the list."""
         if self.lrt_scheduler:
             self.lrt_scheduler.interrupt(wx_yield=True)
 
     def column_sort_wrapper(
         self, dataagent: DataAgent, column_sorter: Sorter
     ) -> object:
+        """Interrupt a running background task before sorting."""
         self.interrupt_if_new_task()
         return super().column_sort_wrapper(dataagent, column_sorter)
 
     def calc_column_width(self, cols: Container[int] | None = None) -> None:
+        """Fit the widths of ``cols``, or of all columns, to their content."""
         if cols is None:
             cols = []
         self.Freeze()

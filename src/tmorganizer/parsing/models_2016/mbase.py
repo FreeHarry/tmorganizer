@@ -1,4 +1,4 @@
-"""Base of the LMM (life and ministry meeting) models, 2016 to 2024."""
+"""Base of the LMM (life and ministry meeting) models, 2016 to 2023."""
 
 from tmorganizer.core.units import MNode, Node
 from tmorganizer.parsing.pbase import PatternSpec, TpmPattern
@@ -68,5 +68,5 @@ class TpmLmmBase:
     # ========== #
 
     def determine_atype(self, topnode: Node) -> None:
-        """Determine the assignment type of *topnode* and its subnodes."""
+        """Determine the assignment type of ``topnode`` and its subnodes."""
         self._determine_fixed_atype(topnode)

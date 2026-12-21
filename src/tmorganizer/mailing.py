@@ -80,7 +80,7 @@ LOG_INDENT = 31
 
 
 def get_notify_subject() -> str:
-    """Returns the notification subject to the current active language."""
+    """Return the notification subject of the active language."""
     default = _("! Notification to your Assignment !")
     return conf.opt["email/notifySubj"].setdefault(
         conf.transl.language, default
@@ -88,7 +88,7 @@ def get_notify_subject() -> str:
 
 
 def get_notify_msg() -> str:
-    """Returns the notification message to the current active language."""
+    """Return the notification message of the active language."""
     return conf.opt["email/notifyMsg"].setdefault(
         conf.transl.language, conf.NOTIFY_MSG_HTML
     )
@@ -109,7 +109,7 @@ def set_notify_msg(msg: str) -> None:
 
 
 class MsgStream:
-    """Pseudo file like object."""
+    """A file-like log target that keeps the text for the report."""
 
     def __init__(self) -> None:
         self.stream: list[str] = []
@@ -118,6 +118,7 @@ class MsgStream:
     # ========== #
 
     def get_stream(self) -> str:
+        """Return all text written since the last truncate."""
         return "".join(self.stream + self.buf)
 
     def write(self, s: str) -> None:
@@ -137,6 +138,7 @@ class MsgStream:
         self.buf = []
 
     def read_and_flush(self) -> str:
+        """Return the text written since the last call and keep it."""
         s = "".join(self.buf)
         self.stream.extend(self.buf)
         self.buf = []
@@ -180,6 +182,8 @@ _globalcomment = [""]
 
 
 class Email:
+    """An SMTP session over SSL for sending mails."""
+
     def __init__(self, host: str, port: int, username: str = "") -> None:
         self.host = host
         self.port = port
@@ -196,9 +200,10 @@ class Email:
     # ========== #
 
     def login(self, emailadress: str, password: str) -> None:
+        """Connect and log in with the local part of the address."""
         user = emailadress.split("@")[0]
-        server = smtplib.SMTP_SSL(host=self.host)
-        server.connect(self.host, self.port)
+        # Given a host, the constructor already connects
+        server = smtplib.SMTP_SSL(self.host, self.port)
         server.login(user, password)
         self.server = server
         log(
@@ -208,6 +213,7 @@ class Email:
         )
 
     def quit(self) -> None:
+        """Close the server connection; a lost connection is fine."""
         with contextlib.suppress(smtplib.SMTPServerDisconnected):
             self.__get_server().quit()
         log(logger.info, "Quit server connection")
@@ -220,7 +226,11 @@ class Email:
         subject: str,
         msg_part: MIMEText,
         ics_part: MIMEText | None = None,
-    ) -> None:
+    ) -> bool:
+        """Send the message, with the ics part attached; return success.
+
+        A failure is logged, so that the next mails can still go out.
+        """
         toaddr_list = ubase.splitname(toaddr, ",")
         outer = MIMEMultipart("mixed")
         outer["Subject"] = subject.strip()
@@ -250,6 +260,7 @@ class Email:
                     fromaddr, ", ".join(toaddr_list)
                 ),
             )
+            return True
         except (OSError, ValueError):
             err = traceback.format_exc(limit=0)
             log(
@@ -259,9 +270,12 @@ class Email:
                     fromaddr, ", ".join(toaddr_list)
                 ),
             )
+            return False
 
 
 class EmailNotification(Email):
+    """Notify students of their assignments by e-mail."""
+
     _find_options = re.compile(r"(.*)\$([0-9]*)\:?([0-9]*)\??([0-9]*)$")
 
     def __init__(self, parent: BaseFrame | wx.Frame) -> None:
@@ -285,9 +299,9 @@ class EmailNotification(Email):
         linesep: str = "\n",
         mapping: dict | None = None,
     ) -> str:
-        """Rules for line wrap and indentation ...
+        """Return ``msg`` with variables replaced, wrapped by its line rules.
 
-        These rules allows to set the line length and the hanging indentation
+        These rules allow to set the line length and the hanging indentation
         for pure text messages. It makes it possible to control the line length
         even when using variables, because it can have a variable length.
         Moreover there is a chance to ignore a single line (and also its
@@ -311,7 +325,6 @@ class EmailNotification(Email):
         - A complete line with variable, line wrapping and line skipping might
           look like: "COMMENT: $n_comment $79:9?2"
         """
-
         if mapping is None:
             mapping = {}
         self.replacer.set_mapping(mapping)
@@ -381,6 +394,7 @@ class EmailNotification(Email):
         return text
 
     def form_html(self, msg: str, mapping: dict | None = None) -> str:
+        """Return the html message ``msg`` with its variables replaced."""
         if mapping is None:
             mapping = {}
         self.html_replacer.set_mapping(mapping)
@@ -390,6 +404,7 @@ class EmailNotification(Email):
     def form_ics(
         self, combi: Combi, mailfrom: str, mapping: dict | None = None
     ) -> str:
+        """Return the iCalendar entry for the node of ``combi``."""
         if mapping is None:
             mapping = {}
         dtform = "%Y%m%dT%H%M%SZ"
@@ -449,6 +464,14 @@ class EmailNotification(Email):
     def arrange_and_send(
         self, nodes: list, check_notify_state: bool = False
     ) -> bool | None:
+        """Let the user choose notifications for ``nodes`` and send them.
+
+        Return True if at least one mail was sent, False if none, and None if
+        the user cancelled or chose nothing.
+
+        :param check_notify_state: If True, preselect only nodes not notified
+            yet and ask before notifying again.
+        """
         combis = [n.get_as_combi() for n in nodes]
 
         # Get email password and save it to password buffer
@@ -603,14 +626,16 @@ class EmailNotification(Email):
                     )
                     log(logger.info, "Adding iCalendar (.ics) information")
 
-                self.send(
+                if not self.send(
                     conf.opt["email/address"],
                     mailto,
                     mailto_cc,
                     subject,
                     msg_part,
                     ics_part,
-                )
+                ):
+                    mailed_names_problems.append(name)
+                    continue
 
                 combi.n.notified.append(datetime.datetime.today())
                 mailed_names.append(name)
@@ -656,6 +681,7 @@ class EmailNotification(Email):
         return bool(mailed_names)
 
     def write_logfile(self) -> None:
+        """Append the log of this session to the e-mail logfile."""
         header = ""
         if (
             not conf.EMAIL_LOGFILE.exists()

@@ -68,5 +68,5 @@ class TpmLmmBase:
     # ========== #
 
     def determine_atype(self, topnode: Node) -> None:
-        """Determine the assignment type of *topnode* and its subnodes."""
+        """Determine the assignment type of ``topnode`` and its subnodes."""
         self._determine_fixed_atype(topnode)

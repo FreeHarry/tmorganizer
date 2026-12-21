@@ -25,6 +25,8 @@ if TYPE_CHECKING:
 
 
 class AllocationPanel(wx.Panel):
+    """Panel with the allocation list, its search field and filter button."""
+
     def __init__(self, parent: BaseFrame) -> None:
         super().__init__(parent, -1)
 
@@ -67,10 +69,12 @@ class AllocationPanel(wx.Panel):
     # ========== #
 
     def search(self, evt: wx.CommandEvent) -> None:
+        """Update the list in the background after the search text changed."""
         self.lrt_scheduler.add_wx(self.parent.update_main_view, tree=False)
         evt.Skip()
 
     def select_group_and_typ(self, evt: wx.CommandEvent | None) -> None:
+        """Show the allocation filter dialog."""
         self.parent.show_alloc_filter_dialog(
             updatefunc=self.group_or_typ_is_changed
         )
@@ -78,6 +82,7 @@ class AllocationPanel(wx.Panel):
     # ========== #
 
     def popup_list(self, evt: wx.MouseEvent) -> None:
+        """Show the list menu, if the click hit no item."""
         pos = evt.GetPosition()
         sel = self.allocationlist.select_item_from_point(
             pos, on_item_label=True
@@ -106,6 +111,7 @@ class AllocationPanel(wx.Panel):
             evt.Skip()
 
     def popup_list_item(self, evt: wx.ListEvent) -> None:
+        """Show the menu of the clicked students."""
         popupmenu = wx.Menu()
 
         item = wx.MenuItem(popupmenu, -1, _("Multi-Allocate"))
@@ -140,6 +146,7 @@ class AllocationPanel(wx.Panel):
         evt.Skip()
 
     def multi_allocate(self, evt: wx.CommandEvent) -> None:
+        """Allocate the selected students, or all, to the selected nodes."""
         if not conf.p:
             return
 
@@ -149,11 +156,13 @@ class AllocationPanel(wx.Panel):
         self.parent.multi_allocate(data)
 
     def show_passive_students(self, evt: wx.CommandEvent) -> None:
+        """Toggle showing passive students."""
         state = conf.opt["alist/studentMode"] ^ 1
         conf.opt["alist/studentMode"] = state
         self.group_or_typ_is_changed()
 
     def show_student_manager(self, evt: wx.CommandEvent | None) -> None:
+        """Open the student manager with the selected students."""
         if not conf.p:
             return
 
@@ -169,6 +178,7 @@ class AllocationPanel(wx.Panel):
     def select_all_allocations_to_name(
         self, evt: wx.CommandEvent | None
     ) -> None:
+        """Select the tree nodes of the selected students."""
         names = self.allocationlist.get_selections_names()
         if not names:
             return
@@ -178,6 +188,7 @@ class AllocationPanel(wx.Panel):
     def select_all_allocations_to_famname(
         self, evt: wx.CommandEvent | None
     ) -> None:
+        """Select the tree nodes of the families of the selected students."""
         data = self.allocationlist.get_selections_data()
         if not data:
             return
@@ -188,10 +199,15 @@ class AllocationPanel(wx.Panel):
     # ========== #
 
     def group_or_typ_is_changed(self) -> None:
+        """Update the views in the background after a filter changed."""
         # Update list with new filter.
         self.lrt_scheduler.add_wx(self.parent.update_main_view, tree=False)
 
     def update_list(self) -> None:
+        """Fill the list with the filtered students and their last nodes.
+
+        The scheduler may interrupt it for a newer update.
+        """
         categories = conf.get_active_project().properties["categories"]
 
         # Build name filter function; filters can separated with "|"

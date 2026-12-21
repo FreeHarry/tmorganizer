@@ -1,4 +1,4 @@
-"""Performs auto update the TMOrganizer binary application on MS-Windows."""
+"""Automatic update of the binary application on Windows."""
 
 import logging
 import os

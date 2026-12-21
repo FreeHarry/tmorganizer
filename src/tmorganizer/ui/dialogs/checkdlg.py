@@ -1,4 +1,4 @@
-"""Contains an checklistbox panel, dialog and popup window."""
+"""A check list as panel, dialog and popup window."""
 
 from __future__ import annotations
 
@@ -20,6 +20,8 @@ if TYPE_CHECKING:
 
 
 class CheckPanel(wx.Panel):
+    """Check list with a button to check or uncheck all."""
+
     def __init__(
         self, parent: CheckDialog | CheckPopup, choices: list | None = None
     ) -> None:
@@ -53,11 +55,13 @@ class CheckPanel(wx.Panel):
     # ========== #
 
     def list_box_left_up(self, evt: wx.MouseEvent) -> None:
+        """Toggle all items with Ctrl+click."""
         if evt.ControlDown():
             self.check_all()
         evt.Skip()
 
     def check_all(self, evt: wx.CommandEvent | None = None) -> None:
+        """Check all items, or uncheck them if all are checked."""
         total = self.lcb1.GetCount()
         checked = len(self.get_selection())
         item_state = checked < total
@@ -74,6 +78,8 @@ class CheckPanel(wx.Panel):
 
 
 class CheckDialog(wx.Dialog):
+    """Dialog with a check list."""
+
     def __init__(
         self,
         parent: wx.Window,
@@ -146,6 +152,11 @@ class CheckDialog(wx.Dialog):
 
 
 class CheckPopup(wx.PopupTransientWindow):
+    """Popup with a check list.
+
+    :param endfunc: Called with the checked items at closing.
+    """
+
     def __init__(
         self,
         parent: wx.Window,
@@ -158,8 +169,6 @@ class CheckPopup(wx.PopupTransientWindow):
 
         self.parent = parent
 
-        # A given function, taking one arg (a list of current selections). it
-        # will be called at closing the popup window.
         self.endfunc = endfunc
 
         self.check_panel = CheckPanel(self, choices)
@@ -182,13 +191,14 @@ class CheckPopup(wx.PopupTransientWindow):
 
     @override
     def OnDismiss(self) -> None:
-        """Overwrites original wx-method from wx.PopupTransientWindow."""
+        """Pass the checked items to the end function."""
         if self.endfunc:
             self.endfunc(self.check_panel.get_selection())
 
     # ========== #
 
     def key_stroke(self, evt: wx.KeyEvent) -> None:
+        """Close with Return or Escape."""
         key = evt.GetKeyCode()
         if key == wx.WXK_RETURN or key == wx.WXK_ESCAPE:
             self.Dismiss()

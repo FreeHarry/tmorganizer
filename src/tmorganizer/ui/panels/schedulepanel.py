@@ -31,6 +31,8 @@ if TYPE_CHECKING:
 
 
 class SchedulePanel(wx.Panel):
+    """Panel with the schedule tree and its node commands."""
+
     def __init__(self, parent: BaseFrame) -> None:
         super().__init__(parent, -1)
 
@@ -60,6 +62,7 @@ class SchedulePanel(wx.Panel):
     # ========== #
 
     def key_stroke(self, evt: wx.KeyEvent) -> None:
+        """Handle the shortcuts for copy, cut, paste, delete and edit."""
         key = evt.GetKeyCode()
         if evt.ControlDown():
             if key == ord("C"):
@@ -81,6 +84,7 @@ class SchedulePanel(wx.Panel):
     # ========== #
 
     def popup_tree(self, evt: wx.dataview.DataViewEvent) -> None:
+        """Show the context menu of the tree."""
         win = self.scheduletree
         win.SetFocus()
 
@@ -186,6 +190,7 @@ class SchedulePanel(wx.Panel):
         evt.Skip()
 
     def sel_changed(self, evt: wx.dataview.DataViewEvent) -> None:
+        """Update the other views after the selection changed."""
         if (
             not self.scheduletree.IsFrozen()
             and not self.scheduletree.is_dragging()
@@ -207,6 +212,7 @@ class SchedulePanel(wx.Panel):
     def edit_nodes(
         self, evt: wx.CommandEvent | wx.dataview.DataViewEvent | None
     ) -> None:
+        """Edit the selected nodes in the node dialog."""
         nodes = self.scheduletree.get_selected_levels_data()
         if not nodes:
             return
@@ -221,6 +227,7 @@ class SchedulePanel(wx.Panel):
         dlg.Destroy()
 
     def swap_nodes(self, evt: wx.CommandEvent | None) -> None:
+        """Swap the two selected nodes."""
         nodes = self.scheduletree.get_selected_levels_data()
         if len(nodes) != 2 or not self.scheduletree.swap_nodes(*nodes):
             return
@@ -233,6 +240,7 @@ class SchedulePanel(wx.Panel):
         self.parent.set_modify(True)
 
     def block_node(self, evt: wx.CommandEvent | None) -> None:
+        """Block the selected meeting; optionally clear its names."""
         nodes = self.scheduletree.get_selected_levels_data()
         if not nodes:
             return
@@ -250,6 +258,7 @@ class SchedulePanel(wx.Panel):
         )
         dlg.disable_mtyp_and_dates_edit()
         if dlg.ShowModal() != wx.ID_OK:
+            dlg.Destroy()
             return
 
         comment = dlg.get_comment()
@@ -288,6 +297,7 @@ class SchedulePanel(wx.Panel):
         self.parent.set_modify(True)
 
     def add_new_meetings(self, evt: wx.CommandEvent | None) -> None:
+        """Add meetings from a model, defaulting to the selected dates."""
         # Determine low and high date, if there is data
         cursel = sorted(
             self.scheduletree.get_selected_levels_data(),
@@ -342,6 +352,7 @@ class SchedulePanel(wx.Panel):
         dlg.Destroy()
 
     def save_as_meeting_model(self, evt: wx.CommandEvent | None) -> None:
+        """Save the selected meeting as a meeting model."""
         node = self.scheduletree.get_selected_level_data()
         if not isinstance(node, units.MNode):
             return
@@ -373,6 +384,7 @@ class SchedulePanel(wx.Panel):
                     wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION,
                 )
                 if msgdlg.ShowModal() != wx.ID_YES:
+                    dlg.Destroy()
                     return
 
             newmnode = node.get_deepcopy()
@@ -394,6 +406,7 @@ class SchedulePanel(wx.Panel):
         dlg.Destroy()
 
     def paste_new_nodes(self, evt: wx.CommandEvent | None) -> None:
+        """Insert new empty nodes at the selected node."""
         node = self.scheduletree.get_selected_level_data()
         if not node:
             return
@@ -431,6 +444,7 @@ class SchedulePanel(wx.Panel):
         self.parent.set_modify(True)
 
     def duplicate_nodes(self, evt: wx.CommandEvent | None) -> None:
+        """Duplicate the selected assignments for another room."""
         nodes = self.scheduletree.get_selected_levels_data()
         if not nodes:
             return
@@ -464,6 +478,7 @@ class SchedulePanel(wx.Panel):
             msgdlg.ShowModal()
 
     def delete_nodes(self, evt: wx.CommandEvent | None) -> None:
+        """Clear the selected nodes, or delete them after a second query."""
         nodes = self.scheduletree.get_selected_levels_data()
         if not nodes:
             return
@@ -524,6 +539,10 @@ class SchedulePanel(wx.Panel):
     def copy_nodes(
         self, evt: wx.CommandEvent | None, do_copy: bool = True
     ) -> None:
+        """Put the selected top nodes into the copy buffer.
+
+        :param do_copy: False marks them as cut; pasting then moves them.
+        """
         topnodes = self.scheduletree.get_selected_top_levels_data()
         if not topnodes:
             return
@@ -543,9 +562,11 @@ class SchedulePanel(wx.Panel):
         self.copybuf = (topnodes, do_copy)
 
     def cut_nodes(self, evt: wx.CommandEvent | None) -> None:
+        """Put the selected top nodes into the copy buffer, to move them."""
         self.copy_nodes(None, False)
 
     def paste_nodes(self, evt: wx.CommandEvent | None) -> None:
+        """Paste the buffered nodes before, in or after the selected node."""
         node = self.scheduletree.get_selected_level_data()
         if not self.copybuf or not node:
             return
@@ -601,6 +622,7 @@ class SchedulePanel(wx.Panel):
         self.parent.set_modify(True)
 
     def send_email_notification(self, evt: wx.CommandEvent | None) -> None:
+        """Send notifications for the selected nodes."""
         nodes = self.scheduletree.get_selected_levels_data()
         server = mailing.EmailNotification(self.parent)
         if server.arrange_and_send(nodes, True):
@@ -608,10 +630,12 @@ class SchedulePanel(wx.Panel):
             self.parent.set_modify(True)
 
     def copy_assignment_to_clp(self, evt: wx.CommandEvent | None) -> None:
+        """Copy the info of the selected nodes to the clipboard."""
         nodes = self.scheduletree.get_selected_levels_data()
         ubase.set_clipbrd_text("\n".join(n.get_info_str() for n in nodes))
 
     def show_names_in_student_manager(self, evt: wx.CommandEvent) -> None:
+        """Open the student manager with the names of the selection."""
         names = []
         for node in self.scheduletree.get_selected_levels_data():
             if node.has_name():
@@ -627,6 +651,7 @@ class SchedulePanel(wx.Panel):
             dlg.Destroy()
 
     def show_ass_in_student_manager(self, evt: wx.CommandEvent | None) -> None:
+        """Open the student manager with the assistants of the selection."""
         names = []
         for node in self.scheduletree.get_selected_levels_data():
             if node.assistants:
@@ -644,6 +669,7 @@ class SchedulePanel(wx.Panel):
     # ========== #
 
     def choose_print_template(self, evt: wx.CommandEvent | None) -> None:
+        """Print the selected nodes."""
         nodes = self.scheduletree.get_selected_levels_data()
         title = _("Print")
         prtmp = printing.PrintTemplate(self, title, nodes)
@@ -651,19 +677,21 @@ class SchedulePanel(wx.Panel):
 
     ### TESTING NEW PRINT FUNCTIONALITY ###
     def choose_print_template_new(self, evt: wx.Event) -> None:
+        """Print the selected nodes with the Jinja templates; experimental."""
         nodes = self.scheduletree.get_selected_levels_data()
         title = _("Print")
         prtmp = printing.PrintTemplate(self, title, nodes)
         prtmp.print_it_new()
 
-    ### TESTING NEW PRINT FUNCTIONALITY ###
     def print_range(self, evt: wx.CommandEvent | None) -> None:
+        """Print the whole weeks of the selected nodes."""
         nodes = self.scheduletree.get_selected_levels_data()
         title = _("Print range")
         prtmp = printing.PrintTemplate(self, title, nodes)
         prtmp.print_it(whole_weeks=True)
 
     def save_as_xml_file(self, evt: wx.CommandEvent | None) -> None:
+        """Save the selected nodes as print XML."""
         nodes = self.scheduletree.get_selected_levels_data()
         title = _("Save as XML file")
         prtmp = printing.PrintTemplate(self, title, nodes)
@@ -672,6 +700,7 @@ class SchedulePanel(wx.Panel):
     # ========== #
 
     def print_submenu(self, popupmenu: wx.Menu) -> None:
+        """Fill ``popupmenu`` with the print commands."""
         item = wx.MenuItem(popupmenu, -1, _("Print...") + "\tCtrl+P")
         popupmenu.Append(item)
         self.parent.Bind(wx.EVT_MENU, self.choose_print_template, item)
@@ -688,6 +717,7 @@ class SchedulePanel(wx.Panel):
     def update_tree(
         self, year: int | None, meeting_types: list | None = None
     ) -> None:
+        """Show the meetings of ``year``, filtered by ``meeting_types``."""
         if meeting_types is None:
             meeting_types = []
         meetings = []
@@ -699,6 +729,7 @@ class SchedulePanel(wx.Panel):
         self.update_statusbar_info_to_item()
 
     def update_statusbar_info_to_item(self) -> None:
+        """Show path and id of the selected node in the status bar."""
         sel = self.scheduletree.GetSelections()
         path = ""
         ridstr = _("None")
@@ -731,6 +762,12 @@ class SchedulePanel(wx.Panel):
         pmode: int,
         show_err_msg: bool = False,
     ) -> tuple[units.Node, int] | tuple[None, None]:
+        """Return the parent and position for pasting at ``node``.
+
+        :param pmode: 0 before, 1 in, 2 after ``node``.
+        :param show_err_msg: Tell the user if ``pmode`` is not allowed there.
+        :return: (parent, position), or (None, None) if not allowed.
+        """
         reference: tuple[units.Node, int] | tuple[None, None] = (None, None)
         if isinstance(node.parent, units.JNode):
             pass  # forbid paste into a jnode!

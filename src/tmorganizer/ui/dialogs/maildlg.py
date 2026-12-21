@@ -1,4 +1,4 @@
-"""Shows a dialog for sending student notifications."""
+"""A dialog to choose and send student notifications."""
 
 from __future__ import annotations
 
@@ -66,6 +66,7 @@ COLUMNS = (
 
 
 def get_students_name_and_email(data: Combi) -> str:
+    """Return the student of the node with the e-mail address."""
     name = data.n.get_name_str()
     if not name:
         return ""
@@ -73,6 +74,7 @@ def get_students_name_and_email(data: Combi) -> str:
 
 
 def get_assistant_names_and_emails(data: Combi) -> str:
+    """Return the assistants of the node with their e-mail addresses."""
     assistants = [
         f"{a.get_name_str()} [{a.mailto}]"
         for a in data.n.get_assistant_students()
@@ -85,6 +87,8 @@ def get_assistant_names_and_emails(data: Combi) -> str:
 
 
 class NotifyList(baselist.BaseList):
+    """List of the notifications to send."""
+
     def __init__(self, parent: MailDialog) -> None:
         super().__init__(parent, COLUMNS, size=dlu(parent, (170, 115)))
 
@@ -95,12 +99,18 @@ class NotifyList(baselist.BaseList):
 
     @override
     def OnGetItemImage(self, item: int) -> int:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         data = self.get_data_from_index(item)
         return data.n.get_gui_img()
 
 
 class MailDialog(wx.Dialog):
+    """Dialog to choose the notifications, the password and a comment.
+
+    :param combis: The node-student combinations to notify.
+    :param auto_select: Select all notifications at start.
+    """
+
     def __init__(
         self,
         parent: BaseFrame | wx.Frame,
@@ -198,6 +208,7 @@ class MailDialog(wx.Dialog):
     # ========== #
 
     def show_comment_field(self, evt: wx.CommandEvent | None = None) -> None:
+        """Show or hide the global comment field."""
         state = not self.tc1.IsShown()
         label = self.btn_com.GetLabel()[1:]
         self.btn_com.SetLabel(("▼" if state else "▲") + label)
@@ -208,6 +219,7 @@ class MailDialog(wx.Dialog):
         self.Refresh()
 
     def commit(self, evt: wx.CommandEvent) -> None:
+        """Close with OK, if at least one notification is selected."""
         if self.notifylist.GetSelectedItemCount():
             self.close_window(evt, wx.ID_OK)
         else:

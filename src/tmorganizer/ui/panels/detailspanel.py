@@ -1,4 +1,4 @@
-"""Builds the details panel that is shown on the mainview."""
+"""The details panel of the main view."""
 
 from __future__ import annotations
 
@@ -19,6 +19,8 @@ if TYPE_CHECKING:
 
 
 class DetailsPanel(wx.Panel):
+    """HTML view of the details of the current selection."""
+
     def __init__(
         self,
         parent: BaseFrame | wx.SplitterWindow,
@@ -49,6 +51,7 @@ class DetailsPanel(wx.Panel):
     # ========== #
 
     def key_stroke(self, evt: wx.KeyEvent) -> None:
+        """Copy the selected text with Ctrl+C."""
         key = evt.GetKeyCode()
         # Only the HtmlWindow binds this handler.
         if (
@@ -63,6 +66,7 @@ class DetailsPanel(wx.Panel):
     # ========== #
 
     def set_page(self, html: str) -> None:
+        """Show ``html``, adapted to the theme."""
         html = theme.adapt_html(html)
         if isinstance(self.webview, wx.html.HtmlWindow):
             self.webview.SetPage(html)

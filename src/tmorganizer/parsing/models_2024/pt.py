@@ -9,10 +9,10 @@ from tmorganizer.parsing.pbase import NODE_MARK, TpmPattern, re_search
 
 
 class TpmLmm(TpmLmmBase):
-    """Tree model parser."""
+    """Tree model of the Portuguese workbook."""
 
     def __init__(self) -> None:
-        # Define language specific months; the list must be exakt 12 items
+        # Define language specific months; the list must be exactly 12 items
         # long! These strings are also treated as regular expressions.
         self.months = [
             "Janeiro",

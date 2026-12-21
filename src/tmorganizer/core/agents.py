@@ -1,4 +1,4 @@
-"""Stores the agent objects for usage in this package."""
+"""Agents that link students and nodes, like the allocator."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ if TYPE_CHECKING:
 
 
 def get_allocator(data: Allocator | units.Student | units.Node) -> Allocator:
-    """Return *data* as an Allocator."""
+    """Return ``data`` as an Allocator."""
     if isinstance(data, Allocator):
         return data
     elif isinstance(data, units.Student):
@@ -32,15 +32,17 @@ def get_allocator(data: Allocator | units.Student | units.Node) -> Allocator:
 
 
 class Allocator:
+    """Allocation agent between a student and a node."""
+
     def __init__(
         self,
         student: units.Student,
         node: units.Node | None,
     ) -> None:
-        """Represent an allocation agent between a student and a node.
+        """Link ``student`` to ``node``; allocation data starts empty.
 
-        :param student: instance of class Student.
-        :param node: instance or inheritance of class Node. If it is None, an
+        :param student: Instance of class Student.
+        :param node: Instance or inheritance of class Node. If it is None, an
             empty Node will be created and set automatically.
         """
         self.s = student
@@ -56,7 +58,7 @@ class Allocator:
     def detect_estimated_next_alloc(self, student_num: int) -> None:
         """Detect and set the estimated next allocation.
 
-        :param student_num: number of students for calculating the next
+        :param student_num: Number of students for calculating the next
             allocation.
         """
         prio = self.s.get_prio_abs()
@@ -71,8 +73,8 @@ class Allocator:
 
         Allocations count in both directions, name to assistant and back.
 
-        :param name: the name of the other student.
-        :param meetings: instance of class Meetings.
+        :param name: The name of the other student.
+        :param meetings: Instance of class Meetings.
         """
         nodes = meetings.get_nodes2common_allocations(name, self.s.name, True)
         self.common_alloc = sorted([n.get_dt() for n in nodes], reverse=True)
@@ -84,11 +86,11 @@ class Allocator:
     # ========== #
 
     def get_dist2next_alloc(self) -> datetime.timedelta:
-        """Returns the time from the last allocation until today."""
+        """Return the time from the last allocation until today."""
         return datetime.datetime.today() - self.last_alloc
 
     def get_dist2next_alloc_str(self) -> str:
-        """Same as get_dist2next_alloc(), but returns it as string."""
+        """Return the distance to the next allocation as text."""
         if self.last_alloc >= conf.MIN_DATE:
             days = -self.get_dist2next_alloc().days
             msg = ngettext("{num:+d} day", "{num:+d} days", abs(days))
@@ -96,11 +98,11 @@ class Allocator:
         return _("Overdue")
 
     def get_estimated_next_alloc(self) -> datetime.datetime:
-        """Returns the estimated datetime of the next allocation."""
+        """Return the estimated datetime of the next allocation."""
         return self.estimated_next_alloc
 
     def get_estimated_next_alloc_str(self) -> str:
-        """Returns the estimated datetime of the next allocation as string."""
+        """Return the estimated datetime of the next allocation as string."""
         if self.estimated_next_alloc >= conf.MIN_DATE:
             if self.estimated_next_alloc < datetime.datetime.today():
                 return _("Overdue")
@@ -108,13 +110,13 @@ class Allocator:
         return ""
 
     def get_last_common_alloc_str(self) -> str:
-        """Returns the last common allocation as datetime string."""
+        """Return the last common allocation as datetime string."""
         if self.last_common_alloc >= conf.MIN_DATE:
             return ubase.uts(self.last_common_alloc, conf.DATE_FORM_STD)
         return ""
 
     def get_common_alloc_str(self) -> str:
-        """Returns the common allocations as datetime strings."""
+        """Return the common allocations as datetime strings."""
         if self.common_alloc:
             dates = ", ".join(
                 ubase.uts(n, conf.DATE_FORM_STD) for n in self.common_alloc
@@ -128,23 +130,21 @@ class Allocator:
 
 
 class Combi:
+    """A node and its student in one object, as ``n`` and ``s``."""
+
     def __init__(
         self,
         student: units.Student,
         node: units.Node,
         deepcopy: bool = False,
     ) -> None:
-        """Combines a node and a student object in one single object.
+        """Combine ``student`` and ``node``, optionally as deep copies.
 
-        You can access specific attributes directly with self.n and self.s
-        respectively Node and Student.
-
-        :param student: instance of class Student.
-        :param node: instance or inheritance of class Node.
-        :param deepcopy: if True, make a deepcopy from node and student object
+        :param student: Instance of class Student.
+        :param node: Instance or inheritance of class Node.
+        :param deepcopy: If True, make a deepcopy from node and student object
             while building the combi object. If False, it offers access to the
-            original node and student object, so modifications apply to
-            them.
+            original node and student object, so modifications apply to them.
         """
         if deepcopy:
             self.s = student.get_deepcopy()
@@ -168,7 +168,7 @@ class Combi:
     ) -> dict[str, str] | list[tuple[str, str]]:
         """Return the unique attributes of node and student as pairs.
 
-        :param as_dict: if True, return it as a dict.
+        :param as_dict: If True, return it as a dict.
         """
         unique_attr: list[tuple[str, str]] = []
 

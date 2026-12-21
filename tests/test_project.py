@@ -90,6 +90,23 @@ def test_save_as_other_file(proj: project.Project, tmp_path: Path) -> None:
     assert zipfile.is_zipfile(other)
 
 
+def test_failed_save_keeps_old_file(
+    proj: project.Project, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    fname = factory.present(proj.fname)
+    before = Path(fname).read_bytes()
+
+    def fail(zfile_obj: zipfile.ZipFile) -> None:
+        raise OSError("disk full")
+
+    monkeypatch.setattr(proj, "write_mblocker", fail)
+    assert proj.save() is None
+    assert Path(fname).read_bytes() == before
+    assert sorted(p.name for p in Path(fname).parent.iterdir()) == [
+        Path(fname).name
+    ]
+
+
 def test_invalid_file_raises(tmp_path: Path) -> None:
     path = tmp_path / "bad.tmo"
     path.write_text("no zip", encoding="utf-8")
@@ -277,6 +294,19 @@ def test_upgrade_from_1_3(tmp_path: Path) -> None:
     assert factory.kind(nodes[6], units.JNode).study_src == "be"
     assert p.mmodels.models["old"].mtyp == "old"
     assert "atype_rel" not in p.properties["categories"].__dict__
+
+
+def test_upgrade_without_legacy_attributes(tmp_path: Path) -> None:
+    m = old_meeting()
+    for node in m.iter_all(include_self=True):
+        for attr in ("block", "sdone", "edone"):
+            node.__dict__.pop(attr, None)
+    path = tmp_path / "old.tmo"
+    write_old(path, "1.6.0", [], [m])
+    p = project.Project(str(path))
+    assert p.read()
+    assert len(p.meetings) == 1
+    assert not p.mblocker.blockers
 
 
 def test_upgrade_assigns_study_sources(tmp_path: Path) -> None:

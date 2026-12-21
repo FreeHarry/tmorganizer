@@ -1,4 +1,4 @@
-"""Shows an conflict warning dialog."""
+"""The conflict check and its warning dialog."""
 
 from __future__ import annotations
 
@@ -58,6 +58,11 @@ COLUMNS = (
 
 
 class ConflictData:
+    """One conflict of a node and a name.
+
+    :param ctyp: The conflict type, see ``conf.CONFLICT_TYPES``.
+    """
+
     def __init__(
         self,
         ctyp: int,
@@ -75,6 +80,7 @@ class ConflictData:
     # ========== #
 
     def get_name2typ(self) -> str:
+        """Return the name; family conflicts bracket the family name."""
         if self.ctyp == 2:
             name = (f"[{self.name[0]}]", self.name[1])
         else:
@@ -82,6 +88,7 @@ class ConflictData:
         return ubase.dispname(name)
 
     def get_conflict_msg(self) -> str:
+        """Return the warning text, with absence or allocation message."""
         if self.ctyp < 3:
             return conf.CONFLICT_TYPES[self.ctyp]
         elif self.ctyp == 3 and self.student:
@@ -103,6 +110,8 @@ class ConflictData:
 
 
 class ConflictList(baselist.BaseList):
+    """List of conflicts with an icon per conflict type."""
+
     def __init__(self, parent: ConflictDialog) -> None:
         super().__init__(
             parent,
@@ -118,7 +127,7 @@ class ConflictList(baselist.BaseList):
 
     @override
     def OnGetItemImage(self, item: int) -> int:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         data = self.get_data_from_index(item)
         mnemonic = ""
         if data.is_assistant:
@@ -136,6 +145,8 @@ class ConflictList(baselist.BaseList):
 
 
 class ConflictDialog(wx.Dialog):
+    """Dialog that shows the conflicts and asks whether to allocate."""
+
     def __init__(self, parent: wx.Window, title: str, conflicts: list) -> None:
         super().__init__(
             parent,
@@ -216,10 +227,18 @@ class ConflictDialog(wx.Dialog):
 def find_conflicts(
     parent: wx.Window | None, *newnodes: Node, **kwargs: bool
 ) -> bool:
-    """Returns True if there are conflicts and otherwise False."""
+    """Return True if the user stops the allocation of ``newnodes``.
+
+    Without ``parent``, any conflict stops it; else the user decides in a
+    dialog.
+
+    :param newnodes: One node to allocate, or two to swap.
+    :param kwargs: ``ign_amsg`` ignores the allocation messages.
+    :raises ValueError: For more than two nodes.
+    """
     ign_amsg = kwargs.get("ign_amsg")
     if len(newnodes) > 2:
-        raise Exception("More than 2 nodes currently not supported!")
+        raise ValueError("More than 2 nodes currently not supported!")
 
     names2newnode = []
     for newnode in newnodes:
@@ -325,8 +344,9 @@ def find_conflicts(
             title = _("Warnings when allocating")
 
         dlg = ConflictDialog(parent, title, conflictdata)
-        if dlg.ShowModal() != wx.ID_OK:
-            return True
+        answer = dlg.ShowModal()
         dlg.Destroy()
+        if answer != wx.ID_OK:
+            return True
 
     return False

@@ -27,7 +27,7 @@ def read_csv(
     """Read the given ``csv-file`` with ``row_visitor``.
 
     The ``row_visitor`` takes a row and returns its processed cells, or
-    `None` to skip the row.
+    ``None`` to skip the row.
 
     Return a two-dimensional list of processed rows.
     """
@@ -327,7 +327,8 @@ def write_nwscheduler_csv_public_speakers(
     # Collect public talks by student.
     talks_by_student = {}
     topics = conf.get_active_project().properties["topics"].get(category, [])
-    topics_map = {topic: idn for idn, topic in enumerate(topics)}
+    # Topic ids count from 1, as in the topic catalog; 0 means none
+    topics_map = {topic: idn for idn, topic in enumerate(topics, 1)}
     for node in nodes:
         if not node.title or node.is_empty():
             continue

@@ -110,6 +110,17 @@ def test_alloc_dialog_assistant_and_reader(
     assert not dlg.tc1.IsEnabled()
 
 
+def test_alloc_dialog_keeps_reader_mode(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    berta = student(("Birch", "Berta"))
+    read = next(n for n in week(0) if n.assistants.get(berta.name) == 2)
+    dlg = allocdlg.AllocDialog(frame)
+    dlg.init_work_mode(allocator(berta), allocator(read))
+    assert dlg.amodes[dlg.cmb2.GetSelection()][0] == "Reader"
+    assert dlg.is_unchanged()
+
+
 def test_alloc_dialog_unchanged_and_edits(
     frame: wx.Frame, proj: project.Project, modals: Modals
 ) -> None:
@@ -192,6 +203,30 @@ def test_drag_window_bitmaps(frame: wx.Frame, proj: project.Project) -> None:
         flush_events()
         assert win.get_size().width > 0
         win.Destroy()
+
+
+@pytest.mark.parametrize(
+    ("name", "unknown"), [(("Alder", "Anton"), False), (("Nobody", "No"), True)]
+)
+def test_drag_window_greys_unknown_student(
+    frame: wx.Frame,
+    proj: project.Project,
+    monkeypatch: pytest.MonkeyPatch,
+    name: tuple[str, str],
+    unknown: bool,
+) -> None:
+    calls: list[tuple[str, bool]] = []
+    bundle = dragging.imglib.bundle
+
+    def spy(path: str, disabled: bool = False) -> wx.BitmapBundle:
+        calls.append((path, disabled))
+        return bundle(path, disabled)
+
+    monkeypatch.setattr(dragging.imglib, "bundle", spy)
+    data = agents.get_allocator(units.Student(name))
+    target = dragging.TreeDropTarget(wx.ListCtrl(frame, style=wx.LC_REPORT))
+    dragging.DragWindow(frame, data, None, target).Destroy()
+    assert calls[0][1] is unknown
 
 
 def test_drag_events_and_targets(frame: wx.Frame) -> None:
@@ -312,6 +347,15 @@ def test_drop_inside_tree_swaps(
     tree.drop(drop_event(tree, item, outside=False))
     assert empty.name == ("Birch", "Berta")
     assert "Allocate 'Dogwood Dora' new" in modals.menus[-1]
+
+    # A dragged node without a student offers only its assistants
+    conversation.name = ("", "")
+    conversation.assistants = {("Dogwood", "Dora"): 1}
+    start(tree, tree, conversation)
+    modals.pick("Swap")
+    modals.push(wx.ID_CANCEL)
+    tree.drop(drop_event(tree, item, outside=False))
+    assert modals.menus[-1] == ["Swap", "", "Allocate 'Dogwood Dora' new"]
 
     conf.opt["warning/atSwapping"] = True
     monkeypatch.setattr(

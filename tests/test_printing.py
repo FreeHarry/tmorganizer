@@ -185,6 +185,9 @@ def test_print_without_status_and_colours(
     assert Path(f"{xsl}_no_colors.tmp").read_text(encoding="utf-8") == (
         "<fo:block />"
     )
+    # The converter has finished; its pdf went to the stored output path
+    assert converter == [str(out)]
+    assert out.read_bytes() == b"%PDF"
 
 
 def test_print_save_dialog_and_cancel(
@@ -242,6 +245,16 @@ def test_print_unknown_template_shows_error(
 ) -> None:
     printing.PrintTemplate(frame, "x", nodes).print_it("missing.xsl")
     assert modals.titles() == ["Print error: Printing template doesn't exist!"]
+
+
+def test_print_without_selected_template_shows_error(
+    frame: wx.Frame, nodes: list, modals: Modals
+) -> None:
+    modals.push(wx.ID_OK)
+    printing.PrintTemplate(frame, "x", nodes).print_it()
+    assert modals.titles()[-1] == (
+        "Print error: Printing template doesn't exist!"
+    )
 
 
 def test_print_cancel_template_choice(
@@ -440,7 +453,7 @@ def test_template_dialog_output_path(
     assert conf.opt["print/outputPaths"][path] == str(tmp_path / "x.pdf")
     modals.push(answer(""))
     dlg.set_output_path(None)
-    assert conf.opt["print/outputPaths"][path] == ""
+    assert path not in conf.opt["print/outputPaths"]
 
 
 def test_dates_dialog(frame: wx.Frame, proj: project.Project) -> None:

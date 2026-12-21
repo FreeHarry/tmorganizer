@@ -78,7 +78,7 @@ atexit.register(_remove_temp)
 
 
 def clear_colors(xsldata: str) -> str:
-    """Clears all fg-, bg- and border-colors from given xsldata."""
+    """Clear all fg-, bg- and border-colors from given xsldata."""
 
     def _sub(matchobj: re.Match) -> str:
         value = matchobj.group()
@@ -127,6 +127,8 @@ def get_top_nodes(nodes: Iterable[units.Node]) -> set[units.MNode]:
 
 
 class XMLBase:
+    """Build xml text line by line, indented by the nesting level."""
+
     def __init__(self, xmldata: list | None = None, indent: int = 2) -> None:
         if xmldata is None:
             xmldata = []
@@ -149,6 +151,10 @@ class XMLBase:
     def add(
         self, tag: str, text: str | None = None, attr: dict | None = None
     ) -> None:
+        """Add a line: an opening tag, an element with text, or a closing tag.
+
+        A tag starting with '/' closes; an empty tag adds an empty line.
+        """
         if attr is None:
             attr = {}
         if text is None and not attr:
@@ -175,15 +181,18 @@ class XMLBase:
             self.level += 1
 
     def reset_level(self) -> None:
+        """Reset the indentation level to the top."""
         self.level = 0
 
     def get_data(self) -> list:
+        """Return the lines built so far."""
         return self.data
 
 
 class ContextNode:
+    """A node of the context data for Jinja templates."""
+
     def __init__(self) -> None:
-        """Represent a node of the context data for Jinja templates."""
         self.children: list[ContextNode] = []
         self.data: dict = {}
         self.attr: dict = {}
@@ -200,6 +209,8 @@ class ContextNode:
 
 
 class PrintBase:
+    """Base of the printing jobs: run the converter and show the pdf."""
+
     def __init__(self, parent: wx.Window, title: str, data: list) -> None:
         self.parent = parent
         self.title = title
@@ -212,6 +223,7 @@ class PrintBase:
     # ========== #
 
     def _err_message(self, err: BaseException | str) -> None:
+        """Show ``err`` in an error message dialog."""
         msgdlg = wx.MessageDialog(
             self.parent, str(err), _("Print error"), wx.OK | wx.ICON_ERROR
         )
@@ -220,6 +232,10 @@ class PrintBase:
     def _print_xsl2pdf(
         self, templatepath: str | None, template_name: str, xmltext: str
     ) -> None:
+        """Convert ``xmltext`` with the xsl template into a pdf and open it.
+
+        Without a template path the xml is saved to a chosen file instead.
+        """
         if not templatepath:
             fdlg = wx.FileDialog(
                 self.parent,
@@ -236,14 +252,15 @@ class PrintBase:
             Path(xmlpath).write_text(xmltext, encoding="utf-8")
             return
 
+        xslpath = templatepath
         if self.ign_fgbgcolors:
             encoding = find_xml_encoding(templatepath)
             xsldata = clear_colors(
                 Path(templatepath).read_text(encoding=encoding)
             )
-            templatepath = f"{templatepath}_no_colors.tmp"
-            Path(templatepath).write_text(xsldata, encoding=encoding)
-            _temporary_paths.append(templatepath)
+            xslpath = f"{templatepath}_no_colors.tmp"
+            Path(xslpath).write_text(xsldata, encoding=encoding)
+            _temporary_paths.append(xslpath)
 
         # Detect the converter
         for searchpath in [conf.CONFIGDIR_USER, conf.CONFIGDIR]:
@@ -304,7 +321,7 @@ class PrintBase:
         # Open process with args:
         # CONVERTER, XMLFILE, XSLFILE, PDFFILE, LANG
         printlang = conf.opt["print/language"]
-        args = [converter, xmlpath, templatepath, pdfpath_temp, printlang]
+        args = [converter, xmlpath, xslpath, pdfpath_temp, printlang]
 
         # Prevent showing additional command window on WINNT platform.
         creationflags = 0
@@ -342,7 +359,7 @@ class PrintBase:
             echo("=" * 41)
             echo("")
             echo(f"Converter: '{converter}'")
-            echo(f"Template : '{templatepath}'")
+            echo(f"Template : '{xslpath}'")
             echo(f"Xml data : '{xmlpath}'")
             echo(f"Pdf temp : '{pdfpath_temp}'")
             echo(f"Pdf dest : '{pdfpath}'")
@@ -356,6 +373,7 @@ class PrintBase:
             for line in proc.stdout or ():
                 echo(line.rstrip())
                 wx.GetApp().Yield(onlyIfNeeded=False)
+            proc.wait()
 
             dlg.console.accept_mouse_input(True)
             if conf.opt["print/autoCloseStatus"]:
@@ -376,6 +394,10 @@ class PrintBase:
             proc = subprocess.Popen(  # noqa: S603
                 args, creationflags=creationflags
             )
+            # The pdf exists only once the converter is done
+            while proc.poll() is None:
+                wx.GetApp().Yield(onlyIfNeeded=True)
+                wx.MilliSleep(50)
 
         # Move pdf-file from tempdir to the target dir and open it with the
         # default app.
@@ -386,17 +408,19 @@ class PrintBase:
 
 
 class PrintTemplate(PrintBase):
+    """Print nodes with a meeting template."""
+
     def __init__(
         self,
         parent: NodeManager | SchedulePanel | wx.Frame,
         title: str,
         data: list,
     ) -> None:
-        """Prints a standard template.
+        """Hold the nodes to print.
 
-        :param parent: a widget object that works as a parent.
-        :param title: the title of the template.
-        :param data: a [unsorted] list of node objects.
+        :param parent: A widget object that works as a parent.
+        :param title: The title of the template.
+        :param data: A [unsorted] list of node objects.
         """
         super().__init__(parent, title, data)
 
@@ -405,6 +429,11 @@ class PrintTemplate(PrintBase):
     def _get_xmltext(
         self, template_head: str, selprio: int = 0, atypes: set | None = None
     ) -> str:
+        """Return the xml data of the project, students and meetings.
+
+        :param selprio: 0 selects all nodes; else only the given nodes.
+        :param atypes: If not empty, only nodes of these types are selected.
+        """
         if atypes is None:
             atypes = set()
         topnodes = get_top_nodes(self.data)
@@ -475,6 +504,10 @@ class PrintTemplate(PrintBase):
         return "".join(xml.get_data())
 
     def _get_context(self, selprio: int = 0, atypes: set | None = None) -> dict:
+        """Return the Jinja context of the project, students and meetings.
+
+        See :meth:`_get_xmltext` for the parameters.
+        """
         if atypes is None:
             atypes = set()
         topnodes = get_top_nodes(self.data)
@@ -539,9 +572,16 @@ class PrintTemplate(PrintBase):
         whole_weeks: bool = False,
         xml_output: bool = False,
     ) -> None:
+        """Let the user choose a template and print the nodes with it.
+
+        :param template: The template path; if empty, a dialog asks for it.
+        :param whole_weeks: If True, a dialog asks for the date range.
+        :param xml_output: If True, save the xml data instead of a pdf.
+        """
         usertempdir = ubase.get_abs_dir(
             conf.opt["print/userTempDir"], cwd=conf.CONFIGDIR_USER
         )
+        templatepath: str | None = None
         selprio = 0
         atypes = set()
 
@@ -563,7 +603,6 @@ class PrintTemplate(PrintBase):
         # Get the current template filename or an empty string, if xml is on
         if xml_output:
             template = ""
-            templatepath = None
         elif not template:
             # Collect templates; list like [(path, name, isstd), ..]
             templates = []
@@ -594,6 +633,10 @@ class PrintTemplate(PrintBase):
             if not Path(templatepath).is_file():
                 self._err_message(_("Printing template doesn't exist!"))
                 return
+        elif not xml_output:
+            # The template dialog may end without a selection
+            self._err_message(_("Printing template doesn't exist!"))
+            return
 
         # Detect name (standard name or basename of path)
         snames = dict(conf.STD_TEMPLATES)
@@ -615,6 +658,7 @@ class PrintTemplate(PrintBase):
         whole_weeks: bool = False,
         xml_output: bool = False,
     ) -> None:
+        """Render the experimental Jinja template next to it, as html."""
         selprio = 0
         atypes = set()
 
@@ -666,14 +710,16 @@ class PrintTemplate(PrintBase):
 
 
 class PrintStudents(PrintBase):
+    """Print students with a student template."""
+
     def __init__(
         self, parent: StudentManager | wx.Frame, title: str, data: list
     ) -> None:
-        """Prints a student template.
+        """Hold the students to print.
 
-        :param parent: a widget object that works as a parent.
-        :param title: the title of the template.
-        :param data: a list of students.
+        :param parent: A widget object that works as a parent.
+        :param title: The title of the template.
+        :param data: A list of students.
         """
         super().__init__(parent, title, data)
 
@@ -683,7 +729,7 @@ class PrintStudents(PrintBase):
     # ========== #
 
     def _get_xmltext(self, template_head: str) -> str:
-        # Xml adder
+        """Return the xml data of the project and all students."""
         xml = XMLBase([template_head.lstrip()])
 
         xml.add(r"")
@@ -712,6 +758,7 @@ class PrintStudents(PrintBase):
     # ========== #
 
     def print_it(self, template: str = r"stu-list.xsl") -> None:
+        """Print the students with ``template``."""
         templatepath = str(conf.TEMPLDIR / template)
         templatename = _("Students")
         try:

@@ -18,6 +18,8 @@ DEFAULT_REPLACE_LEVELS = [
 
 
 class Replacer:
+    """Replace ``$variables`` recursively in text or html."""
+
     def __init__(
         self,
         initial_level: int = -1,
@@ -25,18 +27,17 @@ class Replacer:
         escape_var_chars: bool = False,
         additional_esc_seq: dict | None = None,
     ) -> None:
-        """Replace variables recursively in text or html.
+        r"""Set the replace levels and escaping.
 
-        :param initial_level: the initial (start) level.
-        :param replace_levels: the compiled patterns of the increasing replace
+        :param initial_level: The initial (start) level.
+        :param replace_levels: The compiled patterns of the increasing replace
             levels.
-        :param escape_var_chars: if True, escape the chars inside variable
+        :param escape_var_chars: If True, escape the chars inside variable
             values.
-        :param additional_esc_seq: additional escape sequences in text, like
+        :param additional_esc_seq: Additional escape sequences in text, like
             {char code point: replacement, ..}; '&', '<' and '>' are always
             replaced. Default is {ord("\n"): "<br>"}.
         """
-
         if additional_esc_seq is None:
             additional_esc_seq = {ord("\n"): "<br>"}
         if initial_level < 0:
@@ -56,8 +57,8 @@ class Replacer:
     def __replacer(self, matchobj: re.Match, level: int) -> str:
         """Replace function for re.sub; recurses into the replace levels.
 
-        :param matchobj: the current regex match object.
-        :param level: the current replace level.
+        :param matchobj: The current regex match object.
+        :param level: The current replace level.
         """
         if level >= self.__max_level:
             var = matchobj.group("var")
@@ -87,7 +88,7 @@ class Replacer:
         self.mapping = mapping
 
     def replace(self, text: str) -> tuple:
-        """Replace the variables in *text*.
+        """Replace the variables in ``text``.
 
         Returns the new text and the used variables as {variable: value, ..}.
         """

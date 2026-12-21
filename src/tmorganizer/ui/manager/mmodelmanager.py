@@ -1,4 +1,4 @@
-"""Shows a dialog for managing meeting templates."""
+"""A dialog to manage meeting models."""
 
 from __future__ import annotations
 
@@ -50,6 +50,8 @@ COLUMNS = (
 
 
 class MModelList(baselist.BaseList):
+    """List of the meeting models."""
+
     def __init__(self, parent: MModelManager) -> None:
         super().__init__(parent, COLUMNS, size=dlu(parent, (250, 105)))
 
@@ -59,7 +61,7 @@ class MModelList(baselist.BaseList):
 
     @override
     def OnGetItemImage(self, item: int) -> int:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         return imglib.pos(r"mnode")
 
 
@@ -68,6 +70,8 @@ class MModelList(baselist.BaseList):
 
 
 class MModelManager(wx.Dialog):
+    """Dialog to add, rename and delete meeting models."""
+
     def __init__(self, parent: BaseFrame | wx.Frame) -> None:
         super().__init__(
             parent,
@@ -140,6 +144,7 @@ class MModelManager(wx.Dialog):
     # ========== #
 
     def key_stroke(self, evt: wx.KeyEvent) -> None:
+        """Handle Del (delete), F2 (rename) and F5 (reload)."""
         key = evt.GetKeyCode()
         if key == wx.WXK_DELETE:
             self.delete_items(None)
@@ -150,6 +155,7 @@ class MModelManager(wx.Dialog):
         evt.Skip()
 
     def show_info(self, evt: wx.CommandEvent | None) -> None:
+        """Explain how to edit a meeting model."""
         title = _("Information")
         dlg = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
             self,
@@ -163,6 +169,7 @@ class MModelManager(wx.Dialog):
         dlg.ShowModal()
 
     def add_item(self, evt: wx.CommandEvent | None) -> None:
+        """Add an empty meeting model."""
         title = _("Add model")
 
         dlg = renamedlg.NameDialog(self, title, _("New"))
@@ -180,6 +187,7 @@ class MModelManager(wx.Dialog):
         dlg.Destroy()
 
     def rename_item(self, evt: wx.CommandEvent | None) -> None:
+        """Rename the selected model with its meetings and blockers."""
         sel = self.modellist.get_selections_data_tuple()
         if not sel:
             return
@@ -204,27 +212,22 @@ class MModelManager(wx.Dialog):
                     if mnode.mtyp == oldmtyp:
                         mnode.mtyp = newmtyp
 
-                for block_id in list(
-                    conf.get_active_project().mblocker.blockers
-                ):
+                # Move the blockers; an existing one on the new key wins.
+                blockers = conf.get_active_project().mblocker.blockers
+                for block_id in list(blockers):
                     mtyp, start, end = block_id
                     if mtyp == oldmtyp:
-                        newblock_id = (newmtyp, start, end)
-                        if (
-                            newblock_id
-                            in conf.get_active_project().mblocker.blockers
-                        ):
-                            continue
-                        conf.get_active_project().mblocker.blockers[
-                            newblock_id
-                        ] = conf.get_active_project().mblocker.blockers.pop(
-                            block_id
-                        )
+                        comment = blockers.pop(block_id)
+                        blockers.setdefault((newmtyp, start, end), comment)
                 conf.get_active_project().mblocker.update_core_buffers()
 
                 self.is_modify = True  # mark modification
 
     def delete_items(self, evt: wx.CommandEvent | None) -> None:
+        """Delete the selected models and their blockers.
+
+        Their meetings lose the model type.
+        """
         sel = self.modellist.get_selections_data_tuple()
         if not sel:
             return
@@ -254,16 +257,11 @@ class MModelManager(wx.Dialog):
                 if mnode.mtyp in itemnames:
                     mnode.mtyp = 0
 
-            for block_id in list(conf.get_active_project().mblocker.blockers):
-                mtyp, start, end = block_id
-                if mtyp in itemnames:
-                    newblock_id = (0, start, end)
-                    if (
-                        newblock_id
-                        in conf.get_active_project().mblocker.blockers
-                    ):
-                        continue
-                    conf.get_active_project().mblocker.blockers.pop(block_id)
+            # Drop their blockers; type 0 would block all meetings.
+            blockers = conf.get_active_project().mblocker.blockers
+            for block_id in list(blockers):
+                if block_id[0] in itemnames:
+                    del blockers[block_id]
             conf.get_active_project().mblocker.update_core_buffers()
 
             self.is_modify = True  # mark modification
@@ -273,6 +271,7 @@ class MModelManager(wx.Dialog):
         evt: wx.Event | None,
         returnid: int | None = None,
     ) -> None:
+        """Save the size and end the dialog with ``returnid``."""
         conf.opt["dimensions"].save_dim(self)  # save dimension
         if self.parent:
             self.EndModal(returnid or (evt.GetId() if evt else wx.ID_CANCEL))
@@ -282,11 +281,13 @@ class MModelManager(wx.Dialog):
     # ========== #
 
     def update_list(self) -> None:
+        """Fill the list with the models."""
         data = sorted(conf.get_active_project().mmodels.models.items())
         self.modellist.update_list(data)
         self.modellist.SetFocus()
 
     def is_name_existing(self, typ: str) -> bool:
+        """Return True and tell the user, if model ``typ`` exists."""
         if typ not in conf.get_active_project().mmodels.models:
             return False
         msgdlg = wx.MessageDialog(

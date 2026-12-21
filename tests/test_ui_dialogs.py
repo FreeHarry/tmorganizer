@@ -238,6 +238,18 @@ def test_properties_category_add_and_delete(
     assert "Helper" not in categories.asstypes
 
 
+@pytest.mark.parametrize(("category", "name"), [(0, "Hosts"), (2, "Partner")])
+def test_properties_added_category_is_active(
+    frame: wx.Frame, proj: project.Project, category: int, name: str
+) -> None:
+    dlg = properties(frame, proj)
+    dlg.win2.add_item(category, name=name)
+    dlg.commit(fake(wx.CommandEvent, GetId=wx.ID_OK))
+    categories = proj.properties["categories"]
+    bufs = [categories.sgroups, categories.atypes, categories.asstypes]
+    assert bufs[category][name] is True
+
+
 def test_properties_studies(frame: wx.Frame, proj: project.Project) -> None:
     conf.opt["props/activeStudySrc"] = "th"
     dlg = properties(frame, proj)
@@ -387,5 +399,5 @@ def test_conflicts_when_swapping(
     other = lmm_week(proj, 4)[4]
     assert conflictdlg.find_conflicts(frame, reading, other) is True
     assert modals.titles()[-1].startswith("Warnings when swapping")
-    with pytest.raises(Exception, match="More than 2"):
+    with pytest.raises(ValueError, match="More than 2"):
         conflictdlg.find_conflicts(frame, reading, other, original)

@@ -21,6 +21,12 @@ if TYPE_CHECKING:
 
 
 class AllocFilterDialog(wx.Dialog):
+    """Non-modal dialog to filter the students of the allocation list.
+
+    :param updatefunc: Called without arguments after each change, to apply it
+        at once.
+    """
+
     def __init__(
         self,
         parent: BaseFrame | wx.Frame,
@@ -39,12 +45,8 @@ class AllocFilterDialog(wx.Dialog):
         # Variables
         self.parent = parent
 
-        # A given function, taking no args. It will be called on each change
-        # inside this popup window. It is used to apply changes at once.
         self.updatefunc = updatefunc
 
-        # Merge and tidy up the data buffers before using it.
-        # Ensure the user settings machting the project settings.
         self.merge_data_buffers()
 
         #
@@ -133,6 +135,7 @@ class AllocFilterDialog(wx.Dialog):
     # ========== #
 
     def keystroke_all(self, evt: wx.KeyEvent) -> None:
+        """Close with Escape."""
         key = evt.GetKeyCode()
         if key == wx.WXK_ESCAPE:
             evt.SetId(wx.ID_CANCEL)
@@ -140,6 +143,7 @@ class AllocFilterDialog(wx.Dialog):
         evt.Skip()
 
     def item_state_img_changed(self, evt: types.SimpleNamespace) -> None:
+        """Store a changed filter state; keep the "All" item in line."""
         active_item_id, active_state = evt.item_id, evt.state
         active_data = self.categorylist.get_data_from_index(active_item_id)
 
@@ -171,6 +175,7 @@ class AllocFilterDialog(wx.Dialog):
         self.update_allocation_list()
 
     def toggle_op_mode(self, evt: wx.CommandEvent | None) -> None:
+        """Switch the group logic: or, and."""
         state = conf.opt["alist/sgroupsLogicOp"] + 1
         if state == 2:
             state = 0
@@ -180,6 +185,7 @@ class AllocFilterDialog(wx.Dialog):
         self.update_allocation_list()
 
     def toggle_student_scope(self, evt: wx.CommandEvent | None) -> None:
+        """Switch the scope: all, intern, extern students."""
         state = conf.opt["alist/studentScope"] + 1
         if state == 3:
             state = 0
@@ -189,6 +195,7 @@ class AllocFilterDialog(wx.Dialog):
         self.update_allocation_list()
 
     def toggle_gender_mode(self, evt: wx.CommandEvent | None) -> None:
+        """Switch the gender: all, male, female."""
         state = conf.opt["alist/gender"] + 1
         if state == 3:
             state = 0
@@ -198,6 +205,7 @@ class AllocFilterDialog(wx.Dialog):
         self.update_allocation_list()
 
     def toggle_student_mode(self, evt: wx.CommandEvent | None) -> None:
+        """Toggle showing passive students."""
         state = conf.opt["alist/studentMode"] + 1
         if state == 2:
             state = 0
@@ -207,6 +215,7 @@ class AllocFilterDialog(wx.Dialog):
         self.update_allocation_list()
 
     def reset_all(self, evt: wx.CommandEvent | None) -> None:
+        """Reset all filters."""
         state = conf.opt["alist/sgroupsLogicOp"] = 0
         bmp = self.get_logical_op_bmp(state)
         self.btn_logic_op.SetBitmap(bmp)
@@ -233,6 +242,7 @@ class AllocFilterDialog(wx.Dialog):
         self.update_allocation_list()
 
     def close_window(self, evt: wx.Event) -> None:
+        """Save the size and close."""
         conf.opt["dimensions"].save_dim(self)  # save dimension
         if self.parent and self.IsModal():
             self.EndModal(evt.GetId())
@@ -242,6 +252,7 @@ class AllocFilterDialog(wx.Dialog):
     # ========== #
 
     def merge_data_buffers(self) -> None:
+        """Align the stored filter states with the project's categories."""
         categories = conf.get_active_project().properties["categories"]
         for last, active in [
             [conf.opt["alist/sgroupsSel"], categories.get_active_sgroups()],
@@ -255,6 +266,7 @@ class AllocFilterDialog(wx.Dialog):
                 last.update((g, last_copy.get(g, 0)) for g in active_list)
 
     def update_list(self) -> None:
+        """Fill the list with the categories and their filter states."""
         datalist = []  # a list of instances CategoryData
         item_id_states = []
 
@@ -292,6 +304,7 @@ class AllocFilterDialog(wx.Dialog):
         self.categorylist.SetFocus()
 
     def set_item_state_img(self, *categories: int, state: int = 0) -> None:
+        """Set the filter state of all values in ``categories``."""
         for item_id, data in self.categorylist.iter_data():
             if data.category in categories and data.typ == 1:
                 self.categorylist.set_item_image_state(item_id, state)
@@ -300,6 +313,7 @@ class AllocFilterDialog(wx.Dialog):
     # ========== #
 
     def get_category_buffer(self, category: int) -> dict:
+        """Return the stored filter states of ``category``."""
         if category == 0:
             return conf.opt["alist/sgroupsSel"]
         elif category == 1:
@@ -308,6 +322,7 @@ class AllocFilterDialog(wx.Dialog):
             return conf.opt["alist/asstypesSel"]
 
     def get_combined_state(self, buf: dict) -> int:
+        """Return the common state of ``buf``, or 0 if they differ."""
         state = set(buf.values())
         if len(state) == 1:
             return state.pop()
@@ -342,5 +357,6 @@ class AllocFilterDialog(wx.Dialog):
             return imglib.bundle(r"show-hidden", True)
 
     def update_allocation_list(self) -> None:
+        """Apply the filters by calling the update function."""
         if self.updatefunc:
             self.updatefunc()

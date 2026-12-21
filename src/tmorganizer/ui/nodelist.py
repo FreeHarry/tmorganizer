@@ -1,4 +1,4 @@
-"""Builds a specific listctrl for showing node objects."""
+"""The list of nodes."""
 
 from __future__ import annotations
 
@@ -122,6 +122,8 @@ REDUCED_COLUMNS = (
 
 
 class NodeList(baselist.BaseList):
+    """List of nodes with date, title, names and state."""
+
     def __init__(
         self,
         parent: BaseFrame | NodeManager | wx.StaticBox,
@@ -138,13 +140,13 @@ class NodeList(baselist.BaseList):
 
     @override
     def OnGetItemImage(self, item: int) -> int:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         data = self.get_data_from_index(item)
         return data.get_gui_img(is_assistant=self.is_assistant(data))
 
     @override
     def OnGetItemAttr(self, item: int) -> wx.ItemAttr | None:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         data = self.get_data_from_index(item)
         color = data.get_fgcolor()
         return self.get_item_attr(item, fgcolor=color)
@@ -152,12 +154,14 @@ class NodeList(baselist.BaseList):
     # ========== #
 
     def set_assistant_checker(self, name: tuple | None = None) -> None:
+        """Mark the nodes where ``name`` is an assistant, not the student."""
         if name is None:
             self.assistant_checker = None
         else:
             self.assistant_checker = name
 
     def is_assistant(self, data: units.Node) -> bool | None:
+        """Return True if the checked name is an assistant of ``data``."""
         if (
             self.assistant_checker
             and self.assistant_checker in data.assistants

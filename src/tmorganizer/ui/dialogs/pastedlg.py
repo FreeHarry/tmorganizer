@@ -1,4 +1,4 @@
-"""Shows a dialog for pasting copied/cut nodes within schedule panel."""
+"""A dialog to paste copied, cut or new nodes in the schedule tree."""
 
 from __future__ import annotations
 
@@ -19,6 +19,11 @@ if TYPE_CHECKING:
 
 
 class PasteDialog(wx.Dialog):
+    """Dialog to choose where to paste: before, in or after the node.
+
+    :param do_add: Also ask for title, amount and type of new nodes.
+    """
+
     def __init__(
         self,
         parent: SchedulePanel,
@@ -28,9 +33,7 @@ class PasteDialog(wx.Dialog):
         pos: wx.Point = wx.DefaultPosition,
         style: int = wx.DEFAULT_DIALOG_STYLE,
     ) -> None:
-        super().__init__(
-            parent, -1, title, pos, (-1, -1), style=wx.DEFAULT_DIALOG_STYLE
-        )
+        super().__init__(parent, -1, title, pos, (-1, -1), style=style)
         self.SetIcon(ui.get_main_frame().GetIcon())
 
         # Variables
@@ -134,6 +137,7 @@ class PasteDialog(wx.Dialog):
     # ========== #
 
     def keystroke_all(self, evt: wx.KeyEvent) -> None:
+        """Cancel with Escape."""
         key = evt.GetKeyCode()
         if key == wx.WXK_ESCAPE:
             evt.SetId(wx.ID_CANCEL)
@@ -141,6 +145,7 @@ class PasteDialog(wx.Dialog):
         evt.Skip()
 
     def commit(self, evt: wx.CommandEvent) -> None:
+        """Close with the paste mode of the pressed button."""
         if not self.get_title():
             return
         but = evt.GetEventObject()
@@ -166,6 +171,7 @@ class PasteDialog(wx.Dialog):
         return int(self.sc1.GetValue())
 
     def get_ntyp(self) -> type[units.FNode] | type[units.JNode] | None:
+        """Return the class of the new nodes."""
         sel = self.cmb1.GetSelection()
         if sel == 0:
             return units.FNode
@@ -174,6 +180,7 @@ class PasteDialog(wx.Dialog):
         return None
 
     def get_pmode(self) -> int:
+        """Return the paste mode: 0 before, 1 in, 2 after."""
         return self.pmode_selection
 
     def get_title(self) -> str:

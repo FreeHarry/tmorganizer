@@ -1,4 +1,4 @@
-"""Starts the launcher when the package is running directly (as main program).
+"""Entry point to run the package as a program.
 
 You can do this by ...
 

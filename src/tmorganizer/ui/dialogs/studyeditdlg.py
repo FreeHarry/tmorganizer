@@ -1,4 +1,4 @@
-"""Shows a dialog for finding and selecting assignment studies."""
+"""A dialog to choose the study of an assignment."""
 
 from __future__ import annotations
 
@@ -48,6 +48,8 @@ COLUMNS = (
 
 
 class StudyData:
+    """One study with the student's count and last node of it."""
+
     def __init__(
         self,
         node: units.JNode,
@@ -63,11 +65,14 @@ class StudyData:
     # ========== #
 
     def get_sort_key(self) -> float:
+        """Return the study number; others sort last."""
         study = self.node.study
         return study if isinstance(study, int) else float("inf")
 
 
 class StudyList(baselist.BaseList):
+    """List of studies; studies planned in the future are marked."""
+
     def __init__(self, parent: wx.StaticBox) -> None:
         super().__init__(
             parent, COLUMNS, size=dlu(parent, (215, 85)), style=wx.LC_SINGLE_SEL
@@ -80,12 +85,12 @@ class StudyList(baselist.BaseList):
 
     @override
     def OnGetItemImage(self, item: int) -> int:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         return imglib.pos(r"study")
 
     @override
     def OnGetItemAttr(self, item: int) -> wx.ItemAttr | None:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         data = self.get_data_from_index(item)
         if data.dt and data.dt > datetime.datetime.today():
             color = conf.FG_COLOR_FUTURE
@@ -95,6 +100,8 @@ class StudyList(baselist.BaseList):
 
 
 class StudyEditDialog(wx.Dialog):
+    """Dialog to choose study source, study and point for a student."""
+
     def __init__(
         self,
         parent: AllocDialog | Description,
@@ -187,10 +194,12 @@ class StudyEditDialog(wx.Dialog):
     # ========== #
 
     def combo_box1(self, evt: wx.CommandEvent) -> None:
+        """Show the studies of the chosen source."""
         self.update_list()
         evt.Skip()
 
     def clear_study(self, evt: wx.CommandEvent) -> None:
+        """Unselect the study."""
         self.studylist.select_all(False)
 
     def commit(self, evt: wx.CommandEvent) -> None:
@@ -207,6 +216,7 @@ class StudyEditDialog(wx.Dialog):
     # ========== #
 
     def fill_combo_box1(self) -> None:
+        """Fill the source box and select the node's or the active source."""
         bmp = imglib.bundle(r"study-src")
         self.cmb1.Freeze()
         self.cmb1.Clear()
@@ -230,6 +240,11 @@ class StudyEditDialog(wx.Dialog):
         self.cmb1.Thaw()
 
     def update_list(self, selnames: list | None = None) -> None:
+        """Fill the list with the studies and the student's history.
+
+        :param selnames: The study texts to select; the current selection if
+            empty.
+        """
         if selnames is None:
             selnames = []
         study_src = self.get_selected_study_source()
@@ -268,6 +283,7 @@ class StudyEditDialog(wx.Dialog):
     # ========== #
 
     def get_selected_study_id(self) -> tuple:
+        """Return (source, study, point); all empty without a study."""
         study_src = self.get_selected_study_source()
         study = self.get_selected_study()
         study_point = self.get_selected_study_point()
@@ -276,6 +292,7 @@ class StudyEditDialog(wx.Dialog):
         return (study_src, study, study_point)
 
     def get_selected_study_source(self) -> str:
+        """Return the chosen source, or ``conf.JOKER`` for mixed ones."""
         study_sources = conf.STUDY_SOURCES_LIST
         try:
             study_src = study_sources[self.cmb1.GetSelection()]
@@ -284,12 +301,14 @@ class StudyEditDialog(wx.Dialog):
         return study_src
 
     def get_selected_study(self) -> int:
+        """Return the chosen study number, or 0."""
         if not self.studylist.GetItemCount():
             return self.node.study
         data = self.studylist.get_selection_data()
         return (data and data.node.study) or 0
 
     def get_selected_study_point(self) -> int | str:
+        """Return the entered point; 0 if invalid."""
         try:
             study_point = self.tc1.GetValue().strip()
             if study_point == conf.JOKER:

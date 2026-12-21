@@ -1,4 +1,4 @@
-"""Stores global environment options, settings, variables and constants."""
+"""Global options, settings, variables and constants."""
 
 from __future__ import annotations
 
@@ -131,6 +131,7 @@ def get_user_config_dir() -> Path:
 def load_options(
     fname: Path, default: dict, version: str
 ) -> ablib.cfgfile.CfgFile:
+    """Load the options from ``fname`` and upgrade those of older versions."""
     opt = ablib.cfgfile.CfgFile(fname, PKG_INFO["title"])
     opt.load(default, sort=True)
     # opt.reset(default, "dimensions", "perspective")
@@ -445,6 +446,7 @@ DAYABBR = list(calendar.day_abbr)
 # Default colors like 'FG_COLOR_TITLE' or 'BG_COLOR_MEETING'. They are resolved
 # dynamically, because they depend on the current system theme.
 def __getattr__(name: str) -> wx.Colour:
+    """Resolve the theme colours, such as ``FG_COLOR_TITLE``, on access."""
     if name in theme.COLORS:
         return theme.get_color(name)
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

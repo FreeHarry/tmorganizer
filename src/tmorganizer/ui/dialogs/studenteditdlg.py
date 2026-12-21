@@ -1,4 +1,4 @@
-"""Shows a dialog for editing and creating student objects."""
+"""A dialog to create or edit one or many students."""
 
 from typing import cast
 
@@ -24,6 +24,7 @@ _lastpage = [0]
 
 
 def get_prio_string(prio_id: int) -> str:
+    """Return the label of priority step ``prio_id``; -31 is mixed."""
     if prio_id == -31:
         label = "*"
     elif not prio_id:
@@ -34,6 +35,7 @@ def get_prio_string(prio_id: int) -> str:
 
 
 def build_combined_student(students: list) -> units.Student:
+    """Return the only student, or a new one with jokers for differences."""
     if len(students) <= 1:
         return students[0]
 
@@ -63,6 +65,7 @@ def build_combined_student(students: list) -> units.Student:
 
 
 def build_combined_student_groups(students: list) -> dict:
+    """Return {group: state}; mixed groups are undetermined."""
     categories = conf.get_active_project().properties.get("categories")
     groups = dict.fromkeys(categories.sgroups)
     for group in groups:
@@ -84,6 +87,11 @@ def build_combined_student_groups(students: list) -> dict:
 
 
 class StudentEditDialog(wx.Dialog):
+    """Dialog to create or edit ``students``; mixed values show as jokers.
+
+    :param duplicate: The student is a copy, so it is always new.
+    """
+
     def __init__(
         self,
         parent: wx.Window | None,
@@ -106,10 +114,7 @@ class StudentEditDialog(wx.Dialog):
         # Build a combined student; it reset with defaults if necessary
         self.student = build_combined_student(students)
 
-        # Groups will be managed here with a separate corresponding dict
-        # like {group:state}. This allows editing of multiple students which
-        # having different groups. State can be True, False or
-        # wx.CHK_UNDETERMINED
+        # {group: True, False or wx.CHK_UNDETERMINED} to edit many students
         groups = build_combined_student_groups(students)
 
         if len(self.students) <= 1 and not self.student.name[0]:
@@ -155,6 +160,7 @@ class StudentEditDialog(wx.Dialog):
     # ========== #
 
     def commit(self, evt: wx.CommandEvent) -> None:
+        """Apply the changes and close, unless they are refused."""
         value = self.reset_students()
         if value == ID_CANCEL:
             return
@@ -163,6 +169,7 @@ class StudentEditDialog(wx.Dialog):
         self.close_window(evt)
 
     def close_window(self, evt: wx.Event) -> None:
+        """Remember the page, then close."""
         _lastpage[0] = self.nb.GetSelection()
         if self.parent:
             self.EndModal(evt.GetId())
@@ -172,6 +179,7 @@ class StudentEditDialog(wx.Dialog):
     # ========== #
 
     def reset_title(self, name: str = "") -> None:
+        """Show ``name``, or the number of students, in the title."""
         if len(self.students) > 1:
             title = ngettext(
                 "Edit student", "Edit {num} students", len(self.students)
@@ -183,6 +191,10 @@ class StudentEditDialog(wx.Dialog):
         self.SetTitle(title)
 
     def reset_students(self) -> int:
+        """Apply the changes; mixed values stay untouched.
+
+        :return: ``ID_UPDATE``, ``ID_UNCHANGED`` or ``ID_CANCEL`` if refused.
+        """
         (
             name,
             afname,
@@ -208,6 +220,7 @@ class StudentEditDialog(wx.Dialog):
                     wx.OK | wx.ICON_ERROR,
                 )
                 msgdlg.ShowModal()
+                msgdlg.Destroy()
                 return ID_CANCEL
 
             oldname = self.student.name
@@ -222,6 +235,7 @@ class StudentEditDialog(wx.Dialog):
                     wx.OK | wx.ICON_ERROR,
                 )
                 msgdlg.ShowModal()
+                msgdlg.Destroy()
                 return ID_CANCEL
 
             cmp_attr = self.student.get_cmp_buffer()
@@ -264,6 +278,7 @@ class StudentEditDialog(wx.Dialog):
                     conf.get_active_project().mmodels.change_name(
                         oldname, self.student.name
                     )
+                msgdlg.Destroy()
 
         else:
             # Set new attributes; only the changed ones
@@ -316,6 +331,8 @@ class StudentEditDialog(wx.Dialog):
 
 
 class Student(wx.Panel):
+    """Page for name, gender, congregation and contact data."""
+
     def __init__(self, parent: wx.Notebook, student: units.Student) -> None:
         super().__init__(parent, -1)
 
@@ -346,8 +363,8 @@ class Student(wx.Panel):
             size=dlu(self, (40, -1)),
             style=wx.TE_RICH2,
         )
-        self.tc3.Bind(wx.EVT_TEXT, self.abbrv_fristname)
-        self.abbrv_fristname()
+        self.tc3.Bind(wx.EVT_TEXT, self.mark_used_abbrev)
+        self.mark_used_abbrev()
         if self.student.afname == conf.JOKER:
             theme.set_bg(self.tc3, "BG_COLOR_MULTI_VALUES")
 
@@ -481,6 +498,7 @@ class Student(wx.Panel):
     # ========== #
 
     def check_box(self, evt: wx.CommandEvent) -> None:
+        """Keep male and female exclusive."""
         cb = cast("wx.CheckBox", evt.GetEventObject())
         cb_inv = self.cb1 if cb == self.cb2 else self.cb2
 
@@ -496,12 +514,14 @@ class Student(wx.Panel):
         evt.Skip()
 
     def change_name(self, evt: wx.CommandEvent) -> None:
+        """Show the edited name in the title."""
         name = ubase.dispname((self.tc1.GetValue(), self.tc2.GetValue()))
         dlg = cast("StudentEditDialog", self.parent.GetParent())
         dlg.reset_title(name)
         evt.Skip()
 
-    def abbrv_fristname(self, evt: wx.CommandEvent | None = None) -> None:
+    def mark_used_abbrev(self, evt: wx.CommandEvent | None = None) -> None:
+        """Highlight an abbreviation that is taken in the family."""
         familyname = self.tc1.GetValue().strip()
         exclude = conf.get_active_project().students.get_abbreviations(
             self.student, familyname
@@ -514,6 +534,7 @@ class Student(wx.Panel):
             theme.set_fg(self.tc3, None)
 
     def gen_firstname_abbreviation(self, evt: wx.CommandEvent | None) -> None:
+        """Fill in a free abbreviation of the first name."""
         familyname = self.tc1.GetValue().strip()
         firstname = self.tc2.GetValue().strip()
         exclude = conf.get_active_project().students.get_abbreviations(
@@ -523,6 +544,7 @@ class Student(wx.Panel):
         self.tc3.SetValue(abbrevname)
 
     def apply_from_proj_properties(self, evt: wx.CommandEvent | None) -> None:
+        """Set the project's congregation; the student is intern."""
         congregation = conf.get_active_project().properties["congregation"]
         self.cb3.Set3StateValue(False)
         self.tc4.SetValue(congregation)
@@ -530,10 +552,12 @@ class Student(wx.Panel):
     # ========== #
 
     def enable_name_fields(self, state: bool = True) -> None:
+        """Enable the name fields; off when editing many."""
         for ctrl in [self.tc1, self.tc2, self.btn_gen_af]:
             ctrl.Enable(state)
 
     def get_values(self) -> tuple:
+        """Return the entered values in a fixed order."""
         name = (self.tc1.GetValue().strip(), self.tc2.GetValue().strip())
         afname = self.tc3.GetValue().strip()
         male = int(self.cb1.Get3StateValue())
@@ -557,6 +581,8 @@ class Student(wx.Panel):
 
 
 class StudentGroups(wx.Panel):
+    """Page for the student groups."""
+
     def __init__(
         self, parent: wx.Notebook, student: units.Student, groups: dict
     ) -> None:
@@ -595,6 +621,7 @@ class StudentGroups(wx.Panel):
     # ========== #
 
     def add_group(self, group: int | str, upd_layout: bool = False) -> None:
+        """Add a check box for ``group``; greyed if the project disables it."""
         global_state = (
             conf.get_active_project()
             .properties.get("categories")
@@ -617,6 +644,7 @@ class StudentGroups(wx.Panel):
         self.spanel.SetFocus()
 
     def set_groups(self) -> None:
+        """Add all groups; user-defined ones below a line."""
         for n, group in enumerate(self.groups):
             if n == len(conf.STUDENT_GROUPS):
                 self.sizer2.Add(
@@ -628,23 +656,23 @@ class StudentGroups(wx.Panel):
             self.add_group(group)
 
     def get_groups(self) -> dict:
+        """Return {group: state} from the check boxes."""
         groups = {}
-        std_groups = conf.STUDENT_GROUPS
-        for group, cb in enumerate(self.ctrls):
-            group += 1
+        for group, cb in zip(self.groups, self.ctrls, strict=True):
             state = int(cb.Get3StateValue())
-            if group not in std_groups:
-                group = cb.GetLabel()
             if state != wx.CHK_UNDETERMINED:
                 state = bool(state)
             groups[group] = state
         return groups
 
     def get_values(self) -> dict:
+        """Return the group states."""
         return self.get_groups()
 
 
 class StudentAllocation(wx.Panel):
+    """Page for mode, priority and allocation note."""
+
     def __init__(self, parent: wx.Notebook, student: units.Student) -> None:
         super().__init__(parent, -1)
 
@@ -726,15 +754,18 @@ class StudentAllocation(wx.Panel):
     # ========== #
 
     def change_priority(self, evt: wx.ScrollEvent | None) -> None:
+        """Show the chosen priority."""
         self.scroll_label.SetLabel(get_prio_string(self.slider.GetValue()))
 
     def slider_left_double(self, evt: wx.MouseEvent | None) -> None:
+        """Reset the priority to standard."""
         self.slider.SetValue(0)
         self.change_priority(None)
 
     # ========== #
 
     def build_student_mode_list(self) -> None:
+        """Fill the mode box; a joker for mixed modes."""
         defaults = conf.STUDENT_MODES
         self.modes = sorted(defaults)
         if self.student.mode == conf.JOKER:
@@ -749,6 +780,7 @@ class StudentAllocation(wx.Panel):
         self.cmb1.Thaw()
 
     def get_values(self) -> tuple:
+        """Return mode, priority and allocation note."""
         mode = self.modes[self.cmb1.GetSelection()]
         aprio = self.slider.GetValue() * 10
         amsg = self.tc1.GetValue().rstrip()

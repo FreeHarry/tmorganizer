@@ -1,4 +1,4 @@
-"""Shows a dialog for editing meeting blocker."""
+"""A dialog to edit meeting blockers."""
 
 from __future__ import annotations
 
@@ -26,6 +26,13 @@ if TYPE_CHECKING:
 
 
 class BlockerEditDialog(wx.Dialog):
+    """Dialog to edit meeting type, date range and comment of blockers.
+
+    No start or end date means the selected blockers differ there; the
+    dates are then disabled. A ``conf.JOKER`` comment means differing
+    comments.
+    """
+
     def __init__(
         self,
         parent: BlockerManager | SchedulePanel | wx.Frame,
@@ -156,6 +163,7 @@ class BlockerEditDialog(wx.Dialog):
     # ========== #
 
     def start_date_changed(self, evt: wx.adv.DateEvent) -> None:
+        """Move the end date up to a later start date."""
         value1 = self.dpc1.GetValue()
         value2 = self.dpc2.GetValue()
         if value1.IsValid() and value2.IsValid() and value1.IsLaterThan(value2):
@@ -163,6 +171,7 @@ class BlockerEditDialog(wx.Dialog):
         evt.Skip()
 
     def duplicate_date(self, evt: wx.MouseEvent) -> None:
+        """Copy the start date to the end date."""
         wxdt1 = self.dpc1.GetValue()
         self.dpc2.SetValue(wxdt1)
         evt.Skip()
@@ -181,6 +190,7 @@ class BlockerEditDialog(wx.Dialog):
     # ========== #
 
     def build_mtype_list(self) -> None:
+        """Fill the meeting type box and select the current type."""
         curtyp = self.mtyp
         defaults = conf.MEETING_TYPES
         self.mtypes = [0, *sorted(defaults)]
@@ -195,6 +205,7 @@ class BlockerEditDialog(wx.Dialog):
         ubase.set_combo_box_items(self.cmb1, items, sel, bmp)
 
     def disable_mtyp_and_dates_edit(self) -> None:
+        """Allow only editing the comment."""
         self.cmb1.Enable(False)
         self.dpc1.Enable(False)
         self.dpc2.Enable(False)
@@ -205,12 +216,14 @@ class BlockerEditDialog(wx.Dialog):
         return self.mtypes[self.cmb1.GetSelection()]
 
     def get_start_date(self) -> datetime.date | None:
+        """Return the start date, or None if unset."""
         wxdt1 = self.dpc1.GetValue()
         if not wxdt1.IsValid():
             return None
         return ubase.conv_wxdt2pydt(wxdt1).date()
 
     def get_end_date(self) -> datetime.date | None:
+        """Return the end date, or None if unset."""
         wxdt2 = self.dpc2.GetValue()
         if not wxdt2.IsValid():
             return None

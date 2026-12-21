@@ -1,4 +1,4 @@
-"""Reduces the size of epub files by removing unneeded files."""
+"""Shrinking of epub files by removing unneeded files."""
 
 import fnmatch
 import io
@@ -10,11 +10,10 @@ from pathlib import Path
 
 
 class EpubSimplifier:
-    def __init__(self, fname: Path) -> None:
-        """Allows to simplify an epub file.
+    """Remove unneeded files from an epub file."""
 
-        :param fname: the filename of the epub file.
-        """
+    def __init__(self, fname: Path) -> None:
+        """Work on the epub file ``fname``."""
         self.fname = fname
 
     # ========== #

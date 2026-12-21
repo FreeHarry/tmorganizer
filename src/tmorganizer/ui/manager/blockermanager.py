@@ -1,4 +1,4 @@
-"""Shows a dialog for handling meeting blockers (add, edit, remove, ...)."""
+"""A dialog to manage meeting blockers."""
 
 from __future__ import annotations
 
@@ -48,10 +48,12 @@ COLUMNS = (
 
 
 def get_date_str(dt: datetime.date) -> str:
+    """Return ``dt`` in the standard date format."""
     return ubase.uts(dt, conf.DATE_FORM_STD)
 
 
 def get_mtyp_str(mtyp: int | str) -> str:
+    """Return the name of meeting type ``mtyp``; 0 means all types."""
     return str(conf.MEETING_TYPES.get(mtyp, mtyp or _("All")))
 
 
@@ -60,6 +62,8 @@ def get_mtyp_str(mtyp: int | str) -> str:
 
 
 class BlockerData:
+    """One blocker: meeting type, date range and comment."""
+
     def __init__(
         self,
         mtyp: int | str,
@@ -85,6 +89,8 @@ class BlockerData:
 
 
 class BlockerList(baselist.BaseList):
+    """List of the meeting blockers; expired ones are greyed."""
+
     def __init__(self, parent: BlockerManager) -> None:
         super().__init__(parent, COLUMNS, size=dlu(parent, (250, 105)))
 
@@ -95,12 +101,12 @@ class BlockerList(baselist.BaseList):
 
     @override
     def OnGetItemImage(self, item: int) -> int:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         return imglib.pos("mnode-block")
 
     @override
     def OnGetItemAttr(self, item: int) -> wx.ItemAttr | None:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         data = self.get_data_from_index(item)
         if data.end < datetime.date.today():
             color = conf.FG_COLOR_PAST
@@ -110,6 +116,8 @@ class BlockerList(baselist.BaseList):
 
 
 class BlockerManager(wx.Dialog):
+    """Dialog to add, edit and delete meeting blockers."""
+
     def __init__(
         self,
         parent: BaseFrame | wx.Frame,
@@ -185,6 +193,7 @@ class BlockerManager(wx.Dialog):
     # ========== #
 
     def blocker_list_key(self, evt: wx.KeyEvent) -> None:
+        """Handle Del (delete), F2 (edit) and F5 (reload)."""
         key = evt.GetKeyCode()
         if key == wx.WXK_DELETE:
             self.del_blockers(None)
@@ -195,11 +204,13 @@ class BlockerManager(wx.Dialog):
         evt.Skip()
 
     def insert_blocker(self, evt: wx.CommandEvent | None) -> None:
+        """Add a blocker, starting today."""
         today = datetime.date.today()
         dlg = blockereditdlg.BlockerEditDialog(
             self, _("Add blocker"), mtyp=0, start=today, end=today
         )
         if dlg.ShowModal() != wx.ID_OK:
+            dlg.Destroy()
             return
 
         mtyp = dlg.get_mtyp()
@@ -227,6 +238,7 @@ class BlockerManager(wx.Dialog):
         self.is_modify = True
 
     def edit_blockers(self, evt: wx.CommandEvent | None) -> None:
+        """Edit the selected blockers; unchanged fields keep their values."""
         sel = self.blockerlist.get_selections_data()
         if not sel:
             return
@@ -249,6 +261,7 @@ class BlockerManager(wx.Dialog):
             self, title, mtyp=mtyp0, start=start0, end=end0, comment=comment0
         )
         if dlg.ShowModal() != wx.ID_OK:
+            dlg.Destroy()
             return
 
         mtyp = dlg.get_mtyp()
@@ -309,6 +322,7 @@ class BlockerManager(wx.Dialog):
             self.is_modify = True
 
     def del_blockers(self, evt: wx.CommandEvent | None) -> None:
+        """Delete the selected blockers after a query."""
         sel = self.blockerlist.get_selections_data_tuple()
         if not sel:
             return
@@ -341,10 +355,12 @@ class BlockerManager(wx.Dialog):
         self.is_modify = True
 
     def show_expired_blocker(self, evt: wx.CommandEvent | None) -> None:
+        """Show or hide the expired blockers."""
         conf.opt["blist/showExpired"] = self.show_expired_item.IsToggled()
         self.update_blocker_list()
 
     def close_window(self, evt: wx.Event) -> None:
+        """Save the size and end the dialog."""
         conf.opt["dimensions"].save_dim(self)
 
         if self.parent:
@@ -357,6 +373,7 @@ class BlockerManager(wx.Dialog):
     def update_blocker_list(
         self, selfunc: Callable[[BlockerData], bool] | None = None
     ) -> None:
+        """Fill the list and select the blockers that match ``selfunc``."""
         today = datetime.date.today()
         show_expired = conf.opt["blist/showExpired"]
 
@@ -378,7 +395,9 @@ class BlockerManager(wx.Dialog):
         self.blockerlist.SetFocus()
 
     def is_overwrite_ok(self, block_id: tuple) -> bool:
+        """Ask whether to overwrite the existing blocker ``block_id``."""
         mtyp, start, end = block_id
+        mtyp = get_mtyp_str(mtyp)
         date1, date2 = get_date_str(start), get_date_str(end)
         msg = _("The blocker '{date}, {mtyp}' exist already.\nOverwrite?")
         if date1 == date2:

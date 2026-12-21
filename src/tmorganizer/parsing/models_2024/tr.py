@@ -1,4 +1,4 @@
-"""Contains the language specific LMM-model for TURKISH of year 2024 upwards."""
+"""The language specific LMM model for TURKISH, year 2024 upwards."""
 
 from tmorganizer.core.units import FNode, JNode, MNode, Node
 from tmorganizer.parsing.models_2024.mbase import TpmLmmBase
@@ -9,10 +9,10 @@ from tmorganizer.parsing.pbase import NODE_MARK, TpmPattern, re_search
 
 
 class TpmLmm(TpmLmmBase):
-    """Tree model parser."""
+    """Tree model of the Turkish workbook."""
 
     def __init__(self) -> None:
-        # Define language specific months; the list must be exakt 12 items
+        # Define language specific months; the list must be exactly 12 items
         # long! These strings are also treated as regular expressions.
         self.months = [
             "Ocak",

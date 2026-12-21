@@ -1,4 +1,4 @@
-"""Shows a dialog for handling student absences (add, edit, remove, ...)."""
+"""A dialog to manage student absences."""
 
 from __future__ import annotations
 
@@ -49,6 +49,7 @@ COLUMNS = (
 
 
 def get_date_str(dt: datetime.date) -> str:
+    """Return ``dt`` in the standard date format."""
     return ubase.uts(dt, conf.DATE_FORM_STD)
 
 
@@ -57,6 +58,8 @@ def get_date_str(dt: datetime.date) -> str:
 
 
 class AbsenceData:
+    """One absence: student, date range and comment."""
+
     def __init__(
         self,
         student: Student,
@@ -82,6 +85,8 @@ class AbsenceData:
 
 
 class AbsenceList(baselist.BaseList):
+    """List of the absences; expired ones are greyed."""
+
     def __init__(self, parent: AbsenceManager) -> None:
         super().__init__(parent, COLUMNS, size=dlu(parent, (250, 105)))
 
@@ -92,13 +97,13 @@ class AbsenceList(baselist.BaseList):
 
     @override
     def OnGetItemImage(self, item: int) -> int:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         data = self.get_data_from_index(item)
         return data.student.get_gui_img()
 
     @override
     def OnGetItemAttr(self, item: int) -> wx.ItemAttr | None:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         data = self.get_data_from_index(item)
         if data.end < datetime.date.today():
             color = conf.FG_COLOR_PAST
@@ -108,6 +113,8 @@ class AbsenceList(baselist.BaseList):
 
 
 class AbsenceManager(wx.Dialog):
+    """Dialog to add, edit and delete absences of students."""
+
     def __init__(
         self, parent: BaseFrame | wx.Frame, title: str = _("Manage absences")
     ) -> None:
@@ -175,6 +182,7 @@ class AbsenceManager(wx.Dialog):
     # ========== #
 
     def absence_list_key(self, evt: wx.KeyEvent) -> None:
+        """Handle Del (delete), F2 (edit) and F5 (reload)."""
         key = evt.GetKeyCode()
         if key == wx.WXK_DELETE:
             self.del_absences(None)
@@ -185,6 +193,7 @@ class AbsenceManager(wx.Dialog):
         evt.Skip()
 
     def insert_absences(self, evt: wx.CommandEvent | None) -> None:
+        """Add an absence to students, starting today."""
         sel = self.absencelist.get_selections_data()
         students = [data.student for data in sel]
         today = datetime.date.today()
@@ -193,6 +202,7 @@ class AbsenceManager(wx.Dialog):
             self, _("Add absences"), start=today, end=today, students=students
         )
         if dlg.ShowModal() != wx.ID_OK:
+            dlg.Destroy()
             return
 
         students = dlg.get_students()
@@ -219,6 +229,10 @@ class AbsenceManager(wx.Dialog):
         self.is_modify = True
 
     def edit_absences(self, evt: wx.CommandEvent | None) -> None:
+        """Edit the selected absences; unchanged fields keep their values.
+
+        Removed students lose the absence, added ones get it.
+        """
         sel = self.absencelist.get_selections_data()
         if not sel:
             return
@@ -241,6 +255,7 @@ class AbsenceManager(wx.Dialog):
             students=students,
         )
         if dlg.ShowModal() != wx.ID_OK:
+            dlg.Destroy()
             return
 
         newstudents = dlg.get_students()
@@ -294,8 +309,11 @@ class AbsenceManager(wx.Dialog):
                 data.student.absences[dt_range] = data.comment
             selids.append((data.student.name, *dt_range))
 
+        # Added students take the unchanged fields of the last selection
         last_student = sel[-1]
         dt_range = (start or last_student.start, end or last_student.end)
+        if comment == conf.JOKER:
+            comment = last_student.comment
         if None not in dt_range:
             for student in newstudents:
                 if student not in students:
@@ -313,6 +331,7 @@ class AbsenceManager(wx.Dialog):
             self.is_modify = True
 
     def del_absences(self, evt: wx.CommandEvent | None) -> None:
+        """Delete the selected absences after a query."""
         sel = self.absencelist.get_selections_data_tuple()
         if not sel:
             return
@@ -343,6 +362,7 @@ class AbsenceManager(wx.Dialog):
         self.is_modify = True
 
     def clear_absences(self, evt: wx.CommandEvent | None) -> None:
+        """Delete all expired absences after a query."""
         expired_absences = []
         today = datetime.date.today()
         for data in self.absencelist.get_all_data():
@@ -376,6 +396,7 @@ class AbsenceManager(wx.Dialog):
         self.update_absence_list()
 
     def close_window(self, evt: wx.Event) -> None:
+        """Save the size and end the dialog."""
         conf.opt["dimensions"].save_dim(self)
 
         if self.parent:
@@ -388,6 +409,7 @@ class AbsenceManager(wx.Dialog):
     def update_absence_list(
         self, selfunc: Callable[[AbsenceData], bool] | None = None
     ) -> None:
+        """Fill the list and select the absences that match ``selfunc``."""
         absencedata = []
         for student in conf.get_active_project().students:
             for dt_range, comment in student.absences.items():
@@ -401,6 +423,7 @@ class AbsenceManager(wx.Dialog):
         self.absencelist.SetFocus()
 
     def is_overwrite_ok(self, student: Student, dt_range: tuple) -> bool:
+        """Ask whether to overwrite ``student``'s absence in ``dt_range``."""
         name = student.get_name_str()
         date1, date2 = get_date_str(dt_range[0]), get_date_str(dt_range[1])
         msg = _("The absence '{date}, {name}' exist already.\nOverwrite?")

@@ -1,4 +1,4 @@
-"""Stores common base utilities for this package."""
+"""Common base utilities of the package."""
 
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ logger = logging.getLogger(__name__)
 
 
 def get_uuid() -> uuid.UUID:
-    """Returns a uuid."""
+    """Return a uuid."""
     return uuid.uuid4()
 
 
@@ -65,9 +65,9 @@ _escape_map = {ord("&"): "&amp;", ord("<"): "&lt;", ord(">"): "&gt;"}
 
 
 def escape_html(s: str, additional_map: dict | None = None) -> str:
-    """Returns a clean and save html string; replace '&<>' chars.
+    """Return ``s`` with '&<>' escaped for safe use in html.
 
-    :param additional_map: a additional_mapping extending the standard map.
+    :param additional_map: A mapping extending the standard map.
     """
     if additional_map is None:
         additional_map = {}
@@ -92,7 +92,7 @@ def is_web_accessible(host: str, port: int = 80, timeout: int = 3) -> bool:
 
 
 def is_cloud_accessible(path: str) -> bool:
-    """Return True if the cloud of *path* is presumably accessible."""
+    """Return True if the cloud of ``path`` is presumably accessible."""
     path_lower = path.lower()
     if "dropbox" in path_lower:
         host = "www.dropbox.com"
@@ -107,7 +107,7 @@ def is_cloud_accessible(path: str) -> bool:
 
 
 def is_cloud_dir(path: str) -> bool:
-    """Return True if *path* is a cloud synchronized directory.
+    """Return True if ``path`` is a cloud synchronized directory.
 
     Always False, if the cloud check is off in the application settings.
     """
@@ -143,7 +143,7 @@ def get_cloud_dir_match(path: str) -> tuple[str, str] | tuple[None, None]:
 def get_web_url_lang_domain(page: str = "") -> str:
     """Return the tmorganizer web url for the current language.
 
-    :param page: a specific page on the domain.
+    :param page: A specific page on the domain.
     """
     lang = conf.transl.language
     domain = "en"
@@ -159,10 +159,10 @@ def get_web_url_lang_domain(page: str = "") -> str:
 
 
 def get_abs_dir(path: str, cwd: Path | None = None) -> str:
-    """Return *path* made absolute to *cwd*; environment variables expand.
+    """Return ``path`` made absolute to ``cwd``; environment variables expand.
 
-    :param path: the relative path.
-    :param cwd: the wanted current working directory.
+    :param path: The relative path.
+    :param cwd: The wanted current working directory.
     """
     base = str(conf.APPDIR if cwd is None else cwd)
     if os.name == "nt":
@@ -182,9 +182,9 @@ def get_files2dir(
 ) -> list[str]:
     """Return the files in a directory; environment variables expand.
 
-    :param path: the directory path.
-    :param sublevel: the sub levels for researching.
-    :param pattern: regular expression as file filter or None.
+    :param path: The directory path.
+    :param sublevel: The sub levels for researching.
+    :param pattern: Regular expression as file filter or None.
     """
     absdir = Path(get_abs_dir(path))
     if absdir.exists():
@@ -226,12 +226,12 @@ def glob_visible(base: Path, pattern: str) -> list[Path]:
 def remove_path(
     path: str | Path, pattern: str | None = None, silent: bool = True
 ) -> None:
-    """Removes the given file or directory.
+    """Remove the given file or directory.
 
-    :param path: file or directory path.
-    :param pattern: if given, use glob for find matching files or directories.
+    :param path: File or directory path.
+    :param pattern: If given, use glob for find matching files or directories.
         More pattern can be separated with a vertical bar (|).
-    :param silent: if True, do removing in silent mode (without error raising).
+    :param silent: If True, do removing in silent mode (without error raising).
     """
     if pattern:
         paths = []
@@ -279,7 +279,7 @@ def get_tolerant_findstr(findstr: str) -> str:
 def get_enhanced_findstr(findstr: str, tolerant: bool = True) -> str:
     """Return fnmatch strings, separated with '|', as one regex pattern.
 
-    :param tolerant: if True, make it more tolerant (embedded in ``*``), if
+    :param tolerant: If True, make it more tolerant (embedded in ``*``), if
         needed.
     """
     parts = findstr.split("|")
@@ -292,7 +292,7 @@ def get_enhanced_findstr(findstr: str, tolerant: bool = True) -> str:
 
 
 def get_minutes2str(minutes_str: str) -> int:
-    """Returns the last number in *minutes_str*, or 0 if there is none."""
+    """Return the last number in ``minutes_str``, or 0 if there is none."""
     result = conf.FIND_MINUTES.findall(minutes_str)
     if not result:
         return 0
@@ -319,11 +319,11 @@ def validname(
 def validname(
     name: str, split: bool = False, lowercase: bool = False
 ) -> list[str] | str | tuple[str, str]:
-    """Returns *name* stripped, with space runs collapsed to one space.
+    """Return ``name`` stripped, with space runs collapsed to one space.
 
-    :param split: if True, split the name at the first space in two components
-        and returns it.
-    :param lowercase: if True, make the name lowercase.
+    :param split: If True, split the name at the first space in two components
+        and return them.
+    :param lowercase: If True, make the name lowercase.
     """
     name = re.sub(" +", " ", name.strip())
     if lowercase:
@@ -336,21 +336,21 @@ def validname(
 
 
 def joinname(names: list | tuple, sep: str = " ") -> str:
-    """Returns a valid fullname and join all given names correctly.
+    """Return the given names joined with ``sep``, stripped.
 
-    :param names: a tuple or list of names to be joined.
-    :param sep: a string of separators. Each char will operate as a separator.
+    :param names: A tuple or list of names to be joined.
+    :param sep: The separator.
     """
     return sep.join(names).strip()
 
 
 def dispname(name: tuple, sep: str = " ") -> str:
-    """Returns the display name; its order follows the application settings.
+    """Return the display name; its order follows the application settings.
 
     The order is either family name first, or first name first.
 
-    :param name: the name tuple in form of (familyname, firstname).
-    :param sep: a string of separators. Each char will operate as a separator.
+    :param name: The name tuple in form of (familyname, firstname).
+    :param sep: The separator.
     """
     if not conf.opt["display/familyNameFirst"]:
         name = (name[1], name[0])
@@ -358,10 +358,10 @@ def dispname(name: tuple, sep: str = " ") -> str:
 
 
 def splitname(name: str, sep: str = " ") -> list[str]:
-    """Returns the stripped name parts, without empty or duplicate ones.
+    """Return the stripped name parts, without empty or duplicate ones.
 
-    :param name: the full name string.
-    :param sep: a string of separators. Each char will operate as a separator.
+    :param name: The full name string.
+    :param sep: A string of separators. Each char will operate as a separator.
     """
     names = []
     for n in re.split(f"[{sep}]", name):
@@ -377,13 +377,12 @@ def abbrevname(
     cutter: str = ".",
     min_length: int = 1,
 ) -> str:
-    """Returns the shortest abbreviation of all words of *name*.
+    """Return the shortest abbreviation of all words of ``name``.
 
-    :param name: the name string.
-    :param exclude: a set or list of names that should be exclude as
-        abbreviation.
-    :param cutter: a string used as cutter.
-    :param min_length: the minimal abbreviation length.
+    :param name: The name string.
+    :param exclude: Abbreviations that are already taken.
+    :param cutter: A string used as cutter.
+    :param min_length: The minimal abbreviation length.
     """
     if exclude is None:
         exclude = set()
@@ -446,7 +445,7 @@ def abbrevname(
 def uts(
     obj: datetime.date | datetime.time | wx.DateTime | None, form: str
 ) -> str:
-    """Returns the time like object formatted with *form*, or ''.
+    """Return the time like object formatted with ``form``, or ''.
 
     A wx.DateTime is converted to a datetime.datetime before.
     """
@@ -464,7 +463,7 @@ def iso2dt(dt_iso_string: str, seps: str = "-T:.") -> datetime.datetime:
 
 
 def conv_pydt2wxdt(pydt: datetime.date | datetime.datetime) -> wx.DateTime:
-    """Converts a datetime.date or datetime.datetime into a wx.DateTime."""
+    """Convert a datetime.date or datetime.datetime into a wx.DateTime."""
     tt = pydt.timetuple()  # time.struct_time
     wxdt = wx.DateTime()
     wxdt.Set(tt[2], tt[1] - 1, tt[0], *tt[3:6])
@@ -477,7 +476,7 @@ def conv_wxdt2pydt(
     minute: int | None = None,
     second: int | None = None,
 ) -> datetime.datetime:
-    """Converts a wx.DateTime into a datetime; given values replace its own."""
+    """Convert a wx.DateTime into a datetime; given values replace its own."""
     if hour is None:
         hour = wxdt.GetHour()
     if minute is None:
@@ -504,7 +503,7 @@ def conv_wxdt2pydt(
 def conv_dt(
     dt_or_date: datetime.date, hour: int = 0, minute: int = 0, second: int = 0
 ) -> datetime.datetime:
-    """Converts a date into a datetime.datetime with the given time."""
+    """Convert a date into a datetime.datetime with the given time."""
     return datetime.datetime(
         dt_or_date.year, dt_or_date.month, dt_or_date.day, hour, minute, second
     )
@@ -513,7 +512,7 @@ def conv_dt(
 def add_month2dt(
     dt_or_date: datetime.date, months: int, day: int | None = None
 ) -> datetime.date:
-    """Return the date *months* later; with *day* given, on that day."""
+    """Return the date ``months`` later; with ``day`` given, on that day."""
     year, month = dt_or_date.year, dt_or_date.month + months
     while month > 12:
         month -= 12
@@ -528,11 +527,11 @@ def add_month2dt(
 
 
 def is_equal(obj1: object, obj2: object, _memo: set | None = None) -> bool:
-    """Returns True if obj1 equals obj2, compared recursively.
+    """Return True if obj1 equals obj2, compared recursively.
 
     Tuples, lists, dicts, sets and the __dict__ of objects are compared.
 
-    :param _memo: only used internally for avoiding endless recursions, because
+    :param _memo: Only used internally for avoiding endless recursions, because
         of later references to the same object or references to themselves.
     """
     if _memo is None:
@@ -559,9 +558,8 @@ def is_equal(obj1: object, obj2: object, _memo: set | None = None) -> bool:
             if k not in obj2 or not is_equal(obj1[k], obj2[k], _memo):
                 return False
     elif isinstance(obj1, set) and isinstance(obj2, set):
-        if len(obj1) != len(obj2):
-            return False
-        return is_equal(sorted(obj1), sorted(obj2), _memo)
+        # Set items are hashable; sorting would fail on mixed types
+        return obj1 == obj2
     elif hasattr(obj1, "__dict__"):
         return is_equal(obj1.__dict__, obj2.__dict__, _memo)
     else:
@@ -570,9 +568,9 @@ def is_equal(obj1: object, obj2: object, _memo: set | None = None) -> bool:
 
 
 def common_value[T](values: Sequence[T], default: T) -> T:
-    """Return the value all *values* share, else *default*.
+    """Return the value all ``values`` share, else ``default``.
 
-    :raises IndexError: If *values* is empty.
+    :raises IndexError: If ``values`` is empty.
     """
     first = values[0]
     return first if all(v == first for v in values[1:]) else default
@@ -613,12 +611,12 @@ def tol_sorted(items: Iterable, reverse: bool = False) -> list:
 def get_neighbor_value(
     elements: list, v: int, higher: bool = True
 ) -> int | None:
-    """Returns the neighbor value to a list value.
+    """Return the neighbor of ``v`` in the sorted ``elements``, or None.
 
-    :param elements: list or tuple.
-    :param v: current value.
-    :param higher: if True returns the higher neighbor value, else the lower
-        one. If the current value doesn't exist, returns None.
+    :param elements: Sorted list or tuple.
+    :param v: Current value; it need not be in ``elements``.
+    :param higher: If True return the next higher value, else the next lower
+        one.
     """
     down, up = None, None
     for nv in elements:
@@ -667,14 +665,14 @@ def update_history(
     pos: int = 0,
     normcase: bool = False,
 ) -> None:
-    """Insert or move *item* to *pos* and cut the history to *length*.
+    """Insert or move ``item`` to ``pos`` and cut the history to ``length``.
 
-    :param items: current history buffer (list object).
-    :param item: the new item.
-    :param length: maximal length of history.
-    :param pos: the inserting position.
-    :param normcase: if True it assumed a path name and process it in normed
-        case.
+    :param items: Current history buffer (list object).
+    :param item: The new item.
+    :param length: Maximal length of history.
+    :param pos: The inserting position.
+    :param normcase: If True, treat items as paths and drop duplicates that
+        differ only in case (on Windows).
     """
     if item in items:
         items.remove(item)
@@ -682,12 +680,13 @@ def update_history(
 
     if normcase:
         checked = set()
-        for item in items:
-            item_normed = os.path.normcase(str(item))
-            if item_normed not in checked:
-                checked.add(item_normed)
-            else:
-                items.remove(item)
+        unique = []
+        for entry in items:
+            entry_normed = os.path.normcase(str(entry))
+            if entry_normed not in checked:
+                checked.add(entry_normed)
+                unique.append(entry)
+        items[:] = unique
 
     del items[length:]
 
@@ -700,10 +699,10 @@ def set_combo_box_items(
 ) -> None:
     """Initialize and fill a combobox according to the given parameters.
 
-    :param cmb: the combobox widget.
-    :param items: a list of strings.
-    :param sel: the selection (int or string).
-    :param bmp: the bitmap (a single bitmap or a list of bitmaps with the same
+    :param cmb: The combobox widget.
+    :param items: A list of strings.
+    :param sel: The selection (int or string).
+    :param bmp: The bitmap (a single bitmap or a list of bitmaps with the same
         length as items).
     """
     cmb.Freeze()

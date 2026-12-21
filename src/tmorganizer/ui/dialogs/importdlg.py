@@ -1,4 +1,4 @@
-"""Shows the dialog for importing meetings from epub-files."""
+"""A dialog to import meetings from workbook epub files."""
 
 import datetime
 from typing import override
@@ -45,6 +45,8 @@ COLUMNS = (
 
 
 class ImportData:
+    """One imported meeting with its workbook language."""
+
     def __init__(self, meeting: units.MNode, lang: str) -> None:
         self.meeting = meeting
         self.lang = lang
@@ -52,6 +54,7 @@ class ImportData:
     # ========== #
 
     def get_state(self) -> int:
+        """Return 0 for a new, 1 for an equal, 2 for an unequal meeting."""
         existmeeting = conf.get_active_project().meetings.get(
             self.meeting.get_id()
         )
@@ -62,6 +65,7 @@ class ImportData:
         return 2
 
     def get_state_str(self) -> str:
+        """Return the state as text; see get_state."""
         state = self.get_state()
         if state == 0:
             return _("New")
@@ -75,6 +79,8 @@ class ImportData:
 
 
 class ImportList(baselist.BaseList):
+    """List of the imported meetings; unequal ones are marked."""
+
     def __init__(self, parent: wx.StaticBox) -> None:
         super().__init__(parent, COLUMNS, size=dlu(parent, (215, 85)))
 
@@ -84,12 +90,12 @@ class ImportList(baselist.BaseList):
 
     @override
     def OnGetItemImage(self, item: int) -> int:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         return imglib.pos(r"date")
 
     @override
     def OnGetItemAttr(self, item: int) -> wx.ItemAttr | None:
-        """Overwrites original wx-method."""
+        """Overwrite the original wx method."""
         data = self.get_data_from_index(item)
         state = data.get_state()
         color = conf.FG_COLOR_INVALID if state == 2 else conf.FG_COLOR_DEFAULT
@@ -98,6 +104,12 @@ class ImportList(baselist.BaseList):
 
 
 class ImportDialog(wx.Dialog):
+    """Dialog to choose the meetings to import, with day, time and lengths.
+
+    :param epubdata: The (meeting, metadata) tuples of the workbooks.
+    :param mtyp: The meeting type of the imported meetings.
+    """
+
     def __init__(
         self, parent: wx.Frame, title: str, epubdata: list, mtyp: int
     ) -> None:
@@ -232,6 +244,7 @@ class ImportDialog(wx.Dialog):
     # ========== #
 
     def cache_changed(self, evt: wx.ListEvent) -> None:
+        """Enable day and time only with a selection; show the count."""
         selcount = self.importlist.GetSelectedItemCount()
         selstate = bool(selcount)
         if selstate != self.sel_is_active:
@@ -249,6 +262,7 @@ class ImportDialog(wx.Dialog):
         evt.Skip()
 
     def time_changed(self, evt: wx.CommandEvent | wx.adv.DateEvent) -> None:
+        """Apply day and time to the selected meetings."""
         importdata = self.importlist.get_selections_data()
         if not importdata:
             dlg = wx.MessageDialog(
@@ -265,6 +279,10 @@ class ImportDialog(wx.Dialog):
         evt.Skip()
 
     def commit(self, evt: wx.CommandEvent) -> None:
+        """Import the selection after a query; unequal meetings stop it.
+
+        Unset assignment lengths get the song length, some get the counsel gap.
+        """
         selcount = self.importlist.GetSelectedItemCount()
         (
             new_meetings,
@@ -330,6 +348,7 @@ class ImportDialog(wx.Dialog):
         evt: wx.Event,
         returnid: int | None = None,
     ) -> None:
+        """Remember day, time and lengths per meeting type and close."""
         conf.opt["dimensions"].save_dim(self)
 
         tvalues = (
@@ -350,6 +369,7 @@ class ImportDialog(wx.Dialog):
     # ========== #
 
     def update_meetings(self, importdata: list) -> None:
+        """Set type, weekday and time of the meetings in ``importdata``."""
         # Correct meeting mtyp and dt
         for data in importdata:
             meeting = data.meeting
@@ -366,6 +386,7 @@ class ImportDialog(wx.Dialog):
         return self.cmb1.GetSelection()
 
     def get_hm_tuple(self) -> tuple:
+        """Return the chosen (hour, minute); seconds are reset to zero."""
         value = self.timectrl.GetTime()
         hm = value[:2]
         if value[2] != 0:
@@ -374,9 +395,11 @@ class ImportDialog(wx.Dialog):
         return hm
 
     def get_minutes(self) -> int:
+        """Return the default length of song and prayer."""
         return self.cmb2.GetSelection()
 
     def get_gap(self) -> int:
+        """Return the default length of the counsel."""
         return self.cmb3.GetSelection()
 
     def get_sel_meetings(self) -> list:
@@ -384,6 +407,7 @@ class ImportDialog(wx.Dialog):
         return [data.meeting for data in importdata]
 
     def get_sel_sep_meetings(self) -> tuple:
+        """Return the selected meetings as (new, existing, unequal) lists."""
         importdata = self.importlist.get_selections_data()
 
         new_meetings = []

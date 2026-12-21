@@ -62,6 +62,23 @@ All notable changes to TMOrganizer will be documented in this file.
 - Keeping the clipboard content at exit failed on Windows with
   'OleFlushClipboard'.
 - Untranslated theme option in the settings.
+- A failed save no longer damages the project file.
+- Fix a crash when upgrading old projects.
+- Fix the topic numbering in the speaker export.
+- Fix the update check failing again after a successful retry.
+- Fix the year check when importing workbook epub files.
+- Fix printing without the status window and with ignored colors.
+- Failed e-mails are no longer marked as notified; fix the SMTP port.
+- A new project closes the open one; multi-allocate with an empty list.
+- The drag window marks students who are not in the student list.
+- No empty 'Allocate new' entry when dropping on an unnamed assignment.
+- Renamed or deleted meeting models keep no orphan blockers.
+- The blocker overwrite query names the meeting type, not its number.
+- Absences: keep comments of added students; 'Select all' applies.
+- Topic search no longer marks a real topic as mixed value.
+- Readers stay readers when allocated or replaced in the name editor.
+- New assistant types in the project properties are active.
+- Clearing a print output path removes it; close dialogs properly.
 - Minor bugfixes and stability improvements.
 
 ## [2.7.4] - 2025-02-01

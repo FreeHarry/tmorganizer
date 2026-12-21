@@ -257,6 +257,23 @@ def test_name_panel_edits_names(
     assert conversation.name == ("Birch", "Berta")
 
 
+def test_name_panel_keeps_assistant_type(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    berta = ("Birch", "Berta")
+    read = next(n for n in week(proj, 0) if n.assistants.get(berta) == 2)
+    panel = nameeditdlg.NameEditDialog(frame, read).namepanel
+    modals.push(choose(("Elm", "Emil")))
+    panel.edit_name(1)
+    modals.push(choose(("Gum", "Gustav")))
+    panel.edit_name(2)
+    assert panel.node.assistants == {
+        ("Elm", "Emil"): 2,
+        ("Gum", "Gustav"): 1,
+        ("", ""): 0,
+    }
+
+
 def test_name_panel_refuses_absent_student(
     frame: wx.Frame, proj: project.Project, modals: Modals
 ) -> None:

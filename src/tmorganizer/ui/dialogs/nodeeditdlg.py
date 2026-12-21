@@ -1,4 +1,4 @@
-"""Shows a dialog that allows editing of as many as you like Node objects."""
+"""A dialog to edit one or many nodes at once."""
 
 from __future__ import annotations
 
@@ -38,6 +38,7 @@ _lastpage = [0]
 
 
 def build_combined_node(nodes: list) -> units.Node:
+    """Return a copy of the first node; differing values become jokers."""
     first_node = nodes[0]
     remaining_nodes = nodes[1:]
     combined_node = first_node.get_deepcopy()
@@ -125,6 +126,8 @@ def build_combined_node(nodes: list) -> units.Node:
 
 
 class NodeEditDialog(wx.Dialog):
+    """Dialog to edit ``nodes``; differing values show as jokers."""
+
     def __init__(
         self, parent: NodeManager | SchedulePanel | wx.Frame | None, nodes: list
     ) -> None:
@@ -217,6 +220,7 @@ class NodeEditDialog(wx.Dialog):
     # ========== #
 
     def commit(self, evt: wx.CommandEvent) -> None:
+        """Apply the changes and close, unless they are refused."""
         value = self.reset_node()
         if value == ID_CANCEL:
             return
@@ -225,6 +229,7 @@ class NodeEditDialog(wx.Dialog):
         self.close_window(evt)
 
     def close_window(self, evt: wx.Event) -> None:
+        """Remember the page and size, then close."""
         _lastpage[0] = self.nb.GetSelection()
         conf.opt["dimensions"].save_dim(self)  # save dimension
         if self.parent:
@@ -235,6 +240,10 @@ class NodeEditDialog(wx.Dialog):
     # ========== #
 
     def reset_node(self) -> int:
+        """Apply the changes to all nodes.
+
+        :return: ``ID_UPDATE``, ``ID_UNCHANGED`` or ``ID_CANCEL`` if refused.
+        """
         self.win1.reset_node()
         self.win2.reset_node()
         self.win3.reset_node()
@@ -300,6 +309,7 @@ class NodeEditDialog(wx.Dialog):
                         wx.OK | wx.ICON_ERROR,
                     )
                     msgdlg.ShowModal()
+                    msgdlg.Destroy()
                     return ID_CANCEL
 
             # Check and show warnings in an dialog if there are one
@@ -355,6 +365,8 @@ class NodeEditDialog(wx.Dialog):
 
 
 class Description(wx.Panel):
+    """Page for date, types, title, length, scheme and study."""
+
     def __init__(
         self,
         parent: wx.Notebook,
@@ -563,6 +575,7 @@ class Description(wx.Panel):
     # ========== #
 
     def key_own_spin_ctrl(self, evt: wx.KeyEvent) -> None:
+        """Change the length with the arrow keys."""
         key = evt.GetKeyCode()
         if key in (wx.WXK_UP, wx.WXK_NUMPAD_UP):
             self.spin_button2_up(evt)
@@ -572,10 +585,13 @@ class Description(wx.Panel):
             evt.Skip()
 
     def date_changed(self, evt: wx.adv.DateEvent | None) -> None:
+        """Show the weekday of the date."""
         self.st1.SetLabel(ubase.uts(self.get_full_dt(), "%a"))
-        evt and evt.Skip()
+        if evt:
+            evt.Skip()
 
     def time_changed(self, evt: wx.adv.DateEvent) -> None:
+        """Reset the seconds to zero."""
         value = self.timectrl.GetTime()
         if value[2] != 0:
             # We will ignore the seconds and reset them always to zero.
@@ -583,19 +599,22 @@ class Description(wx.Panel):
         evt.Skip()
 
     def title_changed(self, evt: wx.CommandEvent) -> None:
-        # If title was changed directly in field, we will reset the topic id.
+        """Drop the topic id; a typed title is not from the catalog."""
         self.node.title_id = 0
         evt.Skip()
 
     def spin_button2_down(self, evt: wx.SpinEvent | wx.KeyEvent) -> None:
+        """Shorten the length by a minute."""
         self.change_length(-1)
         evt.Skip()
 
     def spin_button2_up(self, evt: wx.SpinEvent | wx.KeyEvent) -> None:
+        """Lengthen the length by a minute."""
         self.change_length(1)
         evt.Skip()
 
     def choose_title(self, evt: wx.CommandEvent | None) -> None:
+        """Let the user choose the title from the topic catalog."""
         dlg = topicdlg.TopicChoiceDialog(self, self.node)
         if dlg.ShowModal() == wx.ID_OK:
             self.node.title = dlg.get_selected_topic()
@@ -604,6 +623,7 @@ class Description(wx.Panel):
         dlg.Destroy()
 
     def edit_study(self, evt: wx.CommandEvent | None) -> None:
+        """Let the user choose the study of a part."""
         if not isinstance(self.node, units.JNode):
             return
 
@@ -622,6 +642,7 @@ class Description(wx.Panel):
     # ========== #
 
     def change_length(self, inc: int) -> None:
+        """Change the minutes in the length text by ``inc``."""
         lstring = self.tc3.GetValue().strip() or ((inc < 0 and "1") or "0")
         try:
             minutes = int(lstring)
@@ -641,6 +662,7 @@ class Description(wx.Panel):
                     self.tc3.SetInsertionPoint(ins_point)
 
     def build_mtype_list(self) -> None:
+        """Fill the meeting type box; select the node's type."""
         curtyp = self.node.get_mtyp()
         defaults = conf.MEETING_TYPES
         self.mtypes = [0, *sorted(defaults)]
@@ -655,6 +677,7 @@ class Description(wx.Panel):
         ubase.set_combo_box_items(self.cmb1, items, sel, bmp)
 
     def build_atype_list(self) -> None:
+        """Fill the assignment type box; select the node's type."""
         curtyp = self.node.typ
         defaults = conf.ASSIGNMENT_TYPES
         projecttypes = conf.get_active_project().properties["categories"].atypes
@@ -669,6 +692,7 @@ class Description(wx.Panel):
         ubase.set_combo_box_items(self.cmb2, items, sel, bmp)
 
     def get_hm_tuple(self) -> tuple:
+        """Return the chosen (hour, minute)."""
         value = self.timectrl.GetTime()
         hm = value[:2]
         return hm
@@ -676,14 +700,14 @@ class Description(wx.Panel):
     def get_full_dt(
         self, dt: datetime.datetime | None = None
     ) -> datetime.datetime:
+        """Return ``dt``, or the chosen date, at the chosen time."""
         if dt is None:
             dt = ubase.conv_wxdt2pydt(self.dpc1.GetValue())
         h, m = self.get_hm_tuple()
         return dt.replace(hour=h, minute=m)
 
     def reset_node(self) -> None:
-        # Update the working node.
-        # 'Study' attributes are already set during updating.
+        """Write the inputs to the working node; studies are set already."""
         self.node.title = self.tc2.GetValue().strip()
         self.node.typ = self.atypes[self.cmb2.GetSelection()]
         self.node.scheme = self.tc4.GetValue().rstrip()
@@ -697,6 +721,8 @@ class Description(wx.Panel):
 
 
 class Participants(wx.Panel):
+    """Page for the student and assistants."""
+
     def __init__(self, parent: wx.Notebook, node: units.Node) -> None:
         super().__init__(parent, -1)
 
@@ -714,13 +740,13 @@ class Participants(wx.Panel):
     # ========== #
 
     def reset_node(self) -> None:
-        # Update the working node.
-        # All attributes are already set during updating.
-        # But remove empty assistant ...
+        """Drop the empty assistant; the panel set the rest already."""
         self.node.assistants.pop(("", ""), None)
 
 
 class Comment(wx.Panel):
+    """Page for the comment."""
+
     def __init__(self, parent: wx.Notebook, node: units.Node) -> None:
         super().__init__(parent, -1)
 
@@ -751,5 +777,5 @@ class Comment(wx.Panel):
     # ========== #
 
     def reset_node(self) -> None:
-        # Update the working node.
+        """Write the comment to the working node."""
         self.node.comment = self.tc1.GetValue().rstrip()
