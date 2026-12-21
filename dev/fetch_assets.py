@@ -51,7 +51,7 @@ FOP_DIR = BIN_DIR / "fop"
 
 
 def download(url: str, dst: Path) -> None:
-    """Download `url` to `dst`; write to a .part file first."""
+    """Download ``url`` to ``dst``; write to a .part file first."""
     print(f"Download {url} ...")
     dst.parent.mkdir(parents=True, exist_ok=True)
     part = dst.with_name(dst.name + ".part")
@@ -76,7 +76,7 @@ def file_hash(path: Path, algorithm: str) -> str:
 
 
 def remove_files(root: Path, pattern: str) -> None:
-    """Remove files matching `pattern` below `root`, then empty dirs."""
+    """Remove files matching ``pattern`` below ``root``, then empty dirs."""
     if not root.is_dir():
         return
     for path in root.glob(pattern):
@@ -96,11 +96,11 @@ def fetch_zip(
     map_member: t.Callable[[PurePosixPath], PurePosixPath | None],
     clean: str | None = None,
 ) -> None:
-    """Download and verify a zip file; unpack members into `dst_dir`.
+    """Download and verify a zip file; unpack members into ``dst_dir``.
 
-    `map_member` returns the target path relative to `dst_dir`, or None to
-    skip the member. `clean` is a glob pattern of old files, which are removed
-    from `dst_dir` after the download is verified.
+    ``map_member`` returns the target path relative to ``dst_dir``, or None to
+    skip the member. ``clean`` is a glob pattern of old files, which are removed
+    from ``dst_dir`` after the download is verified.
     """
     with tempfile.TemporaryDirectory() as tmpdir:
         zip_path = Path(tmpdir) / "download.zip"
@@ -126,14 +126,14 @@ def fetch_zip(
 
 
 def fetch_vc_redist(force: bool = False) -> Path:
-    """Download VC_redist.x64.exe into 'extra/', if missing."""
+    """Download VC_redist.x64.exe into ``extra/``, if missing."""
     if force or not VC_REDIST_DST.exists():
         download(VC_REDIST_URL, VC_REDIST_DST)
     return VC_REDIST_DST
 
 
 def fetch_saxon(force: bool = False) -> None:
-    """Download Saxon-HE and unpack it into 'bin/saxon-he/', if missing."""
+    """Download Saxon-HE and unpack it into ``bin/saxon-he/``, if missing."""
     if not force and (SAXON_DIR / f"saxon-he-{SAXON_VERSION}.jar").exists():
         return
 
@@ -148,7 +148,7 @@ def fetch_saxon(force: bool = False) -> None:
 
 
 def fetch_fop(force: bool = False) -> None:
-    """Download Apache FOP and unpack it into 'bin/fop/', if missing."""
+    """Download Apache FOP and unpack it into ``bin/fop/``, if missing."""
     if not force and (FOP_DIR / "build" / f"fop-{FOP_VERSION}.jar").exists():
         return
 

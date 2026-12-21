@@ -1,5 +1,5 @@
 #!/usr/bin/env -S uv run
-"""Quality gate: format, lint, type check, tests with coverage.
+"""Quality gate: format, docstrings, lint, types, tests with coverage.
 
 Run ``uv run dev/check.py`` (``--fix`` applies format and lint fixes).
 Stops at the first failing step. Exit code 0 = all passed.
@@ -18,8 +18,10 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def steps(fix: bool) -> list[list[str]]:
     """Return the commands of the gate in execution order."""
+    docstrings = [sys.executable, "dev/docstrings.py"]
     return [
         ["ruff", "format"] if fix else ["ruff", "format", "--check"],
+        [*docstrings, "--fix"] if fix else docstrings,
         ["ruff", "check", "--fix"] if fix else ["ruff", "check"],
         ["ty", "check"],
         ["uv", "run", "pytest", "--cov"],

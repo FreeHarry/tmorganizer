@@ -1,6 +1,7 @@
 # Code Style
 
 Rules ruff and ty cannot enforce. Line length 80 (ruff).
+`dev/docstrings.py` checks docstring fields and markup in the gate.
 
 ## Module
 
@@ -56,6 +57,11 @@ Rules ruff and ty cannot enforce. Line length 80 (ruff).
         :raises LookupError: If neither source provides a version.
         """
     ```
+
+5. Start field descriptions with a capital, end them with a period; order:
+   `param`, `return`, `raises`.
+6. Mark names and code as ` ``name`` `; quote only literal values (`'Reader'`).
+7. Fix layout and markup with `uv run dev/docstrings.py --fix`.
 
 ## Comments
 

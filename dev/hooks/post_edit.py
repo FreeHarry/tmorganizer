@@ -6,6 +6,10 @@ Exit code 2 feeds the remaining lint errors back to the agent.
 import json
 import subprocess
 import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+DOCSTRING_DIRS = [ROOT / name for name in ("src", "dev", "tests")]
 
 data = json.load(sys.stdin)
 path = data.get("tool_input", {}).get("file_path", "")
@@ -13,12 +17,15 @@ if not path.endswith((".py", ".pyi")):
     sys.exit(0)
 
 subprocess.run(["ruff", "format", "--quiet", path], check=False)
-result = subprocess.run(
-    ["ruff", "check", "--fix", "--quiet", path],
-    capture_output=True,
-    text=True,
-    check=False,
-)
-if result.returncode:
-    print(result.stdout + result.stderr, file=sys.stderr)
+commands = [["ruff", "check", "--fix", "--quiet", path]]
+if any(Path(path).resolve().is_relative_to(d) for d in DOCSTRING_DIRS):
+    script = str(ROOT / "dev" / "docstrings.py")
+    commands.insert(0, [sys.executable, script, "--fix", path])
+results = [
+    subprocess.run(cmd, capture_output=True, text=True, check=False)
+    for cmd in commands
+]
+if any(result.returncode for result in results):
+    for result in results:
+        print(result.stdout + result.stderr, file=sys.stderr)
     sys.exit(2)

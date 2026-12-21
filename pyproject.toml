@@ -78,9 +78,9 @@ show-fixes = true
 # Turkish letter, dash and apostrophe in the workbook parsing patterns
 allowed-confusables = ["ı", "–", "’"]
 select = [
-    "A004", "A005", "ANN", "B", "BLE", "C4", "D200", "D205", "D212", "D400",
-    "E", "F", "G", "I", "LOG", "N", "PGH", "PLC0415", "PT", "PTH", "RUF",
-    "S", "SIM", "UP", "W",
+    "A004", "A005", "ANN", "B", "BLE", "C4", "D200", "D202", "D205", "D212",
+    "D301", "D400", "D401", "D402", "D404", "E", "F", "G", "I", "LOG", "N",
+    "PGH", "PLC0415", "PT", "PTH", "RUF", "S", "SIM", "UP", "W",
 ]
 
 [tool.ruff.lint.per-file-ignores]
