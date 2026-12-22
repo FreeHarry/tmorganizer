@@ -1,7 +1,6 @@
 # Code Style
 
 Rules ruff and ty cannot enforce. Line length 80 (ruff).
-`dev/docstrings.py` checks docstrings in the gate.
 
 ## Module
 
@@ -27,40 +26,16 @@ Rules ruff and ty cannot enforce. Line length 80 (ruff).
 
 ## Docstrings
 
-1. Summary is one short sentence on the first line, after the opening quotes,
-   never wrapped.
-2. Prefer one line, if name, types and summary say enough:
+`docinspector` checks markup, names, fields and exceptions in the gate.
 
-    ```python
-    def run(args: argparse.Namespace) -> None:
-        """Do the actual work."""
-    ```
-
-3. Otherwise add a blank line and prose; explain only what isn't clear:
-
-    ```python
-    def read_version(projdir: Path) -> str:
-        """Return the version from 'pyproject.toml' or the metadata.
-
-        ``projdir`` may lack the file, as in frozen builds. Raise
-        :exc:`LookupError` if neither source provides a version.
-        """
-    ```
-
+1. Write reStructuredText prose with Sphinx's Python roles; no sections.
+2. Describe what callers need: purpose, effects, constraints, units; never
+   implementation steps, types or history.
+3. Prefer one line, if name, types and summary say enough; else add prose
+   that explains only what isn't clear.
 4. Use fields only if most parameters need explaining and prose gets hard to
-   read; never sections:
-    - `:param x:` for every parameter, in signature order; no types
-    - then `:return:` or `:yield:` if needed, and `:raises KeyError:`
-    - descriptions start with a capital and end with a period
-5. Name every exception the function raises itself (not in `tests/`).
-6. Mention return values only if they need explaining.
-7. Markup:
-    - own parameter, command or code: ` ``name`` `
-    - builtin constant or type: `` `None` ``, `` `dict` ``
-    - other names: ``:class:`units.Node` ``, `:exc:`, `:func:`, `:meth:`,
-      `:attr:`, `:data:`, `:mod:`; as imported in the module, or absolute
-    - literal values and names that no role can find: `'Reader'`
-8. No comment between signature and docstring.
+   read; then for every parameter.
+5. Mention return values only if they need explaining.
 
 ## Comments
 
@@ -69,8 +44,8 @@ Rules ruff and ty cannot enforce. Line length 80 (ruff).
 
 ## Text
 
-1. Comments, docstrings and messages in British or American English with
-   correct grammar and spelling; fix errors in lines you touch.
+1. Comments, docstrings and messages in British English with correct
+   grammar and spelling; fix errors in lines you touch.
 
 ## Code
 

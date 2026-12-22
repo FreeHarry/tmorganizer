@@ -9,7 +9,6 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-DOCSTRING_DIRS = [ROOT / name for name in ("src", "dev", "tests")]
 
 data = json.load(sys.stdin)
 path = data.get("tool_input", {}).get("file_path", "")
@@ -18,11 +17,10 @@ if not path.endswith((".py", ".pyi")):
 
 subprocess.run(["ruff", "format", "--quiet", path], check=False)
 commands = [["ruff", "check", "--fix", "--quiet", path]]
-if any(Path(path).resolve().is_relative_to(d) for d in DOCSTRING_DIRS):
-    script = str(ROOT / "dev" / "docstrings.py")
-    commands.append([sys.executable, script, path])
+if Path(path).resolve().is_relative_to(ROOT):
+    commands.append(["docinspector", path])
 results = [
-    subprocess.run(cmd, capture_output=True, text=True, check=False)
+    subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, check=False)
     for cmd in commands
 ]
 if any(result.returncode for result in results):

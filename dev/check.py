@@ -12,16 +12,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
-# ============================================================================ #
-# Gate
-
-
 def steps(fix: bool) -> list[list[str]]:
     """Return the commands of the gate in execution order."""
     return [
         ["ruff", "format"] if fix else ["ruff", "format", "--check"],
         ["ruff", "check", "--fix"] if fix else ["ruff", "check"],
-        [sys.executable, "dev/docstrings.py"],
+        ["docinspector"],
         ["ty", "check"],
         ["uv", "run", "pytest", "--cov"],
     ]
