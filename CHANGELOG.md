@@ -28,6 +28,7 @@ All notable changes to TMOrganizer will be documented in this file.
 - Rename `doc` to `docs`, to follow the python package guidelines.
 - Adapt to Python 3.14.
 - Upgrade to Apache FOP 2.11.
+- The licence is MIT now, instead of the freeware licence.
 - Download VC_redist, Saxon-HE, FOP and test epub files automatically when
   missing.
 

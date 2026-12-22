@@ -347,6 +347,17 @@ installed on your client.
   source language.
 - Consider the text length of the source language as well as possible.
 
+## Licence
+
+[MIT](LICENSE.txt) © Harald Hanöfner
+
+Bundled third-party software has its own licence:
+
+- Apache FOP: Apache License 2.0
+- Saxon-HE: Mozilla Public License 2.0
+- Microsoft Visual C++ Redistributable: Microsoft licence terms
+- GNU FreeFont (`FreeMono.ttf`): GPL 3 or later, with font exception
+
 ---
 
 In case you have any questions, feel free to contact me (Harald Hanöfner).
