@@ -568,7 +568,9 @@ class ChoiceDatesDialog(wx.Dialog):
         if wxdtlow:
             self.dpc1.SetValue(wxdtlow)
 
-        self.st1 = wx.StaticText(stbox1, -1, conf.SYM_ARROW_RIGHT)
+        self.sbmp1 = wx.StaticBitmap(
+            stbox1, -1, imglib.bundle(r"arrow-rt-small")
+        )
 
         self.dpc2 = DatePickerCtrl(stbox1, -1, style=wx.adv.DP_DROPDOWN)
         if wxdthigh:
@@ -586,7 +588,7 @@ class ChoiceDatesDialog(wx.Dialog):
         # Sizing
         sizer = wx.BoxSizer(wx.HORIZONTAL)
         sizer.Add(self.dpc1, 0, wx.EXPAND | wx.RIGHT, 10)
-        sizer.Add(self.st1, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 10)
+        sizer.Add(self.sbmp1, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 10)
         sizer.Add(self.dpc2, 0, wx.EXPAND | wx.RIGHT, 0)
 
         sizer2 = wx.StaticBoxSizer(stbox1, wx.VERTICAL)

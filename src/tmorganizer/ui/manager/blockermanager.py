@@ -85,7 +85,7 @@ class BlockerData:
         date1, date2 = get_date_str(self.start), get_date_str(self.end)
         if date1 == date2:
             return date1
-        return f"{date1} {conf.SYM_ARROW_RIGHT} {date2}"
+        return f"{date1} {conf.SYM_RANGE} {date2}"
 
 
 class BlockerList(baselist.BaseList[BlockerData]):
@@ -406,7 +406,7 @@ class BlockerManager(wx.Dialog):
         else:
             msg = msg.format(
                 mtyp=mtyp,
-                date=f"{date1} {conf.SYM_ARROW_RIGHT} {date2}",
+                date=f"{date1} {conf.SYM_RANGE} {date2}",
             )
         msgdlg = wx.MessageDialog(
             self,

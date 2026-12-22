@@ -270,12 +270,11 @@ class AllocFilterDialog(wx.Dialog):
         datalist = []  # a list of instances CategoryData
         item_id_states = []
 
-        connector = f" {conf.SYM_FILTER} "
         sections = [
             # Category, title
-            (0, _("Name") + connector + _("Student group")),
-            (1, _("Next allocation") + connector + _("Assignment type")),
-            (2, _("Next allocation") + connector + _("Assistant type")),
+            (0, _("Name") + ": " + _("Student group")),
+            (1, _("Next allocation") + ": " + _("Assignment type")),
+            (2, _("Next allocation") + ": " + _("Assistant type")),
         ]
 
         for category, title in sections:

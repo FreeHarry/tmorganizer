@@ -9,7 +9,7 @@ import wx
 from ablib.ui.scaling import dlu
 
 from tmorganizer import conf, ui
-from tmorganizer.ui import baselist
+from tmorganizer.ui import baselist, imglib
 
 if TYPE_CHECKING:
     from tmorganizer.core.agents import Combi
@@ -155,8 +155,9 @@ class MailDialog(wx.Dialog):
         self.tc1.Show(False)
 
         self.btn_com = wx.ToggleButton(
-            self, -1, "▲ " + _("Global comment"), style=wx.BU_EXACTFIT
+            self, -1, _("Global comment"), style=wx.BU_EXACTFIT
         )
+        self.btn_com.SetBitmap(imglib.bundle(r"arrow-up-small"))
         self.btn_com.SetValue(False)
         self.btn_com.SetToolTip(_("Open/close"))
         self.Bind(wx.EVT_TOGGLEBUTTON, self.show_comment_field, self.btn_com)
@@ -210,8 +211,8 @@ class MailDialog(wx.Dialog):
     def show_comment_field(self, evt: wx.CommandEvent | None = None) -> None:
         """Show or hide the global comment field."""
         state = not self.tc1.IsShown()
-        label = self.btn_com.GetLabel()[1:]
-        self.btn_com.SetLabel(("▼" if state else "▲") + label)
+        name = r"arrow-dn-small" if state else r"arrow-up-small"
+        self.btn_com.SetBitmap(imglib.bundle(name))
         self.tc1.Show(state)
         if state:
             self.tc1.SetFocus()

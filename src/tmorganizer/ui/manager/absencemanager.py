@@ -81,7 +81,7 @@ class AbsenceData:
         date1, date2 = get_date_str(self.start), get_date_str(self.end)
         if date1 == date2:
             return date1
-        return f"{date1} {conf.SYM_ARROW_RIGHT} {date2}"
+        return f"{date1} {conf.SYM_RANGE} {date2}"
 
 
 class AbsenceList(baselist.BaseList[AbsenceData]):
@@ -434,7 +434,7 @@ class AbsenceManager(wx.Dialog):
         else:
             msg = msg.format(
                 name=name,
-                date=f"{date1} {conf.SYM_ARROW_RIGHT} {date2}",
+                date=f"{date1} {conf.SYM_RANGE} {date2}",
             )
         msgdlg = wx.MessageDialog(
             self,

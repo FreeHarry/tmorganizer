@@ -84,8 +84,11 @@ class BlockerEditDialog(wx.Dialog):
         self.dpc1.Bind(wx.adv.EVT_DATE_CHANGED, self.start_date_changed)
         self.dpc1.Enable(self.dates_enabled)
 
-        self.st1 = wx.StaticText(stbox1, -1, conf.SYM_ARROW_RIGHT)
-        self.st1.Bind(wx.EVT_LEFT_DCLICK, self.duplicate_date)
+        # The generic control gets mouse events on all platforms
+        self.sbmp1 = wx.GenericStaticBitmap(
+            stbox1, -1, imglib.bundle(r"arrow-rt-small")
+        )
+        self.sbmp1.Bind(wx.EVT_LEFT_DCLICK, self.duplicate_date)
 
         self.dpc2 = DatePickerCtrl(
             stbox1,
@@ -130,7 +133,7 @@ class BlockerEditDialog(wx.Dialog):
 
         sizer2 = wx.BoxSizer(wx.HORIZONTAL)
         sizer2.Add(self.dpc1, 1, wx.EXPAND | wx.RIGHT, 10)
-        sizer2.Add(self.st1, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 10)
+        sizer2.Add(self.sbmp1, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 10)
         sizer2.Add(self.dpc2, 1, wx.EXPAND | wx.RIGHT, 0)
 
         sizer3 = wx.StaticBoxSizer(stbox1, wx.VERTICAL)

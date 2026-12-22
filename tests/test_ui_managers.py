@@ -3,6 +3,7 @@
 import datetime
 from collections.abc import Callable
 
+import pytest
 import wx
 import wx.adv
 
@@ -352,3 +353,21 @@ def test_mmodel_add_rename_delete(
     dlg.show_info(None)
     dlg.close_window(None, wx.ID_OK)
     assert modals.ended[-1] == wx.ID_OK
+
+
+@pytest.mark.parametrize(
+    "dlgtype",
+    [absenceeditdlg.AbsenceEditDialog, blockereditdlg.BlockerEditDialog],
+)
+def test_arrow_double_click_copies_date(
+    frame: wx.Frame,
+    proj: project.Project,
+    dlgtype: type[
+        absenceeditdlg.AbsenceEditDialog | blockereditdlg.BlockerEditDialog
+    ],
+) -> None:
+    later = DAY + datetime.timedelta(days=5)
+    dlg = dlgtype(frame, "Edit", start=DAY, end=later)
+    assert dlg.sbmp1.GetBitmap().IsOk()
+    dlg.sbmp1.ProcessWindowEvent(wx.MouseEvent(wx.wxEVT_LEFT_DCLICK))
+    assert dlg.get_end_date() == DAY

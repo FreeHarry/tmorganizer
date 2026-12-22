@@ -105,7 +105,7 @@ class ConflictData:
             if date1 == date2:
                 msg += f" ({date1})"
             else:
-                msg += f" ({date1} {conf.SYM_ARROW_RIGHT} {date2})"
+                msg += f" ({date1} {conf.SYM_RANGE} {date2})"
             return conf.CONFLICT_TYPES[self.ctyp].format(msg=msg)
         elif self.ctyp == 4 and self.student:
             return conf.CONFLICT_TYPES[self.ctyp].format(msg=self.student.amsg)

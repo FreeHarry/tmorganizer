@@ -456,7 +456,7 @@ class Student(Base):
             if date1 == date2:
                 dates.append(date1)
             else:
-                dates.append(f"{date1} {conf.SYM_ARROW_RIGHT} {date2}")
+                dates.append(f"{date1} {conf.SYM_RANGE} {date2}")
         return ", ".join(dates)
 
     # ========== #

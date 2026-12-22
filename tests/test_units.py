@@ -173,7 +173,7 @@ def test_student_absences() -> None:
     assert absence[2] == "Trip"
     assert s.get_absence(datetime.datetime(2026, 12, 17)) is None
     text = s.get_absences_str(with_expired=True)
-    assert conf.SYM_ARROW_RIGHT in text
+    assert conf.SYM_RANGE in text
     assert text.count(",") == 1
 
 

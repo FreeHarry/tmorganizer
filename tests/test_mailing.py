@@ -228,8 +228,11 @@ def test_mail_dialog(frame: wx.Frame, proj: project.Project) -> None:
     dlg = maildlg.MailDialog(frame, "t", combis, "pw", "hi", auto_select=True)
     flush_events()
     assert dlg.tc1.IsShown()
+    assert dlg.btn_com.GetBitmap().IsOk()
+    label = dlg.btn_com.GetLabel()
     dlg.show_comment_field()
     assert not dlg.tc1.IsShown()
+    assert dlg.btn_com.GetLabel() == label == "Global comment"
     assert dlg.get_password() == "pw"
     assert dlg.get_global_comment() == "hi"
     assert len(dlg.get_selection_data()) == 4

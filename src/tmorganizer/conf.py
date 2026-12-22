@@ -98,18 +98,9 @@ MAX_OUT_DATE = MAX_DATE + datetime.timedelta(seconds=1)
 
 # Some default special unicode symbols
 SYM_BULLET = "•"  # \u2022
-SYM_CHECKMARK = "✔"  # \u2714
 SYM_LINESEP = "↩"  # \u21a9  ... Alternatives: ↩ ⮐ ⮒ ␊␤ ⏎ ↵ ␍
 SYM_ELLIPSIS = "…"  # \u2026
-SYM_BOX = "☐"  # \u2610
-SYM_BOX_CHECKED = "☑"  # \u2611
-SYM_BOX_X = "☒"  # \u2612
-SYM_ARROW_LEFT = "←"  # \u2190
-SYM_ARROW_UP = "↑"  # \u2191
-SYM_ARROW_RIGHT = "→"  # \u2192
-SYM_ARROW_DOWN = "↓"  # \u2193
-SYM_NOT_IN = "∌"  # \u220C
-SYM_FILTER = "↣"  # \u21A3
+SYM_RANGE = "–"  # \u2013
 JOKER = SYM_ELLIPSIS
 
 # Some globally used regular expressions
