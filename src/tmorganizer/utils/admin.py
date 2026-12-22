@@ -75,7 +75,7 @@ class PwdStore:
         return pwd
 
     def set_pwd(self, pwd: str) -> bool:
-        """Set or (if empty) deletes the password; returns `True` on success."""
+        """Set or (if empty) delete the password; returns `True` on success."""
         try:
             if pwd:
                 keyring.set_password(KEYRING_SERVICE, self.account, pwd)

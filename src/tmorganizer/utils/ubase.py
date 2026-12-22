@@ -40,12 +40,12 @@ def get_uuid() -> uuid.UUID:
 
 
 def get_appid(default: str | None = None) -> str:
-    """Return the current registered tmorganizer appid."""
+    """Return the currently registered tmorganizer appid."""
     return conf.opt.get("appId") or default or _("Unknown")
 
 
 def get_user(default: str | None = None) -> str:
-    """Return the current registered tmorganizer user."""
+    """Return the currently registered tmorganizer user."""
     return conf.opt.get("user") or default or _("Unknown")
 
 
@@ -83,7 +83,7 @@ def escape_html(s: str, additional_map: dict[int, str] | None = None) -> str:
 
 
 def is_web_accessible(host: str, port: int = 80, timeout: int = 3) -> bool:
-    """Return `True` if the given host and port is currently accessible."""
+    """Return `True` if the given host and port are currently accessible."""
     try:
         with socket.create_connection((host, port), timeout=timeout):
             return True
@@ -107,7 +107,7 @@ def is_cloud_accessible(path: str) -> bool:
 
 
 def is_cloud_dir(path: str) -> bool:
-    """Return `True` if ``path`` is a cloud synchronized directory.
+    """Return `True` if ``path`` is a cloud-synchronized directory.
 
     Always `False`, if the cloud check is off in the application settings.
     """
@@ -129,7 +129,7 @@ def is_cloud_app_running(appname: str) -> bool:
 def get_cloud_dir_match(path: str) -> tuple[str, str] | tuple[None, None]:
     """Return (cloud_dir_pattern, cloud_app_name) of the first match.
 
-    The patterns of cloud synchronized directories come from the application
+    The patterns of cloud-synchronized directories come from the application
     settings. Without a match (`None`, `None`) is returned.
     """
     _fnmatch = fnmatch.fnmatch if os.name == "nt" else fnmatch.fnmatchcase
@@ -294,7 +294,7 @@ def get_minutes2str(minutes_str: str) -> int:
     if not result:
         return 0
     else:
-        return int(result[-1])  # return the last founded number
+        return int(result[-1])  # return the last number found
 
 
 # ============================================================================ #
@@ -375,8 +375,8 @@ def abbrevname(
     if not name:
         return name
 
-    # Generator function: produce list-like levels that represents the
-    # increasing char positions towards a list of words
+    # Generator function: produce list-like levels that represent the
+    # increasing char positions for a list of words
     # e.g [1,1,1], [2,1,1], [1,2,1], [1,1,2], [2,2,1], [2,2,2], [3,1,1] ...
     def _gen_levels(
         start: int, end: int, levellength: int
@@ -406,7 +406,7 @@ def abbrevname(
     for level in _gen_levels(
         min_length, len(max(words, key=len)) + 1, len(words)
     ):
-        awords = []  # save abbreviated words temporary
+        awords = []  # save abbreviated words temporarily
 
         # Iterate over the words and current level char positions
         for word, charpos in zip(words, level, strict=False):
@@ -416,7 +416,7 @@ def abbrevname(
                 awords.append(word[:charpos] + cutter)
 
         # Build complete name and check it to exclude; if there is no match,
-        # return this new, none-existing abbreviation
+        # return this new, non-existing abbreviation
         abbrev = " ".join(awords)
         if abbrev not in exclude:
             return abbrev
@@ -431,7 +431,7 @@ def abbrevname(
 def uts(
     obj: datetime.date | datetime.time | wx.DateTime | None, form: str
 ) -> str:
-    """Return the time like object formatted with ``form``, or ''.
+    """Return the time-like object formatted with ``form``, or ''.
 
     A wx.DateTime is converted to a datetime.datetime before.
     """
@@ -564,7 +564,7 @@ def common_value[T](values: Sequence[T], default: T) -> T:
 
 
 def flatten(nested_elem: Iterable[object]) -> list[object]:
-    """Return a nested list/tuple/set as a one single flatten list."""
+    """Return a nested list/tuple/set as a single flat list."""
     flatten_list = []
     for elem in nested_elem:
         if isinstance(elem, (list, tuple, set)):
@@ -598,7 +598,7 @@ def tol_sorted[T](items: Iterable[T], reverse: bool = False) -> list[T]:
 def get_neighbor_value(
     elements: Iterable[int], v: int, higher: bool = True
 ) -> int | None:
-    """Return the neighbor of ``v`` in the sorted ``elements``, or `None`.
+    """Return the neighbour of ``v`` in the sorted ``elements``, or `None`.
 
     It is the next higher value, or the next lower one without ``higher``.
     ``v`` need not be in ``elements``.
@@ -620,7 +620,7 @@ def get_neighbor_value(
 
 
 def get_fd_wildcards(*ids: str) -> str:
-    """Return the given id's as a wx.FileDialog wildcard string."""
+    """Return the given ids as a wx.FileDialog wildcard string."""
     s = ""
     for i in ids:
         s += conf.WILDCARDS[i] + "|"

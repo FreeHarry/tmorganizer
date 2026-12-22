@@ -16,7 +16,7 @@ if TYPE_CHECKING:
 
     from tmorganizer.ui.manager.studentmanager import StudentManager
 
-# Cell states, which are defining the import mode
+# Cell states, which define the import mode
 STATE_ALLOCATE = "ALLOCATE"
 STATE_REPLACE = "REPLACE"
 STATE_COMBINE = "COMBINE"
@@ -49,7 +49,7 @@ class DataGrid(wx.grid.Grid):
         super().__init__(parent, -1, style=wx.BORDER_THEME)
         self.studentdata = studentdata
 
-        # Buffers the states and the text color names like {(row, col): value}
+        # Buffers the states and the text colour names like {(row, col): value}
         self.states = {}
         self.fgcolors = {}
         self.last_width = 0
@@ -219,7 +219,7 @@ class DataGrid(wx.grid.Grid):
     # ========== #
 
     def set_colors(self) -> None:
-        """Set the selection and cell colors."""
+        """Set the selection and cell colours."""
         self.SetSelectionBackground(theme.get_color("BG_COLOR_CELL_SELECTION"))
         self.SetSelectionForeground(theme.get_color("FG_COLOR_CELL"))
         for row in range(self.GetNumberRows()):
@@ -362,7 +362,7 @@ class ImportDialog(wx.Dialog):
         self.btn_ok = wx.Button(self, wx.ID_OK, _("Import"))
         self.btn_close = wx.Button(self, wx.ID_CANCEL, _("Cancel"))
 
-        # Another events
+        # Other events
         self.Bind(wx.EVT_CLOSE, self.close_window)
         self.Bind(wx.EVT_CHAR_HOOK, self.key_stroke)
         self.Bind(wx.EVT_BUTTON, self.commit, self.btn_ok)

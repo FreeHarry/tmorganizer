@@ -110,7 +110,7 @@ class TreeModel(basetree.BaseTreeModel):
 
     @override
     def IsEnabled(self, item: wx.dataview.DataViewItem, col: int) -> bool:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         level = self.item_to_level(item)
         coldata = self.columns[col]
         if coldata.typ == "bool":
@@ -124,7 +124,7 @@ class TreeModel(basetree.BaseTreeModel):
         col: int,
         attr: wx.dataview.DataViewItemAttr,
     ) -> bool:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         level = self.item_to_level(item)
         color = level.get_data().get_fgcolor()
         attr.SetColour(color)
@@ -137,7 +137,7 @@ class TreeModel(basetree.BaseTreeModel):
     def SetValue(
         self, variant: object, item: wx.dataview.DataViewItem, col: int
     ) -> bool:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         level = self.item_to_level(item)
         if not level.is_container():
             coldata = self.columns[col]
@@ -227,7 +227,7 @@ class ScheduleTree(basetree.BaseTree):
         from_outside = evt.from_outside
         srcwin = cast("wx.Window", evt.GetEventObject())
 
-        # Calc the pointer position relative to the source window of the drag
+        # Get the pointer position relative to the source window of the drag
         spos = srcwin.GetScreenPosition()
         dpos = dragwin.srcwin.GetScreenPosition()
         cpoint = wx.Point(point.x + spos.x - dpos.x, point.y + spos.y - dpos.y)
@@ -239,7 +239,7 @@ class ScheduleTree(basetree.BaseTree):
             or not item.IsOk()
         ):
             if from_outside:
-                # Refresh the info panels dependent to name in allocation list
+                # Refresh the info panels by the name in allocation list
                 sel = self.mainwin.allocationlist.get_selections()
                 if self.mainwin.globsel.get("alist") != sel:
                     self.mainwin.globsel = {"alist": sel}
@@ -255,7 +255,7 @@ class ScheduleTree(basetree.BaseTree):
         if not self.IsSelected(item):
             self.select_single(item, raise_event=False)
 
-        # Refresh the info panels dependent to name in schedule tree
+        # Refresh the info panels by the name in schedule tree
         sel = self.get_selected_levels_data()
         if self.mainwin.globsel.get("tree") != sel:
             self.mainwin.globsel = {"tree": sel}
@@ -325,7 +325,7 @@ class ScheduleTree(basetree.BaseTree):
         # self.pymodel.recharge(lev0)
         self.update_model(TreeModel(lev0, COLUMNS, self.mainwin))
 
-        # Smart tree expanding (dependent to folding options)
+        # Smart tree expanding (depending on the folding options)
         self.smart_expand()
 
     def smart_expand(self) -> None:

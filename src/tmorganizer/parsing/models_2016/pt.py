@@ -12,7 +12,7 @@ class TpmLmm(TpmLmmBase):
     """Tree model of the Portuguese workbook."""
 
     def __init__(self) -> None:
-        # Define language specific months; the list must be exactly 12 items
+        # Define language-specific months; the list must be exactly 12 items
         # long! These strings are also treated as regular expressions.
         self.months = [
             "Janeiro",
@@ -92,7 +92,7 @@ class TpmLmm(TpmLmmBase):
     # ========== #
 
     def determine_atype(self, topnode: Node) -> None:
-        """Language specific determination of the assignment type."""
+        """Language-specific determination of the assignment type."""
         remaining = self._determine_fixed_atype(topnode)
         for nindex, node in remaining:
             # Field ministry

@@ -192,7 +192,7 @@ class Meetings:
             meetings = {}
         self.meetings: dict[units.MeetingId, units.MNode] = meetings
 
-        # Set and initialize core buffers. They also used for fast access to
+        # Set and initialize core buffers. They are also used for fast access to
         # some meeting attributes. The queue contains the buffer ids that
         # must be updated before accessing.
         self.__core_buf_upd_queue: set[int] = set()
@@ -645,7 +645,7 @@ class MeetingBlocker:
             tuple[units.MeetingType, datetime.date, datetime.date], str
         ] = {}
 
-        # This is a temporary and dynamically buffer storing a flat map of all
+        # This is a temporary, dynamic buffer storing a flat map of all
         # blocker date ranges. It allows much faster access when checking
         # blocked dates.
         self._flat_blockers: dict[

@@ -64,7 +64,7 @@ def build_combined_node(nodes: Sequence[units.Node]) -> units.Node:
         ("gap", -1),
     ):
         # Note: The meeting type is set directly for that combined, intermediate
-        # node, even if it is not a meeting node. This ensure a proper handling
+        # node, even if it is not a meeting node. This ensures proper handling
         # of the meeting type later on when editing the nodes.
         if hasattr(first_node, attr) or attr == "mtyp":
             if attr == "mtyp":
@@ -174,7 +174,7 @@ class NodeEditDialog(wx.Dialog):
         self.parent = parent
         self.nodes = nodes
 
-        # Build a combined node; it is a deep copy of first node and reset with
+        # Build a combined node; it is a deep copy of first node and reset to
         # defaults if necessary
         self.orgnode = build_combined_node(nodes)
 
@@ -254,7 +254,7 @@ class NodeEditDialog(wx.Dialog):
         self.win3.reset_node()
 
         # Ensure orgnode is also a joker if name was swapped into a joker.
-        # Otherwise joker would be set as name, what is wrong.
+        # Otherwise joker would be set as name, which is wrong.
         if self.node.name[0] == conf.JOKER:
             self.orgnode.name = self.node.name
 
@@ -292,7 +292,7 @@ class NodeEditDialog(wx.Dialog):
                 for node in self.nodes:
                     dt = self.node.get_dt()
                     if is_multi_edit:
-                        # In multi mode only the time can changed
+                        # In multi mode only the time can be changed
                         dt = node.get_dt().replace(
                             hour=dt.hour, minute=dt.minute
                         )
@@ -317,7 +317,7 @@ class NodeEditDialog(wx.Dialog):
                     msgdlg.Destroy()
                     return ID_CANCEL
 
-            # Check and show warnings in an dialog if there are one
+            # Check for warnings and show them in a dialog
             if (
                 conf.opt["warning/atNodeDlg"]
                 and len(self.nodes) == 1
@@ -342,10 +342,10 @@ class NodeEditDialog(wx.Dialog):
 
                         if not equal:
                             if attr == "dt":
-                                # Handle dt attribute more specific.
+                                # Handle dt attribute more specifically.
                                 newvalue = newidns[i][0]
                             elif attr == "assistants":
-                                # Handle assistants attribute more specific.
+                                # Handle assistants attribute more specifically.
                                 assistants = {}
                                 for name, typ in newvalue.items():
                                     if ubase.joinname(name) == conf.JOKER:
@@ -599,12 +599,12 @@ class Description(wx.Panel):
         """Reset the seconds to zero."""
         value = self.timectrl.GetTime()
         if value[2] != 0:
-            # We will ignore the seconds and reset them always to zero.
+            # Ignore the seconds; always reset them to zero.
             self.timectrl.SetTime(*value[:2], 0)
         evt.Skip()
 
     def title_changed(self, evt: wx.CommandEvent) -> None:
-        """Drop the topic id; a typed title is not from the catalog."""
+        """Drop the topic id; a typed title is not from the catalogue."""
         self.node.title_id = 0
         evt.Skip()
 
@@ -619,7 +619,7 @@ class Description(wx.Panel):
         evt.Skip()
 
     def choose_title(self, evt: wx.CommandEvent | None) -> None:
-        """Let the user choose the title from the topic catalog."""
+        """Let the user choose the title from the topic catalogue."""
         dlg = topicdlg.TopicChoiceDialog(self, self.node)
         if dlg.ShowModal() == wx.ID_OK:
             self.node.title = dlg.get_selected_topic()
@@ -721,7 +721,7 @@ class Description(wx.Panel):
         if self.is_mnode and isinstance(self.node, units.MNode):
             self.node.dt = self.get_full_dt()
             mtyp = self.mtypes[self.cmb1.GetSelection()]
-            if mtyp is not None:  # a meeting has always a type
+            if mtyp is not None:  # a meeting always has a type
                 self.node.mtyp = mtyp
 
 

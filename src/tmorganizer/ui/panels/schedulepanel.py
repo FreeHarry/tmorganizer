@@ -517,7 +517,7 @@ class SchedulePanel(wx.Panel):
                 if msgdlg2.ShowModal() != wx.ID_YES:
                     return
 
-                # Do deleting; topnodes!
+                # Delete the top nodes
                 topnodes = self.scheduletree.get_selected_top_levels_data()
                 for node in topnodes:
                     if isinstance(node, units.MNode):
@@ -591,10 +591,10 @@ class SchedulePanel(wx.Panel):
             return
 
         if do_copy:
-            # At copying: duplicate nodes before start pasting
+            # When copying: duplicate the nodes before pasting
             pastenodes = [n.get_deepcopy() for n in pastenodes]
         else:
-            # At cutting: check self-liquidating collision
+            # When cutting: check self-liquidating collision
             checknode = parentnode
             while checknode:
                 if checknode in pastenodes:
@@ -609,7 +609,7 @@ class SchedulePanel(wx.Panel):
         for i, pastenode in enumerate(pastenodes):
             if not do_copy:
                 if pastenode.parent == parentnode and pastenode.pos < ppos:
-                    ppos -= 1  # correct pos at cutting, if parents equal
+                    ppos -= 1  # correct pos when cutting, if parents equal
                 if pastenode.parent:
                     pastenode.parent.delete_child(pastenode)
             parentnode.add_child(pastenode, ppos + i)

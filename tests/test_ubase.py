@@ -68,6 +68,8 @@ def test_web_accessible_closes_socket(monkeypatch: pytest.MonkeyPatch) -> None:
         def __exit__(self, *exc: object) -> None:
             self.close()
 
+        # ========== #
+
         def close(self) -> None:
             closed.append(True)
 

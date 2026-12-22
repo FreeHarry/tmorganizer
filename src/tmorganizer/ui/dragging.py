@@ -21,7 +21,7 @@ EVT_TYPE_DROP = wx.NewEventType()
 EVT_DROP = wx.PyEventBinder(EVT_TYPE_DROP, 1)
 
 # The data object is not in use for the implemented dnd-support in this module,
-# but it is necessary to define it for a correct functionality.
+# but it must be defined for correct functionality.
 DATA_FORMAT = wx.DataFormat("NotInUse")
 
 # The opacity of the drag window (0-255)
@@ -91,14 +91,14 @@ class TreeDropSource(wx.DropSource):
     def __init__(self, parent: wx.Window) -> None:
         super().__init__(parent)
         if "wxMSW" in wx.PlatformInfo:
-            # The drag window shows, if the drop is allowed; so keep the arrow
+            # The drag window shows if the drop is allowed; so keep the arrow
             arrow = wx.CursorBundle(wx.Cursor(wx.CURSOR_ARROW))
             for result in (wx.DragCopy, wx.DragMove, wx.DragNone):
                 self.SetCursor(result, arrow)
         self.parent = parent
 
         # The data object is not in use for the implemented dnd-support in this
-        # module, but it is necessary to define for a correct functionality
+        # module, but it must be defined for correct functionality
         self.dataobj = create_data_object()
         self.SetData(self.dataobj)
 
@@ -116,7 +116,7 @@ class TreeDropTarget(wx.DropTarget):
         self.is_ctrl_down = False
 
         # The data object is not in use for the implemented dnd-support in this
-        # module, but it is necessary to define for a correct functionality
+        # module, but it must be defined for correct functionality
         self.dataobj = create_data_object()
         self.SetDataObject(self.dataobj)
 
@@ -126,7 +126,7 @@ class TreeDropTarget(wx.DropTarget):
     def OnDragOver(
         self, x: int, y: int, defResult: wx.DragResult | int
     ) -> wx.DragResult:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         self.is_ctrl_down = defResult != wx.DragMove
 
         point = wx.Point(x, y)
@@ -153,7 +153,7 @@ class TreeDropTarget(wx.DropTarget):
 
     @override
     def OnDrop(self, x: int, y: int) -> bool:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         if self.is_outside:
             return False
         point = wx.Point(x, y)
@@ -178,9 +178,9 @@ class TreeDropTarget(wx.DropTarget):
     def OnData(
         self, x: int, y: int, defResult: wx.DragResult | int
     ) -> wx.DragResult:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         # This method is not in use for the implemented dnd-support in this
-        # module, but it is necessary to define for a correct functionality.
+        # module, but it must be defined for correct functionality.
         return wx.DragResult(defResult)
 
 
@@ -202,13 +202,13 @@ class DragWindowDropTarget(wx.DropTarget):
     def OnDragOver(
         self, x: int, y: int, defResult: wx.DragResult | int
     ) -> wx.DragResult:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         point = self.get_target_point()
         return self.droptarget.OnDragOver(point.x, point.y, defResult)
 
     @override
     def OnDrop(self, x: int, y: int) -> bool:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         point = self.get_target_point()
         return self.droptarget.OnDrop(point.x, point.y)
 
@@ -216,7 +216,7 @@ class DragWindowDropTarget(wx.DropTarget):
     def OnData(
         self, x: int, y: int, defResult: wx.DragResult | int
     ) -> wx.DragResult:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         return wx.DragResult(defResult)
 
     # ========== #
@@ -435,7 +435,7 @@ class DragWindow(wx.Frame):
             width = dlu(self.srcwin, 200)
         th, descent = memdc.GetFullTextExtent("W")[1:3]  # font height
         y = -(descent // 2)  # text start drawing pos
-        height = th * (maxlines or 1)  # maximal string height (-1 means all)
+        height = th * (maxlines or 1)  # maximum string height (-1 means all)
         p = wp = 0  # current point; wrap point
         seps = tuple(word_seps)
 

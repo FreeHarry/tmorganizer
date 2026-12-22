@@ -192,7 +192,7 @@ class EpubPageParser(html.parser.HTMLParser):
     def handle_starttag(
         self, tag: str, attrs: list[tuple[str, str | None]]
     ) -> None:
-        """Overridden method. See python base class for more details."""
+        """Overridden method. See Python base class for more details."""
         if self._stopped:
             return
         self._taglevel += 1
@@ -222,14 +222,14 @@ class EpubPageParser(html.parser.HTMLParser):
     def handle_startendtag(
         self, tag: str, attrs: list[tuple[str, str | None]]
     ) -> None:
-        """Overridden method. See python base class for more details."""
+        """Overridden method. See Python base class for more details."""
         if self._stopped:
             return
         if not self.is_hide() and tag == "br":
             self._buf.append("\n")
 
     def handle_endtag(self, tag: str) -> None:
-        """Overridden method. See python base class for more details."""
+        """Overridden method. See Python base class for more details."""
         if self._stopped:
             return
         if self.is_hide() and tag in self._hidetags:
@@ -249,7 +249,7 @@ class EpubPageParser(html.parser.HTMLParser):
             self._tagpath.pop()
 
     def handle_data(self, data: str) -> None:
-        """Overridden method. See python base class for more details."""
+        """Overridden method. See Python base class for more details."""
         if self._stopped:
             return
         if not self.is_hide() and data:
@@ -260,7 +260,7 @@ class EpubPageParser(html.parser.HTMLParser):
             self._buf.append(text)
 
     def handle_entityref(self, name: str) -> None:
-        """Overridden method. See python base class for more details."""
+        """Overridden method. See Python base class for more details."""
         if self._stopped:
             return
         if not self.is_hide() and name in html.entities.name2codepoint:
@@ -268,7 +268,7 @@ class EpubPageParser(html.parser.HTMLParser):
             self._buf.append(chr(value))
 
     def handle_charref(self, name: str) -> None:
-        """Overridden method. See python base class for more details."""
+        """Overridden method. See Python base class for more details."""
         if self._stopped:
             return
         if not self.is_hide():
@@ -319,7 +319,7 @@ class EpubImporter:
         return name.split("}")[-1]
 
     def __get_page_str(self, page: bytes) -> str:
-        """Return the given page as text string depend to its encoding."""
+        """Return the given page as text string according to its encoding."""
         match = XML_ENCODING.search(
             page[:256]
         )  # the declaration is at the start
@@ -493,7 +493,7 @@ class EpubImporter:
         meetings: list[units.MNode] | None = None,
         trim_longtext: bool = False,
     ) -> str:
-        """Return a pretty printed snapshot of the given or all meetings."""
+        """Return a pretty-printed snapshot of the given or all meetings."""
         if meetings is None:
             meetings = self.get_meetings()
         snapshot = [
@@ -508,7 +508,7 @@ class EpubImporter:
         return self.metadata
 
     def get_lang(self, lang: str = "") -> str:
-        """Return the correct language id. If missing try to detect it."""
+        """Return the correct language id. If missing, try to detect it."""
         if lang:
             return LANGUAGE_SYNONYMS.get(lang, lang)
 
@@ -516,8 +516,8 @@ class EpubImporter:
         lang = self.metadata.get("language", ["en"])[0]  # default is en
         lang = LANGUAGE_SYNONYMS.get(lang, lang)
 
-        # If language synonym exist within the filename and is different to
-        # metadata language, prefer it.
+        # If a language synonym in the file name differs from the metadata
+        # language, prefer it.
         fbase = Path(self.fname).name.lower()
         for s, sl in LANGUAGE_SYNONYMS_FILENAME.items():
             if s in fbase and sl != lang:
@@ -609,7 +609,7 @@ class EpubImporter:
                         return match
             return None
 
-        # Parse relevant pages dependent to the treemodel conditions
+        # Parse relevant pages depending on the tree model conditions
         meetings: list[units.MNode] = []
         months = []
         parser = treeparser.TreeParser(treemodel)
@@ -639,11 +639,10 @@ class EpubImporter:
             raise ValueError(f"File '{fbase}' could not be verified!")
 
         # The parser assumes that meetings in an epubfile are imported in blocks
-        # of months. So we will check if all weeks within these month blocks was
-        # found there. If that fails it will not raise an error but just a
-        # warning for debugging purpose. E.g in the month of the memorial the
-        # founded weeks in the working book can be less than in the real month
-        # and this is desired.
+        # of months, so check if all weeks within these month blocks were found.
+        # A mismatch is no error, but only a warning for debugging: e.g. in
+        # the month of the Memorial, the workbook may have fewer weeks than
+        # the real month.
         real_weeks = []
         for year, month in months:
             real_weeks.extend(get_weeks2month(year, month))

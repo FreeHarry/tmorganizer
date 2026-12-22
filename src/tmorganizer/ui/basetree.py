@@ -165,7 +165,7 @@ class BaseTreeModel(wx.dataview.PyDataViewModel):
         item: wx.dataview.DataViewItem,
         children: wx.dataview.DataViewItemArray,
     ) -> int:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         level = self.data
         if item:
             level = self.item_to_level(item)
@@ -177,7 +177,7 @@ class BaseTreeModel(wx.dataview.PyDataViewModel):
 
     @override
     def IsContainer(self, item: wx.dataview.DataViewItem) -> bool:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         if not item:
             return True
 
@@ -186,14 +186,14 @@ class BaseTreeModel(wx.dataview.PyDataViewModel):
 
     @override
     def HasContainerColumns(self, item: wx.dataview.DataViewItem) -> bool:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         return True
 
     @override
     def GetParent(
         self, item: wx.dataview.DataViewItem
     ) -> wx.dataview.DataViewItem:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         if not item:
             return wx.dataview.NullDataViewItem
 
@@ -207,10 +207,10 @@ class BaseTreeModel(wx.dataview.PyDataViewModel):
     def GetValue(
         self, item: wx.dataview.DataViewItem, col: int, only_text: bool = False
     ) -> str | bool | wx.dataview.DataViewIconText:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         level = self.item_to_level(item)
         if not col:
-            value = level.name  # level.name have the priority
+            value = level.name  # level.name has priority
             if not value:
                 func = self.columns[col].getter
                 value = str(func(level.get_data()))
@@ -225,7 +225,7 @@ class BaseTreeModel(wx.dataview.PyDataViewModel):
             bmp = wx.BitmapBundle() if image is None else self.images[image]
             return wx.dataview.DataViewIconText(value, bmp)
         else:
-            value = level.name  # level.name have the priority
+            value = level.name  # level.name has priority
             if not value:
                 func = self.columns[col].getter
                 result = func(level.get_data())
@@ -261,7 +261,7 @@ class BaseTreeModel(wx.dataview.PyDataViewModel):
     def recharge(self, data: Level) -> None:
         """Replace the root level and reload the tree."""
         self.data = data
-        self.Cleared()  # this currently doesn't work under linux!
+        self.Cleared()  # this currently doesn't work on Linux!
 
 
 class BaseTree(wx.dataview.DataViewCtrl):
@@ -287,22 +287,22 @@ class BaseTree(wx.dataview.DataViewCtrl):
 
     @override
     def SelectAll(self, raise_event: bool = True) -> None:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         super().SelectAll()
         if raise_event:
             self.post_selection_changed_event()
 
     @override
     def UnselectAll(self, raise_event: bool = True) -> None:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         super().UnselectAll()
         if raise_event:
             self.post_selection_changed_event()
 
     @override
     def GetSelections(self) -> wx.dataview.DataViewItemArray:
-        """Overwrite the original wx method."""
-        # Before call it, bind it to a class variable. It seems that currently
+        """Override the original wx method."""
+        # Before calling it, bind it to a class variable. It seems that
         # implicit calls inside other methods/functions will fail, especially
         # inside event callback functions.
         # e.g. => some_callback_func(self.GetSelections())
@@ -311,7 +311,7 @@ class BaseTree(wx.dataview.DataViewCtrl):
 
     @override
     def SetCurrentItem(self, item: wx.dataview.DataViewItem) -> None:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         if "gtk3" not in wx.PlatformInfo:
             super().SetCurrentItem(item)
             return
@@ -354,8 +354,8 @@ class BaseTree(wx.dataview.DataViewCtrl):
     def update_model(self, model: BaseTreeModel) -> None:
         """Replace the model; clears the selection first."""
         if getattr(self, "pymodel", None) is not None:
-            # Clear all selections before update the model. Otherwise 'old'
-            # selections can cause inpredictable errors!
+            # Clear all selections before updating the model. Otherwise 'old'
+            # selections can cause unpredictable errors!
             self.UnselectAll()
 
             del self.pymodel

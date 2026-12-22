@@ -210,7 +210,7 @@ class AllocationPanel(wx.Panel):
         """
         categories = conf.get_active_project().properties["categories"]
 
-        # Build name filter function; filters can separated with "|"
+        # Build name filter function; filters can be separated with "|"
         findstr = self.searchc1.GetValue()
         if not findstr:
 
@@ -376,7 +376,7 @@ class AllocationPanel(wx.Panel):
 
         filt_students = conf.get_active_project().students.find(_student_filter)
 
-        # Do iterate filtered nodes to build 'node2name' dict
+        # Iterate over the filtered nodes to build 'node2name' dict
         conf.get_active_project().meetings.find_nodes(_node_filter)
 
         student_num = len(filt_students)

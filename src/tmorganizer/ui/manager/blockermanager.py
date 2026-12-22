@@ -101,12 +101,12 @@ class BlockerList(baselist.BaseList[BlockerData]):
 
     @override
     def OnGetItemImage(self, item: int) -> int:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         return imglib.pos("mnode-block")
 
     @override
     def OnGetItemAttr(self, item: int) -> wx.ItemAttr | None:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         data = self.get_data_from_index(item)
         if data.end < datetime.date.today():
             color = conf.FG_COLOR_PAST
@@ -339,7 +339,7 @@ class BlockerManager(wx.Dialog):
         if msgdlg.ShowModal() != wx.ID_YES:
             return
 
-        # Do remove the selected blockers from the students
+        # Remove the selected blockers
         self.blockerlist.Freeze()
         while sel:
             item_id, data = sel.pop(-1)

@@ -1,4 +1,4 @@
-"""Dialogs to choose a topic from the topic catalog."""
+"""Dialogs to choose a topic from the topic catalogue."""
 
 from __future__ import annotations
 
@@ -57,7 +57,7 @@ COLUMNS = (
 
 
 class TopicData:
-    """One topic of the catalog with the nodes it is allocated to."""
+    """One topic of the catalogue with the nodes it is allocated to."""
 
     def __init__(
         self,
@@ -113,12 +113,12 @@ class TopicList(baselist.BaseList[TopicData]):
 
     @override
     def OnGetItemImage(self, item: int) -> int:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         return imglib.pos(r"topic")
 
 
 class TopicChoiceDialog(wx.Dialog):
-    """Dialog to choose a topic from the catalog for ``node``.
+    """Dialog to choose a topic from the catalogue for ``node``.
 
     Counter and last date show its allocations in the meeting context.
     """
@@ -189,7 +189,7 @@ class TopicChoiceDialog(wx.Dialog):
         self.btn_ok = wx.Button(self, wx.ID_OK, _("Ok"))
         self.btn_close = wx.Button(self, wx.ID_CANCEL, _("Cancel"))
 
-        # Another events
+        # Other events
         self.Bind(wx.EVT_CLOSE, self.close_window)
         self.Bind(wx.EVT_BUTTON, self.commit, self.btn_ok)
         self.Bind(wx.EVT_BUTTON, self.close_window, self.btn_close)
@@ -393,7 +393,7 @@ class TopicChoiceDialog(wx.Dialog):
 
 
 class TopicListDialog(TopicChoiceDialog):
-    """Topic catalog that only lists the allocated topics."""
+    """Topic catalogue that only lists the allocated topics."""
 
     def __init__(self, parent: BaseFrame | wx.Frame, node: Node) -> None:
         super().__init__(parent, node)

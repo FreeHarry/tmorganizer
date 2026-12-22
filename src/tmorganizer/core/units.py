@@ -63,7 +63,7 @@ def get_student2node(
 def get_study_id_str(
     study_src: str, study: int | str | None, point: int | str = 0
 ) -> str:
-    """Get the study source, number and point as combined id string."""
+    """Get the study source, number and point as a combined id string."""
     if not (study_src and study):
         return ""
     result = "-".join([study_src, str(study)])
@@ -184,7 +184,7 @@ class Base(ablib.etc.Comparable):
     # ========== #
 
     def get_id(self) -> int | tuple[object, ...]:
-        """Return the id for this object; it is overwriteable."""
+        """Return the id for this object; it can be overridden."""
         return id(self)
 
     def get_deepcopy(self) -> Self:
@@ -233,7 +233,7 @@ class Base(ablib.etc.Comparable):
     # ========== #
 
     def is_empty(self) -> bool:
-        """Check whether object is empty; it is overwriteable."""
+        """Check whether object is empty; it can be overridden."""
         return False
 
     def is_same_name(self, name: Name) -> bool:
@@ -279,7 +279,7 @@ class Student(Base):
         self.male = False
         self.female = False
 
-        # Represents the abbreviation of students firstname
+        # The abbreviation of the student's first name
         self.afname = ""
 
         # Student mode; 1 => active, 2 => passive, 3 => archived
@@ -299,7 +299,7 @@ class Student(Base):
         # Congregation info
         self.congregation = ""
 
-        # Congregation membership/scope. Differ between intern and extern
+        # Congregation membership/scope. Distinguish intern and extern
         # students.
         self.extern = False
 
@@ -511,7 +511,7 @@ class Node(Base):
         :meth:`reset_length` for ``length``.
         """
         self.title = title
-        # The id of the title if set from topic catalog; or a joker
+        # The id of the title if set from topic catalogue; or a joker
         self.title_id: int | str = 0
         self.name = name
         self.scheme = scheme
@@ -585,7 +585,7 @@ class Node(Base):
     # ========== #
 
     def clear(self) -> None:
-        """Clear all student dependent attributes."""
+        """Clear all student-dependent attributes."""
         self.name = ("", "")
         self.notified = []
         self.assistants = {}
@@ -758,14 +758,14 @@ class Node(Base):
         return (*self.parent.get_index(), self.pos)
 
     def get_index_str(self) -> str:
-        """Get the index of the current node as string."""
+        """Get the index of the current node as a string."""
         return "-".join(str(i) for i in self.get_index())
 
     def get_relation_id(self) -> tuple[MeetingType | None, *tuple[str, ...]]:
         """Get the relation id of this node inside its structure.
 
-        It returns a tuple like (mtyp, *"pos:maxpos", .. ). The position
-        within the tuple represents the level.
+        It is a tuple like ``(mtyp, "pos:maxpos", ...)`` with one string per
+        level below the meeting.
         """
         if not self.parent:
             return (self.get_mtyp(),)
@@ -877,7 +877,7 @@ class Node(Base):
         return ubase.conv_pydt2wxdt(self.get_dt(to_fwd))
 
     def get_exact_wx_dt(self) -> wx.DateTime:
-        """Return exact dt as wx.DateTime object."""
+        """Return the exact dt as a wx.DateTime object."""
         return ubase.conv_pydt2wxdt(self.get_exact_dt())
 
     def get_dt_str(self, form: str, to_fwd: bool = False) -> str:
@@ -888,7 +888,7 @@ class Node(Base):
         return ubase.uts(self.get_dt(to_fwd), form)
 
     def get_exact_dt_str(self, form: str) -> str:
-        """Return the exact dt as string formed with given format."""
+        """Return the exact dt as a string in the given format."""
         return ubase.uts(self.get_exact_dt(), form)
 
     def get_dt_weekday(self) -> int:
@@ -900,23 +900,23 @@ class Node(Base):
         return self.get_exact_dt().weekday()
 
     def get_dt_weekday_str(self) -> str:
-        """Return the weekday as complete dayname."""
+        """Return the weekday as full day name."""
         return conf.DAYNAMES[self.get_dt().weekday()]
 
     def get_exact_dt_weekday_str(self) -> str:
-        """Return the exact weekday as complete dayname."""
+        """Return the exact weekday as full day name."""
         return conf.DAYNAMES[self.get_exact_dt().weekday()]
 
     def get_dt_weekday_str_short(self) -> str:
-        """Return the weekday as shorten dayname."""
+        """Return the weekday as short day name."""
         return conf.DAYABBR[self.get_dt().weekday()]
 
     def get_exact_dt_weekday_str_short(self) -> str:
-        """Return the exact weekday as shorten dayname."""
+        """Return the exact weekday as short day name."""
         return conf.DAYABBR[self.get_exact_dt().weekday()]
 
     def get_minutes_str(self) -> str:
-        """Return the length minute value as string (+ gap, if exist)."""
+        """Return the length in minutes as a string (+ gap, if any)."""
         minute_str = ""
         if self.length[0]:
             minute_str += str(self.length[0])
@@ -927,11 +927,11 @@ class Node(Base):
         return minute_str
 
     def get_objtype_str(self) -> str:
-        """Return object type as string."""
+        """Return the object type as a string."""
         return str(type(self).__name__)
 
     def get_type_str(self) -> str:
-        """Return the assignment type as string."""
+        """Return the assignment type as a string."""
         if not self.typ:
             return ""
         return str(conf.ASSIGNMENT_TYPES.get(self.typ, self.typ))
@@ -1010,7 +1010,7 @@ class Node(Base):
         return "; ".join(items)
 
     def get_assistants_str_trimmed(self) -> str:
-        """Return the assistant trimmed names separated with semicolons."""
+        """Return the trimmed assistant names separated with semicolons."""
         if not self.assistants:
             return ""
         return "; ".join(
@@ -1026,7 +1026,7 @@ class Node(Base):
     def get_snapshot(
         self, extended: bool = False, trim_longtext: bool = False
     ) -> str:
-        """Return a pretty printed snapshot of the object itself."""
+        """Return a pretty-printed snapshot of the object itself."""
 
         def trim(s: str, maxlen: int = 40) -> str:
             if not trim_longtext:
@@ -1247,7 +1247,7 @@ class JNode(Node):
             return (self.study_src, self.study)
 
     def get_study_id_str(self) -> str:
-        """Get the study source, number and point as combined id string."""
+        """Get the study source, number and point as a combined id string."""
         return get_study_id_str(self.study_src, self.study, self.study_point)
 
     def get_study_str(self, mode: int = 0) -> str:

@@ -544,10 +544,10 @@ class StudentManager(wx.Dialog):
                     student.afname = ""
                     self.is_modify = True
 
-        # Generate abbreviations for firstnames
+        # Generate abbreviations for first names
         for student in students:
             if student.afname:
-                continue  # jump, if abbreviation already exist
+                continue  # jump, if the abbreviation already exists
 
             firstname = student.name[1]
             exclude = conf.get_active_project().students.get_abbreviations(
@@ -633,7 +633,7 @@ class StudentManager(wx.Dialog):
         ``selection`` holds names or an index; by default, the current one is
         kept.
         """
-        # Build search filter function; filters can separated with "|"
+        # Build search filter function; filters can be separated with "|"
         findstr = self.searchc1.GetValue()
         if not findstr:
             search_filter = None
@@ -655,7 +655,7 @@ class StudentManager(wx.Dialog):
 
         # Searcher
         def _searcher(student: units.Student) -> bool | None:
-            # First check global showing state
+            # First check the global show state
             if not (conf.opt["slist/showAllStudents"] or student.is_active()):
                 return False
 
@@ -669,7 +669,7 @@ class StudentManager(wx.Dialog):
             self.lrt_scheduler.interrupt(wx_yield=True)
 
             # Combine the values of the selected columns, separated by one
-            # blank, to one single search value.
+            # blank, to a single search value.
             value = " ".join(
                 self.studentlist.get_item_text_from_data(student, col)
                 for col in columns

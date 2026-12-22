@@ -123,7 +123,7 @@ class AbsenceEditDialog(wx.Dialog):
         self.btn_ok = wx.Button(self, wx.ID_OK, _("Ok"))
         self.btn_close = wx.Button(self, wx.ID_CANCEL, _("Cancel"))
 
-        # Another events
+        # Other events
         self.Bind(wx.EVT_CLOSE, self.close_window)
         self.Bind(wx.EVT_BUTTON, self.commit, self.btn_ok)
         self.Bind(wx.EVT_BUTTON, self.close_window, self.btn_close)

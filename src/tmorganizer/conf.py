@@ -31,8 +31,8 @@ if TYPE_CHECKING:
 
     from tmorganizer.core.project import Project
 
-# The color definitions like {name: (light theme, dark theme)}. Instead of a
-# rgb value a system color id can be given.
+# The colour definitions like {name: (light theme, dark theme)}. Instead of an
+# RGB value, a system colour id can be given.
 COLORS = {
     "FG_COLOR_DEFAULT": (wx.SYS_COLOUR_LISTBOXTEXT, wx.SYS_COLOUR_LISTBOXTEXT),
     "FG_COLOR_BLOCKED": ((190, 190, 190), (110, 110, 110)),
@@ -112,7 +112,7 @@ SYM_NOT_IN = "∌"  # \u220C
 SYM_FILTER = "↣"  # \u21A3
 JOKER = SYM_ELLIPSIS
 
-# Some global used regular expressions
+# Some globally used regular expressions
 FIND_MINUTES = re.compile("[0-9]+")
 
 # ============================================================================ #
@@ -189,7 +189,7 @@ def load_options(
         if savedversion < ablib.pkginfo.Version("2.7.4"):
             opt.reset(default, "print/outputPaths")
 
-    # Tidy orphaned options; do it if all modifications/adaptions done
+    # Tidy orphaned options; do it after all other modifications
     opt.tidy(default)
     opt["version"] = str(curversion)
     return opt
@@ -240,7 +240,7 @@ def get_msg_scheme(name: str) -> str:
     return path.read_text(encoding="utf-8").strip()
 
 
-# Load message schemes (in current initialized language if possible)
+# Load message schemes (in the current language if possible)
 NOTIFY_MSG_HTML = get_msg_scheme(r"notification.html")
 NOTIFY_ICS_DESC = get_msg_scheme(r"notification_ics_desc.txt")
 DETAILS_N_TEMPLATE = get_msg_scheme(r"details_node.html")
@@ -378,7 +378,7 @@ OPT_DEFAULT = {
 opt = load_options(CONFIGFILE, OPT_DEFAULT, PKG_INFO["version"])
 opt["dimensions"] = ablib.ui.dim.Dimension(opt["dimensions"])  # initialize it
 
-# Active project; will be set later after a projectfile is loaded
+# Active project; will be set later after a project file is loaded
 p: Project | None = None
 
 
@@ -442,7 +442,7 @@ DAYNAMES = list(calendar.day_name)
 DAYABBR = list(calendar.day_abbr)
 
 
-# Default colors like 'FG_COLOR_TITLE' or 'BG_COLOR_MEETING'. They are resolved
+# Default colours like 'FG_COLOR_TITLE' or 'BG_COLOR_MEETING'. They are resolved
 # dynamically, because they depend on the current system theme.
 def __getattr__(name: str) -> wx.Colour:
     """Resolve the theme colours on access.
@@ -458,9 +458,9 @@ def __getattr__(name: str) -> wx.Colour:
 # ============================================================================ #
 # Built-in types
 
-# Global typ definitions (student groups, assignment types, ..)
-# DON'T DELETE OR CHANGE POSITIONS OF THIS TYPES; THEY ARE COMPLEX INTEGRATED
-# INSIDE THE APPLICATION!
+# Global type definitions (student groups, assignment types, ..)
+# DON'T DELETE OR CHANGE THE POSITIONS OF THESE TYPES; THEY ARE DEEPLY
+# INTEGRATED INTO THE APPLICATION!
 
 # Current available types of allocation warnings; see conflictdlg
 CONFLICT_TYPES = {
@@ -471,7 +471,7 @@ CONFLICT_TYPES = {
 }
 
 # Standard types for assignments
-# Default values are stored as integers, while User values as strings.
+# Default values are stored as integers, user values as strings.
 ASSIGNMENT_TYPES = {
     1: _("Song and Prayer"),
     2: _("Chair"),
@@ -492,13 +492,13 @@ ASSIGNMENT_TYPES = {
 }
 
 # Standard types for meetings
-# Default values are stored as integers, while User values as strings.
+# Default values are stored as integers, user values as strings.
 MEETING_TYPES = {
     1: _("Life and Ministry Meeting"),
 }
 
 # Standard groups for organizing students inside groups
-# Default values are stored as integers, while User values as strings.
+# Default values are stored as integers, user values as strings.
 STUDENT_GROUPS = {
     1: _("Elder"),
     2: _("Ministerial servant"),

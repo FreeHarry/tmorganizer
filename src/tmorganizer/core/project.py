@@ -36,7 +36,7 @@ security reasons.
 - Version info is now checked before all other loading calls.
 - Rename the module 'tmodata' to 'core' and reorganize it to submodules.
 - Rename the class MModels to MeetingModels.
-- Make adaptions to support LMM changes for 2019.
+- Make adaptations to support LMM changes for 2019.
 - Remove attributes 'atype_rel' and 'studycat_rel' from categories.
 - Remove student attributes 'smode', 'lstudies', 'nstudy' and
 'estudies'.
@@ -73,7 +73,7 @@ imported before switching to this data version.
 - Add student attributes 'extern' and 'congregation'.
 
 1.12.1
-- Add node attribute 'title_id' for all *Node classes.
+- Add node attribute 'title_id' for all node classes.
 """
 
 from __future__ import annotations
@@ -252,7 +252,7 @@ class Project:
         ):
             # Separate the attribute 'relations' into the two attributes
             # 'atype_rel' and 'studycat_rel' for a better distinction
-            # (Skip it, if the database has already the new structure.)
+            # (Skip it, if the database already has the new structure.)
             categories = data["categories"]
             relations = categories.__dict__.pop("relations", None)
             if relations is not None:
@@ -372,7 +372,7 @@ class Project:
                 if isinstance(subdata, units.JNode):
                     subdata.study_point = 0
         if self.version < (1, 12, 0) and isinstance(data, units.Student):
-            # Add new attribute 'extern' for differ between intern and
+            # Add new attribute 'extern' to distinguish between intern and
             # extern students, as well as attribute `congregation`.
             data.extern = False
             data.congregation = ""
@@ -396,7 +396,9 @@ class Project:
     def open(self) -> bool:
         """Open the project and read its init data; return `True` on success.
 
-        Without a file name the project is open, but nothing is read.
+        Without a file name the project is open, but nothing is read. Errors
+        are shown if :attr:`show_err_msg` is set, else raised;
+        :exc:`ValueError` means that the file is no project file.
         """
         try:
             if self.fname:
@@ -524,7 +526,7 @@ class Project:
             return None
         fpath = Path(self.fname)
         pattern = self.access_file_templ.format(fpath.name, "*")
-        # Sorting to appid; is randomly
+        # Sorted by appid, which is random
         return sorted(str(p) for p in fpath.parent.glob(pattern))
 
     def get_access_info(
@@ -577,12 +579,12 @@ class Project:
         # Purge existing, obsolete access files
         self.purge(appid_pattern=ubase.get_appid())
 
-        # Try to write the accessfile with the given number of attempts
+        # Try to write the access file with the given number of attempts
         for _i in range(attempts):
             try:
                 mode = "w"
                 if Path(access_file).exists():
-                    # On windows, mode 'w' doesn't works with existing
+                    # On Windows, mode 'w' doesn't work with existing
                     # hidden files!
                     mode = "r+"
                 elif upd_mode == 2:
@@ -696,7 +698,7 @@ class Project:
                 )
                 setattr(self, typ, verified_pobj)
 
-                # Do immediately updating new keys in dictionary parts of
+                # Immediately update new keys in dictionary parts of
                 # initialization data
                 if isinstance(verified_pobj, dict):
                     for key in current_pobj:

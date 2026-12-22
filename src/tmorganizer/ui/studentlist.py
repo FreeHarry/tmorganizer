@@ -116,13 +116,13 @@ class StudentList(baselist.BaseList[Student]):
 
     @override
     def OnGetItemImage(self, item: int) -> int:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         data = self.get_data_from_index(item)
         return data.get_gui_img()
 
     @override
     def OnGetItemAttr(self, item: int) -> wx.ItemAttr | None:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         data = self.get_data_from_index(item)
         color = data.get_fgcolor()
         return self.get_item_attr(item, fgcolor=color)

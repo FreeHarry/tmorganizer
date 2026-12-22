@@ -60,7 +60,7 @@ class MonitorThread(threading.Thread):
 
 
 class UpdaterThread(MonitorThread):
-    """Check the website for the latest version in background."""
+    """Check the website for the latest version in the background."""
 
     def __init__(self) -> None:
         self.upd_version: str | None = None
@@ -84,6 +84,6 @@ class UpdaterThread(MonitorThread):
                 self.upd_err = None  # a retry succeeded
                 break
             except requests.RequestException as err:
-                # On error, try it 4 times again, before finally canceling
+                # On error, try it 4 more times, before finally cancelling
                 self.upd_err = err
                 self.wait(0.2)

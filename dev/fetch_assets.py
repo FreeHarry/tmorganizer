@@ -140,7 +140,7 @@ def fetch_saxon(force: bool = False) -> None:
         return
 
     def map_member(name: PurePosixPath) -> PurePosixPath | None:
-        # Jars and license notices; the doc folder is not needed
+        # Jars and licence notices; the doc folder is not needed
         if name.suffix == ".jar" or name.parts[0] == "notices":
             return name
         return None

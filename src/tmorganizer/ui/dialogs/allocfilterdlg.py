@@ -165,7 +165,7 @@ class AllocFilterDialog(wx.Dialog):
             state = self.categorylist.get_item_image_state(item_id)
             buf[data.value] = state
 
-        # Ensure the 'All' item state matches to the others
+        # Ensure the 'All' item state matches the others
         if active_data.value != -1 and cur_all_item_id is not None:
             buf = self.get_category_buffer(active_data.category)
             state = self.get_combined_state(buf)

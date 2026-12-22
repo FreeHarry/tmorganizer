@@ -180,7 +180,7 @@ class AddMeetingDialog(wx.Dialog):
         self.btn_ok = wx.Button(self, wx.ID_OK, _("Ok"))
         self.btn_close = wx.Button(self, wx.ID_CANCEL, _("Cancel"))
 
-        # Another events
+        # Other events
         self.Bind(wx.EVT_CLOSE, self.close_window)
         self.Bind(wx.EVT_BUTTON, self.commit, self.btn_ok)
         self.Bind(wx.EVT_BUTTON, self.close_window, self.btn_close)
@@ -439,7 +439,7 @@ class AddMeetingDialog(wx.Dialog):
         value = self.timectrl.GetTime()
         hm = value[:2]
         if value[2] != 0:
-            # We will ignore the seconds and reset them always to zero.
+            # Ignore the seconds; always reset them to zero.
             self.timectrl.SetTime(*hm, 0)
         return hm
 

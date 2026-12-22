@@ -62,6 +62,6 @@ class AllocationList(baselist.BaseList[agents.Allocator]):
 
     @override
     def OnGetItemImage(self, item: int) -> int:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         data = self.get_data_from_index(item)
         return data.s.get_gui_img()

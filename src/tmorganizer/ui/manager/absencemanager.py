@@ -97,13 +97,13 @@ class AbsenceList(baselist.BaseList[AbsenceData]):
 
     @override
     def OnGetItemImage(self, item: int) -> int:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         data = self.get_data_from_index(item)
         return data.student.get_gui_img()
 
     @override
     def OnGetItemAttr(self, item: int) -> wx.ItemAttr | None:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         data = self.get_data_from_index(item)
         if data.end < datetime.date.today():
             color = conf.FG_COLOR_PAST
@@ -349,7 +349,7 @@ class AbsenceManager(wx.Dialog):
         if msgdlg.ShowModal() != wx.ID_YES:
             return
 
-        # Do remove the selected absences from the students
+        # Remove the selected absences from the students
         self.absencelist.Freeze()
         while sel:
             item_id, data = sel.pop(-1)
@@ -387,7 +387,7 @@ class AbsenceManager(wx.Dialog):
         if msgdlg.ShowModal() != wx.ID_YES:
             return
 
-        # Do remove the expired absences from the students
+        # Remove the expired absences from the students
         for data in expired_absences:
             dt_range = (data.start, data.end)
             data.student.absences.pop(dt_range, None)

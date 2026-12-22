@@ -24,8 +24,8 @@ if not hasattr(sys, "frozen"):
     if pkg_base_dir not in sys.path:
         sys.path.insert(0, pkg_base_dir)
 
-# In the case sys.stderr is not existing we will redirect all to a logfile at
-# the earliest point of this application run.
+# If sys.stderr doesn't exist, redirect all to a logfile at
+# the earliest point of the application run.
 if not sys.stderr:
     ablib.logkit.init_sys_stderr_redirecting()
 

@@ -204,7 +204,7 @@ class TreeParser:
         tree: list[pbase.TpmPattern],
         curlevel: int = 0,
     ) -> None:
-        """Generate the initial tree dependent on the tree model.
+        """Generate the initial tree from the tree model.
 
         Raise :exc:`ValueError` if a level or a splitter of the model is not
         allowed.
@@ -318,7 +318,7 @@ class TreeParser:
                 elif node.is_match(line):
                     break
 
-            # Node wasn't match in remain lines or there are no lines at all.
+            # Node didn't match remaining lines or there are no lines at all.
             else:
                 if not node.optional:
                     # Stop walking. The tree model doesn't match/fit completely.
@@ -381,7 +381,7 @@ class TreeParser:
         firstweekday = int(match.group("firstweekday"))
 
         # Build datetime object
-        # Weekday and time adaptions have to make later.
+        # Weekday and time adaptations have to be made later.
         dt = datetime.datetime(year, month, firstweekday)
         return dt
 

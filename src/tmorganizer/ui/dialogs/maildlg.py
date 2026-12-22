@@ -99,7 +99,7 @@ class NotifyList(baselist.BaseList["Combi"]):
 
     @override
     def OnGetItemImage(self, item: int) -> int:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         data = self.get_data_from_index(item)
         return data.n.get_gui_img()
 
@@ -136,7 +136,7 @@ class MailDialog(wx.Dialog):
 
         self.notifylist = NotifyList(self)
 
-        # The first control hide the pwd, second shows it
+        # The first control hides the password, the second shows it
         self.st2 = wx.StaticText(self, -1, _("Password:"))
         self.pwd_field = ablib.ui.pwddialog.PwdField(
             self, password, size=dlu(self, (125, -1))
@@ -165,7 +165,7 @@ class MailDialog(wx.Dialog):
         self.btn_ok = wx.Button(self, wx.ID_OK, _("Send"))
         self.btn_close = wx.Button(self, wx.ID_CANCEL, _("Cancel"))
 
-        # Another events
+        # Other events
         self.Bind(wx.EVT_CLOSE, self.close_window)
         self.Bind(wx.EVT_BUTTON, self.commit, self.btn_ok)
         self.Bind(wx.EVT_BUTTON, self.close_window, self.btn_close)

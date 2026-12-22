@@ -8,7 +8,7 @@ from tmorganizer.parsing.pbase import PatternSpec, TpmPattern
 
 
 class TpmLmmBase:
-    """Base of the language specific tree models."""
+    """Base of the language-specific tree models."""
 
     # Set by the language models; the patterns are regular expressions.
     months: list[str]  # exactly 12 items

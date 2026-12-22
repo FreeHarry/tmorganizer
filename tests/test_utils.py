@@ -341,6 +341,8 @@ def test_launcher_runs_main_loop(monkeypatch: pytest.MonkeyPatch) -> None:
         def __init__(self, redirect: bool) -> None:
             self.redirect = redirect
 
+        # ========== #
+
         def GetTopWindow(self) -> object:  # noqa: N802 - mirrors the wx API
             return object()
 

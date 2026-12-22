@@ -211,8 +211,8 @@ class Categories(wx.Panel):
         self.parent = parent
         self.properties = properties
 
-        # The modification queue. It allows to handle modifications on the
-        # affected objects only if the user applied it at leaving this
+        # The modification queue. It allows handling modifications on the
+        # affected objects only if the user applies them when leaving this
         # dialog with 'Ok'.
         self.mod_queue = {0: [], 1: [], 2: []}
 
@@ -720,7 +720,7 @@ class Studies(wx.Panel):
 
 
 class Topics(wx.Panel):
-    """Page for the topic catalog, one list per category."""
+    """Page for the topic catalogue, one list per category."""
 
     def __init__(self, parent: wx.Notebook, properties: Properties) -> None:
         super().__init__(parent, -1)
@@ -923,7 +923,7 @@ class Topics(wx.Panel):
             linebuf.append(line)
 
     def reset_topics(self) -> None:
-        """Store the topic catalog."""
+        """Store the topic catalogue."""
         if self.topics or not self.tview.IsEmpty():
             self.save_topics(self.cursel)
         self.properties["topics"].clear()

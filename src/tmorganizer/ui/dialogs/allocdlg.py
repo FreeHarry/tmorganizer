@@ -27,7 +27,7 @@ if TYPE_CHECKING:
     from tmorganizer.core.agents import Allocator
     from tmorganizer.ui.mainwin import BaseFrame
 
-# Multi-Allocate mode button ID's
+# Multi-Allocate mode button IDs
 ID_NEXT = wx.NewIdRef()
 ID_PREVIOUS = wx.NewIdRef()
 ID_OK_NEXT = wx.NewIdRef()
@@ -62,7 +62,7 @@ class AllocDialog(wx.Dialog):
         )
         self.SetIcon(ui.get_main_frame().GetIcon())
 
-        # Title will be set/update later
+        # The title is set and updated later
         # variables
         self.parent = parent
         self.multimode = multimode
@@ -334,7 +334,7 @@ class AllocDialog(wx.Dialog):
             if new_name != old_nname or list(new_assistants.items()) != list(
                 old_assistants.items()
             ):
-                # Write [modified] allocation note back, in the case the
+                # Write [modified] allocation note back, in case the
                 # student changed
                 self.student.amsg = self.tc2.GetValue().strip()
 
@@ -359,7 +359,7 @@ class AllocDialog(wx.Dialog):
                 self.node.assistants = new_assistants
 
                 self.build_amode_list()
-                self.combo_box2()  # first do that, because of name correcting!
+                self.combo_box2()  # first do that, as it corrects the names!
                 self.combo_box1()
                 self.update_gui()
 
@@ -381,7 +381,7 @@ class AllocDialog(wx.Dialog):
         dlg.Destroy()
 
     def edit_title(self, evt: wx.CommandEvent | None) -> None:
-        """Let the user choose the title from the topic catalog."""
+        """Let the user choose the title from the topic catalogue."""
         dlg = topicdlg.TopicChoiceDialog(self, self.node)
         if dlg.ShowModal() == wx.ID_OK:
             self.node.title = dlg.get_selected_topic()
@@ -469,7 +469,7 @@ class AllocDialog(wx.Dialog):
         self.build_atype_list()
         self.build_amode_list()
 
-        self.combo_box2()  # first do that, because of name correcting!
+        self.combo_box2()  # first do that, as it corrects the names!
         self.combo_box1()
 
     def update_gui(self) -> None:

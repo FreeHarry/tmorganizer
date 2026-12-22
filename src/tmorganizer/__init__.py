@@ -3,7 +3,7 @@
 The package represents an organizer for theocratic meetings of Jehovah's
 Witnesses.
 
-Pay attention to have this metadata not in contradiction to the information
+Keep this metadata consistent with the information
 within 'pyproject.toml'.
 """
 
@@ -37,8 +37,8 @@ except (OSError, ValueError):
 VERSION: str | None = None
 PYPROJECT_TOML = Path(PROJDIR, "pyproject.toml")
 if PYPROJECT_TOML.is_file(follow_symlinks=False):
-    # If we do develop on the package, means the 'pyproject.toml' does exists,
-    # obtain version directly from it.
+    # During development 'pyproject.toml' exists, so obtain the version
+    # directly from it.
     # A broken file falls back to the metadata below.
     with (
         contextlib.suppress(OSError, KeyError, tomllib.TOMLDecodeError),
@@ -46,7 +46,7 @@ if PYPROJECT_TOML.is_file(follow_symlinks=False):
     ):
         VERSION = tomllib.load(f)["project"]["version"]
 if not VERSION:
-    # As fallback for all other situations, obtain version from metadata.
+    # Otherwise, obtain version from metadata.
     with contextlib.suppress(importlib.metadata.PackageNotFoundError):
         # It can return 'None' for ill-defined metadata!
         VERSION = importlib.metadata.version(PKGNAME)
@@ -54,7 +54,7 @@ if not VERSION:
         raise AttributeError("Version info is inaccessible!")
 
 
-# Combine metadata in one single map and provide it project wide.
+# The metadata in a single map, provided project-wide
 PKG_INFO: PkgInfo = {
     "name": PKGNAME,
     "title": "TMOrganizer",

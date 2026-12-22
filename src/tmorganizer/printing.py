@@ -39,7 +39,7 @@ XMLHEAD = """
 <!-- *********************************************************************** -->
 """
 
-# Map definition for clearing color attributes in xsl data
+# Map definition for clearing colour attributes in xsl data
 XML_ENC_SEARCHER = re.compile(
     rb'<\? *xml.+?encoding *= *"(?P<enc>.+?)".*\?>', re.I | re.S
 )
@@ -78,7 +78,7 @@ atexit.register(_remove_temp)
 
 
 def clear_colors(xsldata: str) -> str:
-    """Clear all fg-, bg- and border-colors from given xsldata."""
+    """Clear all fg-, bg- and border-colours from given xsldata."""
 
     def _sub(matchobj: re.Match[str]) -> str:
         value = matchobj.group()

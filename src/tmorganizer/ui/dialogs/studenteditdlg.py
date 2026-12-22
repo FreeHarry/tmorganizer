@@ -113,7 +113,7 @@ class StudentEditDialog(wx.Dialog):
         self.title_base = title
         self.reset_title(ubase.dispname(self.students[0].name))
 
-        # Build a combined student; it reset with defaults if necessary
+        # Build a combined student; it is reset to defaults if necessary
         self.student = build_combined_student(students)
 
         # {group: True, False or wx.CHK_UNDETERMINED} to edit many students

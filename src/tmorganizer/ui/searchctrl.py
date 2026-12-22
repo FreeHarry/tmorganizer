@@ -25,7 +25,7 @@ class SearchCtrl(wx.SearchCtrl):
 
     @override
     def ChangeValue(self, value: str) -> None:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         super().ChangeValue(value)
         self.search_text()
 

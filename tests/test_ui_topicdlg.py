@@ -1,4 +1,4 @@
-"""Tests for the topic catalog dialogs."""
+"""Tests for the topic catalogue dialogs."""
 
 import pytest
 import wx

@@ -85,12 +85,12 @@ class StudyList(baselist.BaseList[StudyData]):
 
     @override
     def OnGetItemImage(self, item: int) -> int:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         return imglib.pos(r"study")
 
     @override
     def OnGetItemAttr(self, item: int) -> wx.ItemAttr | None:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         data = self.get_data_from_index(item)
         if data.dt and data.dt > datetime.datetime.today():
             color = conf.FG_COLOR_FUTURE
@@ -154,7 +154,7 @@ class StudyEditDialog(wx.Dialog):
         self.btn_ok = wx.Button(self, wx.ID_OK, _("Ok"))
         self.btn_close = wx.Button(self, wx.ID_CANCEL, _("Cancel"))
 
-        # Another events
+        # Other events
         self.Bind(wx.EVT_CLOSE, self.close_window)
         self.Bind(wx.EVT_BUTTON, self.commit, self.btn_ok)
         self.Bind(wx.EVT_BUTTON, self.close_window, self.btn_close)

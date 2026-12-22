@@ -428,7 +428,7 @@ class BaseFrame(wx.Frame):
             dragging.EVT_DRAG_OVER, self.scheduletree.drag_over
         )
 
-        # Handle scrolling over windows haven't focus
+        # Handle scrolling over windows without focus
         wx.GetApp().Bind(wx.EVT_MOUSEWHEEL, self.app_mouse_wheel)
 
         self.Bind(wx.EVT_CLOSE, self.close_window)
@@ -881,7 +881,7 @@ class BaseFrame(wx.Frame):
             for func, args in start_func:
                 func(*args)
 
-        # We will execute these function afterwards to allow potential dialogs
+        # Execute these functions afterwards to allow potential dialogs
         # to be shown above the main window.
         wx.CallAfter(execute_start_func)
 
@@ -940,7 +940,7 @@ class BaseFrame(wx.Frame):
             higher = self.cur_year is None or year > self.cur_year
             year = ubase.get_neighbor_value(yearlist, year, higher)
 
-        # Year exist; set it
+        # Year exists; set it
         if year is not None and year in yearlist:
             self.goto_first_meeting_of_year(year)
         else:
@@ -1034,7 +1034,7 @@ class BaseFrame(wx.Frame):
         retcode = dlg.ShowModal()
         dlg.Destroy()
 
-        # Reload the file and do retry the check
+        # Reload the file and retry the check
         if retcode == ids[0]:
             dlg = wx.MessageDialog(
                 self,
@@ -1252,7 +1252,7 @@ class BaseFrame(wx.Frame):
         dlg.Destroy()
 
     def show_allocated_topics(self, evt: wx.CommandEvent) -> None:
-        """Show the topic catalog with the allocated topics."""
+        """Show the topic catalogue with the allocated topics."""
         mnode = units.MNode()
         mnode.mtyp = conf.opt["tdlg/meetingContext"]
         dlg = topicdlg.TopicListDialog(self, mnode)
@@ -1324,7 +1324,7 @@ class BaseFrame(wx.Frame):
         state = not self.mgr.GetPane(self.detailswin).IsShown()
         conf.opt["view/showDetails"] = state
 
-        # Before hide save current size of detail pane for later restore
+        # Before hiding, save the current size of detail pane for later restore
         if not conf.opt["view/showDetails"]:
             conf.opt["perspective"][1] = self.mgr.SavePerspective()
 
@@ -1436,7 +1436,7 @@ class BaseFrame(wx.Frame):
         path = str(Path(path).with_suffix(".tmo"))
         fdlg.Destroy()
 
-        # Ask, if file exist
+        # Ask before overwriting an existing file
         if Path(path).exists():
             msgdlg = wx.MessageDialog(
                 self,
@@ -1478,7 +1478,7 @@ class BaseFrame(wx.Frame):
             fname = conf.get_active_project().fname
             conf.opt["lastFile"] = fname
             if fname and conf.opt["backup/atClosing"]:
-                self.create_backup(fname)  # evt. make backup
+                self.create_backup(fname)  # make a backup, if necessary
 
             centerpane = self.mgr.GetPane(self.schedulepanel)
             self.mgr.RestorePane(centerpane)
@@ -1565,7 +1565,7 @@ class BaseFrame(wx.Frame):
         if not conf.p:
             return
 
-        # Select all with and above the first founded selected item
+        # Select all from the first found selected item
         self.scheduletree.Freeze()
         selitems = self.scheduletree.get_selected_items()
         if selitems:
@@ -1706,7 +1706,7 @@ class BaseFrame(wx.Frame):
         importpath = fdlg.GetPath()
         fname = conf.get_active_project().fname
         if fname:
-            self.create_backup(fname)  # evt. create a backup
+            self.create_backup(fname)  # Create a backup, if necessary
 
         # Importing students
         try:
@@ -1795,7 +1795,7 @@ class BaseFrame(wx.Frame):
         ]
         themes_map = {i + 1: t for i, t in enumerate(themes)}
 
-        # Read csv-file.
+        # Read CSV file.
         opendir = str(Path.home() / "Downloads")
         fdlg = wx.FileDialog(
             self,
@@ -1973,7 +1973,7 @@ class BaseFrame(wx.Frame):
             return
         outdir = dlg.GetPath()
 
-        # Output students csv-file.
+        # Output students CSV file.
         name = "{}-persons.csv".format(PKG_INFO["name"])
         outpath = Path(outdir, name)
         students = [
@@ -1981,13 +1981,13 @@ class BaseFrame(wx.Frame):
         ]
         fileio.write_nwscheduler_csv_persons(outpath, students)
 
-        # Output public talk schedule csv-file.
+        # Output public talk schedule CSV file.
         name = "{}-public_talk_schedule.csv".format(PKG_INFO["name"])
         outpath = Path(outdir, name)
         nodes = conf.get_active_project().meetings.sorted(subnodes=True)
         fileio.write_nwscheduler_csv_public_talk_schedule(outpath, nodes)
 
-        # Output public speakers csv-file, for each topic category.
+        # Output public speakers CSV file, for each topic category.
         for category in conf.get_active_project().properties["topics"]:
             suffix = category.lower().replace(" ", "_")
             name = f"{PKG_INFO['name']}-public_speakers_{suffix}.csv"
@@ -1998,7 +1998,7 @@ class BaseFrame(wx.Frame):
                 outpath, nodes, students, category
             )
 
-        # Output LMM schedule csv-file.
+        # Output LMM schedule CSV file.
         name = "{}-lmm_schedule.csv".format(PKG_INFO["name"])
         outpath = Path(outdir, name)
         mnodes = conf.get_active_project().meetings.sorted(subnodes=False)
@@ -2106,7 +2106,7 @@ class BaseFrame(wx.Frame):
         else:
             return
 
-        # Show results and reset version dependent options if necassary
+        # Show results and reset version dependent options if necessary
         curversion = ablib.pkginfo.Version(PKG_INFO["version"])
         is_upd = latestversion > curversion
         conf.opt["newUpdAvailable"] = is_upd
@@ -2227,8 +2227,8 @@ class BaseFrame(wx.Frame):
         ``restart``, the application starts again.
         """
         if not self.close_project(None) and not update_func:
-            # If user canceled the intervention we skip closing the application,
-            # except 'update_func' is given.
+            # If the user cancelled, skip closing the application, unless
+            # 'update_func' is given.
             return
 
         # Terminate allocation list lrt scheduler
@@ -2265,7 +2265,7 @@ class BaseFrame(wx.Frame):
         They only run while a project is open: closing a project stops them,
         opening one restarts them.
         """
-        # 1. thread controls the notify automatic
+        # The first thread controls the automatic notifications.
         # Load bitmaps outside the thread; inside it can cause a crash!
         thread_1 = asynchro.MonitorThread(
             self.notify_automatic,
@@ -2273,8 +2273,8 @@ class BaseFrame(wx.Frame):
             (imglib.bundle(r"notify"), imglib.bundle(r"notify-green")),
         )
 
-        # 2. thread controls the cloud checking
-        # Loading bitmaps outside the thread; do it inside can cause a crash!
+        # The second thread controls the cloud checking.
+        # Load bitmaps outside the thread; inside it can cause a crash!
         thread_2 = asynchro.MonitorThread(
             self.cloud_checker,
             "CloudChecker",
@@ -2376,7 +2376,7 @@ class BaseFrame(wx.Frame):
                     subdir = re.sub(r"[\\/:]+", "-", path)
                     name = f"{base}_{dtstr}.backup.tmo"
 
-                    # Ensure the backup path will be no longer than 260 chars
+                    # Ensure the backup path is no longer than 260 chars
                     max_subdir_len = 260 - len(backupdir) - len(name) - 2
                     subdir = ablib.ospath.trimname(
                         subdir, max_subdir_len, side="C"
@@ -2387,7 +2387,7 @@ class BaseFrame(wx.Frame):
                     if maxnum and not Path(backupdir).exists():
                         Path(backupdir).mkdir(parents=True)
 
-                    # Check if last file would changed; skip hidden files
+                    # Check if the last file would change; skip hidden files
                     # like glob.glob did
                     backups = [
                         str(p)
@@ -2506,7 +2506,7 @@ class BaseFrame(wx.Frame):
             adlg.Destroy()
             return
 
-        # Retrieve the allocation agent one after another in cycle.
+        # Retrieve the allocation agents one after another in a cycle.
         end_of_sel = False
         level = sellevels[lpos]
         while True:
@@ -2608,9 +2608,9 @@ class BaseFrame(wx.Frame):
                     go_forward, newnode = True, adlg.get_node()
 
                 if newnode is not None and not skip:
-                    # Check if original student is allocated; if wasn't,
-                    # decrease the allocator-pos, for using the current student
-                    # once again at next allocating cycle
+                    # If the original student wasn't allocated, decrease the
+                    # allocator-pos to use the student again in the next
+                    # allocation cycle
                     name = allocator.s.name
                     if not (name in newnode.assistants or name == newnode.name):
                         apos -= 1
@@ -2634,7 +2634,7 @@ class BaseFrame(wx.Frame):
             except IndexError:
                 end_of_sel = True
                 if adlg_return_id == allocdlg.ID_AUTO:
-                    break  # finish without message at automatic mode
+                    break  # finish without a message in automatic mode
 
                 adlg.Show()
                 if go_forward:
@@ -2715,7 +2715,7 @@ class BaseFrame(wx.Frame):
             scope_str = ""
 
         if conf.p:
-            # Remove potential obsolete sgroups; clear up
+            # Remove potentially obsolete sgroups; clear up
             categories = conf.get_active_project().properties["categories"]
             sgroups.intersection_update(categories.get_active_sgroups())
 
@@ -2750,13 +2750,13 @@ class BaseFrame(wx.Frame):
                 data = self.allocationlist.get_data_from_index(item)
                 name = data.s.name
 
-        # Get name from schedule tree selection, if fails from above
+        # Get name from schedule tree selection, if the above fails
         if not max(name):
             node = self.scheduletree.get_selected_level_data()
             if node:
                 name = node.name
 
-        # Fill nodelist with nodes to name, if there is one. otherwise fill it
+        # Fill nodelist with nodes to name, if there is one, otherwise fill it
         # with all selected nodes.
         if max(name):
             nodeset = set(
@@ -2805,7 +2805,7 @@ class BaseFrame(wx.Frame):
             if item != -1:
                 combi = self.nodelist.get_data_from_index(item).get_as_combi()
 
-        # Get data from schedule tree selection, if fails from above
+        # Get data from schedule tree selection, if the above fails
         if combi is None:
             node = self.scheduletree.get_selected_level_data()
             if node:
@@ -2939,7 +2939,7 @@ class BaseFrame(wx.Frame):
             caption = _("Students")
             self.mgr.GetPane(self.allocationpanel).Caption(caption)
 
-        # Schedulepanel panel
+        # Schedule panel
         if tree:
             caption = _("Meetings")
             self.mgr.GetPane(self.schedulepanel).Caption(caption)
@@ -2990,7 +2990,7 @@ class BaseFrame(wx.Frame):
 
         self.Enable(False)
         try:
-            self.create_backup(path)  # evt. create a backup
+            self.create_backup(path)  # Create a backup, if necessary
             conf.set_activ_project(project.Project(path, True))
             if not conf.get_active_project().open():
                 self.flush_project()
@@ -3196,7 +3196,7 @@ class BaseFrame(wx.Frame):
         elif searchmode == 2:
             until_end = True
 
-        # Build search filter function; filters can separated with "|"
+        # Build search filter function; filters can be separated with "|"
         findstr = self.searchc1.GetValue()
         if not findstr and default:
             findstr = default
@@ -3224,7 +3224,7 @@ class BaseFrame(wx.Frame):
         if not columns:
             columns = range(self.scheduletree.GetColumnCount())
 
-        # Found all matching items
+        # Find all matching items
         area1, area2 = [], []  # 1 => before curitem, 2 => from curitem
         searchbuf = area1
         for item, level in self.scheduletree.iter_tree():
@@ -3236,7 +3236,7 @@ class BaseFrame(wx.Frame):
                 searchbuf = area2
 
             # Combine the values of the selected columns, separated by one
-            # blank, to one single search value.
+            # blank, to a single search value.
             value = " ".join(
                 self.scheduletree.pymodel.get_str_value(item, col)
                 for col in columns
@@ -3328,7 +3328,7 @@ class BaseFrame(wx.Frame):
         bitmaps = [bmp_red, bmp_green]
         item = self.tbar_items["notify"][0]
 
-        # Signalizing function; runs in the main thread by wx.CallAfter
+        # Signalling function; runs in the main thread by wx.CallAfter
         def do_signal(bmp_num: int) -> None:
             if self.tb1.GetToolEnabled(item):
                 self.tb1.SetToolBitmap(item, bitmaps[bmp_num])
@@ -3337,7 +3337,7 @@ class BaseFrame(wx.Frame):
         try:
             thread.wait(1)
             while not thread.terminated:
-                # Signalizing pending nodes
+                # Signalling pending nodes
                 if conf.opt["email/signalize"]:
                     if self.get_pending_notify_nodes():
                         for i in range(1, 11):
@@ -3480,7 +3480,7 @@ class BaseFrame(wx.Frame):
                     wx.CallAfter(show_read_only_msg)
                     continue
 
-                # Final check if somebody else has already open the project
+                # Final check if somebody else has opened the project
                 conf.get_active_project().lock(upd_mode=1)
                 if not thread.wait(timeout=check_interval):
                     info = conf.get_active_project().get_access_info(
@@ -3524,7 +3524,7 @@ class BaseApp(wx.App):
 
     @override
     def OnInit(self) -> bool:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         # Piping logging messages
         wx.Log.SetActiveTarget(wx.LogStderr())
 
@@ -3554,13 +3554,13 @@ class BaseApp(wx.App):
 
     @override
     def OnExit(self) -> int:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         # Ensure to remove the related file of the instance checker
         del self.instance
         return super().OnExit()
 
     @override
     def InitLocale(self) -> None:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         super().InitLocale()
         self.locale = conf.transl.init_wx_locale()

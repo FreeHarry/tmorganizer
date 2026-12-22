@@ -40,7 +40,7 @@ def read_csv(
 
 
 def read_google_csv_contacts(*paths: str | Path) -> list[StudentImpData]:
-    """Read and return student data from from Google Csv-contact files."""
+    """Read and return student data from Google CSV contact files."""
 
     def row_visitor(row: dict[str, str]) -> list[str] | None:
         phoneno = []
@@ -80,7 +80,7 @@ def read_google_csv_contacts(*paths: str | Path) -> list[StudentImpData]:
 
 
 def read_outlook_csv_contacts(*paths: str | Path) -> list[StudentImpData]:
-    """Read and return student data from from Outlook Csv-contact files."""
+    """Read and return student data from Outlook CSV contact files."""
 
     def row_visitor(row: dict[str, str]) -> list[str] | None:
         phoneno = []
@@ -126,7 +126,7 @@ def read_outlook_csv_contacts(*paths: str | Path) -> list[StudentImpData]:
 
 
 def read_vcard_contacts(*paths: str | Path) -> list[StudentImpData]:
-    """Read and return student data from from vCard-contact files."""
+    """Read and return student data from vCard contact files."""
     studentdata = []
     vcardreader = ablib.vcard.LimitedVcardReader()
     vcardreader.read_vcard_files(paths)
@@ -152,8 +152,8 @@ def read_vcard_contacts(*paths: str | Path) -> list[StudentImpData]:
 def write_nwscheduler_csv_persons(
     path: Path, students: Iterable[Student]
 ) -> None:
-    """Write ``students`` to a csv-file for importing in NwScheduler."""
-    # We only set field, that we are really use here.
+    """Write ``students`` to a CSV file for importing in NwScheduler."""
+    # Only set the fields that are really used here.
     fieldnames = [
         "FirstName",
         "LastName",
@@ -259,7 +259,7 @@ def write_nwscheduler_csv_persons(
             row["UseForDuty3"] = "TRUE"
         return row
 
-    # Write csv-file.
+    # Write CSV file.
     with Path(path).open("w", newline="", encoding="utf-8") as csvfile:
         writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
         writer.writeheader()
@@ -270,8 +270,8 @@ def write_nwscheduler_csv_persons(
 def write_nwscheduler_csv_public_talk_schedule(
     path: Path, nodes: Iterable[Node]
 ) -> None:
-    """Write ``nodes`` to a csv-file for importing in NwScheduler."""
-    # We only set field, that we are really use here.
+    """Write ``nodes`` to a CSV file for importing in NwScheduler."""
+    # Only set the fields that are really used here.
     fieldnames = [
         "Date",
         "Congregation",
@@ -296,7 +296,7 @@ def write_nwscheduler_csv_public_talk_schedule(
         row["Confirmed"] = "TRUE"
         return row
 
-    # Write csv-file.
+    # Write CSV file.
     with Path(path).open("w", newline="", encoding="utf-8") as csvfile:
         writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
         writer.writeheader()
@@ -313,8 +313,8 @@ def write_nwscheduler_csv_public_talk_schedule(
 def write_nwscheduler_csv_public_speakers(
     path: Path, nodes: Iterable[Node], students: Students, category: str
 ) -> None:
-    """Write the speakers to a csv-file for importing in NwScheduler."""
-    # We only set field, that we are really use here.
+    """Write the speakers to a CSV file for importing in NwScheduler."""
+    # Only set the fields that are really used here.
     fieldnames = [
         "Congregation",
         "FirstName",
@@ -329,7 +329,7 @@ def write_nwscheduler_csv_public_speakers(
     # Collect public talks by student.
     talks_by_student = {}
     topics = conf.get_active_project().properties["topics"].get(category, [])
-    # Topic ids count from 1, as in the topic catalog; 0 means none
+    # Topic ids count from 1, as in the topic catalogue; 0 means none
     topics_map = {topic: idn for idn, topic in enumerate(topics, 1)}
     for node in nodes:
         if not node.title or node.is_empty():
@@ -359,7 +359,7 @@ def write_nwscheduler_csv_public_speakers(
             row["Privilege"] = "MS"
         return row
 
-    # Write csv-file.
+    # Write CSV file.
     with Path(path).open("w", newline="", encoding="utf-8") as csvfile:
         writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
         writer.writeheader()
@@ -374,8 +374,8 @@ def write_nwscheduler_csv_public_speakers(
 def write_nwscheduler_csv_lmm_schedule(
     path: Path, mnodes: Iterable[MNode]
 ) -> None:
-    """Write ``mnodes`` to a csv-file for importing in NwScheduler."""
-    # We only set field, that we are really use here.
+    """Write ``mnodes`` to a CSV file for importing in NwScheduler."""
+    # Only set the fields that are really used here.
     fieldnames = [
         "Date",
         "Person",
@@ -449,7 +449,7 @@ def write_nwscheduler_csv_lmm_schedule(
             rows.append(row)
         return rows
 
-    # Write csv-file.
+    # Write CSV file.
     with Path(path).open("w", newline="", encoding="utf-8") as csvfile:
         writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
         writer.writeheader()

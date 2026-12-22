@@ -87,7 +87,7 @@ class CategoryList(baselist.BaseList[CategoryData]):
 
     @override
     def OnGetItemImage(self, item: int) -> int:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         data = self.get_data_from_index(item)
         if data.typ == 0:
             if data.category == 0:
@@ -103,7 +103,7 @@ class CategoryList(baselist.BaseList[CategoryData]):
 
     @override
     def OnGetItemAttr(self, item: int) -> wx.ItemAttr | None:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         data = self.get_data_from_index(item)
         if data.typ == 0:
             fgcolor = None

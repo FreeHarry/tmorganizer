@@ -57,7 +57,7 @@ class BaseList[T](VListCtrl[T]):
 
     @override
     def OnGetItemAttr(self, item: int) -> wx.ItemAttr | None:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         color = conf.FG_COLOR_DEFAULT
         return self.get_item_attr(item, fgcolor=color)
 

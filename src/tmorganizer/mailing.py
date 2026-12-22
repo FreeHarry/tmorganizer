@@ -312,13 +312,12 @@ class EmailNotification(Email):
         The specification is: $[Line length][:indentation][?:line skip]
         Note: The formatting definition has to always be positioned at the end!
 
-        Examples:
         - If you want to wrap a long line after 79 characters, then add to the
           line end: "$79"
-        - If you need additional a hanging indentation of 10 characters, add to
+        - If you need an additional hanging indentation of 10 characters, add to
           the line end: "$79:10"
         - In case you want to skip the current and the next line and if it is
-          possible that all used variables are empty, add: "$?2"
+          possible that all used variables are empty, add: "$?2".
           The counter represents the skipped lines, if all used variables are
           empty.
         - A complete line with variable and line wrapping might look like:
@@ -365,7 +364,7 @@ class EmailNotification(Email):
                 ignore_lines = ignore - 1
                 continue
 
-            flines = replline.splitlines()  # maybe var values have line sep's
+            flines = replline.splitlines()  # values may contain line separators
             if wrap and width > 0:
                 for n, fline in enumerate(flines):
                     if not fline:
@@ -594,8 +593,7 @@ class EmailNotification(Email):
                         mailed_names_problems.append(name)
                         continue
 
-                # Build the mapping holds unique attributes in a dict, for
-                # accessing variables
+                # Map the unique attributes, to access them as variables
                 mapping = {}
                 mapping.update(conf.get_active_project().get_unique_attr())
                 mapping.update(combi.get_unique_attr())

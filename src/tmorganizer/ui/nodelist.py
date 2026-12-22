@@ -105,7 +105,7 @@ COLUMNS = (
     ),
 )
 
-# NOTE: The minimal column definitions are depending on the number and order of
+# NOTE: The minimal column definitions depend on the number and order of
 # COLUMNS definition. Be aware of this if you change it.
 REDUCED_COLUMNS = (
     COLUMNS[0],
@@ -140,13 +140,13 @@ class NodeList(baselist.BaseList[units.Node]):
 
     @override
     def OnGetItemImage(self, item: int) -> int:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         data = self.get_data_from_index(item)
         return data.get_gui_img(is_assistant=self.is_assistant(data))
 
     @override
     def OnGetItemAttr(self, item: int) -> wx.ItemAttr | None:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         data = self.get_data_from_index(item)
         color = data.get_fgcolor()
         return self.get_item_attr(item, fgcolor=color)

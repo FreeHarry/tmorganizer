@@ -25,7 +25,7 @@ class StcHtmlTextCtrl(stc.StyledTextCtrl):
         style: int = 0,
     ) -> None:
         super().__init__(parent, size=size, style=style)
-        self.SetMarginWidth(1, 0)  # switch off margin typ 1
+        self.SetMarginWidth(1, 0)  # switch off margin type 1
 
         self.SetFont(ubase.get_font())
         self.set_lex_html()

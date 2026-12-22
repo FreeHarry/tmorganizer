@@ -1,10 +1,10 @@
-"""The language specific model definitions; all submodules are loaded.
+"""The language-specific model definitions; all submodules are loaded.
 
 Remarks:
 - The regular expressions within the models can also be a list of regular
 expressions!
 - Searching for 'title' and 'scheme' based on the following text assumptions
-regarding the assignment definition in the meeting program. It can have the
+regarding the assignment definition in the meeting programme. It can have the
 format:
 - 'Title(Minutes):Scheme' or
 - 'Title:(Minutes)Scheme' or

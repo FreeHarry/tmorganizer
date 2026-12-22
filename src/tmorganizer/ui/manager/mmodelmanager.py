@@ -61,7 +61,7 @@ class MModelList(baselist.BaseList[tuple[str, units.MNode]]):
 
     @override
     def OnGetItemImage(self, item: int) -> int:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         return imglib.pos(r"mnode")
 
 
@@ -115,7 +115,7 @@ class MModelManager(wx.Dialog):
 
         self.btn_close = wx.Button(self, wx.ID_CANCEL, _("Close"))
 
-        # Another events
+        # Other events
         self.Bind(wx.EVT_CLOSE, self.close_window)
         self.Bind(wx.EVT_BUTTON, self.close_window, self.btn_close)
         self.Bind(wx.EVT_CHAR_HOOK, self.key_stroke)

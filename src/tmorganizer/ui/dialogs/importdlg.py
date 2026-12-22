@@ -90,12 +90,12 @@ class ImportList(baselist.BaseList[ImportData]):
 
     @override
     def OnGetItemImage(self, item: int) -> int:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         return imglib.pos(r"date")
 
     @override
     def OnGetItemAttr(self, item: int) -> wx.ItemAttr | None:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         data = self.get_data_from_index(item)
         state = data.get_state()
         color = conf.FG_COLOR_INVALID if state == 2 else conf.FG_COLOR_DEFAULT
@@ -196,7 +196,7 @@ class ImportDialog(wx.Dialog):
         self.btn_ok = wx.Button(self, wx.ID_OK, _("Import"))
         self.btn_close = wx.Button(self, wx.ID_CANCEL, _("Cancel"))
 
-        # Another events
+        # Other events
         self.Bind(wx.EVT_CLOSE, self.close_window)
         self.Bind(wx.EVT_BUTTON, self.commit, self.btn_ok)
         self.Bind(wx.EVT_BUTTON, self.close_window, self.btn_close)
@@ -302,7 +302,7 @@ class ImportDialog(wx.Dialog):
             dlg.ShowModal()
             return
 
-        # Uneqal meeting info
+        # Unequal meeting info
         if unequal_meetings:
             msg = _(
                 "Meetings, whose node structure is unequal to already "
@@ -315,7 +315,7 @@ class ImportDialog(wx.Dialog):
             dlg.ShowModal()
             return
 
-        # Ask once again for import the current selection
+        # Ask once again before importing the current selection
         msg = ngettext(
             "You have select one meeting. Import?",
             "You have select {num} meetings. Import?",
@@ -395,7 +395,7 @@ class ImportDialog(wx.Dialog):
         value = self.timectrl.GetTime()
         hm = value[:2]
         if value[2] != 0:
-            # We will ignore the seconds and reset them always to zero.
+            # Ignore the seconds; always reset them to zero.
             self.timectrl.SetTime(*hm, 0)
         return hm
 

@@ -130,7 +130,7 @@ class ConflictList(baselist.BaseList[ConflictData]):
 
     @override
     def OnGetItemImage(self, item: int) -> int:
-        """Overwrite the original wx method."""
+        """Override the original wx method."""
         data = self.get_data_from_index(item)
         mnemonic = ""
         if data.is_assistant:
@@ -179,7 +179,7 @@ class ConflictDialog(wx.Dialog):
         self.btn_ok = wx.Button(self, wx.ID_OK, _("Allocate"))
         self.btn_close = wx.Button(self, wx.ID_CANCEL, _("Cancel"))
 
-        # Another events
+        # Other events
         self.Bind(wx.EVT_CLOSE, self.close_window)
         self.Bind(wx.EVT_BUTTON, self.commit, self.btn_ok)
         self.Bind(wx.EVT_BUTTON, self.close_window, self.btn_close)
@@ -246,7 +246,7 @@ def find_conflicts(
     for newnode in newnodes:
         names = {**{newnode.name: 1}, **newnode.assistants}  # all names
 
-        # Check, if only new assigned names should used; a node without a
+        # Check, if only newly assigned names should be used; a node without a
         # meeting has no old names.
         if not conf.opt["warning/forAssigned"] and newnode.parent:
             oldnode = None
