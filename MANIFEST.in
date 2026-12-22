@@ -4,23 +4,19 @@ include .gitattributes
 include .gitignore
 include *.txt *.md *.toml
 include MANIFEST.in
-include setup_nt.py
-include setup.iss
-include extra/*.md
 include src/*.pyi
+exclude CLAUDE.md TODO.md
 
-graft dev
 graft docs
-prune src/tmorganizer/bin
 graft src/tmorganizer/config
 graft src/tmorganizer/locale
 graft src/tmorganizer/resources
 graft src/tmorganizer/templates
 graft tests
 
-prune dev/samples
+prune dev
 prune docs/build
+prune src/tmorganizer/bin
 prune tests/cache
-exclude dev/HANDOFF.md
 
 global-exclude *.py[cod]
