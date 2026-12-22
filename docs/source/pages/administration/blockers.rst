@@ -18,10 +18,10 @@ directly.
 It is possible to create blockers for future meeting, they do not already exist
 in the Meeting tree. And you can specify a date range there.
 
-Symbolism and colors
---------------------
+Symbolism and colours
+---------------------
 
-The following symbols and colors are used to provide a better overview and
+The following symbols and colours are used to provide a better overview and
 visualization in the blocker list.
 
 Symbols
@@ -33,8 +33,8 @@ Symbols
    * - |mnode-block.png|
      - Blocked meeting
 
-Colors
-^^^^^^
+Colours
+^^^^^^^
 
 .. list-table::
    :widths: auto

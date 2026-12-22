@@ -296,7 +296,7 @@ msgstr "Zeige die Titel-ID in allen Knoten, falls verfügbar"
 
 #: ../../source/pages/configuration/settings.rst:133
 msgid ""
-"If the title of an assignment was set via the Topic catalog, the title-id is "
+"If the title of an assignment was set via the Topic catalogue, the title-id is "
 "stored in the assignment too. The option here controls, whether the title-id is "
 "shown or hidden within the title of all assignment."
 msgstr ""
@@ -481,13 +481,13 @@ msgid "These parameters can be used in the converter."
 msgstr "Diese Variablen können im Konverter entsprechend verwendet werden."
 
 #: ../../source/pages/configuration/settings.rst:223
-msgid "Ignore foreground and background colors"
+msgid "Ignore foreground and background colours"
 msgstr "Ignoriere Vorder- und Hintergrundfarben"
 
 #: ../../source/pages/configuration/settings.rst:225
 msgid ""
-"If active, the color definitions (foreground color, background color and border "
-"color) within the `Print templates </pages/configuration/printing>` are "
+"If active, the colour definitions (foreground colour, background colour and border "
+"colour) within the `Print templates </pages/configuration/printing>` are "
 "ignored. This option is also temporary available in the `Print dialog "
 "<print_dlg>` and only takes effect for the current printout."
 msgstr ""

@@ -228,7 +228,7 @@ class Categories(wx.Panel):
         )
 
         self.st1 = wx.StaticText(
-            stbox0, -1, _("Items in blue color are standard values!")
+            stbox0, -1, _("Items in blue colour are standard values!")
         )
 
         self.tb1 = wx.ToolBar(stbox0, -1, style=wx.TB_FLAT | wx.TB_NODIVIDER)

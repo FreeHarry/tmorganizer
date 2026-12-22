@@ -39,7 +39,7 @@ Highlights
 - Assignment manager with a history and an extensive search engine.
 - Student manager
 - Absence manager
-- Default topic catalog
+- Default topic catalogue
 - Address import from vCard-files.
 - E-Mail notification with reminder.
 - Adaptable print functionality with/and XSL-FO-templates.
@@ -105,7 +105,7 @@ How do I create and edit a TMO-Project?
 #. Don't forget to save changes of the TMO-Project before/while closing!
 
 The TMOrganizer facilitates additional more specific tasks. Also the program
-behavior can be configured in the `/pages/configuration/settings`. You will
+behaviour can be configured in the `/pages/configuration/settings`. You will
 find a more complete guide in the following user manual.
 
 Website

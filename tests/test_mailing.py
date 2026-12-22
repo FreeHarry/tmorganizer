@@ -190,7 +190,7 @@ def test_send_skips_problem_nodes(
     assert "is in the past" in log
     assert "is already sent" in log
     assert "check the e-mail addresses" in log
-    assert "Some notifications were canceled" in log
+    assert "Some notifications were cancelled" in log
 
 
 def test_send_login_failure_and_cancel(

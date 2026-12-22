@@ -186,7 +186,7 @@ class AllocDialog(wx.Dialog):
         else:
             bmp = imglib.bundle(r"topic-catalog")
             self.btn_title = wx.Button(self, -1, style=wx.BU_EXACTFIT)
-            self.btn_title.SetToolTip(_("Change title from topic catalog"))
+            self.btn_title.SetToolTip(_("Change title from topic catalogue"))
             self.btn_title.SetBitmap(bmp)
             self.Bind(wx.EVT_BUTTON, self.edit_title, self.btn_title)
 

@@ -28,7 +28,7 @@ MENUS = [
     "Meetings/Import LM-Meetings from .epub/Auto detect language...",
     "Meetings/Import LM-Meetings from .epub/English...",
     "Assignments/Manage...",
-    "Assignments/Topic catalog...",
+    "Assignments/Topic catalogue...",
     "Students/Manage...",
     "Students/Absences...",
     "Students/Import from other project...",

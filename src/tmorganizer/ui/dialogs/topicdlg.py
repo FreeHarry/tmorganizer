@@ -138,7 +138,7 @@ class TopicChoiceDialog(wx.Dialog):
         )
         self.SetIcon(ui.get_main_frame().GetIcon())
 
-        self.SetTitle(_("Topic catalog - Choose a default topic"))
+        self.SetTitle(_("Topic catalogue - Choose a default topic"))
 
         self.parent = parent
         self.node = node
@@ -397,6 +397,6 @@ class TopicListDialog(TopicChoiceDialog):
 
     def __init__(self, parent: BaseFrame | wx.Frame, node: Node) -> None:
         super().__init__(parent, node)
-        self.SetTitle(_("Topic catalog - Allocated default topics"))
+        self.SetTitle(_("Topic catalogue - Allocated default topics"))
         self.btn_ok.Hide()
         self.btn_close.SetLabelText(_("Close"))

@@ -230,7 +230,7 @@ class ChoiceTemplateDialog(wx.Dialog):
 
         # Cb (options)
         self.cb1 = wx.CheckBox(
-            self, -1, _("Ignore foreground and background colors")
+            self, -1, _("Ignore foreground and background colours")
         )
         self.cb1.SetValue(conf.opt["print/ignColors"])
 

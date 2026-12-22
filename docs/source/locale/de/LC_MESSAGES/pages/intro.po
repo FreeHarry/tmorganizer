@@ -139,7 +139,7 @@ msgid "Absence manager"
 msgstr "Abwesenheitsverwaltung"
 
 #: ../../source/pages/intro.rst:42
-msgid "Default topic catalog"
+msgid "Default topic catalogue"
 msgstr "Katalog für Standardthemen"
 
 #: ../../source/pages/intro.rst:43
@@ -324,7 +324,7 @@ msgstr ""
 #: ../../source/pages/intro.rst:107
 msgid ""
 "The TMOrganizer facilitates additional more specific tasks. Also the program "
-"behavior can be configured in the `/pages/configuration/settings`. You will "
+"behaviour can be configured in the `/pages/configuration/settings`. You will "
 "find a more complete guide in the following user manual."
 msgstr ""
 "Im TMOrganizer lassen sich noch weitere, spezifischere Aufgaben ausführen. Auch "

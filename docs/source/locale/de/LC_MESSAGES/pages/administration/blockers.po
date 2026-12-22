@@ -63,12 +63,12 @@ msgstr ""
 "möglich ein Datumsbereich anzugeben."
 
 #: ../../source/pages/administration/blockers.rst:22
-msgid "Symbolism and colors"
+msgid "Symbolism and colours"
 msgstr "Symbolik und Farben"
 
 #: ../../source/pages/administration/blockers.rst:24
 msgid ""
-"The following symbols and colors are used to provide a better overview "
+"The following symbols and colours are used to provide a better overview "
 "and visualization in the blocker list."
 msgstr ""
 "Die folgende Symbolik und die verwendeten Farben kommen in der "
@@ -88,7 +88,7 @@ msgid "Blocked meeting"
 msgstr "Geblockte Zusammenkunft"
 
 #: ../../source/pages/administration/blockers.rst:37
-msgid "Colors"
+msgid "Colours"
 msgstr "Farben"
 
 #: ../../source/pages/administration/blockers.rst:42

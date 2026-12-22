@@ -17,10 +17,10 @@ node selection) are diverse operations available and they are normally
 self-explanatory. But note, that not all operations are enabled for each node
 selection and/or multi selection.
 
-Symbolism and colors
---------------------
+Symbolism and colours
+---------------------
 
-The following symbols and colors are used throughout all lists representing
+The following symbols and colours are used throughout all lists representing
 assignments. They give the user a better overview and visualization.
 
 Symbols
@@ -45,8 +45,8 @@ Symbols
      - Blocker; combined with one of the symbols above. The current meeting is
        locked with a `blocker </pages/administration/blockers>`.
 
-Colors
-^^^^^^
+Colours
+^^^^^^^
 
 .. list-table::
    :widths: auto

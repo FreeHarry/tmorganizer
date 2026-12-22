@@ -210,7 +210,7 @@ class BaseFrame(wx.Frame):
         self.menu3.Append(item)
         self.Bind(wx.EVT_MENU, self.edit_assignments, item)
 
-        item = wx.MenuItem(self.menu3, -1, _("Topic catalog..."))
+        item = wx.MenuItem(self.menu3, -1, _("Topic catalogue..."))
         self.menu3.Append(item)
         self.Bind(wx.EVT_MENU, self.show_allocated_topics, item)
 

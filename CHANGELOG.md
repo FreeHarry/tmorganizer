@@ -5,7 +5,7 @@ All notable changes to TMOrganizer will be documented in this file.
 ## [Unreleased]
 
 ### Added
-- Search field for filtering topics in the Topic catalog.
+- Search field for filtering topics in the Topic catalogue.
 - Data export into Csv-files, for importing them later in [NW Scheduler](https://nwscheduler.com/how-to/getting-started/import-from-csv).
 - Print template 'Weekend Meeting A4'
   - Remove the speaker's phone number.
@@ -14,7 +14,7 @@ All notable changes to TMOrganizer will be documented in this file.
 ### Changed
 - All images are SVG graphics now. Their size follows the system font.
 - Window sizes and column widths follow the system font (dialog units).
-- Colors follow the system theme (light or dark), also on Windows. A switched
+- Colours follow the system theme (light or dark), also on Windows. A switched
   system theme is used after a restart.
 - After a theme or language change (in the settings or the system) a message
   offers to restart now. It waits until no process is running and no dialog is
@@ -29,6 +29,7 @@ All notable changes to TMOrganizer will be documented in this file.
 - Adapt to Python 3.14.
 - Upgrade to Apache FOP 2.11.
 - The licence is MIT now, instead of the freeware licence.
+- Icons and plain text replace special symbols; British spelling.
 - Download VC_redist, Saxon-HE, FOP and test epub files automatically when
   missing.
 
@@ -50,7 +51,7 @@ All notable changes to TMOrganizer will be documented in this file.
 - Fix a wxGTK assertion when selecting a meeting tree item.
 - Cancel dragging on Linux, if the meeting tree was updated meanwhile.
 - Don't call the GUI from the notify thread.
-- Pane captions use readable text colors with light GTK themes.
+- Pane captions use readable text colours with light GTK themes.
 - Drag and drop within the meeting tree works also on Linux (e.g. for swapping
   assignments).
 - Fix the invisible text cursor in the Project properties on dark themes.

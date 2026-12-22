@@ -470,7 +470,7 @@ class Description(wx.Panel):
 
         bmp = imglib.bundle(r"topic-catalog")
         self.btn_title = wx.Button(stbox2, -1, style=wx.BU_EXACTFIT)
-        self.btn_title.SetToolTip(_("Choose title from topic catalog"))
+        self.btn_title.SetToolTip(_("Choose title from topic catalogue"))
         self.btn_title.SetBitmap(bmp)
         self.Bind(wx.EVT_BUTTON, self.choose_title, self.btn_title)
 

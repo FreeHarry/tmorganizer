@@ -41,10 +41,10 @@ operations available and they are normally self-explanatory. For instance, you
 can print a counsel form or a student list. This might be helpful for
 synchronizing the data with a student in the real world.
 
-Symbolism and colors
---------------------
+Symbolism and colours
+---------------------
 
-The following symbols and colors are used to provide a better overview and
+The following symbols and colours are used to provide a better overview and
 visualization in the Student manager.
 
 Symbols
@@ -64,8 +64,8 @@ Symbols
    * - |student-archived.png|
      - Student archived
 
-Colors
-^^^^^^
+Colours
+^^^^^^^
 
 .. list-table::
    :widths: auto
@@ -99,7 +99,7 @@ the vCard-files are reloaded.
 
 With the buttons below the spreadsheet you can set the import mode for the
 selected data. It is possible to set different import modes for different data
-and the confirmed state will be visible by different colors. Column selection,
+and the confirmed state will be visible by different colours. Column selection,
 row selection and multi selection is supported. After finishing the import
 marking you can start the import.
 
@@ -130,7 +130,7 @@ Field modification
 ------------------
 
 Modifying of fields is possible. You can edit, complete or delete the values.
-After modifying a value it will be visible in blue foreground color.
+After modifying a value it will be visible in blue foreground colour.
 
 What happens at importing?
 --------------------------
@@ -151,7 +151,7 @@ Edit students
 With the Student-Edit-Dialog you can edit students right away. It opens with a
 double-mouse-click on the object or over the corresponding context menu
 operation. It is possible to edit several students at once. Doing so, unequal
-entries become obvious with the marker ``...`` and a different background color.
+entries become obvious with the marker ``...`` and a different background colour.
 
 You will find more information in the following paragraphs.
 
@@ -173,7 +173,7 @@ Abbreviation of the first name
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Here you can enter an abbreviation of the first name. If it already exist for
-the same family name the foreground color changes from black to red. In this
+the same family name the foreground colour changes from black to red. In this
 case you would have two equal abbreviated names (family name + abbreviation). It
 is recommended to avoid this.
 

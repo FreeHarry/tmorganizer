@@ -130,7 +130,7 @@ inactive, you will see the time only in the top node (the meeting node itself).
 Show the title-id in all nodes if available
 -------------------------------------------
 
-If the title of an assignment was set via the Topic catalog, the title-id is
+If the title of an assignment was set via the Topic catalogue, the title-id is
 stored in the assignment too. The option here controls, whether the title-id is
 shown or hidden within the title of all assignment.
 
@@ -219,11 +219,11 @@ The TMOrganizer is calling the converter with exactly four parameters:
 
 These parameters can be used in the converter.
 
-Ignore foreground and background colors
----------------------------------------
+Ignore foreground and background colours
+----------------------------------------
 
-If active, the color definitions (foreground color, background color and border
-color) within the `Print templates </pages/configuration/printing>` are ignored.
+If active, the colour definitions (foreground colour, background colour and border
+colour) within the `Print templates </pages/configuration/printing>` are ignored.
 This option is also temporary available in the `Print dialog <print_dlg>` and
 only takes effect for the current printout.
 

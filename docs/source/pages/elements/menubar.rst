@@ -137,7 +137,7 @@ and everything unnecessary is eliminated.
 Topics
 ^^^^^^
 
-This allows you to build a topic catalog. You can define default topics by
+This allows you to build a topic catalogue. You can define default topics by
 categories, which will be available later on when you create or edit
 assignments.
 
@@ -266,10 +266,10 @@ Manage
 
 Opens the `/pages/administration/assignments`.
 
-Topic catalog
--------------
+Topic catalogue
+---------------
 
-This will open the Topic catalog, which shows how often each default topic was
+This will open the Topic catalogue, which shows how often each default topic was
 already allocated in the past (determined by the title and title-id). The
 allocations can be restricted by meeting context and topic category.
 
@@ -331,7 +331,7 @@ Show zebra style
 ----------------
 
 Shows the rows within the Meeting tree and all other list controls in a zebra
-like styling. That is an alternating color between white and lite grey. The
+like styling. That is an alternating colour between white and light grey. The
 advantage can be a better visualization.
 
 Extras
@@ -398,5 +398,5 @@ operating system.
 About TMOrganizer
 -----------------
 
-Shows the current version number, the author, the license and some other
+Shows the current version number, the author, the licence and some other
 important information about the TMOrganizer.

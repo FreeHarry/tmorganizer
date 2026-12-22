@@ -17,10 +17,10 @@ Applied absences appear in the absence list and will be considered in the
 subsequent allocating process. Students are blocked permanently for the
 specified time ranges.
 
-Symbolism and colors
---------------------
+Symbolism and colours
+---------------------
 
-The following symbols and colors are used to provide a better overview and
+The following symbols and colours are used to provide a better overview and
 visualization in the absence list.
 
 Symbols
@@ -40,8 +40,8 @@ Symbols
    * - |student-archived.png|
      - Student archived
 
-Colors
-^^^^^^
+Colours
+^^^^^^^
 
 .. list-table::
    :widths: auto

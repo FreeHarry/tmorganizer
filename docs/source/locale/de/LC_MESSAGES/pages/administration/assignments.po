@@ -58,12 +58,12 @@ msgstr ""
 "erläutert, da sie sich eigentlich schon durch sich selbst gut erklären."
 
 #: ../../source/pages/administration/assignments.rst:21
-msgid "Symbolism and colors"
+msgid "Symbolism and colours"
 msgstr "Symbolik und Farben"
 
 #: ../../source/pages/administration/assignments.rst:23
 msgid ""
-"The following symbols and colors are used throughout all lists representing "
+"The following symbols and colours are used throughout all lists representing "
 "assignments. They give the user a better overview and visualization."
 msgstr ""
 "Die folgende Symbolik und die verwendeten Farben sind in allen Listen, die "
@@ -133,7 +133,7 @@ msgstr ""
 "gesperrt."
 
 #: ../../source/pages/administration/assignments.rst:49
-msgid "Colors"
+msgid "Colours"
 msgstr "Farben"
 
 #: ../../source/pages/administration/assignments.rst:54

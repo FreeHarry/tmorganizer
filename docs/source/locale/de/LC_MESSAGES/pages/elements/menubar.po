@@ -293,7 +293,7 @@ msgstr "Themen"
 
 #: ../../source/pages/elements/menubar.rst:140
 msgid ""
-"This allows you to build a topic catalog. You can define default topics by "
+"This allows you to build a topic catalogue. You can define default topics by "
 "categories, which will be available later on when you create or edit assignments."
 msgstr ""
 "Dies ermöglicht das Anlegen eines Themenkatalogs. Damit lassen sich "
@@ -569,12 +569,12 @@ msgid "Opens the `/pages/administration/assignments`."
 msgstr "Öffnet die `/pages/administration/assignments`."
 
 #: ../../source/pages/elements/menubar.rst:270
-msgid "Topic catalog"
+msgid "Topic catalogue"
 msgstr "Themenkatalog"
 
 #: ../../source/pages/elements/menubar.rst:272
 msgid ""
-"This will open the Topic catalog, which shows how often each default topic was "
+"This will open the Topic catalogue, which shows how often each default topic was "
 "already allocated in the past (determined by the title and title-id). The "
 "allocations can be restricted by meeting context and topic category."
 msgstr ""
@@ -688,7 +688,7 @@ msgstr "Zebra Design"
 #: ../../source/pages/elements/menubar.rst:333
 msgid ""
 "Shows the rows within the Meeting tree and all other list controls in a zebra "
-"like styling. That is an alternating color between white and lite grey. The "
+"like styling. That is an alternating colour between white and light grey. The "
 "advantage can be a better visualization."
 msgstr ""
 "Zeigt die Zeilen beim Zusammenkunftsbaum und allen Listen abwechselnd in weißen "
@@ -809,7 +809,7 @@ msgstr "Über den TMOrganizer"
 
 #: ../../source/pages/elements/menubar.rst:401
 msgid ""
-"Shows the current version number, the author, the license and some other "
+"Shows the current version number, the author, the licence and some other "
 "important information about the TMOrganizer."
 msgstr ""
 "Zeigt die aktuelle Version, den Autor, die Lizenz und einige andere wichtige "

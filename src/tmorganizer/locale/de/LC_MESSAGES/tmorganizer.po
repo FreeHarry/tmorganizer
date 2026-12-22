@@ -181,7 +181,7 @@ msgid "LMM Agenda A4"
 msgstr "LDZ Agenda A4"
 
 #: tmorganizer/src/tmorganizer/conf.py:263
-msgid "LMM Program A4"
+msgid "LMM Programme A4"
 msgstr "LDZ Programm A4"
 
 #: tmorganizer/src/tmorganizer/conf.py:264
@@ -792,7 +792,7 @@ msgid "Go to next assignment"
 msgstr "Gehe zur nächsten Aufgabe"
 
 #: tmorganizer/src/tmorganizer/ui/dialogs/allocdlg.py:171
-msgid "Change title from topic catalog"
+msgid "Change title from topic catalogue"
 msgstr "Ändere den Titel über den Themenkatalog"
 
 #: tmorganizer/src/tmorganizer/ui/dialogs/allocdlg.py:265
@@ -1253,7 +1253,7 @@ msgid "Length (in minutes)"
 msgstr "Länge (in Minuten)"
 
 #: tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:445
-msgid "Choose title from topic catalog"
+msgid "Choose title from topic catalogue"
 msgstr "Wähle einen Titel aus dem Themenkatalog"
 
 #: tmorganizer/src/tmorganizer/ui/dialogs/nodeeditdlg.py:449
@@ -1410,7 +1410,7 @@ msgstr "Konverter:"
 
 #: tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:377
 #: tmorganizer/src/tmorganizer/ui/dialogs/printdlg.py:202
-msgid "Ignore foreground and background colors"
+msgid "Ignore foreground and background colours"
 msgstr "Ignoriere Vorder- und Hintergrundfarben"
 
 #: tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py:382
@@ -1711,7 +1711,7 @@ msgid "Congregation"
 msgstr "Versammlung"
 
 #: tmorganizer/src/tmorganizer/ui/dialogs/propdlg.py:201
-msgid "Items in blue color are standard values!"
+msgid "Items in blue colour are standard values!"
 msgstr "Einträge in blauer Farbe sind Standardwerte!"
 
 #: tmorganizer/src/tmorganizer/ui/dialogs/propdlg.py:208
@@ -2044,7 +2044,7 @@ msgid "Topic"
 msgstr "Thema"
 
 #: tmorganizer/src/tmorganizer/ui/dialogs/topicdlg.py:111
-msgid "Topic catalog - Choose a default topic"
+msgid "Topic catalogue - Choose a default topic"
 msgstr "Themenkatalog - Standardthema auswählen"
 
 #: tmorganizer/src/tmorganizer/ui/dialogs/topicdlg.py:122
@@ -2062,7 +2062,7 @@ msgid "Number and date are based on the selected meeting context."
 msgstr "Zähler und Datum basieren auf dem selektierten Zusammenkunftskontext."
 
 #: tmorganizer/src/tmorganizer/ui/dialogs/topicdlg.py:358
-msgid "Topic catalog - Allocated default topics"
+msgid "Topic catalogue - Allocated default topics"
 msgstr "Themenkatalog - Zugewiesene Standardthemen"
 
 #: tmorganizer/src/tmorganizer/ui/dialogs/topicdlg.py:360
@@ -2156,7 +2156,7 @@ msgid "Manage..."
 msgstr "Verwalten..."
 
 #: tmorganizer/src/tmorganizer/ui/mainwin.py:206
-msgid "Topic catalog..."
+msgid "Topic catalogue..."
 msgstr "Themenkatalog..."
 
 #: tmorganizer/src/tmorganizer/ui/mainwin.py:218

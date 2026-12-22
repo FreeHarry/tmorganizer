@@ -105,12 +105,12 @@ msgstr ""
 
 #: ../../source/pages/elements/mainview.rst:42
 #: ../../source/pages/elements/mainview.rst:203
-msgid "Symbolism and colors"
+msgid "Symbolism and colours"
 msgstr "Symbolik und Farben"
 
 #: ../../source/pages/elements/mainview.rst:44
 msgid ""
-"The following symbols and colors are used throughout all lists representing "
+"The following symbols and colours are used throughout all lists representing "
 "assignments. They give the user a better overview and visualization."
 msgstr ""
 "Die folgende Symbolik und die verwendeten Farben sind in allen Listen, die "
@@ -180,7 +180,7 @@ msgstr ""
 "Zusammenkunftsknoten wurde in der `/pages/administration/blockers` gesperrt."
 
 #: ../../source/pages/elements/mainview.rst:70
-msgid "Colors"
+msgid "Colours"
 msgstr "Farben"
 
 #: ../../source/pages/elements/mainview.rst:75
@@ -619,7 +619,7 @@ msgid ""
 "with a double-mouse-click on the object in the Meeting tree or over the "
 "corresponding context menu operation. It is possible to edit several assignments "
 "at once. Unmatched entries are highlighted by the marker ``...`` and a different "
-"background color."
+"background colour."
 msgstr ""
 "Im Aufgaben-Edit-Dialog können Aufgaben direkt bearbeitet werden. Er lässt sich "
 "mit Doppelklick auf das Objekt oder über das Kontextmenü öffnen. Dabei ist es "

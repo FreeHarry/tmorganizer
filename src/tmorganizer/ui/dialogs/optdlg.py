@@ -438,7 +438,7 @@ class Printing(wx.Panel):
         )
 
         self.cb1 = wx.CheckBox(
-            stbox1, -1, _("Ignore foreground and background colors")
+            stbox1, -1, _("Ignore foreground and background colours")
         )
         self.cb1.SetValue(conf.opt["print/ignColors"])
 

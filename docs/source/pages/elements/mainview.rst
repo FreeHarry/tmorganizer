@@ -38,10 +38,10 @@ Per drag-and-drop you can set or swap assignments. See below: `do_allocate`.
 
 .. _mainview_symbolism:
 
-Symbolism and colors
---------------------
+Symbolism and colours
+---------------------
 
-The following symbols and colors are used throughout all lists representing
+The following symbols and colours are used throughout all lists representing
 assignments. They give the user a better overview and visualization.
 
 Symbols
@@ -66,8 +66,8 @@ Symbols
      - Blocker; combined with one of the symbols above. The current meeting is
        locked within the `/pages/administration/blockers`.
 
-Colors
-^^^^^^
+Colours
+^^^^^^^
 
 .. list-table::
    :widths: auto
@@ -199,8 +199,8 @@ allocation.
 
 Assignments as assistants are labeled with a shortcut symbol on the list object.
 
-Symbolism and colors
---------------------
+Symbolism and colours
+---------------------
 
 See the analogical description `mainview_symbolism` above.
 
@@ -271,7 +271,7 @@ With the Assignment-Edit-Dialog you can edit assignments right away. It opens
 with a double-mouse-click on the object in the Meeting tree or over the
 corresponding context menu operation. It is possible to edit several assignments
 at once. Unmatched entries are highlighted by the marker ``...`` and a different
-background color.
+background colour.
 
 In the dialog you will find the fields ``Length`` and ``Extra``. Together they
 yield the total length of the assignment. It will be used for the calculation of

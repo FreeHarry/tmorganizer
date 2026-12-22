@@ -649,7 +649,7 @@ class EmailNotification(Email):
             if mailed_names_problems:
                 log(
                     logger.info,
-                    "Some notifications were canceled for: {}. See messages "
+                    "Some notifications were cancelled for: {}. See messages "
                     "above for more details.".format(
                         ", ".join(mailed_names_problems)
                     ),
