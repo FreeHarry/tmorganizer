@@ -1,4 +1,4 @@
-﻿MIT License
+MIT License
 
 Copyright © 2016-2026 Harald Hanöfner
 
