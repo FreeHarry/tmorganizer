@@ -52,6 +52,7 @@ provides-extras = ["gui"]
 dev = [
     { name = "build", specifier = ">=1.6.1" },
     { name = "cx-freeze", marker = "sys_platform == 'win32'", specifier = ">=8.6" },
+    { name = "docinspector", specifier = ">=0.1.0" },
     { name = "furo", specifier = ">=2025.12.19" },
     { name = "hypothesis", specifier = ">=6.177.0" },
     { name = "myst-parser", specifier = ">=5.2.0" },
@@ -75,6 +76,7 @@ docs = [
     { name = "sphinx-copybutton", specifier = ">=0.5.2" },
 ]
 lint = [
+    { name = "docinspector", specifier = ">=0.1.0" },
     { name = "ruff", specifier = ">=0.17.7" },
     { name = "ty", specifier = ">=1.4.0" },
 ]

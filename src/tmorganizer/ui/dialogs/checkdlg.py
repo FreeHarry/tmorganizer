@@ -62,19 +62,19 @@ class CheckPanel(wx.Panel):
 
     def check_all(self, evt: wx.CommandEvent | None = None) -> None:
         """Check all items, or uncheck them if all are checked."""
-        total = self.lcb1.GetCount()
+        total = self.lcb1.get_count()
         checked = len(self.get_selection())
         item_state = checked < total
         for item_id in range(total):
-            self.lcb1.Check(item_id, item_state)
+            self.lcb1.check(item_id, item_state)
 
     # ========== #
 
     def set_selection(self, items: list[int]) -> None:
-        self.lcb1.SetCheckedItems(items)
+        self.lcb1.set_checked_items(items)
 
     def get_selection(self) -> list[int]:
-        return list(self.lcb1.GetCheckedItems())
+        return list(self.lcb1.get_checked_items())
 
 
 class CheckDialog(wx.Dialog):
