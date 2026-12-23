@@ -32,6 +32,7 @@ All notable changes to TMOrganizer will be documented in this file.
 - Icons and plain text replace special symbols; British spelling.
 - Download VC_redist, Saxon-HE, FOP and test epub files automatically when
   missing.
+- More German texts in shared dialogs; ablib translates them now.
 
 ### Fixed
 - Fix merging students of another project into the current one.

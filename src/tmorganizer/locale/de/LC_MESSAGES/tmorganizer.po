@@ -15,16 +15,7 @@ msgstr ""
 "X-Poedit-Basepath: ../../../../../..\n"
 "X-Poedit-Flags-xgettext: --keyword=pgettext:1c,2 --keyword=npgettext:1c,2,3\n"
 "X-Poedit-SearchPath-0: tmorganizer/src/tmorganizer\n"
-"X-Poedit-SearchPath-1: ablib/src/ablib/ui/msgdialog.py\n"
-"X-Poedit-SearchPath-2: ablib/src/ablib/ui/pwddialog.py\n"
-"X-Poedit-SearchPath-3: ablib/src/ablib/ui/scrollmsgdialog.py\n"
-"X-Poedit-SearchPath-4: ablib/src/ablib/ui/repldialog.py\n"
-"X-Poedit-SearchPath-5: ablib/src/ablib/ui/restart.py\n"
-"X-Poedit-SearchPath-6: ablib/src/ablib/ui/theme.py\n"
 
-#: ablib/src/ablib/ui/choicedialog.py:60 ablib/src/ablib/ui/msgdialog.py:113
-#: ablib/src/ablib/ui/pwddialog.py:138
-#: ablib/src/ablib/ui/scrollmsgdialog.py:158
 #: tmorganizer/src/tmorganizer/ui/dialogs/absenceeditdlg.py:100
 #: tmorganizer/src/tmorganizer/ui/dialogs/addmeetingdlg.py:159
 #: tmorganizer/src/tmorganizer/ui/dialogs/allocdlg.py:175
@@ -45,9 +36,6 @@ msgstr ""
 msgid "Ok"
 msgstr "Ok"
 
-#: ablib/src/ablib/ui/choicedialog.py:61 ablib/src/ablib/ui/msgdialog.py:130
-#: ablib/src/ablib/ui/pwddialog.py:139
-#: ablib/src/ablib/ui/scrollmsgdialog.py:159
 #: tmorganizer/src/tmorganizer/ui/dialogs/absenceeditdlg.py:101
 #: tmorganizer/src/tmorganizer/ui/dialogs/addmeetingdlg.py:160
 #: tmorganizer/src/tmorganizer/ui/dialogs/allocdlg.py:179
@@ -73,52 +61,23 @@ msgstr "Ok"
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: ablib/src/ablib/ui/msgdialog.py:108
 #: tmorganizer/src/tmorganizer/ui/mainwin.py:320
 msgid "Help"
 msgstr "Hilfe"
 
-#: ablib/src/ablib/ui/msgdialog.py:119 ablib/src/ablib/ui/repldialog.py:42
 #: tmorganizer/src/tmorganizer/core/units.py:375
 msgid "Yes"
 msgstr "Ja"
 
-#: ablib/src/ablib/ui/msgdialog.py:124 ablib/src/ablib/ui/repldialog.py:44
 #: tmorganizer/src/tmorganizer/core/units.py:375
 msgid "No"
 msgstr "Nein"
 
-#: ablib/src/ablib/ui/pwddialog.py:45
-msgid "Show/hide password"
-msgstr "Passwort ein-/ausblenden"
-
-#: ablib/src/ablib/ui/repldialog.py:43
-msgid "Yes to All"
-msgstr "Ja für alle"
-
-#: ablib/src/ablib/ui/repldialog.py:45
-msgid "No to All"
-msgstr "Nein für alle"
-
-#: ablib/src/ablib/ui/scrollmsgdialog.py:154
-msgid "Go to page top/bottom"
-msgstr "Gehe zum Anfang/Ende der Seite"
-
-#: ablib/src/ablib/ui/scrollmsgdialog.py:156
-msgid "Extra"
-msgstr "Extra"
-
-#: ablib/src/ablib/ui/scrollmsgdialog.py:157
 #: tmorganizer/src/tmorganizer/ui/mainwin.py:126
 #: tmorganizer/src/tmorganizer/ui/mainwin.py:463
 msgid "Save"
 msgstr "Speichern"
 
-#: ablib/src/ablib/ui/scrollmsgdialog.py:397
-msgid "Save text"
-msgstr "Text speichern"
-
-#: ablib/src/ablib/ui/scrollmsgdialog.py:400
 #: tmorganizer/src/tmorganizer/conf.py:241
 msgid "All files"
 msgstr "Alle Dateien"
@@ -3356,23 +3315,6 @@ msgstr "Die Prüfung auf Schreibberechtigungen läuft gerade ..."
 #: tmorganizer/src/tmorganizer/utils/ubase.py:807
 msgid "No help manual found!"
 msgstr "Hilfe-Handbuch nicht verfügbar!"
-
-#: ablib/src/ablib/ui/theme.py
-#, python-brace-format
-msgid ""
-"The system theme was changed.\n"
-"The new theme is used after restarting the {app}."
-msgstr ""
-"Das Farbschema des Systems wurde geändert.\n"
-"Das neue Farbschema wird nach einem Neustart des {app} verwendet."
-
-#: ablib/src/ablib/ui/restart.py
-msgid "Restart now"
-msgstr "Jetzt neu starten"
-
-#: ablib/src/ablib/ui/restart.py
-msgid "Later"
-msgstr "Später"
 
 #: tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py
 msgid "Theme:"

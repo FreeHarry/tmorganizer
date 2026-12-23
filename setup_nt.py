@@ -8,6 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import ablib
 from ablib import pkginfo
 from ablib.tools import buildpkg
 
@@ -31,6 +32,10 @@ PKG_DATA_MAP: pkginfo.DataMap = {
         "recursive-include locale *.mo",
         "recursive-include resources *",
         "recursive-include templates *",
+    ],
+    # The translations of ablib's own texts
+    Path(ablib.__file__).parent: [
+        "recursive-include locale *.mo",
     ],
 }
 
