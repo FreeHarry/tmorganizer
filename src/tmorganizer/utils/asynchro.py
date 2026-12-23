@@ -60,27 +60,25 @@ class MonitorThread(threading.Thread):
 
 
 class UpdaterThread(MonitorThread):
-    """Check the website for the latest version in the background."""
+    """Check GitHub for the latest release in the background."""
 
     def __init__(self) -> None:
         self.upd_version: str | None = None
-        self.upd_info: str | None = None
         self.upd_err: Exception | None = None
         super().__init__(target=None)
 
     # ========== #
 
     def run(self) -> None:
-        """Fetch the latest version and its info; retry on errors."""
+        """Fetch the latest version; retry on errors."""
         for _i in range(5):
             try:
                 response = requests.get(
                     conf.WEB_VERSION_CHECK_URL, timeout=conf.WEB_TIMEOUT
                 )
-                version, *info = response.text.strip().split(":", 1)
-                self.upd_version = version
-                if info:
-                    self.upd_info = info[0]
+                response.raise_for_status()
+                tag = response.json()["tag_name"]
+                self.upd_version = tag.removeprefix("v")
                 self.upd_err = None  # a retry succeeded
                 break
             except requests.RequestException as err:

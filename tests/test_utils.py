@@ -108,26 +108,48 @@ def test_monitor_thread_wait_and_terminate() -> None:
 
 class Response:
     def __init__(
-        self, text: str = "", chunks: list[bytes] | None = None
+        self,
+        data: object = None,
+        chunks: list[bytes] | None = None,
+        status: int = 200,
     ) -> None:
-        self.text = text
+        self.data = data
         self.chunks = chunks or []
+        self.status = status
 
     # ========== #
 
     def iter_content(self, chunk_size: int) -> list[bytes]:
         return self.chunks
 
+    def json(self) -> object:
+        return self.data
 
-def test_updater_reads_version_and_info(
+    def raise_for_status(self) -> None:
+        if self.status >= 400:
+            raise requests.HTTPError(str(self.status))
+
+
+def test_updater_reads_version_from_release_tag(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     monkeypatch.setattr(
-        requests, "get", lambda url, timeout: Response("2.8:news")
+        requests, "get", lambda url, timeout: Response({"tag_name": "v2.8"})
     )
     thread = asynchro.UpdaterThread()
     thread.run()
-    assert (thread.upd_version, thread.upd_info) == ("2.8", "news")
+    assert thread.upd_version == "2.8"
+
+
+def test_updater_reports_http_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(
+        requests, "get", lambda url, timeout: Response(status=404)
+    )
+    thread = asynchro.UpdaterThread()
+    monkeypatch.setattr(thread, "wait", lambda timeout: True)
+    thread.run()
+    assert isinstance(thread.upd_err, requests.HTTPError)
+    assert thread.upd_version is None
 
 
 def test_updater_retries_on_error(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -141,7 +163,10 @@ def test_updater_retries_on_error(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_updater_retry_success_clears_error(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    answers: list[object] = [requests.ConnectionError("down"), Response("2.8")]
+    answers: list[object] = [
+        requests.ConnectionError("down"),
+        Response({"tag_name": "v2.8"}),
+    ]
 
     def get(url: str, timeout: float) -> object:
         answer = answers.pop(0)

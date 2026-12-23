@@ -66,10 +66,15 @@ COLORS = {
 theme.add_colors(COLORS)
 
 # Web access and Email url's
-WEB_URL = "https://www.tmorganizer.4hy.de"
-WEB_VERSION_CHECK_URL = f"{WEB_URL}/builds/latestversion"
+WEB_URL = "https://freeharry.github.io/tmorganizer"
+WEB_VERSION_CHECK_URL = (
+    "https://api.github.com/repos/FreeHarry/tmorganizer/releases/latest"
+)
 WEB_TIMEOUT = 10  # seconds
-WEB_DOWNLOAD_PATTERN = f"{WEB_URL}/builds/tmorganizer-{{version}}-setup-x64.exe"
+WEB_DOWNLOAD_PATTERN = (
+    "https://github.com/FreeHarry/tmorganizer/releases/download/"
+    "v{version}/tmorganizer-{version}-setup-x64.exe"
+)
 SUPPORT_EMAIL = "support@tmorganizer.4hy.de"
 
 # Wxpython specific

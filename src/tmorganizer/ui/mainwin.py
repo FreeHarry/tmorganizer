@@ -2048,7 +2048,7 @@ class BaseFrame(wx.Frame):
         evt: wx.CommandEvent | None = None,
         consider_interval: bool = False,
     ) -> None:
-        """Look for a new version on the website and report it.
+        """Look for a new version on GitHub and report it.
 
         On Windows, the update can be installed right away. With
         ``consider_interval``, it checks at most once a day.
@@ -2128,7 +2128,7 @@ class BaseFrame(wx.Frame):
         htmlmsg = conf.UPDATE_INFO_TEMPLATE.format(
             message=msg,
             newversion=str(latestversion),
-            downloadurl=ubase.get_web_url_lang_domain("download.html"),
+            downloadurl=ubase.get_web_url_lang_domain("pages/download.html"),
             iconfile=conf.UPDICON,
         )
 
