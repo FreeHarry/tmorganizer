@@ -1,7 +1,7 @@
 """Initialize this package/project.
 
-The package represents an organizer for theocratic meetings of Jehovah's
-Witnesses.
+A desktop application for planning and managing congregation meetings and
+student assignments.
 
 Keep this metadata consistent with the information
 within 'pyproject.toml'.

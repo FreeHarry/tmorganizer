@@ -36,7 +36,7 @@ That is a `Java <https://java.com/>`_ application and a part of the Apache
 Software Foundation, that can generate various output formats based on
 XSL-FO-Stylesheets. The package is Open Source and Licensed under the
 `Apache License, Version 2.0 <https://xmlgraphics.apache.org/fop/license.html>`_.
-The FOP converter is located in the subfolder ``.\fop``, referring to the
+The FOP converter is located in the subfolder ``.\bin\fop``, referring to the
 application directory of the TMOrganizer. For running it, Java have to be
 installed.
 
@@ -56,7 +56,7 @@ it, you can choose it in the `Print dialog <print_dlg>`.
 
 Tip: You can save the xml-file also directly to a desired path. Furthermore it
 is possible to do the same with the generated PDF-document. See the
-`/pages/configuration/settings`, below the tab ``Print`` for more details.
+`/pages/configuration/settings`, below the tab ``Printing`` for more details.
 
 .. _default_templ:
 

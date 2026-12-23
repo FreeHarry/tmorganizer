@@ -8,17 +8,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-10-29 15:16+0100\n"
+"POT-Creation-Date: 2026-12-23 16:07+0100\n"
 "PO-Revision-Date: 2023-10-29 15:17+0100\n"
 "Last-Translator: Harald Hanöfner\n"
-"Language-Team: \n"
 "Language: de\n"
+"Language-Team: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"Generated-By: Babel 2.13.1\n"
-"X-Generator: Poedit 3.3.2\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../source/index.rst:3
 msgid "TMOrganizer documentation"
@@ -26,19 +25,36 @@ msgstr "TMOrganizer Dokumentation"
 
 #: ../../source/index.rst:5
 msgid ""
-"The TMOrganizer (Theocratic Meeting Organizer) is a private, autonomic "
-"software project that facilitates the scheduling and administration of "
-"theocratic meetings of Jehovah's Witnesses. Thanks to its uncomplicated "
-"but effective methodology, it is a practical assistant and saves the "
-"user valuable time."
+"TMOrganizer (The Meeting Organizer) is a desktop application for planning"
+" and managing congregation meetings and student assignments. It combines "
+"scheduling, student management, printing and e-mail notifications in one "
+"program and keeps all data in a local project file. TMOrganizer is an "
+"independent project, free and open source."
 msgstr ""
-"Der TMOrganizer (Theocratic Meeting Organizer) ist ein privates, "
-"autonomes Softwareprojekt zur Unterstützung der Planung und Verwaltung "
-"theokratischer Versammlungen von Jehovas Zeugen. Dank seiner einfachen, "
-"aber effizienten Methodik ist er eine praktische Hilfe und spart "
-"wertvolle Zeit des Nutzers."
+"TMOrganizer (The Meeting Organizer) ist eine Desktop-Anwendung zur "
+"Planung und Verwaltung von Versammlungszusammenkünften und "
+"Teilnehmeraufgaben. Sie vereint Terminplanung, Teilnehmerverwaltung, "
+"Druck und E-Mail-Benachrichtigungen in einem Programm und speichert alle "
+"Daten in einer lokalen Projektdatei. TMOrganizer ist ein unabhängiges "
+"Projekt, kostenlos und quelloffen."
 
-#: ../../source/index.rst:10
+#: ../../source/index.rst:11
+msgid "Main window with students, meetings, assignments and details"
+msgstr "Hauptfenster mit Teilnehmern, Zusammenkünften, Aufgaben und Details"
+
+#: ../../source/index.rst:14
+msgid "`/pages/download`: get the program and install it."
+msgstr "`/pages/download`: das Programm herunterladen und installieren."
+
+#: ../../source/index.rst:15
+msgid "`/pages/intro`: features and first steps."
+msgstr "`/pages/intro`: Funktionen und erste Schritte."
+
+#: ../../source/index.rst:16
+msgid "`/pages/about`: contact, supported languages and legal notes."
+msgstr "`/pages/about`: Kontakt, unterstützte Sprachen und rechtliche Hinweise."
+
+#: ../../source/index.rst:18
 msgid ""
 "This user manual contains a detailed description about the handling and "
 "functionality of the program and gives you more information or insight "
@@ -47,7 +63,7 @@ msgstr ""
 "In dieser Programmhilfe ist die Handhabung und Funktionsweise des "
 "Programms ausführlich beschrieben."
 
-#: ../../source/index.rst:14
+#: ../../source/index.rst:22
 msgid ""
 "My wish is that this tool helps you simplify your tasks and you maybe "
 "even will have fun using it!"
@@ -55,7 +71,15 @@ msgstr ""
 "Mein Wunsch ist das dieses Tool dir hilft die Aufgaben zu vereinfachen "
 "und du vielleicht sogar Spaß dabei hast!"
 
-#: ../../source/index.rst:18
+#: ../../source/index.rst:25
+msgid ""
+"This manual is also available in `German "
+"<https://freeharry.github.io/tmorganizer/de/>`_."
+msgstr ""
+"Diese Hilfe gibt es auch auf `Englisch "
+"<https://freeharry.github.io/tmorganizer/en/>`_."
+
+#: ../../source/index.rst:29
 msgid "Table of Contents"
 msgstr "Inhaltsverzeichnis"
 
@@ -64,3 +88,4 @@ msgstr "Inhaltsverzeichnis"
 
 #~ msgid "Indices and tables"
 #~ msgstr "Index und Tabellen"
+

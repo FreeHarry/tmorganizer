@@ -38,8 +38,8 @@ Context menu
 
 Over the context menu (right-mouse-click on a student selection) are diverse
 operations available and they are normally self-explanatory. For instance, you
-can print a counsel form or a student list. This might be helpful for
-synchronizing the data with a student in the real world.
+can print a list with the data of the selected students. This might be helpful
+for checking the data together with a student.
 
 Symbolism and colours
 ---------------------
@@ -222,10 +222,10 @@ If you set a student to the mode ``Archived`` it will no longer appear in any
 selection list and you cannot allocate this student.
 
 The allocation priority affects the allocation order in the Student List of the
-`/pages/elements/mainview`, in particular within the column ``Distance``. The
-priority range is between maximum ``-300%`` and minimum ``+300%``. For instance,
-if you set the priority to ``+100%``, the allocation cycle is about twice as
-fast compared to the standard.
+`/pages/elements/mainview`, in particular within the column ``Next allocation``.
+The priority ranges from ``-300%`` (least often) to ``+300%`` (most often). For
+instance, ``+100%`` shortens the allocation cycle to about half of the standard,
+less if there are many students.
 
 Allocation note
 ^^^^^^^^^^^^^^^

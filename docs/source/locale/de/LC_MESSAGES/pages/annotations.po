@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  CadManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-10-29 14:59+0100\n"
+"POT-Creation-Date: 2026-12-23 16:07+0100\n"
 "PO-Revision-Date: 2020-04-05 16:26+0200\n"
 "Last-Translator: Hanöfner Harald\n"
 "Language: de\n"
@@ -16,19 +16,17 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.13.1\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../source/pages/annotations.rst:3
 msgid "Annotations"
 msgstr "Anmerkungen"
 
 #: ../../source/pages/annotations.rst:5
-msgid ""
-"This page contains some additional explanations and specifications to "
-"this manual."
+msgid "This page contains some additional explanations and specifications to this manual."
 msgstr ""
-"Diese Seite enthält einige zusätzliche Erklärungen und Spezifikationen zu"
-" diesem Handbuch."
+"Diese Seite enthält einige zusätzliche Erklärungen und Spezifikationen zu diesem "
+"Handbuch."
 
 #: ../../source/pages/annotations.rst:11
 msgid "Wildcards"
@@ -36,13 +34,13 @@ msgstr "Wildcards"
 
 #: ../../source/pages/annotations.rst:13
 msgid ""
-"Wildcards are placeholders. They are used to replace or represent one or "
-"more characters and simplify e.g. search engines. The table below shows "
-"the Unix shell-style wildcards supported within the TMOrganizer."
+"Wildcards are placeholders. They are used to replace or represent one or more "
+"characters and simplify e.g. search engines. The table below shows the Unix "
+"shell-style wildcards supported within the TMOrganizer."
 msgstr ""
-"Wildcards sind Platzhalter. Sie repräsentieren eines oder mehrere Zeichen"
-" und vereinfachen z.B. Suchanfragen. Die Tabelle unten zeigt die Unix "
-"shell-style wildcards, die im TMOrganizer unterstützt werden."
+"Wildcards sind Platzhalter. Sie repräsentieren eines oder mehrere Zeichen und "
+"vereinfachen z.B. Suchanfragen. Die Tabelle unten zeigt die Unix shell-style "
+"wildcards, die im TMOrganizer unterstützt werden."
 
 #: ../../source/pages/annotations.rst:18
 msgid "Wildcard"
@@ -86,14 +84,14 @@ msgstr "Steht für jedes Zeichen außerhalb seq."
 
 #: ../../source/pages/annotations.rst:29
 msgid ""
-"The TMOrganizer additional supports the use of multiple wildcard pattern "
-"one after another. You can separate them with a vertical bar (``|``) and "
-"each pattern will be treated isolated (e.g. ``pattern-1|pattern-2``)."
+"The TMOrganizer additional supports the use of multiple wildcard pattern one "
+"after another. You can separate them with a vertical bar (``|``) and each pattern"
+" will be treated isolated (e.g. ``pattern-1|pattern-2``)."
 msgstr ""
-"Der TMOrganizer unterstützt zusätzlich den Gebrauch von multiplen "
-"Wildcard-Mustern hintereinander. Sie lassen sich durch einen senkrechten "
-"Strich ``|`` separieren, wobei dann jedes Muster isoliert betrachtet wird"
-" (z.B. ``Muster-1|Muster-2``)."
+"Der TMOrganizer unterstützt zusätzlich den Gebrauch von multiplen Wildcard-"
+"Mustern hintereinander. Sie lassen sich durch einen senkrechten Strich ``|`` "
+"separieren, wobei dann jedes Muster isoliert betrachtet wird (z.B. "
+"``Muster-1|Muster-2``)."
 
 #: ../../source/pages/annotations.rst:36
 msgid "Regular expressions"
@@ -101,26 +99,25 @@ msgstr "Reguläre Ausdrücke"
 
 #: ../../source/pages/annotations.rst:38
 msgid ""
-"Regular expressions opens are powerful kind of search. The TMOrganizer "
-"use the syntax of the programming language ``Python``. Within a regular "
-"expression some specific characters are metacharacters with a special "
-"meaning (e.g. ``| ? + - * ^ \\ $``). The meta-quality can be nullified "
-"with a preceding backslash (``\\``). All other characters are literal."
+"Regular expressions opens are powerful kind of search. The TMOrganizer use the "
+"syntax of the programming language ``Python``. Within a regular expression some "
+"specific characters are metacharacters with a special meaning (e.g. ``| ? + - * ^"
+" \\ $``). The meta-quality can be nullified with a preceding backslash (``\\``). "
+"All other characters are literal."
 msgstr ""
-"Reguläre Ausdrücke eröffnen eine mächtige Form der Suche. Der TMOrganizer"
-" nutzt die Syntax der Programmiersprache ``Python``. Innerhalb eines "
-"regulären Ausdrucks gibt es bestimmte Metazeichen mit einer speziellen "
-"Bedeutung (z.B. ``| ? + - * ^ \\ $``). Die Metaqualität kann aufgehoben "
-"werden indem man einen Backslash (``\\``) davor stellt. Alle anderen "
-"Zeichen stehen für sich selbst."
+"Reguläre Ausdrücke eröffnen eine mächtige Form der Suche. Der TMOrganizer nutzt "
+"die Syntax der Programmiersprache ``Python``. Innerhalb eines regulären Ausdrucks"
+" gibt es bestimmte Metazeichen mit einer speziellen Bedeutung (z.B. ``| ? + - * ^"
+" \\ $``). Die Metaqualität kann aufgehoben werden indem man einen Backslash "
+"(``\\``) davor stellt. Alle anderen Zeichen stehen für sich selbst."
 
 #: ../../source/pages/annotations.rst:44
 msgid ""
-"The following table shows a brief abstract of some important "
-"metacharacters within a regular expressions and its description."
+"The following table shows a brief abstract of some important metacharacters "
+"within a regular expressions and its description."
 msgstr ""
-"Die folgende Tabelle zeigte eine kurze Übersicht über die wichtigsten "
-"Metazeichen innerhalb eines regulären Ausdrucks und deren Bedeutung."
+"Die folgende Tabelle zeigte eine kurze Übersicht über die wichtigsten Metazeichen"
+" innerhalb eines regulären Ausdrucks und deren Bedeutung."
 
 #: ../../source/pages/annotations.rst:1
 msgid "Metacharacter"
@@ -147,9 +144,7 @@ msgid "``\\``"
 msgstr "``\\``"
 
 #: ../../source/data/regex-chars.csv:1
-msgid ""
-"Escapes special characters (e.g. ``\\*``, ``\\?``) or signals a special "
-"sequence."
+msgid "Escapes special characters (e.g. ``\\*``, ``\\?``) or signals a special sequence."
 msgstr ""
 "Hebt die Metaqualität auf (z.B. ``\\*``, ``\\?``) oder signalisiert eine "
 "spezielle Sequenz."
@@ -159,12 +154,10 @@ msgid "``.``"
 msgstr "``.``"
 
 #: ../../source/data/regex-chars.csv:1
-msgid ""
-"Normally matches any character except a newline. Within ``[]`` the dot is"
-" literal."
+msgid "Normally matches any character except a newline. Within ``[]`` the dot is literal."
 msgstr ""
-"Steht normalerweise für jedes Zeichen außer dem Zeilenendezeichen. "
-"Innerhalb ``[]`` steht es für sich selbst."
+"Steht normalerweise für jedes Zeichen außer dem Zeilenendezeichen. Innerhalb "
+"``[]`` steht es für sich selbst."
 
 #: ../../source/data/regex-chars.csv:1
 msgid "Matches the preceding pattern element 0 or 1 time."
@@ -191,16 +184,17 @@ msgid "Separates alternate possibilities (e.g. ``ABC|abc``)."
 msgstr "Trennt alternative Möglichkeiten (z.B. ``ABC|abc``)."
 
 #: ../../source/data/regex-chars.csv:1
+#, python-brace-format
 msgid "``{M,N}``"
 msgstr "``{M,N}``"
 
 #: ../../source/data/regex-chars.csv:1
 msgid ""
-"Denotes the minimum ``M`` and the maximum ``N`` match count. ``M`` can be"
-" 0 and ``N`` can be omitted."
+"Denotes the minimum ``M`` and the maximum ``N`` match count. ``M`` can be 0 and "
+"``N`` can be omitted."
 msgstr ""
-"Kennzeichnet das Minimum ``M`` und das Maximum ``N`` an Wiederholungen. "
-"``M`` kann 0 sein und ``N`` kann weggelassen werden."
+"Kennzeichnet das Minimum ``M`` und das Maximum ``N`` an Wiederholungen. ``M`` "
+"kann 0 sein und ``N`` kann weggelassen werden."
 
 #: ../../source/data/regex-chars.csv:1
 msgid "``[…]``"
@@ -259,8 +253,8 @@ msgid ""
 "Matches an alphanumeric character, including ``_``. Normally the same as "
 "``[A-Za-z0-9_]``."
 msgstr ""
-"Steht für ein alpha-numerisches Zeichen, ``_`` eingeschlossen. Entspricht"
-" normalerweise ``[A-Za-z0-9_]``."
+"Steht für ein alpha-numerisches Zeichen, ``_`` eingeschlossen. Entspricht "
+"normalerweise ``[A-Za-z0-9_]``."
 
 #: ../../source/data/regex-chars.csv:1
 msgid "``\\W``"
@@ -268,11 +262,11 @@ msgstr "``\\W``"
 
 #: ../../source/data/regex-chars.csv:1
 msgid ""
-"Matches a non-alphanumeric character, excluding ``_``. Normally the same "
-"as ``[^A-Za-z0-9_]``."
+"Matches a non-alphanumeric character, excluding ``_``. Normally the same as "
+"``[^A-Za-z0-9_]``."
 msgstr ""
-"Steht für alles was kein alpha-numerisches Zeichen ist, ``_`` "
-"ausgeschlossen. Entspricht normalerweise ``[^A-Za-z0-9_]``."
+"Steht für alles was kein alpha-numerisches Zeichen ist, ``_`` ausgeschlossen. "
+"Entspricht normalerweise ``[^A-Za-z0-9_]``."
 
 #: ../../source/data/regex-chars.csv:1
 msgid "``( )``"
@@ -284,13 +278,11 @@ msgstr "Gruppiert eine Reihe von Elementen zu einem kombinierten Element."
 
 #: ../../source/pages/annotations.rst:52
 msgid ""
-"For further details and information see also `Python Regular Expression "
-"Syntax <https://docs.python.org/3/library/re.html#regular-expression-"
-"syntax>`_."
+"For further details and information see also `Python Regular Expression Syntax "
+"<https://docs.python.org/3/library/re.html#regular-expression-syntax>`_."
 msgstr ""
-"Für weitere Details und Information siehe auch `Python Regular Expression"
-" Syntax <https://docs.python.org/3/library/re.html#regular-expression-"
-"syntax>`_."
+"Für weitere Details und Information siehe auch `Python Regular Expression Syntax "
+"<https://docs.python.org/3/library/re.html#regular-expression-syntax>`_."
 
 #: ../../source/pages/annotations.rst:58
 msgid "Keyboard shortcuts"
@@ -389,7 +381,7 @@ msgid "Deselect all objects in the list."
 msgstr "Demarkiert alle Objekte der Liste."
 
 #: ../../source/data/shortcuts.csv:1
-msgid "ENTF"
+msgid "DEL"
 msgstr "ENTF"
 
 #: ../../source/data/shortcuts.csv:1
@@ -605,4 +597,7 @@ msgstr "Schließt geöffnete Dialoge."
 
 #~ msgid "IE=edge"
 #~ msgstr ""
+
+#~ msgid "ENTF"
+#~ msgstr "ENTF"
 

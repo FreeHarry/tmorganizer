@@ -149,11 +149,11 @@ Search options
 .. list-table::
    :widths: auto
 
-   * - Select in all
+   * - Search in all
      - Does searching in all meetings.
-   * - Select in open
+   * - Search in open
      - Does searching only in open meetings.
-   * - Select until end
+   * - Search until end
      - Does searching from the current selected meeting until the end.
 
 The remaining options should be self-evident.
@@ -164,7 +164,7 @@ Jump to matches
 Mark all matches
 ^^^^^^^^^^^^^^^^
 
-Click on the pencil button close to the search input field. Each row in the
+Click on the first button next to the search input field. Each row in the
 Meeting tree, with at least one match, is selected. You get the same result, if
 you press the Enter key inside the search input field. The number of currently
 found matches in the Meeting tree is displayed at the end of the toolbar.

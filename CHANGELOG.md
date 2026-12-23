@@ -12,6 +12,8 @@ All notable changes to TMOrganizer will be documented in this file.
   - Add the speaker's congregation info.
 
 ### Changed
+- Website, downloads and update check moved to GitHub.
+- More general description of the project: "The Meeting Organizer".
 - All images are SVG graphics now. Their size follows the system font.
 - Window sizes and column widths follow the system font (dialog units).
 - Colours follow the system theme (light or dark), also on Windows. A switched

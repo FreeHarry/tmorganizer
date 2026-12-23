@@ -2,9 +2,11 @@
 Introduction
 ************
 
-The TMOrganizer (Theocratic Meeting Organizer) is a private, autonomic software
-project that facilitates the scheduling and administration of theocratic
-meetings of Jehovah's Witnesses.
+TMOrganizer (The Meeting Organizer) is a desktop application for planning and
+managing congregation meetings and student assignments. It combines scheduling,
+student management, printing and e-mail notifications in one program and keeps
+all data in a local project file. TMOrganizer is an independent project, free
+and open source.
 
 Privacy Law and Data handling
 =============================
@@ -40,7 +42,8 @@ Highlights
 - Student manager
 - Absence manager
 - Default topic catalogue
-- Address import from vCard-files.
+- Address import from vCard-files, Google and Outlook Csv-files.
+- Export into Csv-files for NW Scheduler.
 - E-Mail notification with reminder.
 - Adaptable print functionality with/and XSL-FO-templates.
 - Each project data is saved into a compact and compressed single file.
@@ -67,6 +70,8 @@ meetings within the current TMO-Project. The meetings are split into single
 years. From the Main view you can execute various important operations, e.g.
 allocating, printing, searching and more.
 
+.. _first_steps:
+
 How do I create and edit a TMO-Project?
 =======================================
 
@@ -85,7 +90,7 @@ How do I create and edit a TMO-Project?
 #. Insert the correct study descriptions on the tab ``Studies``.
 #. Now register the students in the `/pages/administration/students` and set
    all necessary options for each student. Students can also be imported from
-   another project or from vCard-files.
+   another project, from vCard-files or from Csv-files.
 #. Change to the menu ``Meetings`` in the `/pages/elements/menubar` to import the
    Live-And-Ministry-Meetings (before starting the import download the source
    data as epub-files from `jw.org <https://www.jw.org>`_). After the import is
@@ -107,27 +112,3 @@ How do I create and edit a TMO-Project?
 The TMOrganizer facilitates additional more specific tasks. Also the program
 behaviour can be configured in the `/pages/configuration/settings`. You will
 find a more complete guide in the following user manual.
-
-Website
-=======
-
-The website is available at the following URL:
-`<https://www.tmorganizer.4hy.de/en>`_
-
-System requirements
-===================
-
-Recommended Minimum System Requirements:
-
-- A computer or anything similar :-)
-- Windows 7/8/8.1/10 with 64-Bit architecture or Linux via 
-  `Wine <https://www.winehq.org/>`_.
-
-Programs/Packages for the Printing functionality:
-
-- `Java <https://java.com/>`_ for using `Fop
-  <https://xmlgraphics.apache.org/fop/>`_ and `Saxon-HE
-  <https://www.saxonica.com/>`_ (Fop and Saxon-HE packages are included in the
-  TMOrganizer Installation).
-- A PDF-Reader, linked with the file extension ``.pdf``, for viewing
-  PDF-Documents (e.g. `Adobe Reader <https://get.adobe.com/reader/>`_).

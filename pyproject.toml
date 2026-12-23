@@ -5,7 +5,7 @@ requires = ["setuptools"]
 [project]
 name = "tmorganizer"
 version = "2.7.5"
-description = "Organizer for theocratic meetings of Jehovah's Witnesses."
+description = "Plan and manage congregation meetings and student assignments."
 authors = [{name = "Harald Hanöfner", email = "support@tmorganizer.4hy.de"}]
 classifiers = [
   "Development Status :: 5 - Production/Stable",
@@ -22,7 +22,7 @@ dependencies = [
   "requests>=2.34.2",
   "wxpython>=4.4.0",
 ]
-keywords = ["theocratic", "ministry", "jw", "meeting"]
+keywords = ["congregation", "meeting", "schedule", "assignment"]
 license = "MIT"
 license-files = ["LICENSE.txt"]
 readme = "README.md"
@@ -32,7 +32,8 @@ requires-python = ">=3.13.4"
 tmorganizer = "tmorganizer.__main__:launch"
 
 [project.urls]
-Homepage = "https://www.tmorganizer.4hy.de"
+Homepage = "https://freeharry.github.io/tmorganizer/"
+Repository = "https://github.com/FreeHarry/tmorganizer"
 
 [dependency-groups]
 dev = [

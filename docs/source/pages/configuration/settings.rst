@@ -11,9 +11,9 @@ General
 Check automatically for updates
 -------------------------------
 
-At application start the TMOrganizer will check automatically, once a week, for
-updates. As long as the new version isn't installed, the TMOrganizer will
-check/advert additionally at each program start.
+At application start the TMOrganizer checks for updates on GitHub, at most once
+a day. As long as a new version isn't installed, it checks and reports it at
+each program start.
 
 Open last project at application start
 --------------------------------------
@@ -112,6 +112,12 @@ Print templates
 Sets the language for the `Print templates </pages/configuration/printing>`. A
 selection menu shows all currently available languages.
 
+Theme
+-----
+
+Sets the colours of the application: ``System`` follows the operating system,
+``Light`` and ``Dark`` are fixed. A change takes effect after a restart.
+
 Display
 =======
 
@@ -197,8 +203,8 @@ Converter
 
 Defines the path for calling the PDF-converter. The default is
 ``.\xml2pdf.cmd``. It starts a script that executes the FOP (see 
-`here <using_xslfo>`). You find it in the configfolder of the
-application directory of the TMOrganizer. Relative paths refer either to the
+`here <using_xslfo>`). You find it in the folder
+``.\config`` of the application directory. Relative paths refer either to the
 `user_dir` or to the application directory - in
 this order.
 
@@ -362,15 +368,11 @@ My e-mail account
    * - SMTP-Server
      - The Outgoing SMTP-server of the e-mail account.
    * - Port
-     - The Server-Port.
+     - The port of the server for SSL/TLS connections, usually ``465``.
    * - Password
-     - The Password. It is stored encrypted in the local user directory (if you
-       didn't defined a password here, then it have to be entered before each
-       notification process of the current instance).
-
-       **Note:** If you are not sure about the security of your local user
-       directory or you don't understand what it meant, do NOT enter anything
-       here.
+     - The password. It is stored in the password store of the operating system,
+       e.g. the Windows Credential Manager. If you leave it empty, you have to
+       enter it in the notification dialog once per program start.
 
 .. _check_period:
 
@@ -448,7 +450,7 @@ will be created.
 
 The backup is created each time before opening a project and the whole source
 path is emulated inside a single backup subdirectory into the backup root. It
-will be created only if the data is changed (file size or file date).
+will be created only if the file date has changed.
 
 Maximum backups per file
 ------------------------

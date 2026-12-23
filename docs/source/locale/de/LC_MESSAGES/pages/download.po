@@ -1,0 +1,138 @@
+# SOME DESCRIPTIVE TITLE.
+# Author and Copyright © Harald Hanöfner
+# This file is distributed under the same license as the TMOrganizer
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2020.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TMOrganizer 2.7.5\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 16:07+0100\n"
+"PO-Revision-Date: 2026-12-23 16:07+0100\n"
+"Last-Translator: Harald Hanöfner\n"
+"Language: de\n"
+"Language-Team: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/pages/download.rst:3
+msgid "Download and installation"
+msgstr "Download und Installation"
+
+#: ../../source/pages/download.rst:6
+msgid "Download"
+msgstr "Download"
+
+#: ../../source/pages/download.rst:8
+msgid ""
+"Download the `latest version "
+"<https://github.com/FreeHarry/tmorganizer/releases/latest>`_ from GitHub:"
+msgstr ""
+"Lade die `neueste Version "
+"<https://github.com/FreeHarry/tmorganizer/releases/latest>`_ von GitHub herunter:"
+
+#: ../../source/pages/download.rst:14
+msgid "``tmorganizer-<version>-setup-x64.exe``"
+msgstr "``tmorganizer-<version>-setup-x64.exe``"
+
+#: ../../source/pages/download.rst:15
+msgid "Installer for Windows (recommended)"
+msgstr "Installationsprogramm für Windows (empfohlen)"
+
+#: ../../source/pages/download.rst:16
+msgid "``tmorganizer-<version>-winnt.zip``"
+msgstr "``tmorganizer-<version>-winnt.zip``"
+
+#: ../../source/pages/download.rst:17
+msgid "Program for Windows without installer"
+msgstr "Programm für Windows ohne Installation"
+
+#: ../../source/pages/download.rst:19
+msgid ""
+"Versions up to 2.7.4 are available on the `old website "
+"<https://www.tmorganizer.4hy.de/en/download.html>`_."
+msgstr ""
+"Versionen bis 2.7.4 gibt es auf der `alten Webseite "
+"<https://www.tmorganizer.4hy.de/de/download.html>`_."
+
+#: ../../source/pages/download.rst:23
+msgid "Installation"
+msgstr "Installation"
+
+#: ../../source/pages/download.rst:25
+msgid ""
+"Start the installer and follow the instructions. You have to accept the licence. "
+"An old version is uninstalled first; your settings are kept."
+msgstr ""
+"Starte das Installationsprogramm und folge den Anweisungen. Der Lizenz ist "
+"zuzustimmen. Eine alte Version wird vorher deinstalliert; deine Einstellungen "
+"bleiben erhalten."
+
+#: ../../source/pages/download.rst:27
+msgid ""
+"Open the TMOrganizer from the Windows start menu. A desktop shortcut is created "
+"only if you select it in the installer."
+msgstr ""
+"Öffne den TMOrganizer über das Windows-Startmenü. Eine Verknüpfung auf dem "
+"Desktop wird nur angelegt, wenn du sie bei der Installation auswählst."
+
+#: ../../source/pages/download.rst:29
+msgid ""
+"Continue with the `first steps <first_steps>`. This manual is also included in "
+"the program: press ``F1``."
+msgstr ""
+"Weiter geht es mit den `ersten Schritten <first_steps>`. Diese Hilfe ist auch im "
+"Programm enthalten: Drücke ``F1``."
+
+#: ../../source/pages/download.rst:32
+msgid ""
+"If you use the zip file, unpack it into a folder of your choice and start "
+"``tmorganizer.exe``."
+msgstr ""
+"Bei Verwendung der Zip-Datei entpacke sie in einen beliebigen Ordner und starte "
+"``tmorganizer.exe``."
+
+#: ../../source/pages/download.rst:36
+msgid "Updates"
+msgstr "Updates"
+
+#: ../../source/pages/download.rst:38
+msgid ""
+"The TMOrganizer reports new versions at the program start and can install them on"
+" Windows, see `check_updates`. Please read the `/pages/md-includes/CHANGELOG` "
+"before you update."
+msgstr ""
+"Der TMOrganizer meldet neue Versionen beim Programmstart und kann sie unter "
+"Windows installieren, siehe `check_updates`. Bitte lies vor einem Update das "
+"`/pages/md-includes/CHANGELOG`."
+
+#: ../../source/pages/download.rst:43
+msgid "System requirements"
+msgstr "Systemanforderungen"
+
+#: ../../source/pages/download.rst:45
+msgid ""
+"Windows 10 or later with 64-bit architecture. On Linux, the program can be run "
+"from its source code, see `/pages/development`."
+msgstr ""
+"Windows 10 oder neuer mit 64-Bit-Architektur. Unter Linux lässt sich das Programm"
+" aus dem Quellcode starten, siehe `/pages/development`."
+
+#: ../../source/pages/download.rst:47
+msgid ""
+"`Java <https://java.com/>`_ for printing. The converters `FOP "
+"<https://xmlgraphics.apache.org/fop/>`_ and `Saxon-HE "
+"<https://www.saxonica.com/>`_ are included in the installation."
+msgstr ""
+"`Java <https://java.com/>`_ zum Drucken. Die Konverter `FOP "
+"<https://xmlgraphics.apache.org/fop/>`_ und `Saxon-HE "
+"<https://www.saxonica.com/>`_ sind in der Installation enthalten."
+
+#: ../../source/pages/download.rst:50
+msgid "A PDF reader that opens files with the extension ``.pdf``."
+msgstr "Ein PDF-Reader, der Dateien mit der Endung ``.pdf`` öffnet."
+

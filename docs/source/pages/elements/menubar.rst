@@ -228,8 +228,8 @@ Import process
 
 After the language selection, a file-open-dialog is shown. Select the desired
 epub-files. Afterwards you will see the Meeting Import dialog. Here you have to
-check - and potentially adapt - the following important options: Week day, time,
-assignment length and the length for song/prayer. Only the selected objects are
+check - and potentially adapt - the following important options: Week day, time
+and the lengths for song/prayer and counsel. Only the selected objects are
 imported. Be aware of the import status before you start importing (see below).
 
 During the import the parser will try to determine the best fitting type for
@@ -281,7 +281,7 @@ Students
 Manage
 ------
 
-Opens the `/pages/configuration/settings`.
+Opens the `/pages/administration/students`.
 
 Absences
 --------
@@ -342,6 +342,15 @@ Settings
 
 Opens the TMOrganizer `/pages/configuration/settings`.
 
+Export NWScheduler Csv-files
+----------------------------
+
+Exports the project into a folder of your choice, as Csv-files for the import in
+`NW Scheduler
+<https://nwscheduler.com/how-to/getting-started/import-from-csv>`_: all intern
+students, the schedule of the public talks, the public speakers of each topic
+category and the schedule of the Live-And-Ministry-Meetings.
+
 Info
 ====
 
@@ -378,13 +387,14 @@ Homepage
 Opens the Homepage of the TMOrganizer in the current browser of the operating
 system.
 
+.. _check_updates:
+
 Check for updates
 -----------------
 
-Check for updates of the TMOrganizer. New updates will be shown. The newest
-version can be downloaded and installed from the
-`Homepage <https://www.tmorganizer.4hy.de/en>`_. It is recommended to work
-always with the newest version.
+Checks on GitHub for a new version of the TMOrganizer. It can be downloaded as
+described in `/pages/download`. It is recommended to always work with the newest
+version.
 
 For MS-Windows there is also an Auto-update function integrated, which
 simplifies the update process.

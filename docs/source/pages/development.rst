@@ -1,0 +1,88 @@
+***********
+Development
+***********
+
+This page is for developers and translators. The `readme
+<https://github.com/FreeHarry/tmorganizer#development>`_ explains the setup, the
+quality gate and the project layout.
+
+.. _translating:
+
+Translating
+===========
+
+Install `Poedit <https://poedit.net>`_ for the ``.po`` files.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Part
+     - Files
+   * - User interface
+     - ``src/tmorganizer/locale/<language>/LC_MESSAGES/tmorganizer.po``
+   * - Messages and information texts
+     - ``src/tmorganizer/config/schemes/<language>/``
+   * - Print templates
+     - ``src/tmorganizer/templates/messages.xml``
+   * - Manual and website
+     - ``docs/source/locale/<language>/LC_MESSAGES/``
+
+- Never translate variables: words with a leading ``$`` or ``%`` and words in
+  curly brackets ``{}``.
+- Keep line breaks and the approximate length of the source text.
+
+Documentation and website
+=========================
+
+The website is this manual. It is written in `reStructuredText
+<https://www.sphinx-doc.org/en/master/usage/restructuredtext/index.html>`_ and
+built with `Sphinx <https://www.sphinx-doc.org/>`_:
+
+.. code-block:: bash
+
+   # Website into docs/build/site
+   uv run dev/build_site.py
+   # Manual of the application into docs/build/html and docs/build/html-de
+   uv run builddoc docs/make.py auto
+   # Extract the English texts into docs/build/gettext
+   uv run sphinx-build -b gettext docs/source docs/build/gettext
+
+After changing the English text, extract it, update the ``.po`` files from the
+new ``.pot`` files with Poedit and translate them.
+
+The workflow ``docs.yml`` publishes the website with each version tag. It can
+also be started by hand on GitHub.
+
+Building
+========
+
+.. code-block:: bash
+
+   uv run buildpkg .
+
+It builds the manual, the source package and the wheel into
+``dist-pkg/tmorganizer-<version>``. On Windows, it also builds the executable
+with `cx_Freeze <https://cx-freeze.readthedocs.io/>`_ and the installer with
+`Inno Setup <https://jrsoftware.org/isinfo.php>`_ 6.3 or later. Third-party files
+are downloaded by ``dev/fetch_assets.py``.
+
+Releasing
+=========
+
+The version is defined only in ``pyproject.toml`` and follows the `Python version
+specifiers
+<https://packaging.python.org/en/latest/specifications/version-specifiers/>`_.
+
+#. Check that the translations and the screenshot are up to date.
+#. Bump the version, complete ``CHANGELOG.md``, run the quality gate, commit and
+   create the annotated tag ``v<version>``. The Claude skill ``release`` does
+   this.
+#. Push the tag. This publishes the website.
+#. Build the packages on Windows and test the installer.
+#. Create the GitHub release for the tag together with the installer and the zip
+   file. The TMOrganizer offers the update as soon as the release exists, so
+   never create it without the installer.
+
+Versions up to 2.7.4 look for updates on the old website. To reach them, upload
+the installer there too and set the version in ``builds/latestversion``.
