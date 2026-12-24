@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.7.5\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-24 14:44+0100\n"
+"POT-Creation-Date: 2026-12-24 14:40+0100\n"
 "PO-Revision-Date: 2026-12-24 14:24+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language: de\n"
@@ -95,4 +95,297 @@ msgstr "Dezember"
 #, python-brace-format
 msgid "{weekday}, {day} {month} {year}"
 msgstr "{weekday}, {day}. {month} {year}"
+
+#: src/tmorganizer/templates/schemes/about_info.html.jinja
+#: src/tmorganizer/templates/schemes/update_info.html.jinja
+msgid "Version:"
+msgstr "Version:"
+
+#: src/tmorganizer/templates/schemes/about_info.html.jinja
+msgid "Build:"
+msgstr "Build:"
+
+#: src/tmorganizer/templates/schemes/about_info.html.jinja
+#, python-format
+msgid "Licence: MIT [for details see the <a href=\"%(licfile)s\">licence file</a>]"
+msgstr "Lizenz: MIT [zu den Details siehe die <a href=\"%(licfile)s\">Lizenzdatei</a>]"
+
+#: src/tmorganizer/templates/schemes/about_info.html.jinja
+msgid "Website:"
+msgstr "Website:"
+
+#: src/tmorganizer/templates/schemes/about_info.html.jinja
+msgid "Support:"
+msgstr "Support:"
+
+#: src/tmorganizer/templates/schemes/about_info.html.jinja
+msgid "Author and Copyright"
+msgstr "Autor und Copyright"
+
+#: src/tmorganizer/templates/schemes/details_node.html.jinja
+msgid "BLOCKER:"
+msgstr "BLOCKER:"
+
+#: src/tmorganizer/templates/schemes/details_node.html.jinja
+msgid "TITLE:"
+msgstr "TITEL:"
+
+#: src/tmorganizer/templates/schemes/details_node.html.jinja
+msgid "NAMES:"
+msgstr "NAMEN:"
+
+#: src/tmorganizer/templates/schemes/details_node.html.jinja
+msgid "SCHEME:"
+msgstr "SCHEMA:"
+
+#: src/tmorganizer/templates/schemes/details_node.html.jinja
+msgid "STUDY:"
+msgstr "LERNEINHEIT:"
+
+#: src/tmorganizer/templates/schemes/details_node.html.jinja
+msgid "NOTIFIED:"
+msgstr "BENACHR.:"
+
+#: src/tmorganizer/templates/schemes/details_node.html.jinja
+#: src/tmorganizer/templates/schemes/details_student.html.jinja
+msgid "COMMENT:"
+msgstr "KOMMENTAR:"
+
+#: src/tmorganizer/templates/schemes/details_student.html.jinja
+msgid "GROUP:"
+msgstr "GRUPPE:"
+
+#: src/tmorganizer/templates/schemes/details_student.html.jinja
+msgid "ALLOCATION:"
+msgstr "ZUWEISUNG:"
+
+#: src/tmorganizer/templates/schemes/details_student.html.jinja
+#, python-format
+msgid "Priority '%(prio)s', Mode '%(mode)s'"
+msgstr "Priorität '%(prio)s', Modus '%(mode)s'"
+
+#: src/tmorganizer/templates/schemes/details_student.html.jinja
+msgid "NOTE:"
+msgstr "HINWEIS:"
+
+#: src/tmorganizer/templates/schemes/details_student.html.jinja
+msgid "ABSENT:"
+msgstr "ABWESEND:"
+
+#: src/tmorganizer/templates/schemes/details_student.html.jinja
+msgid "CONGREGATION:"
+msgstr "VERSAMMLUNG:"
+
+#: src/tmorganizer/templates/schemes/details_student.html.jinja
+msgid "EXTERN:"
+msgstr "EXTERN:"
+
+#: src/tmorganizer/templates/schemes/details_student.html.jinja
+msgid "PHONE NO:"
+msgstr "TELEFON-NR:"
+
+#: src/tmorganizer/templates/schemes/details_student.html.jinja
+msgid "E-MAIL:"
+msgstr "E-MAIL:"
+
+#: src/tmorganizer/templates/schemes/details_student_manager.html.jinja
+msgid "Allocation priority:"
+msgstr "Zuweisungspriorität:"
+
+#: src/tmorganizer/templates/schemes/details_student_manager.html.jinja
+msgid "Mode:"
+msgstr "Modus:"
+
+#: src/tmorganizer/templates/schemes/details_student_manager.html.jinja
+msgid "Congregation:"
+msgstr "Versammlung:"
+
+#: src/tmorganizer/templates/schemes/details_student_manager.html.jinja
+msgid "Extern:"
+msgstr "Extern:"
+
+#: src/tmorganizer/templates/schemes/details_student_manager.html.jinja
+msgid "E-Mail:"
+msgstr "E-Mail:"
+
+#: src/tmorganizer/templates/schemes/details_student_manager.html.jinja
+msgid "Phone no:"
+msgstr "Telefon-Nr:"
+
+#: src/tmorganizer/templates/schemes/details_student_manager.html.jinja
+msgid "Group"
+msgstr "Gruppe"
+
+#: src/tmorganizer/templates/schemes/details_student_manager.html.jinja
+msgid "Absences"
+msgstr "Abwesenheiten"
+
+#: src/tmorganizer/templates/schemes/details_student_manager.html.jinja
+msgid "Allocation note"
+msgstr "Zuweisungshinweis"
+
+#: src/tmorganizer/templates/schemes/details_student_manager.html.jinja
+msgid "Comment"
+msgstr "Kommentar"
+
+#: src/tmorganizer/templates/schemes/model_manager_info.html.jinja
+msgid "How to edit a meeting model?"
+msgstr "Zusammenkunftsvorlage editieren - Wie?"
+
+#: src/tmorganizer/templates/schemes/model_manager_info.html.jinja
+msgid "Add the model to the meeting tree"
+msgstr "Füge die Vorlage in den Zusammenkunftsbaum ein"
+
+#: src/tmorganizer/templates/schemes/model_manager_info.html.jinja
+msgid "Change the model there"
+msgstr "Ändere die Vorlage dort"
+
+#: src/tmorganizer/templates/schemes/model_manager_info.html.jinja
+msgid "Save the model back to the model manager"
+msgstr "Speichere die Vorlage zurück in den Vorlagenmanager"
+
+#: src/tmorganizer/templates/schemes/model_manager_info.html.jinja
+msgid "Remove the model from the meeting tree"
+msgstr "Lösche die Vorlage wieder vom Zusammenkunftsbaum"
+
+#: src/tmorganizer/templates/schemes/model_manager_info.html.jinja
+msgid "Done!"
+msgstr "Geschafft!"
+
+#: src/tmorganizer/templates/schemes/multi_allocate_info.html.jinja
+msgid "How \"Multi-Allocate\" works ..."
+msgstr "Wie das \"Multi-Zuweisen\" funktioniert ..."
+
+#: src/tmorganizer/templates/schemes/multi_allocate_info.html.jinja
+msgid ""
+"Set a filter and/or a selection in the Student list for the students you want"
+" to allocate."
+msgstr ""
+"Setze einen Filter und/oder eine Selektion in der Teilnehmerliste, um die "
+"Teilnehmer für die Zuweisung zu definieren."
+
+#: src/tmorganizer/templates/schemes/multi_allocate_info.html.jinja
+msgid ""
+"Start \"Multi-Allocate\". A dialog is opened. The menu next to the info "
+"button lets you control the warning mode."
+msgstr ""
+"Starte das \"Multi-Zuweisen\". Dazu öffnet sich ein Dialog. Über das Menü "
+"neben dem Info-Button lässt sich der Warnmodus einstellen."
+
+#: src/tmorganizer/templates/schemes/multi_allocate_info.html.jinja
+msgid ""
+"Do allocating with the arrow buttons or run the automatic¹. Student per "
+"student is allocated to the marked assignments. Absent students are skipped."
+msgstr ""
+"Führe das Zuweisen mit den Pfeiltasten aus oder starte die Automatik¹. "
+"Teilnehmer für Teilnehmer wird nun den markierten Aufgaben zugewiesen. "
+"Abwesende Teilnehmer werden übersprungen."
+
+#: src/tmorganizer/templates/schemes/multi_allocate_info.html.jinja
+msgid "Mark the desired assignments in the Meeting tree."
+msgstr "Markiere die gewünschten Aufgaben im Zusammenkunftsbaum."
+
+#: src/tmorganizer/templates/schemes/multi_allocate_info.html.jinja
+msgid ""
+"¹ The automatic mode will do exactly the same as when you walk manually "
+"through the objects."
+msgstr ""
+"¹ Der Automatikmodus macht genau dasselbe, als würde man manuell durch die "
+"Objekte gehen."
+
+#: src/tmorganizer/templates/schemes/project_info.html.jinja
+msgid "PROJECT"
+msgstr "PROJEKT"
+
+#: src/tmorganizer/templates/schemes/project_info.html.jinja
+msgid "Last revision:"
+msgstr "Letzte Revision:"
+
+#: src/tmorganizer/templates/schemes/project_info.html.jinja
+msgid "Modified by:"
+msgstr "Bearbeitet von:"
+
+#: src/tmorganizer/templates/schemes/project_info.html.jinja
+msgid "Program version:"
+msgstr "Programmversion:"
+
+#: src/tmorganizer/templates/schemes/project_info.html.jinja
+msgid "Database version:"
+msgstr "Datenbankversion:"
+
+#: src/tmorganizer/templates/schemes/project_info.html.jinja
+msgid "Meetings:"
+msgstr "Zusammenkünfte:"
+
+#: src/tmorganizer/templates/schemes/project_info.html.jinja
+msgid "Nodes:"
+msgstr "Knoten:"
+
+#: src/tmorganizer/templates/schemes/project_info.html.jinja
+msgid "Students:"
+msgstr "Teilnehmer:"
+
+#: src/tmorganizer/templates/schemes/project_info.html.jinja
+msgid "Student groups:"
+msgstr "Teilnehmergruppen:"
+
+#: src/tmorganizer/templates/schemes/project_info.html.jinja
+msgid "Assignment types:"
+msgstr "Aufgabetypen:"
+
+#: src/tmorganizer/templates/schemes/project_info.html.jinja
+msgid "Assistant types:"
+msgstr "Assistenttypen:"
+
+#: src/tmorganizer/templates/schemes/project_info.html.jinja
+msgid "Study tables:"
+msgstr "Lerneinheittabellen:"
+
+#: src/tmorganizer/templates/schemes/project_info.html.jinja
+msgid "Topic categories:"
+msgstr "Themakategorien:"
+
+#: src/tmorganizer/templates/schemes/project_info.html.jinja
+msgid "Meeting models:"
+msgstr "Zusammenkunftsvorlagen:"
+
+#: src/tmorganizer/templates/schemes/project_info.html.jinja
+msgid "Meeting blocker:"
+msgstr "Zusammenkunftsblocker:"
+
+#: src/tmorganizer/templates/schemes/project_info.html.jinja
+msgid "STUDENTS"
+msgstr "TEILNEHMER"
+
+#: src/tmorganizer/templates/schemes/project_info.html.jinja
+msgid "Total:"
+msgstr "Total:"
+
+#: src/tmorganizer/templates/schemes/project_info.html.jinja
+msgid "Active:"
+msgstr "Aktiv:"
+
+#: src/tmorganizer/templates/schemes/project_info.html.jinja
+msgid "Passive:"
+msgstr "Passiv:"
+
+#: src/tmorganizer/templates/schemes/project_info.html.jinja
+msgid "Archived:"
+msgstr "Archiviert:"
+
+#: src/tmorganizer/templates/schemes/project_info.html.jinja
+msgid "Male:"
+msgstr "Männlich:"
+
+#: src/tmorganizer/templates/schemes/project_info.html.jinja
+msgid "Female:"
+msgstr "Weiblich:"
+
+#: src/tmorganizer/templates/schemes/project_info.html.jinja
+msgid "Undefined:"
+msgstr "Unbestimmt:"
+
+#: src/tmorganizer/templates/schemes/update_info.html.jinja
+msgid "Download:"
+msgstr "Download:"
 

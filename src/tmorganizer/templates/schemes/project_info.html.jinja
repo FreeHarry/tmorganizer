@@ -1,0 +1,66 @@
+{% extends "schemes/_webview.html.jinja" %}
+{% macro rows(items) %}
+        {% for label, value in items %}
+        <tr>
+          <td>{{ label }}</td>
+          <td>{{ value }}</td>
+        </tr>
+        {% endfor %}
+{% endmacro %}
+{% macro separator() %}
+        <tr>
+          <td colspan="2">---</td>
+        </tr>
+{% endmacro %}
+{% block body %}
+    <hr>
+    {{ _("PROJECT") }}
+    <hr>
+    <table>
+      <tbody>
+        {{ rows([
+          (_("Last revision:"), last_rev_dt),
+          (_("Modified by:"), last_rev_user),
+          (_("Program version:"), app_version),
+          (_("Database version:"), db_version),
+        ]) }}
+        {{ separator() }}
+        {{ rows([
+          (_("Meetings:"), meetings),
+          (_("Nodes:"), nodes),
+          (_("Students:"), students),
+          (_("Student groups:"), sgroups),
+          (_("Assignment types:"), atypes),
+          (_("Assistant types:"), asstypes),
+          (_("Study tables:"), study_tables),
+          (_("Topic categories:"), topic_categories),
+          (_("Meeting models:"), models),
+          (_("Meeting blocker:"), blocker),
+        ]) }}
+      </tbody>
+    </table>
+    <hr>
+    {{ _("STUDENTS") }}
+    <hr>
+    <table>
+      <tbody>
+        {{ rows([
+          (_("Total:"), students),
+          (_("Active:"), active),
+          (_("Passive:"), passive),
+          (_("Archived:"), archived),
+          (_("Male:"), male),
+          (_("Female:"), female),
+          (_("Undefined:"), undefined),
+        ]) }}
+        {{ separator() }}
+        {% for group, amount in groups %}
+        <tr>
+          <td>{{ group }}:</td>
+          <td>{{ amount }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <hr>
+{% endblock %}

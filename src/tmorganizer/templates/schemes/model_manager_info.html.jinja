@@ -1,0 +1,15 @@
+{% extends "schemes/_webview.html.jinja" %}
+{% from "schemes/_macros.html.jinja" import numbered_steps %}
+{% block body %}
+    <hr>
+    {{ _("How to edit a meeting model?") }}
+    <hr>
+    {{ numbered_steps([
+      _("Add the model to the meeting tree"),
+      _("Change the model there"),
+      _("Save the model back to the model manager"),
+      _("Remove the model from the meeting tree"),
+    ]) }}
+    <br>{{ _("Done!") }}
+    <hr>
+{% endblock %}

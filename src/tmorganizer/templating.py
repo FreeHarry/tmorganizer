@@ -99,7 +99,8 @@ def get_environment(language: str, *searchpath: Path) -> SandboxedEnvironment:
     Templates are searched in ``searchpath``, then in the app's own directory.
     In ``*.html.jinja`` files values are escaped and their newlines become
     '<br>', except for variables inside of trans blocks. Unknown variables stay
-    visible as '{{ name }}'. The filter 'localdate' is :func:`local_date`.
+    visible as '{{ name }}'. The filter 'localdate' is :func:`local_date`, the
+    variable 'language' the given one.
     """
     # Sandboxed, because users edit templates and mail texts
     env = SandboxedEnvironment(
@@ -113,8 +114,9 @@ def get_environment(language: str, *searchpath: Path) -> SandboxedEnvironment:
     )
     env.policies["ext.i18n.trimmed"] = True
     env.filters["localdate"] = functools.partial(local_date, language=language)
-    i18n_env: Any = env  # the extension adds the method at runtime
-    i18n_env.install_gettext_translations(
+    untyped: Any = env  # its types miss the extension and new globals
+    untyped.globals["language"] = language
+    untyped.install_gettext_translations(
         _get_translation(language), newstyle=True
     )
     return env
@@ -126,7 +128,7 @@ def get_environment(language: str, *searchpath: Path) -> SandboxedEnvironment:
 
 def render_scheme(name: str, /, **values: object) -> str:
     """Return the scheme file ``name`` with ``values``, in the GUI language."""
-    env = get_environment(conf.transl.language)
+    env = get_environment(conf.GUI_LANGUAGE)
     return env.get_template(f"{SCHEMES_DIR}/{name}").render(values)
 
 
@@ -136,7 +138,7 @@ def render_text(source: str, /, *, html: bool = False, **values: object) -> str:
     With ``html``, values are treated as in html files, see
     :func:`get_environment`.
     """
-    env = get_environment(conf.transl.language)
+    env = get_environment(conf.GUI_LANGUAGE)
     if html:
         env = env.overlay(autoescape=True)
     return env.from_string(source).render(values)

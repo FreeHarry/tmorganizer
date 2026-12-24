@@ -12,7 +12,7 @@ from ablib.ui import theme
 from ablib.ui.scaling import dlu
 from wx.adv import BitmapComboBox
 
-from tmorganizer import conf, ui
+from tmorganizer import conf, templating, ui
 from tmorganizer.core import units
 from tmorganizer.ui import imglib
 from tmorganizer.ui.dialogs import (
@@ -313,7 +313,9 @@ class AllocDialog(wx.Dialog):
         dlg = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
             self,
             title,
-            theme.adapt_html(conf.MULTI_ALLOCATE_INFO_TEMPLATE),
+            theme.adapt_html(
+                templating.render_scheme("multi_allocate_info.html.jinja")
+            ),
             msgmode="WEBVIEW",
             size=dlu(self, (200, 145)),
         )

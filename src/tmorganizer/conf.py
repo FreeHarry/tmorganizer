@@ -222,6 +222,8 @@ LOCALEDIR = Path(APPDIR, "locale")
 LANGFILE = CONFIGDIR_USER / "language"
 transl = Translation(LANGFILE, LOCALEDIR, PKG_INFO["name"])
 transl.init_translation()
+# A language switched later applies after a restart, for all texts at once
+GUI_LANGUAGE = transl.language
 
 # ============================================================================ #
 # Message schemes and default options
@@ -239,17 +241,6 @@ def get_msg_scheme(name: str) -> str:
 # Load message schemes (in the current language if possible)
 NOTIFY_MSG_HTML = get_msg_scheme(r"notification.html")
 NOTIFY_ICS_DESC = get_msg_scheme(r"notification_ics_desc.txt")
-DETAILS_N_TEMPLATE = get_msg_scheme(r"details_node.html")
-DETAILS_N_TEMPLATE_WITH_BLOCKER = get_msg_scheme(
-    r"details_node_with_blocker.html"
-)
-DETAILS_S_TEMPLATE = get_msg_scheme(r"details_student.html")
-DETAILS_S_TEMPLATE_2 = get_msg_scheme(r"details_student2.html")
-PROJECT_INFO_TEMPLATE = get_msg_scheme(r"project_info.html")
-MMANANGER_INFO_TEMPLATE = get_msg_scheme(r"mmananger_info.html")
-MULTI_ALLOCATE_INFO_TEMPLATE = get_msg_scheme(r"multi_allocate_info.html")
-ABOUT_INFO_TEMPLATE = get_msg_scheme(r"about_info.html")
-UPDATE_INFO_TEMPLATE = get_msg_scheme(r"update_info.html")
 
 # Default options
 OPT_DEFAULT = {

@@ -1,0 +1,37 @@
+{% extends "schemes/_webview.html.jinja" %}
+{% from "schemes/_macros.html.jinja" import numbered_steps %}
+{% block body %}
+    <hr>
+    {{ _('How "Multi-Allocate" works ...') }}
+    <hr>
+    {% set select %}
+    {% trans %}
+    Set a filter and/or a selection in the Student list for the students you
+    want to allocate.
+    {% endtrans %}
+    {% endset %}
+    {% set start %}
+    {% trans %}
+    Start "Multi-Allocate". A dialog is opened. The menu next to the info button
+    lets you control the warning mode.
+    {% endtrans %}
+    {% endset %}
+    {% set allocate %}
+    {% trans %}
+    Do allocating with the arrow buttons or run the automatic¹. Student per
+    student is allocated to the marked assignments. Absent students are skipped.
+    {% endtrans %}
+    {% endset %}
+    {{ numbered_steps([
+      _("Mark the desired assignments in the Meeting tree."),
+      select,
+      start,
+      allocate,
+    ]) }}
+    <br>
+    {% trans %}
+    ¹ The automatic mode will do exactly the same as when you walk manually
+    through the objects.
+    {% endtrans %}
+    <hr>
+{% endblock %}

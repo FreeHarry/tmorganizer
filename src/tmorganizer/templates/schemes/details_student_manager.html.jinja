@@ -1,0 +1,37 @@
+{% extends "schemes/_base.html.jinja" %}
+{% macro item(label, value) %}
+      <span style="font-weight:bold">{{ label }}</span>
+      {{ value }}
+{% endmacro %}
+{% macro section(label, value, color="") %}
+    <hr>
+    <span style="font-weight:bold">{{ label }}</span>
+    <br>
+    {% if color %}
+    <font color="{{ color }}">{{ value }}</font>
+    {% else %}
+    {{ value }}
+    {% endif %}
+{% endmacro %}
+{% block body %}
+    <p>
+      <span style="font-weight:bold"><font color="#005500" size=+2>{{ s_name }}</font></span>
+    </p>
+    <p>
+      {{ item(_("Allocation priority:"), s_aprio) }}
+      <br>
+      {{ item(_("Mode:"), s_mode_str) }}
+      <br>
+      {{ item(_("Congregation:"), s_congregation) }}
+      <br>
+      {{ item(_("Extern:"), s_extern_str) }}
+      <br>
+      {{ item(_("E-Mail:"), s_mailto) }}
+      <br>
+      {{ item(_("Phone no:"), s_phone_no) }}
+    </p>
+    {{ section(_("Group"), s_groups_str) }}
+    {{ section(_("Absences"), s_absences) }}
+    {{ section(_("Allocation note"), s_amsg, "#FF0000") }}
+    {{ section(_("Comment"), s_comment, "#0000FF") }}
+{% endblock %}

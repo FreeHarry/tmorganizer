@@ -89,6 +89,7 @@ All notable changes to TMOrganizer will be documented in this file.
 - Clearing a print output path removes it; close dialogs properly.
 - Printing deletes no folders; saving asks to overwrite; errors keep old PDFs.
 - Minor bugfixes and stability improvements.
+- Project info: German window showed a wrong number of assistant types.
 
 ## [2.7.4] - 2025-02-01
 

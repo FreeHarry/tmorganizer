@@ -29,7 +29,7 @@ import wx.aui as aui
 from ablib.ui import theme
 from ablib.ui.scaling import dlu
 
-from tmorganizer import PKG_INFO, conf, i18n, mailing
+from tmorganizer import PKG_INFO, conf, i18n, mailing, templating
 from tmorganizer.core import agents, project, units
 from tmorganizer.parsing import epubparser
 from tmorganizer.ui import dragging, imglib, nodelist, scheduletree, searchctrl
@@ -57,7 +57,6 @@ from tmorganizer.utils import (
     asynchro,
     auto_update,
     fileio,
-    replagent,
     ubase,
 )
 
@@ -1107,11 +1106,10 @@ class BaseFrame(wx.Frame):
                 groups.setdefault(group, 0)
                 groups[group] += 1
 
-        cell = "<tr><td>{}:</td><td>{}</td></tr>"
-        gcells = []
-        for group, amount in groups.items():
-            group = conf.STUDENT_GROUPS.get(group, group)
-            gcells.append(cell.format(group, amount))
+        named_groups = [
+            (conf.STUDENT_GROUPS.get(group, group), amount)
+            for group, amount in groups.items()
+        ]
 
         last_user = conf.get_active_project().revision.user or _("Unknown")
         last_modification = conf.get_active_project().revision.date
@@ -1148,13 +1146,10 @@ class BaseFrame(wx.Frame):
             "male": str(len(students.get_males())),
             "female": str(len(students.get_females())),
             "undefined": str(len(students.get_undefined())),
-            "groups": "\n".join(gcells),
         }
-
-        # Replace variables
-        replacer = replagent.Replacer(0, escape_var_chars=False)
-        replacer.set_mapping(mapping)
-        htmlmsg = replacer.replace(conf.PROJECT_INFO_TEMPLATE)[0]
+        htmlmsg = templating.render_scheme(
+            "project_info.html.jinja", groups=named_groups, **mapping
+        )
 
         title = _("Project info")
         dlg = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
@@ -2141,8 +2136,8 @@ class BaseFrame(wx.Frame):
                 "You can download it from the homepage."
             ).format(app=PKG_INFO["title"])
 
-        msg = ubase.escape_html(msg, {ord("\n"): "<br>"})
-        htmlmsg = conf.UPDATE_INFO_TEMPLATE.format(
+        htmlmsg = templating.render_scheme(
+            "update_info.html.jinja",
             message=msg,
             newversion=str(latestversion),
             downloadurl=ubase.get_web_url_lang_domain("pages/download.html"),
@@ -2210,7 +2205,8 @@ class BaseFrame(wx.Frame):
         except (OSError, ValueError):
             build = _("Unknown")
 
-        htmlmsg = conf.ABOUT_INFO_TEMPLATE.format(
+        htmlmsg = templating.render_scheme(
+            "about_info.html.jinja",
             name=PKG_INFO["title"],
             version=PKG_INFO["version"],
             build=build,
@@ -2831,21 +2827,16 @@ class BaseFrame(wx.Frame):
 
         if combi:
             mapping = combi.get_unique_attr(True)
-            replacer = replagent.Replacer(0, escape_var_chars=True)
-            replacer.set_mapping(mapping)
-
             if from_alist:
-                msg, _used_vars = replacer.replace(conf.DETAILS_S_TEMPLATE)
+                msg = templating.render_scheme(
+                    "details_student.html.jinja", **mapping
+                )
                 values = [combi.s.get_name_str(), combi.s.get_mode_str()]
                 title = " – ".join(values)
             else:
-                if combi.n.is_blocked():
-                    msg, _used_vars = replacer.replace(
-                        conf.DETAILS_N_TEMPLATE_WITH_BLOCKER
-                    )
-                else:
-                    msg, _used_vars = replacer.replace(conf.DETAILS_N_TEMPLATE)
-
+                msg = templating.render_scheme(
+                    "details_node.html.jinja", **mapping
+                )
                 dtstr = ubase.uts(combi.n.get_exact_dt(), conf.DT_FORM_NODE)
                 room = combi.n.get_room_str()
                 typ = combi.n.get_type_str() or ""

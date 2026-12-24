@@ -283,7 +283,7 @@ def test_message_scheme_falls_back_to_english(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     monkeypatch.setattr(conf.transl, "_language", "xx")
-    assert conf.get_msg_scheme("about_info.html")
+    assert conf.get_msg_scheme("notification.html")
 
 
 def test_conf_colours_resolve_and_unknown_fails() -> None:

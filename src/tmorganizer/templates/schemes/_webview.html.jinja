@@ -1,0 +1,31 @@
+{# Base of the windows shown in a browser component, which knows CSS. #}
+{% extends "schemes/_base.html.jinja" %}
+{% block style %}
+    <style>
+      html {
+        font:message-box;
+        font-size:smaller;
+        margin:0;
+        border:0;
+        }
+      body, p {
+        font-weight:bold;
+        margin:5px;
+        border:0;
+        }
+      table {
+        border-collapse:collapse;
+        margin:0;
+        padding:2px;
+        border:0;
+        }
+      tr,th,td {
+        margin:0;
+        padding:1px;
+        border:0;
+        padding-right:10px;
+        text-align:left;
+        vertical-align:top;
+        }
+    </style>
+{% endblock %}

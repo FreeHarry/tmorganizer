@@ -10,7 +10,7 @@ import ablib.ui.msgdialog
 import wx
 from ablib.ui.scaling import dlu
 
-from tmorganizer import conf, printing, ui
+from tmorganizer import conf, printing, templating, ui
 from tmorganizer.core import units
 from tmorganizer.ui import imglib, searchctrl, studentlist
 from tmorganizer.ui.dialogs import checkdlg, studenteditdlg, studentimportdlg
@@ -21,7 +21,7 @@ from tmorganizer.ui.dialogs.studentimportdlg import (
     STATE_REPLACE,
 )
 from tmorganizer.ui.panels import detailspanel
-from tmorganizer.utils import fileio, replagent, ubase
+from tmorganizer.utils import fileio, ubase
 
 logger = logging.getLogger(__name__)
 
@@ -699,22 +699,15 @@ class StudentManager(wx.Dialog):
         """Show the details of the focused student."""
         if self.focused_student:
             self.detailswin.Enable(True)
-            mapping = self.focused_student.get_unique_attr(True)
-            template = conf.DETAILS_S_TEMPLATE_2
+            msg = templating.render_scheme(
+                "details_student_manager.html.jinja",
+                **self.focused_student.get_unique_attr(True),
+            )
         else:
             self.detailswin.Enable(False)
-            mapping = {"msg": conf.JOKER}
-            template = (
-                "<!DOCTYPE html>"
-                "<body>"
-                '<span style="font-weight:bold">'
-                "<font size=+2>$msg</font>"
-                "</span>"
-                "</body>"
+            msg = templating.render_scheme(
+                "message.html.jinja", message=conf.JOKER
             )
-        replacer = replagent.Replacer(0, escape_var_chars=True)
-        replacer.set_mapping(mapping)
-        msg, _used_vars = replacer.replace(template)
         self.detailswin.set_page(msg)
 
     # ========== #

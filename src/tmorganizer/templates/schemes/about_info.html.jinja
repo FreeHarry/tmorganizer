@@ -1,0 +1,25 @@
+{% extends "schemes/_base.html.jinja" %}
+{% block body %}
+    <h1><img src="{{ iconfile }}" align=center> {{ name }}<hr></h1>
+    <p>
+        <b>
+        {{ _("Version:") }} {{ version }}<br>
+        {{ _("Build:") }} {{ build }}<br>
+        {% trans %}
+        Licence: MIT [for details see the <a href="{{ licfile }}">licence
+        file</a>]
+        {% endtrans %}
+        </b>
+    </p>
+    <p>
+        <b>
+        {{ _("Website:") }} <a href="{{ web_url }}">{{ web_url }}</a><br>
+        {{ _("Support:") }} <a href="{{ email }}">{{ email }}</a>
+        </b>
+    </p>
+    <p>
+        <b>
+        {{ _("Author and Copyright") }} © 2016-2026 Harald Hanöfner
+        </b>
+    </p>
+{% endblock %}

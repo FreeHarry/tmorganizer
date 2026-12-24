@@ -1,0 +1,16 @@
+{#
+  Base of all windows. Most are shown in a wx.html.HtmlWindow, which knows no
+  CSS except "text-align", "width", "vertical-align" and "background", and for
+  SPAN elements "color", "font-size" and "font-weight". The body tag must stay
+  without attributes; the theme colours are added there.
+#}
+<!DOCTYPE html>
+<html lang="{{ language }}">
+  <head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type">
+    {% block style %}{% endblock %}
+  </head>
+  <body>
+    {% block body %}{% endblock %}
+  </body>
+</html>

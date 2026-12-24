@@ -1,0 +1,17 @@
+{% extends "schemes/_base.html.jinja" %}
+{% from "schemes/_macros.html.jinja" import detail_row %}
+{% block body %}
+    <table border="0" cellpadding="1" cellspacing="0" valign="top">
+      <tbody>
+        {{ detail_row(_("GROUP:"), s_groups_str) }}
+        {{ detail_row(_("ALLOCATION:"), _("Priority '%(prio)s', Mode '%(mode)s'", prio=s_aprio, mode=s_mode_str)) }}
+        {{ detail_row(_("NOTE:"), s_amsg, "#ff0000") }}
+        {{ detail_row(_("ABSENT:"), s_absences) }}
+        {{ detail_row(_("CONGREGATION:"), s_congregation) }}
+        {{ detail_row(_("EXTERN:"), s_extern_str) }}
+        {{ detail_row(_("PHONE NO:"), s_phone_no) }}
+        {{ detail_row(_("E-MAIL:"), s_mailto) }}
+        {{ detail_row(_("COMMENT:"), s_comment, "#0000FF") }}
+      </tbody>
+    </table>
+{% endblock %}

@@ -10,7 +10,9 @@ from hypothesis import strategies as st
 from jinja2 import TemplateNotFound
 from jinja2.exceptions import SecurityError
 
+from tests import factory
 from tmorganizer import conf, i18n, templating
+from tmorganizer.core import project
 
 DATES = {  # a Sunday; the old Turkish names were shifted by one day
     "en": "Sun, 1 March 2026",
@@ -106,7 +108,7 @@ def test_scheme_uses_gui_language(
 ) -> None:
     path = templates / templating.SCHEMES_DIR / "x.txt.jinja"
     path.write_text("{{ day|localdate }}", encoding="utf-8")
-    monkeypatch.setattr(conf.transl, "_language", "de")
+    monkeypatch.setattr(conf, "GUI_LANGUAGE", "de")
     result = templating.render_scheme("x.txt.jinja", day="2026-03-01")
     assert result == DATES["de"]
 
@@ -138,3 +140,63 @@ def test_sandbox_blocks_internals() -> None:
     source = "{{ a.__class__.__mro__[1].__subclasses__() }}"
     with pytest.raises(SecurityError):
         templating.render_text(source, a="")
+
+
+# ============================================================================ #
+# The app's schemes
+
+SCHEMES = sorted(
+    path.name
+    for path in (conf.TEMPLDIR / templating.SCHEMES_DIR).glob("[!_]*.jinja")
+)
+OTHER_VALUES = [  # of the schemes that show neither a node nor a student
+    *("iconfile", "name", "version", "build", "licfile", "web_url", "email"),
+    *("message", "newversion", "downloadurl", "last_rev_dt", "last_rev_user"),
+    *("app_version", "db_version", "meetings", "nodes", "students", "sgroups"),
+    *("atypes", "asstypes", "study_tables", "topic_categories", "models"),
+    *("blocker", "active", "passive", "archived", "male", "female"),
+    "undefined",
+]
+
+
+@pytest.mark.parametrize("name", SCHEMES)
+@pytest.mark.parametrize("language", i18n.LANGS)
+def test_app_schemes_render_completely(
+    name: str,
+    language: str,
+    proj: project.Project,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(conf, "GUI_LANGUAGE", language)
+    combi = proj.meetings.sorted()[0].get_as_combi()
+    values = combi.get_unique_attr(True)
+    values |= {key: f"<{key}>" for key in OTHER_VALUES}
+    result = templating.render_scheme(name, groups=[("<g>", 2)], **values)
+    assert f'<html lang="{language}">' in result
+    assert "<body>" in result  # needed by ablib.ui.theme.adapt_html
+    assert "{{" not in result
+    assert not any(f"<{key}>" in result for key in [*OTHER_VALUES, "g"])
+
+
+def test_node_details_show_the_blocker_only_if_blocked(
+    proj: project.Project,
+) -> None:
+    midweek = [m for m in proj.meetings.sorted() if m.mtyp == factory.LMM]
+    shown = [
+        "Circuit assembly"
+        in templating.render_scheme(
+            "details_node.html.jinja", **m.get_as_combi().get_unique_attr(True)
+        )
+        for m in midweek
+    ]
+    assert shown.index(True) == factory.BLOCKED_WEEK
+    assert shown.count(True) == 1
+
+
+def test_schemes_are_translated() -> None:
+    english = templating.render_scheme("multi_allocate_info.html.jinja")
+    template = templating.get_environment("de").get_template(
+        f"{templating.SCHEMES_DIR}/multi_allocate_info.html.jinja"
+    )
+    assert "Mark the desired assignments" in english
+    assert "Markiere die gewünschten Aufgaben" in template.render()

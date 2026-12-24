@@ -191,3 +191,20 @@ def test_status_bar_has_room_for_the_id(
     # wx shortens a text without 2 px on each side
     needed = status.GetTextExtent(text).x + 4
     assert status.GetFieldRect(1).width >= needed
+
+
+def test_details_window_shows_the_selected_node(
+    mainframe: mainwin.BaseFrame, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    node = conf.get_active_project().meetings.sorted(subnodes=True)[1]
+    node.comment = "Bring <two> copies"
+    pages: list[str] = []
+    monkeypatch.setattr(mainframe.detailswin, "set_page", pages.append)
+    monkeypatch.setattr(
+        mainframe.scheduletree, "get_selected_level_data", lambda: node
+    )
+    mainframe.globsel.clear()
+    mainframe.mgr.GetPane(mainframe.detailswin).Show()
+    mainframe.update_details()
+    assert node.title in pages[-1]
+    assert "Bring &lt;two&gt; copies" in pages[-1]

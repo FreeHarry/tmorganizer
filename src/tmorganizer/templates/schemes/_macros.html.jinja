@@ -1,0 +1,28 @@
+{# A row of the details table; the colours are adapted to a dark theme. #}
+{% macro detail_row(label, value, color="", label_color="#005500") %}
+        <tr>
+          <td nowrap>
+            <font color="{{ label_color }}">{{ label }}</font>
+          </td>
+          <td>
+            {% if color %}
+            <font color="{{ color }}">{{ value }}</font>
+            {% else %}
+            {{ value }}
+            {% endif %}
+          </td>
+        </tr>
+{% endmacro %}
+
+{% macro numbered_steps(steps) %}
+    <table>
+      <tbody>
+        {% for step in steps %}
+        <tr>
+          <td>{{ loop.index }}.</td>
+          <td>{{ step }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+{% endmacro %}

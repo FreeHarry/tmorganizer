@@ -1,0 +1,17 @@
+{% extends "schemes/_base.html.jinja" %}
+{% from "schemes/_macros.html.jinja" import detail_row %}
+{% block body %}
+    <table border="0" cellpadding="0" cellspacing="0" valign="top">
+      <tbody>
+        {% if n_mblocker == "1" %}
+        {{ detail_row(_("BLOCKER:"), n_mblocker_comment, "#ff0000", "#ff0000") }}
+        {% endif %}
+        {{ detail_row(_("TITLE:"), n_title_trimmed) }}
+        {{ detail_row(_("NAMES:"), n_name ~ " (" ~ n_assistants_full ~ ")") }}
+        {{ detail_row(_("SCHEME:"), n_scheme) }}
+        {{ detail_row(_("STUDY:"), n_study_str) }}
+        {{ detail_row(_("NOTIFIED:"), n_notified) }}
+        {{ detail_row(_("COMMENT:"), n_comment, "#0000FF") }}
+      </tbody>
+    </table>
+{% endblock %}

@@ -9,7 +9,7 @@ import wx
 from ablib.ui import theme
 from ablib.ui.scaling import dlu
 
-from tmorganizer import conf, ui
+from tmorganizer import conf, templating, ui
 from tmorganizer.core import units
 from tmorganizer.ui import baselist, imglib
 from tmorganizer.ui.dialogs import renamedlg
@@ -160,7 +160,9 @@ class MModelManager(wx.Dialog):
         dlg = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
             self,
             title,
-            theme.adapt_html(conf.MMANANGER_INFO_TEMPLATE),
+            theme.adapt_html(
+                templating.render_scheme("model_manager_info.html.jinja")
+            ),
             msgmode="WEBVIEW",
             size=dlu(self, (175, 125)),
         )
