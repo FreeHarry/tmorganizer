@@ -15,8 +15,9 @@ All notable changes to TMOrganizer will be documented in this file.
 ### Changed
 - Website, downloads and update check moved to GitHub.
 - More general description of the project: "The Meeting Organizer".
-- All images are SVG graphics now. Their size follows the system font.
+- Icons are SVG graphics now, also in the manual; sized by the system font.
 - Window sizes and column widths follow the system font (dialog units).
+- The details window is narrower when it is next to the assignment list.
 - Colours follow the system theme (light or dark), also on Windows. A switched
   system theme is used after a restart.
 - After a theme or language change (in the settings or the system) a message
@@ -44,7 +45,7 @@ All notable changes to TMOrganizer will be documented in this file.
 - Fix conflict warnings for kept names, if only new ones should be checked.
 - Fix a crash when editing several parts with different studies.
 - Keep the end date of absences when upgrading projects older than 1.7.
-- Fix too small or clipped windows, dialogs, list columns and toolbar controls
+- Fix too small or clipped windows, dialogs, columns, tool and status bar fields
   on Linux with a higher text scaling.
 - Fix an error on Linux when dragging a student onto an assignment.
 - Show the details window while dragging on Linux. It is semi-transparent

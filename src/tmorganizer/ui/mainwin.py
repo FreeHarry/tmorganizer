@@ -621,10 +621,15 @@ class BaseFrame(wx.Frame):
 
         # Year selection
         self.sc1 = wx.SpinCtrl(
-            self.tb1, -1, "", style=wx.SP_ARROW_KEYS | wx.TE_PROCESS_ENTER
+            self.tb1,
+            style=wx.SP_ARROW_KEYS | wx.TE_PROCESS_ENTER,
+            min=2016,
+            max=2099,
+            initial=datetime.datetime.today().year,
         )
-        self.sc1.SetRange(2016, 2099)
-        self.sc1.SetValue(self.cur_year)
+        # GTK clips the last digit at the best size
+        width = self.sc1.GetBestSize().width + self.sc1.GetTextExtent("0").x
+        self.sc1.SetMinSize((width, -1))
         self.sc1.Bind(wx.EVT_SPINCTRL, self.spin_button)
         self.sc1.Bind(wx.EVT_TEXT_ENTER, self.spin_button)
         item = self.tb1.AddControl(self.sc1)
@@ -823,6 +828,10 @@ class BaseFrame(wx.Frame):
             .Caption("")
             .Name("DetailsPanel"),
         )
+        # Next to the node list, the details get a third of the width
+        node_pane = self.mgr.GetPane(self.nodelist)
+        details_pane = self.mgr.GetPane(self.detailswin)
+        details_pane.dock_proportion = node_pane.dock_proportion // 2
 
         self.perspectives[1] = self.mgr.SavePerspective()
 

@@ -162,3 +162,32 @@ def test_update_check_skipped_within_interval(
     conf.opt["lastUpdCheck"] = time.time()
     mainframe.check_for_updates(None, consider_interval=True)
     assert not started
+
+
+def test_year_field_is_wider_than_a_plain_one(
+    mainframe: mainwin.BaseFrame,
+) -> None:
+    plain = wx.SpinCtrl(mainframe, min=2016, max=2099)
+    width = plain.GetBestSize().width
+    plain.Destroy()
+    assert mainframe.sc1.GetSize().width > width
+
+
+def test_details_are_narrower_than_the_node_list(
+    mainframe: mainwin.BaseFrame,
+) -> None:
+    mainframe.SetSize(wx.Size(1600, 1100))
+    fire(mainframe, find_menu(mainframe, "View/Layout 3"))
+    details = mainframe.detailswin.GetSize().width
+    assert details < mainframe.nodelist.GetSize().width * 0.6
+
+
+def test_status_bar_has_room_for_the_id(
+    mainframe: mainwin.BaseFrame,
+) -> None:
+    status = mainframe.sb
+    text = status.GetStatusText(1)
+    assert text.startswith("Id: ")
+    # wx shortens a text without 2 px on each side
+    needed = status.GetTextExtent(text).x + 4
+    assert status.GetFieldRect(1).width >= needed
