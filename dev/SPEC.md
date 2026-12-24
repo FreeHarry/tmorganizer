@@ -12,7 +12,8 @@
 - `__main__` / `launcher`: entry point `tmorganizer`; starts `ui.mainwin`.
 - `conf`: constants, option defaults and upgrades, translation setup, active
   project `conf.p`.
-- `i18n`: installed languages and their names.
+- `i18n`: installed languages and their names, gettext domain of templates.
+- `templating`: Jinja environment per language; renders schemes and texts.
 - `core.units`: nodes (`MNode` meeting, `FNode` section, `JNode` part) and
   `Student`.
 - `core.sets`: collections of meetings, students, models, blockers.

@@ -1,0 +1,98 @@
+# Texts of the templates in TMOrganizer
+# Translator: Tomas Chladek
+msgid ""
+msgstr ""
+"Project-Id-Version: TMOrganizer 2.7.5\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-24 14:44+0100\n"
+"PO-Revision-Date: 2026-12-24 14:24+0100\n"
+"Last-Translator: Tomas Chladek\n"
+"Language: tr\n"
+"Language-Team: TMOrganizer\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: src/tmorganizer/templating.py
+msgid "Mon"
+msgstr "Pzt"
+
+#: src/tmorganizer/templating.py
+msgid "Tue"
+msgstr "Sal"
+
+#: src/tmorganizer/templating.py
+msgid "Wed"
+msgstr "Çar"
+
+#: src/tmorganizer/templating.py
+msgid "Thu"
+msgstr "Per"
+
+#: src/tmorganizer/templating.py
+msgid "Fri"
+msgstr "Cum"
+
+#: src/tmorganizer/templating.py
+msgid "Sat"
+msgstr "Cmt"
+
+#: src/tmorganizer/templating.py
+msgid "Sun"
+msgstr "Paz"
+
+#: src/tmorganizer/templating.py
+msgid "January"
+msgstr "Ocak"
+
+#: src/tmorganizer/templating.py
+msgid "February"
+msgstr "Şubat"
+
+#: src/tmorganizer/templating.py
+msgid "March"
+msgstr "Mart"
+
+#: src/tmorganizer/templating.py
+msgid "April"
+msgstr "Nisan"
+
+#: src/tmorganizer/templating.py
+msgid "May"
+msgstr "Mayıs"
+
+#: src/tmorganizer/templating.py
+msgid "June"
+msgstr "Haziran"
+
+#: src/tmorganizer/templating.py
+msgid "July"
+msgstr "Temmuz"
+
+#: src/tmorganizer/templating.py
+msgid "August"
+msgstr "Ağustos"
+
+#: src/tmorganizer/templating.py
+msgid "September"
+msgstr "Eylül"
+
+#: src/tmorganizer/templating.py
+msgid "October"
+msgstr "Ekim"
+
+#: src/tmorganizer/templating.py
+msgid "November"
+msgstr "Kasım"
+
+#: src/tmorganizer/templating.py
+msgid "December"
+msgstr "Aralık"
+
+#: src/tmorganizer/templating.py
+#, python-brace-format
+msgid "{weekday}, {day} {month} {year}"
+msgstr "{day} {month} {year} {weekday}"
+

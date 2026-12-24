@@ -6,6 +6,10 @@ from ablib.g11n import get_wx_language_info
 LANGS = ["en", "de"]
 LANGS_PRINTING = ["en", "de", "pt_PT", "tr"]
 
+# Gettext domain of the template texts. Separate from the app's own one, as
+# Poedit drops texts it can't extract, like those of Jinja files.
+TEMPLATES_DOMAIN = "templates"
+
 # ============================================================================ #
 # Languages
 

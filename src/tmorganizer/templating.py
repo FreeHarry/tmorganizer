@@ -1,0 +1,142 @@
+"""Render the Jinja templates of windows, mails and print jobs."""
+
+from __future__ import annotations
+
+import datetime
+import functools
+import gettext
+from typing import TYPE_CHECKING, Any
+
+from jinja2 import (
+    DebugUndefined,
+    FileSystemLoader,
+    pass_eval_context,
+    select_autoescape,
+)
+from jinja2.ext import InternationalizationExtension
+from jinja2.sandbox import SandboxedEnvironment
+from markupsafe import Markup, escape
+
+from tmorganizer import conf, i18n
+
+if TYPE_CHECKING:
+    from pathlib import Path
+
+    from jinja2.nodes import EvalContext
+
+SCHEMES_DIR = "schemes"  # related to conf.TEMPLDIR
+
+# ============================================================================ #
+# Translation
+
+
+def _get_translation(language: str) -> gettext.NullTranslations:
+    """Return the template texts of ``language``, by default the English."""
+    return gettext.translation(
+        i18n.TEMPLATES_DOMAIN, conf.LOCALEDIR, [language], fallback=True
+    )
+
+
+def local_date(value: str | datetime.date, language: str) -> str:
+    """Return a date with its short weekday, as usual in ``language``.
+
+    A string has to be in ISO format; a time is ignored.
+    """
+    if isinstance(value, str):
+        value = datetime.datetime.fromisoformat(value)
+    t = _get_translation(language)
+    weekdays = [
+        t.gettext("Mon"),
+        t.gettext("Tue"),
+        t.gettext("Wed"),
+        t.gettext("Thu"),
+        t.gettext("Fri"),
+        t.gettext("Sat"),
+        t.gettext("Sun"),
+    ]
+    months = [
+        t.gettext("January"),
+        t.gettext("February"),
+        t.gettext("March"),
+        t.gettext("April"),
+        t.gettext("May"),
+        t.gettext("June"),
+        t.gettext("July"),
+        t.gettext("August"),
+        t.gettext("September"),
+        t.gettext("October"),
+        t.gettext("November"),
+        t.gettext("December"),
+    ]
+    return t.gettext("{weekday}, {day} {month} {year}").format(
+        weekday=weekdays[value.weekday()],
+        day=value.day,
+        month=months[value.month - 1],
+        year=value.year,
+    )
+
+
+# ============================================================================ #
+# Environment
+
+
+@pass_eval_context
+def _break_lines(eval_ctx: EvalContext, value: object) -> object:
+    """Turn the newlines of a plain text value into html line breaks."""
+    if (
+        eval_ctx.autoescape
+        and isinstance(value, str)
+        and not isinstance(value, Markup)
+    ):
+        return escape(value).replace("\n", Markup("<br>"))
+    return value
+
+
+@functools.cache
+def get_environment(language: str, *searchpath: Path) -> SandboxedEnvironment:
+    """Return the shared environment for templates in ``language``.
+
+    Templates are searched in ``searchpath``, then in the app's own directory.
+    In ``*.html.jinja`` files values are escaped and their newlines become
+    '<br>', except for variables inside of trans blocks. Unknown variables stay
+    visible as '{{ name }}'. The filter 'localdate' is :func:`local_date`.
+    """
+    # Sandboxed, because users edit templates and mail texts
+    env = SandboxedEnvironment(
+        loader=FileSystemLoader([*searchpath, conf.TEMPLDIR]),
+        extensions=[InternationalizationExtension],
+        autoescape=select_autoescape(["html.jinja"], default_for_string=False),
+        finalize=_break_lines,
+        undefined=DebugUndefined,
+        trim_blocks=True,
+        lstrip_blocks=True,
+    )
+    env.policies["ext.i18n.trimmed"] = True
+    env.filters["localdate"] = functools.partial(local_date, language=language)
+    i18n_env: Any = env  # the extension adds the method at runtime
+    i18n_env.install_gettext_translations(
+        _get_translation(language), newstyle=True
+    )
+    return env
+
+
+# ============================================================================ #
+# Rendering
+
+
+def render_scheme(name: str, /, **values: object) -> str:
+    """Return the scheme file ``name`` with ``values``, in the GUI language."""
+    env = get_environment(conf.transl.language)
+    return env.get_template(f"{SCHEMES_DIR}/{name}").render(values)
+
+
+def render_text(source: str, /, *, html: bool = False, **values: object) -> str:
+    """Return the template text ``source`` with ``values``, in the GUI language.
+
+    With ``html``, values are treated as in html files, see
+    :func:`get_environment`.
+    """
+    env = get_environment(conf.transl.language)
+    if html:
+        env = env.overlay(autoescape=True)
+    return env.from_string(source).render(values)

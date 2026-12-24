@@ -1,0 +1,95 @@
+# Texts of the templates in TMOrganizer
+msgid ""
+msgstr ""
+"Project-Id-Version: TMOrganizer 2.7.5\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-24 14:44+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: src/tmorganizer/templating.py
+msgid "Mon"
+msgstr ""
+
+#: src/tmorganizer/templating.py
+msgid "Tue"
+msgstr ""
+
+#: src/tmorganizer/templating.py
+msgid "Wed"
+msgstr ""
+
+#: src/tmorganizer/templating.py
+msgid "Thu"
+msgstr ""
+
+#: src/tmorganizer/templating.py
+msgid "Fri"
+msgstr ""
+
+#: src/tmorganizer/templating.py
+msgid "Sat"
+msgstr ""
+
+#: src/tmorganizer/templating.py
+msgid "Sun"
+msgstr ""
+
+#: src/tmorganizer/templating.py
+msgid "January"
+msgstr ""
+
+#: src/tmorganizer/templating.py
+msgid "February"
+msgstr ""
+
+#: src/tmorganizer/templating.py
+msgid "March"
+msgstr ""
+
+#: src/tmorganizer/templating.py
+msgid "April"
+msgstr ""
+
+#: src/tmorganizer/templating.py
+msgid "May"
+msgstr ""
+
+#: src/tmorganizer/templating.py
+msgid "June"
+msgstr ""
+
+#: src/tmorganizer/templating.py
+msgid "July"
+msgstr ""
+
+#: src/tmorganizer/templating.py
+msgid "August"
+msgstr ""
+
+#: src/tmorganizer/templating.py
+msgid "September"
+msgstr ""
+
+#: src/tmorganizer/templating.py
+msgid "October"
+msgstr ""
+
+#: src/tmorganizer/templating.py
+msgid "November"
+msgstr ""
+
+#: src/tmorganizer/templating.py
+msgid "December"
+msgstr ""
+
+#: src/tmorganizer/templating.py
+#, python-brace-format
+msgid "{weekday}, {day} {month} {year}"
+msgstr ""
+

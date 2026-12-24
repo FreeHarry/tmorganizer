@@ -1,0 +1,99 @@
+# Texts of the templates in TMOrganizer
+# Translator: Thomas Mürnseer
+msgid ""
+msgstr ""
+"Project-Id-Version: TMOrganizer 2.7.5\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-24 14:44+0100\n"
+"PO-Revision-Date: 2026-12-24 14:24+0100\n"
+"Last-Translator: Thomas Mürnseer\n"
+"Language: pt_PT\n"
+"Language-Team: TMOrganizer\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1"
+" : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: src/tmorganizer/templating.py
+msgid "Mon"
+msgstr "seg"
+
+#: src/tmorganizer/templating.py
+msgid "Tue"
+msgstr "ter"
+
+#: src/tmorganizer/templating.py
+msgid "Wed"
+msgstr "qua"
+
+#: src/tmorganizer/templating.py
+msgid "Thu"
+msgstr "qui"
+
+#: src/tmorganizer/templating.py
+msgid "Fri"
+msgstr "sex"
+
+#: src/tmorganizer/templating.py
+msgid "Sat"
+msgstr "sáb"
+
+#: src/tmorganizer/templating.py
+msgid "Sun"
+msgstr "dom"
+
+#: src/tmorganizer/templating.py
+msgid "January"
+msgstr "janeiro"
+
+#: src/tmorganizer/templating.py
+msgid "February"
+msgstr "fevereiro"
+
+#: src/tmorganizer/templating.py
+msgid "March"
+msgstr "março"
+
+#: src/tmorganizer/templating.py
+msgid "April"
+msgstr "abril"
+
+#: src/tmorganizer/templating.py
+msgid "May"
+msgstr "maio"
+
+#: src/tmorganizer/templating.py
+msgid "June"
+msgstr "junho"
+
+#: src/tmorganizer/templating.py
+msgid "July"
+msgstr "julho"
+
+#: src/tmorganizer/templating.py
+msgid "August"
+msgstr "agosto"
+
+#: src/tmorganizer/templating.py
+msgid "September"
+msgstr "setembro"
+
+#: src/tmorganizer/templating.py
+msgid "October"
+msgstr "outubro"
+
+#: src/tmorganizer/templating.py
+msgid "November"
+msgstr "novembro"
+
+#: src/tmorganizer/templating.py
+msgid "December"
+msgstr "dezembro"
+
+#: src/tmorganizer/templating.py
+#, python-brace-format
+msgid "{weekday}, {day} {month} {year}"
+msgstr "{weekday}, {day} de {month} de {year}"
+

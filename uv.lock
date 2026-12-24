@@ -1457,6 +1457,7 @@ version = "2.7.5"
 source = { editable = "." }
 dependencies = [
     { name = "ablib" },
+    { name = "jinja2" },
     { name = "keyring" },
     { name = "psutil" },
     { name = "requests" },
@@ -1465,6 +1466,7 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "babel" },
     { name = "build" },
     { name = "cx-freeze", marker = "sys_platform == 'win32'" },
     { name = "docinspector" },
@@ -1505,6 +1507,7 @@ test = [
 [package.metadata]
 requires-dist = [
     { name = "ablib", editable = "../ablib" },
+    { name = "jinja2", specifier = ">=3.1.6" },
     { name = "keyring", specifier = ">=25.7.0" },
     { name = "psutil", specifier = ">=7.2.2" },
     { name = "requests", specifier = ">=2.34.2" },
@@ -1513,6 +1516,7 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "babel", specifier = ">=2.19.0" },
     { name = "build", specifier = ">=1.6.1" },
     { name = "cx-freeze", marker = "sys_platform == 'win32'", specifier = ">=8.6" },
     { name = "docinspector", specifier = ">=0.1.0" },
