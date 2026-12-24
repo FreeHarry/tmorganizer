@@ -1,0 +1,38 @@
+{# Midweek meetings, several on a page: names only. #}
+{% extends "base.html.jinja" %}
+{% import "_midweek.html.jinja" as w %}
+{% import "_macros.html.jinja" as m %}
+
+{# Show the chairman if nobody is assigned: 'never', 'prayer', 'always' #}
+{% set fill_with_chairman = "prayer" %}
+
+{% block title %}{% trans %}Midweek Meeting Schedule{% endtrans %}{% endblock %}
+{% block content %}
+  <div class="programme">
+  {% for meeting in meetings if meeting.n_mtyp == "1" %}
+  <div class="midweek">
+{{ w.meeting_head(meeting) }}
+    {% if meeting.iter_all()|selectattr("selected")|list %}
+    <table>
+{{ w.columns() }}
+      {% for node in meeting %}
+      {% if node.kind == "JNode" and node.selected %}
+      {% if node.n_index == "0" %}
+{{ m.gap(4) }}
+      {% endif %}
+{{ w.part_row(node, loop.last, meeting.n_name_trimmed if fill_with_chairman == "always" or (fill_with_chairman == "prayer" and node.n_index == "0")) }}
+      {% elif node.kind == "FNode" and node.iter_all()|selectattr("selected")|list %}
+{{ w.section_head(node) }}
+      {% for child in node if child.selected and child.kind == "JNode" %}
+{{ w.part_row(child, loop.last, meeting.n_name_trimmed if fill_with_chairman == "always") }}
+      {% endfor %}
+      {% endif %}
+      {% endfor %}
+    </table>
+    {% endif %}
+  </div>
+  {% else %}
+  <p class="error">{% trans %}No valid data for printing found!{% endtrans %}</p>
+  {% endfor %}
+  </div>
+{% endblock %}

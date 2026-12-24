@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-24 14:48+0100\n"
+"POT-Creation-Date: 2026-12-24 14:59+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -91,6 +91,149 @@ msgstr ""
 #: src/tmorganizer/templating.py
 #, python-brace-format
 msgid "{weekday}, {day} {month} {year}"
+msgstr ""
+
+#: src/tmorganizer/templates/print/_macros.html.jinja
+msgid "Blocker"
+msgstr ""
+
+#: src/tmorganizer/templates/print/_macros.html.jinja
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "Room"
+msgstr ""
+
+#: src/tmorganizer/templates/print/_midweek.html.jinja
+#: src/tmorganizer/templates/print/wm-a4.html.jinja
+msgid "Chairman"
+msgstr ""
+
+#: src/tmorganizer/templates/print/_midweek.html.jinja
+msgid "Auxiliary Classroom Counselor"
+msgstr ""
+
+#: src/tmorganizer/templates/print/_midweek.html.jinja
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "Auxiliary classroom"
+msgstr ""
+
+#: src/tmorganizer/templates/print/_midweek.html.jinja
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "Main hall"
+msgstr ""
+
+#: src/tmorganizer/templates/print/_midweek.html.jinja
+msgid "Prayer"
+msgstr ""
+
+#: src/tmorganizer/templates/print/_midweek.html.jinja
+msgid "Conductor"
+msgstr ""
+
+#: src/tmorganizer/templates/print/_midweek.html.jinja
+msgid "Reader"
+msgstr ""
+
+#: src/tmorganizer/templates/print/_nodes.html.jinja
+msgid "Meetings"
+msgstr ""
+
+#: src/tmorganizer/templates/print/lmm-agenda-a4.html.jinja
+#: src/tmorganizer/templates/print/lmm-program-a4.html.jinja
+msgid "Midweek Meeting Schedule"
+msgstr ""
+
+#: src/tmorganizer/templates/print/lmm-agenda-a4.html.jinja
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+#: src/tmorganizer/templates/print/lmm-program-a4.html.jinja
+msgid "No valid data for printing found!"
+msgstr ""
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "OUR CHRISTIAN LIFE AND MINISTRY MEETING ASSIGNMENT"
+msgstr ""
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "Note to student:"
+msgstr ""
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid ""
+"The source material and study point for your assignment can be found in the "
+"Life and Ministry Meeting Workbook. Please review the instructions for the "
+"part as outlined in Instructions for Our Christian Life and Ministry Meeting "
+"(S-38)."
+msgstr ""
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+#: src/tmorganizer/templates/print/stu-list.html.jinja
+msgid "Name"
+msgstr ""
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "Assistant"
+msgstr ""
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "Date"
+msgstr ""
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "Auxiliary classroom 2"
+msgstr ""
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "Assignment"
+msgstr ""
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+#, python-format
+msgid "[No. %(number)s of %(total)s]"
+msgstr ""
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "Scheme"
+msgstr ""
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "Note"
+msgstr ""
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "Study point"
+msgstr ""
+
+#: src/tmorganizer/templates/print/stu-list.html.jinja
+msgid "Students"
+msgstr ""
+
+#: src/tmorganizer/templates/print/stu-list.html.jinja
+#, python-format
+msgid "%(count)s of %(total)s"
+msgstr ""
+
+#: src/tmorganizer/templates/print/stu-list.html.jinja
+msgid "Phone no."
+msgstr ""
+
+#: src/tmorganizer/templates/print/stu-list.html.jinja
+msgid "E-Mail"
+msgstr ""
+
+#: src/tmorganizer/templates/print/stu-list.html.jinja
+#: src/tmorganizer/templates/schemes/details_student_manager.html.jinja
+msgid "Group"
+msgstr ""
+
+#: src/tmorganizer/templates/print/stu-list.html.jinja
+msgid "Annotations"
+msgstr ""
+
+#: src/tmorganizer/templates/print/wm-a4.html.jinja
+msgid "Weekend Meeting"
+msgstr ""
+
+#: src/tmorganizer/templates/print/wm-a4.html.jinja
+msgid "Congregation"
 msgstr ""
 
 #: src/tmorganizer/templates/schemes/about_info.html.jinja
@@ -213,10 +356,6 @@ msgstr ""
 
 #: src/tmorganizer/templates/schemes/details_student_manager.html.jinja
 msgid "Phone no:"
-msgstr ""
-
-#: src/tmorganizer/templates/schemes/details_student_manager.html.jinja
-msgid "Group"
 msgstr ""
 
 #: src/tmorganizer/templates/schemes/details_student_manager.html.jinja

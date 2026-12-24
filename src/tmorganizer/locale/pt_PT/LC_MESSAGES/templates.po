@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.7.5\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-24 14:48+0100\n"
+"POT-Creation-Date: 2026-12-24 14:59+0100\n"
 "PO-Revision-Date: 2026-12-24 14:24+0100\n"
 "Last-Translator: Thomas Mürnseer\n"
 "Language: pt_PT\n"
@@ -96,6 +96,153 @@ msgstr "dezembro"
 #, python-brace-format
 msgid "{weekday}, {day} {month} {year}"
 msgstr "{weekday}, {day} de {month} de {year}"
+
+#: src/tmorganizer/templates/print/_macros.html.jinja
+msgid "Blocker"
+msgstr "Bloqueador"
+
+#: src/tmorganizer/templates/print/_macros.html.jinja
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "Room"
+msgstr "Sala"
+
+#: src/tmorganizer/templates/print/_midweek.html.jinja
+#: src/tmorganizer/templates/print/wm-a4.html.jinja
+msgid "Chairman"
+msgstr "Presidente"
+
+#: src/tmorganizer/templates/print/_midweek.html.jinja
+msgid "Auxiliary Classroom Counselor"
+msgstr "Dirigente Segunda Sala"
+
+#: src/tmorganizer/templates/print/_midweek.html.jinja
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "Auxiliary classroom"
+msgstr "Segunda Sala"
+
+#: src/tmorganizer/templates/print/_midweek.html.jinja
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "Main hall"
+msgstr "Salão principal"
+
+#: src/tmorganizer/templates/print/_midweek.html.jinja
+msgid "Prayer"
+msgstr "Oração"
+
+#: src/tmorganizer/templates/print/_midweek.html.jinja
+msgid "Conductor"
+msgstr "Dirigente"
+
+#: src/tmorganizer/templates/print/_midweek.html.jinja
+msgid "Reader"
+msgstr "Leitor"
+
+#: src/tmorganizer/templates/print/_nodes.html.jinja
+msgid "Meetings"
+msgstr "Reuniões"
+
+#: src/tmorganizer/templates/print/lmm-agenda-a4.html.jinja
+#: src/tmorganizer/templates/print/lmm-program-a4.html.jinja
+msgid "Midweek Meeting Schedule"
+msgstr "Reunião durante a semana"
+
+#: src/tmorganizer/templates/print/lmm-agenda-a4.html.jinja
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+#: src/tmorganizer/templates/print/lmm-program-a4.html.jinja
+msgid "No valid data for printing found!"
+msgstr "Não existem dados correctos!"
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "OUR CHRISTIAN LIFE AND MINISTRY MEETING ASSIGNMENT"
+msgstr "DESIGNAÇÃO PARA A REUNIÃO VIDA E MINISTÉRIO CRISTÃOS"
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "Note to student:"
+msgstr "Nota ao estudante:"
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid ""
+"The source material and study point for your assignment can be found in the "
+"Life and Ministry Meeting Workbook. Please review the instructions for the "
+"part as outlined in Instructions for Our Christian Life and Ministry Meeting "
+"(S-38)."
+msgstr ""
+"A fonte de matéria e o ponto de conselho para a sua designação encontram-se "
+"no Manual de Atividades da Reunião Vida e Ministério. Por favor, recapitule "
+"as instruções para a designação tal como estão descritas nas Instruções para "
+"a Reunião Vida e Ministério Cristãos (S-38)."
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+#: src/tmorganizer/templates/print/stu-list.html.jinja
+msgid "Name"
+msgstr "Nome"
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "Assistant"
+msgstr "Ajudante"
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "Date"
+msgstr "Data"
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "Auxiliary classroom 2"
+msgstr "Terceira Sala"
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "Assignment"
+msgstr "Designação"
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+#, python-format
+msgid "[No. %(number)s of %(total)s]"
+msgstr "[No. %(number)s de %(total)s]"
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "Scheme"
+msgstr "Modelo"
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "Note"
+msgstr "Nota"
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "Study point"
+msgstr "Ponto de conselho"
+
+#: src/tmorganizer/templates/print/stu-list.html.jinja
+msgid "Students"
+msgstr "Estudante"
+
+#: src/tmorganizer/templates/print/stu-list.html.jinja
+#, python-format
+msgid "%(count)s of %(total)s"
+msgstr "%(count)s de %(total)s"
+
+#: src/tmorganizer/templates/print/stu-list.html.jinja
+msgid "Phone no."
+msgstr "Numero telefone"
+
+#: src/tmorganizer/templates/print/stu-list.html.jinja
+msgid "E-Mail"
+msgstr "E-Mail"
+
+#: src/tmorganizer/templates/print/stu-list.html.jinja
+#: src/tmorganizer/templates/schemes/details_student_manager.html.jinja
+msgid "Group"
+msgstr "Grupo"
+
+#: src/tmorganizer/templates/print/stu-list.html.jinja
+msgid "Annotations"
+msgstr "Anotações"
+
+#: src/tmorganizer/templates/print/wm-a4.html.jinja
+msgid "Weekend Meeting"
+msgstr "Reunião de fim de semana"
+
+#: src/tmorganizer/templates/print/wm-a4.html.jinja
+msgid "Congregation"
+msgstr "Congregação"
 
 #: src/tmorganizer/templates/schemes/about_info.html.jinja
 #: src/tmorganizer/templates/schemes/update_info.html.jinja
@@ -220,10 +367,6 @@ msgid "Phone no:"
 msgstr ""
 
 #: src/tmorganizer/templates/schemes/details_student_manager.html.jinja
-msgid "Group"
-msgstr ""
-
-#: src/tmorganizer/templates/schemes/details_student_manager.html.jinja
 msgid "Absences"
 msgstr ""
 
@@ -233,7 +376,7 @@ msgstr ""
 
 #: src/tmorganizer/templates/schemes/details_student_manager.html.jinja
 msgid "Comment"
-msgstr ""
+msgstr "Comentário"
 
 #: src/tmorganizer/templates/schemes/model_manager_info.html.jinja
 msgid "How to edit a meeting model?"

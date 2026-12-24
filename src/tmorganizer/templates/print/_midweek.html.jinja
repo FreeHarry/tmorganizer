@@ -1,0 +1,95 @@
+{# Shared rows of the midweek meetings: 'lmm-agenda-*' and 'lmm-program-*'. #}
+{% import "_macros.html.jinja" as m %}
+
+{% macro columns() %}
+      <colgroup>
+        <col class="col-time"><col>
+        <col class="col-names"><col class="col-names">
+      </colgroup>
+{% endmacro %}
+
+{# Date and Bible reading, chairman and counsellor of the second room. #}
+{% macro meeting_head(meeting) %}
+    <table class="head">
+      <colgroup>
+        <col><col class="col-names"><col class="col-names">
+      </colgroup>
+      <tr>
+        <td class="heading">{{ meeting.n_mdt_iso|localdate }}&nbsp;&nbsp;|&nbsp;&nbsp;{{ meeting.n_scheme }}</td>
+        {% if meeting.selected %}
+        <td class="label">{% trans %}Chairman{% endtrans %}:</td>
+        <td>{{ meeting.n_name_trimmed }}</td>
+        {% endif %}
+      </tr>
+      <tr>
+        <td>{{ m.blocker(meeting) }}</td>
+        {% if meeting.selected %}
+        <td class="label">{% trans %}Auxiliary Classroom Counselor{% endtrans %}:</td>
+        <td>{{ meeting.n_assistants_trimmed }}</td>
+        {% endif %}
+      </tr>
+    </table>
+{% endmacro %}
+
+{# The coloured title of a section. #}
+{% macro section_head(section) %}
+{{ m.gap(4) }}
+      <tr class="part part-{{ section.n_index }}">
+        <td class="name" colspan="2">&nbsp;{{ section.n_title }}</td>
+        <td>{% if section.n_index == "2" %}{% trans %}Auxiliary classroom{% endtrans %}{% endif %}</td>
+        <td>{% if section.n_index == "2" %}{% trans %}Main hall{% endtrans %}{% endif %}</td>
+      </tr>
+{{ m.gap(4, small=true) }}
+{% endmacro %}
+
+{# The study of a node: 'long' as box with its title, 'short' as number. #}
+{% macro study(node, style) %}
+{% if node.n_study != "0" and style == "long" %}
+          <div class="study">{{ node.n_study_str }}</div>
+{% elif node.n_study != "0" and style == "short" %}
+          <span class="study">{{ node.n_study_id }}</span>&nbsp;
+{%- endif %}
+{% endmacro %}
+
+{#
+A part with its names in the second room and in the main hall.
+
+'last' tells whether it is the last one of its section or meeting; 'chairman'
+is used if nobody is assigned; 'study_style' is 'long', 'short' or 'none'.
+#}
+{% macro part_row(node, last, chairman="", with_scheme=false, study_style="none") %}
+{% set in_meeting = node.parent.kind == "MNode" %}
+      <tr>
+        <td class="time">{{ node.n_dt_iso[11:16] }}</td>
+        <td>
+          <div class="item">
+            {{ node.n_title }}
+{{ m.length(node) }}
+            {% if with_scheme and node.n_scheme %}
+            {# Long texts of the talk and of the last section are cut off. #}
+            {% set clipped = (node.n_index.startswith("2-0")
+                              or node.n_index.startswith("4"))
+               and (node.n_scheme|length > 150
+                    or node.n_scheme.count("\n") > 3) %}
+            <div class="scheme{{ " clipped" if clipped }}">{{ node.n_scheme }}</div>
+            {% endif %}
+          </div>
+        </td>
+        {% if node.n_index == "0"
+              or (in_meeting and last and node.n_index != "1") %}
+        <td class="names"><div class="label">{% trans %}Prayer{% endtrans %}:</div></td>
+        {% elif node.parent.n_index == "4" and last and node.n_typ != "14"
+                and node.parent.parent.children|length == 7 %}
+        <td class="names"><div class="label">{% trans %}Conductor{% endtrans %}/{% trans %}Reader{% endtrans %}:</div></td>
+        {% else %}
+        <td class="names">
+          {% for child in node.children[:1] %}
+{{ study(child, study_style) }}{{ m.names(child) }}
+          {% endfor %}
+        </td>
+        {% endif %}
+        <td class="names">
+{{ study(node, study_style) }}{{ m.names(node, chairman) }}
+        </td>
+      </tr>
+{% endmacro %}

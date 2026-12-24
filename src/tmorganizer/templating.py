@@ -27,6 +27,7 @@ if TYPE_CHECKING:
     from jinja2.nodes import EvalContext
 
 SCHEMES_DIR = "schemes"  # related to conf.TEMPLDIR
+PRINT_DIR = "print"  # related to conf.TEMPLDIR
 
 # ============================================================================ #
 # Translation
@@ -140,6 +141,17 @@ def render_scheme(name: str, /, **values: object) -> str:
     """Return the scheme file ``name`` with ``values``, in the GUI language."""
     env = get_environment(conf.GUI_LANGUAGE)
     return env.get_template(f"{SCHEMES_DIR}/{name}").render(values)
+
+
+def render_print(path: Path, values: Mapping[str, object]) -> str:
+    """Return the print template ``path`` as html, in the print language.
+
+    It may use the files beside it, then those of the app's own templates.
+    """
+    env = get_environment(
+        conf.opt["print/language"], path.parent, conf.TEMPLDIR / PRINT_DIR
+    )
+    return env.get_template(path.name).render(values)
 
 
 def render_text(

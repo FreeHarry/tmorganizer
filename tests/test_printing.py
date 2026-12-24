@@ -116,10 +116,17 @@ def test_xml_base_indents_and_escapes() -> None:
 
 
 def test_context_node() -> None:
-    node = printing.ContextNode()
-    node.children.append(printing.ContextNode())
-    assert len(node) == 1
-    assert list(node) == node.children
+    top = printing.ContextNode({"n_title": "A"}, "MNode")
+    section = printing.ContextNode({}, "FNode", parent=top)
+    part = printing.ContextNode({}, "JNode", parent=section)
+    last = printing.ContextNode({}, "JNode", parent=top)
+    top.children = [section, last]
+    section.children = [part]
+    assert top["n_title"] == "A"
+    assert len(top) == 2
+    assert list(top) == top.children
+    assert list(top.iter_all()) == [section, part, last]
+    assert [n.level for n in (top, section, part, last)] == [0, 1, 2, 1]
 
 
 def test_remove_temp(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -149,11 +156,34 @@ def test_xml_contains_project_students_and_nodes(
 def test_context_for_jinja(frame: wx.Frame, nodes: list[units.Node]) -> None:
     template = printing.PrintTemplate(frame, "x", [nodes[0], nodes[3]])
     context = template._get_context()
-    assert context["project"].data["p_congregation"] == "Example Congregation"
+    assert context["project"]["p_congregation"] == "Example Congregation"
     assert len(context["students"]) == 6
-    meeting = next(iter(context["meetings"]))
-    assert meeting.attr == {"selected": "1", "typ": "MNode"}
+    meeting = context["meetings"][0]
+    assert meeting.kind == "MNode"
+    assert meeting.selected
     assert len(meeting) == 6
+
+
+def test_context_selection(frame: wx.Frame, nodes: list[units.Node]) -> None:
+    template = printing.PrintTemplate(frame, "x", nodes[1:4])
+    typ = nodes[1].typ
+    meeting = template._get_context(1, {typ})["meetings"][0]
+    assert not meeting.selected
+    selected = [n for n in meeting.iter_all() if n.selected]
+    assert selected
+    assert {n["n_typ"] for n in selected} == {str(typ)}
+    assert len(selected) <= 3
+
+
+def test_student_context_marks_the_selection(
+    frame: wx.Frame, proj: project.Project
+) -> None:
+    chosen = sorted(proj.students)[:2]
+    context = printing.PrintStudents(frame, "x", chosen)._get_context()
+    assert len(context["students"]) == len(proj.students)
+    assert [s["s_name"] for s in context["students"] if s.selected] == [
+        s.get_name_str() for s in chosen
+    ]
 
 
 def test_print_template_runs_converter(

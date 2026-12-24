@@ -1,0 +1,7 @@
+/* Added to a print template if the user wants to ignore its colours */
+
+*, *::before, *::after {
+  border-color: black !important;
+  background: none !important;
+  color: black !important;
+}

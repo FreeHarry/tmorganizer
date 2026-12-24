@@ -1,0 +1,99 @@
+{# A sheet for each assignment of the midweek meetings. #}
+{% extends "base.html.jinja" %}
+{% set extended = extended|default(false) %}
+{% block title %}
+{% trans %}
+OUR CHRISTIAN LIFE AND MINISTRY MEETING ASSIGNMENT
+{% endtrans %}
+{% endblock %}
+{% block paper %}a6{% endblock %}
+{% block header %}{% endblock %}
+{% block footer %}
+  <footer>
+    <div class="note">
+      <b>{% trans %}Note to student:{% endtrans %}</b>
+      {% trans %}
+      The source material and study point for your assignment can be found in the
+      Life and Ministry Meeting Workbook. Please review the instructions for the
+      part as outlined in Instructions for Our Christian Life and Ministry
+      Meeting (S-38).
+      {% endtrans %}
+    </div>
+    <div class="line"></div>
+    <table>
+      <tr>
+        <td>{{ project.p_congregation }}</td>
+        <td style="text-align: center">{{ project.p_cdt_iso[:10] }},&nbsp;{{ project.p_cuser }}</td>
+        <td style="text-align: right">TMOrganizer</td>
+      </tr>
+    </table>
+  </footer>
+{% endblock %}
+{% block content %}
+  {% set nodes = [] %}
+  {% for meeting in meetings if meeting.n_mtyp == "1" %}
+  {% for node in [meeting] + meeting.iter_all()|list
+     if node.selected and node.n_name %}
+  {% set student = students|selectattr("s_name", "eq", node.n_name)|first %}
+  {% set _ = nodes.append(node) %}
+  <div class="sheet">
+    <div class="caption heading">{{ self.title() }}</div>
+    <table>
+      <tr>
+        <th>{% trans %}Name{% endtrans %}</th>
+        <td><b class="{{ "male" if student.s_male == "1" }} {{ "female" if student.s_female == "1" }}">{{ node.n_name }}</b></td>
+      </tr>
+      <tr>
+        <th>{% trans %}Assistant{% endtrans %}</th>
+        <td>{{ node.n_assistants_full }}</td>
+      </tr>
+      <tr>
+        <th>{% trans %}Date{% endtrans %}</th>
+        <td>{{ node.n_mdt_iso|localdate }}</td>
+      </tr>
+      <tr>
+        <th>{% trans %}Room{% endtrans %}</th>
+        <td>
+          {% if node.n_room == "1" %}{% trans %}Main hall{% endtrans %}
+          {% elif node.n_room == "2" %}{% trans %}Auxiliary classroom{% endtrans %}
+          {% elif node.n_room == "3" %}{% trans %}Auxiliary classroom 2{% endtrans %}
+          {% endif %}
+        </td>
+      </tr>
+      <tr>
+        <th>{% trans %}Assignment{% endtrans %}</th>
+        <td class="small">
+          {{ node.n_title }}
+          {% if node.n_index.startswith("3") and node.n_index|length > 1 %}
+          <span class="number">
+            {%- trans number=node.n_index[2]|int + 1, total=node.parent.children|selectattr("kind", "eq", "JNode")|list|length %}
+            [No. {{ number }} of {{ total }}]
+            {% endtrans -%}
+          </span>
+          {% endif %}
+        </td>
+      </tr>
+      {% if extended %}
+      <tr>
+        <th>{% trans %}Scheme{% endtrans %}</th>
+        <td class="small"><div class="fixed">{{ node.n_scheme|replace("\n", " ") }}</div></td>
+      </tr>
+      {% endif %}
+      <tr>
+        <th>{% trans %}Note{% endtrans %}</th>
+        <td class="small">{{ node.n_comment|replace("\n", " ") or "---" }}</td>
+      </tr>
+    </table>
+    {% if extended %}
+    <div class="study-point">
+      <b>{% trans %}Study point{% endtrans %}</b>
+      <div>{{ node.n_study_str if node.n_study != "0" else "---" }}</div>
+    </div>
+    {% endif %}
+  </div>
+  {% endfor %}
+  {% endfor %}
+  {% if not nodes %}
+  <p class="error">{% trans %}No valid data for printing found!{% endtrans %}</p>
+  {% endif %}
+{% endblock %}

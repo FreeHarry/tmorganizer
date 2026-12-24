@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.7.5\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-24 14:48+0100\n"
+"POT-Creation-Date: 2026-12-24 14:59+0100\n"
 "PO-Revision-Date: 2026-12-24 14:24+0100\n"
 "Last-Translator: Tomas Chladek\n"
 "Language: tr\n"
@@ -95,6 +95,152 @@ msgstr "Aralık"
 #, python-brace-format
 msgid "{weekday}, {day} {month} {year}"
 msgstr "{day} {month} {year} {weekday}"
+
+#: src/tmorganizer/templates/print/_macros.html.jinja
+msgid "Blocker"
+msgstr "Bloker"
+
+#: src/tmorganizer/templates/print/_macros.html.jinja
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "Room"
+msgstr "Mekan"
+
+#: src/tmorganizer/templates/print/_midweek.html.jinja
+#: src/tmorganizer/templates/print/wm-a4.html.jinja
+msgid "Chairman"
+msgstr "Başkanlık Eden"
+
+#: src/tmorganizer/templates/print/_midweek.html.jinja
+msgid "Auxiliary Classroom Counselor"
+msgstr "İkinci Salondaki İdareci"
+
+#: src/tmorganizer/templates/print/_midweek.html.jinja
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "Auxiliary classroom"
+msgstr "İkinci Salon"
+
+#: src/tmorganizer/templates/print/_midweek.html.jinja
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "Main hall"
+msgstr "Ana Salon"
+
+#: src/tmorganizer/templates/print/_midweek.html.jinja
+msgid "Prayer"
+msgstr "Dua"
+
+#: src/tmorganizer/templates/print/_midweek.html.jinja
+msgid "Conductor"
+msgstr "İdareci"
+
+#: src/tmorganizer/templates/print/_midweek.html.jinja
+msgid "Reader"
+msgstr "Okuyucu"
+
+#: src/tmorganizer/templates/print/_nodes.html.jinja
+msgid "Meetings"
+msgstr "Toplantılar"
+
+#: src/tmorganizer/templates/print/lmm-agenda-a4.html.jinja
+#: src/tmorganizer/templates/print/lmm-program-a4.html.jinja
+msgid "Midweek Meeting Schedule"
+msgstr "Hafta içi İbadeti Programı"
+
+#: src/tmorganizer/templates/print/lmm-agenda-a4.html.jinja
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+#: src/tmorganizer/templates/print/lmm-program-a4.html.jinja
+msgid "No valid data for printing found!"
+msgstr "Geçerli yazdırma bilgisi yok!"
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "OUR CHRISTIAN LIFE AND MINISTRY MEETING ASSIGNMENT"
+msgstr "HAYATIMIZ VE HIZMETIMIZ IBADETINDE BIR GÖREV"
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "Note to student:"
+msgstr "Görevi alan kişiye not:"
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid ""
+"The source material and study point for your assignment can be found in the "
+"Life and Ministry Meeting Workbook. Please review the instructions for the "
+"part as outlined in Instructions for Our Christian Life and Ministry Meeting "
+"(S-38)."
+msgstr ""
+"Görevinde kullanacağın kaynak malzeme ve çalışma noktası Hayatımız ve "
+"Hizmetimiz ibadet' Kitapçığı'nda bulunuyor. Lütfen Okumak ve Öğretmek "
+"kitapçığında yer alan çalışma noktası üzerinde çalış."
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+#: src/tmorganizer/templates/print/stu-list.html.jinja
+msgid "Name"
+msgstr "İsim"
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "Assistant"
+msgstr "Yardımcı"
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "Date"
+msgstr "Tarih"
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "Auxiliary classroom 2"
+msgstr "Üçüncü Salon"
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "Assignment"
+msgstr "Görev"
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+#, python-format
+msgid "[No. %(number)s of %(total)s]"
+msgstr "[No. %(number)s arasında %(total)s]"
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "Scheme"
+msgstr "Şema"
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "Note"
+msgstr "Ipucu"
+
+#: src/tmorganizer/templates/print/lmm-assignment-a6.html.jinja
+msgid "Study point"
+msgstr "Değerlendirme noktas"
+
+#: src/tmorganizer/templates/print/stu-list.html.jinja
+msgid "Students"
+msgstr "Öğrenci"
+
+#: src/tmorganizer/templates/print/stu-list.html.jinja
+#, python-format
+msgid "%(count)s of %(total)s"
+msgstr "%(count)s arasında %(total)s"
+
+#: src/tmorganizer/templates/print/stu-list.html.jinja
+msgid "Phone no."
+msgstr "Telefon no."
+
+#: src/tmorganizer/templates/print/stu-list.html.jinja
+msgid "E-Mail"
+msgstr "E-Mail"
+
+#: src/tmorganizer/templates/print/stu-list.html.jinja
+#: src/tmorganizer/templates/schemes/details_student_manager.html.jinja
+msgid "Group"
+msgstr "Grup"
+
+#: src/tmorganizer/templates/print/stu-list.html.jinja
+msgid "Annotations"
+msgstr "Notlar"
+
+#: src/tmorganizer/templates/print/wm-a4.html.jinja
+msgid "Weekend Meeting"
+msgstr "Hafta sonu i̇badeti̇"
+
+#: src/tmorganizer/templates/print/wm-a4.html.jinja
+msgid "Congregation"
+msgstr "Cemaat"
 
 #: src/tmorganizer/templates/schemes/about_info.html.jinja
 #: src/tmorganizer/templates/schemes/update_info.html.jinja
@@ -219,10 +365,6 @@ msgid "Phone no:"
 msgstr ""
 
 #: src/tmorganizer/templates/schemes/details_student_manager.html.jinja
-msgid "Group"
-msgstr ""
-
-#: src/tmorganizer/templates/schemes/details_student_manager.html.jinja
 msgid "Absences"
 msgstr ""
 
@@ -232,7 +374,7 @@ msgstr ""
 
 #: src/tmorganizer/templates/schemes/details_student_manager.html.jinja
 msgid "Comment"
-msgstr ""
+msgstr "Açıklama"
 
 #: src/tmorganizer/templates/schemes/model_manager_info.html.jinja
 msgid "How to edit a meeting model?"

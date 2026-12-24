@@ -1,0 +1,57 @@
+{# Midweek meetings, one on each page: with schemes and studies. #}
+{% extends "base.html.jinja" %}
+{% import "_midweek.html.jinja" as w %}
+{% import "_macros.html.jinja" as m %}
+
+{# Show the studies with their title or only their number: 'long', 'short' #}
+{% set study_style = "long" %}
+
+{# Show the chairman if nobody is assigned: 'never', 'prayer', 'always' #}
+{% set fill_with_chairman = "prayer" %}
+
+{# Nodes which aren't selected leave a small gap. #}
+{% macro part(node, last, meeting) %}
+{% if node.n_index == "0" %}
+{{ m.gap(4) }}
+{% endif %}
+{% if node.selected %}
+{{ w.part_row(node, last, meeting.n_name_trimmed if fill_with_chairman == "always" or (fill_with_chairman == "prayer" and node.n_index == "0"), true, study_style) }}
+{% endif %}
+{% if node.n_index != "0" %}
+{{ m.gap(4, small=true) }}
+{% endif %}
+{% endmacro %}
+
+{% block title %}{% trans %}Midweek Meeting Schedule{% endtrans %}{% endblock %}
+{% block content %}
+  <div class="agenda">
+  {% for meeting in meetings if meeting.n_mtyp == "1" %}
+  <div class="midweek">
+{{ w.meeting_head(meeting) }}
+    {% for name, section, parts in [
+        ("opening", "", ["0", "1"]),
+        ("treasures", "2", []),
+        ("ministry", "3", []),
+        ("living", "4", ["5", "6"]),
+    ] %}
+    <div class="block {{ name }}">
+    <table>
+{{ w.columns() }}
+      {% for node in meeting if node.kind == "FNode" and node.n_index == section %}
+{{ w.section_head(node) }}
+      {% for child in node if child.kind == "JNode" %}
+{{ part(child, loop.last, meeting) }}
+      {% endfor %}
+      {% endfor %}
+      {% for node in meeting if node.kind == "JNode" and node.n_index in parts %}
+{{ part(node, loop.last, meeting) }}
+      {% endfor %}
+    </table>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="error">{% trans %}No valid data for printing found!{% endtrans %}</p>
+  {% endfor %}
+  </div>
+{% endblock %}

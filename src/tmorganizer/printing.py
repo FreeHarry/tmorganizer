@@ -12,7 +12,7 @@ import shutil
 import subprocess
 import tempfile
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import ablib.ospath
 import ablib.ui.console
@@ -198,18 +198,53 @@ class XMLBase:
 
 
 class ContextNode:
-    """A node of the context data for Jinja templates."""
+    """A project, meeting node or student for Jinja templates.
 
-    def __init__(self) -> None:
+    Templates read the values of ``data`` like attributes, e.g.
+    :code:`node.n_title`.
+    ``kind`` is the type of a meeting node: 'MNode', 'FNode' or 'JNode'.
+    """
+
+    def __init__(
+        self,
+        data: dict[str, str],
+        kind: str = "",
+        selected: bool = True,
+        parent: ContextNode | None = None,
+    ) -> None:
+        self.data = data
+        self.kind = kind
+        self.selected = selected
+        self.parent = parent
         self.children: list[ContextNode] = []
-        self.data: dict[str, str] = {}
-        self.attr: dict[str, str] = {}
+
+    def __getitem__(self, name: str) -> str:
+        return self.data[name]
 
     def __iter__(self) -> Iterator[ContextNode]:
         return iter(self.children)
 
     def __len__(self) -> int:
         return len(self.children)
+
+    # ========== #
+
+    @property
+    def level(self) -> int:
+        """The number of nodes above; 0 for a meeting."""
+        return self.parent.level + 1 if self.parent else 0
+
+    def iter_all(self) -> Iterator[ContextNode]:
+        """Yield all nodes below, each one before its own children."""
+        for child in self.children:
+            yield child
+            yield from child.iter_all()
+
+
+def get_project_context() -> ContextNode:
+    """Return the active project for Jinja templates."""
+    project = conf.get_active_project()
+    return ContextNode(project.get_unique_attr(as_dict=True))
 
 
 # ============================================================================ #
@@ -518,7 +553,7 @@ class PrintTemplate(PrintBase[units.Node]):
 
     def _get_context(
         self, selprio: int = 0, atypes: set[int | str] | None = None
-    ) -> dict[str, ContextNode]:
+    ) -> dict[str, Any]:
         """Return the Jinja context of the project, students and meetings.
 
         See :meth:`_get_xmltext` for the parameters.
@@ -537,47 +572,31 @@ class PrintTemplate(PrintBase[units.Node]):
                 students.update(subnode.get_assistant_students())
         students.discard(units.Student())  # remove empty student if exist!
 
-        # Context is a mapping.
-        context = {}
-
-        rootctxnode = context["project"] = ContextNode()
-        rootctxnode.data = conf.get_active_project().get_unique_attr(
-            as_dict=True
-        )
-
-        rootctxnode = context["students"] = ContextNode()
-        for student in sorted(students):
-            ctxnode = ContextNode()
-            ctxnode.data = student.get_unique_attr(as_dict=True)
-            rootctxnode.children.append(ctxnode)
-
-        # Add meetings and its subnode elements recursively
         def walk_node(
-            node: units.Node,
-            ctxnode: ContextNode,
-            level: int = 0,
-        ) -> None:
-            objtyp = node.get_objtype_str()
-
-            selected = int(
+            node: units.Node, parent: ContextNode | None = None
+        ) -> ContextNode:
+            ctxnode = ContextNode(
+                node.get_unique_attr(as_dict=True),
+                node.get_objtype_str(),
                 (selprio == 0 or node in selnodes)
-                and (not atypes or node.typ in atypes)
+                and (not atypes or node.typ in atypes),
+                parent,
             )
-            ctxnode.data = node.get_unique_attr(as_dict=True)
-            ctxnode.attr = {"selected": str(selected), "typ": objtyp}
-            if node.children:
-                for child in node.children:
-                    ctxchild = ContextNode()
-                    ctxnode.children.append(ctxchild)
-                    walk_node(child, ctxchild, level + 1)
+            ctxnode.children = [
+                walk_node(child, ctxnode) for child in node.children or ()
+            ]
+            return ctxnode
 
-        rootctxnode = context["meetings"] = ContextNode()
-        for node in sorted(topnodes, key=sets.msorter):
-            ctxnode = ContextNode()
-            walk_node(node, ctxnode)
-            rootctxnode.children.append(ctxnode)
-
-        return context
+        return {
+            "project": get_project_context(),
+            "students": [
+                ContextNode(student.get_unique_attr(as_dict=True))
+                for student in sorted(students)
+            ],
+            "meetings": [
+                walk_node(node) for node in sorted(topnodes, key=sets.msorter)
+            ],
+        }
 
     # ========== #
 
@@ -768,6 +787,19 @@ class PrintStudents(PrintBase[units.Student]):
 
         xml.add(r"/tmodata")
         return "".join(xml.get_data())
+
+    def _get_context(self) -> dict[str, Any]:
+        """Return the Jinja context of the project and all students."""
+        return {
+            "project": get_project_context(),
+            "students": [
+                ContextNode(
+                    student.get_unique_attr(as_dict=True),
+                    selected=student in self.data,
+                )
+                for student in sorted(conf.get_active_project().students)
+            ],
+        }
 
     # ========== #
 

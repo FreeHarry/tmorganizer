@@ -1,0 +1,55 @@
+{# An empty row, used as distance. #}
+{% macro gap(columns, small=false) %}
+      <tr class="gap{{ " small" if small }}"><td colspan="{{ columns }}"></td></tr>
+{% endmacro %}
+
+{# The names of a node, optionally a replacement for a missing name. #}
+{% macro names(node, default="") %}
+{{ node.n_name_trimmed or default }}
+{%- if node.n_assistants_trimmed %}/{{ node.n_assistants_trimmed }}{% endif %}
+{% endmacro %}
+
+{# The names after the short number of the study. #}
+{% macro study_and_names(node) %}
+{% if node.n_study != "0" %}
+<span class="study">{{ node.n_study_id }}</span>&nbsp;
+{%- endif %}
+{{ names(node) }}
+{% endmacro %}
+
+{% macro length(node) %}
+{% if node.n_length_str %}
+            <span class="length">({{ node.n_length_str }})</span>
+{% endif %}
+{% endmacro %}
+
+{% macro blocker(node) %}
+{% if node.n_mblocker == "1" %}
+          <div class="blocker">{% trans %}Blocker{% endtrans %}:&nbsp;{{ node.n_mblocker_comment }}</div>
+{% endif %}
+{% endmacro %}
+
+{# A line of extra text below a title. #}
+{% macro note(text) %}
+{% if text %}
+          <div class="scheme">{{ text }}</div>
+{% endif %}
+{% endmacro %}
+
+{# Time and title of a section or part, as two cells. #}
+{% macro node_cells(node, columns=1, indent=0, with_comment=false) %}
+        <td class="time">{{ node.n_dt_iso[11:16] }}</td>
+        <td colspan="{{ columns }}">
+          <div class="item" style="margin-left: {{ indent }}pt">
+            {{ node.n_title }}
+{{ length(node) }}
+            {% if node.n_room != "1" %}
+            <span class="room">({% trans %}Room{% endtrans %}&nbsp;{{ node.n_room }})</span>
+            {% endif %}
+{{ note(node.n_scheme) }}
+            {% if with_comment %}
+{{ note(node.n_comment) }}
+            {% endif %}
+          </div>
+        </td>
+{% endmacro %}

@@ -1,0 +1,48 @@
+{# Weekend meetings. #}
+{% extends "base.html.jinja" %}
+{% import "_macros.html.jinja" as m %}
+{% block title %}{% trans %}Weekend Meeting{% endtrans %}{% endblock %}
+{% block content %}
+  <table class="nodes ruled">
+    <colgroup>
+      <col class="col-time"><col><col class="col-label"><col class="col-names">
+    </colgroup>
+    {% for meeting in meetings %}
+    {% if not loop.first %}
+{{ m.gap(4) }}
+    {% endif %}
+      <tr class="meeting">
+        <td colspan="2">
+          <span class="heading">{{ meeting.n_mdt_iso|localdate }}&nbsp;{{ meeting.n_dt_iso[11:16] }}</span>
+          {% if meeting.n_title %}
+          &nbsp;{{ meeting.n_title }}
+          {% endif %}
+          {% if meeting.selected %}
+          {% if meeting.n_length_str %}
+          ({{ meeting.n_length_str }})
+          {% endif %}
+{{ m.note(meeting.n_scheme) }}
+{{ m.note(meeting.n_comment) }}
+          {% endif %}
+{{ m.blocker(meeting) }}
+        </td>
+        <td class="label"><div>{% trans %}Chairman{% endtrans %}:</div></td>
+        <td class="names">{% if meeting.selected %}{{ m.names(meeting) }}{% endif %}</td>
+      </tr>
+{{ m.gap(4, small=true) }}
+    {% for node in meeting.iter_all() if node.selected %}
+      <tr class="{{ "section" if node.kind == "FNode" }}">
+{{ m.node_cells(node, columns=2, with_comment=true) }}
+        <td class="names">
+          {{ m.names(node) }}
+          {# The first part is the talk: show where the speaker is from. #}
+          {% for student in students if node.n_index == "1"
+             and student.s_name == node.n_name and student.s_congregation %}
+          <div class="scheme">{% trans %}Congregation{% endtrans %}:&nbsp;{{ student.s_congregation }}</div>
+          {% endfor %}
+        </td>
+      </tr>
+    {% endfor %}
+    {% endfor %}
+  </table>
+{% endblock %}

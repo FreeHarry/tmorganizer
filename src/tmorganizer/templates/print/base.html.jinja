@@ -1,0 +1,45 @@
+{#
+Page frame of all print templates.
+
+Own templates extend this file and fill the blocks 'title' and 'content'.
+The context holds 'project', 'students' and, except for student lists,
+'meetings'.
+#}
+<!DOCTYPE html>
+<html lang="{{ language }}">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}{% endblock %}</title>
+  <style>
+{% include "style.css" %}
+  </style>
+</head>
+<body class="{% block paper %}a4{% endblock %}">
+{% block header %}
+  <header>
+    <table>
+      <tr>
+        <td class="heading">
+          {{ project.p_congregation }}{% block subtitle %}{% endblock %}
+        </td>
+        <td class="title">{{ self.title() }}</td>
+      </tr>
+    </table>
+  </header>
+{% endblock %}
+{% block footer %}
+  <footer>
+    <table>
+      <tr>
+        <td>
+          {{ project.p_cdt_iso[:10] }}
+          {%- if project.p_cuser %}, {{ project.p_cuser }}{% endif %}
+        </td>
+        <td class="app">TMOrganizer</td>
+      </tr>
+    </table>
+  </footer>
+{% endblock %}
+{% block content %}{% endblock %}
+</body>
+</html>

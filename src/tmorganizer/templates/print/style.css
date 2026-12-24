@@ -1,0 +1,372 @@
+/* Styles of all print templates */
+
+@page {
+  size: A4;
+  margin: 2.3cm 0.8cm 1.6cm;
+
+  @top-center {
+    content: element(header);
+    width: 100%;
+    margin-top: 0.8cm;
+    vertical-align: top;
+  }
+
+  @bottom-center {
+    content: element(footer);
+    width: 100%;
+    margin-bottom: 0.8cm;
+    vertical-align: bottom;
+  }
+}
+
+@page list { margin-bottom: 2cm; }
+
+@page a6 {
+  size: A6;
+  margin: 0.8cm;
+
+  @top-center { content: none; }
+  @bottom-center { content: none; }
+}
+
+body {
+  margin: 0;
+  color: black;
+  font: 11pt/1.2 Calibri, Carlito, "Liberation Sans", sans-serif;
+}
+
+body.list { page: list; }
+
+body.a6 {
+  page: a6;
+  font-size: 12pt;
+}
+
+/* ===== Header and footer ===== */
+
+header {
+  position: running(header);
+  border-bottom: 2pt solid #575a5d;
+  padding-bottom: 1pt;
+}
+
+header table { border-bottom: 0.7pt solid #575a5d; }
+
+header td {
+  width: 34%;
+  padding-bottom: 0;
+  vertical-align: bottom;
+}
+
+header td.title {
+  width: 66%;
+  font: bold 18pt/1.2 Cambria, Caladea, "Liberation Serif", serif;
+  text-align: right;
+}
+
+.a4 footer {
+  position: running(footer);
+  border-top: 2pt solid #575a5d;
+  padding-top: 1pt;
+  color: #575a5d;
+  font-weight: bold;
+}
+
+.a4 footer table { border-top: 0.7pt solid #575a5d; }
+
+.a4 footer td { width: 66%; }
+
+.a4 footer td.app {
+  width: 34%;
+  border-left: 2pt solid #575a5d;
+  text-align: center;
+}
+
+/* ===== Common parts ===== */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+td, th {
+  box-sizing: border-box;
+  padding: 1pt 2pt;
+  vertical-align: top;
+}
+
+tr { break-inside: avoid; }
+
+.heading {
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.error {
+  color: red;
+  font: bold 18pt/1.2 Cambria, Caladea, "Liberation Serif", serif;
+  text-align: center;
+}
+
+.blocker {
+  color: red;
+  font-size: 9pt;
+  font-weight: bold;
+}
+
+.label {
+  color: #575a5d;
+  font-size: 8pt;
+  font-weight: bold;
+  text-align: right;
+}
+
+.time {
+  padding-top: 2pt;
+  color: #575a5d;
+  font-size: 9pt;
+  font-weight: bold;
+}
+
+.length { font-size: 9pt; }
+
+.room {
+  color: #575a5d;
+  font-size: 8pt;
+  font-weight: bold;
+}
+
+.scheme {
+  color: #303030;
+  font-size: 8pt;
+  line-height: 80%;
+}
+
+.names {
+  padding-top: 2.7pt;
+  line-height: 90%;
+}
+
+.item > .scheme:last-child { margin-bottom: -0.5pt; }
+
+/* Drawn with borders, so they don't depend on a font or on backgrounds */
+.item {
+  position: relative;
+  padding: 0 5pt 0.5pt 7pt;
+}
+
+.item::before {
+  position: absolute;
+  top: 6pt;
+  left: 1.5pt;
+  border: 1.2pt solid black;
+  border-radius: 50%;
+  content: "";
+}
+
+.item.square { padding: 0 9pt 0; }
+
+.item.square::before {
+  top: 4.5pt;
+  left: 0.5pt;
+  border-width: 2.7pt;
+  border-radius: 0;
+}
+
+/* The short number of a study before the names */
+.study {
+  border: 1pt solid #7e0024;
+  padding: 0.7pt 0.7pt 0;
+  color: #7e0024;
+  font-size: 7pt;
+  font-weight: bold;
+}
+
+/* ===== Meetings with all nodes: uni-*, wm-* ===== */
+
+.nodes .col-time { width: 5%; }
+.nodes .col-label { width: 5%; }
+.nodes .col-names { width: 25%; }
+
+/* Keep the heading of a meeting with its first part */
+.nodes .meeting, .nodes .gap.small { break-after: avoid; }
+
+.nodes .gap td { padding: 5pt 0; }
+.nodes .gap.small td { padding: 2pt 0; }
+
+.nodes .section .item {
+  padding-top: 0.5pt;
+  font-size: 10pt;
+  font-weight: bold;
+}
+
+.nodes .meeting .scheme { font-weight: bold; }
+
+.nodes.ruled .meeting {
+  border-top: 0.7pt solid #575a5d;
+  border-bottom: 0.7pt solid #575a5d;
+}
+
+.nodes.ruled .meeting .label {
+  padding-top: 2pt;
+  font-size: 9pt;
+  white-space: nowrap;
+}
+
+/* The column is narrow: let the text start further left */
+.nodes.ruled .label div { margin-left: -4cm; }
+
+/* ===== Midweek meetings: lmm-agenda-*, lmm-program-* ===== */
+
+.midweek { break-inside: avoid; }
+
+.midweek .col-time { width: 5%; }
+.midweek .col-names { width: 20%; }
+
+.midweek .item { padding-right: 7pt; }
+
+.midweek .gap td { padding: 3pt 0; }
+.midweek .gap.small td { padding: 1pt 0; }
+
+.midweek .head td { vertical-align: middle; }
+
+.midweek .blocker { font-size: 11pt; }
+
+.midweek .part td {
+  color: #575a5d;
+  font-size: 8pt;
+  font-weight: bold;
+  vertical-align: middle;
+}
+
+.midweek .part td.name {
+  color: white;
+  font-size: 10pt;
+}
+
+.midweek .part-2 td.name { background: #575a5d; }
+.midweek .part-3 td.name { background: #be8900; }
+.midweek .part-4 td.name { background: #7e0024; }
+
+.midweek .scheme { font-size: 9.5pt; }
+
+.midweek .scheme.clipped {
+  height: 1cm;
+  overflow: hidden;
+}
+
+/* The full title of a study above the names; its frame lies outside */
+.midweek div.study {
+  margin: 0 -1.4pt 0.7pt;
+  border-width: 0.7pt;
+  padding: 0.7pt;
+  line-height: 90%;
+  overflow: hidden;
+}
+
+.programme .midweek { margin-bottom: 1cm; }
+
+/* Fixed heights: the parts stay at the same place on every page */
+.agenda .midweek .block { overflow: hidden; }
+.agenda .midweek .opening { height: 3cm; }
+.agenda .midweek .treasures { height: 7cm; }
+.agenda .midweek .ministry { height: 7cm; }
+.agenda .midweek .living { height: 7.5cm; }
+
+/* ===== Assignment sheets: lmm-assignment-* ===== */
+
+.sheet { break-after: page; }
+.sheet:last-child { break-after: auto; }
+
+.sheet .caption {
+  height: 1.8cm;
+  padding: 0 0.4cm;
+  overflow: hidden;
+  font-size: 16pt;
+  text-align: center;
+}
+
+.sheet td, .sheet th {
+  border: 0.5pt solid black;
+  text-align: left;
+}
+
+.sheet th { width: 25%; }
+
+.sheet .small {
+  padding-top: 3pt;
+  font-size: 9pt;
+}
+
+.sheet .number {
+  font-size: 70%;
+  vertical-align: 20%;
+}
+
+.sheet .fixed {
+  height: 2cm;
+  overflow: hidden;
+}
+
+.sheet .study-point {
+  margin-top: 0.8cm;
+  border: 0.5pt solid black;
+  padding: 1pt 2pt;
+}
+
+.sheet .study-point div { font-size: 9pt; }
+
+.sheet .male { color: blue; }
+.sheet .female { color: deeppink; }
+
+/* A fixed element is repeated on each page */
+.a6 footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  font-size: 6pt;
+}
+
+.a6 footer .note {
+  padding: 1pt 2pt 0.3cm;
+  font-size: 9.5pt;
+  text-align: justify;
+}
+
+.a6 footer .line {
+  margin: 4pt 2pt;
+  border-top: 0.7pt solid black;
+}
+
+.a6 footer td {
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* ===== Student lists: stu-list ===== */
+
+.list header td, .list header td.title { width: 50%; }
+
+.students {
+  border: 0.7pt solid black;
+  font-size: 8pt;
+}
+
+.students td, .students th {
+  border: 0.5pt solid black;
+  padding: 1.5pt 2pt;
+  text-align: center;
+  vertical-align: middle;
+  overflow: hidden;
+}
+
+.students th {
+  border-bottom-width: 1pt;
+  font-size: 10pt;
+}
+
+.students .name { text-align: left; }
+
+.students .inactive { color: #696969; }

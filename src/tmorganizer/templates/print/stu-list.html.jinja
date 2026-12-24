@@ -1,0 +1,42 @@
+{# The selected students with their contact data. #}
+{% extends "base.html.jinja" %}
+{% set selected = students|selectattr("selected")|list %}
+{% block title %}{% trans %}Students{% endtrans %}{% endblock %}
+{% block paper %}a4 list{% endblock %}
+{% block subtitle %}
+&nbsp;&nbsp;|&nbsp;&nbsp;
+{% trans count=selected|length, total=students|length %}
+{{ count }} of {{ total }}
+{% endtrans %}
+{% endblock %}
+{% block content %}
+  <table class="students">
+    <colgroup>
+      <col style="width: 14%"><col style="width: 14%"><col style="width: 22%">
+      <col style="width: 30%"><col style="width: 20%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th class="name">{% trans %}Name{% endtrans %}</th>
+        <th>{% trans %}Phone no.{% endtrans %}</th>
+        <th>{% trans %}E-Mail{% endtrans %}</th>
+        <th>{% trans %}Group{% endtrans %}</th>
+        <th>{% trans %}Annotations{% endtrans %}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for student in selected %}
+      <tr class="{{ "inactive" if student.s_mode|int > 1 }}">
+        <td class="name">{{ student.s_name }}</td>
+        <td>{{ student.s_phone_no }}</td>
+        <td>{{ student.s_mailto }}</td>
+        <td>{{ student.s_groups_str }}</td>
+        <td>
+          <div>{{ student.s_amsg }}</div>
+          <div>{{ student.s_comment }}</div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

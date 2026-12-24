@@ -1,0 +1,40 @@
+{# All selected nodes in a table: base of the templates 'uni-*'. #}
+{% extends "base.html.jinja" %}
+{% import "_macros.html.jinja" as m %}
+{% block title %}{% trans %}Meetings{% endtrans %}{% endblock %}
+{% block content %}
+  <table class="nodes">
+    <colgroup>
+      <col class="col-time"><col><col class="col-names">
+    </colgroup>
+    {% for meeting in meetings %}
+    {% if not loop.first %}
+{{ m.gap(3) }}
+    {% endif %}
+      <tr class="meeting">
+        <td colspan="2">
+          <div class="item square">
+            <span class="heading">
+              {{ meeting.n_title_trimmed }}
+              {% if meeting.selected and meeting.n_length_str %}
+              ({{ meeting.n_length_str }})
+              {% endif %}
+            </span>
+            {% if meeting.selected %}
+{{ m.note(meeting.n_scheme) }}
+            {% endif %}
+{{ m.blocker(meeting) }}
+          </div>
+        </td>
+        <td class="names">{% if meeting.selected %}{{ m.study_and_names(meeting) }}{% endif %}</td>
+      </tr>
+{{ m.gap(3, small=true) }}
+    {% for node in meeting.iter_all() if node.selected %}
+      <tr class="{{ "section" if node.kind == "FNode" }}">
+{{ m.node_cells(node, indent=(node.level - 1) * indent_step) }}
+        <td class="names">{{ m.study_and_names(node) }}</td>
+      </tr>
+    {% endfor %}
+    {% endfor %}
+  </table>
+{% endblock %}
