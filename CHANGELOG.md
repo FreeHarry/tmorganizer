@@ -45,8 +45,7 @@ All notable changes to TMOrganizer will be documented in this file.
 - Fix conflict warnings for kept names, if only new ones should be checked.
 - Fix a crash when editing several parts with different studies.
 - Keep the end date of absences when upgrading projects older than 1.7.
-- Fix too small or clipped windows, dialogs, columns, tool and status bar fields
-  on Linux with a higher text scaling.
+- Fix too small or clipped windows, dialogs, columns and fields on Linux.
 - Fix an error on Linux when dragging a student onto an assignment.
 - Show the details window while dragging on Linux. It is semi-transparent
   and follows the theme on all platforms.

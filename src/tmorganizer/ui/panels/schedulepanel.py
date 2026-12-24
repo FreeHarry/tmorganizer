@@ -750,7 +750,7 @@ class SchedulePanel(wx.Panel):
 
         self.parent.sb.SetStatusText(path, 0)
         self.parent.sb.SetStatusText(_("Id: {}").format(ridstr), 1)
-        self.parent.sb.fit_fields(1, space=dlu(self, 8), maxsize=dlu(self, 125))
+        self.parent.sb.fit_fields(1, maxsize=dlu(self, 125))
 
     def reset_copy_buffer(self) -> None:
         self.copybuf = None

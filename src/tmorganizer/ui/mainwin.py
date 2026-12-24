@@ -627,9 +627,15 @@ class BaseFrame(wx.Frame):
             max=2099,
             initial=datetime.datetime.today().year,
         )
-        # GTK clips the last digit at the best size
-        width = self.sc1.GetBestSize().width + self.sc1.GetTextExtent("0").x
-        self.sc1.SetMinSize((width, -1))
+        self.sc1.SetMinSize(
+            # Only the width; GTK clips the year without a spare digit
+            wx.Size(
+                self.sc1.GetSizeFromTextSize(
+                    self.sc1.GetTextExtent("0" * 5).width
+                ).width,
+                -1,
+            )
+        )
         self.sc1.Bind(wx.EVT_SPINCTRL, self.spin_button)
         self.sc1.Bind(wx.EVT_TEXT_ENTER, self.spin_button)
         item = self.tb1.AddControl(self.sc1)
