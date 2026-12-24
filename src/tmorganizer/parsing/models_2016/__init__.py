@@ -12,4 +12,6 @@ format:
 - 'Title:Scheme'
 """
 
-from . import en, de, pt, tr  # isort: skip # noqa: F401
+from . import de, en, pt, tr
+
+__all__ = ["de", "en", "pt", "tr"]

@@ -459,7 +459,8 @@ class Project:
             return True
 
         # Boundary of a user action: any error goes to the user.
-        except Exception as err:  # noqa: BLE001
+        except Exception as err:
+            logger.exception("Project reading error")
             if self.show_err_msg:
                 self.__show_err_msg(err, _("Project reading error"))
         return None
@@ -506,7 +507,8 @@ class Project:
             return True
 
         # Boundary of a user action: any error goes to the user.
-        except Exception as err:  # noqa: BLE001
+        except Exception as err:
+            logger.exception("Project writing error")
             if tmp_path is not None:
                 tmp_path.unlink(missing_ok=True)
             if self.show_err_msg:

@@ -1,5 +1,6 @@
 """A window to list, edit, remove and print all students of a project."""
 
+import logging
 import re
 from collections.abc import Callable
 from pathlib import Path
@@ -21,6 +22,8 @@ from tmorganizer.ui.dialogs.studentimportdlg import (
 )
 from tmorganizer.ui.panels import detailspanel
 from tmorganizer.utils import fileio, replagent, ubase
+
+logger = logging.getLogger(__name__)
 
 # Temporary buffer for last column and filter settings
 _column_width = []
@@ -751,7 +754,8 @@ class StudentManager(wx.Dialog):
         try:
             studentdata = imp_func(*paths)
         # Boundary of a user action: any error goes to the user.
-        except Exception as err:  # noqa: BLE001
+        except Exception as err:
+            logger.exception("Student import error")
             msgdlg = wx.MessageDialog(
                 self,
                 _("Import failed with error:") + f"\n{err}",

@@ -135,8 +135,11 @@ def test_missing_version_is_refused() -> None:
         p.open()
 
 
-def test_broken_data_shows_read_error(
-    tmp_path: Path, modals: Modals, proj: project.Project
+def test_broken_data_shows_and_logs_read_error(
+    tmp_path: Path,
+    modals: Modals,
+    proj: project.Project,
+    caplog: pytest.LogCaptureFixture,
 ) -> None:
     path = tmp_path / "broken.tmo"
     with (
@@ -149,6 +152,8 @@ def test_broken_data_shows_read_error(
     p = project.Project(str(path), show_err_msg=True)
     assert p.read() is None
     assert modals.titles()[0].startswith("Project reading error")
+    assert "Project reading error" in caplog.text
+    assert "Traceback" in caplog.text
 
 
 def test_missing_init_data_keeps_defaults(

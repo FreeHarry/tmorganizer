@@ -4,8 +4,7 @@ from collections.abc import Container
 from typing import override
 
 import wx
-from ablib.ui.listctrl import (  # noqa: F401
-    EVT_LIST_ITEM_STATE_IMG_CHANGED,
+from ablib.ui.listctrl import (
     Column,
     DataAgent,
     Sorter,

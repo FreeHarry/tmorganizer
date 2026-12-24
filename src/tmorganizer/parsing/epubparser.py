@@ -395,8 +395,7 @@ class EpubImporter:
         """
         # Read in container.xml and get container file (opf)
         metainf = self.__read_zip_archive("META-INF/container.xml", zip_archive)
-        # Expat >= 2.4.1 resists entity expansion; no external entities
-        tree = xml.etree.ElementTree.fromstring(metainf)  # noqa: S314
+        tree = xml.etree.ElementTree.fromstring(metainf)  # noqa: S314 - expat >= 2.4.1 is safe
 
         containerfile = None
         for elem in tree.iter():
@@ -414,8 +413,7 @@ class EpubImporter:
 
         # Read in container file (opf) and get metadata and navigation file
         container = self.__read_zip_archive(containerfile, zip_archive)
-        # Expat >= 2.4.1 resists entity expansion; no external entities
-        tree = xml.etree.ElementTree.fromstring(container)  # noqa: S314
+        tree = xml.etree.ElementTree.fromstring(container)  # noqa: S314 - expat >= 2.4.1 is safe
 
         navfile = None
         metadata: dict[str, list[str]] = {}
@@ -447,8 +445,7 @@ class EpubImporter:
             raise ValueError("Can not find the navigation file")
 
         nav = self.__read_zip_archive(navfile, zip_archive)
-        # Expat >= 2.4.1 resists entity expansion; no external entities
-        tree = xml.etree.ElementTree.fromstring(nav)  # noqa: S314
+        tree = xml.etree.ElementTree.fromstring(nav)  # noqa: S314 - expat >= 2.4.1 is safe
 
         pages = []
         for elem in tree.iter():

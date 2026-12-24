@@ -102,20 +102,20 @@ def _guard_hook(event: str, args: tuple[Any, ...]) -> None:
 
 sys.addaudithook(_guard_hook)
 
-import keyring  # noqa: E402
-import keyring.backend  # noqa: E402
-import pytest  # noqa: E402
-import requests  # noqa: E402
-import wx  # noqa: E402
-from ablib.lrtscheduler import LrtScheduler  # noqa: E402
+import keyring  # noqa: E402 - guard first
+import keyring.backend  # noqa: E402 - guard first
+import pytest  # noqa: E402 - guard first
+import requests  # noqa: E402 - guard first
+import wx  # noqa: E402 - guard first
+from ablib.lrtscheduler import LrtScheduler  # noqa: E402 - guard first
 
 # Created in pytest_configure, once pytest-xvfb has set DISPLAY
 APPS: list[wx.App] = []
 
-from tests import factory  # noqa: E402
-from tmorganizer import conf  # noqa: E402
-from tmorganizer.core import project  # noqa: E402
-from tmorganizer.ui import mainwin  # noqa: E402
+from tests import factory  # noqa: E402 - guard first
+from tmorganizer import conf  # noqa: E402 - guard first
+from tmorganizer.core import project  # noqa: E402 - guard first
+from tmorganizer.ui import mainwin  # noqa: E402 - guard first
 
 conf.opt["general/autoUpdCheck"] = False
 conf.opt["general/openLastFile"] = False

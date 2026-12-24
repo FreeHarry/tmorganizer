@@ -66,8 +66,7 @@ def run_update_script(dest_dir: Path, installer_path: Path) -> None:
         raise RuntimeError("%ComSpec% not found!")
     command = f'"{cmd_exe}" /C START "" /MIN "{cmd_exe}" /C "{update_script}"'
     logger.info("Run auto-update script: %s", command)
-    # The command consists of the shell and our own update script only.
-    subprocess.Popen(command, creationflags=creationflags)  # noqa: S603
+    subprocess.Popen(command, creationflags=creationflags)  # noqa: S603 - shell and own script
 
 
 def download_app(dest_dir: Path, version: str) -> Path:

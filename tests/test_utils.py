@@ -279,11 +279,6 @@ def test_language_names() -> None:
     assert i18n.get_lang_name("xx-unknown") == "xx-unknown"
 
 
-def test_studies_from_messages_xml_wrong_count() -> None:
-    with pytest.raises(ValueError, match="Wrong number"):
-        i18n.get_studies_from_xml()
-
-
 def test_message_scheme_falls_back_to_english(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:

@@ -655,8 +655,7 @@ class EmailNotification(Email):
                     ),
                 )
 
-        # Boundary of a user action: any error goes to the user.
-        except Exception:  # noqa: BLE001
+        except Exception:  # noqa: BLE001 - user action; logged to the mail report
             err = traceback.format_exc(limit=0)
             log(
                 logger.critical,

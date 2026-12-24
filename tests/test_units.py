@@ -462,6 +462,15 @@ def test_equal_structure(meeting: units.MNode) -> None:
     assert not meeting.is_equal_structure(other, ign_duplicates=True)
 
 
+def test_equal_structure_allows_extra_trailing_nodes(
+    meeting: units.MNode,
+) -> None:
+    longer = factory.make_meeting(factory.FIRST_MEETING)
+    longer.add_child(units.FNode("Added"))
+    assert meeting.is_equal_structure(longer, ign_duplicates=True)
+    assert longer.is_equal_structure(meeting, ign_duplicates=True)
+
+
 def test_future_and_past_tolerance() -> None:
     soon = units.MNode(datetime.datetime.today() + datetime.timedelta(days=2))
     assert soon.is_dt_in_future()

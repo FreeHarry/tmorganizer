@@ -7,7 +7,7 @@ from pathlib import Path
 pkgdir = Path("..", "..", "src").resolve()
 sys.path.insert(0, str(pkgdir))
 
-from tmorganizer import VERSION  # isort: skip # noqa: E402
+from tmorganizer import VERSION  # isort: skip # noqa: E402 - needs sys.path
 
 IS_WINNT = os.name == "nt"
 

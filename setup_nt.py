@@ -56,8 +56,7 @@ def post_process() -> None:
         iss_duplicate = buildpkg.create_iss_duplicate(HERE, INNO_SETUP_SCRIPT)
         try:
             argv = [INNO_SETUP_EXE, iss_duplicate]
-            # Only the Inno Setup compiler and our own script
-            subprocess.run(argv)  # noqa: S603
+            subprocess.run(argv)  # noqa: S603 - Inno Setup, own script
         finally:
             iss_duplicate.unlink(missing_ok=True)
     else:
@@ -68,8 +67,7 @@ def post_process() -> None:
 # Build
 
 # Download missing third-party files (VC_redist, Saxon-HE, FOP).
-# Only our own interpreter and script
-subprocess.run(  # noqa: S603
+subprocess.run(  # noqa: S603 - own interpreter and script
     [sys.executable, str(HERE / "dev" / "fetch_assets.py"), "all"], check=True
 )
 

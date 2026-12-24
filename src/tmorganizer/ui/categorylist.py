@@ -8,9 +8,6 @@ import wx
 
 from tmorganizer import conf
 from tmorganizer.ui import baselist, imglib
-from tmorganizer.ui.baselist import (
-    EVT_LIST_ITEM_STATE_IMG_CHANGED,  # noqa: F401
-)
 from tmorganizer.utils import ubase
 
 if TYPE_CHECKING:

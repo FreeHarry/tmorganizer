@@ -1774,7 +1774,8 @@ class BaseFrame(wx.Frame):
                 upd_students.clear()
 
         # Boundary of a user action: any error goes to the user.
-        except Exception as err:  # noqa: BLE001
+        except Exception as err:
+            logger.exception("Student import error")
             msgdlg = wx.MessageDialog(
                 self, f"{err}", _("Import error"), wx.OK | wx.ICON_ERROR
             )
@@ -1932,7 +1933,8 @@ class BaseFrame(wx.Frame):
                     for meeting in epub.get_meetings(lang):
                         epubdata.append((meeting, metadata))
             # Boundary of a user action: any error goes to the user.
-            except Exception as err:  # noqa: BLE001
+            except Exception as err:
+                logger.exception("Meeting import error")
                 contact_info = _(
                     "Please contact the author of {app} in case "
                     "of unsolvable problems."
@@ -2177,7 +2179,8 @@ class BaseFrame(wx.Frame):
         try:
             update_func = auto_update.do_update(str(latestversion))
         # Boundary of a user action: any error goes to the user.
-        except Exception as err:  # noqa: BLE001
+        except Exception as err:
+            logger.exception("Auto-update error")
             msgdlg = wx.RichMessageDialog(
                 self,
                 _(
@@ -3369,8 +3372,8 @@ class BaseFrame(wx.Frame):
                 thread.wait(1)
 
         # Thread boundary: log any error, keep the app alive.
-        except Exception as err:  # noqa: BLE001
-            logger.error("NotifyAutomaticError: %s", err)
+        except Exception:
+            logger.exception("NotifyAutomaticError")
 
     def cloud_checker(
         self,
@@ -3519,8 +3522,8 @@ class BaseFrame(wx.Frame):
                     wx.CallAfter(change_bmp, 0)
 
         # Thread boundary: log any error, keep the app alive.
-        except Exception as err:  # noqa: BLE001
-            logger.error("CloudCheckerError: %s", err)
+        except Exception:
+            logger.exception("CloudCheckerError")
 
     def restart(self) -> None:
         """Close the application and restart it.

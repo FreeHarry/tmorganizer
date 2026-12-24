@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import wx
+from ablib.ui.listctrl import EVT_LIST_ITEM_STATE_IMG_CHANGED
 
 from tmorganizer import conf, ui
 from tmorganizer.ui import categorylist, imglib
@@ -59,7 +60,7 @@ class AllocFilterDialog(wx.Dialog):
             ]
         )
         self.categorylist.Bind(
-            categorylist.EVT_LIST_ITEM_STATE_IMG_CHANGED,
+            EVT_LIST_ITEM_STATE_IMG_CHANGED,
             self.item_state_img_changed,
         )
 
