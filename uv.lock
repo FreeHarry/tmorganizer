@@ -1461,7 +1461,6 @@ dependencies = [
     { name = "ablib" },
     { name = "keyring" },
     { name = "psutil" },
-    { name = "pywin32", marker = "sys_platform == 'win32'" },
     { name = "requests" },
     { name = "wxpython" },
 ]
@@ -1510,7 +1509,6 @@ requires-dist = [
     { name = "ablib", editable = "../ablib" },
     { name = "keyring", specifier = ">=25.7.0" },
     { name = "psutil", specifier = ">=7.2.2" },
-    { name = "pywin32", marker = "sys_platform == 'win32'", specifier = ">=312" },
     { name = "requests", specifier = ">=2.34.2" },
     { name = "wxpython", specifier = ">=4.4.0" },
 ]

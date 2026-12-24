@@ -18,7 +18,6 @@ dependencies = [
   "ablib",
   "keyring>=25.7.0",
   "psutil>=7.2.2",
-  "pywin32>=312 ; sys_platform == 'win32'",
   "requests>=2.34.2",
   "wxpython>=4.4.0",
 ]
