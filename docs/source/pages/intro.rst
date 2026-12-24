@@ -75,7 +75,7 @@ allocating, printing, searching and more.
 How do I create and edit a TMO-Project?
 =======================================
 
-#. Be smiling! |smiley.png|
+#. Be smiling! |smiley.svg|
 #. Click on ``File/New`` in the `/pages/elements/menubar`. A new TMO-Project is
    opened.
 #. Afterwards click ``File/Save``. It opens a file dialog. Choose your desired

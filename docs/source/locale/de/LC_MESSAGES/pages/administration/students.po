@@ -71,24 +71,24 @@ msgid "The buttons to the right of the search field allow further filtering."
 msgstr "Die Buttons rechts vom Suchfeld erlauben weitere Filteroptionen."
 
 #: ../../source/pages/administration/students.rst:29
-msgid "|sel-columns.png|"
-msgstr "|sel-columns.png|"
+msgid "|sel-columns.svg|"
+msgstr "|sel-columns.svg|"
 
 #: ../../source/pages/administration/students.rst:30
 msgid "Opens a dialog where you can choose specific filter columns."
 msgstr "Öffnet einen Dialog zur Auswahl der Spalten, die gefiltert werden."
 
 #: ../../source/pages/administration/students.rst:31
-msgid "|global.png| \\| |intern.png| \\| |extern.png|"
-msgstr "|global.png| \\| |intern.png| \\| |extern.png|"
+msgid "|global.svg| \\| |intern.svg| \\| |extern.svg|"
+msgstr "|global.svg| \\| |intern.svg| \\| |extern.svg|"
 
 #: ../../source/pages/administration/students.rst:32
 msgid "Does filter the student scope (All|Intern|Extern)."
 msgstr "Filtert den Teilnehmerbereich (Alle|Intern|Extern)."
 
 #: ../../source/pages/administration/students.rst:33
-msgid "|show-hidden.png| \\| |hide-hidden.png|"
-msgstr "|show-hidden.png| \\| |hide-hidden.png|"
+msgid "|show-hidden.svg| \\| |hide-hidden.svg|"
+msgstr "|show-hidden.svg| \\| |hide-hidden.svg|"
 
 #: ../../source/pages/administration/students.rst:34
 msgid "Show or hide passive students."
@@ -127,40 +127,40 @@ msgid "Symbols"
 msgstr "Symbole"
 
 #: ../../source/pages/administration/students.rst:56
-msgid "|student-male.png|"
-msgstr "|student-male.png|"
+msgid "|student-male.svg|"
+msgstr "|student-male.svg|"
 
 #: ../../source/pages/administration/students.rst:57
 msgid "Student male"
 msgstr "Teilnehmer, männlich"
 
 #: ../../source/pages/administration/students.rst:58
-msgid "|student-female.png|"
-msgstr "|student-female.png|"
+msgid "|student-female.svg|"
+msgstr "|student-female.svg|"
 
 #: ../../source/pages/administration/students.rst:59
 msgid "Student female"
 msgstr "Teilnehmer, weiblich"
 
 #: ../../source/pages/administration/students.rst:60
-msgid "|student.png|"
-msgstr "|student.png|"
+msgid "|student.svg|"
+msgstr "|student.svg|"
 
 #: ../../source/pages/administration/students.rst:61
 msgid "Student undefined"
 msgstr "Teilnehmer, unbestimmt"
 
 #: ../../source/pages/administration/students.rst:62
-msgid "|student-passive.png|"
-msgstr "|student-passive.png|"
+msgid "|student-passive.svg|"
+msgstr "|student-passive.svg|"
 
 #: ../../source/pages/administration/students.rst:63
 msgid "Student passive"
 msgstr "Teilnehmer, passiv"
 
 #: ../../source/pages/administration/students.rst:64
-msgid "|student-archived.png|"
-msgstr "|student-archived.png|"
+msgid "|student-archive.svg|"
+msgstr "|student-archive.svg|"
 
 #: ../../source/pages/administration/students.rst:65
 msgid "Student archived"

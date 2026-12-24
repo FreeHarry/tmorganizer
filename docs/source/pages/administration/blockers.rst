@@ -30,7 +30,7 @@ Symbols
 .. list-table::
    :widths: auto
 
-   * - |mnode-block.png|
+   * - |mnode-block.svg|
      - Blocked meeting
 
 Colours

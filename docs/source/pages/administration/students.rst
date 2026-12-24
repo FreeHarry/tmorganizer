@@ -26,11 +26,11 @@ The buttons to the right of the search field allow further filtering.
 .. list-table::
    :widths: auto
 
-   * - |sel-columns.png|
+   * - |sel-columns.svg|
      - Opens a dialog where you can choose specific filter columns.
-   * - |global.png| \| |intern.png| \| |extern.png|
+   * - |global.svg| \| |intern.svg| \| |extern.svg|
      - Does filter the student scope (All|Intern|Extern).
-   * - |show-hidden.png| \| |hide-hidden.png|
+   * - |show-hidden.svg| \| |hide-hidden.svg|
      - Show or hide passive students.
 
 Context menu
@@ -53,15 +53,15 @@ Symbols
 .. list-table::
    :widths: auto
 
-   * - |student-male.png|
+   * - |student-male.svg|
      - Student male
-   * - |student-female.png|
+   * - |student-female.svg|
      - Student female
-   * - |student.png|
+   * - |student.svg|
      - Student undefined
-   * - |student-passive.png|
+   * - |student-passive.svg|
      - Student passive
-   * - |student-archived.png|
+   * - |student-archive.svg|
      - Student archived
 
 Colours

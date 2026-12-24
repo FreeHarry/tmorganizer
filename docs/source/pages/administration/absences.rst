@@ -29,15 +29,15 @@ Symbols
 .. list-table::
    :widths: auto
 
-   * - |student-male.png|
+   * - |student-male.svg|
      - Student male
-   * - |student-female.png|
+   * - |student-female.svg|
      - Student female
-   * - |student.png|
+   * - |student.svg|
      - Student undefined
-   * - |student-passive.png|
+   * - |student-passive.svg|
      - Student passive
-   * - |student-archived.png|
+   * - |student-archive.svg|
      - Student archived
 
 Colours

@@ -220,8 +220,8 @@ msgid "How do I create and edit a TMO-Project?"
 msgstr "Wie beginnt und bearbeitet man ein TMO-Projekt?"
 
 #: ../../source/pages/intro.rst:76
-msgid "Be smiling! |smiley.png|"
-msgstr "Bleibe fröhlich und gelassen! |smiley.png|"
+msgid "Be smiling! |smiley.svg|"
+msgstr "Bleibe fröhlich und gelassen! |smiley.svg|"
 
 #: ../../source/pages/intro.rst:77
 msgid ""

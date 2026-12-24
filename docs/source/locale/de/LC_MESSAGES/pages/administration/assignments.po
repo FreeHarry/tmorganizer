@@ -75,32 +75,32 @@ msgid "Symbols"
 msgstr "Symbole"
 
 #: ../../source/pages/administration/assignments.rst:32
-msgid "|mnode.png|"
-msgstr "|mnode.png|"
+msgid "|mnode.svg|"
+msgstr "|mnode.svg|"
 
 #: ../../source/pages/administration/assignments.rst:33
 msgid "Meeting node"
 msgstr "Zusammenkunftsknoten"
 
 #: ../../source/pages/administration/assignments.rst:34
-msgid "|node.png|"
-msgstr "|node.png|"
+msgid "|node.svg|"
+msgstr "|node.svg|"
 
 #: ../../source/pages/administration/assignments.rst:35
 msgid "Folder node"
 msgstr "Ordnerknoten"
 
 #: ../../source/pages/administration/assignments.rst:36
-msgid "|jnode-std.png|"
-msgstr "|jnode-std.png|"
+msgid "|jnode-std.svg|"
+msgstr "|jnode-std.svg|"
 
 #: ../../source/pages/administration/assignments.rst:37
 msgid "Assignment node"
 msgstr "Aufgabeknoten"
 
 #: ../../source/pages/administration/assignments.rst:38
-msgid "|jnode-room1.png|"
-msgstr "|jnode-room1.png|"
+msgid "|jnode-room2.svg|"
+msgstr "|jnode-room2.svg|"
 
 #: ../../source/pages/administration/assignments.rst:39
 msgid ""
@@ -108,8 +108,8 @@ msgid ""
 msgstr "Aufgabenknoten; dupliziert für weiteren Raum (drei sind maximal möglich)."
 
 #: ../../source/pages/administration/assignments.rst:41
-msgid "|link-symbol.png|"
-msgstr "|link-symbol.png|"
+msgid "|link-symbol.svg|"
+msgstr "|link-symbol.svg|"
 
 #: ../../source/pages/administration/assignments.rst:42
 msgid ""
@@ -120,8 +120,8 @@ msgstr ""
 "Assistent zu kennzeichnen."
 
 #: ../../source/pages/administration/assignments.rst:44
-msgid "|block-symbol.png|"
-msgstr "|block-symbol.png|"
+msgid "|block-symbol.svg|"
+msgstr "|block-symbol.svg|"
 
 #: ../../source/pages/administration/assignments.rst:45
 msgid ""

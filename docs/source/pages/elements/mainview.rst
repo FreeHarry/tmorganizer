@@ -50,19 +50,19 @@ Symbols
 .. list-table::
    :widths: auto
 
-   * - |mnode.png|
+   * - |mnode.svg|
      - Meeting node
-   * - |node.png|
+   * - |node.svg|
      - Folder node
-   * - |jnode-std.png|
+   * - |jnode-std.svg|
      - Assignment node
-   * - |jnode-room1.png|
+   * - |jnode-room2.svg|
      - Assignment node; duplicated for an additional room (maximum 3 are
        permitted).
-   * - |link-symbol.png|
+   * - |link-symbol.svg|
      - Shortcut; combined with one of the symbols above, for identifying an
        allocation as assistant.
-   * - |block-symbol.png|
+   * - |block-symbol.svg|
      - Blocker; combined with one of the symbols above. The current meeting is
        locked within the `/pages/administration/blockers`.
 
@@ -153,11 +153,11 @@ Selection mode
 .. list-table::
    :widths: auto
 
-   * - |box-include.png|
+   * - |box-include.svg|
      - The group or type is included.
-   * - |box-exclude.png|
+   * - |box-exclude.svg|
      - The group or type is excluded.
-   * - |box-empty.png|
+   * - |box-empty.svg|
      - The group or type is ignored.
 
 Pressing the ``CTRL`` key simultaneously while selecting one of the check boxes will
@@ -169,9 +169,9 @@ Logical operators
 .. list-table::
    :widths: auto
 
-   * - |logical-or.png|
+   * - |logical-or.svg|
      - The selected student groups are combined with the logical ``OR``.
-   * - |logical-and.png|
+   * - |logical-and.svg|
      - The selected student groups are combined with the logical ``AND``.
 
 Additional options
@@ -180,13 +180,13 @@ Additional options
 .. list-table::
    :widths: auto
 
-   * - |global.png| \| |intern.png| \| |extern.png|
+   * - |global.svg| \| |intern.svg| \| |extern.svg|
      - Does filter the student scope (All|Intern|Extern).
-   * - |group.png| \| |student-male.png| \| |student-female.png|
+   * - |group-male_female.svg| \| |student-male.svg| \| |student-female.svg|
      - Does filter the student gender (All|Male|Female).
-   * - |show-hidden.png| \| |hide-hidden.png|
+   * - |show-hidden.svg| \| |hide-hidden.svg|
      - Show or hide passive students.
-   * - |clear.png|
+   * - |clear.svg|
      - Reset all filters.
 
 Assignment list
@@ -364,14 +364,14 @@ The Warning list have a specific differentiation. Here is the symbolism:
 .. list-table::
    :widths: auto
 
-   * - |warn-period.png|
+   * - |warn-period.svg|
      - Name is within the warning period.
-   * - |warn-family.png|
+   * - |warn-family.svg|
      - Family name is already allocated at the same day.
-   * - |warn-absence.png|
+   * - |warn-absence.svg|
      - Student is absent.
-   * - |alloc-hint.png|
+   * - |alloc-hint.svg|
      - Allocation note for the student.
-   * - |link-symbol.png|
+   * - |link-symbol.svg|
      - Link; combined with one of the symbols above, for identifying an
        allocation as assistant.

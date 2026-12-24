@@ -122,32 +122,32 @@ msgid "Symbols"
 msgstr "Symbole"
 
 #: ../../source/pages/elements/mainview.rst:53
-msgid "|mnode.png|"
-msgstr "|mnode.png|"
+msgid "|mnode.svg|"
+msgstr "|mnode.svg|"
 
 #: ../../source/pages/elements/mainview.rst:54
 msgid "Meeting node"
 msgstr "Zusammenkunftsknoten"
 
 #: ../../source/pages/elements/mainview.rst:55
-msgid "|node.png|"
-msgstr "|node.png|"
+msgid "|node.svg|"
+msgstr "|node.svg|"
 
 #: ../../source/pages/elements/mainview.rst:56
 msgid "Folder node"
 msgstr "Ordnerknoten"
 
 #: ../../source/pages/elements/mainview.rst:57
-msgid "|jnode-std.png|"
-msgstr "|jnode-std.png|"
+msgid "|jnode-std.svg|"
+msgstr "|jnode-std.svg|"
 
 #: ../../source/pages/elements/mainview.rst:58
 msgid "Assignment node"
 msgstr "Aufgabeknoten"
 
 #: ../../source/pages/elements/mainview.rst:59
-msgid "|jnode-room1.png|"
-msgstr "|jnode-room1.png|"
+msgid "|jnode-room2.svg|"
+msgstr "|jnode-room2.svg|"
 
 #: ../../source/pages/elements/mainview.rst:60
 msgid ""
@@ -156,8 +156,8 @@ msgstr "Aufgabenknoten; dupliziert für weiteren Raum (drei sind maximal möglic
 
 #: ../../source/pages/elements/mainview.rst:62
 #: ../../source/pages/elements/mainview.rst:375
-msgid "|link-symbol.png|"
-msgstr "|link-symbol.png|"
+msgid "|link-symbol.svg|"
+msgstr "|link-symbol.svg|"
 
 #: ../../source/pages/elements/mainview.rst:63
 msgid ""
@@ -168,8 +168,8 @@ msgstr ""
 "Assistent zu kennzeichnen."
 
 #: ../../source/pages/elements/mainview.rst:65
-msgid "|block-symbol.png|"
-msgstr "|block-symbol.png|"
+msgid "|block-symbol.svg|"
+msgstr "|block-symbol.svg|"
 
 #: ../../source/pages/elements/mainview.rst:66
 msgid ""
@@ -365,24 +365,24 @@ msgid "Selection mode"
 msgstr "Selektionsmodus"
 
 #: ../../source/pages/elements/mainview.rst:156
-msgid "|box-include.png|"
-msgstr "|box-include.png|"
+msgid "|box-include.svg|"
+msgstr "|box-include.svg|"
 
 #: ../../source/pages/elements/mainview.rst:157
 msgid "The group or type is included."
 msgstr "Die Gruppe oder der Typ wird eingeschlossen."
 
 #: ../../source/pages/elements/mainview.rst:158
-msgid "|box-exclude.png|"
-msgstr "|box-exclude.png|"
+msgid "|box-exclude.svg|"
+msgstr "|box-exclude.svg|"
 
 #: ../../source/pages/elements/mainview.rst:159
 msgid "The group or type is excluded."
 msgstr "Die Gruppe oder der Typ wird ausgeschlossen."
 
 #: ../../source/pages/elements/mainview.rst:160
-msgid "|box-empty.png|"
-msgstr "|box-empty.png|"
+msgid "|box-empty.svg|"
+msgstr "|box-empty.svg|"
 
 #: ../../source/pages/elements/mainview.rst:161
 msgid "The group or type is ignored."
@@ -401,16 +401,16 @@ msgid "Logical operators"
 msgstr "Logische Operatoren"
 
 #: ../../source/pages/elements/mainview.rst:172
-msgid "|logical-or.png|"
-msgstr "|logical-or.png|"
+msgid "|logical-or.svg|"
+msgstr "|logical-or.svg|"
 
 #: ../../source/pages/elements/mainview.rst:173
 msgid "The selected student groups are combined with the logical ``OR``."
 msgstr "Die selektierten Teilnehmergruppen werden mit logischem ``OR`` kombiniert."
 
 #: ../../source/pages/elements/mainview.rst:174
-msgid "|logical-and.png|"
-msgstr "|logical-and.png|"
+msgid "|logical-and.svg|"
+msgstr "|logical-and.svg|"
 
 #: ../../source/pages/elements/mainview.rst:175
 msgid "The selected student groups are combined with the logical ``AND``."
@@ -422,32 +422,32 @@ msgid "Additional options"
 msgstr "Weitere Optionen"
 
 #: ../../source/pages/elements/mainview.rst:183
-msgid "|global.png| \\| |intern.png| \\| |extern.png|"
-msgstr "|global.png| \\| |intern.png| \\| |extern.png|"
+msgid "|global.svg| \\| |intern.svg| \\| |extern.svg|"
+msgstr "|global.svg| \\| |intern.svg| \\| |extern.svg|"
 
 #: ../../source/pages/elements/mainview.rst:184
 msgid "Does filter the student scope (All|Intern|Extern)."
 msgstr "Filtert den Teilnehmerbereich (Alle|Männlich|Weiblich)."
 
 #: ../../source/pages/elements/mainview.rst:185
-msgid "|group.png| \\| |student-male.png| \\| |student-female.png|"
-msgstr "|group.png| \\| |student-male.png| \\| |student-female.png|"
+msgid "|group-male_female.svg| \\| |student-male.svg| \\| |student-female.svg|"
+msgstr "|group-male_female.svg| \\| |student-male.svg| \\| |student-female.svg|"
 
 #: ../../source/pages/elements/mainview.rst:186
 msgid "Does filter the student gender (All|Male|Female)."
 msgstr "Filtert das Geschlecht der Teilnehmer (Alle|Männlich|Weiblich)."
 
 #: ../../source/pages/elements/mainview.rst:187
-msgid "|show-hidden.png| \\| |hide-hidden.png|"
-msgstr "|show-hidden.png| \\| |hide-hidden.png|"
+msgid "|show-hidden.svg| \\| |hide-hidden.svg|"
+msgstr "|show-hidden.svg| \\| |hide-hidden.svg|"
 
 #: ../../source/pages/elements/mainview.rst:188
 msgid "Show or hide passive students."
 msgstr "Ein- oder Ausblenden passiver Teilnehmer."
 
 #: ../../source/pages/elements/mainview.rst:189
-msgid "|clear.png|"
-msgstr "|clear.png|"
+msgid "|clear.svg|"
+msgstr "|clear.svg|"
 
 #: ../../source/pages/elements/mainview.rst:190
 msgid "Reset all filters."
@@ -802,32 +802,32 @@ msgstr ""
 "Symbolik:"
 
 #: ../../source/pages/elements/mainview.rst:367
-msgid "|warn-period.png|"
-msgstr "|warn-period.png|"
+msgid "|warn-period.svg|"
+msgstr "|warn-period.svg|"
 
 #: ../../source/pages/elements/mainview.rst:368
 msgid "Name is within the warning period."
 msgstr "Name existiert innerhalb des Warnzeitraums."
 
 #: ../../source/pages/elements/mainview.rst:369
-msgid "|warn-family.png|"
-msgstr "|warn-family.png|"
+msgid "|warn-family.svg|"
+msgstr "|warn-family.svg|"
 
 #: ../../source/pages/elements/mainview.rst:370
 msgid "Family name is already allocated at the same day."
 msgstr "Familienname existiert bereits am selben Tag."
 
 #: ../../source/pages/elements/mainview.rst:371
-msgid "|warn-absence.png|"
-msgstr "|warn-absence.png|"
+msgid "|warn-absence.svg|"
+msgstr "|warn-absence.svg|"
 
 #: ../../source/pages/elements/mainview.rst:372
 msgid "Student is absent."
 msgstr "Teilnehmer ist abwesend."
 
 #: ../../source/pages/elements/mainview.rst:373
-msgid "|alloc-hint.png|"
-msgstr "|alloc-hint.png|"
+msgid "|alloc-hint.svg|"
+msgstr "|alloc-hint.svg|"
 
 #: ../../source/pages/elements/mainview.rst:374
 msgid "Allocation note for the student."

@@ -38,71 +38,69 @@
 .. Define globally used images.
 .. Usage: |Image_name|
 
-.. |alloc-hint.png|        image:: /images/alloc-hint.png
+.. |alloc-hint.svg|        image:: /images/alloc-hint.svg
    :alt:
-.. |assistant.png|         image:: /images/assistant.png
+.. |block-symbol.svg|      image:: /images/block-symbol.svg
    :alt:
-.. |block-symbol.png|      image:: /images/block-symbol.png
+.. |box-empty.svg|         image:: /images/box-empty.svg
    :alt:
-.. |box-empty.png|         image:: /images/box-empty.png
+.. |box-exclude.svg|       image:: /images/box-exclude.svg
    :alt:
-.. |box-exclude.png|       image:: /images/box-exclude.png
+.. |box-include.svg|       image:: /images/box-include.svg
    :alt:
-.. |box-include.png|       image:: /images/box-include.png
+.. |clear.svg|             image:: /images/clear.svg
    :alt:
-.. |clear.png|             image:: /images/clear.png
+.. |extern.svg|            image:: /images/extern.svg
    :alt:
-.. |extern.png|            image:: /images/extern.png
+.. |global.svg|            image:: /images/global.svg
    :alt:
-.. |global.png|            image:: /images/global.png
+.. |group-male_female.svg| image:: /images/group-male_female.svg
    :alt:
-.. |group.png|             image:: /images/group.png
+.. |hide-hidden.svg|       image:: /images/hide-hidden.svg
    :alt:
-.. |hide-hidden.png|       image:: /images/hide-hidden.png
+.. |intern.svg|            image:: /images/intern.svg
    :alt:
-.. |intern.png|            image:: /images/intern.png
+.. |jnode-room2.svg|       image:: /images/jnode-room2.svg
    :alt:
-.. |jnode-room1.png|       image:: /images/jnode-room1.png
+.. |jnode-std.svg|         image:: /images/jnode-std.svg
    :alt:
-.. |jnode-std.png|         image:: /images/jnode-std.png
+.. |link-symbol.svg|       image:: /images/link-symbol.svg
    :alt:
-.. |link-symbol.png|       image:: /images/link-symbol.png
+.. |logical-and.svg|       image:: /images/logical-and.svg
    :alt:
-.. |logical-and.png|       image:: /images/logical-and.png
+.. |logical-or.svg|        image:: /images/logical-or.svg
    :alt:
-.. |logical-or.png|        image:: /images/logical-or.png
+.. |mnode-block.svg|       image:: /images/mnode-block.svg
    :alt:
-.. |mnode-block.png|       image:: /images/mnode-block.png
+.. |mnode.svg|             image:: /images/mnode.svg
    :alt:
-.. |mnode.png|             image:: /images/mnode.png
+.. |node.svg|              image:: /images/node.svg
    :alt:
-.. |node.png|              image:: /images/node.png
+.. |sel-columns.svg|       image:: /images/sel-columns.svg
    :alt:
-.. |sel-columns.png|       image:: /images/sel-columns.png
+.. |show-hidden.svg|       image:: /images/show-hidden.svg
    :alt:
-.. |show-hidden.png|       image:: /images/show-hidden.png
+.. |smiley.svg|            image:: /images/smiley.svg
    :alt:
-.. |smiley.png|            image:: /images/smiley.png
+.. |student-archive.svg|   image:: /images/student-archive.svg
    :alt:
-.. |student-archived.png|  image:: /images/student-archived.png
+.. |student-female.svg|    image:: /images/student-female.svg
    :alt:
-.. |student-female.png|    image:: /images/student-female.png
+.. |student-male.svg|      image:: /images/student-male.svg
    :alt:
-.. |student-male.png|      image:: /images/student-male.png
+.. |student-passive.svg|   image:: /images/student-passive.svg
    :alt:
-.. |student-passive.png|   image:: /images/student-passive.png
+.. |student.svg|           image:: /images/student.svg
    :alt:
-.. |student.png|           image:: /images/student.png
+.. |warn-absence.svg|      image:: /images/warn-absence.svg
    :alt:
-.. |warn-absence.png|      image:: /images/warn-absence.png
+.. |warn-family.svg|       image:: /images/warn-family.svg
    :alt:
-.. |warn-family.png|       image:: /images/warn-family.png
+.. |warn-period.svg|       image:: /images/warn-period.svg
    :alt:
-.. |warn-period.png|       image:: /images/warn-period.png
+.. |write-off.svg|         image:: /images/write-off.svg
    :alt:
-.. |write-off.png|         image:: /images/write-off.png
+.. |write-on.svg|          image:: /images/write-on.svg
    :alt:
-.. |write-on.png|          image:: /images/write-on.png
-   :alt:
-.. |write-refresh.png|     image:: /images/write-refresh.png
+.. |write-refresh.svg|     image:: /images/write-refresh.svg
    :alt:

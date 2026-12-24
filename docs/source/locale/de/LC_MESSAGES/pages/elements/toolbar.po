@@ -440,24 +440,24 @@ msgid "Symbols"
 msgstr "Symbolik"
 
 #: ../../source/pages/elements/toolbar.rst:208
-msgid "|write-refresh.png|"
-msgstr "|write-refresh.png|"
+msgid "|write-refresh.svg|"
+msgstr "|write-refresh.svg|"
 
 #: ../../source/pages/elements/toolbar.rst:209
 msgid "The permission check is currently running (it needs max. 20 seconds)."
 msgstr "Die Schreibberechtigungen werden gerade geprüft (benötigt max. 20 Sekunden)."
 
 #: ../../source/pages/elements/toolbar.rst:210
-msgid "|write-off.png|"
-msgstr "|write-off.png|"
+msgid "|write-off.svg|"
+msgstr "|write-off.svg|"
 
 #: ../../source/pages/elements/toolbar.rst:211
 msgid "You have only read permissions."
 msgstr "Es besteht nur Lesezugriff."
 
 #: ../../source/pages/elements/toolbar.rst:212
-msgid "|write-on.png|"
-msgstr "|write-on.png|"
+msgid "|write-on.svg|"
+msgstr "|write-on.svg|"
 
 #: ../../source/pages/elements/toolbar.rst:213
 msgid "You have write permissions and can modify the project."

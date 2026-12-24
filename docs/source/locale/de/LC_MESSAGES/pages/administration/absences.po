@@ -76,40 +76,40 @@ msgid "Symbols"
 msgstr "Symbole"
 
 #: ../../source/pages/administration/absences.rst:32
-msgid "|student-male.png|"
-msgstr "|student-male.png|"
+msgid "|student-male.svg|"
+msgstr "|student-male.svg|"
 
 #: ../../source/pages/administration/absences.rst:33
 msgid "Student male"
 msgstr "Teilnehmer, männlich"
 
 #: ../../source/pages/administration/absences.rst:34
-msgid "|student-female.png|"
-msgstr "|student-female.png|"
+msgid "|student-female.svg|"
+msgstr "|student-female.svg|"
 
 #: ../../source/pages/administration/absences.rst:35
 msgid "Student female"
 msgstr "Teilnehmer, weiblich"
 
 #: ../../source/pages/administration/absences.rst:36
-msgid "|student.png|"
-msgstr "|student.png|"
+msgid "|student.svg|"
+msgstr "|student.svg|"
 
 #: ../../source/pages/administration/absences.rst:37
 msgid "Student undefined"
 msgstr "Teilnehmer, unbestimmt"
 
 #: ../../source/pages/administration/absences.rst:38
-msgid "|student-passive.png|"
-msgstr "|student-passive.png|"
+msgid "|student-passive.svg|"
+msgstr "|student-passive.svg|"
 
 #: ../../source/pages/administration/absences.rst:39
 msgid "Student passive"
 msgstr "Teilnehmer, passiv"
 
 #: ../../source/pages/administration/absences.rst:40
-msgid "|student-archived.png|"
-msgstr "|student-archived.png|"
+msgid "|student-archive.svg|"
+msgstr "|student-archive.svg|"
 
 #: ../../source/pages/administration/absences.rst:41
 msgid "Student archived"

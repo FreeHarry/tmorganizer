@@ -29,19 +29,19 @@ Symbols
 .. list-table::
    :widths: auto
 
-   * - |mnode.png|
+   * - |mnode.svg|
      - Meeting node
-   * - |node.png|
+   * - |node.svg|
      - Folder node
-   * - |jnode-std.png|
+   * - |jnode-std.svg|
      - Assignment node
-   * - |jnode-room1.png|
+   * - |jnode-room2.svg|
      - Assignment node; duplicated for an additional room (maximum 3 are
        permitted).
-   * - |link-symbol.png|
+   * - |link-symbol.svg|
      - Shortcut; combined with one of the symbols above, for identifying an
        allocation as assistant.
-   * - |block-symbol.png|
+   * - |block-symbol.svg|
      - Blocker; combined with one of the symbols above. The current meeting is
        locked with a `blocker </pages/administration/blockers>`.
 

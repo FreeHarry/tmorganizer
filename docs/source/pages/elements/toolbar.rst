@@ -205,9 +205,9 @@ Symbols
 .. list-table::
    :widths: auto
 
-   * - |write-refresh.png|
+   * - |write-refresh.svg|
      - The permission check is currently running (it needs max. 20 seconds).
-   * - |write-off.png|
+   * - |write-off.svg|
      - You have only read permissions.
-   * - |write-on.png|
+   * - |write-on.svg|
      - You have write permissions and can modify the project.

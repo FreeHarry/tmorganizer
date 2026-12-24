@@ -80,8 +80,8 @@ msgid "Symbols"
 msgstr "Symbole"
 
 #: ../../source/pages/administration/blockers.rst:33
-msgid "|mnode-block.png|"
-msgstr "|mnode-block.png|"
+msgid "|mnode-block.svg|"
+msgstr "|mnode-block.svg|"
 
 #: ../../source/pages/administration/blockers.rst:34
 msgid "Blocked meeting"
