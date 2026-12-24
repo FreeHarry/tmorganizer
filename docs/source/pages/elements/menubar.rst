@@ -62,9 +62,6 @@ choose in the opening Print dialog.
      - Allows to limit the print range by selecting a start and end date. If you
        haven't selected any object yet, this option will automatically be
        executed. Afterwards the same happens as in option 1.
-   * - Save as XML file
-     - Saves the selected data directly into a xml-file. The Print dialog isn't
-       opened.
 
 Project info
 ------------

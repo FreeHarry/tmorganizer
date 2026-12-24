@@ -57,7 +57,8 @@ uv run tmorganizer
 | Quality gate (format, lint, docstrings, types, tests) | `uv run dev/check.py` |
 | Apply format and lint fixes | `uv run dev/check.py --fix` |
 | Single test | `uv run pytest tests/test_x.py::test_y` |
-| Fetch the PDF converters for printing | `uv run dev/fetch_assets.py` |
+| Fetch the files for the Windows build | `uv run dev/fetch_assets.py` |
+| Update the template translations | `uv run dev/update_po.py` |
 | Build the website | `uv run dev/build_site.py` |
 | Build all packages | `uv run buildpkg .` |
 
@@ -87,7 +88,6 @@ Building, translating and releasing are described on the page
 
 Bundled third-party software has its own licence:
 
-- Apache FOP: Apache License 2.0
-- Saxon-HE: Mozilla Public License 2.0
+- WeasyPrint: BSD 3-Clause; its Windows version also contains Python and
+  libraries like Pango and GLib under their own licences
 - Microsoft Visual C++ Redistributable: Microsoft licence terms
-- GNU FreeFont (`FreeMono.ttf`): GPL 3 or later, with font exception

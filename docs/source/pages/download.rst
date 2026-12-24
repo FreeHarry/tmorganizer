@@ -44,7 +44,4 @@ System requirements
 
 - Windows 10 or later with 64-bit architecture. On Linux, the program can be
   run from its source code, see `/pages/development`.
-- `Java <https://java.com/>`_ for printing. The converters `FOP
-  <https://xmlgraphics.apache.org/fop/>`_ and `Saxon-HE
-  <https://www.saxonica.com/>`_ are included in the installation.
 - A PDF reader that opens files with the extension ``.pdf``.

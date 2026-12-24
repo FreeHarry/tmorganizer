@@ -21,16 +21,16 @@ Install `Poedit <https://poedit.net>`_ for the ``.po`` files.
      - Files
    * - User interface
      - ``src/tmorganizer/locale/<language>/LC_MESSAGES/tmorganizer.po``
-   * - Messages and information texts
-     - ``src/tmorganizer/config/schemes/<language>/``
-   * - Print templates
-     - ``src/tmorganizer/templates/messages.xml``
+   * - Print templates, messages and information texts
+     - ``src/tmorganizer/locale/<language>/LC_MESSAGES/templates.po``
    * - Manual and website
      - ``docs/source/locale/<language>/LC_MESSAGES/``
 
 - Never translate variables: words with a leading ``$`` or ``%`` and words in
   curly brackets ``{}``.
 - Keep line breaks and the approximate length of the source text.
+- After changing a template or ``templates.po``, run
+  ``uv run dev/update_po.py``. It updates and compiles the files.
 
 Documentation and website
 =========================

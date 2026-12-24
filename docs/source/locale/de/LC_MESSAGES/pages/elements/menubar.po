@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 16:07+0100\n"
+"POT-Creation-Date: 2026-12-24 16:45+0100\n"
 "PO-Revision-Date: 2025-02-01 20:03+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language: de\n"
@@ -19,11 +19,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/pages/elements/menubar.rst:3
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:3
 msgid "Menubar"
 msgstr "Menübar"
 
-#: ../../source/pages/elements/menubar.rst:5
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:5
 msgid ""
 "The Menubar offers a fast and clearly arranged access to many important functions"
 " of the TMOrganizer."
@@ -31,16 +31,16 @@ msgstr ""
 "Die Menübar bietet schnellen und übersichtlichen Zugriff auf viele wichtige "
 "Funktionen des TMOrganizer."
 
-#: ../../source/pages/elements/menubar.rst:9
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:9
 msgid "File"
 msgstr "Datei"
 
-#: ../../source/pages/elements/menubar.rst:12
-#: ../../source/pages/elements/menubar.rst:247
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:12
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:244
 msgid "New"
 msgstr "Neu"
 
-#: ../../source/pages/elements/menubar.rst:14
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:14
 msgid ""
 "Opens a new project. An already opened project will be closed during this process"
 " - including a user query for potential changes."
@@ -49,31 +49,31 @@ msgstr ""
 "geschlossen. Wurden Änderungen vorgenommen, wird vor dem Schließen zum Speichern "
 "nachgefragt."
 
-#: ../../source/pages/elements/menubar.rst:18
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:18
 msgid "Open"
 msgstr "Öffnen"
 
-#: ../../source/pages/elements/menubar.rst:20
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:20
 msgid ""
 "Opens an already existing project from a data storage device with a file-open-"
 "dialog."
 msgstr "Öffnet ein schon vorhandenes Projekt über einen Datei-Auswahl-Dialog."
 
-#: ../../source/pages/elements/menubar.rst:24
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:24
 msgid "Close"
 msgstr "Schließen"
 
-#: ../../source/pages/elements/menubar.rst:26
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:26
 msgid "Closes the current project and asks to save changes - if there are any."
 msgstr ""
 "Schließt das aktuell geöffnete Projekt. Wurden Änderungen vorgenommen, wird vor "
 "dem Schließen zum Speichern nachgefragt."
 
-#: ../../source/pages/elements/menubar.rst:29
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:29
 msgid "Save"
 msgstr "Speichern"
 
-#: ../../source/pages/elements/menubar.rst:31
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:31
 msgid ""
 "Saves the opened project and its changes to its current data storage device path."
 " The file extension (``.tmo``) is added automatically."
@@ -81,11 +81,11 @@ msgstr ""
 "Speichert das aktuell geöffnete Projekt über einen Datei-Speichern-Dialog. Die "
 "Dateiendung (.tmo) wird automatisch angehängt."
 
-#: ../../source/pages/elements/menubar.rst:35
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:35
 msgid "Save as"
 msgstr "Speichern unter"
 
-#: ../../source/pages/elements/menubar.rst:37
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:37
 msgid ""
 "Allows to save the opened project on a specific data storage device path. It "
 "shows a file-save-dialog, and you can give it a new name and path. The file "
@@ -95,12 +95,12 @@ msgstr ""
 "einem neuen Namen. Ist das Projekt bereits vorhanden wird es dabei an den neuen "
 "Speicherort kopiert. Die Dateiendung (``.tmo``) wird automatisch angehängt."
 
-#: ../../source/pages/elements/menubar.rst:44
-#: ../../source/pages/elements/menubar.rst:53
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:44
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:53
 msgid "Print"
 msgstr "Drucken"
 
-#: ../../source/pages/elements/menubar.rst:46
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:46
 msgid ""
 "Prints the selected objects. For the representation `Print templates "
 "</pages/configuration/printing>` are used, which you can choose in the opening "
@@ -109,7 +109,7 @@ msgstr ""
 "Druckt die markierten Objekte. Für die Darstellung der Objekte werden "
 "`Druckvorlagen </pages/configuration/printing>` verwendet."
 
-#: ../../source/pages/elements/menubar.rst:54
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:54
 msgid ""
 "Opens the Print dialog for selecting a print template. Here you can select the "
 "print template and it is possible to define a specific output path (right mouse "
@@ -126,11 +126,11 @@ msgstr ""
 "gedruckt werden sollen. Auch das Eingrenzen der zu druckenden Aufgabentypen ist "
 "möglich. Anschließend wird der Druck gestartet."
 
-#: ../../source/pages/elements/menubar.rst:61
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:61
 msgid "Print range"
 msgstr "Druckbereich"
 
-#: ../../source/pages/elements/menubar.rst:62
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:62
 msgid ""
 "Allows to limit the print range by selecting a start and end date. If you haven't"
 " selected any object yet, this option will automatically be executed. Afterwards "
@@ -140,29 +140,19 @@ msgstr ""
 "Enddatum eingrenzen. Wurde kein Objekt zum Drucken ausgewählt, erscheint sie "
 "automatisch. Danach geschieht dasselbe wie in Option 1."
 
-#: ../../source/pages/elements/menubar.rst:65
-msgid "Save as XML file"
-msgstr "Als XML-Datei speichern"
-
-#: ../../source/pages/elements/menubar.rst:66
-msgid "Saves the selected data directly into a xml-file. The Print dialog isn't opened."
-msgstr ""
-"Erlaubt es die selektierten Daten direkt als XML-Datei abzuspeichern. Der "
-"Druckdialog wird nicht geöffnet."
-
-#: ../../source/pages/elements/menubar.rst:70
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:67
 msgid "Project info"
 msgstr "Projektinformation"
 
-#: ../../source/pages/elements/menubar.rst:72
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:69
 msgid "Shows a detailed summary about the current project and its contents."
 msgstr "Zeigt eine detaillierte Zusammenfassung über das Projekt und dessen Inhalt."
 
-#: ../../source/pages/elements/menubar.rst:77
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:74
 msgid "Project properties"
 msgstr "Projekteigenschaften"
 
-#: ../../source/pages/elements/menubar.rst:79
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:76
 msgid ""
 "Opens the Project properties. Here you can view and edit the global project "
 "information. The data or information is stored together with the current opened "
@@ -171,19 +161,19 @@ msgstr ""
 "Öffnet die Projekteigenschaften. Diese globale Informationen werden direkt zum "
 "aktuell geöffneten TMO-Projekt abgespeichert."
 
-#: ../../source/pages/elements/menubar.rst:84
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:81
 msgid "General"
 msgstr "Allgemein"
 
-#: ../../source/pages/elements/menubar.rst:86
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:83
 msgid "Set general information about the current TMO-Project."
 msgstr "Gib hier die allgemeinen Informationen zum aktuellen TMO-Projekt ein."
 
-#: ../../source/pages/elements/menubar.rst:89
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:86
 msgid "Categories"
 msgstr "Kategorien"
 
-#: ../../source/pages/elements/menubar.rst:91
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:88
 msgid ""
 "This tab contains the student groups, assignment types and assistant types (for a"
 " brief description see below). Some defaults exist already; identifiable by the "
@@ -198,7 +188,7 @@ msgstr ""
 "wieder entfernen. Wird eine Gruppe oder ein Typ geändert oder gelöscht werden "
 "alle bestehenden Daten entsprechend automatisch angepasst."
 
-#: ../../source/pages/elements/menubar.rst:97
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:94
 msgid ""
 "By removing the check mark you can switch off a group or type if you don't want "
 "to use it currently. The group or type will be hidden in all corresponding "
@@ -209,11 +199,11 @@ msgstr ""
 "Typ erscheint dann nicht mehr in den entsprechenden Dialogen. Man kann sie "
 "natürlich jederzeit wieder dazu schalten."
 
-#: ../../source/pages/elements/menubar.rst:102
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:99
 msgid "Student groups"
 msgstr "Teilnehmergruppen"
 
-#: ../../source/pages/elements/menubar.rst:104
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:101
 msgid ""
 "Defines the groups you can allocate to a student in the "
 "`/pages/administration/students`. This will make the allocation process later on "
@@ -226,11 +216,11 @@ msgstr ""
 "der `/pages/elements/mainview` hat man die Möglichkeit nach diesen Gruppen zu "
 "filtern."
 
-#: ../../source/pages/elements/menubar.rst:110
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:107
 msgid "Assignment types"
 msgstr "Aufgabentypen"
 
-#: ../../source/pages/elements/menubar.rst:112
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:109
 msgid ""
 "Defines the types you can set when allocating assignments. It makes it possible "
 "to categorize the assignments. It is convenient for many operations later in the "
@@ -242,11 +232,11 @@ msgstr ""
 "praktikabler, z.B. beim Filtern in der Teilnehmerliste der "
 "`/pages/elements/mainview` oder beim Drucken."
 
-#: ../../source/pages/elements/menubar.rst:118
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:115
 msgid "Assistant types"
 msgstr "Assistenttypen"
 
-#: ../../source/pages/elements/menubar.rst:120
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:117
 msgid ""
 "Defines the types you can set for an assistant. It is also possible to filter for"
 " it in the Student list of the `/pages/elements/mainview`."
@@ -255,11 +245,11 @@ msgstr ""
 "diesen kann in der Teilnehmerliste der `/pages/elements/mainview` gefiltert "
 "werden."
 
-#: ../../source/pages/elements/menubar.rst:124
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:121
 msgid "Studies"
 msgstr "Lerneinheiten"
 
-#: ../../source/pages/elements/menubar.rst:126
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:123
 msgid ""
 "Here you can record the titles/themes of the single studies in dependency to its "
 "source. Define one study per line. These will be used later in the program or at "
@@ -271,7 +261,7 @@ msgstr ""
 "werden dann im Programm und beim Drucken verwendet. Bleibt alles leer wird nur "
 "mit den Nummern der Lerneinheiten gearbeitet."
 
-#: ../../source/pages/elements/menubar.rst:131
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:128
 msgid ""
 "Tip: Copy/Paste the studies from the browser to the TMOrganizer. Go to the "
 "appropriate publication in the Watchtower-Online-Library and open its contents. "
@@ -286,11 +276,11 @@ msgstr ""
 "klickt man auf den Button ``Eingefügte Lerneinheiten bereinigen und trimmen``, "
 "wodurch alles Überflüssige entfernt wird."
 
-#: ../../source/pages/elements/menubar.rst:138
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:135
 msgid "Topics"
 msgstr "Themen"
 
-#: ../../source/pages/elements/menubar.rst:140
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:137
 msgid ""
 "This allows you to build a topic catalogue. You can define default topics by "
 "categories, which will be available later on when you create or edit assignments."
@@ -299,7 +289,7 @@ msgstr ""
 "kategorisierte Standardthemen definieren, die dann später beim Erzeugen oder "
 "Editieren von Aufgaben verwendet werden können."
 
-#: ../../source/pages/elements/menubar.rst:144
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:141
 msgid ""
 "Topic categories can be added, renamed or deleted - just as you need them. After "
 "adding a category, define one topic per line in the text field below."
@@ -308,7 +298,7 @@ msgstr ""
 "man sie braucht. Nachdem eine Kategorie erstellt wurde, füge die Themen "
 "zeilenweise hinzu."
 
-#: ../../source/pages/elements/menubar.rst:147
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:144
 msgid ""
 "The button ``Tidy up and trim pasted topics`` can be used to eliminated bad "
 "formatting after pasting something from the clipboard. It will remove empty "
@@ -319,11 +309,11 @@ msgstr ""
 "zu korrigieren. Die Funktion entfernt unnötige Leerzeilen, anführende Nummern, "
 "sowie Leerzeichen am Anfang und Ende eines Themas."
 
-#: ../../source/pages/elements/menubar.rst:152
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:149
 msgid "Notes"
 msgstr "Notizen"
 
-#: ../../source/pages/elements/menubar.rst:154
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:151
 msgid ""
 "Additionally notes for the current TMO-Project. Set the check mark in the option "
 "below the text field if you want to see your notes when opening this project."
@@ -332,11 +322,11 @@ msgstr ""
 " die Notizen bei jedem Öffnen des Projekts anzeigen zu lassen. Dies geschieht nur"
 " in dem Fall, das sie nicht leer sind."
 
-#: ../../source/pages/elements/menubar.rst:158
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:155
 msgid "Exit"
 msgstr "Beenden"
 
-#: ../../source/pages/elements/menubar.rst:160
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:157
 msgid ""
 "Exits and closes the program completely. If you have any unsaved changes you will"
 " be asked to save before closing."
@@ -344,23 +334,23 @@ msgstr ""
 "Beendet das Programm vollständig. Ist ein TMO-Projekt aktiv und existieren "
 "ungespeicherte Modifikationen wird zum Beenden nachgefragt."
 
-#: ../../source/pages/elements/menubar.rst:166
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:163
 msgid "Meetings"
 msgstr "Zusammenkünfte"
 
-#: ../../source/pages/elements/menubar.rst:169
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:166
 msgid "Blockers"
 msgstr "Blocker"
 
-#: ../../source/pages/elements/menubar.rst:171
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:168
 msgid "Opens the `/pages/administration/blockers`."
 msgstr "Öffnet die `/pages/administration/blockers`."
 
-#: ../../source/pages/elements/menubar.rst:174
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:171
 msgid "Models"
 msgstr "Vorlagen"
 
-#: ../../source/pages/elements/menubar.rst:176
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:173
 msgid ""
 "Opens the Meeting manager, with it you can manage already saved meeting templates"
 " of the `meeting_tree`. If you delete or rename a template, the meeting type and "
@@ -371,33 +361,33 @@ msgstr ""
 "Werden Vorlagen umbenannt oder gelöscht wird gleichzeitig der Zusammenkunftstyp "
 "aller betroffenen Aufgaben im TMOrganizer entsprechend aktualisiert."
 
-#: ../../source/pages/elements/menubar.rst:181
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:178
 msgid "To modify an existing meeting template the following steps are necessary:"
 msgstr ""
 "Möchte man eine bereits abgespeicherte Vorlage abändern sind folgende Schritte "
 "nötig:"
 
-#: ../../source/pages/elements/menubar.rst:183
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:180
 msgid "Add the model to the meeting tree."
 msgstr "Füge die Vorlage in den Zusammenkunftsbaum ein."
 
-#: ../../source/pages/elements/menubar.rst:184
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:181
 msgid "Change the model there."
 msgstr "Ändere die Vorlage dort."
 
-#: ../../source/pages/elements/menubar.rst:185
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:182
 msgid "Save the model back to the model manager."
 msgstr "Speichere die Vorlage zurück in den Vorlagenmanager."
 
-#: ../../source/pages/elements/menubar.rst:186
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:183
 msgid "Remove the model from the meeting tree."
 msgstr "Lösche die Vorlage wieder vom Zusammenkunftsbaum."
 
-#: ../../source/pages/elements/menubar.rst:189
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:186
 msgid "Add new meetings"
 msgstr "Neue Zusammenkünfte hinzufügen"
 
-#: ../../source/pages/elements/menubar.rst:191
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:188
 msgid ""
 "Facilitates the adding of new meetings based on meeting templates. It opens the "
 "Meeting generator where you can define exactly (with the criteria ``Start``, "
@@ -409,7 +399,7 @@ msgstr ""
 "Kriterien ``Start``, ``Muster`` und ``Ende``) festlegen, wann und wie oft die "
 "neuen Zusammenkünfte im `meeting_tree` eingetragen werden sollen."
 
-#: ../../source/pages/elements/menubar.rst:196
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:193
 msgid ""
 "Meeting templates do offer a fast and efficient possibility to create new, user-"
 "defined meetings."
@@ -418,11 +408,11 @@ msgstr ""
 "relativ effizient beliebig viele Typen von Zusammenkünften zu verwalten und "
 "anzulegen."
 
-#: ../../source/pages/elements/menubar.rst:200
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:197
 msgid "Import LM-Meetings from .epub"
 msgstr "Importiere LD-Zusammenkünfte von .epub"
 
-#: ../../source/pages/elements/menubar.rst:202
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:199
 msgid ""
 "Enables the import of Live-And-Ministry-Meetings from epub-files at `jw.org "
 "<https://www.jw.org>`_. The epub-files are analyzed with the TMOrganizer meeting "
@@ -435,11 +425,11 @@ msgstr ""
 "Informationen wie Datum, Titel, Thema, Quelle, Lerneinheit ... und importiert sie"
 " in das aktuelle TMO-Projekt."
 
-#: ../../source/pages/elements/menubar.rst:209
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:206
 msgid "Auto detect language"
 msgstr "Sprache automatisch erkennen"
 
-#: ../../source/pages/elements/menubar.rst:211
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:208
 msgid ""
 "Tries to detect the language from the epub-files itself. If a parser exists for "
 "the detected language the meetings are imported into the current TMO-Project."
@@ -448,11 +438,11 @@ msgstr ""
 "zu dieser Sprache passenden Parser (falls vorhanden) importiert dann die Dateien "
 "in den TMOrganizer."
 
-#: ../../source/pages/elements/menubar.rst:215
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:212
 msgid "Languages"
 msgstr "Sprachen"
 
-#: ../../source/pages/elements/menubar.rst:217
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:214
 msgid ""
 "All available and implemented parser languages will be listed in a submenu. If "
 "you encounter a problem with the auto-detect option above, you can also try to "
@@ -464,7 +454,7 @@ msgstr ""
 "Spracherkennung, kann man hier die Sprache der Epub-Dateien direkt anwählen und "
 "die Dateien mit dieser Einstellung importieren."
 
-#: ../../source/pages/elements/menubar.rst:222
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:219
 msgid ""
 "Would you like to import an epub-file and its language, isn't currently supported"
 " in the TMOrganizer, please feel free to contact me, the author. I will do my "
@@ -474,11 +464,11 @@ msgstr ""
 "bitte eine entsprechende EMail an mich als Entwickler. Ich kann dann einen "
 "'Parser' für die neue Sprache konstruieren und hinzufügen."
 
-#: ../../source/pages/elements/menubar.rst:227
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:224
 msgid "Import process"
 msgstr "Importprozess"
 
-#: ../../source/pages/elements/menubar.rst:229
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:226
 msgid ""
 "After the language selection, a file-open-dialog is shown. Select the desired "
 "epub-files. Afterwards you will see the Meeting Import dialog. Here you have to "
@@ -492,7 +482,7 @@ msgstr ""
 "Objekte. Vor dem Start des Imports ist auf den Importstatus zu achten (siehe "
 "unten)."
 
-#: ../../source/pages/elements/menubar.rst:235
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:232
 msgid ""
 "During the import the parser will try to determine the best fitting type for each"
 " assignment. It is based on the specific language of the epub file, the "
@@ -502,7 +492,7 @@ msgstr ""
 "Aufgabentyp festzulegen. Dies basiert auf der Sprache der Epub-Datei, der "
 "Aufgabenposition innerhalb der Knotenstruktur und des Aufgabeninhalts."
 
-#: ../../source/pages/elements/menubar.rst:239
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:236
 msgid ""
 "When finishing the import the meetings appear in the Meeting tree of the "
 "`/pages/elements/mainview`."
@@ -510,19 +500,19 @@ msgstr ""
 "Die Zusammenkünfte erscheinen dann im Zusammenkunftsbaum der "
 "`/pages/elements/mainview`."
 
-#: ../../source/pages/elements/menubar.rst:242
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:239
 msgid "The following import status are possible:"
 msgstr "Folgende Importstatus können möglich sein:"
 
-#: ../../source/pages/elements/menubar.rst:248
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:245
 msgid "The meeting is new and doesn't exist in the current project."
 msgstr "Die Zusammenkunft ist neu; sie existiert noch nicht im aktuellen Projekt."
 
-#: ../../source/pages/elements/menubar.rst:249
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:246
 msgid "Existing"
 msgstr "Existiert"
 
-#: ../../source/pages/elements/menubar.rst:250
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:247
 msgid ""
 "The meeting exists already. When importing, then title, scheme and length are "
 "updated."
@@ -530,11 +520,11 @@ msgstr ""
 "Die Zusammenkunft existiert schon im aktuellen Projekt; bei einem Import werden "
 "Titel, Schema und Länge aktualisiert."
 
-#: ../../source/pages/elements/menubar.rst:252
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:249
 msgid "Existing, unequal"
 msgstr "Existiert, ungleich"
 
-#: ../../source/pages/elements/menubar.rst:253
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:250
 msgid ""
 "The meeting exists already, but has a different node structure. In this case the "
 "import isn't permitted."
@@ -542,7 +532,7 @@ msgstr ""
 "Die Zusammenkunft existiert schon im aktuellen Projekt, hat aber eine abweichende"
 " Knotenstruktur. In diesem Fall ist kein Import möglich."
 
-#: ../../source/pages/elements/menubar.rst:256
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:253
 msgid ""
 "If you encounter any problems at importing, please feel free to send me, the "
 "author, an email that explains the problem. Describe the error and the causal "
@@ -554,24 +544,24 @@ msgstr ""
 "Das hilft mir dabei den Fehler zu eliminieren. Am besten ihr sagt mir, bei "
 "welcher Epub-Datei und Sprache es Probleme gab, oder ihr schickt mir diese."
 
-#: ../../source/pages/elements/menubar.rst:262
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:259
 msgid "Assignments"
 msgstr "Aufgaben"
 
-#: ../../source/pages/elements/menubar.rst:265
-#: ../../source/pages/elements/menubar.rst:282
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:262
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:279
 msgid "Manage"
 msgstr "Verwalten"
 
-#: ../../source/pages/elements/menubar.rst:267
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:264
 msgid "Opens the `/pages/administration/assignments`."
 msgstr "Öffnet die `/pages/administration/assignments`."
 
-#: ../../source/pages/elements/menubar.rst:270
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:267
 msgid "Topic catalogue"
 msgstr "Themenkatalog"
 
-#: ../../source/pages/elements/menubar.rst:272
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:269
 msgid ""
 "This will open the Topic catalogue, which shows how often each default topic was "
 "already allocated in the past (determined by the title and title-id). The "
@@ -582,31 +572,31 @@ msgstr ""
 "Id). Die Zuordnungen können je nach Zusammenkunftskontext und Themenkategorie "
 "eingegrenzt werden."
 
-#: ../../source/pages/elements/menubar.rst:276
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:273
 msgid "For managing the default topics please see the `properties`."
 msgstr "Zum Verwalten der Standardthemen siehe bitte die `properties`."
 
-#: ../../source/pages/elements/menubar.rst:279
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:276
 msgid "Students"
 msgstr "Teilnehmer"
 
-#: ../../source/pages/elements/menubar.rst:284
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:281
 msgid "Opens the `/pages/administration/students`."
 msgstr "Öffnet die `/pages/administration/students`."
 
-#: ../../source/pages/elements/menubar.rst:287
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:284
 msgid "Absences"
 msgstr "Abwesenheiten"
 
-#: ../../source/pages/elements/menubar.rst:289
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:286
 msgid "Opens the `/pages/administration/absences`."
 msgstr "Öffnet die `/pages/administration/absences`."
 
-#: ../../source/pages/elements/menubar.rst:292
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:289
 msgid "Import from other project"
 msgstr "Importiere aus einem anderen Projekt"
 
-#: ../../source/pages/elements/menubar.rst:294
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:291
 msgid ""
 "Shows a file-open-dialog for selecting another project. The students from this "
 "project will be imported. During the import a user query is shown, whether the "
@@ -618,15 +608,15 @@ msgstr ""
 "Während des Import erscheint eine Benutzerabfrage ob der Vorgang auch gestartet "
 "werden soll. Existierende Teilnehmer werden nach Bestätigung überschrieben."
 
-#: ../../source/pages/elements/menubar.rst:300
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:297
 msgid "View"
 msgstr "Ansicht"
 
-#: ../../source/pages/elements/menubar.rst:303
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:300
 msgid "Layout 1-7"
 msgstr "Layout 1-7"
 
-#: ../../source/pages/elements/menubar.rst:305
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:302
 msgid ""
 "Switch between different layouts for the `/pages/elements/mainview`. The Meeting "
 "tree, the Student list and the Assignments/Details will be arranged accordingly "
@@ -636,11 +626,11 @@ msgstr ""
 "Zusammenkunftsbaum, die Teilnehmerliste und die Aufgaben/Details werden "
 "entsprechend zueinander angeordnet."
 
-#: ../../source/pages/elements/menubar.rst:310
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:307
 msgid "Layout free configurable"
 msgstr "Layout frei konfigurierbar"
 
-#: ../../source/pages/elements/menubar.rst:312
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:309
 msgid ""
 "Allows to make the layout free configurable. You can move the single views/panels"
 " by clicking left mouse key on the caption."
@@ -649,11 +639,11 @@ msgstr ""
 "einfach mit gedrückter linker Maustaste auf der Titelleiste an die gewünschte "
 "Position."
 
-#: ../../source/pages/elements/menubar.rst:316
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:313
 msgid "Show details"
 msgstr "Details anzeigen"
 
-#: ../../source/pages/elements/menubar.rst:318
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:315
 msgid ""
 "Shows an additional window in the `/pages/elements/mainview`, containing details "
 "to the current selection from one of the current active views. For instance, if "
@@ -668,11 +658,11 @@ msgstr ""
 "verhält es sich wenn man eine Aufgabe im Zusammenkunftsbaum selektiert; dann "
 "erscheinen die Details zu dieser Aufgabe."
 
-#: ../../source/pages/elements/menubar.rst:325
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:322
 msgid "Show grid style"
 msgstr "Gitter anzeigen"
 
-#: ../../source/pages/elements/menubar.rst:327
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:324
 msgid ""
 "Shows the Meeting tree and all other list controls with grid styling (horizontal "
 "and vertical lines between rows and columns)."
@@ -680,11 +670,11 @@ msgstr ""
 "Zeigt beim Zusammenkunftsbaum und allen Listen horizontale und vertikale Linien "
 "zur Trennung der einzelnen Zeilen und Spalten."
 
-#: ../../source/pages/elements/menubar.rst:331
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:328
 msgid "Show zebra style"
 msgstr "Zebra Design"
 
-#: ../../source/pages/elements/menubar.rst:333
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:330
 msgid ""
 "Shows the rows within the Meeting tree and all other list controls in a zebra "
 "like styling. That is an alternating colour between white and light grey. The "
@@ -693,23 +683,23 @@ msgstr ""
 "Zeigt die Zeilen beim Zusammenkunftsbaum und allen Listen abwechselnd in weißen "
 "und hellgrauen Hintergrund. Dies kann die Visualisierung verbessern."
 
-#: ../../source/pages/elements/menubar.rst:338
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:335
 msgid "Extras"
 msgstr "Extras"
 
-#: ../../source/pages/elements/menubar.rst:341
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:338
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: ../../source/pages/elements/menubar.rst:343
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:340
 msgid "Opens the TMOrganizer `/pages/configuration/settings`."
 msgstr "Öffnet den Dialog für die `/pages/configuration/settings` des TMOrganizer."
 
-#: ../../source/pages/elements/menubar.rst:346
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:343
 msgid "Export NWScheduler Csv-files"
 msgstr "Exportiere NWScheduler Csv-Dateien"
 
-#: ../../source/pages/elements/menubar.rst:348
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:345
 msgid ""
 "Exports the project into a folder of your choice, as Csv-files for the import in "
 "`NW Scheduler <https://nwscheduler.com/how-to/getting-started/import-from-csv>`_:"
@@ -722,31 +712,31 @@ msgstr ""
 "Vortragsredner jeder Themenkategorie und den Plan der Leben-und-Dienst-"
 "Zusammenkünfte."
 
-#: ../../source/pages/elements/menubar.rst:355
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:352
 msgid "Info"
 msgstr "Info"
 
-#: ../../source/pages/elements/menubar.rst:358
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:355
 msgid "Help"
 msgstr "Hilfe"
 
-#: ../../source/pages/elements/menubar.rst:360
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:357
 msgid "Opens the user manual in the webbrowser."
 msgstr "Öffnet das Handbuch im Webbrowser."
 
-#: ../../source/pages/elements/menubar.rst:363
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:360
 msgid "Changelog"
 msgstr "Changelog"
 
-#: ../../source/pages/elements/menubar.rst:365
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:362
 msgid "Shows the complete changelog of TMOrganizer in the webbrowser."
 msgstr "Zeigt die vollständige Änderungshistorie des TMOrganizer im Webbrowser."
 
-#: ../../source/pages/elements/menubar.rst:370
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:367
 msgid "User directory"
 msgstr "Benutzerverzeichnis"
 
-#: ../../source/pages/elements/menubar.rst:372
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:369
 msgid ""
 "Opens the user directory of the TMOrganizer in the file manager of the operating "
 "system. Into this directory the user-specific files are saved, e.g. the "
@@ -758,11 +748,11 @@ msgstr ""
 "gespeichert, z.B. die `/pages/configuration/settings` und selbst erstellte "
 "`Druckvorlagen </pages/configuration/printing>`."
 
-#: ../../source/pages/elements/menubar.rst:378
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:375
 msgid "Application directory"
 msgstr "Anwendungsverzeichnis"
 
-#: ../../source/pages/elements/menubar.rst:380
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:377
 msgid ""
 "Opens the application directory of the TMOrganizer in the file manager of the "
 "operating system. Do not change anything here. It is just for informational "
@@ -772,21 +762,21 @@ msgstr ""
 "Betriebssystems. Hier soll nichts verändert werden. Es dient nur zu "
 "Informationszwecken."
 
-#: ../../source/pages/elements/menubar.rst:385
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:382
 msgid "Homepage"
 msgstr "Homepage"
 
-#: ../../source/pages/elements/menubar.rst:387
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:384
 msgid ""
 "Opens the Homepage of the TMOrganizer in the current browser of the operating "
 "system."
 msgstr "Öffnet die Homepage des TMOrganizer im Browser des Betriebssystems."
 
-#: ../../source/pages/elements/menubar.rst:393
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:390
 msgid "Check for updates"
 msgstr "Prüfe auf Updates"
 
-#: ../../source/pages/elements/menubar.rst:395
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:392
 msgid ""
 "Checks on GitHub for a new version of the TMOrganizer. It can be downloaded as "
 "described in `/pages/download`. It is recommended to always work with the newest "
@@ -796,7 +786,7 @@ msgstr ""
 "unter `/pages/download` beschrieben heruntergeladen werden. Es wird empfohlen, "
 "immer mit der aktuellsten Version zu arbeiten."
 
-#: ../../source/pages/elements/menubar.rst:399
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:396
 msgid ""
 "For MS-Windows there is also an Auto-update function integrated, which simplifies"
 " the update process."
@@ -804,11 +794,11 @@ msgstr ""
 "Für MS-Windows ist auch eine Auto-Update-Funktion integriert, die den "
 "Aktualisierungsprozess vereinfacht."
 
-#: ../../source/pages/elements/menubar.rst:403
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:400
 msgid "Jw.org"
 msgstr "Jw.org"
 
-#: ../../source/pages/elements/menubar.rst:405
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:402
 msgid ""
 "Opens the website `jw.org <https://www.jw.org>`_ in the current browser of the "
 "operating system."
@@ -816,11 +806,11 @@ msgstr ""
 "Öffnet die Seite `jw.org <https://www.jw.org>`_ im aktuellen Browser des "
 "Betriebssystems."
 
-#: ../../source/pages/elements/menubar.rst:409
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:406
 msgid "About TMOrganizer"
 msgstr "Über den TMOrganizer"
 
-#: ../../source/pages/elements/menubar.rst:411
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/elements/menubar.rst:408
 msgid ""
 "Shows the current version number, the author, the licence and some other "
 "important information about the TMOrganizer."

@@ -45,7 +45,7 @@ Highlights
 - Address import from vCard-files, Google and Outlook Csv-files.
 - Export into Csv-files for NW Scheduler.
 - E-Mail notification with reminder.
-- Adaptable print functionality with/and XSL-FO-templates.
+- Adaptable print functionality with HTML templates.
 - Each project data is saved into a compact and compressed single file.
 - Control of write permissions when working in cloud folders.
 - Backup functionality for data backup.

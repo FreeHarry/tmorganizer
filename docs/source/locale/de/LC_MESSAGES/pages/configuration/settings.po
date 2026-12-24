@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 16:07+0100\n"
+"POT-Creation-Date: 2026-12-24 16:45+0100\n"
 "PO-Revision-Date: 2024-04-01 10:46+0200\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language: de\n"
@@ -19,11 +19,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/pages/configuration/settings.rst:3
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:3
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: ../../source/pages/configuration/settings.rst:5
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:5
 msgid ""
 "In the Settings the user can set specific adjustments for the TMOrganizer. The "
 "possible options are described in the following."
@@ -31,15 +31,15 @@ msgstr ""
 "In den Einstellungen kann der Benutzer spezifische Anpassungen des TMOrganizer "
 "vornehmen. Die möglichen Optionen werden im Folgenden erklärt."
 
-#: ../../source/pages/configuration/settings.rst:9
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:9
 msgid "General"
 msgstr "Allgemein"
 
-#: ../../source/pages/configuration/settings.rst:12
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:12
 msgid "Check automatically for updates"
 msgstr "Automatisch auf Updates prüfen"
 
-#: ../../source/pages/configuration/settings.rst:14
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:14
 msgid ""
 "At application start the TMOrganizer checks for updates on GitHub, at most once a"
 " day. As long as a new version isn't installed, it checks and reports it at each "
@@ -49,11 +49,11 @@ msgstr ""
 "einmal pro Tag. Solange eine neue Version nicht installiert ist, wird sie bei "
 "jedem Programmstart erneut geprüft und gemeldet."
 
-#: ../../source/pages/configuration/settings.rst:19
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:19
 msgid "Open last project at application start"
 msgstr "Öffne das zuletzt geöffnete Projekt beim nächsten Programmstart"
 
-#: ../../source/pages/configuration/settings.rst:21
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:21
 msgid ""
 "The last opened project at application end is reloaded automatically at the next "
 "application start."
@@ -61,11 +61,11 @@ msgstr ""
 "Das beim Programmende geschlossene Projekt wird beim nächsten Programmstart "
 "automatisch wieder geöffnet."
 
-#: ../../source/pages/configuration/settings.rst:25
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:25
 msgid "Go to current week at opening a project"
 msgstr "Gehe beim Öffnen eines Projekts zur aktuellen Woche"
 
-#: ../../source/pages/configuration/settings.rst:27
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:27
 msgid ""
 "If a project is opened, the TMOrganizer will jump automatically to the nearest "
 "meeting within the current week and select it. Otherwise the first meeting of the"
@@ -75,11 +75,11 @@ msgstr ""
 " Zusammenkunft der aktuellen Woche zu springen und diese zu selektieren. "
 "Ansonsten wird immer die erste Zusammenkunft des aktivierten Jahres selektiert."
 
-#: ../../source/pages/configuration/settings.rst:32
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:32
 msgid "Enable advanced scrolling"
 msgstr "Aktiviere erweitertes Scrolling"
 
-#: ../../source/pages/configuration/settings.rst:34
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:34
 msgid ""
 "Enable the scrolling by hovering the mouse over the views that are not currently "
 "in focus. This is very helpful, as you don't have to click into other views, when"
@@ -92,20 +92,20 @@ msgstr ""
 "10 ist diese Option normalerweise bereits standardmäßig integriert und kann "
 "deswegen hier ausgeschaltet werden."
 
-#: ../../source/pages/configuration/settings.rst:39
-#: ../../source/pages/configuration/settings.rst:159
-#: ../../source/pages/configuration/settings.rst:172
-#: ../../source/pages/configuration/settings.rst:313
-#: ../../source/pages/configuration/settings.rst:333
-#: ../../source/pages/configuration/settings.rst:342
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:39
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:159
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:172
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:286
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:306
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:315
 msgid "---"
 msgstr "---"
 
-#: ../../source/pages/configuration/settings.rst:44
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:44
 msgid "Check write permissions in cloud folders"
 msgstr "Schreibberechtigungen in Cloudordnern prüfen"
 
-#: ../../source/pages/configuration/settings.rst:46
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:46
 msgid ""
 "This function enables the checking of write permissions in cloud folders and "
 "prevents multiple users from editing the same file at the same time. If you have "
@@ -119,27 +119,27 @@ msgstr ""
 "liegt und es schon ein anderer Benutzer geöffnet hat, ist die Datei für alle "
 "anderen Benutzer zum Bearbeiten gesperrt. Sie erhalten dann nur noch Leserechte."
 
-#: ../../source/pages/configuration/settings.rst:52
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:52
 msgid "Ensure the following conditions in order to work properly with this function:"
 msgstr ""
 "Damit die Funktion ordnungsgemäß arbeitet sind folgende Bedingungen "
 "sicherzustellen:"
 
-#: ../../source/pages/configuration/settings.rst:54
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:54
 msgid "An existing and working internet connection."
 msgstr "Eine vorhandene und aktive Internetverbindung."
 
-#: ../../source/pages/configuration/settings.rst:55
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:55
 msgid ""
 "The cloud application (e.g. DropBox, GoogleDrive, OneDrive ...) is running on the"
 " client."
 msgstr "Die Cloudapplikation (z.B. DropBox, GoogleDrive, ...) läuft auf dem Client."
 
-#: ../../source/pages/configuration/settings.rst:57
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:57
 msgid "The synchronization of the cloud folder by the cloud application is active."
 msgstr "Die Synchronisierung des Cloudordners durch die Cloudapplikation ist aktiv."
 
-#: ../../source/pages/configuration/settings.rst:58
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:58
 msgid ""
 "The cloud folder, which will be synchronized from the cloud application and which"
 " contains the shared TMO-Project, is registered in the text field `cloudfilter`."
@@ -147,7 +147,7 @@ msgstr ""
 "Der Cloudordner, der von der Cloudapplikation synchronisiert wird und in dem sich"
 " das gemeinsame TMO-Projekt befindet, ist im Textfeld `cloudfilter` registriert."
 
-#: ../../source/pages/configuration/settings.rst:62
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:62
 msgid ""
 "Note: The function is not an absolute protection against data loss due to "
 "simultaneously editing the same file, but it considerable minimizes this risk. "
@@ -160,11 +160,11 @@ msgstr ""
 "genannte Bedingungen sicherstellt, falls in einem Cloudordner zusammengearbeitet "
 "wird!"
 
-#: ../../source/pages/configuration/settings.rst:70
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:70
 msgid "Filter"
 msgstr "Filter"
 
-#: ../../source/pages/configuration/settings.rst:72
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:72
 msgid ""
 "In this text field you have to registered the used cloud folder. Otherwise the "
 "checking of this folder (and the TMO-Project in it) is categorically inactive."
@@ -173,7 +173,7 @@ msgstr ""
 "nicht der Fall, so ist die Prüfung für diesen Ordner (und das TMO-Projekt darin) "
 "grundsätzlich ausgeschaltet."
 
-#: ../../source/pages/configuration/settings.rst:75
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:75
 msgid ""
 "If you want to register a folder you can either enter the whole path or you can "
 "use `wildcards` (``*`` and ``?``) to specify the folder. In the case of the "
@@ -193,7 +193,7 @@ msgstr ""
 "wird dieses geöffnet, ist die Prüfung der Schreibberechtigungen für dieses "
 "Projekt aktiv."
 
-#: ../../source/pages/configuration/settings.rst:84
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:84
 msgid ""
 "Optionally you can also define an cloud application filter after the path filter."
 " It will check if an application which does match the filter, is running as a "
@@ -205,21 +205,21 @@ msgstr ""
 " Pfadfilter ist vom Cloudapplikationsfilter durch einen senkrechten Strich "
 "(``|``) zu trennen."
 
-#: ../../source/pages/configuration/settings.rst:89
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:89
 msgid "See these examples::"
 msgstr "Siehe folgende Beispiele::"
 
-#: ../../source/pages/configuration/settings.rst:94
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:94
 msgid "It is possible to enter different filters, each one by a new line."
 msgstr ""
 "Es ist möglich mehr als einen Filter zu definieren. Gib sie jeweils in neue Zeile"
 " ein."
 
-#: ../../source/pages/configuration/settings.rst:97
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:97
 msgid "Localization/Language"
 msgstr "Lokalisierung/Sprache"
 
-#: ../../source/pages/configuration/settings.rst:99
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:99
 msgid ""
 "In the TMOrganizer you can set the language for the User interface and the Print "
 "templates separately."
@@ -227,11 +227,11 @@ msgstr ""
 "Im TMOrganizer kann die Sprache für die Benutzeroberfläche und die Druckvorlagen "
 "separat eingestellt werden."
 
-#: ../../source/pages/configuration/settings.rst:103
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:103
 msgid "User interface"
 msgstr "Benutzeroberfläche"
 
-#: ../../source/pages/configuration/settings.rst:105
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:105
 msgid ""
 "Choose the language for the User interface. A selection menu shows all currently "
 "available languages. For initializing a new language, the TMOrganizer has to "
@@ -241,11 +241,11 @@ msgstr ""
 "aktuell verfügbaren Sprachen. Um die neu gewählte Sprache zu initialisieren, wird"
 " der TMOrganizer automatisch neu gestartet."
 
-#: ../../source/pages/configuration/settings.rst:110
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:110
 msgid "Print templates"
 msgstr "Druckvorlagen"
 
-#: ../../source/pages/configuration/settings.rst:112
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:112
 msgid ""
 "Sets the language for the `Print templates </pages/configuration/printing>`. A "
 "selection menu shows all currently available languages."
@@ -253,11 +253,11 @@ msgstr ""
 "Setzt die Sprache für die `Druckvorlagen </pages/configuration/printing>`. Ein "
 "Auswahlmenü zeigt die aktuell verfügbaren Sprachen."
 
-#: ../../source/pages/configuration/settings.rst:116
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:116
 msgid "Theme"
 msgstr "Farbschema"
 
-#: ../../source/pages/configuration/settings.rst:118
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:118
 msgid ""
 "Sets the colours of the application: ``System`` follows the operating system, "
 "``Light`` and ``Dark`` are fixed. A change takes effect after a restart."
@@ -266,15 +266,15 @@ msgstr ""
 " und ``Dunkel`` sind fest eingestellt. Eine Änderung wird nach einem Neustart "
 "wirksam."
 
-#: ../../source/pages/configuration/settings.rst:122
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:122
 msgid "Display"
 msgstr "Darstellung"
 
-#: ../../source/pages/configuration/settings.rst:125
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:125
 msgid "Hide the title of meeting nodes"
 msgstr "Titel von Zusammenkunftsknoten verbergen"
 
-#: ../../source/pages/configuration/settings.rst:127
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:127
 msgid ""
 "Hides the title of all meeting nodes. Only the current date and the type of the "
 "meeting is shown."
@@ -282,11 +282,11 @@ msgstr ""
 "Verbirgt den Titel von Zusammenkunftsknoten. Gezeigt wird dann nur noch das "
 "aktuelle Datum und der Typ der Zusammenkunft."
 
-#: ../../source/pages/configuration/settings.rst:131
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:131
 msgid "Time indication in the title of all assignment nodes"
 msgstr "Zeitangabe im Titel aller Aufgabenknoten"
 
-#: ../../source/pages/configuration/settings.rst:133
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:133
 msgid ""
 "Indicates the exact time of all assignments within the title of all nodes. If "
 "inactive, you will see the time only in the top node (the meeting node itself)."
@@ -294,11 +294,11 @@ msgstr ""
 "Zeigt die exakte Zeit aller Aufgaben im Titel aller Knoten. Wenn deaktiviert, "
 "wird die Zeit nur im obersten Knoten (Zusammenkunftsknoten) angezeigt."
 
-#: ../../source/pages/configuration/settings.rst:137
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:137
 msgid "Show the title-id in all nodes if available"
 msgstr "Zeige die Titel-ID in allen Knoten, falls verfügbar"
 
-#: ../../source/pages/configuration/settings.rst:139
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:139
 msgid ""
 "If the title of an assignment was set via the Topic catalogue, the title-id is "
 "stored in the assignment too. The option here controls, whether the title-id is "
@@ -308,11 +308,11 @@ msgstr ""
 " Titel-ID in der Aufgabe gespeichert. Die Einstellung hier steuert, ob die Titel-"
 "ID im Titel aller Aufgaben angezeigt oder ausgeblendet wird."
 
-#: ../../source/pages/configuration/settings.rst:144
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:144
 msgid "Details at student or assignment drag and drop"
 msgstr "Details bei Drag-and-Drop von Teilnehmern oder Aufgaben"
 
-#: ../../source/pages/configuration/settings.rst:146
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:146
 msgid ""
 "Shows additional details in the info-box at the cursor during the drag-and-drop "
 "process (e.g. the student group, the kind of the allocation and the student "
@@ -322,11 +322,11 @@ msgstr ""
 "eingeblendet. Dazu zählen die Art der Zuweisung von Lerneinheit und Rahmen, die "
 "Zuweisungspriorität, die Teilnehmergruppen und der Zuweisungshinweis."
 
-#: ../../source/pages/configuration/settings.rst:151
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:151
 msgid "Family name first (before the first name)"
 msgstr "Familienname zuerst (vor dem Vornamen)"
 
-#: ../../source/pages/configuration/settings.rst:153
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:153
 msgid ""
 "If activated, the family name will be displayed first and the first name "
 "following it. Otherwise the format is vice versa."
@@ -334,7 +334,7 @@ msgstr ""
 "Wenn aktiviert, wird der Familienname zuerst angezeigt, gefolgt von dem Vornamen."
 " Ansonsten ist es genau umgekehrt."
 
-#: ../../source/pages/configuration/settings.rst:156
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:156
 msgid ""
 "This option will have an effect everywhere in the application where names are "
 "displayed, including when printing."
@@ -342,21 +342,21 @@ msgstr ""
 "Diese Option hat Auswirkung auf das gesamte Programm. Überall wo Namen angezeigt "
 "werden, ebenso wie beim Drucken."
 
-#: ../../source/pages/configuration/settings.rst:162
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:162
 msgid "Fold blocked meetings"
 msgstr "Gesperrte Zusammenkünfte einklappen"
 
-#: ../../source/pages/configuration/settings.rst:164
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:164
 msgid "Blocked meetings will be folded automatically in the Meeting tree."
 msgstr ""
 "Wenn aktiv, werden gesperrte Zusammenkünfte bei einer Aktualisierung des "
 "Zusammenkunftbaums automatisch eingeklappt."
 
-#: ../../source/pages/configuration/settings.rst:167
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:167
 msgid "Fold expired meetings, after [...] days"
 msgstr "Abgelaufene Zusammenkünfte einklappen, nach [...] Tagen"
 
-#: ../../source/pages/configuration/settings.rst:169
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:169
 msgid ""
 "Expired meetings will be folded automatically in the Meeting tree after the "
 "chosen days."
@@ -365,11 +365,11 @@ msgstr ""
 "Zusammenkunftbaums automatisch nach der eingestellten Anzahl an Tagen "
 "eingeklappt."
 
-#: ../../source/pages/configuration/settings.rst:175
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:175
 msgid "Scope extension: [...] days, before and after the activated year"
 msgstr "Bereichserweiterung: [...] Tage, vor und nach dem aktivierten Jahr"
 
-#: ../../source/pages/configuration/settings.rst:177
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:177
 msgid ""
 "Here you can define the number of days, that should be shown additionally before "
 "and after the selected year. This allows a better overview, especially if you "
@@ -384,15 +384,15 @@ msgstr ""
 "wie z.B. das Drucken von Objekten an der Jahresgrenze, sind dadurch einfacher "
 "möglich."
 
-#: ../../source/pages/configuration/settings.rst:184
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:184
 msgid "Printing"
 msgstr "Drucken"
 
-#: ../../source/pages/configuration/settings.rst:189
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:189
 msgid "User templates"
 msgstr "Benutzervorlagen"
 
-#: ../../source/pages/configuration/settings.rst:191
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:191
 msgid ""
 "That is the search folder for `User templates <default_templ>`. Relative paths "
 "refer to the `user_dir`."
@@ -400,7 +400,7 @@ msgstr ""
 "Der Suchorder für die `Benutzervorlagen <default_templ>`. Relative Pfadangaben "
 "beziehen sich auf das `user_dir`."
 
-#: ../../source/pages/configuration/settings.rst:194
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:194
 msgid ""
 "When you create new User templates they have to be located in this folder or a "
 "subfolder of it. The subfolder technique might be convenient for grouping your "
@@ -412,83 +412,20 @@ msgstr ""
 "Benutzervorlagenordners in Unterverzeichnissen gruppiert werden. Die "
 "Benutzervorlagen stehen dann im Druckdialog des TMOrganizer zur Auswahl bereit."
 
-#: ../../source/pages/configuration/settings.rst:198
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:198
 msgid ""
 "The `Default templates <default_templ>` always located in the folder "
-"``.\\templates`` of the application directory. They shouldn't be modified!"
+"``.\\templates\\print`` of the application directory. They shouldn't be modified!"
 msgstr ""
 "Die `Standardvorlagen <default_templ>` des TMOrganizer befinden sich immer im "
-"Verzeichnis ``..\\templates`` des Anwendungsverzeichnisses. Sie sollten nicht "
-"verändert werden!"
+"Verzeichnis ``.\\templates\\print`` des Anwendungsverzeichnisses. Sie sollten "
+"nicht verändert werden!"
 
-#: ../../source/pages/configuration/settings.rst:202
-msgid "Converter"
-msgstr "Converter"
-
-#: ../../source/pages/configuration/settings.rst:204
-msgid ""
-"Defines the path for calling the PDF-converter. The default is "
-"``.\\xml2pdf.cmd``. It starts a script that executes the FOP (see `here "
-"<using_xslfo>`). You find it in the folder ``.\\config`` of the application "
-"directory. Relative paths refer either to the `user_dir` or to the application "
-"directory - in this order."
-msgstr ""
-"Definiert den Pfad des Konverters zur Erstellung eines PDF-Ausdrucks. Der "
-"Standardaufruf ist ``.\\xml2pdf.cmd`` und startet ein Windows-Script zur "
-"Ausführung des FOP (siehe `hier <using_xslfo>`). Dieses befindet sich im "
-"Unterordner ``.\\config`` des Anwendungsverzeichnisses. Relative Pfadangaben "
-"beziehen sich entweder auf das `user_dir` oder das Anwendungsverzeichnis - in "
-"dieser Reihenfolge."
-
-#: ../../source/pages/configuration/settings.rst:211
-msgid "The TMOrganizer is calling the converter with exactly four parameters:"
-msgstr "An den Konverter werden vom TMOrganizer exakt 4 Variablen übergeben:"
-
-#: ../../source/pages/configuration/settings.rst:216
-msgid "Parameter |~| 1"
-msgstr "Parameter |~| 1"
-
-#: ../../source/pages/configuration/settings.rst:217
-msgid "Path of the xml-file (contains the printing data)."
-msgstr "Pfad der XML-Datei (enthält die zu druckenden Daten)."
-
-#: ../../source/pages/configuration/settings.rst:218
-msgid "Parameter |~| 2"
-msgstr "Parameter |~| 2"
-
-#: ../../source/pages/configuration/settings.rst:219
-msgid "Path of the xsl-file (the chosen print template)."
-msgstr "Pfad der XSL-Datei (die ausgewählte Druckvorlage)."
-
-#: ../../source/pages/configuration/settings.rst:220
-msgid "Parameter |~| 3"
-msgstr "Parameter |~| 3"
-
-#: ../../source/pages/configuration/settings.rst:221
-msgid "Path of the pdf-output (the generating pdf-file)."
-msgstr "Pfad der PDF-Ausgabe (die zu generierende PDF-Datei)."
-
-#: ../../source/pages/configuration/settings.rst:222
-msgid "Parameter |~| 4"
-msgstr "Parameter |~| 4"
-
-#: ../../source/pages/configuration/settings.rst:223
-msgid ""
-"The currently chosen template language (as language code, e.g. ``en`` for English"
-" or ``de`` for German)."
-msgstr ""
-"Die aktuell gewählte Vorlagensprache (als Sprachcode, z.B. ``de`` für Deutsch "
-"oder ``en`` für Englisch)."
-
-#: ../../source/pages/configuration/settings.rst:226
-msgid "These parameters can be used in the converter."
-msgstr "Diese Variablen können im Konverter entsprechend verwendet werden."
-
-#: ../../source/pages/configuration/settings.rst:229
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:202
 msgid "Ignore foreground and background colours"
 msgstr "Ignoriere Vorder- und Hintergrundfarben"
 
-#: ../../source/pages/configuration/settings.rst:231
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:204
 msgid ""
 "If active, the colour definitions (foreground colour, background colour and "
 "border colour) within the `Print templates </pages/configuration/printing>` are "
@@ -501,11 +438,11 @@ msgstr ""
 "`Dialog <print_dlg>` zur Auswahl der Druckvorlagen verfügbar; dort wirkt sie aber"
 " nur temporär für den aktuellen Druck."
 
-#: ../../source/pages/configuration/settings.rst:237
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:210
 msgid "Open 'Save as' dialog before printing"
 msgstr "Öffne den 'Speichern unter' Dialog vor dem Drucken"
 
-#: ../../source/pages/configuration/settings.rst:239
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:212
 msgid ""
 "If active, you will see a file-save-dialog before the pdf output starts and you "
 "can set a specific location for the pdf-file. Otherwise the output is going "
@@ -520,7 +457,7 @@ msgstr ""
 "definiert wurde, temporär im Temp-Verzeichnis des Betriebssystems abgelegt. Die "
 "PDF-Datei wird in jedem Fall nach der Ausgabe geöffnet."
 
-#: ../../source/pages/configuration/settings.rst:245
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:218
 msgid ""
 "This option is also temporary available in the `Print dialog <print_dlg>` and "
 "only takes effect for the current printout."
@@ -528,11 +465,11 @@ msgstr ""
 "Die Option ist auch in dem `Dialog <print_dlg>` zur Auswahl der Druckvorlagen "
 "verfügbar; dort wirkt sie aber nur temporär für den aktuellen Druck."
 
-#: ../../source/pages/configuration/settings.rst:249
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:222
 msgid "Show status while printing"
 msgstr "Zeige eine Statusanzeige während des Druckens"
 
-#: ../../source/pages/configuration/settings.rst:251
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:224
 msgid ""
 "Shows a status display informing you about the printing process. It also helps "
 "when testing new Print templates, because you can retrace errors much easier."
@@ -542,25 +479,25 @@ msgstr ""
 "erkennen, die bei der Verarbeitung der Vorlagen entstehen könnten. Dies kann "
 "besonders bei der Erstellung neuer Vorlagen hilfreich sein."
 
-#: ../../source/pages/configuration/settings.rst:254
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:227
 msgid "If this option is off, the printing process runs in silent mode."
 msgstr "Bei Deaktivierung werden keine Informationen während des Druckens angezeigt."
 
-#: ../../source/pages/configuration/settings.rst:257
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:230
 msgid "Close status automatically if the window loose the focus"
 msgstr "Statusanzeige automatisch schließen wenn sie keinen Fokus mehr hat"
 
-#: ../../source/pages/configuration/settings.rst:259
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:232
 msgid "Closes the status display automatically if the window loose its focus."
 msgstr ""
 "Sorgt dafür, dass die Druckstatusanzeige automatisch geschlossen wird, sobald sie"
 " keinen Fokus mehr hat - beispielsweise wenn ein anders Programm geöffnet wird."
 
-#: ../../source/pages/configuration/settings.rst:264
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:237
 msgid "Warnings"
 msgstr "Warnungen"
 
-#: ../../source/pages/configuration/settings.rst:266
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:239
 msgid ""
 "Warnings give the user a feedback over potential conflicts `at allocating "
 "students <do_allocate>` per drag-and-drop within the `/pages/elements/mainview`. "
@@ -575,11 +512,11 @@ msgstr ""
 "in einer `warn_list`. Die möglichen Warnungen können nach folgenden Konditionen "
 "ein- oder ausgeschaltet werden."
 
-#: ../../source/pages/configuration/settings.rst:274
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:247
 msgid "Name exist as student within the warning period"
 msgstr "Name existiert als Teilnehmer innerhalb des Warnzeitraums"
 
-#: ../../source/pages/configuration/settings.rst:276
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:249
 msgid ""
 "Shows a warning, if there is already an existing allocation of the complete name "
 "within the warning period. This warning helps to avoid allocations of the same "
@@ -590,11 +527,11 @@ msgstr ""
 "gemacht. Diese Warnung hilft dabei zeitnahe Zuteilungen des selben Teilnehmers zu"
 " vermeiden."
 
-#: ../../source/pages/configuration/settings.rst:281
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:254
 msgid "Name exist as assistant within the warning period"
 msgstr "Name existiert als Assistent innerhalb des Warnzeitraums"
 
-#: ../../source/pages/configuration/settings.rst:283
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:256
 msgid ""
 "Shows a warning, if there is already an existing allocation of the complete name "
 "as assistant within the warning period. This warning helps to avoid allocations "
@@ -605,11 +542,11 @@ msgstr ""
 "Diese Warnung hilft dabei zeitnahe Zuteilungen des selben Teilnehmers zu "
 "vermeiden."
 
-#: ../../source/pages/configuration/settings.rst:288
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:261
 msgid "Family name exist as student at same day"
 msgstr "Familienname existiert als Teilnehmer am selben Tag"
 
-#: ../../source/pages/configuration/settings.rst:290
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:263
 msgid ""
 "Shows a warning, if there is already an existing allocation of the family name on"
 " the same day."
@@ -617,11 +554,11 @@ msgstr ""
 "Existiert bereits eine Zuweisung des Familiennamens als Teilnehmer an diesem Tag,"
 " wird bei einer weiteren Zuweisung darauf aufmerksam gemacht."
 
-#: ../../source/pages/configuration/settings.rst:294
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:267
 msgid "Family name exist as assistant at same day"
 msgstr "Familienname existiert als Assistent am selben Tag"
 
-#: ../../source/pages/configuration/settings.rst:296
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:269
 msgid ""
 "Shows a warning, if there is already an existing allocation of the family name as"
 " assistant on the same day."
@@ -629,11 +566,11 @@ msgstr ""
 "Existiert bereits eine Zuweisung des Familiennamens als Assistent an diesem Tag, "
 "wird bei einer weiteren Zuweisung darauf aufmerksam gemacht."
 
-#: ../../source/pages/configuration/settings.rst:300
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:273
 msgid "Allocation note for student"
 msgstr "Zuweisungshinweis beim Teilnehmer"
 
-#: ../../source/pages/configuration/settings.rst:302
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:275
 msgid ""
 "Shows a warning, if the name has an existing allocation note and it will be "
 "allocated as student. This helps to verify the allocation once again with respect"
@@ -643,11 +580,11 @@ msgstr ""
 " als Teilnehmer zugewiesen, erscheint der Hinweis in der Warnliste. So kann man "
 "die Zuweisung nochmals mit dem Hinweis verifizieren."
 
-#: ../../source/pages/configuration/settings.rst:307
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:280
 msgid "Allocation note for assistant"
 msgstr "Zuweisungshinweis beim Assistent"
 
-#: ../../source/pages/configuration/settings.rst:309
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:282
 msgid ""
 "Shows a warning, if the name has an existing allocation note and it will be "
 "allocated as assistant. This helps to verify the allocation once again with "
@@ -657,19 +594,19 @@ msgstr ""
 " als Assistent zugewiesen, erscheint der Hinweis in der Warnliste. So kann man "
 "die Zuweisung nochmals mit dem Hinweis verifizieren."
 
-#: ../../source/pages/configuration/settings.rst:316
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:289
 msgid "When swapping assignments"
 msgstr "Beim Tauschen von Aufgaben"
 
-#: ../../source/pages/configuration/settings.rst:318
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:291
 msgid "Warnings will be shown also at swapping assignments."
 msgstr "Warnung werden auch beim Tauschen von Aufgaben angezeigt."
 
-#: ../../source/pages/configuration/settings.rst:321
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:294
 msgid "For already allocated names"
 msgstr "Für bereits zugewiesene Namen"
 
-#: ../../source/pages/configuration/settings.rst:323
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:296
 msgid ""
 "At the time of allocating assignments, it will show warnings also for names that "
 "have already been allocated. This applies only for new allocations and not when "
@@ -679,21 +616,21 @@ msgstr ""
 "zugewiesenen Namen Warnungen angezeigt. Dies gilt nicht beim Verschieben oder "
 "Tauschen von Aufgaben."
 
-#: ../../source/pages/configuration/settings.rst:328
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:301
 msgid "In the Assignment-Edit-Dialog"
 msgstr "Im Aufgaben-Edit-Dialog"
 
-#: ../../source/pages/configuration/settings.rst:330
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:303
 msgid ""
 "Warnings will be shown also at allocating or modifying with the Assignment-Edit-"
 "Dialog."
 msgstr "Warnungen werden auch beim Zuweisen oder Ändern im Aufgaben-Edit-Dialog angezeigt."
 
-#: ../../source/pages/configuration/settings.rst:336
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:309
 msgid "Ignore allocation notes at new-allocating"
 msgstr "Ignoriere Zuweisungshinweise beim Neu-Zuweisen"
 
-#: ../../source/pages/configuration/settings.rst:338
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:311
 msgid ""
 "An allocation note normally will be permanently visible at the new-allocation "
 "within the Allocation dialog. Use this option to avoid any further display of the"
@@ -703,11 +640,11 @@ msgstr ""
 "Anzeige des Zuweisungshinweises. Möchte man ihn nicht nochmals zusätzlich in der "
 "Warnliste angezeigt bekommen, kann man dies hier konfigurieren."
 
-#: ../../source/pages/configuration/settings.rst:345
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:318
 msgid "Warning period: [...] days, before and after allocation"
 msgstr "Warnzeitraum: [...] Tage, vor und nach der Zuweisung"
 
-#: ../../source/pages/configuration/settings.rst:347
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:320
 msgid ""
 "Here you can set the range of warning period. It will be defined as a number of "
 "days before and after the allocation point. It is recommended to use a realistic "
@@ -719,55 +656,55 @@ msgstr ""
 "gewählt, erscheint wahrscheinlich bei fast jeder Zuteilung eine Warnung. Ist er "
 "zu hoch wird zu selten gewarnt."
 
-#: ../../source/pages/configuration/settings.rst:354
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:327
 msgid "Email"
 msgstr "Email"
 
-#: ../../source/pages/configuration/settings.rst:356
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:329
 msgid "Below this tab you can set the options for the `/pages/configuration/mailing`."
 msgstr "Hier können Einstellungen zur `/pages/configuration/mailing` getroffen werden."
 
-#: ../../source/pages/configuration/settings.rst:359
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:332
 msgid "My e-mail account"
 msgstr "Mein E-Mail Konto"
 
-#: ../../source/pages/configuration/settings.rst:364
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:337
 msgid "Your name"
 msgstr "Name"
 
-#: ../../source/pages/configuration/settings.rst:365
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:338
 msgid "The owner of the e-mail account; appears as sender name in the e-mail."
 msgstr "Der Name des Kontoinhabers; erscheint als Absendername in der E-Mail."
 
-#: ../../source/pages/configuration/settings.rst:366
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:339
 msgid "E-Mail address"
 msgstr "E-Mail-Adresse"
 
-#: ../../source/pages/configuration/settings.rst:367
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:340
 msgid "The email address."
 msgstr "Die E-Mail Adresse."
 
-#: ../../source/pages/configuration/settings.rst:368
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:341
 msgid "SMTP-Server"
 msgstr "SMTP-Server"
 
-#: ../../source/pages/configuration/settings.rst:369
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:342
 msgid "The Outgoing SMTP-server of the e-mail account."
 msgstr "Postausgang Server des E-Mail-Postfach."
 
-#: ../../source/pages/configuration/settings.rst:370
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:343
 msgid "Port"
 msgstr "Port"
 
-#: ../../source/pages/configuration/settings.rst:371
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:344
 msgid "The port of the server for SSL/TLS connections, usually ``465``."
 msgstr "Der Port des Servers für SSL/TLS-Verbindungen, meist ``465``."
 
-#: ../../source/pages/configuration/settings.rst:372
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:345
 msgid "Password"
 msgstr "Passwort"
 
-#: ../../source/pages/configuration/settings.rst:373
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:346
 msgid ""
 "The password. It is stored in the password store of the operating system, e.g. "
 "the Windows Credential Manager. If you leave it empty, you have to enter it in "
@@ -777,11 +714,11 @@ msgstr ""
 "der Windows-Anmeldeinformationsverwaltung. Bleibt es leer, ist es einmal pro "
 "Programmstart im Benachrichtigungsdialog einzugeben."
 
-#: ../../source/pages/configuration/settings.rst:380
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:353
 msgid "Check period for pending notifications"
 msgstr "Prüfzeitraum für anstehende Benachrichtigungen"
 
-#: ../../source/pages/configuration/settings.rst:382
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:355
 msgid ""
 "Defines the check period for pending notifications, given as a number of days. "
 "The start point of search is always the current date. Pending notifications can "
@@ -794,11 +731,11 @@ msgstr ""
 "Prüfzeitraums liegen, können dann über den E-Mail-Button in der "
 "`/pages/elements/toolbar` abgefragt und verschickt werden."
 
-#: ../../source/pages/configuration/settings.rst:388
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:361
 msgid "Signalize pending notifications in the toolbar"
 msgstr "Signalisiere anstehende Benachrichtigungen in der Toolbar"
 
-#: ../../source/pages/configuration/settings.rst:390
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:363
 msgid ""
 "If active, then you will see the notification button in the "
 "`/pages/elements/toolbar` is blinking as soon as there are new pending "
@@ -808,11 +745,11 @@ msgstr ""
 "`/pages/elements/toolbar`, sobald anstehende Benachrichtigungen innerhalb des "
 "Prüfzeitraums gefunden werden."
 
-#: ../../source/pages/configuration/settings.rst:395
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:368
 msgid "Attach an iCalendar (.ics) information"
 msgstr "Eine iCalendar (.ics) Information anhängen"
 
-#: ../../source/pages/configuration/settings.rst:397
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:370
 msgid ""
 "It attaches an iCalendar-file (``.ics``) to the outgoing e-mail notifications. "
 "This file contains a calendar entry for the specified assignment. Later, the "
@@ -823,11 +760,11 @@ msgstr ""
 " Dieser lässt sich später vom Empfänger direkt in seinen Kalender importieren "
 "oder er kann ihn hinzufügen."
 
-#: ../../source/pages/configuration/settings.rst:402
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:375
 msgid "Edit message"
 msgstr "Nachricht bearbeiten"
 
-#: ../../source/pages/configuration/settings.rst:404
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:377
 msgid ""
 "Opens a dialog for the definition and formatting of the email subject and "
 "message. You must define the text as html-code - according to its rules. If you "
@@ -839,56 +776,63 @@ msgstr ""
 "entsprechenden Regeln. Der Html-Code kann auch in einem dafür geeigneten Html-"
 "Editor erstellt und dann per Copy/Paste hier eingefügt werden."
 
-#: ../../source/pages/configuration/settings.rst:409
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:382
 msgid "The button ``Set defaults`` resets to the default message."
 msgstr "Der Button ``Standard`` setzt zurück auf den Standard-Benachrichtigungstext."
 
-#: ../../source/pages/configuration/settings.rst:412
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:385
 msgid "Variables"
 msgstr "Variablen"
 
-#: ../../source/pages/configuration/settings.rst:414
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:387
 msgid ""
-"Within the e-mail-message the use of variables is supported. You can use the same"
-" variables as in the `XSL-FO Print templates <print_vars>`. Thus, the TMOrganizer"
-" knows what is a variable and what not, you have to designate the variables with "
-"a preceding dollar sign (``$``). Examples: ``$n_mdate_str``, ``$n_name``, "
-"``$p_congregation``, ``$n_study_id``."
+"Within the subject and the message the use of variables is supported. You can use"
+" the same variables as in the `Print templates <print_vars>`, written in double "
+"curly brackets. Examples: ``{{ n_mdate_str }}``, ``{{ n_name }}``, ``{{ "
+"p_congregation }}``, ``{{ n_study_id }}``."
 msgstr ""
-"Innerhalb des E-Mail-Textes wird der Gebrauch von Variablen unterstützt. Als "
-"Variablen sind dieselben wie innerhalb der `XSL-FO-Druckvorlagen <print_vars>` "
-"einsetzbar. Um hier im E-Mail-Text als Variable erkannt zu werden, muss der "
-"Variable nur das Dollar-Zeichen (``$``) vorangestellt werden. Beispiele: "
-"``$n_mdate_str``, ``$n_name``, ``$p_congregation``, ``$n_study_id``."
+"Im Betreff und im Text der E-Mail können Variablen verwendet werden. Es sind "
+"dieselben wie in den `Druckvorlagen <print_vars>`, geschrieben in doppelten "
+"geschweiften Klammern. Beispiele: ``{{ n_mdate_str }}``, ``{{ n_name }}``, ``{{ "
+"p_congregation }}``, ``{{ n_study_id }}``."
 
-#: ../../source/pages/configuration/settings.rst:420
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:392
 msgid ""
-"One variable is additionally available here: ``$globalcomment``. It contains the "
-"global comment applicable for the `notify_dlg`."
+"One variable is additionally available here: ``{{ globalcomment }}``. It contains"
+" the global comment applicable for the `notify_dlg`."
 msgstr ""
 "Eine Variable, die nur in der E-Mail-Benachrichtigung zur Verfügung steht, ist: "
-"``$globalcomment``. Sie enthält den globalen Kommentar, der im `notify_dlg` "
+"``{{ globalcomment }}``. Sie enthält den globalen Kommentar, der im `notify_dlg` "
 "eingetragen werden kann."
 
-#: ../../source/pages/configuration/settings.rst:423
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:395
+#, python-brace-format, python-format
 msgid ""
-"The variables will have to be only inside the html ``<body>`` element and outside"
-" of html markup tags (all what is within ``<>``). Otherwise they are ignored as "
-"variables!"
+"Conditions are possible, too: ``{% if n_study_id %}Study {{ n_study_id }}{% endif"
+" %}``. See the `Jinja documentation "
+"<https://jinja.palletsprojects.com/en/stable/templates/>`_ for more details."
 msgstr ""
-"Die Variablen dürfen nur innerhalb des ``<body>`` Elements und müssen außerhalb "
-"von Markup Tags (alles was innerhalb von ``<>`` definiert ist) stehen; anderseits"
-" werden sie als Variablen ignoriert!"
+"Auch Bedingungen sind möglich: ``{% if n_study_id %}Lernpunkt {{ n_study_id }}{% "
+"endif %}``. Näheres steht in der `Jinja-Dokumentation "
+"<https://jinja.palletsprojects.com/en/stable/templates/>`_."
 
-#: ../../source/pages/configuration/settings.rst:427
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:400
+msgid ""
+"Messages of versions before 2.8 with variables like ``$n_name`` are converted "
+"automatically."
+msgstr ""
+"Texte aus Versionen vor 2.8 mit Variablen wie ``$n_name`` werden automatisch "
+"umgewandelt."
+
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:403
 msgid "Tip: Please inspect the default message - it makes the use clearer."
 msgstr "Tip: Aus dem Standard-Text ist der Einsatz der Variablen gut ersichtlich."
 
-#: ../../source/pages/configuration/settings.rst:430
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:406
 msgid "Preview"
 msgstr "Vorschau"
 
-#: ../../source/pages/configuration/settings.rst:432
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:408
 msgid ""
 "This button opens the current html-code in the default browser of the operating "
 "system. So you can check your code with this preview."
@@ -896,25 +840,25 @@ msgstr ""
 "Über diesen Button lässt sich der aktuelle Html-Code im Standardbrowser des "
 "Betriebssystem anzeigen. So kann man den Code vorab als Vorschau prüfen."
 
-#: ../../source/pages/configuration/settings.rst:436
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:412
 msgid "Show report"
 msgstr "Report anzeigen"
 
-#: ../../source/pages/configuration/settings.rst:438
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:414
 msgid "Opens the e-mail report. It might be helpful for logging or debugging."
 msgstr ""
 "Öffnet den E-Mail-Report. Dieser ermöglicht es z.B. versandte Benachrichtigungen "
 "nachzuvollziehen oder eventuelle Fehler in der E-Mail-Übermittlung aufzuspüren."
 
-#: ../../source/pages/configuration/settings.rst:441
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:417
 msgid "Backup"
 msgstr "Backup"
 
-#: ../../source/pages/configuration/settings.rst:444
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:420
 msgid "Backup directories"
 msgstr "Backupverzeichnisse"
 
-#: ../../source/pages/configuration/settings.rst:446
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:422
 msgid ""
 "Set one or more backup paths in the text box. Each single line represents a new "
 "backup path. You can use also relative paths; they refer to the `user_dir`. If "
@@ -924,7 +868,7 @@ msgstr ""
 " Jede einzelne Zeile repräsentiert einen neuen Sicherungspfad. Die Pfade können "
 "auch relativ angegeben werden und beziehen sich dann auf das `user_dir`."
 
-#: ../../source/pages/configuration/settings.rst:451
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:427
 msgid ""
 "The backup is created each time before opening a project and the whole source "
 "path is emulated inside a single backup subdirectory into the backup root. It "
@@ -935,11 +879,11 @@ msgstr ""
 "innerhalb des Backupverzeichnisses erzeugt. Es wird nur angelegt, wenn sich das "
 "Dateidatum geändert hat."
 
-#: ../../source/pages/configuration/settings.rst:456
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:432
 msgid "Maximum backups per file"
 msgstr "Maximale Anzahl Backups/Datei"
 
-#: ../../source/pages/configuration/settings.rst:458
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:434
 msgid ""
 "Here you can regulate how many backups should be stored. Older backups are "
 "removed automatically."
@@ -947,11 +891,11 @@ msgstr ""
 "Hier kann man die Anzahl der Backups pro Datei definieren. Ältere Backups werden "
 "automatisch entfernt."
 
-#: ../../source/pages/configuration/settings.rst:462
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:438
 msgid "Create backup also at closing"
 msgstr "Backup auch beim Schließen"
 
-#: ../../source/pages/configuration/settings.rst:464
+#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/configuration/settings.rst:440
 msgid ""
 "Normally a backup is created only before opening a project. But if you want to do"
 " the same after closing a project, you have to activate this option, too. Since "

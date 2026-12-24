@@ -4,12 +4,10 @@ If you have any suggestions or comments, feel free to contact me per mail.
 
 ## Roadmap
 
-- Rewrite print functionality with jinja2 templates and html/pdf output.
 - Fill Epilog/Prolog automatically with chairman in Print templates.
 - Add a consistency check for already allocated assignments. The resulting
   message could be: `No obvious problems found.`
 - Separated language selection also for schemes and notification messages.
-- Make templates and schemes translatable with gettext, po/mo-files and Poedit.
 - Show autocomplete list when typing on name field inside the Name-Edit-Dialog.
   - See https://wxpython.org/Phoenix/docs/html/wx.TextEntry.html#wx.TextEntry.AutoComplete
 - Find and replace in Assignment manager.
@@ -17,6 +15,7 @@ If you have any suggestions or comments, feel free to contact me per mail.
 
 ## Potential features or ideas
 
+- XML export of the selected data, independent of printing.
 - Add a reminder function for important, upcoming events.
 - Allow dynamical time points (weekly, monthly, ...) in Absences.
 - Support flexible, user-configurable node parameters with respect to the

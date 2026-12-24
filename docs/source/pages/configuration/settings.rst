@@ -196,34 +196,7 @@ subfolder of it. The subfolder technique might be convenient for grouping your
 templates. Then they can be selected in the Printing dialog.
 
 The `Default templates <default_templ>` always located in the folder
-``.\templates`` of the application directory. They shouldn't be modified!
-
-Converter
----------
-
-Defines the path for calling the PDF-converter. The default is
-``.\xml2pdf.cmd``. It starts a script that executes the FOP (see 
-`here <using_xslfo>`). You find it in the folder
-``.\config`` of the application directory. Relative paths refer either to the
-`user_dir` or to the application directory - in
-this order.
-
-The TMOrganizer is calling the converter with exactly four parameters:
-
-.. list-table::
-   :widths: auto
-
-   * - Parameter |~| 1
-     - Path of the xml-file (contains the printing data).
-   * - Parameter |~| 2
-     - Path of the xsl-file (the chosen print template).
-   * - Parameter |~| 3
-     - Path of the pdf-output (the generating pdf-file).
-   * - Parameter |~| 4
-     - The currently chosen template language (as language code, e.g. ``en`` for
-       English or ``de`` for German).
-
-These parameters can be used in the converter.
+``.\templates\print`` of the application directory. They shouldn't be modified!
 
 Ignore foreground and background colours
 ----------------------------------------
@@ -411,18 +384,21 @@ The button ``Set defaults`` resets to the default message.
 Variables
 ^^^^^^^^^
 
-Within the e-mail-message the use of variables is supported. You can use the
-same variables as in the `XSL-FO Print templates <print_vars>`. Thus,
-the TMOrganizer knows what is a variable and what not, you have to designate the
-variables with a preceding dollar sign (``$``). Examples: ``$n_mdate_str``,
-``$n_name``, ``$p_congregation``, ``$n_study_id``.
+Within the subject and the message the use of variables is supported. You can use
+the same variables as in the `Print templates <print_vars>`, written in double
+curly brackets. Examples: ``{{ n_mdate_str }}``, ``{{ n_name }}``,
+``{{ p_congregation }}``, ``{{ n_study_id }}``.
 
-One variable is additionally available here: ``$globalcomment``. It contains the
-global comment applicable for the `notify_dlg`.
+One variable is additionally available here: ``{{ globalcomment }}``. It contains
+the global comment applicable for the `notify_dlg`.
 
-The variables will have to be only inside the html ``<body>`` element and
-outside of html markup tags (all what is within ``<>``). Otherwise they are
-ignored as variables!
+Conditions are possible, too:
+``{% if n_study_id %}Study {{ n_study_id }}{% endif %}``. See the `Jinja
+documentation <https://jinja.palletsprojects.com/en/stable/templates/>`_ for more
+details.
+
+Messages of versions before 2.8 with variables like ``$n_name`` are converted
+automatically.
 
 Tip: Please inspect the default message - it makes the use clearer.
 
