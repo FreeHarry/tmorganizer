@@ -12,6 +12,9 @@ You can do this by ...
     $ python -m pkgname
 """
 
+# Python loads this codec at the first connection; within a thread this may
+# raise a LookupError if the standard library is in a ZIP (frozen app).
+import encodings.idna  # noqa: F401 - loaded before any thread
 import sys
 from pathlib import Path
 
