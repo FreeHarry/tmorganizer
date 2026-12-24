@@ -5,6 +5,7 @@ from __future__ import annotations
 import atexit
 import codecs
 import contextlib
+import logging
 import os
 import re
 import shutil
@@ -16,7 +17,7 @@ from typing import TYPE_CHECKING
 import ablib.ospath
 import ablib.ui.console
 import wx
-from jinja2 import Environment, FileSystemLoader, select_autoescape
+from jinja2 import Environment, FileSystemLoader
 
 from tmorganizer import conf
 from tmorganizer.core import sets, units
@@ -29,6 +30,8 @@ if TYPE_CHECKING:
     from tmorganizer.ui.manager.nodemanager import NodeManager
     from tmorganizer.ui.manager.studentmanager import StudentManager
     from tmorganizer.ui.panels.schedulepanel import SchedulePanel
+
+logger = logging.getLogger(__name__)
 
 # Some definitions
 XMLNS = "http://4hy.de/tmorganizer/printing"
@@ -240,7 +243,9 @@ class PrintBase[T: (units.Node, units.Student)]:
         """Convert ``xmltext`` with the xsl template into a pdf and open it.
 
         Without a template path the xml is saved to a chosen file instead. Raise
-        :exc:`FileNotFoundError` if the converter is missing.
+        :exc:`FileNotFoundError` if the converter, the output directory or the
+        converted pdf is missing, :exc:`IsADirectoryError` if the output path is
+        a directory. An existing pdf is replaced only after the conversion.
         """
         if not templatepath:
             fdlg = wx.FileDialog(
@@ -249,7 +254,7 @@ class PrintBase[T: (units.Node, units.Student)]:
                 "",
                 template_name,
                 wildcard="XML file (*.xml)|*.xml",
-                style=wx.FD_SAVE,
+                style=wx.FD_SAVE | wx.FD_OVERWRITE_PROMPT,
             )
             if fdlg.ShowModal() != wx.ID_OK:
                 return
@@ -307,7 +312,7 @@ class PrintBase[T: (units.Node, units.Student)]:
                 str(Path(pdfpath).parent),
                 Path(pdfpath).name,
                 wildcard=ubase.get_fd_wildcards("PDF"),
-                style=wx.FD_SAVE,
+                style=wx.FD_SAVE | wx.FD_OVERWRITE_PROMPT,
             )
             if fdlg.ShowModal() != wx.ID_OK:
                 return
@@ -318,8 +323,10 @@ class PrintBase[T: (units.Node, units.Student)]:
             raise FileNotFoundError(
                 f"Pdf output dir '{pdfdir}' does not exist!"
             )
-        elif Path(pdfpath).exists():
-            ubase.remove_path(pdfpath, silent=False)
+        elif Path(pdfpath).is_dir():
+            raise IsADirectoryError(
+                f"Pdf output path '{pdfpath}' is a directory!"
+            )
 
         xmlpath = str(Path(tempdir, template_name + ".xml"))
         Path(xmlpath).write_text(xmltext, encoding="utf-8")
@@ -336,8 +343,7 @@ class PrintBase[T: (units.Node, units.Student)]:
 
         # Pipe output in text control
         if conf.opt["print/showStatus"]:
-            # The converter is bundled; the other arguments are own paths.
-            proc = subprocess.Popen(  # noqa: S603
+            proc = subprocess.Popen(  # noqa: S603 - bundled converter, own paths
                 args,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT,
@@ -396,8 +402,7 @@ class PrintBase[T: (units.Node, units.Student)]:
 
                 wx.CallLater(500, _close)
         else:
-            # The converter is bundled; the other arguments are own paths.
-            proc = subprocess.Popen(  # noqa: S603
+            proc = subprocess.Popen(  # noqa: S603 - bundled converter, own paths
                 args, creationflags=creationflags
             )
             # The pdf exists only once the converter is done
@@ -657,7 +662,8 @@ class PrintTemplate(PrintBase[units.Node]):
             xmltext = self._get_xmltext(XMLHEAD, selprio, atypes)
             self._print_xsl2pdf(templatepath, templatename, xmltext)
         # Boundary of a user action: any error goes to the user.
-        except Exception as err:  # noqa: BLE001
+        except Exception as err:
+            logger.exception("Print error")
             self._err_message(err)
 
     ### TESTING NEW PRINT FUNCTIONALITY ###
@@ -693,9 +699,7 @@ class PrintTemplate(PrintBase[units.Node]):
             loader=FileSystemLoader(template_dir),
             trim_blocks=True,
             lstrip_blocks=True,
-            autoescape=select_autoescape(
-                enabled_extensions=("jinja"),
-            ),
+            autoescape=True,
         )
 
         # Render the template in context.
@@ -776,5 +780,6 @@ class PrintStudents(PrintBase[units.Student]):
             xmltext = self._get_xmltext(XMLHEAD)
             self._print_xsl2pdf(templatepath, templatename, xmltext)
         # Boundary of a user action: any error goes to the user.
-        except Exception as err:  # noqa: BLE001
+        except Exception as err:
+            logger.exception("Print error")
             self._err_message(err)

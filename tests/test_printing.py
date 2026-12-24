@@ -228,6 +228,66 @@ def test_print_missing_output_dir_fails(
         template._print_xsl2pdf(xsl, "list", "<a/>")
 
 
+def test_print_refuses_folder_as_output_path(
+    frame: wx.Frame,
+    nodes: list[units.Node],
+    converter: list[str],
+    tmp_path: Path,
+) -> None:
+    xsl = str(conf.TEMPLDIR / "uni-list-a4.xsl")
+    folder = tmp_path / "documents"
+    folder.mkdir()
+    (folder / "keep.txt").touch()
+    conf.opt["print/outputPaths"] = {xsl: str(folder)}
+    template = printing.PrintTemplate(frame, "x", nodes)
+    with pytest.raises(IsADirectoryError, match="is a directory"):
+        template._print_xsl2pdf(xsl, "list", "<a/>")
+    assert [p.name for p in folder.iterdir()] == ["keep.txt"]
+    assert converter == []
+
+
+def test_print_failed_conversion_keeps_old_pdf(
+    frame: wx.Frame,
+    nodes: list[units.Node],
+    converter: list[str],
+    tmp_path: Path,
+) -> None:
+    script = Path(conf.opt["print/convCmd"])
+    script.write_text("#!/bin/sh\nexit 1\n", encoding="utf-8")
+    xsl = str(conf.TEMPLDIR / "uni-list-a4.xsl")
+    out = tmp_path / "old.pdf"
+    out.write_bytes(b"old")
+    conf.opt["print/outputPaths"] = {xsl: str(out)}
+    template = printing.PrintTemplate(frame, "x", nodes)
+    with pytest.raises(FileNotFoundError):
+        template._print_xsl2pdf(xsl, "list", "<a/>")
+    assert out.read_bytes() == b"old"
+    assert converter == []
+
+
+@pytest.mark.parametrize("xsl_name", ["uni-list-a4.xsl", None])
+def test_print_save_dialogs_ask_before_overwriting(
+    frame: wx.Frame,
+    nodes: list[units.Node],
+    converter: list[str],
+    modals: Modals,
+    xsl_name: str | None,
+) -> None:
+    styles: list[int] = []
+
+    def cancel(dlg: wx.Dialog) -> int:
+        styles.append(dlg.GetWindowStyle())
+        return wx.ID_CANCEL
+
+    modals.push(cancel)
+    template = printing.PrintTemplate(frame, "x", nodes)
+    template.save_pdf2path = True
+    xsl = str(conf.TEMPLDIR / xsl_name) if xsl_name else None
+    template._print_xsl2pdf(xsl, "list", "<a/>")
+    assert len(styles) == 1
+    assert styles[0] & wx.FD_OVERWRITE_PROMPT
+
+
 def test_print_missing_converter_shows_error(
     frame: wx.Frame, nodes: list[units.Node], modals: Modals
 ) -> None:
@@ -327,6 +387,18 @@ def test_print_new_renders_jinja(
     modals.push(far_away)
     printing.PrintTemplate(frame, "x", []).print_it_new()
     assert modals.titles()[-1] == "Print error: No printing data found!"
+
+
+def test_print_new_escapes_html(
+    frame: wx.Frame, nodes: list[units.Node], tmp_path: Path
+) -> None:
+    nodes[0].title = "<b>Song & Prayer"
+    printing.PrintTemplate(frame, "x", nodes).print_it_new()
+    html = (tmp_path / "templates_jinja" / "lmm-agenda-a4.html").read_text(
+        encoding="utf-8"
+    )
+    assert "&lt;b&gt;Song &amp; Prayer" in html
+    assert "<b>Song" not in html
 
 
 def test_print_students(

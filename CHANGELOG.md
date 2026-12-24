@@ -87,6 +87,7 @@ All notable changes to TMOrganizer will be documented in this file.
 - Readers stay readers when allocated or replaced in the name editor.
 - New assistant types in the project properties are active.
 - Clearing a print output path removes it; close dialogs properly.
+- Printing deletes no folders; saving asks to overwrite; errors keep old PDFs.
 - Minor bugfixes and stability improvements.
 
 ## [2.7.4] - 2025-02-01
