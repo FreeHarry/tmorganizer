@@ -120,8 +120,8 @@ def test_missing_scheme(templates: Path) -> None:
 
 def test_render_text() -> None:
     source = "{{ a }} {{ unknown }}"
-    assert templating.render_text(source, a="<\n") == "<\n {{ unknown }}"
-    assert templating.render_text(source, html=True, a="<\n") == (
+    assert templating.render_text(source, {"a": "<\n"}) == "<\n {{ unknown }}"
+    assert templating.render_text(source, {"a": "<\n"}, html=True) == (
         "&lt;<br> {{ unknown }}"
     )
 
@@ -139,7 +139,7 @@ def test_searchpath_comes_first(templates: Path, tmp_path: Path) -> None:
 def test_sandbox_blocks_internals() -> None:
     source = "{{ a.__class__.__mro__[1].__subclasses__() }}"
     with pytest.raises(SecurityError):
-        templating.render_text(source, a="")
+        templating.render_text(source, {"a": ""})
 
 
 # ============================================================================ #
@@ -147,7 +147,9 @@ def test_sandbox_blocks_internals() -> None:
 
 SCHEMES = sorted(
     path.name
-    for path in (conf.TEMPLDIR / templating.SCHEMES_DIR).glob("[!_]*.jinja")
+    for path in (conf.TEMPLDIR / templating.SCHEMES_DIR).glob(
+        "[!_]*.html.jinja"
+    )
 )
 OTHER_VALUES = [  # of the schemes that show neither a node nor a student
     *("iconfile", "name", "version", "build", "licfile", "web_url", "email"),
@@ -155,7 +157,7 @@ OTHER_VALUES = [  # of the schemes that show neither a node nor a student
     *("app_version", "db_version", "meetings", "nodes", "students", "sgroups"),
     *("atypes", "asstypes", "study_tables", "topic_categories", "models"),
     *("blocker", "active", "passive", "archived", "male", "female"),
-    "undefined",
+    *("undefined", "globalcomment"),
 ]
 
 
@@ -169,7 +171,7 @@ def test_app_schemes_render_completely(
 ) -> None:
     monkeypatch.setattr(conf, "GUI_LANGUAGE", language)
     combi = proj.meetings.sorted()[0].get_as_combi()
-    values = combi.get_unique_attr(True)
+    values = combi.get_unique_attr(True) | proj.get_unique_attr(as_dict=True)
     values |= {key: f"<{key}>" for key in OTHER_VALUES}
     result = templating.render_scheme(name, groups=[("<g>", 2)], **values)
     assert f'<html lang="{language}">' in result

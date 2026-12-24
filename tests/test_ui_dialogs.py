@@ -8,7 +8,7 @@ import wx
 
 from tests import factory
 from tests.conftest import Modals, fake, flush_events
-from tmorganizer import conf
+from tmorganizer import conf, mailing
 from tmorganizer.core import project, units
 from tmorganizer.ui.dialogs import (
     conflictdlg,
@@ -330,8 +330,33 @@ def test_mail_format_dialog(frame: wx.Frame, offline: list[str]) -> None:
     assert url.endswith(".html")
     dlg.set_defaults(None)
     assert dlg.get_subject()
-    assert dlg.get_html_message() == conf.NOTIFY_MSG_HTML
+    assert dlg.get_html_message() == mailing.get_default_msg()
     dlg.commit(fake(wx.CommandEvent, GetId=wx.ID_OK))
+    dlg.Destroy()
+
+
+def test_mail_format_defaults_ignore_own_texts(
+    frame: wx.Frame, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setitem(
+        conf.opt, "email/notifySubj", {conf.GUI_LANGUAGE: "Mine"}
+    )
+    dlg = mailformatdlg.MailFormatDialog(frame, "Format", "Mine", "")
+    dlg.set_defaults(None)
+    assert dlg.get_subject() == mailing.get_default_subject()
+
+
+@pytest.mark.parametrize(
+    ("subject", "message", "line"),
+    [("{{ n_name }", "<p></p>", 1), ("Hi", "<p>\n{% if %}</p>", 2)],
+)
+def test_mail_format_reports_syntax_errors(
+    frame: wx.Frame, modals: Modals, subject: str, message: str, line: int
+) -> None:
+    dlg = mailformatdlg.MailFormatDialog(frame, "Format", subject, message)
+    dlg.commit(fake(wx.CommandEvent, GetId=wx.ID_OK))
+    assert f"Error in line {line}:" in modals.titles()[-1]
+    assert dlg  # still open
     dlg.Destroy()
 
 

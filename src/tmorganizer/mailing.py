@@ -6,7 +6,6 @@ import contextlib
 import datetime
 import hashlib
 import logging
-import re
 import smtplib
 import textwrap
 import traceback
@@ -20,9 +19,9 @@ import ablib.ui.scrollmsgdialog
 import wx
 from ablib.ui.scaling import dlu
 
-from tmorganizer import PKG_INFO, conf
+from tmorganizer import PKG_INFO, conf, templating
 from tmorganizer.ui.dialogs import maildlg
-from tmorganizer.utils import admin, replagent, ubase
+from tmorganizer.utils import admin, ubase
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -33,44 +32,7 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
-# Template definitions
-HTML_WRAPPER = """
-<html>
-  <style>
-    span {{white-space:pre;}}
-  </style>
-  <body style="font-family:{facename}; font-size:{size}pt;">
-    {code}
-  </body>
-</html>
-""".strip()
-
-ICS_TEMPLATE = """
-BEGIN:VCALENDAR
-PRODID:-//{brand}//NONSGML {name}//EN
-VERSION:2.0
-CALSCALE:GREGORIAN
-BEGIN:VEVENT
-DTSTART:$DTSTART
-DTEND:$DTEND
-DTSTAMP:$DTSTAMP
-ORGANIZER;CN=$ORGANIZER:MAILTO:$MAILTO
-UID:$UID
-DESCRIPTION:$DESCRIPTION
-LAST-MODIFIED:$MODIFIED
-LOCATION:$LOCATION
-SEQUENCE:0
-STATUS:CONFIRMED
-SUMMARY:$SUMMARY
-TRANSP:OPAQUE
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:This is an event reminder
-TRIGGER:-P3D
-END:VALARM
-END:VEVENT
-END:VCALENDAR
-""".format(**PKG_INFO)
+ICS_LINE_WIDTH = 75  # in bytes, without the line break
 
 # Logging options
 LOG_WIDTH = 111
@@ -80,29 +42,57 @@ LOG_INDENT = 31
 # Notification texts (per active language)
 
 
+def get_default_subject() -> str:
+    """Return the default notification subject."""
+    return _("! Notification to your Assignment !")
+
+
+def get_default_msg() -> str:
+    """Return the default html message as a template with visible variables."""
+    return templating.render_scheme("notification.html.jinja")
+
+
 def get_notify_subject() -> str:
     """Return the notification subject of the active language."""
-    default = _("! Notification to your Assignment !")
-    return conf.opt["email/notifySubj"].setdefault(
-        conf.transl.language, default
-    )
+    subjects = conf.opt["email/notifySubj"]
+    return subjects.get(conf.GUI_LANGUAGE, get_default_subject())
 
 
 def get_notify_msg() -> str:
     """Return the notification message of the active language."""
-    return conf.opt["email/notifyMsg"].setdefault(
-        conf.transl.language, conf.NOTIFY_MSG_HTML
-    )
+    return conf.opt["email/notifyMsg"].get(conf.GUI_LANGUAGE, get_default_msg())
+
+
+def _set_text(option: str, text: str, default: str) -> None:
+    """Save ``text`` for the active language; forget it if it's the default."""
+    if text.split() == default.split():
+        conf.opt[option].pop(conf.GUI_LANGUAGE, None)
+    else:
+        conf.opt[option][conf.GUI_LANGUAGE] = text
 
 
 def set_notify_subject(subject: str) -> None:
     """Set the current active language notification subject."""
-    conf.opt["email/notifySubj"][conf.transl.language] = subject
+    _set_text("email/notifySubj", subject, get_default_subject())
 
 
 def set_notify_msg(msg: str) -> None:
     """Set the current active language notification message."""
-    conf.opt["email/notifyMsg"][conf.transl.language] = msg
+    _set_text("email/notifyMsg", msg, get_default_msg())
+
+
+def fold_ics(text: str) -> str:
+    """Return iCalendar ``text`` with its long lines folded."""
+    lines = []
+    for line in text.splitlines():
+        part = ""
+        for char in line:
+            if len((part + char).encode()) > ICS_LINE_WIDTH:
+                lines.append(part)
+                part = " "
+            part += char
+        lines.append(part)
+    return "\n".join(lines)
 
 
 # ============================================================================ #
@@ -277,8 +267,6 @@ class Email:
 class EmailNotification(Email):
     """Notify students of their assignments by e-mail."""
 
-    _find_options = re.compile(r"(.*)\$([0-9]*)\:?([0-9]*)\??([0-9]*)$")
-
     def __init__(self, parent: BaseFrame | wx.Frame) -> None:
         super().__init__(
             conf.opt["email/smtpHost"],
@@ -287,126 +275,22 @@ class EmailNotification(Email):
         )
 
         self.parent = parent
-        self.replacer = replagent.Replacer()
-        self.html_replacer = replagent.Replacer(0, escape_var_chars=True)
 
     # ========== #
 
-    def form_text(
-        self,
-        msg: str,
-        wrap: bool = False,
-        return_html: bool = False,
-        linesep: str = "\n",
-        mapping: dict[str, str] | None = None,
-    ) -> str:
-        """Return ``msg`` with variables replaced, wrapped by its line rules.
+    def form_subject(self, mapping: dict[str, str]) -> str:
+        """Return the notification subject with ``mapping``, in one line."""
+        subject = templating.render_text(get_notify_subject(), mapping)
+        return " ".join(subject.split())
 
-        These rules allow to set the line length and the hanging indentation
-        for pure text messages. It makes it possible to control the line length
-        even when using variables, because it can have a variable length.
-        Moreover there is a chance to ignore a single line (and also its
-        trailing lines) completely, if the used variables within these lines are
-        all empty. Altogether this makes the formatting very flexible.
-
-        The specification is: $[Line length][:indentation][?:line skip]
-        Note: The formatting definition has to always be positioned at the end!
-
-        - If you want to wrap a long line after 79 characters, then add to the
-          line end: "$79"
-        - If you need an additional hanging indentation of 10 characters, add to
-          the line end: "$79:10"
-        - In case you want to skip the current and the next line and if it is
-          possible that all used variables are empty, add: "$?2".
-          The counter represents the skipped lines, if all used variables are
-          empty.
-        - A complete line with variable and line wrapping might look like:
-          "SCHEME:    $n_scheme $79:10"
-        - A complete line with variable, line wrapping and line skipping might
-          look like: "COMMENT: $n_comment $79:9?2"
-        """
-        if mapping is None:
-            mapping = {}
-        self.replacer.set_mapping(mapping)
-
-        lines = msg.splitlines()
-
-        # Tidy and maybe wrap message lines
-        tidylines = []
-        ignore_lines = 0
-        for line in lines:
-            if ignore_lines:
-                ignore_lines -= 1
-                continue
-
-            line = line.rstrip()
-
-            if not line:
-                tidylines.append(line)
-                continue
-
-            match = self._find_options.search(line)
-            if match:
-                pureline, width, indent, ignore = match.groups()
-                pureline = pureline.rstrip()
-                width = int(width or 0)
-                indent = int(indent or 0)
-                ignore = int(ignore or line.endswith("?"))
-            else:
-                pureline, width, indent, ignore = line, 0, 0, 0
-
-            # Replace variables in pure line
-            replline, used_vars = self.replacer.replace(pureline)
-
-            # Check ignore state; ignore mode is only active, if the initial
-            # line has existing variables and all of it are empty
-            if ignore and used_vars and not any(used_vars.values()):
-                ignore_lines = ignore - 1
-                continue
-
-            flines = replline.splitlines()  # values may contain line separators
-            if wrap and width > 0:
-                for n, fline in enumerate(flines):
-                    if not fline:
-                        tidylines.append(fline)  # add empty line always
-                        continue
-                    elif n:
-                        fline = " " * indent + fline  # set indent from line 1
-
-                    wlines = textwrap.wrap(
-                        fline, width=width, subsequent_indent=" " * indent
-                    )
-                    tidylines.extend(wlines)
-            else:
-                tidylines.extend(flines)
-
-        if return_html:
-            font = ubase.get_font()  # as default font in html
-            code = [f"    <span>{s}</span><br>" for s in tidylines]
-            text = HTML_WRAPPER.format(
-                facename=font.GetFaceName(),
-                size=font.GetPointSize(),
-                code="\n".join(code),
-            )
-        else:
-            text = linesep.join(tidylines)
-
-        return text
-
-    def form_html(self, msg: str, mapping: dict[str, str] | None = None) -> str:
-        """Return the html message ``msg`` with its variables replaced."""
-        if mapping is None:
-            mapping = {}
-        self.html_replacer.set_mapping(mapping)
-        replmsg, _used_vars = self.html_replacer.replace(msg)
-        return replmsg
+    def form_message(self, mapping: dict[str, str]) -> str:
+        """Return the html message with ``mapping``."""
+        return templating.render_text(get_notify_msg(), mapping, html=True)
 
     def form_ics(
-        self, combi: Combi, mailfrom: str, mapping: dict[str, str] | None = None
+        self, combi: Combi, mailfrom: str, mapping: dict[str, str]
     ) -> str:
         """Return the iCalendar entry for the node of ``combi``."""
-        if mapping is None:
-            mapping = {}
         dtform = "%Y%m%dT%H%M%SZ"
         utcnow = datetime.datetime.now(tz=datetime.UTC)
         utcstart = combi.n.get_exact_dt().astimezone(tz=datetime.UTC)
@@ -416,7 +300,6 @@ class EmailNotification(Email):
         dlength = datetime.timedelta(minutes=combi.n.length[0])
         dtend = ubase.uts(utcstart + dlength, dtform)
         dtstamp = ubase.uts(utcnow, dtform)
-        dtmodified = dtstamp
 
         uid = "{}@{}".format(str(dtinit + mapping["n_index"]), PKG_INFO["name"])
         uid = hashlib.md5(
@@ -427,7 +310,6 @@ class EmailNotification(Email):
         curuser = ubase.get_user("")
         if curuser and curuser != sender:
             sender = f"{curuser} ({sender})"
-        location = mapping["p_congregation"]
         form = _("{mtyp}: {title} ({typ}) [!]")
         summary = form.format(
             mtyp=mapping["n_mtyp_str"],
@@ -435,31 +317,24 @@ class EmailNotification(Email):
             typ=mapping["n_typ_str"],
         )
 
-        description = self.form_text(
-            conf.NOTIFY_ICS_DESC, True, mapping=mapping
+        description = templating.render_scheme(
+            "notification_desc.txt.jinja", **mapping
         )
-        formed_description = ""
-        for line in description.splitlines():
-            if formed_description:
-                formed_description += " "
-            formed_description += f"{line}\\n\n"
-
-        ics_mapping = {
-            "DTSTART": dtstart,
-            "ORGANIZER": sender,
-            "LOCATION": location,
-            "DTEND": dtend,
-            "DTSTAMP": dtstamp,
-            "MAILTO": mailfrom,
-            "UID": uid,
-            "MODIFIED": dtmodified,
-            "SUMMARY": summary,
-            "DESCRIPTION": formed_description.rstrip(),
-        }
-
-        # Formatting
-        ics = self.form_text(ICS_TEMPLATE.strip(), mapping=ics_mapping)
-        return ics
+        ics = templating.render_scheme(
+            "notification.ics.jinja",
+            brand=PKG_INFO["brand"],
+            app=PKG_INFO["name"],
+            start=dtstart,
+            end=dtend,
+            stamp=dtstamp,
+            organizer=sender,
+            mailto=mailfrom,
+            uid=uid,
+            description=description,
+            location=mapping["p_congregation"],
+            summary=summary,
+        )
+        return fold_ics(ics)
 
     def arrange_and_send(
         self, nodes: list[Node], check_notify_state: bool = False
@@ -600,10 +475,10 @@ class EmailNotification(Email):
                 mapping.update(globalcomment=_globalcomment[0])
 
                 # Form and build subject
-                subject = self.form_text(get_notify_subject(), mapping=mapping)
+                subject = self.form_subject(mapping)
 
                 # Form and build html-message
-                msg = self.form_html(get_notify_msg(), mapping=mapping)
+                msg = self.form_message(mapping)
                 msg_part = MIMEText(msg, _subtype="html", _charset="utf-8")
                 log(
                     logger.info,

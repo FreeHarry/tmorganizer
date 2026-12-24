@@ -5,6 +5,7 @@ from __future__ import annotations
 import datetime
 import functools
 import gettext
+import re
 from typing import TYPE_CHECKING, Any
 
 from jinja2 import (
@@ -20,6 +21,7 @@ from markupsafe import Markup, escape
 from tmorganizer import conf, i18n
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
     from pathlib import Path
 
     from jinja2.nodes import EvalContext
@@ -76,6 +78,12 @@ def local_date(value: str | datetime.date, language: str) -> str:
     )
 
 
+def ics_text(value: object) -> str:
+    """Return ``value`` escaped as text of an iCalendar property."""
+    text = re.sub(r"([\\;,])", r"\\\1", str(value))
+    return "\\n".join(text.splitlines())
+
+
 # ============================================================================ #
 # Environment
 
@@ -100,7 +108,8 @@ def get_environment(language: str, *searchpath: Path) -> SandboxedEnvironment:
     In ``*.html.jinja`` files values are escaped and their newlines become
     '<br>', except for variables inside of trans blocks. Unknown variables stay
     visible as '{{ name }}'. The filter 'localdate' is :func:`local_date`, the
-    variable 'language' the given one.
+    variable 'language' the given one, the filter 'ics_text' is
+    :func:`ics_text`.
     """
     # Sandboxed, because users edit templates and mail texts
     env = SandboxedEnvironment(
@@ -114,6 +123,7 @@ def get_environment(language: str, *searchpath: Path) -> SandboxedEnvironment:
     )
     env.policies["ext.i18n.trimmed"] = True
     env.filters["localdate"] = functools.partial(local_date, language=language)
+    env.filters["ics_text"] = ics_text
     untyped: Any = env  # its types miss the extension and new globals
     untyped.globals["language"] = language
     untyped.install_gettext_translations(
@@ -132,7 +142,9 @@ def render_scheme(name: str, /, **values: object) -> str:
     return env.get_template(f"{SCHEMES_DIR}/{name}").render(values)
 
 
-def render_text(source: str, /, *, html: bool = False, **values: object) -> str:
+def render_text(
+    source: str, values: Mapping[str, object], html: bool = False
+) -> str:
     """Return the template text ``source`` with ``values``, in the GUI language.
 
     With ``html``, values are treated as in html files, see
@@ -142,3 +154,11 @@ def render_text(source: str, /, *, html: bool = False, **values: object) -> str:
     if html:
         env = env.overlay(autoescape=True)
     return env.from_string(source).render(values)
+
+
+def check_syntax(source: str) -> None:
+    """Check a template text without rendering it.
+
+    Raise :exc:`jinja2.TemplateSyntaxError` if it is invalid.
+    """
+    get_environment(conf.GUI_LANGUAGE).from_string(source)

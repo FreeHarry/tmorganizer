@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.7.5\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-24 14:40+0100\n"
+"POT-Creation-Date: 2026-12-24 14:48+0100\n"
 "PO-Revision-Date: 2026-12-24 14:24+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language: de\n"
@@ -135,10 +135,14 @@ msgid "NAMES:"
 msgstr "NAMEN:"
 
 #: src/tmorganizer/templates/schemes/details_node.html.jinja
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+#: src/tmorganizer/templates/schemes/notification_desc.txt.jinja
 msgid "SCHEME:"
 msgstr "SCHEMA:"
 
 #: src/tmorganizer/templates/schemes/details_node.html.jinja
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+#: src/tmorganizer/templates/schemes/notification_desc.txt.jinja
 msgid "STUDY:"
 msgstr "LERNEINHEIT:"
 
@@ -148,6 +152,8 @@ msgstr "BENACHR.:"
 
 #: src/tmorganizer/templates/schemes/details_node.html.jinja
 #: src/tmorganizer/templates/schemes/details_student.html.jinja
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+#: src/tmorganizer/templates/schemes/notification_desc.txt.jinja
 msgid "COMMENT:"
 msgstr "KOMMENTAR:"
 
@@ -292,6 +298,92 @@ msgid ""
 msgstr ""
 "¹ Der Automatikmodus macht genau dasselbe, als würde man manuell durch die "
 "Objekte gehen."
+
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+msgid "TMOrganizer notification"
+msgstr "TMOrganizer notification"
+
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+#, python-format
+msgid "Dear %(n_firstname)s,"
+msgstr "Liebe(r) %(n_firstname)s,"
+
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+#, python-format
+msgid ""
+"This is an automatically generated notification for a future assignment in "
+"the congregation. The message was sent at %(p_cdt_str)s."
+msgstr ""
+"Dies ist eine automatisch generierte Benachrichtigung zu deiner nächsten "
+"Aufgabe in der Versammlung. Sie wurde am %(p_cdt_str)s versandt."
+
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+msgid "DETAILS TO YOUR NEXT ASSIGNMENT"
+msgstr "DETAILS ZU DEINER NÄCHSTEN AUFGABE"
+
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+#: src/tmorganizer/templates/schemes/notification_desc.txt.jinja
+msgid "MEETING:"
+msgstr "ZUSAMMENKUNFT:"
+
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+#: src/tmorganizer/templates/schemes/notification_desc.txt.jinja
+msgid "DATE:"
+msgstr "DATUM:"
+
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+#: src/tmorganizer/templates/schemes/notification_desc.txt.jinja
+msgid "NAME:"
+msgstr "NAME:"
+
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+#: src/tmorganizer/templates/schemes/notification_desc.txt.jinja
+msgid "ASSISTANTS:"
+msgstr "ASSISTENTEN:"
+
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+#: src/tmorganizer/templates/schemes/notification_desc.txt.jinja
+msgid "ROOM:"
+msgstr "RAUM:"
+
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+#: src/tmorganizer/templates/schemes/notification_desc.txt.jinja
+msgid "ASSIGNMENT:"
+msgstr "AUFGABE:"
+
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+#: src/tmorganizer/templates/schemes/notification_desc.txt.jinja
+msgid "TYPE:"
+msgstr "TYP:"
+
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+msgid "Best wishes,"
+msgstr "Liebe Grüße,"
+
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+#, python-format
+msgid "your brother, %(p_cuser)s!"
+msgstr "dein Bruder, %(p_cuser)s!"
+
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+msgid ""
+"Before you start working on your assignment please check also jw.org for up-"
+"to-date information. If you have already changed or returned your assignment,"
+" this notification is obsolete."
+msgstr ""
+"Bevor du mit der Arbeit an deiner Aufgabe beginnst, prüfe bitte auf jw.org, "
+"ob die Details noch aktuell sind. Hast du deine Aufgabe inzwischen getauscht "
+"oder zurückgegeben, dann ist diese Benachrichtigung hinfällig."
+
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+msgid "* If you have received this e-mail in error, please contact the sender *"
+msgstr ""
+"* Falls Sie diese E-Mail irrtümlich erhalten haben sollten, benachrichtigen "
+"Sie bitte den Sender *"
+
+#: src/tmorganizer/templates/schemes/notification_desc.txt.jinja
+msgid "*DETAILS TO THIS ASSIGNMENT*"
+msgstr "*DETAILS ZU DIESER AUFGABE*"
 
 #: src/tmorganizer/templates/schemes/project_info.html.jinja
 msgid "PROJECT"

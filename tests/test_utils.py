@@ -1,4 +1,4 @@
-"""Tests for passwords, threads, auto update, replacer, i18n and images."""
+"""Tests for passwords, threads, auto update, i18n and images."""
 
 import base64
 import hashlib
@@ -20,7 +20,7 @@ from keyring.errors import KeyringError
 import tmorganizer
 from tmorganizer import conf, i18n, launcher
 from tmorganizer.ui import imglib
-from tmorganizer.utils import admin, asynchro, auto_update, replagent, ubase
+from tmorganizer.utils import admin, asynchro, auto_update, ubase
 
 # ============================================================================ #
 # Passwords and permissions
@@ -248,27 +248,6 @@ def test_update_script_starts_cmd(
 
 
 # ============================================================================ #
-# Replacer
-
-
-def test_replacer_replaces_in_html_body() -> None:
-    replacer = replagent.Replacer(initial_level=0, escape_var_chars=True)
-    replacer.set_mapping({"name": "A & B\nC"})
-    text = "<head>$name</head><body><p>Hi $name $$name $other</p></body>"
-    new, used = replacer.replace(text)
-    assert new == (
-        "<head>$name</head><body><p>Hi A &amp; B<br>C $name $other</p></body>"
-    )
-    assert used == {"name": "A & B\nC"}
-
-
-def test_replacer_plain_text() -> None:
-    replacer = replagent.Replacer()
-    replacer.set_mapping({"a": "<1>"})
-    assert replacer.replace("$a, $b") == ("<1>, $b", {"a": "<1>"})
-
-
-# ============================================================================ #
 # i18n
 
 
@@ -277,13 +256,6 @@ def test_language_names() -> None:
     assert "Portuguese" in i18n.get_install_printlang_names()[2]
     assert i18n.get_lang_name("de") == "German"
     assert i18n.get_lang_name("xx-unknown") == "xx-unknown"
-
-
-def test_message_scheme_falls_back_to_english(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    monkeypatch.setattr(conf.transl, "_language", "xx")
-    assert conf.get_msg_scheme("notification.html")
 
 
 def test_conf_colours_resolve_and_unknown_fails() -> None:

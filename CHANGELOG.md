@@ -37,6 +37,7 @@ All notable changes to TMOrganizer will be documented in this file.
 - Download VC_redist, Saxon-HE, FOP and test epub files automatically when
   missing.
 - More German texts in shared dialogs; ablib translates them now.
+- E-mail texts use variables like '{{ n_name }}'; own texts are converted.
 
 ### Fixed
 - Fix merging students of another project into the current one.
@@ -90,6 +91,8 @@ All notable changes to TMOrganizer will be documented in this file.
 - Printing deletes no folders; saving asks to overwrite; errors keep old PDFs.
 - Minor bugfixes and stability improvements.
 - Project info: German window showed a wrong number of assistant types.
+- 'Set defaults' in the mail format editor restores also the subject.
+- Escape special characters in calendar entries (.ics) and fold long lines.
 
 ## [2.7.4] - 2025-02-01
 

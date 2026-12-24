@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.7.5\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-24 14:40+0100\n"
+"POT-Creation-Date: 2026-12-24 14:48+0100\n"
 "PO-Revision-Date: 2026-12-24 14:24+0100\n"
 "Last-Translator: Thomas Mürnseer\n"
 "Language: pt_PT\n"
@@ -136,10 +136,14 @@ msgid "NAMES:"
 msgstr ""
 
 #: src/tmorganizer/templates/schemes/details_node.html.jinja
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+#: src/tmorganizer/templates/schemes/notification_desc.txt.jinja
 msgid "SCHEME:"
 msgstr ""
 
 #: src/tmorganizer/templates/schemes/details_node.html.jinja
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+#: src/tmorganizer/templates/schemes/notification_desc.txt.jinja
 msgid "STUDY:"
 msgstr ""
 
@@ -149,6 +153,8 @@ msgstr ""
 
 #: src/tmorganizer/templates/schemes/details_node.html.jinja
 #: src/tmorganizer/templates/schemes/details_student.html.jinja
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+#: src/tmorganizer/templates/schemes/notification_desc.txt.jinja
 msgid "COMMENT:"
 msgstr ""
 
@@ -283,6 +289,85 @@ msgstr ""
 msgid ""
 "¹ The automatic mode will do exactly the same as when you walk manually "
 "through the objects."
+msgstr ""
+
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+msgid "TMOrganizer notification"
+msgstr ""
+
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+#, python-format
+msgid "Dear %(n_firstname)s,"
+msgstr ""
+
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+#, python-format
+msgid ""
+"This is an automatically generated notification for a future assignment in "
+"the congregation. The message was sent at %(p_cdt_str)s."
+msgstr ""
+
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+msgid "DETAILS TO YOUR NEXT ASSIGNMENT"
+msgstr ""
+
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+#: src/tmorganizer/templates/schemes/notification_desc.txt.jinja
+msgid "MEETING:"
+msgstr ""
+
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+#: src/tmorganizer/templates/schemes/notification_desc.txt.jinja
+msgid "DATE:"
+msgstr ""
+
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+#: src/tmorganizer/templates/schemes/notification_desc.txt.jinja
+msgid "NAME:"
+msgstr ""
+
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+#: src/tmorganizer/templates/schemes/notification_desc.txt.jinja
+msgid "ASSISTANTS:"
+msgstr ""
+
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+#: src/tmorganizer/templates/schemes/notification_desc.txt.jinja
+msgid "ROOM:"
+msgstr ""
+
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+#: src/tmorganizer/templates/schemes/notification_desc.txt.jinja
+msgid "ASSIGNMENT:"
+msgstr ""
+
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+#: src/tmorganizer/templates/schemes/notification_desc.txt.jinja
+msgid "TYPE:"
+msgstr ""
+
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+msgid "Best wishes,"
+msgstr ""
+
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+#, python-format
+msgid "your brother, %(p_cuser)s!"
+msgstr ""
+
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+msgid ""
+"Before you start working on your assignment please check also jw.org for up-"
+"to-date information. If you have already changed or returned your assignment,"
+" this notification is obsolete."
+msgstr ""
+
+#: src/tmorganizer/templates/schemes/notification.html.jinja
+msgid "* If you have received this e-mail in error, please contact the sender *"
+msgstr ""
+
+#: src/tmorganizer/templates/schemes/notification_desc.txt.jinja
+msgid "*DETAILS TO THIS ASSIGNMENT*"
 msgstr ""
 
 #: src/tmorganizer/templates/schemes/project_info.html.jinja

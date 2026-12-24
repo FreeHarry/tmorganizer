@@ -3331,3 +3331,12 @@ msgstr "Hell"
 #: tmorganizer/src/tmorganizer/ui/dialogs/optdlg.py
 msgid "Dark"
 msgstr "Dunkel"
+
+#: tmorganizer/src/tmorganizer/ui/dialogs/mailformatdlg.py:168
+#, python-brace-format
+msgid ""
+"Error in line {num}:\n"
+"{error}"
+msgstr ""
+"Fehler in Zeile {num}:\n"
+"{error}"

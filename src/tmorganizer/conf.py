@@ -25,6 +25,7 @@ from ablib.ui import theme
 from wx.lib import scrolledpanel
 
 from tmorganizer import PKG_INFO
+from tmorganizer.utils import mailupgrade
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -185,6 +186,13 @@ def load_options(
         if savedversion < ablib.pkginfo.Version("2.7.4"):
             opt.reset(default, "print/outputPaths")
 
+        if savedversion < ablib.pkginfo.Version("2.8a0"):
+            for name, upgrade in (
+                ("email/notifySubj", mailupgrade.upgrade_subjects),
+                ("email/notifyMsg", mailupgrade.upgrade_msgs),
+            ):
+                opt[name] = upgrade(opt[name])
+
     # Tidy orphaned options; do it after all other modifications
     opt.tidy(default)
     opt["version"] = str(curversion)
@@ -226,23 +234,8 @@ transl.init_translation()
 GUI_LANGUAGE = transl.language
 
 # ============================================================================ #
-# Message schemes and default options
-
-
-def get_msg_scheme(name: str) -> str:
-    """Return a message scheme from the given name."""
-    lang = transl.language
-    path = Path(CONFIGDIR, "schemes", lang, name)
-    if not lang or not path.exists():
-        path = Path(CONFIGDIR, "schemes", "en", name)
-    return path.read_text(encoding="utf-8").strip()
-
-
-# Load message schemes (in the current language if possible)
-NOTIFY_MSG_HTML = get_msg_scheme(r"notification.html")
-NOTIFY_ICS_DESC = get_msg_scheme(r"notification_ics_desc.txt")
-
 # Default options
+
 OPT_DEFAULT = {
     "version": None,
     "user": None,

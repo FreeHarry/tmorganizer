@@ -7,10 +7,12 @@ from typing import ClassVar
 
 import pytest
 import wx
+from hypothesis import given
+from hypothesis import strategies as st
 
 from tests import factory
 from tests.conftest import Modals, fake, flush_events
-from tmorganizer import conf, mailing
+from tmorganizer import conf, i18n, mailing
 from tmorganizer.core import project, units
 from tmorganizer.ui.dialogs import maildlg
 
@@ -91,12 +93,30 @@ def week(proj: project.Project, n: int) -> list[units.Node]:
 
 
 def test_notify_texts_per_language() -> None:
-    assert mailing.get_notify_subject()
-    assert mailing.get_notify_msg() == conf.NOTIFY_MSG_HTML
+    default = mailing.get_default_msg()
+    assert mailing.get_notify_subject() == mailing.get_default_subject()
+    assert mailing.get_notify_msg() == default
+    # Reading must not store the defaults, or later ones would never apply
+    assert conf.opt["email/notifySubj"] == conf.opt["email/notifyMsg"] == {}
     mailing.set_notify_subject("Hello")
     mailing.set_notify_msg("<p>Hi</p>")
     assert mailing.get_notify_subject() == "Hello"
     assert mailing.get_notify_msg() == "<p>Hi</p>"
+    mailing.set_notify_subject(mailing.get_default_subject())
+    mailing.set_notify_msg(default + "\n")
+    assert conf.opt["email/notifySubj"] == conf.opt["email/notifyMsg"] == {}
+
+
+@pytest.mark.parametrize("language", i18n.LANGS)
+def test_default_message_shows_its_variables(
+    language: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(conf, "GUI_LANGUAGE", language)
+    msg = mailing.get_default_msg()
+    greeting = {"en": "Dear", "de": "Liebe(r)"}[language]
+    assert f"{greeting} {{{{ n_firstname }}}}," in msg
+    assert "{{ globalcomment }}" in msg
+    assert "{%" not in msg
 
 
 def test_msg_stream() -> None:
@@ -112,30 +132,47 @@ def test_msg_stream() -> None:
     assert stream.get_stream() == ""
 
 
-def test_form_text_wraps_and_skips_lines(frame: wx.Frame) -> None:
+def test_form_subject_and_message(
+    frame: wx.Frame, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    for option in ("email/notifySubj", "email/notifyMsg"):
+        monkeypatch.setitem(conf.opt, option, {})
     notification = mailing.EmailNotification(frame)
-    msg = "Name: $n_name $20:6\nComment: $n_comment $79?2\nskipped\n\nEnd"
-    mapping = {"n_name": "Alder Anton " * 3, "n_comment": ""}
-    text = notification.form_text(msg, wrap=True, mapping=mapping)
-    lines = text.splitlines()
-    assert all(len(line) <= 20 for line in lines[:-2])
-    assert lines[1].startswith(" " * 6)
-    assert "skipped" not in text
-    assert lines[-2:] == ["", "End"]
-    html = notification.form_text("a\n\nb $5", return_html=True)
-    assert "<span>a</span><br>" in html
-    multiline = notification.form_text(
-        "$n_x $9:2", wrap=True, mapping={"n_x": "one two three\n\nfour"}
-    )
-    assert multiline.splitlines()[1] == "  three"
+    mailing.set_notify_subject("For {{ n_name }}: {{ n_x }}")
+    mailing.set_notify_msg("<b>{{ n_name }}</b>")
+    mapping = {"n_name": "A <b>\nC"}
+    # A line break would allow to inject mail headers
+    assert notification.form_subject(mapping) == "For A <b> C: {{ n_x }}"
+    assert notification.form_message(mapping) == "<b>A &lt;b&gt;<br>C</b>"
 
 
-def test_form_html_escapes(frame: wx.Frame) -> None:
+def test_form_ics(frame: wx.Frame, proj: project.Project) -> None:
     notification = mailing.EmailNotification(frame)
-    html = "<body><b>$n_x</b></body>"
-    assert notification.form_html(html, {"n_x": "a<b"}) == (
-        "<body><b>a&lt;b</b></body>"
-    )
+    notification.username = 'The "Sender"'
+    node = week(proj, 0)[3]
+    node.scheme = "one, two; three\nfour \\ five " + "ü" * 60
+    combi = node.get_as_combi()
+    mapping = dict(proj.get_unique_attr()) | combi.get_unique_attr(True)
+    mapping["globalcomment"] = "See you"
+    ics = notification.form_ics(combi, "me@example.org", mapping)
+    lines = ics.split("\n")
+    assert lines[0] == "BEGIN:VCALENDAR"
+    assert lines[-1] == "END:VCALENDAR"
+    assert all(len(line.encode()) <= 75 for line in lines)
+    unfolded = ics.replace("\n ", "")
+    assert "one\\, two\\; three\\nfour \\\\ five üü" in unfolded
+    assert "\\n\\nSee you\\n\\nMEETING:" in unfolded
+    assert """The 'Sender')":MAILTO:me@example.org""" in unfolded
+    mapping["globalcomment"] = ""
+    ics = notification.form_ics(combi, "me@example.org", mapping)
+    assert "ASSIGNMENT*\\n\\nMEETING:" in ics.replace("\n ", "")
+
+
+@given(st.text(st.characters(codec="utf-8", exclude_categories=["C", "Z"])))
+def test_fold_ics_keeps_the_text(text: str) -> None:
+    folded = mailing.fold_ics(text)
+    assert folded.replace("\n ", "") == text
+    assert all(len(line.encode()) <= 75 for line in folded.split("\n"))
 
 
 def test_send_notifications(

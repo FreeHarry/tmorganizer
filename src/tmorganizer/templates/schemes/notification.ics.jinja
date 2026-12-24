@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+PRODID:-//{{ brand }}//NONSGML {{ app }}//EN
+VERSION:2.0
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+DTSTART:{{ start }}
+DTEND:{{ end }}
+DTSTAMP:{{ stamp }}
+ORGANIZER;CN="{{ organizer|replace('"', "'") }}":MAILTO:{{ mailto }}
+UID:{{ uid }}
+DESCRIPTION:{{ description|ics_text }}
+LAST-MODIFIED:{{ stamp }}
+LOCATION:{{ location|ics_text }}
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:{{ summary|ics_text }}
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:This is an event reminder
+TRIGGER:-P3D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

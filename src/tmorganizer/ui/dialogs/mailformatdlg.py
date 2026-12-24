@@ -6,9 +6,10 @@ import urllib.request
 import ablib.ospath
 import wx
 from ablib.ui import theme
+from jinja2 import TemplateSyntaxError
 from wx import stc as stc
 
-from tmorganizer import conf, mailing, ui
+from tmorganizer import conf, mailing, templating, ui
 from tmorganizer.utils import ubase
 
 # ============================================================================ #
@@ -152,11 +153,32 @@ class MailFormatDialog(wx.Dialog):
 
     def set_defaults(self, evt: wx.CommandEvent | None) -> None:
         """Reset subject and message to the defaults."""
-        self.subject_view.ChangeValue(mailing.get_notify_subject())
-        self.textview.SetText(conf.NOTIFY_MSG_HTML)
+        self.subject_view.ChangeValue(mailing.get_default_subject())
+        self.textview.SetText(mailing.get_default_msg())
         self.textview.SetFocus()
 
     def commit(self, evt: wx.CommandEvent) -> None:
+        """Close the dialog, unless a text has a syntax error."""
+        for ctrl, text in (
+            (self.subject_view, self.get_subject()),
+            (self.textview, self.get_html_message()),
+        ):
+            try:
+                templating.check_syntax(text)
+            except TemplateSyntaxError as err:
+                msgdlg = wx.MessageDialog(
+                    self,
+                    _("Error in line {num}:\n{error}").format(
+                        num=err.lineno, error=err.message
+                    ),
+                    _("Error"),
+                    wx.OK | wx.ICON_ERROR,
+                )
+                msgdlg.ShowModal()
+                if ctrl is self.textview:
+                    self.textview.GotoLine(err.lineno - 1)
+                ctrl.SetFocus()
+                return
         self.close_window(evt)
 
     def close_window(self, evt: wx.Event) -> None:

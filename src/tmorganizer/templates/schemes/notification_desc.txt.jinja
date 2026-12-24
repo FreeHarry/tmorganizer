@@ -1,0 +1,19 @@
+{# Description of the calendar entry. #}
+{{ _("*DETAILS TO THIS ASSIGNMENT*") }}
+
+{% if globalcomment %}
+{{ globalcomment }}
+
+{% endif %}
+{{ _("MEETING:") }} {{ n_mtyp_str }}
+{{ _("DATE:") }} {{ n_mdt_str }}
+{{ _("NAME:") }} {{ n_name }}
+{{ _("ASSISTANTS:") }} {{ n_assistants_full }}
+{{ _("ROOM:") }} {{ n_room }}
+
+{{ _("ASSIGNMENT:") }} {{ n_title_trimmed }}
+{{ _("SCHEME:") }} {{ n_scheme }}
+{{ _("TYPE:") }} {{ n_typ_str }}
+{{ _("COMMENT:") }} {{ n_comment }}
+
+{{ _("STUDY:") }} {{ n_study_str }}
