@@ -455,13 +455,6 @@ class NodeManager(wx.Dialog):
         prtmp = printing.PrintTemplate(self, title, nodes)
         prtmp.print_it(whole_weeks=True)
 
-    def save_as_xml_file(self, evt: wx.CommandEvent | None) -> None:
-        """Save the selected nodes as print XML."""
-        nodes = self.nodelist.get_selections_data()
-        title = _("Save as XML file")
-        prtmp = printing.PrintTemplate(self, title, nodes)
-        prtmp.print_it(xml_output=True)
-
     # ========== #
 
     def close_window(self, evt: wx.Event) -> None:
@@ -508,11 +501,6 @@ class NodeManager(wx.Dialog):
         item = wx.MenuItem(popupmenu, -1, _("Print range..."))
         popupmenu.Append(item)
         self.Bind(wx.EVT_MENU, self.print_range, item)
-
-        popupmenu.AppendSeparator()
-        item = wx.MenuItem(popupmenu, -1, _("Save as XML file..."))
-        popupmenu.Append(item)
-        self.Bind(wx.EVT_MENU, self.save_as_xml_file, item)
 
     # ========== #
 

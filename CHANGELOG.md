@@ -31,13 +31,16 @@ All notable changes to TMOrganizer will be documented in this file.
 - Update documentation and add project logo.
 - Rename `doc` to `docs`, to follow the python package guidelines.
 - Adapt to Python 3.14.
-- Upgrade to Apache FOP 2.11.
+- PDFs are created by WeasyPrint; Java is no longer needed for printing.
 - The licence is MIT now, instead of the freeware licence.
 - Icons and plain text replace special symbols; British spelling.
 - Download VC_redist, Saxon-HE, FOP and test epub files automatically when
   missing.
 - More German texts in shared dialogs; ablib translates them now.
 - E-mail texts use variables like '{{ n_name }}'; own texts are converted.
+
+### Removed
+- 'Save as XML file', the converter setting and own '.xsl' print templates.
 
 ### Fixed
 - Fix merging students of another project into the current one.

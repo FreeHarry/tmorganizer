@@ -53,11 +53,6 @@ def test_pc_user() -> None:
 # Markup and web
 
 
-def test_escape_html() -> None:
-    assert ubase.escape_html("<a & b>") == "&lt;a &amp; b&gt;"
-    assert ubase.escape_html("a\nb", {ord("\n"): "<br>"}) == "a<br>b"
-
-
 def test_web_accessible_closes_socket(monkeypatch: pytest.MonkeyPatch) -> None:
     closed = []
 

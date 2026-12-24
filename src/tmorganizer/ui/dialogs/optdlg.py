@@ -432,11 +432,6 @@ class Printing(wx.Panel):
             stbox1, -1, conf.opt["print/userTempDir"], style=wx.TE_RICH2
         )
 
-        self.st1 = wx.StaticText(stbox1, -1, _("Converter:"))
-        self.tc2 = wx.TextCtrl(
-            stbox1, -1, conf.opt["print/convCmd"], style=wx.TE_RICH2
-        )
-
         self.cb1 = wx.CheckBox(
             stbox1, -1, _("Ignore foreground and background colours")
         )
@@ -465,10 +460,6 @@ class Printing(wx.Panel):
             self.st0, (0, 0), flag=wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, border=2
         )
         sizer.Add(self.tc1, (0, 1), flag=wx.EXPAND)
-        sizer.Add(
-            self.st1, (1, 0), flag=wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, border=2
-        )
-        sizer.Add(self.tc2, (1, 1), flag=wx.EXPAND)
 
         sizer.AddGrowableCol(1, 0)
 
@@ -498,7 +489,6 @@ class Printing(wx.Panel):
     def reset_vars(self) -> None:
         """Store the options of the page."""
         conf.opt["print/userTempDir"] = self.tc1.GetValue()
-        conf.opt["print/convCmd"] = self.tc2.GetValue()
         conf.opt["print/ignColors"] = self.cb1.GetValue()
         conf.opt["print/openSaveDlg"] = self.cb2.GetValue()
         conf.opt["print/showStatus"] = self.cb3.GetValue()

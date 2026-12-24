@@ -210,7 +210,6 @@ def test_print_and_mail_cancelled(
     for handler in (
         manager.choose_print_template,
         manager.print_range,
-        manager.save_as_xml_file,
         manager.send_email_notification,
     ):
         handler(None)

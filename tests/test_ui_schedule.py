@@ -249,7 +249,6 @@ def test_keys_menus_and_views(
     panel.copy_assignment_to_clp(None)
     panel.choose_print_template(None)
     panel.print_range(None)
-    panel.save_as_xml_file(None)
     panel.sel_changed(fake(wx.dataview.DataViewEvent))
     flush_events()
     assert len(modals.shown) >= 6

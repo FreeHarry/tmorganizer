@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 import atexit
-import codecs
 import contextlib
 import logging
 import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -17,15 +17,14 @@ from typing import TYPE_CHECKING, Any
 import ablib.ospath
 import ablib.ui.console
 import wx
-from jinja2 import Environment, FileSystemLoader
 
-from tmorganizer import conf
+from tmorganizer import conf, templating
 from tmorganizer.core import sets, units
 from tmorganizer.ui.dialogs import printdlg
 from tmorganizer.utils import ubase
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable, Iterator
+    from collections.abc import Iterable, Iterator, Mapping
 
     from tmorganizer.ui.manager.nodemanager import NodeManager
     from tmorganizer.ui.manager.studentmanager import StudentManager
@@ -33,33 +32,8 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
-# Some definitions
-XMLNS = "http://4hy.de/tmorganizer/printing"
-XMLHEAD = """
-<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<!-- *********************************************************************** -->
-<!-- XML template for printing-->
-<!-- *********************************************************************** -->
-"""
-
-# Map definition for clearing colour attributes in xsl data
-XML_ENC_SEARCHER = re.compile(
-    rb'<\? *xml.+?encoding *= *"(?P<enc>.+?)".*\?>', re.I | re.S
-)
-XSL_SEARCHER = {
-    "sep": re.compile(" *[\r\n]+ *", re.I | re.S),
-    "tag": re.compile(
-        "<xsl:attribute.+?</xsl:attribute>|<fo:.+?>", re.I | re.S
-    ),
-    "color": re.compile('[a-z-]*color *= *".+?" *', re.I | re.S),
-    "color_attr": re.compile('name *= *"[a-z-]*color"', re.I | re.S),
-    "border": re.compile(
-        'border(-bottom|-left|-right|-top)? *= *".+?" *', re.I | re.S
-    ),
-    "border_attr": re.compile(
-        'name *= *"border(-bottom|-left|-right|-top)?"', re.I | re.S
-    ),
-}
+# Files of the user which are no print templates: base, macros and the like
+HELPER_FILES = r"_|base\."
 
 # ============================================================================ #
 # Temporary files
@@ -80,39 +54,20 @@ atexit.register(_remove_temp)
 # Helpers
 
 
-def clear_colors(xsldata: str) -> str:
-    """Clear all fg-, bg- and border-colours from given xsldata."""
+def get_converter() -> list[str]:
+    """Return the command that starts WeasyPrint.
 
-    def _sub(matchobj: re.Match[str]) -> str:
-        value = matchobj.group()
-        if value.lower().startswith("<xsl:attribute"):
-            onelinevalue = XSL_SEARCHER["sep"].sub("", value)
-            if XSL_SEARCHER["color_attr"].search(onelinevalue):
-                value = f"<!-- {value} -->"
-            elif XSL_SEARCHER["border_attr"].search(onelinevalue):
-                value += (
-                    '<xsl:attribute name="border-color">black</xsl:attribute>'
-                )
-        else:
-            value = XSL_SEARCHER["color"].sub("", value)
-            value = XSL_SEARCHER["border"].sub(
-                r'\g<0> border-color="black" ', value, count=1
-            )
-        return value
-
-    return XSL_SEARCHER["tag"].sub(_sub, xsldata)
-
-
-def find_xml_encoding(fname: str | Path) -> str | None:
-    """Detect the encoding of the given xml file."""
-    with Path(fname).open("rb") as f:
-        if f.read(3) == codecs.BOM_UTF8:
-            return "utf-8"
-        f.seek(0)
-        match = XML_ENC_SEARCHER.search(f.read(2048))  # must be enough
-        if match:
-            return match.group("enc").decode()
-    return None  # use platform dependent encoding
+    Raise :exc:`FileNotFoundError` if the bundled program for Windows is
+    missing.
+    """
+    if os.name != "nt":
+        # -P: don't import modules from the current directory
+        return [sys.executable, "-P", "-m", "weasyprint"]
+    if not conf.WEASYPRINT_EXE.exists():
+        raise FileNotFoundError(
+            f"Converter '{conf.WEASYPRINT_EXE}' does not exist!"
+        )
+    return [str(conf.WEASYPRINT_EXE)]
 
 
 def get_top_nodes(nodes: Iterable[units.Node]) -> set[units.MNode]:
@@ -126,75 +81,7 @@ def get_top_nodes(nodes: Iterable[units.Node]) -> set[units.MNode]:
 
 
 # ============================================================================ #
-# XML building
-
-
-class XMLBase:
-    """Build xml text line by line, indented by the nesting level."""
-
-    def __init__(
-        self, xmldata: list[str] | None = None, indent: int = 2
-    ) -> None:
-        if xmldata is None:
-            xmldata = []
-        self.data = xmldata
-        self.indent = indent
-        self.level = 0
-
-    # ========== #
-
-    def __conv_attr_dict2str(self, attr: dict[str, str]) -> str:
-        if not attr:
-            return ""
-        sl = []
-        for a, value in sorted(attr.items()):
-            sl.append(f'{a}="{ubase.escape_html(value)}"')
-        return " " + " ".join(sl)
-
-    # ========== #
-
-    def add(
-        self,
-        tag: str,
-        text: str | None = None,
-        attr: dict[str, str] | None = None,
-    ) -> None:
-        """Add a line: an opening tag, an element with text, or a closing tag.
-
-        A tag starting with '/' closes; an empty tag adds an empty line.
-        """
-        if attr is None:
-            attr = {}
-        if text is None and not attr:
-            line = f"<{tag}>" if tag else ""  # no tag: an empty line
-        elif text is None:
-            sattr = self.__conv_attr_dict2str(attr)
-            line = f"<{tag}{sattr}>"
-        else:
-            sattr = self.__conv_attr_dict2str(attr)
-            etext = ubase.escape_html(text)
-            line = f"<{tag}{sattr}>{etext}</{tag}>"
-
-        # Reduce level
-        closing_tag = tag.startswith("/")
-        if closing_tag:
-            self.level -= 1
-
-        self.data.append(
-            "{}{}\n".format((self.level * self.indent) * " ", line)
-        )
-
-        # Extend level
-        if tag and not closing_tag and text is None:
-            self.level += 1
-
-    def reset_level(self) -> None:
-        """Reset the indentation level to the top."""
-        self.level = 0
-
-    def get_data(self) -> list[str]:
-        """Return the lines built so far."""
-        return self.data
+# Template context
 
 
 class ContextNode:
@@ -272,104 +159,77 @@ class PrintBase[T: (units.Node, units.Student)]:
         )
         msgdlg.ShowModal()
 
-    def _print_xsl2pdf(
-        self, templatepath: str | None, template_name: str, xmltext: str
-    ) -> None:
-        """Convert ``xmltext`` with the xsl template into a pdf and open it.
+    def _choose_pdf_path(self, template: Path, pdf_name: str) -> str | None:
+        """Return the output path for ``template``; `None` if cancelled.
 
-        Without a template path the xml is saved to a chosen file instead. Raise
-        :exc:`FileNotFoundError` if the converter, the output directory or the
-        converted pdf is missing, :exc:`IsADirectoryError` if the output path is
-        a directory. An existing pdf is replaced only after the conversion.
+        It is empty if the pdf shouldn't be kept. Raise
+        :exc:`FileNotFoundError` if the output directory is missing,
+        :exc:`IsADirectoryError` if the path is a directory.
         """
-        if not templatepath:
-            fdlg = wx.FileDialog(
-                self.parent,
-                _("Save xml-file"),
-                "",
-                template_name,
-                wildcard="XML file (*.xml)|*.xml",
-                style=wx.FD_SAVE | wx.FD_OVERWRITE_PROMPT,
-            )
-            if fdlg.ShowModal() != wx.ID_OK:
-                return
+        # Forget the paths of missing templates
+        outputpaths = conf.opt["print/outputPaths"]
+        for path in list(outputpaths):
+            if not Path(path).exists():
+                del outputpaths[path]
 
-            xmlpath = fdlg.GetPath()
-            Path(xmlpath).write_text(xmltext, encoding="utf-8")
-            return
-
-        xslpath = templatepath
-        if self.ign_fgbgcolors:
-            encoding = find_xml_encoding(templatepath)
-            xsldata = clear_colors(
-                Path(templatepath).read_text(encoding=encoding)
-            )
-            xslpath = f"{templatepath}_no_colors.tmp"
-            Path(xslpath).write_text(xsldata, encoding=encoding)
-            _temporary_paths.append(xslpath)
-
-        # Detect the converter
-        for searchpath in [conf.CONFIGDIR_USER, conf.CONFIGDIR]:
-            converter = ubase.get_abs_dir(
-                conf.opt["print/convCmd"], cwd=searchpath
-            )
-            if Path(converter).exists():
-                break
-        else:
-            raise FileNotFoundError(
-                "Converter '{}' does not exist!".format(
-                    conf.opt["print/convCmd"]
-                )
-            )
-
-        # Clean output path buffer
-        for templ in list(conf.opt["print/outputPaths"].keys()):
-            if not Path(templ).exists():
-                conf.opt["print/outputPaths"].pop(templ, None)
-
-        tempdir = tempfile.mkdtemp()
-        _temporary_paths.append(tempdir)
-
-        # Detect the pdf output path
-        pdf_name = template_name + ".pdf"
-        pdfpath = conf.opt["print/outputPaths"].get(templatepath)
-        pdfpath_temp = str(Path(tempdir, pdf_name))
-        if not pdfpath:
-            if self.save_pdf2path:
-                pdfpath = str(Path.home() / pdf_name)
-            else:
-                pdfpath = pdfpath_temp
-
+        pdfpath = outputpaths.get(str(template), "")
         if self.save_pdf2path:
+            preset = Path(pdfpath) if pdfpath else Path.home() / pdf_name
             fdlg = wx.FileDialog(
                 self.parent,
                 _("Save pdf-file"),
-                str(Path(pdfpath).parent),
-                Path(pdfpath).name,
+                str(preset.parent),
+                preset.name,
                 wildcard=ubase.get_fd_wildcards("PDF"),
                 style=wx.FD_SAVE | wx.FD_OVERWRITE_PROMPT,
             )
             if fdlg.ShowModal() != wx.ID_OK:
-                return
+                return None
             pdfpath = fdlg.GetPath()
 
-        pdfdir = Path(pdfpath).parent
-        if not pdfdir.exists():
-            raise FileNotFoundError(
-                f"Pdf output dir '{pdfdir}' does not exist!"
-            )
-        elif Path(pdfpath).is_dir():
-            raise IsADirectoryError(
-                f"Pdf output path '{pdfpath}' is a directory!"
-            )
+        if pdfpath:
+            if not Path(pdfpath).parent.exists():
+                raise FileNotFoundError(
+                    f"Pdf output dir '{Path(pdfpath).parent}' does not exist!"
+                )
+            elif Path(pdfpath).is_dir():
+                raise IsADirectoryError(
+                    f"Pdf output path '{pdfpath}' is a directory!"
+                )
+        return pdfpath
 
-        xmlpath = str(Path(tempdir, template_name + ".xml"))
-        Path(xmlpath).write_text(xmltext, encoding="utf-8")
+    def _print_pdf(
+        self, template: Path, name: str, values: Mapping[str, object]
+    ) -> None:
+        """Render ``template`` with ``values``, convert it to pdf and open it.
 
-        # Open process with args:
-        # CONVERTER, XMLFILE, XSLFILE, PDFFILE, LANG
-        printlang = conf.opt["print/language"]
-        args = [converter, xmlpath, xslpath, pdfpath_temp, printlang]
+        ``name`` is the default name of the pdf without suffix. An existing pdf
+        is replaced only after the conversion. Raise :exc:`RuntimeError` if the
+        conversion fails.
+        """
+        html = templating.render_print(template, values)
+        pdf_name = f"{name}.pdf"
+        pdfpath = self._choose_pdf_path(template, pdf_name)
+        if pdfpath is None:
+            return
+
+        tempdir = tempfile.mkdtemp()
+        _temporary_paths.append(tempdir)
+        htmlpath = Path(tempdir, "print.html")
+        htmlpath.write_text(html, encoding="utf-8")
+        pdfpath_temp = Path(tempdir, pdf_name)
+        pdfpath = pdfpath or str(pdfpath_temp)
+
+        args = [
+            *get_converter(),
+            "--verbose",
+            # Templates may use the files beside them, but not the network
+            "--allowed-protocols=file,data",
+            f"--base-url={template.parent.absolute().as_uri()}/",
+        ]
+        if self.ign_fgbgcolors:
+            args.append(f"--stylesheet={conf.TEMPLDIR_PRINT / 'no_colors.css'}")
+        args += [str(htmlpath), str(pdfpath_temp)]
 
         # Prevent showing additional command window on WINNT platform.
         creationflags = 0
@@ -378,79 +238,107 @@ class PrintBase[T: (units.Node, units.Student)]:
 
         # Pipe output in text control
         if conf.opt["print/showStatus"]:
+            details = [
+                f"Template : '{template}'",
+                f"Pdf dest : '{pdfpath}'",
+                f"Language : '{conf.opt['print/language']}'",
+                f"Command  : '{subprocess.list2cmdline(args)}'",
+            ]
+            output = self._convert_with_status(args, details, creationflags)
+        else:
+            output = self._convert_silently(args, creationflags)
+
+        if output is not None:
+            last_line = output.strip().rpartition("\n")[2]
+            raise RuntimeError(f"The pdf could not be created: {last_line}")
+
+        # Move pdf-file from tempdir to the target dir and open it with the
+        # default app.
+        if str(pdfpath_temp) != pdfpath:
+            shutil.move(pdfpath_temp, pdfpath)
+        ablib.ospath.startfile(pdfpath)
+
+    def _convert_with_status(
+        self, args: list[str], details: list[str], creationflags: int
+    ) -> str | None:
+        """Run the converter and show ``details`` and its output in a window.
+
+        Return the output if it fails, else `None`.
+        """
+        proc = subprocess.Popen(  # noqa: S603 - bundled converter, own paths
+            args,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            creationflags=creationflags,
+            text=True,
+            encoding="utf-8",
+            errors="backslashreplace",
+        )
+
+        dlg = printdlg.ConsoleDialog(self.parent, _("Printing status..."))
+        dlg.console.accept_mouse_input(False)
+        if conf.opt["print/autoCloseStatus"]:
+            dlg.fit_window_to_text(max(map(len, details[:-1])))
+        dlg.Show()
+        dlg.Update()
+        self.parent.Update()
+
+        textout = ablib.ui.console.RedirectTextOut(dlg.console)
+
+        def echo(s: str) -> None:
+            textout.write(s + "\n")
+
+        echo("\n".join([*details, "", "Run converter ...", ""]))
+
+        lines = []
+        for line in proc.stdout or ():
+            lines.append(line)
+            echo(line.rstrip())
+            wx.GetApp().Yield(onlyIfNeeded=False)
+        proc.wait()
+
+        dlg.console.accept_mouse_input(True)
+        if proc.returncode:
+            return "".join(lines)  # keep the window open
+
+        if conf.opt["print/autoCloseStatus"]:
+
+            def _close() -> None:
+                # The dialog may be destroyed in the meantime.
+                with contextlib.suppress(RuntimeError):
+                    if not dlg:
+                        return
+                    elif self.parent.FindFocus() != dlg.console:
+                        dlg.close_window(None)
+                    else:
+                        wx.CallLater(500, _close)
+
+            wx.CallLater(500, _close)
+        return None
+
+    def _convert_silently(
+        self, args: list[str], creationflags: int
+    ) -> str | None:
+        """Run the converter; return its output if it fails, else `None`."""
+        with tempfile.TemporaryFile() as log:
             proc = subprocess.Popen(  # noqa: S603 - bundled converter, own paths
                 args,
-                stdout=subprocess.PIPE,
+                stdout=log,
                 stderr=subprocess.STDOUT,
                 creationflags=creationflags,
-                text=True,
-                encoding="utf-8",
-                errors="backslashreplace",
-            )
-
-            dlg = printdlg.ConsoleDialog(self.parent, _("Printing status..."))
-            dlg.console.accept_mouse_input(False)
-            if conf.opt["print/autoCloseStatus"]:
-                dlg.fit_window_to_text(max(map(len, args)) + 13)
-            dlg.Show()
-            dlg.Update()
-            self.parent.Update()
-
-            textout = ablib.ui.console.RedirectTextOut(dlg.console)
-
-            def echo(s: str) -> None:
-                textout.write(s + "\n")
-
-            echo("=" * 41)
-            echo("Call converter with following options ...")
-            echo("=" * 41)
-            echo("")
-            echo(f"Converter: '{converter}'")
-            echo(f"Template : '{xslpath}'")
-            echo(f"Xml data : '{xmlpath}'")
-            echo(f"Pdf temp : '{pdfpath_temp}'")
-            echo(f"Pdf dest : '{pdfpath}'")
-            echo(f"Language : '{printlang}'")
-            echo("")
-            echo("=" * 17)
-            echo("Run converter ...")
-            echo("=" * 17)
-            echo("")
-
-            for line in proc.stdout or ():
-                echo(line.rstrip())
-                wx.GetApp().Yield(onlyIfNeeded=False)
-            proc.wait()
-
-            dlg.console.accept_mouse_input(True)
-            if conf.opt["print/autoCloseStatus"]:
-
-                def _close() -> None:
-                    # The dialog may be destroyed in the meantime.
-                    with contextlib.suppress(RuntimeError):
-                        if not dlg:
-                            return
-                        elif self.parent.FindFocus() != dlg.console:
-                            dlg.close_window(None)
-                        else:
-                            wx.CallLater(500, _close)
-
-                wx.CallLater(500, _close)
-        else:
-            proc = subprocess.Popen(  # noqa: S603 - bundled converter, own paths
-                args, creationflags=creationflags
             )
             # The pdf exists only once the converter is done
             while proc.poll() is None:
                 wx.GetApp().Yield(onlyIfNeeded=True)
                 wx.MilliSleep(50)
+            if not proc.returncode:
+                return None
+            log.seek(0)
+            return log.read().decode("utf-8", "backslashreplace")
 
-        # Move pdf-file from tempdir to the target dir and open it with the
-        # default app.
-        if pdfpath_temp != pdfpath:
-            shutil.move(pdfpath_temp, pdfpath)
-        if Path(pdfpath).exists():
-            ablib.ospath.startfile(pdfpath)
+
+# ============================================================================ #
+# Printing of meetings
 
 
 class PrintTemplate(PrintBase[units.Node]):
@@ -470,93 +358,13 @@ class PrintTemplate(PrintBase[units.Node]):
 
     # ========== #
 
-    def _get_xmltext(
-        self,
-        template_head: str,
-        selprio: int = 0,
-        atypes: set[int | str] | None = None,
-    ) -> str:
-        """Return the xml data of the project, students and meetings.
-
-        The document starts with ``template_head``. If ``selprio`` is 0, all
-        nodes are selected, else only the given ones; ``atypes`` limits them to
-        these types.
-        """
-        if atypes is None:
-            atypes = set()
-        topnodes = get_top_nodes(self.data)
-        selnodes = set(self.data)
-
-        students = set()
-        for topnode in topnodes:
-            students.add(topnode.get_student())
-            students.update(topnode.get_assistant_students())
-            for subnode in topnode.iter_all():
-                students.add(subnode.get_student())
-                students.update(subnode.get_assistant_students())
-        students.discard(units.Student())  # remove empty student if exist!
-
-        # Xml adder
-        xml = XMLBase([template_head.lstrip()])
-
-        xml.add(r"")
-        xml.add(r"tmodata", attr={"xmlns": XMLNS})
-
-        xml.add(r"project")
-        attr = conf.get_active_project().get_unique_attr()
-        for key, value in attr:
-            xml.add(key, value)
-        xml.add(r"/project")
-
-        xml.add(r"students")
-        for student in sorted(students):
-            xml.add(r"student")
-            attr = student.get_unique_attr()
-            for key, value in attr:
-                xml.add(key, value)
-            xml.add(r"/student")
-        xml.add(r"/students")
-
-        def walk_node(node: units.Node, level: int = 0) -> None:
-            objtyp = node.get_objtype_str()
-            attr = node.get_unique_attr()
-
-            selected = int(
-                (selprio == 0 or node in selnodes)
-                and (not atypes or node.typ in atypes)
-            )
-
-            xml.add(r"node", attr={"selected": str(selected), "typ": objtyp})
-            for key, value in attr:
-                if isinstance(value, list):
-                    xml.add(key)
-                    for subkey, subvalue in value:
-                        xml.add(subkey, subvalue)
-                    xml.add(rf"/{key}")
-                else:
-                    xml.add(key, value)
-
-            if node.children:
-                for child in node.children:
-                    walk_node(child, level + 1)
-
-            xml.add(r"/node")
-
-        xml.add(r"meetings")
-        for topnode in sorted(topnodes, key=sets.msorter):
-            walk_node(topnode)
-        xml.add(r"/meetings")
-
-        xml.add(r"/tmodata")
-
-        return "".join(xml.get_data())
-
     def _get_context(
         self, selprio: int = 0, atypes: set[int | str] | None = None
     ) -> dict[str, Any]:
         """Return the Jinja context of the project, students and meetings.
 
-        See :meth:`_get_xmltext` for the parameters.
+        If ``selprio`` is 0, all nodes are selected, else only the given ones;
+        ``atypes`` limits them to these types.
         """
         if atypes is None:
             atypes = set()
@@ -600,21 +408,15 @@ class PrintTemplate(PrintBase[units.Node]):
 
     # ========== #
 
-    def print_it(
-        self,
-        template: str = "",
-        whole_weeks: bool = False,
-        xml_output: bool = False,
-    ) -> None:
+    def print_it(self, template: str = "", whole_weeks: bool = False) -> None:
         """Let the user choose a template and print the nodes with it.
 
         With ``template``, a path, there is no choice. ``whole_weeks`` asks for
-        the date range. ``xml_output`` saves the xml data instead of a pdf.
+        the date range.
         """
         usertempdir = ubase.get_abs_dir(
             conf.opt["print/userTempDir"], cwd=conf.CONFIGDIR_USER
         )
-        templatepath: str | None = None
         selprio = 0
         atypes = set()
 
@@ -633,18 +435,16 @@ class PrintTemplate(PrintBase[units.Node]):
                 self._err_message(_("No printing data found!"))
                 return
 
-        # Get the current template filename or an empty string, if xml is on
-        if xml_output:
-            template = ""
-        elif not template:
+        if not template:
             # Collect templates; list like [(path, name, isstd), ..]
             templates = []
             for templ, name in conf.STD_TEMPLATES:
-                path = str(conf.TEMPLDIR / templ)
+                path = str(conf.TEMPLDIR_PRINT / templ)
                 templates.append((path, name, True))
-            for templ in ubase.get_files2dir(usertempdir, 1, r".*\.(xsl)$"):
+            pattern = rf"(?!{HELPER_FILES}).+{re.escape(conf.TEMPLATE_SUFFIX)}$"
+            for templ in ubase.get_files2dir(usertempdir, 1, pattern):
                 path = str(Path(usertempdir, templ))
-                stem = str(Path(templ).with_suffix(""))
+                stem = templ[: -len(conf.TEMPLATE_SUFFIX)]
                 templates.append((path, stem, False))
 
             dlg = printdlg.ChoiceTemplateDialog(
@@ -661,84 +461,24 @@ class PrintTemplate(PrintBase[units.Node]):
             atypes = set(dlg.get_atypes())
             dlg.Destroy()
 
-        if template:
-            templatepath = str(Path(usertempdir, template))
-            if not Path(templatepath).is_file():
-                self._err_message(_("Printing template doesn't exist!"))
-                return
-        elif not xml_output:
-            # The template dialog may end without a selection
+        # The template dialog may end without a selection
+        templatepath = Path(usertempdir, template)
+        if not templatepath.is_file():
             self._err_message(_("Printing template doesn't exist!"))
             return
 
         # Detect name (standard name or basename of path)
         snames = dict(conf.STD_TEMPLATES)
-        base = Path(template).name
-        templatename = Path(snames.get(base, base)).stem
+        base = templatepath.name
+        templatename = snames.get(base, base[: -len(conf.TEMPLATE_SUFFIX)])
 
         try:
-            # Form xml text according to the given print data
-            xmltext = self._get_xmltext(XMLHEAD, selprio, atypes)
-            self._print_xsl2pdf(templatepath, templatename, xmltext)
+            context = self._get_context(selprio, atypes)
+            self._print_pdf(templatepath, templatename, context)
         # Boundary of a user action: any error goes to the user.
         except Exception as err:
             logger.exception("Print error")
             self._err_message(err)
-
-    ### TESTING NEW PRINT FUNCTIONALITY ###
-    def print_it_new(
-        self,
-        template: str = "",
-        whole_weeks: bool = False,
-        xml_output: bool = False,
-    ) -> None:
-        """Render the experimental Jinja template next to it, as html."""
-        selprio = 0
-        atypes = set()
-
-        if not self.data or whole_weeks:
-            dlg = printdlg.ChoiceDatesDialog(self.parent, self.data)
-            if dlg.ShowModal() != wx.ID_OK:
-                return
-
-            mindt, maxdt = dlg.get_min_max_date()
-            dlg.Destroy()
-
-            self.data = conf.get_active_project().meetings.get_nodes2period(
-                mindt, maxdt
-            )
-            if not self.data:
-                self._err_message(_("No printing data found!"))
-                return
-
-        template_dir = conf.TEMPLDIR.parent / "templates_jinja"
-        template_name = "lmm-agenda-a4.html.jinja"
-
-        env = Environment(
-            loader=FileSystemLoader(template_dir),
-            trim_blocks=True,
-            lstrip_blocks=True,
-            autoescape=True,
-        )
-
-        # Render the template in context.
-        jtemplate = env.get_template(template_name)
-        context = self._get_context(selprio, atypes)
-        result = jtemplate.render(context)
-
-        outputpath = Path(template_dir, template_name).with_suffix("")
-        outputpath.write_text(result, encoding="utf-8")
-        print("File is saved!")
-
-        # Useful links:
-        # - Headless print options in Chromium
-        #   - https://stackoverflow.com/questions/46077392/additional-options-in-chrome-headless-print-to-pdf
-        # - Header and Footer when printing html
-        #   - https://medium.com/@Idan_Co/the-ultimate-print-html-template-with-header-footer-568f415f6d2a
-        # - i18n with jinja and babel
-        #   - https://github.com/iver56/python-i18n-basics
-
-    ### TESTING NEW PRINT FUNCTIONALITY ###
 
 
 class PrintStudents(PrintBase[units.Student]):
@@ -761,33 +501,6 @@ class PrintStudents(PrintBase[units.Student]):
 
     # ========== #
 
-    def _get_xmltext(self, template_head: str) -> str:
-        """Return the xml data of the project and all students."""
-        xml = XMLBase([template_head.lstrip()])
-
-        xml.add(r"")
-        xml.add(r"tmodata", attr={"xmlns": XMLNS})
-
-        xml.add(r"project")
-        attr = conf.get_active_project().get_unique_attr()
-        for key, value in attr:
-            xml.add(key, value)
-        xml.add(r"/project")
-
-        xml.add(r"students")
-        for student in sorted(conf.get_active_project().students):
-            selected = str(int(student in self.data))
-            xml.add(r"student", attr={"selected": selected})
-
-            attr = student.get_unique_attr()
-            for key, value in attr:
-                xml.add(key, value)
-            xml.add(r"/student")
-        xml.add(r"/students")
-
-        xml.add(r"/tmodata")
-        return "".join(xml.get_data())
-
     def _get_context(self) -> dict[str, Any]:
         """Return the Jinja context of the project and all students."""
         return {
@@ -803,14 +516,11 @@ class PrintStudents(PrintBase[units.Student]):
 
     # ========== #
 
-    def print_it(self, template: str = r"stu-list.xsl") -> None:
+    def print_it(self, template: str = "stu-list.html.jinja") -> None:
         """Print the students with ``template``."""
-        templatepath = str(conf.TEMPLDIR / template)
-        templatename = _("Students")
+        templatepath = conf.TEMPLDIR_PRINT / template
         try:
-            # Form xml text according to the given print data
-            xmltext = self._get_xmltext(XMLHEAD)
-            self._print_xsl2pdf(templatepath, templatename, xmltext)
+            self._print_pdf(templatepath, _("Students"), self._get_context())
         # Boundary of a user action: any error goes to the user.
         except Exception as err:
             logger.exception("Print error")

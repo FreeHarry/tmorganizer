@@ -503,24 +503,6 @@ class BaseFrame(wx.Frame):
         self.Bind(aui.EVT_AUITOOLBAR_TOOL_DROPDOWN, self.print_nodes, id=idn)
         self.tbar_items["project"].append(idn)
 
-        ### TESTING NEW PRINT FUNCTIONALITY ###
-
-        # idn = wx.NewIdRef()
-        # bmp = imglib.bundle(r"print")
-        # self.tb1.AddTool(
-        #     idn,
-        #     "",
-        #     bmp,
-        #     _("Print with Jinja") + " (Ctrl+W)",
-        #     wx.ITEM_NORMAL,
-        # )
-        # self.Bind(
-        #     wx.EVT_TOOL, self.schedulepanel.choose_print_template_new, id=idn
-        # )
-        # self.tbar_items["project"].append(idn)
-
-        ### TESTING NEW PRINT FUNCTIONALITY ###
-
         self.tb1.AddSeparator()
 
         idn = wx.NewIdRef()

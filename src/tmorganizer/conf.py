@@ -32,6 +32,8 @@ if TYPE_CHECKING:
 
     from tmorganizer.core.project import Project
 
+TEMPLATE_SUFFIX = ".html.jinja"  # of print templates
+
 # The colour definitions like {name: (light theme, dark theme)}. Instead of an
 # RGB value, a system colour id can be given.
 COLORS = {
@@ -127,6 +129,21 @@ def get_user_config_dir() -> Path:
     return path
 
 
+def upgrade_template_paths[T](paths: Mapping[str, T]) -> dict[str, T]:
+    """Return ``paths`` with the new names of the app's own xsl templates.
+
+    The keys are paths of print templates.
+    """
+    upgraded = {}
+    for path, value in paths.items():
+        old = Path(path)
+        new = TEMPLDIR_PRINT / f"{old.stem}{TEMPLATE_SUFFIX}"
+        if old.parent == TEMPLDIR and old.suffix == ".xsl" and new.is_file():
+            path = str(new)
+        upgraded[path] = value
+    return upgraded
+
+
 def load_options(
     fname: Path, default: Mapping[str, object], version: str
 ) -> ablib.cfgfile.CfgFile:
@@ -150,7 +167,7 @@ def load_options(
                 "print/pdfToPath": "print/openSaveDlg",
             }
             opt.rename(old2new_names)
-            opt.reset(default, "print/userTempDir", "print/convCmd")
+            opt.reset(default, "print/userTempDir")
 
             for path in (
                 Path(APPDIR, "backup"),
@@ -192,6 +209,8 @@ def load_options(
                 ("email/notifyMsg", mailupgrade.upgrade_msgs),
             ):
                 opt[name] = upgrade(opt[name])
+            for name in ("print/selHistory", "print/outputPaths"):
+                opt[name] = upgrade_template_paths(opt[name])
 
     # Tidy orphaned options; do it after all other modifications
     opt.tidy(default)
@@ -208,7 +227,9 @@ CONFIGDIR = Path(APPDIR, "config")
 CONFIGDIR_USER = get_user_config_dir()
 CONFIGFILE = CONFIGDIR_USER / "options.cfg"
 TEMPLDIR = Path(APPDIR, "templates")
+TEMPLDIR_PRINT = TEMPLDIR / "print"
 TEMPLDIR_USER = CONFIGDIR_USER / "templates"
+WEASYPRINT_EXE = Path(APPDIR, "bin", "weasyprint", "weasyprint.exe")
 
 EMAIL_LOGFILE = CONFIGDIR_USER / "email-notification.log"
 LICENSEFILE = Path(PKG_INFO["projdir"], "LICENSE.txt")
@@ -279,7 +300,6 @@ OPT_DEFAULT = {
     "print/language": "en",
     # Option values stay str; Path would drop the leading "./"
     "print/userTempDir": f".{os.sep}templates",
-    "print/convCmd": f".{os.sep}xml2pdf.cmd",
     "print/ignColors": False,
     "print/openSaveDlg": False,
     "print/showStatus": True,
@@ -394,17 +414,17 @@ WILDCARDS = {
 }
 
 # Standard print templates (file names and gui names)
-STD_TEMPLATES = [  # related to the path => TEMPLDIR
-    (r"uni-tree-a4.xsl", _("UNI Tree A4")),
-    (r"uni-list-a4.xsl", _("UNI List A4")),
-    (r"lmm-assignment-a6.xsl", _("LMM Assignment sheet A6")),
+STD_TEMPLATES = [  # related to the path => TEMPLDIR_PRINT
+    (r"uni-tree-a4.html.jinja", _("UNI Tree A4")),
+    (r"uni-list-a4.html.jinja", _("UNI List A4")),
+    (r"lmm-assignment-a6.html.jinja", _("LMM Assignment sheet A6")),
     (
-        r"lmm-assignment-extended-a6.xsl",
+        r"lmm-assignment-extended-a6.html.jinja",
         _("LMM Assignment sheet A6 (extended)"),
     ),
-    (r"lmm-agenda-a4.xsl", _("LMM Agenda A4")),
-    (r"lmm-program-a4.xsl", _("LMM Programme A4")),
-    (r"wm-a4.xsl", _("Weekend Meeting A4")),
+    (r"lmm-agenda-a4.html.jinja", _("LMM Agenda A4")),
+    (r"lmm-program-a4.html.jinja", _("LMM Programme A4")),
+    (r"wm-a4.html.jinja", _("Weekend Meeting A4")),
 ]
 
 # Search modes in the main window search engine

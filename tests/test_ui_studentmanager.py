@@ -185,7 +185,8 @@ def test_menus_and_print(
     modals.pick("Passive and archived students")
     manager.popup_student_list_item(fake(wx.ListEvent))
     assert "Duplicate" in modals.menus[-1]
-    conf.opt["print/convCmd"] = "no-such-converter"
+    monkeypatch.setattr("tmorganizer.printing.get_converter", lambda: ["/no"])
+    monkeypatch.setattr(conf, "TEMPLDIR_PRINT", conf.TEMPLDIR)
     manager.print_students(None)
     assert modals.titles()[-1].startswith("Print error")
     assert manager.build_import_menu().GetMenuItemCount() == 3

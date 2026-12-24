@@ -20,8 +20,8 @@
 - `core.agents`: `Allocator`, links a student to a node.
 - `core.project`: project file (`.tmo`, zipped pickle), versions, upgrades.
 - `parsing`: epub workbooks → meeting nodes (`models_2016`, `models_2024`).
-- `printing`: XML + XSL-FO (Saxon, FOP) → PDF; Jinja templates are
-  experimental and not reachable in the GUI.
+- `printing`: Jinja templates (`templates/print/`) → html → PDF by WeasyPrint,
+  which runs as a subprocess.
 - `mailing`: e-mail notifications via SMTP over SSL; password in keyring.
 - `utils`: helpers (`ubase`), file import/export, keyring and permissions
   (`admin`), update check (`asynchro`), Windows auto-update, conversion of
@@ -45,8 +45,8 @@
 - Project file stays a zipped pickle for backward compatibility; a restricted
   unpickler loads it.
 - Meeting model keys are user names (str); built-in types are ints.
-- Printing tools (Saxon-HE, FOP) are bundled, fetched by
-  `dev/fetch_assets.py`.
+- WeasyPrint is a dependency; Windows uses its bundled program instead.
+- Print templates can't load files from the network.
 - Tests run headless (Xvfb), fake modal dialogs and block writes outside
   temp dirs.
 - The website is the manual; releases and installers are on GitHub.

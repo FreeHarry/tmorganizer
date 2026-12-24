@@ -58,27 +58,6 @@ def get_pc_user() -> str:
 
 
 # ============================================================================ #
-# Markup operations
-
-
-_escape_map = {ord("&"): "&amp;", ord("<"): "&lt;", ord(">"): "&gt;"}
-
-
-def escape_html(s: str, additional_map: dict[int, str] | None = None) -> str:
-    """Return ``s`` with '&<>' escaped for safe use in html.
-
-    ``additional_map`` extends the standard map.
-    """
-    if additional_map is None:
-        additional_map = {}
-    mapping = _escape_map
-    if additional_map:
-        mapping = _escape_map.copy()
-        mapping.update(additional_map)
-    return s.translate(mapping)
-
-
-# ============================================================================ #
 # Web operations
 
 

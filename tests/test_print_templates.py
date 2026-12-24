@@ -17,7 +17,7 @@ try:
 except (ImportError, OSError):  # Windows uses the bundled program instead
     weasyprint = None
 
-FOLDER = conf.TEMPLDIR / templating.PRINT_DIR
+FOLDER = conf.TEMPLDIR_PRINT
 TEMPLATES = sorted(
     path.name.removesuffix(".html.jinja")
     for path in FOLDER.glob("[!_]*-*.html.jinja")
@@ -64,8 +64,9 @@ def body(html: str) -> str:
 
 
 def test_all_templates_exist() -> None:
-    old = {Path(name).stem for name, _title in conf.STD_TEMPLATES}
-    assert set(TEMPLATES) == old | {"stu-list"}
+    names = {f"{name}{conf.TEMPLATE_SUFFIX}" for name in TEMPLATES}
+    standard = {name for name, _title in conf.STD_TEMPLATES}
+    assert names == standard | {"stu-list.html.jinja"}
 
 
 @pytest.mark.parametrize("name", TEMPLATES)

@@ -19,7 +19,6 @@ MENUS = [
     "File/Save as...",
     "File/Print/Print...",
     "File/Print/Print range...",
-    "File/Print/Save as XML file...",
     "File/Project info...",
     "File/Project properties...",
     "Meetings/Blockers...",

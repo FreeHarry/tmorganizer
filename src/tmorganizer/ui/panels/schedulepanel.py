@@ -676,27 +676,12 @@ class SchedulePanel(wx.Panel):
         prtmp = printing.PrintTemplate(self, title, nodes)
         prtmp.print_it()
 
-    ### TESTING NEW PRINT FUNCTIONALITY ###
-    def choose_print_template_new(self, evt: wx.Event) -> None:
-        """Print the selected nodes with the Jinja templates; experimental."""
-        nodes = self.scheduletree.get_selected_levels_data()
-        title = _("Print")
-        prtmp = printing.PrintTemplate(self, title, nodes)
-        prtmp.print_it_new()
-
     def print_range(self, evt: wx.CommandEvent | None) -> None:
         """Print the whole weeks of the selected nodes."""
         nodes = self.scheduletree.get_selected_levels_data()
         title = _("Print range")
         prtmp = printing.PrintTemplate(self, title, nodes)
         prtmp.print_it(whole_weeks=True)
-
-    def save_as_xml_file(self, evt: wx.CommandEvent | None) -> None:
-        """Save the selected nodes as print XML."""
-        nodes = self.scheduletree.get_selected_levels_data()
-        title = _("Save as XML file")
-        prtmp = printing.PrintTemplate(self, title, nodes)
-        prtmp.print_it(xml_output=True)
 
     # ========== #
 
@@ -709,11 +694,6 @@ class SchedulePanel(wx.Panel):
         item = wx.MenuItem(popupmenu, -1, _("Print range..."))
         popupmenu.Append(item)
         self.parent.Bind(wx.EVT_MENU, self.print_range, item)
-
-        popupmenu.AppendSeparator()
-        item = wx.MenuItem(popupmenu, -1, _("Save as XML file..."))
-        popupmenu.Append(item)
-        self.parent.Bind(wx.EVT_MENU, self.save_as_xml_file, item)
 
     def update_tree(
         self, year: int | None, meeting_types: list[int | str] | None = None
