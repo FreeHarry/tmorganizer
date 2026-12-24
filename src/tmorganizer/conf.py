@@ -173,7 +173,7 @@ def load_options(
                 Path(APPDIR, "backup"),
                 TEMPLDIR / "user",
                 TEMPLDIR / "default",
-                CONFIGDIR / "language",
+                Path(APPDIR, "config", "language"),
             ):
                 if path.is_dir():
                     shutil.rmtree(path, ignore_errors=True)
@@ -223,7 +223,6 @@ def load_options(
 
 # Default paths
 APPDIR = PKG_INFO["initdir"]
-CONFIGDIR = Path(APPDIR, "config")
 CONFIGDIR_USER = get_user_config_dir()
 CONFIGFILE = CONFIGDIR_USER / "options.cfg"
 TEMPLDIR = Path(APPDIR, "templates")

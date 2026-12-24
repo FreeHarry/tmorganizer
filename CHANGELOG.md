@@ -34,8 +34,7 @@ All notable changes to TMOrganizer will be documented in this file.
 - PDFs are created by WeasyPrint; Java is no longer needed for printing.
 - The licence is MIT now, instead of the freeware licence.
 - Icons and plain text replace special symbols; British spelling.
-- Download VC_redist, Saxon-HE, FOP and test epub files automatically when
-  missing.
+- Download VC_redist, WeasyPrint and test epub files if missing.
 - More German texts in shared dialogs; ablib translates them now.
 - E-mail texts use variables like '{{ n_name }}'; own texts are converted.
 

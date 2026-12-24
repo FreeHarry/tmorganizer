@@ -1,10 +1,9 @@
 """Download third-party files, which are not part of the repository, if missing.
 
 - Microsoft Visual C++ Redistributable (for the Windows installer)
-- Saxon-HE jars (for the XML to PDF conversion)
-- Apache FOP (for the XML to PDF conversion)
+- WeasyPrint for Windows (creates the PDFs in the Windows version)
 
-Usage: python dev/fetch_assets.py [vcredist|saxon|fop|all] [--force]
+Usage: python dev/fetch_assets.py [vcredist|weasyprint|all] [--force]
 """
 
 import argparse
@@ -24,27 +23,15 @@ TIMEOUT = 60
 VC_REDIST_URL = "https://aka.ms/vs/17/release/vc_redist.x64.exe"
 VC_REDIST_DST = ROOT / "extra" / "VC_redist.x64.exe"
 
-SAXON_VERSION = "12.5"
-SAXON_URL = (
-    "https://github.com/Saxonica/Saxon-HE/releases/download/"
-    "SaxonHE12-5/SaxonHE12-5J.zip"
+WEASYPRINT_VERSION = "70.0"
+WEASYPRINT_URL = (
+    "https://github.com/Kozea/WeasyPrint/releases/download/"
+    f"v{WEASYPRINT_VERSION}/weasyprint-windows-onedir.zip"
 )
-SAXON_SHA256 = (
-    "35a46728792bd4cec2fc262d48777b4c79b5cdeef03d2981e3a64ecb3a19f716"
+WEASYPRINT_SHA256 = (
+    "ab1151f210b4e6bb7aa7a79e91a67e8ddb760094c107bfda55241b6aaefe7d53"
 )
-SAXON_DIR = BIN_DIR / "saxon-he"
-
-FOP_VERSION = "2.11"
-FOP_URL = (
-    "https://archive.apache.org/dist/xmlgraphics/fop/binaries/"
-    f"fop-{FOP_VERSION}-bin.zip"
-)
-# Same as the official '.sha512' file of the download
-FOP_SHA512 = (
-    "4b2fc0819a63020154332b068dbbe2834c1b298a18d6c6e068b1f778105b94ad"
-    "0354243ac2e72fc316f7ea670b4754cf61561a2ac8594cb820fc3a512ce20b47"
-)
-FOP_DIR = BIN_DIR / "fop"
+WEASYPRINT_DIR = BIN_DIR / "weasyprint"
 
 # ============================================================================ #
 # Downloads
@@ -134,40 +121,30 @@ def fetch_vc_redist(force: bool = False) -> Path:
     return VC_REDIST_DST
 
 
-def fetch_saxon(force: bool = False) -> None:
-    """Download Saxon-HE and unpack it into ``bin/saxon-he/``, if missing."""
-    if not force and (SAXON_DIR / f"saxon-he-{SAXON_VERSION}.jar").exists():
+def fetch_weasyprint(force: bool = False) -> None:
+    """Download WeasyPrint for Windows into ``bin/weasyprint/``, if missing."""
+    # The files don't tell their version
+    marker = WEASYPRINT_DIR / f"version-{WEASYPRINT_VERSION}"
+    if not force and marker.exists():
         return
 
     def map_member(name: PurePosixPath) -> PurePosixPath | None:
-        # Jars and licence notices; the doc folder is not needed
-        if name.suffix == ".jar" or name.parts[0] == "notices":
-            return name
-        return None
-
-    # Remove the old version; its jars would stay on the classpath
-    fetch_zip(SAXON_URL, "sha256", SAXON_SHA256, SAXON_DIR, map_member, "**/*")
-
-
-def fetch_fop(force: bool = False) -> None:
-    """Download Apache FOP and unpack it into ``bin/fop/``, if missing."""
-    if not force and (FOP_DIR / "build" / f"fop-{FOP_VERSION}.jar").exists():
-        return
-
-    def map_member(name: PurePosixPath) -> PurePosixPath | None:
-        # 'fop-<VERSION>/fop/*' without examples, plus LICENSE and NOTICE
+        # 'onedir/weasyprint/*' plus LICENSE
         parts = name.parts
-        if len(parts) == 2 and parts[1] in ("LICENSE", "NOTICE"):
-            return PurePosixPath(parts[1])
-        if len(parts) > 2 and parts[1] == "fop" and parts[2] != "examples":
+        if parts[:2] == ("onedir", "weasyprint"):
             return PurePosixPath(*parts[2:])
-        return None
+        return name if parts == ("LICENSE",) else None
 
-    # Remove the old version; its jars would stay on the classpath
-    fetch_zip(FOP_URL, "sha512", FOP_SHA512, FOP_DIR, map_member, "**/*")
-    # The zip has no unix permissions; make the shell launcher executable
-    launcher = FOP_DIR / "fop"
-    launcher.chmod(launcher.stat().st_mode | 0o111)
+    # Remove the old version; its libraries would stay beside the new ones
+    fetch_zip(
+        WEASYPRINT_URL,
+        "sha256",
+        WEASYPRINT_SHA256,
+        WEASYPRINT_DIR,
+        map_member,
+        "**/*",
+    )
+    marker.touch()
 
 
 def main() -> None:
@@ -179,16 +156,14 @@ def main() -> None:
         "asset",
         nargs="?",
         default="all",
-        choices=["vcredist", "saxon", "fop", "all"],
+        choices=["vcredist", "weasyprint", "all"],
     )
     parser.add_argument("--force", action="store_true", help="download again")
     args = parser.parse_args()
     if args.asset in ("vcredist", "all"):
         fetch_vc_redist(args.force)
-    if args.asset in ("saxon", "all"):
-        fetch_saxon(args.force)
-    if args.asset in ("fop", "all"):
-        fetch_fop(args.force)
+    if args.asset in ("weasyprint", "all"):
+        fetch_weasyprint(args.force)
 
 
 # ============================================================================ #

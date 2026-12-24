@@ -27,8 +27,7 @@ PKG_DATA_MAP: pkginfo.DataMap = {
         "include CHANGELOG.md LICENSE.txt",
     ],
     SRCDIR: [
-        "recursive-include bin *",
-        "recursive-include config *",
+        "recursive-include bin/weasyprint *",
         "recursive-include locale *.mo",
         "recursive-include resources *",
         "recursive-include templates *",
@@ -66,7 +65,7 @@ def post_process() -> None:
 # ============================================================================ #
 # Build
 
-# Download missing third-party files (VC_redist, Saxon-HE, FOP).
+# Download missing third-party files (VC_redist, WeasyPrint).
 subprocess.run(  # noqa: S603 - own interpreter and script
     [sys.executable, str(HERE / "dev" / "fetch_assets.py"), "all"], check=True
 )
