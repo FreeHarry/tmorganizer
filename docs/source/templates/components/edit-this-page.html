@@ -1,0 +1,20 @@
+{#- Furo has no slot for a language menu; this one is unused without a
+    configured repository. 'languages' comes from dev/build_site.py. -#}
+{%- if languages %}
+<details class="language-menu">
+  <summary title="Language">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"></circle>
+      <ellipse cx="12" cy="12" rx="4" ry="9"></ellipse>
+      <path d="M3.6 9h16.8M3.6 15h16.8"></path>
+    </svg>
+    <span class="visually-hidden">Language</span>
+  </summary>
+  <ul>
+    {%- for item in languages.split(",") %}
+    {%- set code, name = item.split(":") %}
+    <li><a href="{{ content_root }}../{{ code }}/{{ pagename }}.html" lang="{{ code }}" hreflang="{{ code }}"{% if code == language %} aria-current="true"{% endif %}>{{ name }}</a></li>
+    {%- endfor %}
+  </ul>
+</details>
+{%- endif %}

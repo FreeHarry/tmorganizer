@@ -71,15 +71,7 @@ msgstr ""
 "Mein Wunsch ist das dieses Tool dir hilft die Aufgaben zu vereinfachen "
 "und du vielleicht sogar Spaß dabei hast!"
 
-#: ../../source/index.rst:25
-msgid ""
-"This manual is also available in `German "
-"<https://freeharry.github.io/tmorganizer/de/>`_."
-msgstr ""
-"Diese Hilfe gibt es auch auf `Englisch "
-"<https://freeharry.github.io/tmorganizer/en/>`_."
-
-#: ../../source/index.rst:29
+#: ../../source/index.rst:26
 msgid "Table of Contents"
 msgstr "Inhaltsverzeichnis"
 

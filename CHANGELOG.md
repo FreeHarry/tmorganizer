@@ -10,6 +10,7 @@ All notable changes to TMOrganizer will be documented in this file.
 - Print template 'Weekend Meeting A4'
   - Remove the speaker's phone number.
   - Add the speaker's congregation info.
+- Language menu on each page of the documentation.
 
 ### Changed
 - Website, downloads and update check moved to GitHub.

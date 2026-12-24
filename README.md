@@ -6,11 +6,14 @@ student management, printing and e-mail notifications in one program and keeps
 all data in a local project file. TMOrganizer is an independent project, free
 and open source.
 
-**You just want to use it?** Everything you need is in the
-[documentation](https://freeharry.github.io/tmorganizer/)
-([German](https://freeharry.github.io/tmorganizer/de/)).
-
 ![Main window](docs/source/images/screenshot.png)
+
+## Documentation
+
+Everything you need to use the program is in the manual:
+
+- [English](https://freeharry.github.io/tmorganizer/en/)
+- [Deutsch](https://freeharry.github.io/tmorganizer/de/)
 
 ## Features
 

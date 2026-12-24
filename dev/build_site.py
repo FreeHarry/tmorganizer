@@ -13,7 +13,7 @@ from sphinx.cmd.build import main as sphinx_build
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
 SITE = DOCS / "build" / "site"
-LANGUAGES = ("en", "de")
+LANGUAGES = {"en": "English", "de": "Deutsch"}
 
 # Keeps the language folders of the application's links, e.g. '/de'
 START_PAGE = """\
@@ -29,7 +29,7 @@ START_PAGE = """\
     <noscript><meta http-equiv="refresh" content="0; url=en/"></noscript>
   </head>
   <body>
-    <p><a href="en/">English</a> | <a href="de/">Deutsch</a></p>
+    <p>{links}</p>
   </body>
 </html>
 """
@@ -42,8 +42,10 @@ def main() -> int:
     """Build the site from scratch; return the exit code."""
     if SITE.exists():
         shutil.rmtree(SITE)
+    menu = ",".join(f"{lang}:{name}" for lang, name in LANGUAGES.items())
     for lang in LANGUAGES:
         options = ["-b", "html", "-E", "-W", "--keep-going"]
+        options += ["-A", f"languages={menu}"]
         doctrees = DOCS / "build" / "doctrees-site" / lang
         folders = [str(DOCS / "source"), str(SITE / lang)]
         code = sphinx_build(
@@ -51,7 +53,11 @@ def main() -> int:
         )
         if code:
             return code
-    (SITE / "index.html").write_text(START_PAGE, encoding="utf-8")
+    links = " | ".join(
+        f'<a href="{lang}/">{name}</a>' for lang, name in LANGUAGES.items()
+    )
+    start_page = START_PAGE.format(links=links)
+    (SITE / "index.html").write_text(start_page, encoding="utf-8")
     return 0
 
 

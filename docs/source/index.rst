@@ -22,9 +22,6 @@ dynamics.
 My wish is that this tool helps you simplify your tasks and you maybe even will
 have fun using it!
 
-This manual is also available in `German
-<https://freeharry.github.io/tmorganizer/de/>`_.
-
 Table of Contents
 =================
 
