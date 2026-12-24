@@ -71,7 +71,7 @@ zip-safe = false
 where = ["src"]
 
 [tool.ruff]
-builtins = ["_", "ngettext", "pgettext"]
+builtins = ["_", "ngettext", "pgettext", "npgettext"]
 line-length = 80
 show-fixes = true
 
