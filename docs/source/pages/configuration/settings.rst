@@ -106,6 +106,10 @@ Choose the language for the User interface. A selection menu shows all currently
 available languages. For initializing a new language, the TMOrganizer has to
 restart automatically.
 
+On Linux, dates are only shown in the format of the language if its system
+locale is installed, e.g. ``tr_TR.UTF-8`` for Turkish. Otherwise the format of
+the system is used.
+
 Print templates
 ^^^^^^^^^^^^^^^
 
@@ -397,8 +401,8 @@ Conditions are possible, too:
 documentation <https://jinja.palletsprojects.com/en/stable/templates/>`_ for more
 details.
 
-Messages of versions before 2.8 with variables like ``$n_name`` are converted
-automatically.
+Version 2.8 resets the messages of older versions, because variables like
+``$n_name`` are no longer supported. Adapt the new default message instead.
 
 Tip: Please inspect the default message - it makes the use clearer.
 

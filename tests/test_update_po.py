@@ -1,0 +1,104 @@
+"""Tests for the script which updates the translations."""
+
+import gettext
+import importlib
+from pathlib import Path
+from types import ModuleType
+
+import pytest
+from babel.messages.catalog import Catalog
+
+DEV = Path(__file__).parent.parent / "dev"
+OLD = "The project was saved in the user directory."
+CHANGED = "The project was saved in the user directory!"
+
+# ============================================================================ #
+# Fixtures and helpers
+
+
+@pytest.fixture
+def update_po(monkeypatch: pytest.MonkeyPatch) -> ModuleType:
+    """Return the script as module."""
+    monkeypatch.syspath_prepend(str(DEV))
+    return importlib.import_module("update_po")
+
+
+def template(*ids: str | tuple[str, str]) -> Catalog:
+    """Return a catalogue with untranslated texts."""
+    catalog = Catalog()
+    for text in ids:
+        catalog.add(text)
+    return catalog
+
+
+@pytest.fixture
+def po_file(update_po: ModuleType, tmp_path: Path) -> Path:
+    """Return the file of the app with one translated text and its mo file."""
+    path = tmp_path / "de" / "LC_MESSAGES" / f"{update_po.APP_DOMAIN}.po"
+    catalog = update_po.new_catalog(path.stem, "de")
+    catalog.add(OLD, "Gespeichert.")
+    update_po.save(path, catalog)
+    update_po.update_language(path, "de", template(OLD))
+    return path
+
+
+def translate(path: Path, text: str) -> str:
+    """Return the translation of ``text`` in the mo file beside ``path``."""
+    with path.with_suffix(".mo").open("rb") as fobj:
+        return gettext.GNUTranslations(fobj).gettext(text)
+
+
+# ============================================================================ #
+# Updating
+
+
+def test_new_text_is_untranslated(update_po: ModuleType, po_file: Path) -> None:
+    new = template(OLD, "Quit", ("{num} day", "{num} days"))
+    assert update_po.update_language(po_file, "de", new) == [po_file]
+    assert not update_po.load(po_file)["Quit"].string
+    assert translate(po_file, OLD) == "Gespeichert."
+    assert translate(po_file, "Quit") == "Quit"
+    assert update_po.update_language(po_file, "de", new) == []
+
+
+def test_changed_text_keeps_a_suggestion(
+    update_po: ModuleType, po_file: Path
+) -> None:
+    new = template(CHANGED)
+    changed = [po_file, po_file.with_suffix(".mo")]
+    assert update_po.update_language(po_file, "de", new) == changed
+    message = update_po.load(po_file)[CHANGED]
+    assert message.fuzzy
+    assert message.string == "Gespeichert."
+    assert f'#| msgid "{OLD}"' in po_file.read_text(encoding="utf-8")
+    assert translate(po_file, CHANGED) == CHANGED
+    assert update_po.update_language(po_file, "de", new) == []
+
+
+def test_only_the_manual_keeps_removed_texts(
+    update_po: ModuleType, po_file: Path
+) -> None:
+    page = po_file.with_name("intro.po")
+    page.write_bytes(po_file.read_bytes())
+    for path in (po_file, page):
+        update_po.update_language(path, "de", template("Quit"))
+        assert translate(path, OLD) == OLD
+    assert OLD not in po_file.read_text(encoding="utf-8")
+    assert f'#~ msgid "{OLD}"' in page.read_text(encoding="utf-8")
+
+
+def test_check_writes_nothing(update_po: ModuleType, po_file: Path) -> None:
+    before = po_file.read_bytes()
+    outdated = update_po.update_language(
+        po_file, "de", template("Quit"), check=True
+    )
+    assert outdated == [po_file, po_file.with_suffix(".mo")]
+    assert po_file.read_bytes() == before
+    assert translate(po_file, OLD) == "Gespeichert."
+
+
+def test_poedit_finds_the_source_code(
+    update_po: ModuleType, po_file: Path
+) -> None:
+    text = po_file.read_text(encoding="utf-8")
+    assert '"X-Poedit-SearchPath-0: src/tmorganizer\\n"' in text

@@ -1,11 +1,12 @@
 # Texts of the templates in TMOrganizer
 # Translator: Thomas Mürnseer
+# Texts of windows and mails: draft, not yet checked by a native speaker.
 msgid ""
 msgstr ""
-"Project-Id-Version: TMOrganizer 2.7.5\n"
+"Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-24 14:59+0100\n"
-"PO-Revision-Date: 2026-12-24 14:24+0100\n"
+"POT-Creation-Date: 2026-12-25 12:54+0100\n"
+"PO-Revision-Date: 2026-12-25 12:54+0100\n"
 "Last-Translator: Thomas Mürnseer\n"
 "Language: pt_PT\n"
 "Language-Team: TMOrganizer\n"
@@ -247,132 +248,134 @@ msgstr "Congregação"
 #: src/tmorganizer/templates/schemes/about_info.html.jinja
 #: src/tmorganizer/templates/schemes/update_info.html.jinja
 msgid "Version:"
-msgstr ""
+msgstr "Versão:"
 
 #: src/tmorganizer/templates/schemes/about_info.html.jinja
 msgid "Build:"
-msgstr ""
+msgstr "Compilação:"
 
 #: src/tmorganizer/templates/schemes/about_info.html.jinja
 #, python-format
 msgid "Licence: MIT [for details see the <a href=\"%(licfile)s\">licence file</a>]"
 msgstr ""
+"Licença: MIT [para mais detalhes, ver o <a href=\"%(licfile)s\">ficheiro da "
+"licença</a>]"
 
 #: src/tmorganizer/templates/schemes/about_info.html.jinja
 msgid "Website:"
-msgstr ""
+msgstr "Site:"
 
 #: src/tmorganizer/templates/schemes/about_info.html.jinja
 msgid "Support:"
-msgstr ""
+msgstr "Suporte:"
 
 #: src/tmorganizer/templates/schemes/about_info.html.jinja
 msgid "Author and Copyright"
-msgstr ""
+msgstr "Autor e direitos de autor"
 
 #: src/tmorganizer/templates/schemes/details_node.html.jinja
 msgid "BLOCKER:"
-msgstr ""
+msgstr "BLOQUEADOR:"
 
 #: src/tmorganizer/templates/schemes/details_node.html.jinja
 msgid "TITLE:"
-msgstr ""
+msgstr "TÍTULO:"
 
 #: src/tmorganizer/templates/schemes/details_node.html.jinja
 msgid "NAMES:"
-msgstr ""
+msgstr "NOMES:"
 
 #: src/tmorganizer/templates/schemes/details_node.html.jinja
 #: src/tmorganizer/templates/schemes/notification.html.jinja
 #: src/tmorganizer/templates/schemes/notification_desc.txt.jinja
 msgid "SCHEME:"
-msgstr ""
+msgstr "ESQUEMA:"
 
 #: src/tmorganizer/templates/schemes/details_node.html.jinja
 #: src/tmorganizer/templates/schemes/notification.html.jinja
 #: src/tmorganizer/templates/schemes/notification_desc.txt.jinja
 msgid "STUDY:"
-msgstr ""
+msgstr "LIÇÃO:"
 
 #: src/tmorganizer/templates/schemes/details_node.html.jinja
 msgid "NOTIFIED:"
-msgstr ""
+msgstr "NOTIFICADO:"
 
 #: src/tmorganizer/templates/schemes/details_node.html.jinja
 #: src/tmorganizer/templates/schemes/details_student.html.jinja
 #: src/tmorganizer/templates/schemes/notification.html.jinja
 #: src/tmorganizer/templates/schemes/notification_desc.txt.jinja
 msgid "COMMENT:"
-msgstr ""
+msgstr "COMENTÁRIO:"
 
 #: src/tmorganizer/templates/schemes/details_student.html.jinja
 msgid "GROUP:"
-msgstr ""
+msgstr "GRUPO:"
 
 #: src/tmorganizer/templates/schemes/details_student.html.jinja
 msgid "ALLOCATION:"
-msgstr ""
+msgstr "ATRIBUIÇÃO:"
 
 #: src/tmorganizer/templates/schemes/details_student.html.jinja
 #, python-format
 msgid "Priority '%(prio)s', Mode '%(mode)s'"
-msgstr ""
+msgstr "Prioridade '%(prio)s', Modo '%(mode)s'"
 
 #: src/tmorganizer/templates/schemes/details_student.html.jinja
 msgid "NOTE:"
-msgstr ""
+msgstr "NOTA:"
 
 #: src/tmorganizer/templates/schemes/details_student.html.jinja
 msgid "ABSENT:"
-msgstr ""
+msgstr "AUSENTE:"
 
 #: src/tmorganizer/templates/schemes/details_student.html.jinja
 msgid "CONGREGATION:"
-msgstr ""
+msgstr "CONGREGAÇÃO:"
 
 #: src/tmorganizer/templates/schemes/details_student.html.jinja
 msgid "EXTERN:"
-msgstr ""
+msgstr "EXTERNO:"
 
 #: src/tmorganizer/templates/schemes/details_student.html.jinja
 msgid "PHONE NO:"
-msgstr ""
+msgstr "N.º DE TELEFONE:"
 
 #: src/tmorganizer/templates/schemes/details_student.html.jinja
 msgid "E-MAIL:"
-msgstr ""
+msgstr "E-MAIL:"
 
 #: src/tmorganizer/templates/schemes/details_student_manager.html.jinja
 msgid "Allocation priority:"
-msgstr ""
+msgstr "Prioridade de atribuição:"
 
 #: src/tmorganizer/templates/schemes/details_student_manager.html.jinja
 msgid "Mode:"
-msgstr ""
+msgstr "Modo:"
 
 #: src/tmorganizer/templates/schemes/details_student_manager.html.jinja
 msgid "Congregation:"
-msgstr ""
+msgstr "Congregação:"
 
 #: src/tmorganizer/templates/schemes/details_student_manager.html.jinja
 msgid "Extern:"
-msgstr ""
+msgstr "Externo:"
 
 #: src/tmorganizer/templates/schemes/details_student_manager.html.jinja
 msgid "E-Mail:"
-msgstr ""
+msgstr "E-mail:"
 
 #: src/tmorganizer/templates/schemes/details_student_manager.html.jinja
 msgid "Phone no:"
-msgstr ""
+msgstr "N.º de telefone:"
 
 #: src/tmorganizer/templates/schemes/details_student_manager.html.jinja
 msgid "Absences"
-msgstr ""
+msgstr "Ausências"
 
 #: src/tmorganizer/templates/schemes/details_student_manager.html.jinja
 msgid "Allocation note"
-msgstr ""
+msgstr "Nota de atribuição"
 
 #: src/tmorganizer/templates/schemes/details_student_manager.html.jinja
 msgid "Comment"
@@ -380,68 +383,77 @@ msgstr "Comentário"
 
 #: src/tmorganizer/templates/schemes/model_manager_info.html.jinja
 msgid "How to edit a meeting model?"
-msgstr ""
+msgstr "Como editar um modelo de reunião?"
 
 #: src/tmorganizer/templates/schemes/model_manager_info.html.jinja
 msgid "Add the model to the meeting tree"
-msgstr ""
+msgstr "Adicione o modelo à árvore de reuniões"
 
 #: src/tmorganizer/templates/schemes/model_manager_info.html.jinja
 msgid "Change the model there"
-msgstr ""
+msgstr "Altere aí o modelo"
 
 #: src/tmorganizer/templates/schemes/model_manager_info.html.jinja
 msgid "Save the model back to the model manager"
-msgstr ""
+msgstr "Guarde o modelo de novo no gestor de modelos"
 
 #: src/tmorganizer/templates/schemes/model_manager_info.html.jinja
 msgid "Remove the model from the meeting tree"
-msgstr ""
+msgstr "Remova o modelo da árvore de reuniões"
 
 #: src/tmorganizer/templates/schemes/model_manager_info.html.jinja
 msgid "Done!"
-msgstr ""
+msgstr "Pronto!"
 
 #: src/tmorganizer/templates/schemes/multi_allocate_info.html.jinja
 msgid "How \"Multi-Allocate\" works ..."
-msgstr ""
+msgstr "Como funciona a \"Atribuição múltipla\" ..."
 
 #: src/tmorganizer/templates/schemes/multi_allocate_info.html.jinja
 msgid ""
 "Set a filter and/or a selection in the Student list for the students you want"
 " to allocate."
 msgstr ""
+"Defina um filtro e/ou uma seleção na lista de estudantes para os estudantes "
+"que quer atribuir."
 
 #: src/tmorganizer/templates/schemes/multi_allocate_info.html.jinja
 msgid ""
 "Start \"Multi-Allocate\". A dialog is opened. The menu next to the info "
 "button lets you control the warning mode."
 msgstr ""
+"Inicie a \"Atribuição múltipla\". Abre-se uma janela. O menu ao lado do botão"
+" de informação permite controlar o modo de aviso."
 
 #: src/tmorganizer/templates/schemes/multi_allocate_info.html.jinja
 msgid ""
 "Do allocating with the arrow buttons or run the automatic¹. Student per "
 "student is allocated to the marked assignments. Absent students are skipped."
 msgstr ""
+"Faça a atribuição com os botões de seta ou execute o modo automático¹. Os "
+"estudantes são atribuídos um a um às designações marcadas. Os estudantes "
+"ausentes são ignorados."
 
 #: src/tmorganizer/templates/schemes/multi_allocate_info.html.jinja
 msgid "Mark the desired assignments in the Meeting tree."
-msgstr ""
+msgstr "Marque as designações pretendidas na árvore de reuniões."
 
 #: src/tmorganizer/templates/schemes/multi_allocate_info.html.jinja
 msgid ""
 "¹ The automatic mode will do exactly the same as when you walk manually "
 "through the objects."
 msgstr ""
+"¹ O modo automático faz exatamente o mesmo que percorrer os objetos "
+"manualmente."
 
 #: src/tmorganizer/templates/schemes/notification.html.jinja
 msgid "TMOrganizer notification"
-msgstr ""
+msgstr "Notificação do TMOrganizer"
 
 #: src/tmorganizer/templates/schemes/notification.html.jinja
 #, python-format
 msgid "Dear %(n_firstname)s,"
-msgstr ""
+msgstr "Caro(a) %(n_firstname)s,"
 
 #: src/tmorganizer/templates/schemes/notification.html.jinja
 #, python-format
@@ -449,54 +461,56 @@ msgid ""
 "This is an automatically generated notification for a future assignment in "
 "the congregation. The message was sent at %(p_cdt_str)s."
 msgstr ""
+"Esta é uma notificação gerada automaticamente sobre uma futura designação na "
+"congregação. A mensagem foi enviada em %(p_cdt_str)s."
 
 #: src/tmorganizer/templates/schemes/notification.html.jinja
 msgid "DETAILS TO YOUR NEXT ASSIGNMENT"
-msgstr ""
+msgstr "DETALHES DA TUA PRÓXIMA DESIGNAÇÃO"
 
 #: src/tmorganizer/templates/schemes/notification.html.jinja
 #: src/tmorganizer/templates/schemes/notification_desc.txt.jinja
 msgid "MEETING:"
-msgstr ""
+msgstr "REUNIÃO:"
 
 #: src/tmorganizer/templates/schemes/notification.html.jinja
 #: src/tmorganizer/templates/schemes/notification_desc.txt.jinja
 msgid "DATE:"
-msgstr ""
+msgstr "DATA:"
 
 #: src/tmorganizer/templates/schemes/notification.html.jinja
 #: src/tmorganizer/templates/schemes/notification_desc.txt.jinja
 msgid "NAME:"
-msgstr ""
+msgstr "NOME:"
 
 #: src/tmorganizer/templates/schemes/notification.html.jinja
 #: src/tmorganizer/templates/schemes/notification_desc.txt.jinja
 msgid "ASSISTANTS:"
-msgstr ""
+msgstr "AJUDANTES:"
 
 #: src/tmorganizer/templates/schemes/notification.html.jinja
 #: src/tmorganizer/templates/schemes/notification_desc.txt.jinja
 msgid "ROOM:"
-msgstr ""
+msgstr "SALA:"
 
 #: src/tmorganizer/templates/schemes/notification.html.jinja
 #: src/tmorganizer/templates/schemes/notification_desc.txt.jinja
 msgid "ASSIGNMENT:"
-msgstr ""
+msgstr "DESIGNAÇÃO:"
 
 #: src/tmorganizer/templates/schemes/notification.html.jinja
 #: src/tmorganizer/templates/schemes/notification_desc.txt.jinja
 msgid "TYPE:"
-msgstr ""
+msgstr "TIPO:"
 
 #: src/tmorganizer/templates/schemes/notification.html.jinja
 msgid "Best wishes,"
-msgstr ""
+msgstr "Com os melhores cumprimentos,"
 
 #: src/tmorganizer/templates/schemes/notification.html.jinja
 #, python-format
 msgid "your brother, %(p_cuser)s!"
-msgstr ""
+msgstr "o teu irmão, %(p_cuser)s!"
 
 #: src/tmorganizer/templates/schemes/notification.html.jinja
 msgid ""
@@ -504,108 +518,111 @@ msgid ""
 "to-date information. If you have already changed or returned your assignment,"
 " this notification is obsolete."
 msgstr ""
+"Antes de começares a preparar a tua designação, consulta também jw.org para "
+"obteres informações atualizadas. Se já trocaste ou devolveste a tua "
+"designação, esta notificação fica sem efeito."
 
 #: src/tmorganizer/templates/schemes/notification.html.jinja
 msgid "* If you have received this e-mail in error, please contact the sender *"
-msgstr ""
+msgstr "* Se recebeu este e-mail por engano, contacte o remetente *"
 
 #: src/tmorganizer/templates/schemes/notification_desc.txt.jinja
 msgid "*DETAILS TO THIS ASSIGNMENT*"
-msgstr ""
+msgstr "*DETALHES DESTA DESIGNAÇÃO*"
 
 #: src/tmorganizer/templates/schemes/project_info.html.jinja
 msgid "PROJECT"
-msgstr ""
+msgstr "PROJETO"
 
 #: src/tmorganizer/templates/schemes/project_info.html.jinja
 msgid "Last revision:"
-msgstr ""
+msgstr "Última revisão:"
 
 #: src/tmorganizer/templates/schemes/project_info.html.jinja
 msgid "Modified by:"
-msgstr ""
+msgstr "Modificado por:"
 
 #: src/tmorganizer/templates/schemes/project_info.html.jinja
 msgid "Program version:"
-msgstr ""
+msgstr "Versão do programa:"
 
 #: src/tmorganizer/templates/schemes/project_info.html.jinja
 msgid "Database version:"
-msgstr ""
+msgstr "Versão da base de dados:"
 
 #: src/tmorganizer/templates/schemes/project_info.html.jinja
 msgid "Meetings:"
-msgstr ""
+msgstr "Reuniões:"
 
 #: src/tmorganizer/templates/schemes/project_info.html.jinja
 msgid "Nodes:"
-msgstr ""
+msgstr "Nós:"
 
 #: src/tmorganizer/templates/schemes/project_info.html.jinja
 msgid "Students:"
-msgstr ""
+msgstr "Estudantes:"
 
 #: src/tmorganizer/templates/schemes/project_info.html.jinja
 msgid "Student groups:"
-msgstr ""
+msgstr "Grupos de estudantes:"
 
 #: src/tmorganizer/templates/schemes/project_info.html.jinja
 msgid "Assignment types:"
-msgstr ""
+msgstr "Tipos de designação:"
 
 #: src/tmorganizer/templates/schemes/project_info.html.jinja
 msgid "Assistant types:"
-msgstr ""
+msgstr "Tipos de ajudante:"
 
 #: src/tmorganizer/templates/schemes/project_info.html.jinja
 msgid "Study tables:"
-msgstr ""
+msgstr "Tabelas de lições:"
 
 #: src/tmorganizer/templates/schemes/project_info.html.jinja
 msgid "Topic categories:"
-msgstr ""
+msgstr "Categorias de temas:"
 
 #: src/tmorganizer/templates/schemes/project_info.html.jinja
 msgid "Meeting models:"
-msgstr ""
+msgstr "Modelos de reunião:"
 
 #: src/tmorganizer/templates/schemes/project_info.html.jinja
 msgid "Meeting blocker:"
-msgstr ""
+msgstr "Bloqueadores de reuniões:"
 
 #: src/tmorganizer/templates/schemes/project_info.html.jinja
 msgid "STUDENTS"
-msgstr ""
+msgstr "ESTUDANTES"
 
 #: src/tmorganizer/templates/schemes/project_info.html.jinja
 msgid "Total:"
-msgstr ""
+msgstr "Total:"
 
 #: src/tmorganizer/templates/schemes/project_info.html.jinja
 msgid "Active:"
-msgstr ""
+msgstr "Ativos:"
 
 #: src/tmorganizer/templates/schemes/project_info.html.jinja
 msgid "Passive:"
-msgstr ""
+msgstr "Passivos:"
 
 #: src/tmorganizer/templates/schemes/project_info.html.jinja
 msgid "Archived:"
-msgstr ""
+msgstr "Arquivados:"
 
 #: src/tmorganizer/templates/schemes/project_info.html.jinja
 msgid "Male:"
-msgstr ""
+msgstr "Masculino:"
 
 #: src/tmorganizer/templates/schemes/project_info.html.jinja
 msgid "Female:"
-msgstr ""
+msgstr "Feminino:"
 
 #: src/tmorganizer/templates/schemes/project_info.html.jinja
 msgid "Undefined:"
-msgstr ""
+msgstr "Indefinido:"
 
 #: src/tmorganizer/templates/schemes/update_info.html.jinja
 msgid "Download:"
-msgstr ""
+msgstr "Transferência:"
 

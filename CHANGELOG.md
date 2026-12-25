@@ -11,6 +11,7 @@ All notable changes to TMOrganizer will be documented in this file.
   - Remove the speaker's phone number.
   - Add the speaker's congregation info.
 - Language menu on each page of the documentation.
+- User interface in Portuguese and Turkish.
 
 ### Changed
 - Website, downloads and update check moved to GitHub.
@@ -36,7 +37,7 @@ All notable changes to TMOrganizer will be documented in this file.
 - Icons and plain text replace special symbols; British spelling.
 - Download VC_redist, WeasyPrint and test epub files if missing.
 - More German texts in shared dialogs; ablib translates them now.
-- E-mail texts use variables like '{{ n_name }}'; own texts are converted.
+- E-mail texts use variables like '{{ n_name }}'; own texts are reset.
 
 ### Removed
 - 'Save as XML file', the converter setting and own '.xsl' print templates.
@@ -73,6 +74,8 @@ All notable changes to TMOrganizer will be documented in this file.
 - Keeping the clipboard content at exit failed on Windows with
   'OleFlushClipboard'.
 - Untranslated theme option in the settings.
+- No error dialog at each start if the system locale of the language is missing.
+- Add new meetings: 'Every' instead of 'All' in the pattern.
 - Print status window can be closed when opened from a manager.
 - Print dialog: wrong icon of the assignment types before a selection.
 - A failed save no longer damages the project file.

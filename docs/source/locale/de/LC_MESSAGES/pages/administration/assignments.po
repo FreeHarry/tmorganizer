@@ -6,267 +6,227 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: TMOrganizer 2.3\n"
+"Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-02-18 12:21+0100\n"
+"POT-Creation-Date: 2026-12-25 13:50+0100\n"
 "PO-Revision-Date: 2024-02-18 12:23+0100\n"
 "Last-Translator: Harald Hanöfner\n"
-"Language-Team: \n"
 "Language: de\n"
+"Language-Team: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"Generated-By: Babel 2.14.0\n"
-"X-Generator: Poedit 3.4.2\n"
+"Generated-By: Babel 2.19.0\n"
 
-#: ../../source/pages/administration/assignments.rst:3
 msgid "Assignment manager"
 msgstr "Aufgabenverwaltung"
 
-#: ../../source/pages/administration/assignments.rst:5
 msgid ""
 "The Assignment manager shows all assignments of the whole project. There you "
-"can edit, print and delete assignments. The integrated filter engine allows you "
-"to filter specific assignments efficiently. After closing the manager, all "
-"modifications will take effect within the Meeting tree of the `/pages/elements/"
-"mainview`."
+"can edit, print and delete assignments. The integrated filter engine allows "
+"you to filter specific assignments efficiently. After closing the manager, "
+"all modifications will take effect within the Meeting tree of the "
+"`/pages/elements/mainview`."
 msgstr ""
 "Die Aufgabenverwaltung zeigt alle im Projekt enthaltenen Aufgaben an. Dort "
 "lassen sich die Aufgaben editieren, drucken oder löschen. Über eine "
-"Filterfunktion kann man Aufgaben schnell finden und bearbeiten. Modifikationen "
-"in der Aufgabenverwaltung werden nach dem Schließen des Fensters auch im "
-"Zusammenkunftsbaum der `/pages/elements/mainview` wirksam."
+"Filterfunktion kann man Aufgaben schnell finden und bearbeiten. "
+"Modifikationen in der Aufgabenverwaltung werden nach dem Schließen des "
+"Fensters auch im Zusammenkunftsbaum der `/pages/elements/mainview` wirksam."
 
-#: ../../source/pages/administration/assignments.rst:11
 msgid "Assignment list"
 msgstr "Aufgabenliste"
 
-#: ../../source/pages/administration/assignments.rst:13
 msgid ""
 "The Assignment list shows all assignments of the whole project. The single "
-"columns separate the information of each assignment. You can click on a column "
-"header to sort the values within. Over the context menu (right-mouse-click on a "
-"node selection) are diverse operations available and they are normally self-"
-"explanatory. But note, that not all operations are enabled for each node "
-"selection and/or multi selection."
+"columns separate the information of each assignment. You can click on a "
+"column header to sort the values within. Over the context menu (right-mouse-"
+"click on a node selection) are diverse operations available and they are "
+"normally self-explanatory. But note, that not all operations are enabled for "
+"each node selection and/or multi selection."
 msgstr ""
-"In der Aufgabenliste erscheinen alle Aufgaben des geöffneten TMO-Projekts. Die "
-"einzelnen Spalten zeichnen eine Übersicht der Eigenschaften jeder Aufgaben. "
-"Über ein Kontextmenü sind diverse Funktionen zum Bearbeiten der Aufgaben "
-"möglich. Die einzelnen Funktionen des Kontextmenüs werden hier nicht weiter "
-"erläutert, da sie sich eigentlich schon durch sich selbst gut erklären."
+"In der Aufgabenliste erscheinen alle Aufgaben des geöffneten TMO-Projekts. "
+"Die einzelnen Spalten zeichnen eine Übersicht der Eigenschaften jeder "
+"Aufgaben. Über ein Kontextmenü sind diverse Funktionen zum Bearbeiten der "
+"Aufgaben möglich. Die einzelnen Funktionen des Kontextmenüs werden hier nicht"
+" weiter erläutert, da sie sich eigentlich schon durch sich selbst gut "
+"erklären."
 
-#: ../../source/pages/administration/assignments.rst:21
 msgid "Symbolism and colours"
 msgstr "Symbolik und Farben"
 
-#: ../../source/pages/administration/assignments.rst:23
 msgid ""
 "The following symbols and colours are used throughout all lists representing "
 "assignments. They give the user a better overview and visualization."
 msgstr ""
 "Die folgende Symbolik und die verwendeten Farben sind in allen Listen, die "
-"Aufgaben darstellen, die selben. Sie geben dem Benutzer eine besserer Übersicht "
-"und Transparenz."
+"Aufgaben darstellen, die selben. Sie geben dem Benutzer eine besserer "
+"Übersicht und Transparenz."
 
-#: ../../source/pages/administration/assignments.rst:27
 msgid "Symbols"
 msgstr "Symbole"
 
-#: ../../source/pages/administration/assignments.rst:32
 msgid "|mnode.svg|"
 msgstr "|mnode.svg|"
 
-#: ../../source/pages/administration/assignments.rst:33
 msgid "Meeting node"
 msgstr "Zusammenkunftsknoten"
 
-#: ../../source/pages/administration/assignments.rst:34
 msgid "|node.svg|"
 msgstr "|node.svg|"
 
-#: ../../source/pages/administration/assignments.rst:35
 msgid "Folder node"
 msgstr "Ordnerknoten"
 
-#: ../../source/pages/administration/assignments.rst:36
 msgid "|jnode-std.svg|"
 msgstr "|jnode-std.svg|"
 
-#: ../../source/pages/administration/assignments.rst:37
 msgid "Assignment node"
 msgstr "Aufgabeknoten"
 
-#: ../../source/pages/administration/assignments.rst:38
 msgid "|jnode-room2.svg|"
 msgstr "|jnode-room2.svg|"
 
-#: ../../source/pages/administration/assignments.rst:39
-msgid ""
-"Assignment node; duplicated for an additional room (maximum 3 are permitted)."
+msgid "Assignment node; duplicated for an additional room (maximum 3 are permitted)."
 msgstr "Aufgabenknoten; dupliziert für weiteren Raum (drei sind maximal möglich)."
 
-#: ../../source/pages/administration/assignments.rst:41
 msgid "|link-symbol.svg|"
 msgstr "|link-symbol.svg|"
 
-#: ../../source/pages/administration/assignments.rst:42
 msgid ""
-"Shortcut; combined with one of the symbols above, for identifying an allocation "
-"as assistant."
+"Shortcut; combined with one of the symbols above, for identifying an "
+"allocation as assistant."
 msgstr ""
 "Verlinkung; kombiniert mit einem der oberen Symbole, um eine Zuweisung als "
 "Assistent zu kennzeichnen."
 
-#: ../../source/pages/administration/assignments.rst:44
 msgid "|block-symbol.svg|"
 msgstr "|block-symbol.svg|"
 
-#: ../../source/pages/administration/assignments.rst:45
 msgid ""
-"Blocker; combined with one of the symbols above. The current meeting is locked "
-"with a `blocker </pages/administration/blockers>`."
+"Blocker; combined with one of the symbols above. The current meeting is "
+"locked with a `blocker </pages/administration/blockers>`."
 msgstr ""
 "Blocker; kombiniert mit einem der oberen Symbole. Der aktuelle "
-"Zusammenkunftsknoten wurde mit einem `Blocker </pages/administration/blockers>` "
-"gesperrt."
+"Zusammenkunftsknoten wurde mit einem `Blocker "
+"</pages/administration/blockers>` gesperrt."
 
-#: ../../source/pages/administration/assignments.rst:49
 msgid "Colours"
 msgstr "Farben"
 
-#: ../../source/pages/administration/assignments.rst:54
 msgid "Brown"
 msgstr "Braun"
 
-#: ../../source/pages/administration/assignments.rst:55
 msgid "Assignment folder"
 msgstr "Aufgabeordner"
 
-#: ../../source/pages/administration/assignments.rst:56
 msgid "Grey"
 msgstr "Grau"
 
-#: ../../source/pages/administration/assignments.rst:57
 msgid "The meeting, to which the assignment belongs, is locked."
 msgstr "Die Zusammenkunft, zu welcher die Aufgabe gehört, ist gesperrt."
 
-#: ../../source/pages/administration/assignments.rst:58
 msgid "Blue"
 msgstr "Blau"
 
-#: ../../source/pages/administration/assignments.rst:59
 msgid "Assignment is in the future."
 msgstr "Aufgabe liegt in der Zukunft."
 
-#: ../../source/pages/administration/assignments.rst:60
 msgid "Black"
 msgstr "Schwarz"
 
-#: ../../source/pages/administration/assignments.rst:61
 msgid "Assignment is finished."
 msgstr "Aufgabe ist abgeschlossen."
 
-#: ../../source/pages/administration/assignments.rst:64
 msgid "Assignment-Edit-Dialog"
 msgstr "Aufgaben-Edit-Dialog"
 
-#: ../../source/pages/administration/assignments.rst:66
 msgid "Go to the corresponding description in the `Main view <assign_edit_dlg>`."
-msgstr ""
-"Siehe die entsprechende Beschreibung in der `Hauptansicht <assign_edit_dlg>`."
+msgstr "Siehe die entsprechende Beschreibung in der `Hauptansicht <assign_edit_dlg>`."
 
-#: ../../source/pages/administration/assignments.rst:69
 msgid "Meeting context"
 msgstr "Zusammenkunftskontext"
 
-#: ../../source/pages/administration/assignments.rst:71
 msgid ""
-"Select the context of displayed meetings and show them based on whose meeting "
-"type in the Assignment list. The types correspond to the meetings founded in "
-"`Meeting templates <meetings>`. There you can create meetings as you need them."
+"Select the context of displayed meetings and show them based on whose meeting"
+" type in the Assignment list. The types correspond to the meetings founded in"
+" `Meeting templates <meetings>`. There you can create meetings as you need "
+"them."
 msgstr ""
 "Wählt den Kontext der angezeigten Zusammenkünfte aus und zeigt sie basierend "
-"auf deren Zusammenkunftstyp in der Aufgabenliste an. Die Typen korrespondieren "
-"zu den Zusammenkünften in den `Meeting templates <meetings>`. Dort lassen sich "
-"Zusammenkünfte nach Bedarf erstellen."
+"auf deren Zusammenkunftstyp in der Aufgabenliste an. Die Typen "
+"korrespondieren zu den Zusammenkünften in den `Meeting templates <meetings>`."
+" Dort lassen sich Zusammenkünfte nach Bedarf erstellen."
 
-#: ../../source/pages/administration/assignments.rst:76
 msgid "Filter engine"
 msgstr "Filterfunktionalität"
 
-#: ../../source/pages/administration/assignments.rst:78
 msgid ""
-"Although the filter engine is very similar to the search engine within the `/"
-"pages/elements/toolbar`, there is one significant difference: The support of "
-"`Regular expressions <regex>`. These options are configurable by the user. The "
-"engine reacts instantly, while inputting. Note the following details."
+"Although the filter engine is very similar to the search engine within the "
+"`/pages/elements/toolbar`, there is one significant difference: The support "
+"of `Regular expressions <regex>`. These options are configurable by the user."
+" The engine reacts instantly, while inputting. Note the following details."
 msgstr ""
-"Die Filterfunktion in der Aufgabenverwaltung ist der Suche in der `/pages/"
-"elements/toolbar` relativ ähnlich, mit einem signifikanten Unterschied: Die "
-"Unterstützung von `Regulären Ausdrücken <regex>`. Die Filterfunktion reagiert "
-"instantan auf die Eingabe. Im Folgenden einige Details."
+"Die Filterfunktion in der Aufgabenverwaltung ist der Suche in der "
+"`/pages/elements/toolbar` relativ ähnlich, mit einem signifikanten "
+"Unterschied: Die Unterstützung von `Regulären Ausdrücken <regex>`. Die "
+"Filterfunktion reagiert instantan auf die Eingabe. Im Folgenden einige "
+"Details."
 
-#: ../../source/pages/administration/assignments.rst:84
 msgid "Default"
 msgstr "Standard"
 
-#: ../../source/pages/administration/assignments.rst:86
 msgid ""
-"By default, the filter engine supports `wildcards`. The asterisk sign (``*``) "
-"matches zero or more characters and the question mark (``?``) matches a single "
-"character. In the filter menu you can choose whether you want to ignore upper/"
-"lower case or not. The filter engine checks the pattern against the combined "
-"value, which is built out of the cell objects content, related to the selected "
-"columns."
+"By default, the filter engine supports `wildcards`. The asterisk sign (``*``)"
+" matches zero or more characters and the question mark (``?``) matches a "
+"single character. In the filter menu you can choose whether you want to "
+"ignore upper/lower case or not. The filter engine checks the pattern against "
+"the combined value, which is built out of the cell objects content, related "
+"to the selected columns."
 msgstr ""
-"Als Standard sind sogenannte `wildcards` erlaubt (``*`` und ``?``). Dabei steht "
-"das Sternchen für eine beliebige Anzahl beliebiger Zeichen. Das Fragezeichen "
-"filtert nur nach einem einzelnen beliebigen Zeichen. Die Beachtung von Groß/"
-"Kleinschreibung kann im Filtermenü eingestellt werden. Die Filter-Engine "
-"vergleicht das Muster mit dem kombinierten Wert, der aus dem Inhalt der "
-"Zellobjekte in Bezug auf die ausgewählten Spalten erstellt wird."
+"Als Standard sind sogenannte `wildcards` erlaubt (``*`` und ``?``). Dabei "
+"steht das Sternchen für eine beliebige Anzahl beliebiger Zeichen. Das "
+"Fragezeichen filtert nur nach einem einzelnen beliebigen Zeichen. Die "
+"Beachtung von Groß/Kleinschreibung kann im Filtermenü eingestellt werden. Die"
+" Filter-Engine vergleicht das Muster mit dem kombinierten Wert, der aus dem "
+"Inhalt der Zellobjekte in Bezug auf die ausgewählten Spalten erstellt wird."
 
-#: ../../source/pages/administration/assignments.rst:93
 msgid ""
 "Furthermore, with a vertical bar (``|``) you can separate several texts and "
 "filter for it at once. Then, each text will be treated separately."
 msgstr ""
-"Durch einen senkrechten Strich (``|``) können Filtertexte im Filtertextfenster "
-"separiert werden. Es wird dann nach jedem Filtertext getrennt gefiltert."
+"Durch einen senkrechten Strich (``|``) können Filtertexte im "
+"Filtertextfenster separiert werden. Es wird dann nach jedem Filtertext "
+"getrennt gefiltert."
 
-#: ../../source/pages/administration/assignments.rst:97
 msgid "Filter menu"
 msgstr "Filtermenü"
 
-#: ../../source/pages/administration/assignments.rst:99
 msgid ""
-"The filter menu provides some additional options. For instance, you can choose "
-"one of the default filter ranges (e.g. weekly or yearly). The filter range is "
-"active, as long as you select another one."
+"The filter menu provides some additional options. For instance, you can "
+"choose one of the default filter ranges (e.g. weekly or yearly). The filter "
+"range is active, as long as you select another one."
 msgstr ""
 "Das Filtermenü stellt unter anderem die Auswahl diverser Filterbereiche zur "
-"Verfügung, beispielsweise das Filtern in allen Aufgaben der letzten Woche oder "
-"des aktuellen Jahres. Wird ein Bereich angewählt bleibt er bis zur Anwahl eines "
-"anderen aktiv."
+"Verfügung, beispielsweise das Filtern in allen Aufgaben der letzten Woche "
+"oder des aktuellen Jahres. Wird ein Bereich angewählt bleibt er bis zur "
+"Anwahl eines anderen aktiv."
 
-#: ../../source/pages/administration/assignments.rst:103
 msgid ""
 "With the option ``Show empty assignments`` you can control whether empty "
 "assignments are shown or hidden. Apart from using regular expressions "
-"(explained in the next paragraph) all other options should be self explanatory."
+"(explained in the next paragraph) all other options should be self "
+"explanatory."
 msgstr ""
-"Über die Funktion ``Leere Aufgaben anzeigen`` lassen sich auch leere Aufgaben "
-"anzeigen. Des weiteren kann man im Menü zwei Optionen an- oder ausschalten. "
+"Über die Funktion ``Leere Aufgaben anzeigen`` lassen sich auch leere Aufgaben"
+" anzeigen. Des weiteren kann man im Menü zwei Optionen an- oder ausschalten. "
 "Erstens, die Beachtung von Groß/Kleinschreibung und zweitens, die Verwendung "
 "von Regulären Ausdrücken. Letzteres wird im nächsten Abschnitt erklärt."
 
-#: ../../source/pages/administration/assignments.rst:108
 msgid "Regular expressions"
 msgstr "Reguläre Ausdrücke"
 
-#: ../../source/pages/administration/assignments.rst:110
 msgid "Please see `Regular expressions <regex>`."
 msgstr "Bitte siehe hier unter `Reguläre Ausdrücke <regex>`."
 
@@ -290,3 +250,4 @@ msgstr "Bitte siehe hier unter `Reguläre Ausdrücke <regex>`."
 
 #~ msgid "block-symbol.png"
 #~ msgstr "|block-symbol.png|"
+

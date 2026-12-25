@@ -6,9 +6,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: TMOrganizer 2.3\n"
+"Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 16:07+0100\n"
+"POT-Creation-Date: 2026-12-25 13:50+0100\n"
 "PO-Revision-Date: 2024-03-25 16:54+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language: de\n"
@@ -19,30 +19,27 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/pages/administration/students.rst:3
 msgid "Student manager"
 msgstr "Teilnehmerverwaltung"
 
-#: ../../source/pages/administration/students.rst:5
 msgid ""
 "The Student Manager provides the capability for managing and organizing all "
 "students acting in a congregation and its meetings. Each student can have "
-"specific attributes, necessary for various functions and operations within the "
-"TMOrganizer."
+"specific attributes, necessary for various functions and operations within "
+"the TMOrganizer."
 msgstr ""
 "In der Teilnehmerverwaltung sind alle Teilnehmer registriert, die in den "
-"Zusammenkünften mitwirken. Jeder Teilnehmer erhält gewisse Attribute, die für "
-"spezifische Funktionen und Operationen im TMOrganizer notwendig sind."
+"Zusammenkünften mitwirken. Jeder Teilnehmer erhält gewisse Attribute, die für"
+" spezifische Funktionen und Operationen im TMOrganizer notwendig sind."
 
-#: ../../source/pages/administration/students.rst:11
 msgid "Student list"
 msgstr "Teilnehmerliste"
 
-#: ../../source/pages/administration/students.rst:13
 msgid ""
 "This list shows all registered students within the opened TMO-Project. It "
-"provides an overview of the given attributes of each student. Buttons above the "
-"list and a context menu help you to import, add, edit and delete students, etc."
+"provides an overview of the given attributes of each student. Buttons above "
+"the list and a context menu help you to import, add, edit and delete "
+"students, etc."
 msgstr ""
 "In dieser Liste werden alle im aktuell geöffneten TMO-Projekt enthaltenen "
 "Teilnehmer angezeigt. Sie bietet einen Überblick über die vorhandenen "
@@ -51,360 +48,310 @@ msgstr ""
 "entfernen. Oberhalb der Liste befinden sich einige Buttons, über die man "
 "Teilnehmer importieren, hinzufügen und suchen kann."
 
-#: ../../source/pages/administration/students.rst:18
 msgid "Filter"
 msgstr "Filter"
 
-#: ../../source/pages/administration/students.rst:20
 msgid ""
-"With the filter engine you can search for specific students or attributes. The "
-"search reacts instantly when inputting. The rules are the same as for the "
-"`Toolbar search engine <search_engine>`."
+"With the filter engine you can search for specific students or attributes. "
+"The search reacts instantly when inputting. The rules are the same as for the"
+" `Toolbar search engine <search_engine>`."
 msgstr ""
 "Über die Filterfunktionen lassen sich bestimmte Teilnehmer suchen und die "
-"angezeigten Namen in der Liste einschränken. Der eingegebene Text wird instantan "
-"gesucht. Für die Filterfunktionalität gelten dieselben Regeln wie in der "
-"`Suchfunktion der Toolbar <search_engine>`."
+"angezeigten Namen in der Liste einschränken. Der eingegebene Text wird "
+"instantan gesucht. Für die Filterfunktionalität gelten dieselben Regeln wie "
+"in der `Suchfunktion der Toolbar <search_engine>`."
 
-#: ../../source/pages/administration/students.rst:24
 msgid "The buttons to the right of the search field allow further filtering."
 msgstr "Die Buttons rechts vom Suchfeld erlauben weitere Filteroptionen."
 
-#: ../../source/pages/administration/students.rst:29
 msgid "|sel-columns.svg|"
 msgstr "|sel-columns.svg|"
 
-#: ../../source/pages/administration/students.rst:30
 msgid "Opens a dialog where you can choose specific filter columns."
 msgstr "Öffnet einen Dialog zur Auswahl der Spalten, die gefiltert werden."
 
-#: ../../source/pages/administration/students.rst:31
 msgid "|global.svg| \\| |intern.svg| \\| |extern.svg|"
 msgstr "|global.svg| \\| |intern.svg| \\| |extern.svg|"
 
-#: ../../source/pages/administration/students.rst:32
 msgid "Does filter the student scope (All|Intern|Extern)."
 msgstr "Filtert den Teilnehmerbereich (Alle|Intern|Extern)."
 
-#: ../../source/pages/administration/students.rst:33
 msgid "|show-hidden.svg| \\| |hide-hidden.svg|"
 msgstr "|show-hidden.svg| \\| |hide-hidden.svg|"
 
-#: ../../source/pages/administration/students.rst:34
 msgid "Show or hide passive students."
 msgstr "Passive Teilnehmer ein- oder ausblenden."
 
-#: ../../source/pages/administration/students.rst:37
 msgid "Context menu"
 msgstr "Kontextmenü"
 
-#: ../../source/pages/administration/students.rst:39
 msgid ""
 "Over the context menu (right-mouse-click on a student selection) are diverse "
-"operations available and they are normally self-explanatory. For instance, you "
-"can print a list with the data of the selected students. This might be helpful "
-"for checking the data together with a student."
+"operations available and they are normally self-explanatory. For instance, "
+"you can print a list with the data of the selected students. This might be "
+"helpful for checking the data together with a student."
 msgstr ""
 "Das Kontextmenü (Rechtsklick auf markierte Teilnehmer) bietet verschiedene "
-"Funktionen, die sich in der Regel von selbst erklären. Es lässt sich z.B. eine "
-"Liste mit den Daten der markierten Teilnehmer ausdrucken. Dies kann hilfreich "
-"sein, um die Daten gemeinsam mit einem Teilnehmer zu prüfen."
+"Funktionen, die sich in der Regel von selbst erklären. Es lässt sich z.B. "
+"eine Liste mit den Daten der markierten Teilnehmer ausdrucken. Dies kann "
+"hilfreich sein, um die Daten gemeinsam mit einem Teilnehmer zu prüfen."
 
-#: ../../source/pages/administration/students.rst:45
 msgid "Symbolism and colours"
 msgstr "Symbolik und Farben"
 
-#: ../../source/pages/administration/students.rst:47
 msgid ""
 "The following symbols and colours are used to provide a better overview and "
 "visualization in the Student manager."
 msgstr ""
-"Die folgende Symbolik und die verwendeten Farben kommen in der Teilnehmerliste "
-"zur Geltung. Sie geben dem Benutzer eine besserer Übersicht und Transparenz."
+"Die folgende Symbolik und die verwendeten Farben kommen in der "
+"Teilnehmerliste zur Geltung. Sie geben dem Benutzer eine besserer Übersicht "
+"und Transparenz."
 
-#: ../../source/pages/administration/students.rst:51
 msgid "Symbols"
 msgstr "Symbole"
 
-#: ../../source/pages/administration/students.rst:56
 msgid "|student-male.svg|"
 msgstr "|student-male.svg|"
 
-#: ../../source/pages/administration/students.rst:57
 msgid "Student male"
 msgstr "Teilnehmer, männlich"
 
-#: ../../source/pages/administration/students.rst:58
 msgid "|student-female.svg|"
 msgstr "|student-female.svg|"
 
-#: ../../source/pages/administration/students.rst:59
 msgid "Student female"
 msgstr "Teilnehmer, weiblich"
 
-#: ../../source/pages/administration/students.rst:60
 msgid "|student.svg|"
 msgstr "|student.svg|"
 
-#: ../../source/pages/administration/students.rst:61
 msgid "Student undefined"
 msgstr "Teilnehmer, unbestimmt"
 
-#: ../../source/pages/administration/students.rst:62
 msgid "|student-passive.svg|"
 msgstr "|student-passive.svg|"
 
-#: ../../source/pages/administration/students.rst:63
 msgid "Student passive"
 msgstr "Teilnehmer, passiv"
 
-#: ../../source/pages/administration/students.rst:64
 msgid "|student-archive.svg|"
 msgstr "|student-archive.svg|"
 
-#: ../../source/pages/administration/students.rst:65
 msgid "Student archived"
 msgstr "Teilnehmer, archiviert"
 
-#: ../../source/pages/administration/students.rst:68
 msgid "Colours"
 msgstr "Farben"
 
-#: ../../source/pages/administration/students.rst:73
 msgid "Grey"
 msgstr "Grau"
 
-#: ../../source/pages/administration/students.rst:74
 msgid "Student is passive or archived."
 msgstr "Teilnehmer ist passiv oder archiviert."
 
-#: ../../source/pages/administration/students.rst:75
 msgid "Black"
 msgstr "Schwarz"
 
-#: ../../source/pages/administration/students.rst:76
 msgid "Student is complete and appears in the Student list of the Main view."
-msgstr "Teilnehmer ist vollständig und erscheint in der Teilnehmerliste der Hauptansicht."
+msgstr ""
+"Teilnehmer ist vollständig und erscheint in der Teilnehmerliste der "
+"Hauptansicht."
 
-#: ../../source/pages/administration/students.rst:79
 msgid "Details"
 msgstr "Details"
 
-#: ../../source/pages/administration/students.rst:81
 msgid "It shows detailed information according to the currently selected student."
 msgstr "Zeigt detaillierte Informationen zu dem aktuell selektierten Teilnehmer."
 
-#: ../../source/pages/administration/students.rst:84
 msgid "Import"
 msgstr "Import"
 
-#: ../../source/pages/administration/students.rst:86
 msgid ""
-"With the import utility you can efficiently add or update the address data of the"
-" students. The import works with Google and Outlook Csv-Files (``.csv``) as well "
-"as vCard-files (``.vcf``). These formats are widely used for the address data "
-"exchange."
+"With the import utility you can efficiently add or update the address data of"
+" the students. The import works with Google and Outlook Csv-Files (``.csv``) "
+"as well as vCard-files (``.vcf``). These formats are widely used for the "
+"address data exchange."
 msgstr ""
-"Über den Import lassen sich die Adressdaten der Teilnehmer effizient hinzufügen "
-"oder aktualisieren. Dabei können Google und Outlook Csv-Dateien (``.csv``), "
-"ebenso wie vCard-Dateien (``.vcf``) ausgewählt werden. Derartige Dateien werden "
-"für den Austausch von Adressdaten benutzt."
+"Über den Import lassen sich die Adressdaten der Teilnehmer effizient "
+"hinzufügen oder aktualisieren. Dabei können Google und Outlook Csv-Dateien "
+"(``.csv``), ebenso wie vCard-Dateien (``.vcf``) ausgewählt werden. Derartige "
+"Dateien werden für den Austausch von Adressdaten benutzt."
 
-#: ../../source/pages/administration/students.rst:91
 msgid ""
 "After the file selection you will see the Import dialog. Here you can choose "
-"exactly, which data you want to import and in which way (import mode, e.g. new-"
-"adding, updating, ...). Modifying is possible, too. A click with the right-mouse-"
-"button on a column header will resize the column to the length of its longest "
-"item. Doing the same at the top left corner will resize all columns."
+"exactly, which data you want to import and in which way (import mode, e.g. "
+"new-adding, updating, ...). Modifying is possible, too. A click with the "
+"right-mouse-button on a column header will resize the column to the length of"
+" its longest item. Doing the same at the top left corner will resize all "
+"columns."
 msgstr ""
-"Nach Bestätigung der Dateiauswahl erscheinen die darin enthaltenen Adressdaten in"
-" einem Dialog zur Voransicht. Hier hat man die Möglichkeit den Importmodus "
-"festzulegen, beispielsweise welche Teilnehmer aktualisiert, welche Daten "
-"ignoriert oder ob Teilnehmer neu hinzugefügt werden sollen. Ein Rechtsklick auf "
-"eine Spalte passt die Spaltenbreite an den längsten Text der Spalte an. Klickt "
-"man auf den Knotenpunkt, werden alle Spalten gleichzeitig angepasst und es wird "
-"zwischen Anpassung an die Fenstergröße und Anpassung an jede einzelne Spalte hin "
-"und her geschaltet - je nach dem wie oft man darauf klickt."
+"Nach Bestätigung der Dateiauswahl erscheinen die darin enthaltenen "
+"Adressdaten in einem Dialog zur Voransicht. Hier hat man die Möglichkeit den "
+"Importmodus festzulegen, beispielsweise welche Teilnehmer aktualisiert, "
+"welche Daten ignoriert oder ob Teilnehmer neu hinzugefügt werden sollen. Ein "
+"Rechtsklick auf eine Spalte passt die Spaltenbreite an den längsten Text der "
+"Spalte an. Klickt man auf den Knotenpunkt, werden alle Spalten gleichzeitig "
+"angepasst und es wird zwischen Anpassung an die Fenstergröße und Anpassung an"
+" jede einzelne Spalte hin und her geschaltet - je nach dem wie oft man darauf"
+" klickt."
 
-#: ../../source/pages/administration/students.rst:97
 msgid ""
-"When pressing the keyboard shortcut ``F5`` previous changes will be reset and the"
-" vCard-files are reloaded."
+"When pressing the keyboard shortcut ``F5`` previous changes will be reset and"
+" the vCard-files are reloaded."
 msgstr ""
-"Mit der Taste ``F5`` kann die Liste neu geladen werden. Dabei werden die zuvor "
-"gewählten vCard-Dateien neu gelesen und alle bereits erfolgten Änderungen "
-"überschrieben."
+"Mit der Taste ``F5`` kann die Liste neu geladen werden. Dabei werden die "
+"zuvor gewählten vCard-Dateien neu gelesen und alle bereits erfolgten "
+"Änderungen überschrieben."
 
-#: ../../source/pages/administration/students.rst:100
 msgid ""
 "With the buttons below the spreadsheet you can set the import mode for the "
-"selected data. It is possible to set different import modes for different data "
-"and the confirmed state will be visible by different colours. Column selection, "
-"row selection and multi selection is supported. After finishing the import "
-"marking you can start the import."
+"selected data. It is possible to set different import modes for different "
+"data and the confirmed state will be visible by different colours. Column "
+"selection, row selection and multi selection is supported. After finishing "
+"the import marking you can start the import."
 msgstr ""
-"Über die entsprechenden Buttons lässt sich der Importmodus der markierten Werte "
-"definieren. Dazu muss man die Zellen entweder einzeln, zeilen- oder spaltenweise "
-"selektieren; auch Mehrfachselektion ist möglich. Die ausgewählten Zellen "
-"erscheinen jetzt in der Farbe des gesetzten Importmodus und werden beim Import "
-"entsprechend behandelt. Nach erfolgter Kategorisierung der gewünschten Bereiche "
-"kann man den Import starten."
+"Über die entsprechenden Buttons lässt sich der Importmodus der markierten "
+"Werte definieren. Dazu muss man die Zellen entweder einzeln, zeilen- oder "
+"spaltenweise selektieren; auch Mehrfachselektion ist möglich. Die "
+"ausgewählten Zellen erscheinen jetzt in der Farbe des gesetzten Importmodus "
+"und werden beim Import entsprechend behandelt. Nach erfolgter Kategorisierung"
+" der gewünschten Bereiche kann man den Import starten."
 
-#: ../../source/pages/administration/students.rst:106
 msgid ""
-"The meaning of the discrete import modes and some other details you will find in "
-"the next paragraphs."
+"The meaning of the discrete import modes and some other details you will find"
+" in the next paragraphs."
 msgstr ""
 "Die Bedeutung der einzelnen Importmodi wird nun im Folgenden noch etwas "
 "detaillierter beschrieben."
 
-#: ../../source/pages/administration/students.rst:110
 msgid "Allocate"
 msgstr "Zuweisen"
 
-#: ../../source/pages/administration/students.rst:112
 msgid "Allocates the value new if blank. Existing, non-blank values remain unchanged."
-msgstr "Wert neu zuweisen wenn leer. Bestehende, nicht leere Werte bleiben unverändert."
+msgstr ""
+"Wert neu zuweisen wenn leer. Bestehende, nicht leere Werte bleiben "
+"unverändert."
 
-#: ../../source/pages/administration/students.rst:115
 msgid "Replace"
 msgstr "Ersetzen"
 
-#: ../../source/pages/administration/students.rst:117
 msgid "Replaces the old value with the new value - in any case."
 msgstr "Ersetze den alten Wert durch den neuen - in jedem Fall."
 
-#: ../../source/pages/administration/students.rst:120
 msgid "Combine"
 msgstr "Kombinieren"
 
-#: ../../source/pages/administration/students.rst:122
 msgid "Combines the old value with the new value."
 msgstr "Kombiniere den alten Wert mit dem neuen."
 
-#: ../../source/pages/administration/students.rst:125
 msgid "Ignore"
 msgstr "Ignorieren"
 
-#: ../../source/pages/administration/students.rst:127
 msgid "Ignores the value. It will not allocate, replace or combine."
 msgstr "Ignoriere den Wert. Es wird weder zugewiesen, noch ersetzt, noch kombiniert."
 
-#: ../../source/pages/administration/students.rst:130
 msgid "Field modification"
 msgstr "Felder ergänzen oder modifizieren"
 
-#: ../../source/pages/administration/students.rst:132
 msgid ""
-"Modifying of fields is possible. You can edit, complete or delete the values. "
-"After modifying a value it will be visible in blue foreground colour."
+"Modifying of fields is possible. You can edit, complete or delete the values."
+" After modifying a value it will be visible in blue foreground colour."
 msgstr ""
 "Die Felder der Liste können auch direkt bearbeitet werden. Man kann sie "
 "verändern, ergänzen oder löschen. Dies erlaubt es z.B. Namen vor dem Import "
-"anzupassen, oder weitere Werte manuell hinzuzufügen. Wurde eine Zelle modifiziert"
-" ist dies durch eine blaue Schriftfarbe ersichtlich."
+"anzupassen, oder weitere Werte manuell hinzuzufügen. Wurde eine Zelle "
+"modifiziert ist dies durch eine blaue Schriftfarbe ersichtlich."
 
-#: ../../source/pages/administration/students.rst:136
 msgid "What happens at importing?"
 msgstr "Was passiert beim Import?"
 
-#: ../../source/pages/administration/students.rst:138
 msgid ""
-"First, the complete name is checked (family and first name). Complete names that "
-"are marked with the import mode ``Ignore`` will not be imported. But if there is "
-"only one single part of a name in ignoring mode, the remaining part will be "
-"checked to the existing names and according to its import mode. Within the "
-"columns ``Name`` and ``First name`` `wildcards` are allowed (``*`` and ``?``)."
+"First, the complete name is checked (family and first name). Complete names "
+"that are marked with the import mode ``Ignore`` will not be imported. But if "
+"there is only one single part of a name in ignoring mode, the remaining part "
+"will be checked to the existing names and according to its import mode. "
+"Within the columns ``Name`` and ``First name`` `wildcards` are allowed (``*``"
+" and ``?``)."
 msgstr ""
 "Beim Import wird zuerst der vollständige Name (Name und Vorname) geprüft. "
-"Vollständige Namen, die mit dem Importmodus ``Ignorieren`` versehen sind, werden "
-"nicht importiert. Wird nur der Name oder nur der Vorname als ignoriert markiert, "
-"werden alle mit dem verbliebenen Namensteil übereinstimmenden Werte entsprechend "
-"ihres gesetzten Modus behandelt. In den Spalten ``Name`` und ``Vorname`` erfolgt "
-"zudem auch eine Auswertung von `wildcards` (``*`` und ``?``). Sie können "
-"verwendet werden um bestimmte Namen übergreifend anzupassen."
+"Vollständige Namen, die mit dem Importmodus ``Ignorieren`` versehen sind, "
+"werden nicht importiert. Wird nur der Name oder nur der Vorname als ignoriert"
+" markiert, werden alle mit dem verbliebenen Namensteil übereinstimmenden "
+"Werte entsprechend ihres gesetzten Modus behandelt. In den Spalten ``Name`` "
+"und ``Vorname`` erfolgt zudem auch eine Auswertung von `wildcards` (``*`` und"
+" ``?``). Sie können verwendet werden um bestimmte Namen übergreifend "
+"anzupassen."
 
-#: ../../source/pages/administration/students.rst:144
 msgid ""
-"Second, after the name checking, all values are imported according to its import "
-"mode. To names that don't exist in the Student list, you will asked for an "
-"explicit affirmation, whether you want to import it or not."
+"Second, after the name checking, all values are imported according to its "
+"import mode. To names that don't exist in the Student list, you will asked "
+"for an explicit affirmation, whether you want to import it or not."
 msgstr ""
-"Nach der Prüfung werden alle Werte entsprechend ihres Importmodus importiert und "
-"die Teilnehmerliste aktualisiert. Für Teilnehmer, die noch nicht in der "
-"Teilnehmerverwaltung existieren wird nochmals explizit nachgefragt, ob diese neu "
-"hinzugefügt werden sollen."
+"Nach der Prüfung werden alle Werte entsprechend ihres Importmodus importiert "
+"und die Teilnehmerliste aktualisiert. Für Teilnehmer, die noch nicht in der "
+"Teilnehmerverwaltung existieren wird nochmals explizit nachgefragt, ob diese "
+"neu hinzugefügt werden sollen."
 
-#: ../../source/pages/administration/students.rst:149
 msgid "Edit students"
 msgstr "Editieren von Teilnehmern"
 
-#: ../../source/pages/administration/students.rst:151
 msgid ""
-"With the Student-Edit-Dialog you can edit students right away. It opens with a "
-"double-mouse-click on the object or over the corresponding context menu "
-"operation. It is possible to edit several students at once. Doing so, unequal "
-"entries become obvious with the marker ``...`` and a different background colour."
+"With the Student-Edit-Dialog you can edit students right away. It opens with "
+"a double-mouse-click on the object or over the corresponding context menu "
+"operation. It is possible to edit several students at once. Doing so, unequal"
+" entries become obvious with the marker ``...`` and a different background "
+"colour."
 msgstr ""
 "Ein entsprechender Dialog ist über das Kontextmenü der Teilnehmerliste "
-"erreichbar. Es ist auch möglich mehrere Teilnehmer gleichzeitig zu editieren. "
-"Ungleiche Einträge werden durch ``...`` und eine unterschiedliche "
+"erreichbar. Es ist auch möglich mehrere Teilnehmer gleichzeitig zu editieren."
+" Ungleiche Einträge werden durch ``...`` und eine unterschiedliche "
 "Hintergrundfarbe ersichtlich."
 
-#: ../../source/pages/administration/students.rst:156
 msgid "You will find more information in the following paragraphs."
 msgstr "Es folgen noch einige Erklärungen."
 
-#: ../../source/pages/administration/students.rst:159
 msgid "Student"
 msgstr "Teilnehmer"
 
-#: ../../source/pages/administration/students.rst:161
 msgid ""
 "Name and gender are obligatory. Otherwise an allocation to an assignment is "
 "impossible. All other values are optionally."
 msgstr ""
-"Name und Geschlecht sind zwingend anzugeben. Ansonsten kann keine Zuordnung der "
-"Aufgaben erfolgen, was logisch ist. Die restlichen Angaben sind optional."
+"Name und Geschlecht sind zwingend anzugeben. Ansonsten kann keine Zuordnung "
+"der Aufgaben erfolgen, was logisch ist. Die restlichen Angaben sind optional."
 
-#: ../../source/pages/administration/students.rst:165
 msgid "Phone number and Email"
 msgstr "Telefonnummer und E-Mail"
 
-#: ../../source/pages/administration/students.rst:167
 msgid ""
-"These fields can contain more than one value, e.g. two email addresses. Multiple "
-"values have to be separated with a comma. In the case of email addresses a "
-"`/pages/configuration/mailing` will be sent to all addresses."
+"These fields can contain more than one value, e.g. two email addresses. "
+"Multiple values have to be separated with a comma. In the case of email "
+"addresses a `/pages/configuration/mailing` will be sent to all addresses."
 msgstr ""
-"In diesen Feldern lassen sich auch mehr als ein Wert eingeben, z.B. zwei E-Mail-"
-"Adressen. Multiple Werte sind durch ein Komma voneinander zu trennen. Im Falle "
-"der E-Mail-Adressen wird eine `/pages/configuration/mailing` dann immer an alle "
-"eingetragenen Adressen versandt."
+"In diesen Feldern lassen sich auch mehr als ein Wert eingeben, z.B. zwei E"
+"-Mail-Adressen. Multiple Werte sind durch ein Komma voneinander zu trennen. "
+"Im Falle der E-Mail-Adressen wird eine `/pages/configuration/mailing` dann "
+"immer an alle eingetragenen Adressen versandt."
 
-#: ../../source/pages/administration/students.rst:173
 msgid "Abbreviation of the first name"
 msgstr "Abkürzung des Vornamens"
 
-#: ../../source/pages/administration/students.rst:175
 msgid ""
-"Here you can enter an abbreviation of the first name. If it already exist for the"
-" same family name the foreground colour changes from black to red. In this case "
-"you would have two equal abbreviated names (family name + abbreviation). It is "
-"recommended to avoid this."
+"Here you can enter an abbreviation of the first name. If it already exist for"
+" the same family name the foreground colour changes from black to red. In "
+"this case you would have two equal abbreviated names (family name + "
+"abbreviation). It is recommended to avoid this."
 msgstr ""
 "In diesem Feld kann man die Abkürzung des Vornamens eintragen. Wird eine "
-"Abkürzung vergeben, die zu einer Namenskollision mit einem anderen Teilnehmer "
-"führt (Nachname+Abkürzung), so wechselt die Schriftfarbe als Hinweis von Schwarz "
-"auf Rot."
+"Abkürzung vergeben, die zu einer Namenskollision mit einem anderen Teilnehmer"
+" führt (Nachname+Abkürzung), so wechselt die Schriftfarbe als Hinweis von "
+"Schwarz auf Rot."
 
-#: ../../source/pages/administration/students.rst:180
 msgid ""
-"The abbreviation might also be generated automatically using the button to the "
-"right of the input field or over the context menu. The automatic allocation, "
-"chooses the not yet allocated, shortest possible abbreviation of the name. Of "
-"course, you can adapt it manually afterwards."
+"The abbreviation might also be generated automatically using the button to "
+"the right of the input field or over the context menu. The automatic "
+"allocation, chooses the not yet allocated, shortest possible abbreviation of "
+"the name. Of course, you can adapt it manually afterwards."
 msgstr ""
 "Der Abkürzung lässt sich auch automatisch generieren (einzeln über den "
 "nebenstehenden Button oder mehrere auf einmal über das Kontextmenü der "
@@ -413,120 +360,108 @@ msgstr ""
 "doppelt oder mehrfach vorkommt. Natürlich kann sie nachträglich noch manuell "
 "angepasst werden."
 
-#: ../../source/pages/administration/students.rst:185
 msgid ""
-"Abbreviations are helpful at printing if you want to save space. After you set "
-"abbreviations for names, they will be chosen in the original `Print templates "
-"<default_templ>` by default."
+"Abbreviations are helpful at printing if you want to save space. After you "
+"set abbreviations for names, they will be chosen in the original `Print "
+"templates <default_templ>` by default."
 msgstr ""
-"Abkürzungen sind beim Drucken hilfreich, falls man Platz sparen möchte. Nach der "
-"Vergabe von Abkürzungen werden sie in den `Druckvorlagen <default_templ>` "
-"automatisch verwendet."
+"Abkürzungen sind beim Drucken hilfreich, falls man Platz sparen möchte. Nach "
+"der Vergabe von Abkürzungen werden sie in den `Druckvorlagen <default_templ>`"
+" automatisch verwendet."
 
-#: ../../source/pages/administration/students.rst:190
 msgid "Comment"
 msgstr "Kommentar"
 
-#: ../../source/pages/administration/students.rst:192
 msgid "Additionally notes to the student."
 msgstr "Zusätzliche Bemerkungen zum Teilnehmer."
 
-#: ../../source/pages/administration/students.rst:195
 msgid "Groups"
 msgstr "Gruppen"
 
-#: ../../source/pages/administration/students.rst:197
 msgid ""
 "With groups you can categorize students. This can be very helpful at later "
-"allocating of assignments. In the Student List of the `/pages/elements/mainview` "
-"you can filter to these groups."
+"allocating of assignments. In the Student List of the "
+"`/pages/elements/mainview` you can filter to these groups."
 msgstr ""
-"Über Gruppen lassen sich die Teilnehmer kategorisieren; dies ist dann später beim"
-" Zuweisen der Aufgaben sehr hilfreich. In der Teilnehmerliste der "
-"`/pages/elements/mainview` hat man dann die Möglichkeit nach diesen Gruppen zu "
-"filtern."
+"Über Gruppen lassen sich die Teilnehmer kategorisieren; dies ist dann später "
+"beim Zuweisen der Aufgaben sehr hilfreich. In der Teilnehmerliste der "
+"`/pages/elements/mainview` hat man dann die Möglichkeit nach diesen Gruppen "
+"zu filtern."
 
-#: ../../source/pages/administration/students.rst:201
 msgid ""
-"The most important groups already exist by default. You can add several other "
-"groups manually. Open the `properties` and see the tab ``Categories``. There it "
-"is possible to edit or delete groups."
+"The most important groups already exist by default. You can add several other"
+" groups manually. Open the `properties` and see the tab ``Categories``. There"
+" it is possible to edit or delete groups."
 msgstr ""
 "Die wichtigsten Gruppen existieren bereits als Standard. Es können aber auch "
 "weitere manuell hinzugefügt werden. Öffnet die `properties` unter dem Reiter "
 "``Kategorien``. Du kannst die Gruppen dort auch ändern oder löschen."
 
-#: ../../source/pages/administration/students.rst:205
 msgid ""
 "For each student, you can select the corresponding groups individually. The "
-"number of groups a student can belong to is unlimited. Be aware, categorizing "
-"into groups should make the process easier not more complicate. Too many groups "
-"as well as contradictory correlations make little sense."
+"number of groups a student can belong to is unlimited. Be aware, categorizing"
+" into groups should make the process easier not more complicate. Too many "
+"groups as well as contradictory correlations make little sense."
 msgstr ""
-"Für jeden Teilnehmer kann separat selektiert werden zu welcher Gruppe er, gehört."
-" Ein Teilnehmer kann zu beliebig vielen Gruppen gehören. Aber beachte, die Anzahl"
-" der verschiedenen Gruppen und die Zuordnung der Teilnehmer zu den Gruppen soll "
-"die spätere Zuweisung der Aufgaben erleichtern und nicht verkomplizieren. Zu "
-"viele Gruppen sind ebenso sinnlos wie widersprüchliche Zuordnungen."
+"Für jeden Teilnehmer kann separat selektiert werden zu welcher Gruppe er, "
+"gehört. Ein Teilnehmer kann zu beliebig vielen Gruppen gehören. Aber beachte,"
+" die Anzahl der verschiedenen Gruppen und die Zuordnung der Teilnehmer zu den"
+" Gruppen soll die spätere Zuweisung der Aufgaben erleichtern und nicht "
+"verkomplizieren. Zu viele Gruppen sind ebenso sinnlos wie widersprüchliche "
+"Zuordnungen."
 
-#: ../../source/pages/administration/students.rst:211
 msgid "Allocation"
 msgstr "Zuweisung"
 
-#: ../../source/pages/administration/students.rst:214
 msgid "Student mode"
 msgstr "Teilnehmermodus"
 
-#: ../../source/pages/administration/students.rst:216
 msgid ""
 "Allows you to control the activity state and the allocation priority. If a "
 "student is currently not active and does not want to be allocated for an "
-"indefinite period, it can be marked as ``Passive``. Correspondingly it will be "
-"distinguished in the Student list and you can show or hide it."
+"indefinite period, it can be marked as ``Passive``. Correspondingly it will "
+"be distinguished in the Student list and you can show or hide it."
 msgstr ""
 "Hier lässt sich regeln ob eine Teilnehmer aktiv gesetzt ist und welche "
-"Zuweisungspriorität er hat. Ist ein Teilnehmer momentan nicht aktiv und möchte "
-"auf unbestimmte Zeit keine Zuteilungen erhalten, kann man ihn als ``Passiv`` "
-"kennzeichnen. Entsprechend wird er dann auch in der Teilnehmerliste unterschieden"
-" und kann ein- oder ausgeblendet werden."
+"Zuweisungspriorität er hat. Ist ein Teilnehmer momentan nicht aktiv und "
+"möchte auf unbestimmte Zeit keine Zuteilungen erhalten, kann man ihn als "
+"``Passiv`` kennzeichnen. Entsprechend wird er dann auch in der "
+"Teilnehmerliste unterschieden und kann ein- oder ausgeblendet werden."
 
-#: ../../source/pages/administration/students.rst:221
 msgid ""
-"If you set a student to the mode ``Archived`` it will no longer appear in any "
-"selection list and you cannot allocate this student."
+"If you set a student to the mode ``Archived`` it will no longer appear in any"
+" selection list and you cannot allocate this student."
 msgstr ""
-"Setzt man den Teilnehmer auf ``Archiviert`` erscheint er in keiner Auswahlliste "
-"mehr und kann nicht mehr zugewiesen werden."
+"Setzt man den Teilnehmer auf ``Archiviert`` erscheint er in keiner "
+"Auswahlliste mehr und kann nicht mehr zugewiesen werden."
 
-#: ../../source/pages/administration/students.rst:224
 msgid ""
-"The allocation priority affects the allocation order in the Student List of the "
-"`/pages/elements/mainview`, in particular within the column ``Next allocation``. "
-"The priority ranges from ``-300%`` (least often) to ``+300%`` (most often). For "
-"instance, ``+100%`` shortens the allocation cycle to about half of the standard, "
-"less if there are many students."
+"The allocation priority affects the allocation order in the Student List of "
+"the `/pages/elements/mainview`, in particular within the column ``Next "
+"allocation``. The priority ranges from ``-300%`` (least often) to ``+300%`` "
+"(most often). For instance, ``+100%`` shortens the allocation cycle to about "
+"half of the standard, less if there are many students."
 msgstr ""
 "Die Zuweisungspriorität beeinflusst die Zuteilungsreihenfolge in der "
-"Teilnehmerliste der `/pages/elements/mainview`, insbesondere innerhalb der Spalte"
-" ``Nächste Zuweisung``. Die Priorität reicht von ``-300%`` (am seltensten) bis "
-"``+300%`` (am häufigsten). ``+100%`` verkürzt den Zuteilungszyklus z.B. auf etwa "
-"die Hälfte des Standards, bei vielen Teilnehmern weniger stark."
+"Teilnehmerliste der `/pages/elements/mainview`, insbesondere innerhalb der "
+"Spalte ``Nächste Zuweisung``. Die Priorität reicht von ``-300%`` (am "
+"seltensten) bis ``+300%`` (am häufigsten). ``+100%`` verkürzt den "
+"Zuteilungszyklus z.B. auf etwa die Hälfte des Standards, bei vielen "
+"Teilnehmern weniger stark."
 
-#: ../../source/pages/administration/students.rst:231
 msgid "Allocation note"
 msgstr "Zuweisungshinweis"
 
-#: ../../source/pages/administration/students.rst:233
 msgid ""
-"If an allocation note has been attached to a student, it will be shown during the"
-" allocation process. It could be any important information that should be visible"
-" at allocating. See also the explanations to the `allocation process "
+"If an allocation note has been attached to a student, it will be shown during"
+" the allocation process. It could be any important information that should be"
+" visible at allocating. See also the explanations to the `allocation process "
 "<alloc_process>`."
 msgstr ""
-"Existiert ein Zuweisungs-Hinweis wird dieser beim Zuweisen dieses Teilnehmers "
-"angezeigt. Er könnte z.B. irgendeine wichtige Information enthalten, die bei der "
-"Zuweisung des Teilnehmers beachtet werden muss. Siehe auch die Erklärungen zum "
-"`Zuweisungsprozess <alloc_process>`."
+"Existiert ein Zuweisungs-Hinweis wird dieser beim Zuweisen dieses Teilnehmers"
+" angezeigt. Er könnte z.B. irgendeine wichtige Information enthalten, die bei"
+" der Zuweisung des Teilnehmers beachtet werden muss. Siehe auch die "
+"Erklärungen zum `Zuweisungsprozess <alloc_process>`."
 
 #~ msgid "assistant.png"
 #~ msgstr "|student.png|"
@@ -553,42 +488,42 @@ msgstr ""
 #~ msgstr "Öffent einen Dialog zum Auswählen spezifischer Filterspalten."
 
 #~ msgid ""
-#~ "Over the context menu (right-mouse-click"
-#~ " on a student selection) are diverse "
-#~ "operations available and they are normally "
-#~ "self-explanatory. For instance, you can "
-#~ "print a counsel form or a student "
-#~ "list. This might be helpful for "
-#~ "synchronizing the data with a student in"
-#~ " the real world."
+#~ "Over the context menu (right-mouse-"
+#~ "click on a student selection) are "
+#~ "diverse operations available and they are"
+#~ " normally self-explanatory. For instance, "
+#~ "you can print a counsel form or "
+#~ "a student list. This might be helpful"
+#~ " for synchronizing the data with a "
+#~ "student in the real world."
 #~ msgstr ""
-#~ "Das Kontextmenü bietet die Möglichkeit einen "
-#~ "Schulungsplan der markierten Teilnehmer zu "
-#~ "erstellen und auszudrucken. Dies kann zum "
-#~ "Abgleich der Daten im Schulungsbuch des "
-#~ "Teilnehmers hilfreich sein. Außerdem lässt sich"
-#~ " eine Liste mit sämtlichen Informationen der"
-#~ " markierten Teilnehmer ausgeben. Die weitere "
-#~ "Funktionen erklären sich von selbst."
+#~ "Das Kontextmenü bietet die Möglichkeit einen"
+#~ " Schulungsplan der markierten Teilnehmer zu "
+#~ "erstellen und auszudrucken. Dies kann zum"
+#~ " Abgleich der Daten im Schulungsbuch des"
+#~ " Teilnehmers hilfreich sein. Außerdem lässt "
+#~ "sich eine Liste mit sämtlichen Informationen"
+#~ " der markierten Teilnehmer ausgeben. Die "
+#~ "weitere Funktionen erklären sich von selbst."
 
 #~ msgid ""
-#~ "The allocation priority affects the allocation"
-#~ " order in the Student List of the "
-#~ "`/pages/elements/mainview`, in particular within the"
-#~ " column ``Distance``. The priority range is"
-#~ " between maximum ``-300%`` and minimum "
-#~ "``+300%``. For instance, if you set the"
-#~ " priority to ``+100%``, the allocation cycle"
-#~ " is about twice as fast compared to "
-#~ "the standard."
+#~ "The allocation priority affects the "
+#~ "allocation order in the Student List "
+#~ "of the `/pages/elements/mainview`, in particular"
+#~ " within the column ``Distance``. The "
+#~ "priority range is between maximum ``-300%``"
+#~ " and minimum ``+300%``. For instance, if"
+#~ " you set the priority to ``+100%``, "
+#~ "the allocation cycle is about twice as"
+#~ " fast compared to the standard."
 #~ msgstr ""
 #~ "Die Zuweisungspriorität beeinflusst die "
-#~ "Zuteilungsreihenfolge in der Teilnehmerliste der "
-#~ "`/pages/elements/mainview`, insbesondere innerhalb der "
-#~ "Spalte ``Distanz``. Die Priorität kann innerhalb"
-#~ " eines Bereichs von ``-300%`` bis ``+300%``"
-#~ " angegeben werden. Wurde die Priorität z.B."
-#~ " auf ``+100%`` eingestellt, so ist der "
-#~ "Zuteilungszyklus ungefähr doppelt so schnell als"
-#~ " normal."
+#~ "Zuteilungsreihenfolge in der Teilnehmerliste der"
+#~ " `/pages/elements/mainview`, insbesondere innerhalb "
+#~ "der Spalte ``Distanz``. Die Priorität kann"
+#~ " innerhalb eines Bereichs von ``-300%`` "
+#~ "bis ``+300%`` angegeben werden. Wurde die"
+#~ " Priorität z.B. auf ``+100%`` eingestellt, "
+#~ "so ist der Zuteilungszyklus ungefähr doppelt"
+#~ " so schnell als normal."
 

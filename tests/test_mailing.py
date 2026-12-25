@@ -113,7 +113,13 @@ def test_default_message_shows_its_variables(
 ) -> None:
     monkeypatch.setattr(conf, "GUI_LANGUAGE", language)
     msg = mailing.get_default_msg()
-    greeting = {"en": "Dear", "de": "Liebe(r)"}[language]
+    greetings = {
+        "en": "Dear",
+        "de": "Liebe(r)",
+        "pt_PT": "Caro(a)",
+        "tr": "Sevgili",
+    }
+    greeting = greetings[language]
     assert f"{greeting} {{{{ n_firstname }}}}," in msg
     assert "{{ globalcomment }}" in msg
     assert "{%" not in msg

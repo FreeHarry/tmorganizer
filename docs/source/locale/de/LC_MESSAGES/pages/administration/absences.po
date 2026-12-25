@@ -6,9 +6,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: TMOrganizer 2.3\n"
+"Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-10-29 14:59+0100\n"
+"POT-Creation-Date: 2026-12-25 13:50+0100\n"
 "PO-Revision-Date: 2020-04-06 10:58+0200\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language: de\n"
@@ -17,121 +17,98 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.13.1\n"
+"Generated-By: Babel 2.19.0\n"
 
-#: ../../source/pages/administration/absences.rst:3
 msgid "Absence manager"
 msgstr "Abwesenheitsverwaltung"
 
-#: ../../source/pages/administration/absences.rst:5
 msgid ""
-"The Absence manager facilitates the coordination of student absences. The"
-" absences are saved into the respective students and will be considered "
-"at allocating."
+"The Absence manager facilitates the coordination of student absences. The "
+"absences are saved into the respective students and will be considered at "
+"allocating."
 msgstr ""
 "Die Abwesenheitsverwaltung ermöglicht es Teilnehmerabwesenheiten zu "
 "koordinieren. Die Abwesenheiten werden zu den jeweiligen Teilnehmern "
 "abgespeichert und beim Zuweisen berücksichtigt."
 
-#: ../../source/pages/administration/absences.rst:10
 msgid "Procedure"
 msgstr "Vorgehensweise"
 
-#: ../../source/pages/administration/absences.rst:12
 msgid ""
 "With the buttons below the absence list you can create, edit, remove and "
-"clear student absences. For that an Edit-dialog is opened. It allows also"
-" multi-creating and multi-editing of several student absences at once."
+"clear student absences. For that an Edit-dialog is opened. It allows also "
+"multi-creating and multi-editing of several student absences at once."
 msgstr ""
-"Über die Buttons unterhalb der Abwesenheitsliste lassen sich "
-"Abwesenheiten erzeugen, bearbeiten, löschen und bereinigen. Dazu öffnet "
-"sich ein Bearbeitungsdialog, der es auch erlaubt mehrere "
-"Teilnehmerabwesenheiten auf einmal zu erzeugen oder zu editieren."
+"Über die Buttons unterhalb der Abwesenheitsliste lassen sich Abwesenheiten "
+"erzeugen, bearbeiten, löschen und bereinigen. Dazu öffnet sich ein "
+"Bearbeitungsdialog, der es auch erlaubt mehrere Teilnehmerabwesenheiten auf "
+"einmal zu erzeugen oder zu editieren."
 
-#: ../../source/pages/administration/absences.rst:16
 msgid ""
-"Applied absences appear in the absence list and will be considered in the"
-" subsequent allocating process. Students are blocked permanently for the "
+"Applied absences appear in the absence list and will be considered in the "
+"subsequent allocating process. Students are blocked permanently for the "
 "specified time ranges."
 msgstr ""
 "In die Liste übernommene Abwesenheiten werden dann beim Zuweisen "
-"berücksichtigt und die Teilnehmer für die definierten Zeiträumen "
-"permanent blockiert."
+"berücksichtigt und die Teilnehmer für die definierten Zeiträumen permanent "
+"blockiert."
 
-#: ../../source/pages/administration/absences.rst:21
 msgid "Symbolism and colours"
 msgstr "Symbolik und Farben"
 
-#: ../../source/pages/administration/absences.rst:23
 msgid ""
-"The following symbols and colours are used to provide a better overview "
-"and visualization in the absence list."
+"The following symbols and colours are used to provide a better overview and "
+"visualization in the absence list."
 msgstr ""
 "Die folgende Symbolik und die verwendeten Farben kommen in der "
-"Abwesenheitsliste zur Geltung. Sie geben dem Benutzer eine besserer "
-"Übersicht und Transparenz."
+"Abwesenheitsliste zur Geltung. Sie geben dem Benutzer eine besserer Übersicht"
+" und Transparenz."
 
-#: ../../source/pages/administration/absences.rst:27
 msgid "Symbols"
 msgstr "Symbole"
 
-#: ../../source/pages/administration/absences.rst:32
 msgid "|student-male.svg|"
 msgstr "|student-male.svg|"
 
-#: ../../source/pages/administration/absences.rst:33
 msgid "Student male"
 msgstr "Teilnehmer, männlich"
 
-#: ../../source/pages/administration/absences.rst:34
 msgid "|student-female.svg|"
 msgstr "|student-female.svg|"
 
-#: ../../source/pages/administration/absences.rst:35
 msgid "Student female"
 msgstr "Teilnehmer, weiblich"
 
-#: ../../source/pages/administration/absences.rst:36
 msgid "|student.svg|"
 msgstr "|student.svg|"
 
-#: ../../source/pages/administration/absences.rst:37
 msgid "Student undefined"
 msgstr "Teilnehmer, unbestimmt"
 
-#: ../../source/pages/administration/absences.rst:38
 msgid "|student-passive.svg|"
 msgstr "|student-passive.svg|"
 
-#: ../../source/pages/administration/absences.rst:39
 msgid "Student passive"
 msgstr "Teilnehmer, passiv"
 
-#: ../../source/pages/administration/absences.rst:40
 msgid "|student-archive.svg|"
 msgstr "|student-archive.svg|"
 
-#: ../../source/pages/administration/absences.rst:41
 msgid "Student archived"
 msgstr "Teilnehmer, archiviert"
 
-#: ../../source/pages/administration/absences.rst:44
 msgid "Colours"
 msgstr "Farben"
 
-#: ../../source/pages/administration/absences.rst:49
 msgid "Grey"
 msgstr "Grau"
 
-#: ../../source/pages/administration/absences.rst:50
 msgid "Student absence is expired."
 msgstr "Teilnehmerabwesenheit bereits abgelaufen."
 
-#: ../../source/pages/administration/absences.rst:51
 msgid "Black"
 msgstr "Schwarz"
 
-#: ../../source/pages/administration/absences.rst:52
 msgid "Student absence is active."
 msgstr "Teilnehmerabwesenheit aktiv."
 

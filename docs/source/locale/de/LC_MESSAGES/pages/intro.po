@@ -6,9 +6,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: TMOrganizer 2.3\n"
+"Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 16:45+0100\n"
+"POT-Creation-Date: 2026-12-25 13:50+0100\n"
 "PO-Revision-Date: 2024-02-19 14:53+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language: de\n"
@@ -19,320 +19,285 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:3
 msgid "Introduction"
 msgstr "Einführung"
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:5
 msgid ""
-"TMOrganizer (The Meeting Organizer) is a desktop application for planning and "
-"managing congregation meetings and student assignments. It combines scheduling, "
-"student management, printing and e-mail notifications in one program and keeps "
-"all data in a local project file. TMOrganizer is an independent project, free and"
-" open source."
+"TMOrganizer (The Meeting Organizer) is a desktop application for planning and"
+" managing congregation meetings and student assignments. It combines "
+"scheduling, student management, printing and e-mail notifications in one "
+"program and keeps all data in a local project file. TMOrganizer is an "
+"independent project, free and open source."
 msgstr ""
-"TMOrganizer (The Meeting Organizer) ist eine Desktop-Anwendung zur Planung und "
-"Verwaltung von Versammlungszusammenkünften und Teilnehmeraufgaben. Sie vereint "
-"Terminplanung, Teilnehmerverwaltung, Druck und E-Mail-Benachrichtigungen in einem"
-" Programm und speichert alle Daten in einer lokalen Projektdatei. TMOrganizer ist"
-" ein unabhängiges Projekt, kostenlos und quelloffen."
+"TMOrganizer (The Meeting Organizer) ist eine Desktop-Anwendung zur Planung "
+"und Verwaltung von Versammlungszusammenkünften und Teilnehmeraufgaben. Sie "
+"vereint Terminplanung, Teilnehmerverwaltung, Druck und E-Mail-"
+"Benachrichtigungen in einem Programm und speichert alle Daten in einer "
+"lokalen Projektdatei. TMOrganizer ist ein unabhängiges Projekt, kostenlos und"
+" quelloffen."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:12
 msgid "Privacy Law and Data handling"
 msgstr "Datenschutz und Umgang mit Daten"
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:14
 msgid ""
-"Since the TMOrganizer saves individual-related data you have to consider all, "
-"according to your countries national laws in connection with the information and "
-"data handling acts/laws (name, phone number, email, etc) and privacy laws. The "
-"software nor the author will take responsibility for any illegal handling of "
-"data/privacy issues that counteract (whether willful, unintentional or out of "
-"ignorance) your countries national laws."
+"Since the TMOrganizer saves individual-related data you have to consider all,"
+" according to your countries national laws in connection with the information"
+" and data handling acts/laws (name, phone number, email, etc) and privacy "
+"laws. The software nor the author will take responsibility for any illegal "
+"handling of data/privacy issues that counteract (whether willful, "
+"unintentional or out of ignorance) your countries national laws."
 msgstr ""
-"Da der TMOrganizer auch personenbezogene Daten speichert, beachte bitte die in "
-"deinem Land geltenden Gesetze zum Umgang mit persönlichen Daten (Name, "
+"Da der TMOrganizer auch personenbezogene Daten speichert, beachte bitte die "
+"in deinem Land geltenden Gesetze zum Umgang mit persönlichen Daten (Name, "
 "Telefonnummer, E-Mail-Adresse, etc.) und zum Datenschutz. Programm und "
-"Programmierer übernehmen keinerlei Verantwortung für einen gesetzwidrigen Umgang "
-"mit diesen Daten oder ein Zuwiderhandeln gegenüber den Datenschutzbestimmungen "
-"des Landes (gleichgültig ob aus Absicht, Unvernunft oder Unwissenheit)."
+"Programmierer übernehmen keinerlei Verantwortung für einen gesetzwidrigen "
+"Umgang mit diesen Daten oder ein Zuwiderhandeln gegenüber den "
+"Datenschutzbestimmungen des Landes (gleichgültig ob aus Absicht, Unvernunft "
+"oder Unwissenheit)."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:21
 msgid ""
-"Adequate care should also be taken with any saved data files of TMOrganizer. If "
-"your countries laws allow you to save files online (e.g. Cloud) ensure sufficient"
-" encryption and protection."
+"Adequate care should also be taken with any saved data files of TMOrganizer. "
+"If your countries laws allow you to save files online (e.g. Cloud) ensure "
+"sufficient encryption and protection."
 msgstr ""
-"Sorge auch für eine angemessene Sicherheit der abgespeicherten Datendateien des "
-"TMOrganizer. Falls du sie - wenn nach geltendem Gesetz erlaubt - online "
+"Sorge auch für eine angemessene Sicherheit der abgespeicherten Datendateien "
+"des TMOrganizer. Falls du sie - wenn nach geltendem Gesetz erlaubt - online "
 "speicherst, dann vergewissere dich, dass sie ausreichend verschlüsselt und "
 "geschützt sind."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:26
 msgid "Highlights"
 msgstr "Highlights"
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:28
 msgid "Organization and administration of meetings."
 msgstr "Planung und Verwaltung von Zusammenkünften."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:29
 msgid "Import Live-And-Ministry-Meetings of epub-files from jw.org."
 msgstr "Import der Leben-und-Dienst-Zusammenkünfte aus Epub-Dateien von jw.org."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:30
 msgid "Meeting templates"
 msgstr "Zusammenkunftsvorlagen"
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:31
 msgid "Easy creation of various new meeting forms within any desired pattern."
 msgstr ""
-"Komfortables Anlegen neuer Zusammenkünfte unterschiedlicher Art nach beliebigem "
-"Muster."
+"Komfortables Anlegen neuer Zusammenkünfte unterschiedlicher Art nach "
+"beliebigem Muster."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:32
 msgid "Support of several class rooms."
 msgstr "Unterstützung mehrerer Klassenräume."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:33
 msgid "Add, copy, cut and insert within the Meeting tree."
 msgstr "Hinzufügen, Kopieren, Ausschneiden und Einfügen im Zusammenkunftsbaum."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:34
 msgid "Clear and transparent tree structure for easy navigation."
 msgstr "Übersichtliche Baumstruktur zur leichten Navigation."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:35
 msgid "Exact time control through import and setting of assignment length and buffer."
 msgstr "Exakte Zeitsteuerung durch Import und Kontrolle von Aufgabenlänge und -puffer."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:36
 msgid "User-controlled allocation using drag-and-drop."
 msgstr "Benutzergesteuertes Zuweisen per Drag-and-Drop."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:37
 msgid "Multi-Allocating of students."
 msgstr "Multi-Zuweisen von Teilnehmern."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:38
 msgid "Simultaneous editing of any number of assignments or students."
 msgstr "Gleichzeitiges Bearbeiten von beliebig vielen Aufgaben bzw. Teilnehmern."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:39
 msgid "Assignment instructions at allocation."
 msgstr "Zuweisungshinweise beim Zuteilen von Aufgaben."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:40
 msgid "Warning list for showing potential conflicts while allocating."
 msgstr "Warnliste zur Anzeige potentieller Konflikte während des Zuweisens."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:41
 msgid "Assignment manager with a history and an extensive search engine."
 msgstr "Aufgabenverwaltung mit Historie und umfangreichen Suchmöglichkeiten."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:42
 msgid "Student manager"
 msgstr "Teilnehmerverwaltung"
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:43
 msgid "Absence manager"
 msgstr "Abwesenheitsverwaltung"
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:44
 msgid "Default topic catalogue"
 msgstr "Katalog für Standardthemen"
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:45
 msgid "Address import from vCard-files, Google and Outlook Csv-files."
 msgstr "Adressenimport aus vCard-Dateien sowie Google- und Outlook-Csv-Dateien."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:46
 msgid "Export into Csv-files for NW Scheduler."
 msgstr "Export in Csv-Dateien für NW Scheduler."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:47
 msgid "E-Mail notification with reminder."
 msgstr "Benachrichtigung per E-Mail mit Erinnerungsfunktion."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:48
 msgid "Adaptable print functionality with HTML templates."
 msgstr "Anpassbare Druckfunktionalität über HTML-Vorlagen."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:49
 msgid "Each project data is saved into a compact and compressed single file."
 msgstr ""
 "Alle Daten eines Projekts werden in einer Datei kompakt und komprimiert "
 "gespeichert."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:50
 msgid "Control of write permissions when working in cloud folders."
 msgstr "Kontrolle der Schreibberechtigungen beim Arbeiten in Cloudordnern."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:51
 msgid "Backup functionality for data backup."
 msgstr "Backup-Funktionalität zur Sicherung der Daten."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:52
 msgid "and some more ..."
 msgstr "und einiges mehr ..."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:55
 msgid "How does the TMOrganizer work?"
 msgstr "Wie arbeitet der TMOrganizer?"
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:57
 msgid ""
-"The TMOrganizer saves all necessary data in one single file - called TMO-Project "
-"(file extension ``.tmo``). It includes the `Meetings </pages/elements/mainview>`,"
-" the `Students </pages/administration/students>`, the `Assignments "
-"</pages/administration/assignments>` and global information about the "
-"congregation. Student absences are coordinated in the "
+"The TMOrganizer saves all necessary data in one single file - called TMO-"
+"Project (file extension ``.tmo``). It includes the `Meetings "
+"</pages/elements/mainview>`, the `Students </pages/administration/students>`,"
+" the `Assignments </pages/administration/assignments>` and global information"
+" about the congregation. Student absences are coordinated in the "
 "`/pages/administration/absences`. Appropriate tools allow a transparent "
 "organization and administration. The `/pages/elements/menubar`, the "
-"`/pages/elements/toolbar` and corresponding context menus help you to process and"
-" interlink data."
+"`/pages/elements/toolbar` and corresponding context menus help you to process"
+" and interlink data."
 msgstr ""
-"Im TMOrganizer werden alle nötigen Daten in einer einzelnen Datei als TMO-Projekt"
-" gespeichert (mit der Dateiendung ``.tmo``). Dazu gehören die `Zusammenkünfte "
-"</pages/elements/mainview>`, die `Teilnehmer </pages/administration/students>`, "
-"die `Aufgaben </pages/administration/assignments>` und globale Informationen der "
+"Im TMOrganizer werden alle nötigen Daten in einer einzelnen Datei als TMO-"
+"Projekt gespeichert (mit der Dateiendung ``.tmo``). Dazu gehören die "
+"`Zusammenkünfte </pages/elements/mainview>`, die `Teilnehmer "
+"</pages/administration/students>`, die `Aufgaben "
+"</pages/administration/assignments>` und globale Informationen der "
 "Versammlung. Teilnehmerabwesenheiten werden in der "
-"`/pages/administration/absences` koordiniert. Passende Werkzeuge ermöglichen eine"
-" übersichtliche Organisation und Verwaltung. Über die `/pages/elements/menubar`, "
-"die `/pages/elements/toolbar` und die jeweiligen Kontextmenüs der einzelnen "
-"Dialoge lassen sich die Daten zueinander verarbeiten."
+"`/pages/administration/absences` koordiniert. Passende Werkzeuge ermöglichen "
+"eine übersichtliche Organisation und Verwaltung. Über die "
+"`/pages/elements/menubar`, die `/pages/elements/toolbar` und die jeweiligen "
+"Kontextmenüs der einzelnen Dialoge lassen sich die Daten zueinander "
+"verarbeiten."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:67
 msgid ""
 "The `/pages/elements/mainview` represent the `meeting_tree` - the complete "
-"structure of all meetings within the current TMO-Project. The meetings are split "
-"into single years. From the Main view you can execute various important "
-"operations, e.g. allocating, printing, searching and more."
+"structure of all meetings within the current TMO-Project. The meetings are "
+"split into single years. From the Main view you can execute various important"
+" operations, e.g. allocating, printing, searching and more."
 msgstr ""
-"In der `/pages/elements/mainview` repräsentiert der `meeting_tree`, aufgespalten "
-"in einzelne Jahre, die vollständige Struktur aller Zusammenkünfte des aktuellen "
-"TMO-Projekts. Von dort heraus können dann die verschiedensten Operationen "
-"ausgeführt werden, beispielsweise Zuweisen, Drucken, Suchen und weitere."
+"In der `/pages/elements/mainview` repräsentiert der `meeting_tree`, "
+"aufgespalten in einzelne Jahre, die vollständige Struktur aller "
+"Zusammenkünfte des aktuellen TMO-Projekts. Von dort heraus können dann die "
+"verschiedensten Operationen ausgeführt werden, beispielsweise Zuweisen, "
+"Drucken, Suchen und weitere."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:76
 msgid "How do I create and edit a TMO-Project?"
 msgstr "Wie beginnt und bearbeitet man ein TMO-Projekt?"
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:78
 msgid "Be smiling! |smiley.svg|"
 msgstr "Bleibe fröhlich und gelassen! |smiley.svg|"
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:79
 msgid ""
 "Click on ``File/New`` in the `/pages/elements/menubar`. A new TMO-Project is "
 "opened."
 msgstr ""
-"Klicke ``Datei/Neu`` in der `/pages/elements/menubar`. Ein neues TMO-Projekt wird"
-" geöffnet."
+"Klicke ``Datei/Neu`` in der `/pages/elements/menubar`. Ein neues TMO-Projekt "
+"wird geöffnet."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:81
 msgid ""
 "Afterwards click ``File/Save``. It opens a file dialog. Choose your desired "
-"destination path and give the TMO-Project a proper name, e.g. the name of the "
-"congregation. After saving the TMO-Project it will now exist physically on the "
-"chosen data storage device."
+"destination path and give the TMO-Project a proper name, e.g. the name of the"
+" congregation. After saving the TMO-Project it will now exist physically on "
+"the chosen data storage device."
 msgstr ""
-"Klicke anschließend auf ``Datei/Speichern``. Nun öffnet sich ein Datei-Dialog. "
-"Wähle hier den Speicherpfad und gib den Namen für dein TMO-Projekt ein, z.B. den "
-"Namen der Versammlung und drücke ``Speichern`` in dem Dialog. Das TMO-Projekt ist"
-" nun auf dem gewünschten Datenträger erstellt."
+"Klicke anschließend auf ``Datei/Speichern``. Nun öffnet sich ein Datei-"
+"Dialog. Wähle hier den Speicherpfad und gib den Namen für dein TMO-Projekt "
+"ein, z.B. den Namen der Versammlung und drücke ``Speichern`` in dem Dialog. "
+"Das TMO-Projekt ist nun auf dem gewünschten Datenträger erstellt."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:85
 msgid ""
-"Next go to ``File/Project properties`` in the Menubar. In this dialog you can set"
-" global information about the TMO-Project, e.g. the name of the congregation."
+"Next go to ``File/Project properties`` in the Menubar. In this dialog you can"
+" set global information about the TMO-Project, e.g. the name of the "
+"congregation."
 msgstr ""
-"Gehe als Nächstes zu ``Datei/Projekteigenschaften`` in der Menübar. In diesem "
-"Dialog kannst du globale Informationen für das TMO-Projekt vergeben, z.B. den "
-"Namen der Versammlung."
+"Gehe als Nächstes zu ``Datei/Projekteigenschaften`` in der Menübar. In diesem"
+" Dialog kannst du globale Informationen für das TMO-Projekt vergeben, z.B. "
+"den Namen der Versammlung."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:88
 msgid ""
-"In the `properties` (tab ``Categories``) you can define additional groups and "
-"types; some already exist by default."
+"In the `properties` (tab ``Categories``) you can define additional groups and"
+" types; some already exist by default."
 msgstr ""
 "Definiere nun in den `properties` unter dem Reiter ``Kategorien`` die "
-"erforderlichen Gruppen und Typen; standardmäßig sind bereits einige vorhanden."
+"erforderlichen Gruppen und Typen; standardmäßig sind bereits einige "
+"vorhanden."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:90
 msgid "Insert the correct study descriptions on the tab ``Studies``."
 msgstr "Trage unter dem Reiter ``Lerneinheiten`` die korrekten Bezeichnungen ein."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:91
 msgid ""
-"Now register the students in the `/pages/administration/students` and set all "
-"necessary options for each student. Students can also be imported from another "
-"project, from vCard-files or from Csv-files."
+"Now register the students in the `/pages/administration/students` and set all"
+" necessary options for each student. Students can also be imported from "
+"another project, from vCard-files or from Csv-files."
 msgstr ""
-"Jetzt lege deine Teilnehmer in der `/pages/administration/students` an und vergib"
-" die jeweiligen Optionen pro Teilnehmer. Du kannst Teilnehmer auch aus anderen "
-"Projekten oder aus externen Daten importieren (vCard- oder Csv-Dateien)."
+"Jetzt lege deine Teilnehmer in der `/pages/administration/students` an und "
+"vergib die jeweiligen Optionen pro Teilnehmer. Du kannst Teilnehmer auch aus "
+"anderen Projekten oder aus externen Daten importieren (vCard- oder Csv-"
+"Dateien)."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:94
 msgid ""
-"Change to the menu ``Meetings`` in the `/pages/elements/menubar` to import the "
-"Live-And-Ministry-Meetings (before starting the import download the source data "
-"as epub-files from `jw.org <https://www.jw.org>`_). After the import is complete "
-"the meetings will appear under the `meeting_tree`."
+"Change to the menu ``Meetings`` in the `/pages/elements/menubar` to import "
+"the Live-And-Ministry-Meetings (before starting the import download the "
+"source data as epub-files from `jw.org <https://www.jw.org>`_). After the "
+"import is complete the meetings will appear under the `meeting_tree`."
 msgstr ""
 "Importiere die gewünschten Leben-und-Dienst-Zusammenkünfte aus den zuvor von "
 "`jw.org <https://www.jw.org>`_ heruntergeladenen Epub-Dateien. Diese Option "
 "findest du im Menü ``Zusammenkünfte`` der `/pages/elements/menubar`. Die "
 "Zusammenkünfte erscheinen danach im `meeting_tree`."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:98
 msgid ""
-"Now you can start `do_allocate` in the `/pages/elements/mainview` by drag-and-"
-"drop from the Student list into the `meeting_tree`. That opens the Allocation "
-"dialog. With it you can set certain options with respect to the assignment and "
-"the student. Afterwards it is also possible to move or swap already set "
-"assignments within the Meeting tree itself."
+"Now you can start `do_allocate` in the `/pages/elements/mainview` by drag-"
+"and-drop from the Student list into the `meeting_tree`. That opens the "
+"Allocation dialog. With it you can set certain options with respect to the "
+"assignment and the student. Afterwards it is also possible to move or swap "
+"already set assignments within the Meeting tree itself."
 msgstr ""
-"Beginn jetzt in der `/pages/elements/mainview` mit der `do_allocate`, indem du "
-"sie per Drag-and-Drop von der Teilnehmerliste in den `meeting_tree` ziehst. Dabei"
-" öffnet sich der Zuweisungsdialog, womit sich gewisse Optionen zu Aufgabe, "
-"Teilnehmer und Zuweisung definieren lassen. Bereits zugewiesene Aufgaben können "
-"im Zusammenkunftsbaum direkt verschoben oder ausgetauscht werden."
+"Beginn jetzt in der `/pages/elements/mainview` mit der `do_allocate`, indem "
+"du sie per Drag-and-Drop von der Teilnehmerliste in den `meeting_tree` "
+"ziehst. Dabei öffnet sich der Zuweisungsdialog, womit sich gewisse Optionen "
+"zu Aufgabe, Teilnehmer und Zuweisung definieren lassen. Bereits zugewiesene "
+"Aufgaben können im Zusammenkunftsbaum direkt verschoben oder ausgetauscht "
+"werden."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:104
 msgid ""
 "When you finished all upcoming assignments you can print with the associated "
 "functions from the `/pages/elements/menubar` or `/pages/elements/toolbar`. "
-"Existing `Default templates <default_templ>` are available for general tasks or "
-"you can create your own `User templates <default_templ>`."
+"Existing `Default templates <default_templ>` are available for general tasks "
+"or you can create your own `User templates <default_templ>`."
 msgstr ""
-"Nach der Zuweisung kannst du die gewünschten Aufgaben selektieren und dann über "
-"das Kontextmenü der `/pages/elements/menubar` oder `/pages/elements/toolbar` "
-"ausdrucken. Zum Ausdrucken benötigst du die Druckvorlagen. Dabei stehen dir "
-"bereits einige `Standarddruckvorlagen <default_templ>` zur Verfügung. Es ist aber"
-" auch möglich `eigene Vorlagen <default_templ>` zu generieren."
+"Nach der Zuweisung kannst du die gewünschten Aufgaben selektieren und dann "
+"über das Kontextmenü der `/pages/elements/menubar` oder "
+"`/pages/elements/toolbar` ausdrucken. Zum Ausdrucken benötigst du die "
+"Druckvorlagen. Dabei stehen dir bereits einige `Standarddruckvorlagen "
+"<default_templ>` zur Verfügung. Es ist aber auch möglich `eigene Vorlagen "
+"<default_templ>` zu generieren."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:108
 msgid ""
-"Extend the TMOrganizer with your self-created meeting templates just as you like "
-"and use those the same way as explained above."
+"Extend the TMOrganizer with your self-created meeting templates just as you "
+"like and use those the same way as explained above."
 msgstr ""
 "Erweitere den TMOrganizer mit selbst erstellten Zusammenkunftsvorlagen nach "
 "Belieben."
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:110
 msgid "Don't forget to save changes of the TMO-Project before/while closing!"
-msgstr "Vergiss nicht Änderungen am TMO-Projekt vor/während dem Schließen zu speichern!"
+msgstr ""
+"Vergiss nicht Änderungen am TMO-Projekt vor/während dem Schließen zu "
+"speichern!"
 
-#: ../../../../../../data/Nextcloud/Repos/tmorganizer/docs/source/pages/intro.rst:112
 msgid ""
 "The TMOrganizer facilitates additional more specific tasks. Also the program "
-"behaviour can be configured in the `/pages/configuration/settings`. You will find"
-" a more complete guide in the following user manual."
+"behaviour can be configured in the `/pages/configuration/settings`. You will "
+"find a more complete guide in the following user manual."
 msgstr ""
-"Im TMOrganizer lassen sich noch weitere, spezifischere Aufgaben ausführen. Auch "
-"kann das Programmverhalten vom Benutzer in den `/pages/configuration/settings` "
-"angepasst werden. Eine vollständige Beschreibung findet sich in dieser Hilfe."
+"Im TMOrganizer lassen sich noch weitere, spezifischere Aufgaben ausführen. "
+"Auch kann das Programmverhalten vom Benutzer in den "
+"`/pages/configuration/settings` angepasst werden. Eine vollständige "
+"Beschreibung findet sich in dieser Hilfe."
 
 #~ msgid "A computer :-)"
 #~ msgstr "Ein Computer :-)"
@@ -342,27 +307,27 @@ msgstr ""
 
 #~ msgid ""
 #~ "Now register the students in the "
-#~ "`/pages/administration/students` and set all necessary"
-#~ " options for each student. Students can "
-#~ "also be imported from another project or"
-#~ " from vCard-files."
+#~ "`/pages/administration/students` and set all "
+#~ "necessary options for each student. Students"
+#~ " can also be imported from another "
+#~ "project or from vCard-files."
 #~ msgstr ""
 #~ "Jetzt lege deine Teilnehmer in der "
-#~ "`/pages/administration/students` an und vergib die "
-#~ "jeweiligen Optionen pro Teilnehmer. Du kannst"
-#~ " Teilnehmer auch aus anderen Projekten oder"
-#~ " aus externen Daten importieren (vCard-"
-#~ "Dateien)."
+#~ "`/pages/administration/students` an und vergib die"
+#~ " jeweiligen Optionen pro Teilnehmer. Du "
+#~ "kannst Teilnehmer auch aus anderen Projekten"
+#~ " oder aus externen Daten importieren "
+#~ "(vCard-Dateien)."
 
 #~ msgid "Website"
 #~ msgstr "Webseite"
 
 #~ msgid ""
-#~ "The website is available at the following"
-#~ " URL: `<https://www.tmorganizer.4hy.de/en>`_"
+#~ "The website is available at the "
+#~ "following URL: `<https://www.tmorganizer.4hy.de/en>`_"
 #~ msgstr ""
-#~ "Die Webseite ist erreichbar unter folgender "
-#~ "URL: `<https://www.tmorganizer.4hy.de/de>`_"
+#~ "Die Webseite ist erreichbar unter folgender"
+#~ " URL: `<https://www.tmorganizer.4hy.de/de>`_"
 
 #~ msgid "System requirements"
 #~ msgstr "Systemanforderungen"
@@ -374,32 +339,33 @@ msgstr ""
 #~ msgstr "Ein Computer oder etwas Ähnliches :-)"
 
 #~ msgid ""
-#~ "Windows 7/8/8.1/10 with 64-Bit architecture or"
-#~ " Linux via `Wine <https://www.winehq.org/>`_."
+#~ "Windows 7/8/8.1/10 with 64-Bit architecture "
+#~ "or Linux via `Wine <https://www.winehq.org/>`_."
 #~ msgstr ""
-#~ "Windows 7/8/8.1/10 mit 64-Bit-Architektur oder"
-#~ " Linux mit `Wine <https://www.winehq.org/>`_."
+#~ "Windows 7/8/8.1/10 mit 64-Bit-Architektur "
+#~ "oder Linux mit `Wine <https://www.winehq.org/>`_."
 
 #~ msgid "Programs/Packages for the Printing functionality:"
 #~ msgstr "Programme/Pakete für die Druckfunktionalität:"
 
 #~ msgid ""
 #~ "`Java <https://java.com/>`_ for using `Fop "
-#~ "<https://xmlgraphics.apache.org/fop/>`_ and `Saxon-HE "
-#~ "<https://www.saxonica.com/>`_ (Fop and Saxon-HE "
-#~ "packages are included in the TMOrganizer "
-#~ "Installation)."
+#~ "<https://xmlgraphics.apache.org/fop/>`_ and `Saxon-HE"
+#~ " <https://www.saxonica.com/>`_ (Fop and Saxon-"
+#~ "HE packages are included in the "
+#~ "TMOrganizer Installation)."
 #~ msgstr ""
 #~ "`Java <https://java.com/>`_ zur Benutzung von "
-#~ "`Fop <https://xmlgraphics.apache.org/fop/>`_ und `Saxon-"
-#~ "HE <https://www.saxonica.com/>`_ (Fop und Saxon "
-#~ "sind in der TMOrganizer-Installation "
-#~ "inkludiert)."
+#~ "`Fop <https://xmlgraphics.apache.org/fop/>`_ und "
+#~ "`Saxon-HE <https://www.saxonica.com/>`_ (Fop und "
+#~ "Saxon sind in der TMOrganizer-Installation"
+#~ " inkludiert)."
 
 #~ msgid ""
 #~ "A PDF-Reader, linked with the file "
-#~ "extension ``.pdf``, for viewing PDF-Documents"
-#~ " (e.g. `Adobe Reader <https://get.adobe.com/reader/>`_)."
+#~ "extension ``.pdf``, for viewing PDF-"
+#~ "Documents (e.g. `Adobe Reader "
+#~ "<https://get.adobe.com/reader/>`_)."
 #~ msgstr ""
 #~ "Ein PDF-Reader, verknüpft mit der "
 #~ "Dateiendung ``.pdf`` zur Anzeige von PDF-"

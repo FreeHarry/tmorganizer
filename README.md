@@ -58,8 +58,9 @@ uv run tmorganizer
 | Apply format and lint fixes | `uv run dev/check.py --fix` |
 | Single test | `uv run pytest tests/test_x.py::test_y` |
 | Fetch the files for the Windows build | `uv run dev/fetch_assets.py` |
-| Update the template translations | `uv run dev/update_po.py` |
-| Build the website | `uv run dev/build_site.py` |
+| Update the translations (app, templates, manual) | `uv run dev/update_po.py` |
+| Build the documentation (website) | `uv run dev/build_site.py` |
+| Build the manual of the application | `uv run builddoc docs/make.py auto` |
 | Build all packages | `uv run buildpkg .` |
 
 Building, translating and releasing are described on the page

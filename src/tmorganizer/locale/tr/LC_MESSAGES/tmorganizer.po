@@ -1,0 +1,3172 @@
+# Texts of the user interface of TMOrganizer
+# This is a draft, not yet checked by a native speaker.
+msgid ""
+msgstr ""
+"Project-Id-Version: TMOrganizer 2.8.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-25 13:49+0100\n"
+"PO-Revision-Date: 2026-12-25 13:50+0100\n"
+"Last-Translator: Harald Hanöfner\n"
+"Language: tr\n"
+"Language-Team: TMOrganizer\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-Basepath: ../../../../..\n"
+"X-Poedit-Flags-xgettext: --keyword=pgettext:1c,2 --keyword=npgettext:1c,2,3\n"
+"X-Poedit-SearchPath-0: src/tmorganizer\n"
+"X-Poedit-SearchPathExcluded-0: src/tmorganizer/templating.py\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: src/tmorganizer/conf.py
+msgid "All files"
+msgstr "Tüm dosyalar"
+
+#: src/tmorganizer/conf.py
+msgid "Csv file"
+msgstr "CSV dosyası"
+
+#: src/tmorganizer/conf.py
+msgid "Epub file"
+msgstr "EPUB dosyası"
+
+#: src/tmorganizer/conf.py
+msgid "Google Csv file"
+msgstr "Google CSV dosyası"
+
+#: src/tmorganizer/conf.py
+msgid "Html file"
+msgstr "HTML dosyası"
+
+#: src/tmorganizer/conf.py
+msgid "Outlook Csv file"
+msgstr "Outlook CSV dosyası"
+
+#: src/tmorganizer/conf.py
+msgid "Pdf file"
+msgstr "PDF dosyası"
+
+#: src/tmorganizer/conf.py
+#, python-brace-format
+msgid "{app} file"
+msgstr "{app} dosyası"
+
+#: src/tmorganizer/conf.py
+msgid "Text file"
+msgstr "Metin dosyası"
+
+#: src/tmorganizer/conf.py
+msgid "vCard file"
+msgstr "vCard dosyası"
+
+#: src/tmorganizer/conf.py
+msgid "UNI Tree A4"
+msgstr "UNI Ağaç A4"
+
+#: src/tmorganizer/conf.py
+msgid "UNI List A4"
+msgstr "UNI Liste A4"
+
+#: src/tmorganizer/conf.py
+msgid "LMM Assignment sheet A6"
+msgstr "HHİ Görev kâğıdı A6"
+
+#: src/tmorganizer/conf.py
+msgid "LMM Assignment sheet A6 (extended)"
+msgstr "HHİ Görev kâğıdı A6 (genişletilmiş)"
+
+#: src/tmorganizer/conf.py
+msgid "LMM Agenda A4"
+msgstr "HHİ Gündem A4"
+
+#: src/tmorganizer/conf.py
+msgid "LMM Programme A4"
+msgstr "HHİ Program A4"
+
+#: src/tmorganizer/conf.py
+msgid "Weekend Meeting A4"
+msgstr "Hafta sonu ibadeti A4"
+
+#: src/tmorganizer/conf.py
+msgid "Search in all"
+msgstr "Tümünde ara"
+
+#: src/tmorganizer/conf.py
+msgid "Search in open"
+msgstr "Gelecektekilerde ara"
+
+#: src/tmorganizer/conf.py
+msgid "Search until end"
+msgstr "Sona kadar ara"
+
+#: src/tmorganizer/conf.py
+msgid "Name within the warning period"
+msgstr "İsim uyarı süresi içinde"
+
+#: src/tmorganizer/conf.py
+msgid "Family name already allocated"
+msgstr "Soyadı zaten atanmış"
+
+#: src/tmorganizer/conf.py
+msgid "Song and Prayer"
+msgstr "İlahi ve dua"
+
+#: src/tmorganizer/conf.py
+msgid "Chair"
+msgstr "Başkanlık"
+
+#: src/tmorganizer/conf.py
+msgid "Public talk"
+msgstr "Umumi konuşma"
+
+#: src/tmorganizer/conf.py
+msgid "Discussion"
+msgstr "Müzakere"
+
+#: src/tmorganizer/conf.py
+msgid "Questions and answers"
+msgstr "Soru-cevap"
+
+#: src/tmorganizer/conf.py
+msgid "Talk"
+msgstr "Konuşma"
+
+#: src/tmorganizer/conf.py
+msgid "Demonstration"
+msgstr "Gösteri"
+
+#: src/tmorganizer/conf.py
+msgid "Reading"
+msgstr "Okuma"
+
+#: src/tmorganizer/conf.py
+msgid "Bible Reading"
+msgstr "Kutsal Kitap okuması"
+
+#: src/tmorganizer/conf.py
+msgid "Initial Call"
+msgstr "İlk ziyaret"
+
+#: src/tmorganizer/conf.py
+msgid "Return Visit"
+msgstr "Tekrar ziyareti"
+
+#: src/tmorganizer/conf.py
+msgid "Bible Study"
+msgstr "Kutsal Kitap tetkiki"
+
+#: src/tmorganizer/conf.py
+msgid "Prolog"
+msgstr "Giriş sözleri"
+
+#: src/tmorganizer/conf.py
+msgid "Epilog"
+msgstr "Kapanış sözleri"
+
+#: src/tmorganizer/conf.py
+msgid "Song"
+msgstr "İlahi"
+
+#: src/tmorganizer/conf.py
+msgid "Conversation"
+msgstr "Sohbet"
+
+#: src/tmorganizer/conf.py
+msgid "Life and Ministry Meeting"
+msgstr "Hayatımız ve Hizmetimiz İbadeti"
+
+#: src/tmorganizer/conf.py
+msgid "Elder"
+msgstr "İhtiyar"
+
+#: src/tmorganizer/conf.py
+msgid "Ministerial servant"
+msgstr "Hizmet görevlisi"
+
+#: src/tmorganizer/conf.py
+msgid "Baptized male"
+msgstr "Vaftizli erkek"
+
+#: src/tmorganizer/conf.py
+msgid "Baptized female"
+msgstr "Vaftizli kadın"
+
+#: src/tmorganizer/conf.py
+msgid "Unbaptized male"
+msgstr "Vaftizsiz erkek"
+
+#: src/tmorganizer/conf.py
+msgid "Unbaptized female"
+msgstr "Vaftizsiz kadın"
+
+#: src/tmorganizer/conf.py src/tmorganizer/ui/dialogs/propdlg.py
+msgid "Active"
+msgstr "Aktif"
+
+#: src/tmorganizer/conf.py
+msgid "Passive"
+msgstr "Pasif"
+
+#: src/tmorganizer/conf.py
+msgid "Archived"
+msgstr "Arşivlenmiş"
+
+#: src/tmorganizer/conf.py src/tmorganizer/core/units.py
+#: src/tmorganizer/ui/dialogs/studenteditdlg.py
+msgid "Standard"
+msgstr "Standart"
+
+#: src/tmorganizer/conf.py src/tmorganizer/core/project.py
+#: src/tmorganizer/ui/dialogs/allocdlg.py
+msgid "Reader"
+msgstr "Okuyucu"
+
+#: src/tmorganizer/conf.py
+msgid "Ministry School (be) - 2002"
+msgstr "Hizmet Okulu (be) - 2002"
+
+#: src/tmorganizer/conf.py
+msgid "Teaching (th) - 2018"
+msgstr "Öğretmek (th) - 2018"
+
+#: src/tmorganizer/conf.py
+msgid "Love People (lmd) - 2023"
+msgstr "İnsanları Sevmek (lmd) - 2023"
+
+#: src/tmorganizer/conf.py src/tmorganizer/ui/dialogs/conflictdlg.py
+#: src/tmorganizer/ui/dialogs/importdlg.py src/tmorganizer/ui/dialogs/maildlg.py
+#: src/tmorganizer/ui/manager/mmodelmanager.py src/tmorganizer/ui/nodelist.py
+#: src/tmorganizer/ui/scheduletree.py
+msgid "Title"
+msgstr "Başlık"
+
+#: src/tmorganizer/conf.py src/tmorganizer/ui/dialogs/nodeeditdlg.py
+#: src/tmorganizer/ui/nodelist.py src/tmorganizer/ui/scheduletree.py
+msgid "Scheme"
+msgstr "Şema"
+
+#: src/tmorganizer/conf.py
+msgid "Typ"
+msgstr "Tür"
+
+#: src/tmorganizer/conf.py src/tmorganizer/ui/dialogs/allocdlg.py
+#: src/tmorganizer/ui/dialogs/maildlg.py src/tmorganizer/ui/dialogs/nameeditdlg.py
+#: src/tmorganizer/ui/dialogs/studenteditdlg.py
+#: src/tmorganizer/ui/manager/absencemanager.py src/tmorganizer/ui/nodelist.py
+#: src/tmorganizer/ui/scheduletree.py
+msgid "Student"
+msgstr "Öğrenci"
+
+#: src/tmorganizer/conf.py src/tmorganizer/ui/dialogs/maildlg.py
+#: src/tmorganizer/ui/nodelist.py src/tmorganizer/ui/scheduletree.py
+msgid "Assistants"
+msgstr "Yardımcılar"
+
+#: src/tmorganizer/conf.py src/tmorganizer/ui/dialogs/allocdlg.py
+#: src/tmorganizer/ui/dialogs/nodeeditdlg.py
+#: src/tmorganizer/ui/dialogs/studyeditdlg.py
+msgid "Study"
+msgstr "Ders"
+
+#: src/tmorganizer/conf.py src/tmorganizer/ui/allocationlist.py
+#: src/tmorganizer/ui/dialogs/absenceeditdlg.py
+#: src/tmorganizer/ui/dialogs/blockereditdlg.py
+#: src/tmorganizer/ui/dialogs/nameeditdlg.py
+#: src/tmorganizer/ui/dialogs/nodeeditdlg.py
+#: src/tmorganizer/ui/manager/absencemanager.py
+#: src/tmorganizer/ui/manager/blockermanager.py
+#: src/tmorganizer/ui/manager/mmodelmanager.py src/tmorganizer/ui/nodelist.py
+#: src/tmorganizer/ui/scheduletree.py src/tmorganizer/ui/studentlist.py
+msgid "Comment"
+msgstr "Açıklama"
+
+#: src/tmorganizer/core/agents.py
+#, python-brace-format
+msgid "{num:+d} day"
+msgid_plural "{num:+d} days"
+msgstr[0] "{num:+d} gün"
+msgstr[1] "{num:+d} gün"
+
+#: src/tmorganizer/core/agents.py
+msgid "Overdue"
+msgstr "Gecikmiş"
+
+#: src/tmorganizer/core/project.py
+msgid "Chairman"
+msgstr "Başkanlık eden"
+
+#: src/tmorganizer/core/project.py
+msgid "Prayer"
+msgstr "Dua"
+
+#: src/tmorganizer/core/project.py
+msgid "Assistant"
+msgstr "Yardımcı"
+
+#: src/tmorganizer/core/project.py
+msgid "Project opening error"
+msgstr "Proje açma hatası"
+
+#: src/tmorganizer/core/project.py
+msgid "Project reading error"
+msgstr "Proje okuma hatası"
+
+#: src/tmorganizer/core/project.py
+msgid "Project writing error"
+msgstr "Proje yazma hatası"
+
+#: src/tmorganizer/core/units.py
+msgid "male"
+msgstr "erkek"
+
+#: src/tmorganizer/core/units.py
+msgid "female"
+msgstr "kadın"
+
+#: src/tmorganizer/core/units.py
+msgid "undefined"
+msgstr "belirsiz"
+
+#: src/tmorganizer/core/units.py
+msgid "Yes"
+msgstr "Evet"
+
+#: src/tmorganizer/core/units.py
+msgid "No"
+msgstr "Hayır"
+
+#: src/tmorganizer/core/units.py
+#, python-brace-format
+msgid ""
+"Meeting: {n_mtyp_str}\n"
+"Date: {n_mdt_str}\n"
+"Name: {n_name}\n"
+"Assistants: {n_assistants_full}\n"
+"Room: {n_room}\n"
+"Assignment: {n_title_trimmed}\n"
+"Scheme: {n_scheme}\n"
+"Type: {n_typ_str}\n"
+"Study: {n_study_str}\n"
+"Comment: {n_comment}\n"
+msgstr ""
+"Toplantı: {n_mtyp_str}\n"
+"Tarih: {n_mdt_str}\n"
+"İsim: {n_name}\n"
+"Yardımcılar: {n_assistants_full}\n"
+"Salon: {n_room}\n"
+"Görev: {n_title_trimmed}\n"
+"Şema: {n_scheme}\n"
+"Tür: {n_typ_str}\n"
+"Ders: {n_study_str}\n"
+"Açıklama: {n_comment}\n"
+
+#: src/tmorganizer/core/units.py
+msgid "Main hall"
+msgstr "Ana salon"
+
+#: src/tmorganizer/core/units.py
+msgid "Auxiliary classroom 1"
+msgstr "Yardımcı salon 1"
+
+#: src/tmorganizer/core/units.py
+msgid "Auxiliary classroom 2"
+msgstr "Yardımcı salon 2"
+
+#: src/tmorganizer/core/units.py
+#, python-brace-format
+msgid "[No.{}]"
+msgstr "[No. {}]"
+
+#: src/tmorganizer/mailing.py
+msgid "! Notification to your Assignment !"
+msgstr "! Görevinle ilgili bildirim !"
+
+#: src/tmorganizer/mailing.py
+msgid "Calendar entry"
+msgstr "Takvim kaydı"
+
+#: src/tmorganizer/mailing.py
+#, python-brace-format
+msgid "{mtyp}: {title} ({typ}) [!]"
+msgstr "{mtyp}: {title} ({typ}) [!]"
+
+#: src/tmorganizer/mailing.py
+msgid "E-mail notification"
+msgstr "E-posta bildirimi"
+
+#: src/tmorganizer/mailing.py
+msgid "Wait for sending e-mail notifications ..."
+msgstr "E-posta bildirimleri gönderilirken bekleyin ..."
+
+#: src/tmorganizer/mailing.py
+msgid "Notify again?"
+msgstr "Yeniden bildirilsin mi?"
+
+#: src/tmorganizer/mailing.py
+#, python-brace-format
+msgid ""
+"{student} is is already notified!\n"
+"Notify again?"
+msgstr ""
+"{student} için zaten bildirim gönderildi!\n"
+"Yeniden bildirilsin mi?"
+
+#: src/tmorganizer/mailing.py src/tmorganizer/ui/dialogs/optdlg.py
+msgid "E-mail notification report"
+msgstr "E-posta bildirim raporu"
+
+#: src/tmorganizer/printing.py
+msgid "Print error"
+msgstr "Yazdırma hatası"
+
+#: src/tmorganizer/printing.py
+msgid "Save pdf-file"
+msgstr "PDF dosyasını kaydet"
+
+#: src/tmorganizer/printing.py
+msgid "Printing status..."
+msgstr "Yazdırma durumu..."
+
+#: src/tmorganizer/printing.py
+msgid "No printing data found!"
+msgstr "Yazdırılacak veri bulunamadı!"
+
+#: src/tmorganizer/printing.py
+msgid "Choose printing template"
+msgstr "Yazdırma şablonu seç"
+
+#: src/tmorganizer/printing.py
+msgid "Printing template doesn't exist!"
+msgstr "Yazdırma şablonu mevcut değil!"
+
+#: src/tmorganizer/printing.py src/tmorganizer/ui/mainwin.py
+msgid "Students"
+msgstr "Öğrenciler"
+
+#: src/tmorganizer/ui/allocationlist.py
+#: src/tmorganizer/ui/dialogs/allocfilterdlg.py
+#: src/tmorganizer/ui/dialogs/conflictdlg.py
+#: src/tmorganizer/ui/dialogs/nameeditdlg.py
+#: src/tmorganizer/ui/dialogs/studentimportdlg.py src/tmorganizer/ui/studentlist.py
+msgid "Name"
+msgstr "İsim"
+
+#: src/tmorganizer/ui/allocationlist.py
+#: src/tmorganizer/ui/dialogs/allocfilterdlg.py
+msgid "Next allocation"
+msgstr "Sonraki atama"
+
+#: src/tmorganizer/ui/allocationlist.py src/tmorganizer/ui/dialogs/allocdlg.py
+#: src/tmorganizer/ui/dialogs/nameeditdlg.py src/tmorganizer/ui/studentlist.py
+msgid "Allocation note"
+msgstr "Atama notu"
+
+#: src/tmorganizer/ui/categorylist.py
+msgid "[Without group]"
+msgstr "[Grupsuz]"
+
+#: src/tmorganizer/ui/categorylist.py
+msgid "[Without type]"
+msgstr "[Türsüz]"
+
+#: src/tmorganizer/ui/categorylist.py
+msgid "[All groups]"
+msgstr "[Tüm gruplar]"
+
+#: src/tmorganizer/ui/categorylist.py
+msgid "[All types]"
+msgstr "[Tüm türler]"
+
+#: src/tmorganizer/ui/dialogs/absenceeditdlg.py
+msgid "Students and date range"
+msgstr "Öğrenciler ve tarih aralığı"
+
+#: src/tmorganizer/ui/dialogs/absenceeditdlg.py
+#: src/tmorganizer/ui/dialogs/nameeditdlg.py
+msgid "Select names"
+msgstr "İsimleri seç"
+
+#: src/tmorganizer/ui/dialogs/absenceeditdlg.py
+#: src/tmorganizer/ui/dialogs/addmeetingdlg.py
+#: src/tmorganizer/ui/dialogs/allocdlg.py
+#: src/tmorganizer/ui/dialogs/blockereditdlg.py
+#: src/tmorganizer/ui/dialogs/checkdlg.py
+#: src/tmorganizer/ui/dialogs/mailformatdlg.py
+#: src/tmorganizer/ui/dialogs/nameeditdlg.py
+#: src/tmorganizer/ui/dialogs/nodeeditdlg.py src/tmorganizer/ui/dialogs/optdlg.py
+#: src/tmorganizer/ui/dialogs/printdlg.py src/tmorganizer/ui/dialogs/propdlg.py
+#: src/tmorganizer/ui/dialogs/renamedlg.py
+#: src/tmorganizer/ui/dialogs/studenteditdlg.py
+#: src/tmorganizer/ui/dialogs/studyeditdlg.py
+#: src/tmorganizer/ui/dialogs/topicdlg.py
+msgid "Ok"
+msgstr "Tamam"
+
+#: src/tmorganizer/ui/dialogs/absenceeditdlg.py
+#: src/tmorganizer/ui/dialogs/addmeetingdlg.py
+#: src/tmorganizer/ui/dialogs/allocdlg.py
+#: src/tmorganizer/ui/dialogs/blockereditdlg.py
+#: src/tmorganizer/ui/dialogs/checkdlg.py src/tmorganizer/ui/dialogs/conflictdlg.py
+#: src/tmorganizer/ui/dialogs/importdlg.py src/tmorganizer/ui/dialogs/maildlg.py
+#: src/tmorganizer/ui/dialogs/mailformatdlg.py
+#: src/tmorganizer/ui/dialogs/nameeditdlg.py
+#: src/tmorganizer/ui/dialogs/nodeeditdlg.py src/tmorganizer/ui/dialogs/optdlg.py
+#: src/tmorganizer/ui/dialogs/printdlg.py src/tmorganizer/ui/dialogs/propdlg.py
+#: src/tmorganizer/ui/dialogs/renamedlg.py
+#: src/tmorganizer/ui/dialogs/studenteditdlg.py
+#: src/tmorganizer/ui/dialogs/studentimportdlg.py
+#: src/tmorganizer/ui/dialogs/studyeditdlg.py
+#: src/tmorganizer/ui/dialogs/topicdlg.py
+msgid "Cancel"
+msgstr "İptal"
+
+#: src/tmorganizer/ui/dialogs/absenceeditdlg.py
+#: src/tmorganizer/ui/dialogs/maildlg.py
+msgid "You must select at least one student!"
+msgstr "En az bir öğrenci seçmelisiniz!"
+
+#: src/tmorganizer/ui/dialogs/absenceeditdlg.py
+#: src/tmorganizer/ui/dialogs/addmeetingdlg.py
+#: src/tmorganizer/ui/dialogs/allocdlg.py src/tmorganizer/ui/dialogs/importdlg.py
+#: src/tmorganizer/ui/dialogs/maildlg.py src/tmorganizer/ui/dialogs/nameeditdlg.py
+#: src/tmorganizer/ui/dialogs/optdlg.py src/tmorganizer/ui/dialogs/printdlg.py
+#: src/tmorganizer/ui/mainwin.py src/tmorganizer/ui/manager/mmodelmanager.py
+#: src/tmorganizer/ui/panels/schedulepanel.py src/tmorganizer/utils/ubase.py
+msgid "Information"
+msgstr "Bilgi"
+
+#: src/tmorganizer/ui/dialogs/addmeetingdlg.py
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Add new meetings"
+msgstr "Yeni toplantılar ekle"
+
+#: src/tmorganizer/ui/dialogs/addmeetingdlg.py
+msgid "Model"
+msgstr "Model"
+
+#: src/tmorganizer/ui/dialogs/addmeetingdlg.py
+msgid "Start"
+msgstr "Başlangıç"
+
+#: src/tmorganizer/ui/dialogs/addmeetingdlg.py
+msgid "Pattern"
+msgstr "Düzen"
+
+# | msgid "Elder"
+#: src/tmorganizer/ui/dialogs/addmeetingdlg.py
+msgid "Every"
+msgstr "Her"
+
+#: src/tmorganizer/ui/dialogs/addmeetingdlg.py
+msgid "Weeks"
+msgstr "Hafta"
+
+#: src/tmorganizer/ui/dialogs/addmeetingdlg.py
+msgid "Months"
+msgstr "Ay"
+
+#: src/tmorganizer/ui/dialogs/addmeetingdlg.py
+msgid "at"
+msgstr "gün:"
+
+#: src/tmorganizer/ui/dialogs/addmeetingdlg.py
+msgid "End"
+msgstr "Bitiş"
+
+#: src/tmorganizer/ui/dialogs/addmeetingdlg.py
+msgid "After"
+msgstr "Toplam"
+
+#: src/tmorganizer/ui/dialogs/addmeetingdlg.py
+msgid "meetings"
+msgstr "toplantı"
+
+#: src/tmorganizer/ui/dialogs/addmeetingdlg.py src/tmorganizer/ui/mainwin.py
+#: src/tmorganizer/ui/manager/studentmanager.py
+msgid "Summary"
+msgstr "Özet"
+
+#: src/tmorganizer/ui/dialogs/addmeetingdlg.py
+msgid "Last"
+msgstr "Son"
+
+#: src/tmorganizer/ui/dialogs/addmeetingdlg.py
+msgid "0 meetings"
+msgstr "0 toplantı"
+
+#: src/tmorganizer/ui/dialogs/addmeetingdlg.py
+#, python-brace-format
+msgid "{num} meeting at {time} on {date1}"
+msgid_plural "{num} meetings at {time} between {date1} and {date2}"
+msgstr[0] "{date1} tarihinde saat {time} için {num} toplantı"
+msgstr[1] "{date1} ile {date2} arasında saat {time} için {num} toplantı"
+
+#: src/tmorganizer/ui/dialogs/addmeetingdlg.py
+msgid "Meeting model has no name."
+msgstr "Toplantı modelinin adı yok."
+
+#: src/tmorganizer/ui/dialogs/addmeetingdlg.py
+msgid "Current configuration produce no dates!"
+msgstr "Geçerli yapılandırma hiçbir tarih oluşturmuyor!"
+
+#: src/tmorganizer/ui/dialogs/addmeetingdlg.py
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "None"
+msgstr "Yok"
+
+#: src/tmorganizer/ui/dialogs/allocdlg.py
+msgid "Assignment"
+msgstr "Görev"
+
+#: src/tmorganizer/ui/dialogs/allocdlg.py
+msgid "Type and mode"
+msgstr "Tür ve mod"
+
+#: src/tmorganizer/ui/dialogs/allocdlg.py
+msgid "Edit names"
+msgstr "İsimleri düzenle"
+
+#: src/tmorganizer/ui/dialogs/allocdlg.py src/tmorganizer/ui/dialogs/nodeeditdlg.py
+msgid "Edit study"
+msgstr "Dersi düzenle"
+
+#: src/tmorganizer/ui/dialogs/allocdlg.py
+msgid ""
+"This field is not only for information. You can also modify the note for the "
+"next allocation if you want."
+msgstr ""
+"Bu alan yalnızca bilgi için değildir. İsterseniz sonraki atamanın notunu da "
+"burada değiştirebilirsiniz."
+
+#: src/tmorganizer/ui/dialogs/allocdlg.py
+msgid "Show information and control options"
+msgstr "Bilgileri ve kontrol seçeneklerini göster"
+
+#: src/tmorganizer/ui/dialogs/allocdlg.py
+msgid "Go to previous assignment"
+msgstr "Önceki göreve git"
+
+#: src/tmorganizer/ui/dialogs/allocdlg.py
+msgid "Allocate and go to previous assignment"
+msgstr "Ata ve önceki göreve git"
+
+#: src/tmorganizer/ui/dialogs/allocdlg.py
+msgid "Automatic mode - allocate all at once"
+msgstr "Otomatik mod - hepsini bir kerede ata"
+
+#: src/tmorganizer/ui/dialogs/allocdlg.py
+msgid "Allocate and go to next assignment"
+msgstr "Ata ve sonraki göreve git"
+
+#: src/tmorganizer/ui/dialogs/allocdlg.py
+msgid "Go to next assignment"
+msgstr "Sonraki göreve git"
+
+#: src/tmorganizer/ui/dialogs/allocdlg.py
+msgid "Change title from topic catalogue"
+msgstr "Başlığı konu kataloğundan değiştir"
+
+#: src/tmorganizer/ui/dialogs/allocdlg.py
+msgid "Ignore warnings"
+msgstr "Uyarıları yoksay"
+
+#: src/tmorganizer/ui/dialogs/allocdlg.py
+msgid "Respect warnings"
+msgstr "Uyarıları dikkate al"
+
+#: src/tmorganizer/ui/dialogs/allocdlg.py
+msgid "Show warnings (Manual mode)"
+msgstr "Uyarıları göster (manuel mod)"
+
+#: src/tmorganizer/ui/dialogs/allocdlg.py
+#: src/tmorganizer/ui/panels/allocationpanel.py
+msgid "Multi-Allocate"
+msgstr "Çoklu atama"
+
+#: src/tmorganizer/ui/dialogs/allocdlg.py
+msgid ""
+"Multi-Allocate mode is active.\n"
+"You can control it with the buttons below."
+msgstr ""
+"Çoklu atama modu etkin.\n"
+"Aşağıdaki düğmelerle kontrol edebilirsiniz."
+
+#: src/tmorganizer/ui/dialogs/allocdlg.py
+#, python-brace-format
+msgid "Multi-Allocate - {name}"
+msgstr "Çoklu atama - {name}"
+
+#: src/tmorganizer/ui/dialogs/allocdlg.py
+#, python-brace-format
+msgid "Allocate - {name}"
+msgstr "Ata - {name}"
+
+#: src/tmorganizer/ui/dialogs/allocdlg.py src/tmorganizer/ui/mainwin.py
+msgid "No name"
+msgstr "İsimsiz"
+
+#: src/tmorganizer/ui/dialogs/allocdlg.py
+msgid "Other common assignments of student and all assistants."
+msgstr "Öğrencinin ve tüm yardımcıların diğer ortak görevleri."
+
+#: src/tmorganizer/ui/dialogs/allocdlg.py src/tmorganizer/ui/dialogs/nameeditdlg.py
+#, python-brace-format
+msgid "The last one was on {}."
+msgstr "Sonuncusu: {}."
+
+#: src/tmorganizer/ui/dialogs/allocdlg.py src/tmorganizer/ui/dialogs/nameeditdlg.py
+#, python-brace-format
+msgid "{num}. Assistant"
+msgstr "{num}. yardımcı"
+
+#: src/tmorganizer/ui/dialogs/allocfilterdlg.py
+#: src/tmorganizer/ui/panels/allocationpanel.py
+msgid "Advanced filter"
+msgstr "Gelişmiş filtre"
+
+#: src/tmorganizer/ui/dialogs/allocfilterdlg.py
+msgid "Toggle combination logic of student groups (Or|And)"
+msgstr "Öğrenci gruplarının birleştirme mantığını değiştir (Veya|Ve)"
+
+#: src/tmorganizer/ui/dialogs/allocfilterdlg.py
+#: src/tmorganizer/ui/dialogs/nameeditdlg.py
+#: src/tmorganizer/ui/manager/studentmanager.py
+msgid "Toggle student scope (All|Intern|Extern)"
+msgstr "Öğrenci kapsamını değiştir (Tümü|Dahili|Harici)"
+
+#: src/tmorganizer/ui/dialogs/allocfilterdlg.py
+msgid "Toggle student gender (All|Male|Female)"
+msgstr "Öğrenci cinsiyetini değiştir (Tümü|Erkek|Kadın)"
+
+#: src/tmorganizer/ui/dialogs/allocfilterdlg.py
+#: src/tmorganizer/ui/panels/allocationpanel.py
+msgid "Show passive students"
+msgstr "Pasif öğrencileri göster"
+
+#: src/tmorganizer/ui/dialogs/allocfilterdlg.py
+msgid "Reset all"
+msgstr "Tümünü sıfırla"
+
+#: src/tmorganizer/ui/dialogs/allocfilterdlg.py
+msgid "Student group"
+msgstr "Öğrenci grubu"
+
+#: src/tmorganizer/ui/dialogs/allocfilterdlg.py
+msgid "Assignment type"
+msgstr "Görev türü"
+
+#: src/tmorganizer/ui/dialogs/allocfilterdlg.py
+msgid "Assistant type"
+msgstr "Yardımcı türü"
+
+#: src/tmorganizer/ui/dialogs/blockereditdlg.py
+msgid "Meeting type and date range"
+msgstr "Toplantı türü ve tarih aralığı"
+
+#: src/tmorganizer/ui/dialogs/blockereditdlg.py
+#: src/tmorganizer/ui/dialogs/printdlg.py src/tmorganizer/ui/dialogs/topicdlg.py
+#: src/tmorganizer/ui/mainwin.py src/tmorganizer/ui/manager/blockermanager.py
+#: src/tmorganizer/ui/manager/nodemanager.py
+msgid "All"
+msgstr "Tümü"
+
+#: src/tmorganizer/ui/dialogs/checkdlg.py
+msgid "Select/deselect all"
+msgstr "Tümünü seç/seçimi kaldır"
+
+#: src/tmorganizer/ui/dialogs/conflictdlg.py
+#: src/tmorganizer/ui/dialogs/importdlg.py src/tmorganizer/ui/dialogs/maildlg.py
+#: src/tmorganizer/ui/manager/absencemanager.py
+#: src/tmorganizer/ui/manager/blockermanager.py src/tmorganizer/ui/nodelist.py
+msgid "Date"
+msgstr "Tarih"
+
+#: src/tmorganizer/ui/dialogs/conflictdlg.py src/tmorganizer/ui/dialogs/maildlg.py
+#: src/tmorganizer/ui/manager/mmodelmanager.py src/tmorganizer/ui/nodelist.py
+#: src/tmorganizer/ui/scheduletree.py
+msgid "Type"
+msgstr "Tür"
+
+#: src/tmorganizer/ui/dialogs/conflictdlg.py
+msgid "Warning/Note"
+msgstr "Uyarı/Not"
+
+#: src/tmorganizer/ui/dialogs/conflictdlg.py
+msgid "Student absent"
+msgstr "Öğrenci yok"
+
+#: src/tmorganizer/ui/dialogs/conflictdlg.py
+msgid "Check the list of possible conflicts!"
+msgstr "Olası çakışmaların listesini kontrol edin!"
+
+#: src/tmorganizer/ui/dialogs/conflictdlg.py
+#: src/tmorganizer/ui/dialogs/studentimportdlg.py
+msgid "Allocate"
+msgstr "Ata"
+
+#: src/tmorganizer/ui/dialogs/conflictdlg.py
+msgid "Warnings when swapping"
+msgstr "Değiştirme uyarıları"
+
+#: src/tmorganizer/ui/dialogs/conflictdlg.py
+msgid "Warnings when allocating"
+msgstr "Atama uyarıları"
+
+#: src/tmorganizer/ui/dialogs/importdlg.py
+msgid "Language"
+msgstr "Dil"
+
+#: src/tmorganizer/ui/dialogs/importdlg.py
+msgid "State"
+msgstr "Durum"
+
+#: src/tmorganizer/ui/dialogs/importdlg.py
+#: src/tmorganizer/ui/manager/mmodelmanager.py
+msgid "New"
+msgstr "Yeni"
+
+#: src/tmorganizer/ui/dialogs/importdlg.py
+msgid "Existing"
+msgstr "Mevcut"
+
+#: src/tmorganizer/ui/dialogs/importdlg.py
+msgid "Existing, unequal!"
+msgstr "Mevcut, farklı!"
+
+#: src/tmorganizer/ui/dialogs/importdlg.py
+msgid "The weekday (changes only affects the selected items)"
+msgstr "Haftanın günü (değişiklikler yalnızca seçili öğeleri etkiler)"
+
+#: src/tmorganizer/ui/dialogs/importdlg.py
+msgid "The time (changes only affects the selected items)"
+msgstr "Saat (değişiklikler yalnızca seçili öğeleri etkiler)"
+
+#: src/tmorganizer/ui/dialogs/importdlg.py
+msgid "Song/Prayer:"
+msgstr "İlahi/Dua:"
+
+#: src/tmorganizer/ui/dialogs/importdlg.py
+msgid "Default length for Song/Prayer"
+msgstr "İlahi/dua için varsayılan süre"
+
+#: src/tmorganizer/ui/dialogs/importdlg.py
+msgid "min"
+msgstr "dk"
+
+#: src/tmorganizer/ui/dialogs/importdlg.py
+msgid "Counsel:"
+msgstr "Öğüt:"
+
+#: src/tmorganizer/ui/dialogs/importdlg.py
+msgid "Default length for the Counsel"
+msgstr "Öğüt için varsayılan süre"
+
+#: src/tmorganizer/ui/dialogs/importdlg.py
+#: src/tmorganizer/ui/dialogs/studentimportdlg.py
+msgid "Import"
+msgstr "İçe aktar"
+
+#: src/tmorganizer/ui/dialogs/importdlg.py src/tmorganizer/ui/mainwin.py
+#: src/tmorganizer/utils/ubase.py
+msgid "Unknown"
+msgstr "Bilinmiyor"
+
+#: src/tmorganizer/ui/dialogs/importdlg.py
+#: src/tmorganizer/ui/manager/nodemanager.py
+#: src/tmorganizer/ui/manager/studentmanager.py
+#, python-brace-format
+msgid "{selnum} of {maxnum} object selected"
+msgid_plural "{selnum} of {maxnum} objects selected"
+msgstr[0] "{maxnum} nesneden {selnum} tanesi seçili"
+msgstr[1] "{maxnum} nesneden {selnum} tanesi seçili"
+
+#: src/tmorganizer/ui/dialogs/importdlg.py
+msgid "You must select at least one meeting!"
+msgstr "En az bir toplantı seçmelisiniz!"
+
+#: src/tmorganizer/ui/dialogs/importdlg.py
+msgid ""
+"Meetings, whose node structure is unequal to already existing ones, can't be "
+"updated! Please exclude it from the selection."
+msgstr ""
+"Düğüm yapısı mevcut olanlardan farklı olan toplantılar güncellenemez! Lütfen "
+"bunları seçimden çıkarın."
+
+#: src/tmorganizer/ui/dialogs/importdlg.py
+#, python-brace-format
+msgid "You have select one meeting. Import?"
+msgid_plural "You have select {num} meetings. Import?"
+msgstr[0] "Bir toplantı seçtiniz. İçe aktarılsın mı?"
+msgstr[1] "{num} toplantı seçtiniz. İçe aktarılsın mı?"
+
+#: src/tmorganizer/ui/dialogs/importdlg.py
+msgid "Start meeting import?"
+msgstr "Toplantıların içe aktarılması başlatılsın mı?"
+
+#: src/tmorganizer/ui/dialogs/maildlg.py src/tmorganizer/ui/nodelist.py
+#: src/tmorganizer/ui/scheduletree.py
+msgid "Notified at"
+msgstr "Bildirim tarihi"
+
+#: src/tmorganizer/ui/dialogs/maildlg.py src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Password:"
+msgstr "Parola:"
+
+#: src/tmorganizer/ui/dialogs/maildlg.py
+msgid "Mail 'Cc' to assistants, too"
+msgstr "Yardımcılara da 'Cc' gönder"
+
+#: src/tmorganizer/ui/dialogs/maildlg.py
+msgid "Global comment"
+msgstr "Genel açıklama"
+
+#: src/tmorganizer/ui/dialogs/maildlg.py
+msgid "Open/close"
+msgstr "Aç/kapat"
+
+#: src/tmorganizer/ui/dialogs/maildlg.py
+msgid "Send"
+msgstr "Gönder"
+
+#: src/tmorganizer/ui/dialogs/mailformatdlg.py
+msgid "Subject"
+msgstr "Konu"
+
+#: src/tmorganizer/ui/dialogs/mailformatdlg.py
+msgid "Notification message"
+msgstr "Bildirim mesajı"
+
+#: src/tmorganizer/ui/dialogs/mailformatdlg.py
+msgid "Preview"
+msgstr "Önizleme"
+
+#: src/tmorganizer/ui/dialogs/mailformatdlg.py
+msgid "Preview html code in browser"
+msgstr "HTML kodunu tarayıcıda önizle"
+
+#: src/tmorganizer/ui/dialogs/mailformatdlg.py
+msgid "Set defaults"
+msgstr "Varsayılana dön"
+
+#: src/tmorganizer/ui/dialogs/mailformatdlg.py
+msgid "Set default text/code"
+msgstr "Varsayılan metni/kodu ayarla"
+
+#: src/tmorganizer/ui/dialogs/mailformatdlg.py
+#, python-brace-format
+msgid ""
+"Error in line {num}:\n"
+"{error}"
+msgstr ""
+"Satır {num} hatası:\n"
+"{error}"
+
+#: src/tmorganizer/ui/dialogs/mailformatdlg.py
+#: src/tmorganizer/ui/dialogs/propdlg.py
+#: src/tmorganizer/ui/dialogs/studenteditdlg.py src/tmorganizer/ui/mainwin.py
+#: src/tmorganizer/ui/manager/mmodelmanager.py
+msgid "Error"
+msgstr "Hata"
+
+#: src/tmorganizer/ui/dialogs/nameeditdlg.py
+msgid "Last assignment"
+msgstr "Son görev"
+
+#: src/tmorganizer/ui/dialogs/nameeditdlg.py
+msgid "Common assignments"
+msgstr "Ortak görevler"
+
+#: src/tmorganizer/ui/dialogs/nameeditdlg.py
+msgid "Number of common assignments"
+msgstr "Ortak görev sayısı"
+
+#: src/tmorganizer/ui/dialogs/nameeditdlg.py
+#: src/tmorganizer/ui/dialogs/studenteditdlg.py src/tmorganizer/ui/dragging.py
+#: src/tmorganizer/ui/studentlist.py
+msgid "Group"
+msgstr "Grup"
+
+#: src/tmorganizer/ui/dialogs/nameeditdlg.py
+msgid "Assistants (Name/Type)"
+msgstr "Yardımcılar (İsim/Tür)"
+
+#: src/tmorganizer/ui/dialogs/nameeditdlg.py
+#: src/tmorganizer/ui/manager/nodemanager.py
+#: src/tmorganizer/ui/manager/studentmanager.py
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Edit"
+msgstr "Düzenle"
+
+#: src/tmorganizer/ui/dialogs/nameeditdlg.py
+msgid "Remove"
+msgstr "Kaldır"
+
+#: src/tmorganizer/ui/dialogs/nameeditdlg.py
+#: src/tmorganizer/ui/manager/studentmanager.py
+msgid "Add new student"
+msgstr "Yeni öğrenci ekle"
+
+#: src/tmorganizer/ui/dialogs/nameeditdlg.py
+msgid "Swap with"
+msgstr "Şununla değiştir"
+
+#: src/tmorganizer/ui/dialogs/nameeditdlg.py
+msgid "Select name"
+msgstr "İsim seç"
+
+#: src/tmorganizer/ui/dialogs/nameeditdlg.py
+msgid "Other operations"
+msgstr "Diğer işlemler"
+
+#: src/tmorganizer/ui/dialogs/nameeditdlg.py
+msgid "Other common assignments of student and assistant."
+msgstr "Öğrencinin ve yardımcının diğer ortak görevleri."
+
+#: src/tmorganizer/ui/dialogs/nameeditdlg.py
+msgid "Select student"
+msgstr "Öğrenci seç"
+
+#: src/tmorganizer/ui/dialogs/nameeditdlg.py
+#, python-brace-format
+msgid "Select assistant to {name}"
+msgstr "{name} için yardımcı seç"
+
+#: src/tmorganizer/ui/dialogs/nameeditdlg.py
+msgid "Select assistant"
+msgstr "Yardımcı seç"
+
+#: src/tmorganizer/ui/dialogs/nameeditdlg.py
+msgid "Student is not available at this date!"
+msgstr "Öğrenci bu tarihte müsait değil!"
+
+#: src/tmorganizer/ui/dialogs/nameeditdlg.py
+msgid "Edit participants"
+msgstr "Katılımcıları düzenle"
+
+#: src/tmorganizer/ui/dialogs/nameeditdlg.py
+#: src/tmorganizer/ui/manager/studentmanager.py
+msgid "Add a new student"
+msgstr "Yeni bir öğrenci ekle"
+
+#: src/tmorganizer/ui/dialogs/nameeditdlg.py
+#: src/tmorganizer/ui/dialogs/studyeditdlg.py
+msgid "Remove selection"
+msgstr "Seçimi kaldır"
+
+#: src/tmorganizer/ui/dialogs/nameeditdlg.py
+msgid "No names selected"
+msgstr "İsim seçilmedi"
+
+#: src/tmorganizer/ui/dialogs/nameeditdlg.py
+#, python-brace-format
+msgid "Name: {names}"
+msgid_plural "{num} names: {names}"
+msgstr[0] "İsim: {names}"
+msgstr[1] "{num} isim: {names}"
+
+#: src/tmorganizer/ui/dialogs/nodeeditdlg.py
+#, python-brace-format
+msgid "Edit meeting"
+msgid_plural "Edit {num} meetings"
+msgstr[0] "Toplantıyı düzenle"
+msgstr[1] "{num} toplantıyı düzenle"
+
+#: src/tmorganizer/ui/dialogs/nodeeditdlg.py
+#, python-brace-format
+msgid "Edit folder"
+msgid_plural "Edit {num} folder"
+msgstr[0] "Klasörü düzenle"
+msgstr[1] "{num} klasörü düzenle"
+
+#: src/tmorganizer/ui/dialogs/nodeeditdlg.py
+#, python-brace-format
+msgid "Edit assignment"
+msgid_plural "Edit {num} assignments"
+msgstr[0] "Görevi düzenle"
+msgstr[1] "{num} görevi düzenle"
+
+#: src/tmorganizer/ui/dialogs/nodeeditdlg.py
+#, python-brace-format
+msgid "Edit {num} nodes"
+msgstr "{num} düğümü düzenle"
+
+#: src/tmorganizer/ui/dialogs/nodeeditdlg.py src/tmorganizer/ui/dialogs/propdlg.py
+msgid "Description"
+msgstr "Tanım"
+
+#: src/tmorganizer/ui/dialogs/nodeeditdlg.py
+msgid "Participants"
+msgstr "Katılımcılar"
+
+#: src/tmorganizer/ui/dialogs/nodeeditdlg.py
+msgid ""
+"Date or time modification not possible.\n"
+"There is already another meeting!"
+msgstr ""
+"Tarih veya saat değiştirilemez.\n"
+"Zaten başka bir toplantı var!"
+
+#: src/tmorganizer/ui/dialogs/nodeeditdlg.py
+msgid "Date modification forbidden"
+msgstr "Tarih değişikliğine izin verilmiyor"
+
+#: src/tmorganizer/ui/dialogs/nodeeditdlg.py
+msgid "Date and Meeting type"
+msgstr "Tarih ve toplantı türü"
+
+#: src/tmorganizer/ui/dialogs/nodeeditdlg.py
+msgid "Type, Title and Length"
+msgstr "Tür, başlık ve süre"
+
+#: src/tmorganizer/ui/dialogs/nodeeditdlg.py
+msgid "Length (in minutes)"
+msgstr "Süre (dakika)"
+
+#: src/tmorganizer/ui/dialogs/nodeeditdlg.py
+msgid "Choose title from topic catalogue"
+msgstr "Başlığı konu kataloğundan seç"
+
+#: src/tmorganizer/ui/dialogs/nodeeditdlg.py
+msgid "Extra:"
+msgstr "Ek:"
+
+#: src/tmorganizer/ui/dialogs/nodeeditdlg.py
+msgid "Extra distance to the next assignment (in minutes)"
+msgstr "Sonraki göreve kadar ek ara (dakika)"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py src/tmorganizer/ui/dialogs/propdlg.py
+msgid "General"
+msgstr "Genel"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Display"
+msgstr "Görünüm"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Printing"
+msgstr "Yazdırma"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Warnings"
+msgstr "Uyarılar"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Email"
+msgstr "E-posta"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Backup"
+msgstr "Yedekleme"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Check automatically for updates"
+msgstr "Güncellemeleri otomatik denetle"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Open last project at application start"
+msgstr "Uygulama başlarken son projeyi aç"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Go to current week at opening a project"
+msgstr "Proje açılırken geçerli haftaya git"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Enable advanced scrolling"
+msgstr "Gelişmiş kaydırmayı etkinleştir"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Check write permissions in cloud folders"
+msgstr "Bulut klasörlerinde yazma izinlerini denetle"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py src/tmorganizer/ui/searchctrl.py
+msgid "Filter"
+msgstr "Filtre"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid ""
+"One definition per line (path filter and optional cloud application filter, "
+"separated by '|')"
+msgstr ""
+"Her satıra bir tanım (yol filtresi ve isteğe bağlı bulut uygulaması filtresi,"
+" '|' ile ayrılmış)"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Localization/Language"
+msgstr "Yerelleştirme/Dil"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "User interface:"
+msgstr "Kullanıcı arayüzü:"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Print templates:"
+msgstr "Yazdırma şablonları:"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Theme:"
+msgstr "Tema:"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "System"
+msgstr "Sistem"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Light"
+msgstr "Açık"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Dark"
+msgstr "Koyu"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid ""
+"This function will minimize file modification conflicts if working in\n"
+"cloud-synchronized folders. It prevents multiple users from editing\n"
+"the same file at the same time.\n"
+"\n"
+"Ensure the following conditions in order to work properly with it:\n"
+"- Internet connection is available.\n"
+"- Cloud application is running.\n"
+"- Cloud synchronization is active.\n"
+"- The folder is registered in this input box.\n"
+"\n"
+"For more infos see in the help manual."
+msgstr ""
+"Bu işlev, bulutla eşitlenen klasörlerde çalışırken dosya değişikliği\n"
+"çakışmalarını en aza indirir. Birden fazla kullanıcının aynı dosyayı\n"
+"aynı anda düzenlemesini önler.\n"
+"\n"
+"Düzgün çalışması için şu koşulları sağlayın:\n"
+"- İnternet bağlantısı var.\n"
+"- Bulut uygulaması çalışıyor.\n"
+"- Bulut eşitlemesi etkin.\n"
+"- Klasör bu giriş kutusunda kayıtlı.\n"
+"\n"
+"Daha fazla bilgi için yardım kılavuzuna bakın."
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Hide the title of meeting nodes"
+msgstr "Toplantı düğümlerinin başlığını gizle"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Time indication in the title of all assignment nodes"
+msgstr "Tüm görev düğümlerinin başlığında saati göster"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Show the title-id in all nodes if available"
+msgstr "Varsa tüm düğümlerde başlık kimliğini göster"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Details at student or assignment drag and drop"
+msgstr "Öğrenci veya görev sürükleyip bırakırken ayrıntılar"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Family name first (before the first name)"
+msgstr "Önce soyadı (addan önce)"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Fold blocked meetings"
+msgstr "Engellenen toplantıları daralt"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Fold expired meetings, after"
+msgstr "Geçmiş toplantıları daralt, süre"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "days"
+msgstr "gün"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Scope extension:"
+msgstr "Kapsam genişletme:"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "days, before and after the activated year"
+msgstr "gün, etkin yıldan önce ve sonra"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "User templates:"
+msgstr "Kullanıcı şablonları:"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py src/tmorganizer/ui/dialogs/printdlg.py
+msgid "Ignore foreground and background colours"
+msgstr "Ön plan ve arka plan renklerini yoksay"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py src/tmorganizer/ui/dialogs/printdlg.py
+msgid "Open 'Save as' dialog before printing"
+msgstr "Yazdırmadan önce 'Farklı kaydet' penceresini aç"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Show status while printing"
+msgstr "Yazdırırken durumu göster"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Close status automatically if the window loose the focus"
+msgstr "Pencere odağı kaybederse durumu otomatik kapat"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Warnings when allocating:"
+msgstr "Atama uyarıları:"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Name exist as student within the warning period"
+msgstr "İsim, uyarı süresi içinde öğrenci olarak var"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Name exist as assistant within the warning period"
+msgstr "İsim, uyarı süresi içinde yardımcı olarak var"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Family name exist as student at same day"
+msgstr "Soyadı aynı gün öğrenci olarak var"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Family name exist as assistant at same day"
+msgstr "Soyadı aynı gün yardımcı olarak var"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Allocation note for student"
+msgstr "Öğrenci için atama notu"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Allocation note for assistant"
+msgstr "Yardımcı için atama notu"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "When swapping assignments"
+msgstr "Görevler değiştirilirken"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "For already allocated names"
+msgstr "Zaten atanmış isimler için"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "In the Assignment-Edit-Dialog"
+msgstr "Görev düzenleme penceresinde"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Ignore allocation notes at new-allocating"
+msgstr "Yeni atamalarda atama notlarını yoksay"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Warning period:"
+msgstr "Uyarı süresi:"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "days, before and after allocation"
+msgstr "gün, atamadan önce ve sonra"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "My e-mail account"
+msgstr "E-posta hesabım"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Your name:"
+msgstr "Adınız:"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "E-Mail address:"
+msgstr "E-posta adresi:"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "SMTP-server:"
+msgstr "SMTP sunucusu:"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "The Outgoing SMTP-server"
+msgstr "Giden SMTP sunucusu"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Port:"
+msgstr "Port:"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "The password (stored encrypted in the local user directory)"
+msgstr "Parola (yerel kullanıcı dizininde şifreli saklanır)"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Check period for pending notifications:"
+msgstr "Bekleyen bildirimler için denetim süresi:"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Maximal"
+msgstr "En fazla"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "days, before assignment"
+msgstr "gün, görevden önce"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Signalize pending notifications in the toolbar"
+msgstr "Bekleyen bildirimleri araç çubuğunda göster"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Attach an iCalendar (.ics) information"
+msgstr "iCalendar (.ics) bilgisi ekle"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Edit message"
+msgstr "Mesajı düzenle"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Show report"
+msgstr "Raporu göster"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Edit e-mail notification format"
+msgstr "E-posta bildirim biçimini düzenle"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Backup directories"
+msgstr "Yedekleme dizinleri"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid ""
+"Info: Each line represents a new backup directory. If you set no directories,"
+" no backup will be created. Relative paths are possible; they refer to the "
+"user folder."
+msgstr ""
+"Bilgi: Her satır yeni bir yedekleme dizinini temsil eder. Dizin "
+"belirtmezseniz yedek oluşturulmaz. Göreli yollar kullanılabilir; bunlar "
+"kullanıcı klasörüne göredir."
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Maximum backups per file:"
+msgstr "Dosya başına en fazla yedek:"
+
+#: src/tmorganizer/ui/dialogs/optdlg.py
+msgid "Create backup also at closing"
+msgstr "Kapatırken de yedek oluştur"
+
+#: src/tmorganizer/ui/dialogs/pastedlg.py
+msgid "Title:"
+msgstr "Başlık:"
+
+#: src/tmorganizer/ui/dialogs/pastedlg.py
+msgid "New node"
+msgstr "Yeni düğüm"
+
+#: src/tmorganizer/ui/dialogs/pastedlg.py
+msgid "Amount of nodes"
+msgstr "Düğüm sayısı"
+
+#: src/tmorganizer/ui/dialogs/pastedlg.py
+msgid "Folder node"
+msgstr "Klasör düğümü"
+
+#: src/tmorganizer/ui/dialogs/pastedlg.py
+msgid "Assignment node"
+msgstr "Görev düğümü"
+
+#: src/tmorganizer/ui/dialogs/pastedlg.py
+msgid "<before>"
+msgstr "<önce>"
+
+#: src/tmorganizer/ui/dialogs/pastedlg.py
+msgid "<in>"
+msgstr "<içinde>"
+
+#: src/tmorganizer/ui/dialogs/pastedlg.py
+msgid "<after>"
+msgstr "<sonra>"
+
+#: src/tmorganizer/ui/dialogs/printdlg.py
+msgid "Templates"
+msgstr "Şablonlar"
+
+#: src/tmorganizer/ui/dialogs/printdlg.py
+msgid "Output path"
+msgstr "Çıktı yolu"
+
+#: src/tmorganizer/ui/dialogs/printdlg.py src/tmorganizer/ui/mainwin.py
+msgid "Meetings"
+msgstr "Toplantılar"
+
+#: src/tmorganizer/ui/dialogs/printdlg.py
+msgid "Single nodes"
+msgstr "Tek düğümler"
+
+#: src/tmorganizer/ui/dialogs/printdlg.py
+msgid "Selection priority"
+msgstr "Seçim önceliği"
+
+#: src/tmorganizer/ui/dialogs/printdlg.py
+msgid "Assignment type priority"
+msgstr "Görev türü önceliği"
+
+#: src/tmorganizer/ui/dialogs/printdlg.py
+msgid "Narrow down the printed assignment types"
+msgstr "Yazdırılacak görev türlerini sınırla"
+
+#: src/tmorganizer/ui/dialogs/printdlg.py
+msgid "Clear the selection history"
+msgstr "Seçim geçmişini temizle"
+
+#: src/tmorganizer/ui/dialogs/printdlg.py
+msgid "Show/hide extra options"
+msgstr "Ek seçenekleri göster/gizle"
+
+#: src/tmorganizer/ui/dialogs/printdlg.py src/tmorganizer/ui/mainwin.py
+#: src/tmorganizer/ui/manager/nodemanager.py
+#: src/tmorganizer/ui/manager/studentmanager.py
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Print"
+msgstr "Yazdır"
+
+#: src/tmorganizer/ui/dialogs/printdlg.py
+msgid "Edit output path"
+msgstr "Çıktı yolunu düzenle"
+
+#: src/tmorganizer/ui/dialogs/printdlg.py
+msgid "From current selection"
+msgstr "Geçerli seçimden"
+
+#: src/tmorganizer/ui/dialogs/printdlg.py
+msgid "Complete"
+msgstr "Tamamı"
+
+#: src/tmorganizer/ui/dialogs/printdlg.py
+msgid "Clear the selection history?"
+msgstr "Seçim geçmişi temizlensin mi?"
+
+#: src/tmorganizer/ui/dialogs/printdlg.py
+msgid "Clear?"
+msgstr "Temizlensin mi?"
+
+#: src/tmorganizer/ui/dialogs/printdlg.py
+msgid "You must select a template!"
+msgstr "Bir şablon seçmelisiniz!"
+
+#: src/tmorganizer/ui/dialogs/printdlg.py src/tmorganizer/ui/manager/nodemanager.py
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Print range"
+msgstr "Yazdırma aralığı"
+
+#: src/tmorganizer/ui/dialogs/printdlg.py
+msgid "Path:"
+msgstr "Yol:"
+
+#: src/tmorganizer/ui/dialogs/printdlg.py
+msgid "If empty, a temporary path is used"
+msgstr "Boşsa geçici bir yol kullanılır"
+
+#: src/tmorganizer/ui/dialogs/propdlg.py
+msgid "Edit project properties"
+msgstr "Proje özelliklerini düzenle"
+
+#: src/tmorganizer/ui/dialogs/propdlg.py
+msgid "Categories"
+msgstr "Kategoriler"
+
+#: src/tmorganizer/ui/dialogs/propdlg.py src/tmorganizer/ui/dialogs/studyeditdlg.py
+msgid "Studies"
+msgstr "Dersler"
+
+#: src/tmorganizer/ui/dialogs/propdlg.py src/tmorganizer/ui/dialogs/topicdlg.py
+msgid "Topics"
+msgstr "Konular"
+
+#: src/tmorganizer/ui/dialogs/propdlg.py
+msgid "Notes"
+msgstr "Notlar"
+
+#: src/tmorganizer/ui/dialogs/propdlg.py src/tmorganizer/ui/studentlist.py
+msgid "Congregation"
+msgstr "Cemaat"
+
+#: src/tmorganizer/ui/dialogs/propdlg.py
+msgid "Items in blue colour are standard values!"
+msgstr "Mavi renkli öğeler standart değerlerdir!"
+
+#: src/tmorganizer/ui/dialogs/propdlg.py
+msgid "Add new item"
+msgstr "Yeni öğe ekle"
+
+#: src/tmorganizer/ui/dialogs/propdlg.py
+msgid "Rename item"
+msgstr "Öğeyi yeniden adlandır"
+
+#: src/tmorganizer/ui/dialogs/propdlg.py
+msgid "Delete items"
+msgstr "Öğeleri sil"
+
+#: src/tmorganizer/ui/dialogs/propdlg.py
+msgid "Add student group"
+msgstr "Öğrenci grubu ekle"
+
+#: src/tmorganizer/ui/dialogs/propdlg.py
+msgid "Add assignment type"
+msgstr "Görev türü ekle"
+
+#: src/tmorganizer/ui/dialogs/propdlg.py
+msgid "Add assistant type"
+msgstr "Yardımcı türü ekle"
+
+#: src/tmorganizer/ui/dialogs/propdlg.py
+msgid "Student groups"
+msgstr "Öğrenci grupları"
+
+#: src/tmorganizer/ui/dialogs/propdlg.py
+msgid "Assignment types"
+msgstr "Görev türleri"
+
+#: src/tmorganizer/ui/dialogs/propdlg.py
+msgid "Assistant types"
+msgstr "Yardımcı türleri"
+
+#: src/tmorganizer/ui/dialogs/propdlg.py
+#: src/tmorganizer/ui/manager/mmodelmanager.py
+msgid "The item exist already!"
+msgstr "Öğe zaten var!"
+
+#: src/tmorganizer/ui/dialogs/propdlg.py
+msgid "Rename student group"
+msgstr "Öğrenci grubunu yeniden adlandır"
+
+#: src/tmorganizer/ui/dialogs/propdlg.py
+msgid "Rename assignment type"
+msgstr "Görev türünü yeniden adlandır"
+
+#: src/tmorganizer/ui/dialogs/propdlg.py
+msgid "Rename assistant type"
+msgstr "Yardımcı türünü yeniden adlandır"
+
+#: src/tmorganizer/ui/dialogs/propdlg.py
+#, python-brace-format
+msgid "Delete item?"
+msgid_plural "Delete {num} items?"
+msgstr[0] "Öğe silinsin mi?"
+msgstr[1] "{num} öğe silinsin mi?"
+
+#: src/tmorganizer/ui/dialogs/propdlg.py
+msgid "Delete items?"
+msgstr "Öğeler silinsin mi?"
+
+#: src/tmorganizer/ui/dialogs/propdlg.py
+msgid "Define one study per line!"
+msgstr "Her satıra bir ders yazın!"
+
+#: src/tmorganizer/ui/dialogs/propdlg.py
+msgid "Tidy up and trim pasted studies"
+msgstr "Yapıştırılan dersleri düzenle ve kırp"
+
+#: src/tmorganizer/ui/dialogs/propdlg.py
+msgid "Add new category"
+msgstr "Yeni kategori ekle"
+
+#: src/tmorganizer/ui/dialogs/propdlg.py
+msgid "Rename category"
+msgstr "Kategoriyi yeniden adlandır"
+
+#: src/tmorganizer/ui/dialogs/propdlg.py
+msgid "Delete category"
+msgstr "Kategoriyi sil"
+
+#: src/tmorganizer/ui/dialogs/propdlg.py
+msgid "Define one topic per line!"
+msgstr "Her satıra bir konu yazın!"
+
+#: src/tmorganizer/ui/dialogs/propdlg.py
+msgid "Tidy up and trim pasted topics"
+msgstr "Yapıştırılan konuları düzenle ve kırp"
+
+#: src/tmorganizer/ui/dialogs/propdlg.py
+msgid "The category exist already!"
+msgstr "Kategori zaten var!"
+
+#: src/tmorganizer/ui/dialogs/propdlg.py
+msgid "Really delete the category?"
+msgstr "Kategori gerçekten silinsin mi?"
+
+#: src/tmorganizer/ui/dialogs/propdlg.py
+msgid "Delete category?"
+msgstr "Kategori silinsin mi?"
+
+#: src/tmorganizer/ui/dialogs/propdlg.py
+msgid "Show existing notes always when the project opens"
+msgstr "Proje açıldığında mevcut notları her zaman göster"
+
+#: src/tmorganizer/ui/dialogs/renamedlg.py
+#: src/tmorganizer/ui/dialogs/studenteditdlg.py
+msgid "Name:"
+msgstr "İsim:"
+
+#: src/tmorganizer/ui/dialogs/studenteditdlg.py
+msgctxt "Singular"
+msgid "Edit student"
+msgstr "Öğrenciyi düzenle"
+
+#: src/tmorganizer/ui/dialogs/studenteditdlg.py
+msgid "Allocation"
+msgstr "Atama"
+
+#: src/tmorganizer/ui/dialogs/studenteditdlg.py
+#, python-brace-format
+msgid "Edit student"
+msgid_plural "Edit {num} students"
+msgstr[0] "Öğrenciyi düzenle"
+msgstr[1] "{num} öğrenciyi düzenle"
+
+#: src/tmorganizer/ui/dialogs/studenteditdlg.py
+msgid "Student has no name!"
+msgstr "Öğrencinin adı yok!"
+
+#: src/tmorganizer/ui/dialogs/studenteditdlg.py
+msgid "Student exists already!"
+msgstr "Öğrenci zaten var!"
+
+#: src/tmorganizer/ui/dialogs/studenteditdlg.py
+msgid ""
+"Student name would changed.\n"
+"Synchronize affected assignments?"
+msgstr ""
+"Öğrencinin adı değiştirildi.\n"
+"Etkilenen görevler eşitlensin mi?"
+
+#: src/tmorganizer/ui/dialogs/studenteditdlg.py
+msgid "Synchronize?"
+msgstr "Eşitlensin mi?"
+
+#: src/tmorganizer/ui/dialogs/studenteditdlg.py
+msgid "Firstname:"
+msgstr "Ad:"
+
+#: src/tmorganizer/ui/dialogs/studenteditdlg.py
+msgid "Abbr.:"
+msgstr "Kıs.:"
+
+#: src/tmorganizer/ui/dialogs/studenteditdlg.py
+msgid "Auto-generate abbreviated firstname"
+msgstr "Kısaltılmış adı otomatik oluştur"
+
+#: src/tmorganizer/ui/dialogs/studenteditdlg.py
+msgid "Male"
+msgstr "Erkek"
+
+#: src/tmorganizer/ui/dialogs/studenteditdlg.py
+msgid "Female"
+msgstr "Kadın"
+
+#: src/tmorganizer/ui/dialogs/studenteditdlg.py
+msgid "Congregation:"
+msgstr "Cemaat:"
+
+#: src/tmorganizer/ui/dialogs/studenteditdlg.py src/tmorganizer/ui/studentlist.py
+msgid "Extern"
+msgstr "Harici"
+
+#: src/tmorganizer/ui/dialogs/studenteditdlg.py
+msgid "Student is considered to be from another congregation."
+msgstr "Öğrenci başka bir cemaatten sayılır."
+
+#: src/tmorganizer/ui/dialogs/studenteditdlg.py
+msgid "Apply the congregation from project properties"
+msgstr "Proje özelliklerindeki cemaati uygula"
+
+#: src/tmorganizer/ui/dialogs/studenteditdlg.py
+msgid "Phone no.:"
+msgstr "Telefon no.:"
+
+#: src/tmorganizer/ui/dialogs/studenteditdlg.py
+msgid "E-Mail:"
+msgstr "E-posta:"
+
+#: src/tmorganizer/ui/dialogs/studenteditdlg.py
+msgid "Comment:"
+msgstr "Açıklama:"
+
+#: src/tmorganizer/ui/dialogs/studenteditdlg.py
+msgid "(Note: The selection should not be contradictory!)"
+msgstr "(Not: Seçim çelişkili olmamalıdır!)"
+
+#: src/tmorganizer/ui/dialogs/studenteditdlg.py
+msgid "Student mode:"
+msgstr "Öğrenci modu:"
+
+#: src/tmorganizer/ui/dialogs/studenteditdlg.py
+msgid "Priority:"
+msgstr "Öncelik:"
+
+#: src/tmorganizer/ui/dialogs/studenteditdlg.py
+msgid "Allocation note:"
+msgstr "Atama notu:"
+
+#: src/tmorganizer/ui/dialogs/studentimportdlg.py
+msgid "Firstname"
+msgstr "Ad"
+
+#: src/tmorganizer/ui/dialogs/studentimportdlg.py src/tmorganizer/ui/studentlist.py
+msgid "Phone no."
+msgstr "Telefon no."
+
+#: src/tmorganizer/ui/dialogs/studentimportdlg.py src/tmorganizer/ui/studentlist.py
+msgid "E-Mail"
+msgstr "E-posta"
+
+#: src/tmorganizer/ui/dialogs/studentimportdlg.py
+msgid "Import mode:"
+msgstr "İçe aktarma modu:"
+
+#: src/tmorganizer/ui/dialogs/studentimportdlg.py
+msgid "Select the desired values and define the import mode with the buttons"
+msgstr "İstenen değerleri seçin ve düğmelerle içe aktarma modunu belirleyin"
+
+#: src/tmorganizer/ui/dialogs/studentimportdlg.py
+msgid "Allocate the value new if blank"
+msgstr "Boşsa yeni değeri ata"
+
+#: src/tmorganizer/ui/dialogs/studentimportdlg.py
+msgid "Replace"
+msgstr "Değiştir"
+
+#: src/tmorganizer/ui/dialogs/studentimportdlg.py
+msgid "Replace the old value with the new value"
+msgstr "Eski değeri yeni değerle değiştir"
+
+#: src/tmorganizer/ui/dialogs/studentimportdlg.py
+msgid "Combine"
+msgstr "Birleştir"
+
+#: src/tmorganizer/ui/dialogs/studentimportdlg.py
+msgid "Combine the old value with the new value"
+msgstr "Eski değeri yeni değerle birleştir"
+
+#: src/tmorganizer/ui/dialogs/studentimportdlg.py
+msgid "Ignore"
+msgstr "Yoksay"
+
+#: src/tmorganizer/ui/dialogs/studentimportdlg.py
+msgid "Ignore the value"
+msgstr "Değeri yoksay"
+
+#: src/tmorganizer/ui/dialogs/studentimportdlg.py
+msgid "No relevant data marked. There is currently nothing to import!"
+msgstr "İlgili veri işaretlenmedi. Şu anda içe aktarılacak bir şey yok!"
+
+#: src/tmorganizer/ui/dialogs/studentimportdlg.py
+msgid "Nothing to import"
+msgstr "İçe aktarılacak bir şey yok"
+
+#: src/tmorganizer/ui/dialogs/studentimportdlg.py
+msgid "Would you really reset and reload all data?"
+msgstr "Tüm veriler gerçekten sıfırlanıp yeniden yüklensin mi?"
+
+#: src/tmorganizer/ui/dialogs/studentimportdlg.py
+msgid "Reload data?"
+msgstr "Veriler yeniden yüklensin mi?"
+
+#: src/tmorganizer/ui/dialogs/studyeditdlg.py
+#: src/tmorganizer/ui/dialogs/topicdlg.py
+msgid "Counter"
+msgstr "Sayaç"
+
+#: src/tmorganizer/ui/dialogs/studyeditdlg.py
+#: src/tmorganizer/ui/dialogs/topicdlg.py
+msgid "Last date"
+msgstr "Son tarih"
+
+#: src/tmorganizer/ui/dialogs/studyeditdlg.py
+#, python-brace-format
+msgid "Edit study for {name}"
+msgstr "{name} için dersi düzenle"
+
+#: src/tmorganizer/ui/dialogs/studyeditdlg.py
+msgid "Study source"
+msgstr "Ders kaynağı"
+
+#: src/tmorganizer/ui/dialogs/studyeditdlg.py
+msgid "Point:"
+msgstr "Nokta:"
+
+#: src/tmorganizer/ui/dialogs/topicdlg.py
+msgid "Id"
+msgstr "Kimlik"
+
+#: src/tmorganizer/ui/dialogs/topicdlg.py
+msgid "Topic"
+msgstr "Konu"
+
+#: src/tmorganizer/ui/dialogs/topicdlg.py
+msgid "Topic catalogue - Choose a default topic"
+msgstr "Konu kataloğu - Standart konu seç"
+
+#: src/tmorganizer/ui/dialogs/topicdlg.py
+msgid "Meeting context and Topic category"
+msgstr "Toplantı bağlamı ve konu kategorisi"
+
+#: src/tmorganizer/ui/dialogs/topicdlg.py src/tmorganizer/ui/mainwin.py
+#: src/tmorganizer/ui/manager/nodemanager.py
+msgid "Meeting context"
+msgstr "Toplantı bağlamı"
+
+#: src/tmorganizer/ui/dialogs/topicdlg.py
+msgid "Number and date are based on the selected meeting context."
+msgstr "Sayı ve tarih, seçilen toplantı bağlamına dayanır."
+
+#: src/tmorganizer/ui/dialogs/topicdlg.py
+msgid "Topic catalogue - Allocated default topics"
+msgstr "Konu kataloğu - Atanmış standart konular"
+
+#: src/tmorganizer/ui/dialogs/topicdlg.py src/tmorganizer/ui/mainwin.py
+#: src/tmorganizer/ui/manager/absencemanager.py
+#: src/tmorganizer/ui/manager/blockermanager.py
+#: src/tmorganizer/ui/manager/mmodelmanager.py
+#: src/tmorganizer/ui/manager/nodemanager.py
+#: src/tmorganizer/ui/manager/studentmanager.py
+msgid "Close"
+msgstr "Kapat"
+
+#: src/tmorganizer/ui/dragging.py
+msgid "Not in student list!"
+msgstr "Öğrenci listesinde yok!"
+
+#: src/tmorganizer/ui/dragging.py
+msgid "Allocation:"
+msgstr "Atama:"
+
+#: src/tmorganizer/ui/dragging.py src/tmorganizer/ui/studentlist.py
+msgid "Priority"
+msgstr "Öncelik"
+
+#: src/tmorganizer/ui/dragging.py
+msgid "Absences"
+msgstr "Yokluklar"
+
+#: src/tmorganizer/ui/dragging.py
+msgid "Message"
+msgstr "Mesaj"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "File"
+msgstr "Dosya"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "New..."
+msgstr "Yeni..."
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Open..."
+msgstr "Aç..."
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Save"
+msgstr "Kaydet"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Save as..."
+msgstr "Farklı kaydet..."
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Project info..."
+msgstr "Proje bilgisi..."
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Project properties..."
+msgstr "Proje özellikleri..."
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Exit"
+msgstr "Çıkış"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Blockers..."
+msgstr "Blokerler..."
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Models..."
+msgstr "Modeller..."
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Add new meetings..."
+msgstr "Yeni toplantılar ekle..."
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Import LM-Meetings from .epub"
+msgstr "Hayat ve Hizmet İbadetlerini .epub'dan içe aktar"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Assignments"
+msgstr "Görevler"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Manage..."
+msgstr "Yönet..."
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Topic catalogue..."
+msgstr "Konu kataloğu..."
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Absences..."
+msgstr "Yokluklar..."
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Import from other project..."
+msgstr "Başka projeden içe aktar..."
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "View"
+msgstr "Görünüm"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Layout 1"
+msgstr "Düzen 1"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Layout 2"
+msgstr "Düzen 2"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Layout 3"
+msgstr "Düzen 3"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Layout 4"
+msgstr "Düzen 4"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Layout 5"
+msgstr "Düzen 5"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Layout 6"
+msgstr "Düzen 6"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Layout 7"
+msgstr "Düzen 7"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Layout free configurable"
+msgstr "Serbestçe ayarlanabilir düzen"
+
+#: src/tmorganizer/ui/mainwin.py src/tmorganizer/ui/manager/studentmanager.py
+msgid "Show details"
+msgstr "Ayrıntıları göster"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Show grid style"
+msgstr "Kılavuz çizgilerini göster"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Show zebra style"
+msgstr "Zebra desenini göster"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Extras"
+msgstr "Ekstralar"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Settings..."
+msgstr "Ayarlar..."
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Export NWScheduler Csv-files..."
+msgstr "NWScheduler CSV dosyalarını dışa aktar..."
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Info"
+msgstr "Bilgi"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Help"
+msgstr "Yardım"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Changelog"
+msgstr "Değişiklik günlüğü"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "User directory"
+msgstr "Kullanıcı dizini"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Application directory"
+msgstr "Uygulama dizini"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Homepage"
+msgstr "Web sitesi"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Check for updates..."
+msgstr "Güncellemeleri denetle..."
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Jw.org"
+msgstr "Jw.org"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "About"
+msgstr "Hakkında"
+
+#: src/tmorganizer/ui/mainwin.py src/tmorganizer/ui/manager/nodemanager.py
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Print..."
+msgstr "Yazdır..."
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Send pending notifications..."
+msgstr "Bekleyen bildirimleri gönder..."
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Fold/unfold tree"
+msgstr "Ağacı daralt/genişlet"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Select the current week"
+msgstr "Geçerli haftayı seç"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Choose search columns"
+msgstr "Arama sütunlarını seç"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Meeting filter (apply with ENTER for searching)"
+msgstr "Toplantı filtresi (aramak için ENTER'a basın)"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Search:"
+msgstr "Ara:"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Mark all matches"
+msgstr "Tüm eşleşmeleri işaretle"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Previous match"
+msgstr "Önceki eşleşme"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Next match"
+msgstr "Sonraki eşleşme"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "The current user"
+msgstr "Geçerli kullanıcı"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Write permissions"
+msgstr "Yazma izinleri"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Main toolbar"
+msgstr "Ana araç çubuğu"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Set user name"
+msgstr "Kullanıcı adını belirle"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Retry check"
+msgstr "Denetimi yinele"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Force release"
+msgstr "Serbest bırakmaya zorla"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Before retrying the check, the project will be reloaded automatically."
+msgstr "Denetim yinelenmeden önce proje otomatik olarak yeniden yüklenir."
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Are you really sure to release the TMO-Project for writing?"
+msgstr "TMO projesini yazma için serbest bırakmak istediğinizden emin misiniz?"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid ""
+"It can lead to data loss if another person had opened\n"
+"the project at the same time!"
+msgstr ""
+"Başka biri projeyi aynı anda açtıysa\n"
+"veri kaybı olabilir!"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "You had released the write permissions by hand!"
+msgstr "Yazma izinlerini elle serbest bıraktınız!"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Project info"
+msgstr "Proje bilgisi"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Settings"
+msgstr "Ayarlar"
+
+#: src/tmorganizer/ui/mainwin.py
+#, python-brace-format
+msgid ""
+"You have chosen a different language.\n"
+"The new language is used after restarting the {app}."
+msgstr ""
+"Farklı bir dil seçtiniz.\n"
+"Yeni dil, {app} yeniden başlatıldıktan sonra kullanılır."
+
+#: src/tmorganizer/ui/mainwin.py
+msgid ""
+"The system locale of this language is not installed.\n"
+"Dates are shown in the format of the system."
+msgstr ""
+"Bu dilin sistem yerel ayarı yüklü değil.\n"
+"Tarihler sistemin biçiminde gösterilir."
+
+#: src/tmorganizer/ui/mainwin.py
+#, python-brace-format
+msgid ""
+"You have chosen a different theme.\n"
+"The new theme is used after restarting the {app}."
+msgstr ""
+"Farklı bir tema seçtiniz.\n"
+"Yeni tema, {app} yeniden başlatıldıktan sonra kullanılır."
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Close opened TMO-Project?"
+msgstr "Açık TMO projesi kapatılsın mı?"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Close?"
+msgstr "Kapatılsın mı?"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "*New TMO-Project"
+msgstr "*Yeni TMO projesi"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Open TMO-Project"
+msgstr "TMO projesi aç"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Save TMO-Project as"
+msgstr "TMO projesini farklı kaydet"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "This TMO-Project exist already. Overwrite?"
+msgstr "Bu TMO projesi zaten var. Üzerine yazılsın mı?"
+
+#: src/tmorganizer/ui/mainwin.py src/tmorganizer/ui/manager/absencemanager.py
+#: src/tmorganizer/ui/manager/blockermanager.py
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Overwrite?"
+msgstr "Üzerine yazılsın mı?"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Select until end"
+msgstr "Sona kadar seç"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Select all open weeks"
+msgstr "Gelecek haftaların tümünü seç"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Select all open, occupied weeks"
+msgstr "Gelecek dolu haftaların tümünü seç"
+
+#: src/tmorganizer/ui/mainwin.py src/tmorganizer/ui/manager/nodemanager.py
+#: src/tmorganizer/ui/manager/studentmanager.py
+msgid "Columns"
+msgstr "Sütunlar"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Import students from TMO-Project"
+msgstr "TMO projesinden öğrencileri içe aktar"
+
+#: src/tmorganizer/ui/mainwin.py src/tmorganizer/ui/manager/studentmanager.py
+#, python-brace-format
+msgid "add one new"
+msgid_plural "add {num} new"
+msgstr[0] "bir yeni ekle"
+msgstr[1] "{num} yeni ekle"
+
+#: src/tmorganizer/ui/mainwin.py
+#, python-brace-format
+msgid "overwrite one existing"
+msgid_plural "overwrite {num} existing"
+msgstr[0] "mevcut birinin üzerine yaz"
+msgstr[1] "mevcut {num} tanesinin üzerine yaz"
+
+#: src/tmorganizer/ui/mainwin.py src/tmorganizer/ui/manager/studentmanager.py
+msgid "Select, which students you want to import ..."
+msgstr "İçe aktarmak istediğiniz öğrencileri seçin ..."
+
+#: src/tmorganizer/ui/mainwin.py src/tmorganizer/ui/manager/studentmanager.py
+msgid "Import choice"
+msgstr "İçe aktarma seçimi"
+
+#: src/tmorganizer/ui/mainwin.py src/tmorganizer/ui/manager/studentmanager.py
+msgid "Import error"
+msgstr "İçe aktarma hatası"
+
+#: src/tmorganizer/ui/mainwin.py src/tmorganizer/ui/manager/studentmanager.py
+#, python-brace-format
+msgid "Imported students: {add} added and {mod} updated!"
+msgstr "İçe aktarılan öğrenciler: {add} eklendi, {mod} güncellendi!"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Import Meetings from csv-file"
+msgstr "Toplantıları CSV dosyasından içe aktar"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Import Life and Ministry Meetings"
+msgstr "Hayatımız ve Hizmetimiz İbadetlerini içe aktar"
+
+#: src/tmorganizer/ui/mainwin.py
+#, python-brace-format
+msgid "Please contact the author of {app} in case of unsolvable problems."
+msgstr "Çözülemeyen sorunlarda lütfen {app} yazarıyla iletişime geçin."
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Import error:"
+msgstr "İçe aktarma hatası:"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Import meetings"
+msgstr "Toplantıları içe aktar"
+
+#: src/tmorganizer/ui/mainwin.py
+#, python-brace-format
+msgid "Imported meetings: {add} added and {mod} updated!"
+msgstr "İçe aktarılan toplantılar: {add} eklendi, {mod} güncellendi!"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Meeting import report"
+msgstr "Toplantı içe aktarma raporu"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Select an export directory for the csv-files"
+msgstr "CSV dosyaları için bir dışa aktarma dizini seçin"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "No pending notifications!"
+msgstr "Bekleyen bildirim yok!"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Checking for updates"
+msgstr "Güncellemeler denetleniyor"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Wait until update check is finished ..."
+msgstr "Güncelleme denetimi bitene kadar bekleyin ..."
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "The update check has failed!"
+msgstr "Güncelleme denetimi başarısız oldu!"
+
+#: src/tmorganizer/ui/mainwin.py
+#, python-brace-format
+msgid ""
+"No new version found!\n"
+"The {app} is up to date."
+msgstr ""
+"Yeni sürüm bulunamadı!\n"
+"{app} güncel."
+
+#: src/tmorganizer/ui/mainwin.py
+#, python-brace-format
+msgid ""
+"There is an update for the {app} available!\n"
+"You can download it from the homepage."
+msgstr ""
+"{app} için bir güncelleme var!\n"
+"Web sitesinden indirebilirsiniz."
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Update info"
+msgstr "Güncelleme bilgisi"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Auto-update"
+msgstr "Otomatik güncelleme"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "The new version will be installed. Please wait until it is downloaded..."
+msgstr "Yeni sürüm yüklenecek. Lütfen indirilene kadar bekleyin..."
+
+#: src/tmorganizer/ui/mainwin.py
+msgid ""
+"The auto-update process failed!\n"
+"Please try to download and install it manually."
+msgstr ""
+"Otomatik güncelleme başarısız oldu!\n"
+"Lütfen elle indirip yüklemeyi deneyin."
+
+#: src/tmorganizer/ui/mainwin.py
+#, python-brace-format
+msgid "About {app}"
+msgstr "{app} hakkında"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Auto detect language..."
+msgstr "Dili otomatik algıla..."
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Backup creation error:"
+msgstr "Yedek oluşturma hatası:"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Backup error"
+msgstr "Yedekleme hatası"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "No students in the list!"
+msgstr "Listede öğrenci yok!"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid ""
+"No selection in the Meeting tree.\n"
+"Please select at least one object!"
+msgstr ""
+"Toplantı ağacında seçim yok.\n"
+"Lütfen en az bir nesne seçin!"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Wait until allocating is finished ..."
+msgstr "Atama bitene kadar bekleyin ..."
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Multi-Allocate progress"
+msgstr "Çoklu atama ilerlemesi"
+
+#: src/tmorganizer/ui/mainwin.py
+#, python-brace-format
+msgid "{msg} [{num} of {max} nodes]"
+msgstr "{msg} [{num} / {max} düğüm]"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "No matching student found!"
+msgstr "Uygun öğrenci bulunamadı!"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "End of selection reached!"
+msgstr "Seçimin sonuna ulaşıldı!"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Start of selection reached!"
+msgstr "Seçimin başına ulaşıldı!"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "and"
+msgstr "ve"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "or"
+msgstr "veya"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "intern"
+msgstr "dahili"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "extern"
+msgstr "harici"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "All groups"
+msgstr "Tüm gruplar"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Male students"
+msgstr "Erkek öğrenciler"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Female students"
+msgstr "Kadın öğrenciler"
+
+#: src/tmorganizer/ui/mainwin.py
+#, python-brace-format
+msgid "Assignments [{num}, {name}]"
+msgstr "Görevler [{num}, {name}]"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Unspecific selection"
+msgstr "Belirsiz seçim"
+
+#: src/tmorganizer/ui/mainwin.py
+#, python-brace-format
+msgid "Details [{title}]"
+msgstr "Ayrıntılar [{title}]"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Assignments [Unspecific selection]"
+msgstr "Görevler [Belirsiz seçim]"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Details [Unspecific selection]"
+msgstr "Ayrıntılar [Belirsiz seçim]"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Save opened TMO-Project?"
+msgstr "Açık TMO projesi kaydedilsin mi?"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Save?"
+msgstr "Kaydedilsin mi?"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "There is no meeting in current week!"
+msgstr "Geçerli haftada toplantı yok!"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "Note"
+msgstr "Not"
+
+#: src/tmorganizer/ui/mainwin.py src/tmorganizer/ui/manager/nodemanager.py
+msgid "Match case"
+msgstr "Büyük/küçük harf eşleştir"
+
+#: src/tmorganizer/ui/mainwin.py src/tmorganizer/ui/manager/nodemanager.py
+msgid "Inverse"
+msgstr "Ters"
+
+#: src/tmorganizer/ui/mainwin.py
+#, python-brace-format
+msgid "[{num} match, {mode}]"
+msgid_plural "[{num} matches, {mode}]"
+msgstr[0] "[{num} eşleşme, {mode}]"
+msgstr[1] "[{num} eşleşme, {mode}]"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "in all"
+msgstr "tümünde"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "in open"
+msgstr "gelecektekilerde"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "until end"
+msgstr "sona kadar"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid ""
+"The TMO-Project is opened only in read mode.\n"
+"Subsequent modifications cannot be saved!"
+msgstr ""
+"TMO projesi yalnızca okuma modunda açıldı.\n"
+"Sonraki değişiklikler kaydedilemez!"
+
+#: src/tmorganizer/ui/mainwin.py
+msgid "The TMO-Project has not yet been saved."
+msgstr "TMO projesi henüz kaydedilmedi."
+
+#: src/tmorganizer/ui/mainwin.py
+msgid ""
+"The checking of write permissions in cloud folders\n"
+"is disabled in the settings."
+msgstr ""
+"Bulut klasörlerinde yazma izni denetimi\n"
+"ayarlarda devre dışı."
+
+#: src/tmorganizer/ui/mainwin.py
+msgid ""
+"The checking of write permissions in cloud folders\n"
+"is not active on this TMO-Project path."
+msgstr ""
+"Bulut klasörlerinde yazma izni denetimi\n"
+"bu TMO projesinin yolu için etkin değil."
+
+#: src/tmorganizer/ui/mainwin.py
+#, python-brace-format
+msgid ""
+"No running process does match the filter '{cloud_app}'.\n"
+"Please check if the cloud application is running."
+msgstr ""
+"Çalışan hiçbir işlem '{cloud_app}' filtresiyle eşleşmiyor.\n"
+"Lütfen bulut uygulamasının çalışıp çalışmadığını kontrol edin."
+
+#: src/tmorganizer/ui/mainwin.py
+msgid ""
+"It seems there is no cloud access. Please check\n"
+"your internet connection."
+msgstr ""
+"Buluta erişim yok gibi görünüyor. Lütfen\n"
+"internet bağlantınızı kontrol edin."
+
+#: src/tmorganizer/ui/mainwin.py
+#, python-brace-format
+msgid ""
+"This TMO-Project is already opened by:\n"
+"{user}"
+msgstr ""
+"Bu TMO projesini zaten açan kullanıcı:\n"
+"{user}"
+
+#: src/tmorganizer/ui/mainwin.py
+#, python-brace-format
+msgid "The {app} is already opened!"
+msgstr "{app} zaten açık!"
+
+#: src/tmorganizer/ui/manager/absencemanager.py
+msgid "Manage absences"
+msgstr "Yoklukları yönet"
+
+#: src/tmorganizer/ui/manager/absencemanager.py
+msgid "Add new absences"
+msgstr "Yeni yokluklar ekle"
+
+#: src/tmorganizer/ui/manager/absencemanager.py
+msgid "Edit absences"
+msgstr "Yoklukları düzenle"
+
+#: src/tmorganizer/ui/manager/absencemanager.py
+msgid "Delete absences"
+msgstr "Yoklukları sil"
+
+#: src/tmorganizer/ui/manager/absencemanager.py
+msgid "Clear expired absences"
+msgstr "Süresi geçen yoklukları temizle"
+
+#: src/tmorganizer/ui/manager/absencemanager.py
+msgid "Add absences"
+msgstr "Yokluk ekle"
+
+#: src/tmorganizer/ui/manager/absencemanager.py
+#, python-brace-format
+msgid "Edit absence"
+msgid_plural "Edit {num} absences"
+msgstr[0] "Yokluğu düzenle"
+msgstr[1] "{num} yokluğu düzenle"
+
+#: src/tmorganizer/ui/manager/absencemanager.py
+#, python-brace-format
+msgid "Remove absence?"
+msgid_plural "Remove {num} absences?"
+msgstr[0] "Yokluk kaldırılsın mı?"
+msgstr[1] "{num} yokluk kaldırılsın mı?"
+
+#: src/tmorganizer/ui/manager/absencemanager.py
+#: src/tmorganizer/ui/manager/blockermanager.py
+msgid "Remove?"
+msgstr "Kaldırılsın mı?"
+
+#: src/tmorganizer/ui/manager/absencemanager.py
+#, python-brace-format
+msgid "Remove one expired absence?"
+msgid_plural "Remove {num} expired absences?"
+msgstr[0] "Süresi geçen bir yokluk kaldırılsın mı?"
+msgstr[1] "Süresi geçen {num} yokluk kaldırılsın mı?"
+
+#: src/tmorganizer/ui/manager/absencemanager.py
+#, python-brace-format
+msgid ""
+"The absence '{date}, {name}' exist already.\n"
+"Overwrite?"
+msgstr ""
+"'{date}, {name}' yokluğu zaten var.\n"
+"Üzerine yazılsın mı?"
+
+#: src/tmorganizer/ui/manager/blockermanager.py src/tmorganizer/ui/nodelist.py
+msgid "Meeting"
+msgstr "Toplantı"
+
+#: src/tmorganizer/ui/manager/blockermanager.py
+msgid "Manage meeting blockers"
+msgstr "Toplantı blokerlerini yönet"
+
+#: src/tmorganizer/ui/manager/blockermanager.py
+msgid "Add new blocker"
+msgstr "Yeni bloker ekle"
+
+#: src/tmorganizer/ui/manager/blockermanager.py
+msgid "Edit blockers"
+msgstr "Blokerleri düzenle"
+
+#: src/tmorganizer/ui/manager/blockermanager.py
+msgid "Delete blockers"
+msgstr "Blokerleri sil"
+
+#: src/tmorganizer/ui/manager/blockermanager.py
+msgid "Show expired blockers"
+msgstr "Süresi geçen blokerleri göster"
+
+#: src/tmorganizer/ui/manager/blockermanager.py
+msgid "Add blocker"
+msgstr "Bloker ekle"
+
+#: src/tmorganizer/ui/manager/blockermanager.py
+#, python-brace-format
+msgid "Edit blocker"
+msgid_plural "Edit {num} blockers"
+msgstr[0] "Blokeri düzenle"
+msgstr[1] "{num} blokeri düzenle"
+
+#: src/tmorganizer/ui/manager/blockermanager.py
+#, python-brace-format
+msgid "Remove blocker?"
+msgid_plural "Remove {num} blockers?"
+msgstr[0] "Bloker kaldırılsın mı?"
+msgstr[1] "{num} bloker kaldırılsın mı?"
+
+#: src/tmorganizer/ui/manager/blockermanager.py
+#, python-brace-format
+msgid ""
+"The blocker '{date}, {mtyp}' exist already.\n"
+"Overwrite?"
+msgstr ""
+"'{date}, {mtyp}' blokeri zaten var.\n"
+"Üzerine yazılsın mı?"
+
+#: src/tmorganizer/ui/manager/mmodelmanager.py
+msgid "Subnodes"
+msgstr "Alt düğümler"
+
+#: src/tmorganizer/ui/manager/mmodelmanager.py
+msgid "Meeting model manager"
+msgstr "Toplantı modeli yöneticisi"
+
+#: src/tmorganizer/ui/manager/mmodelmanager.py
+msgid "Add new meeting model"
+msgstr "Yeni toplantı modeli ekle"
+
+#: src/tmorganizer/ui/manager/mmodelmanager.py
+msgid "Rename meeting model"
+msgstr "Toplantı modelini yeniden adlandır"
+
+#: src/tmorganizer/ui/manager/mmodelmanager.py
+msgid "Edit meeting model"
+msgstr "Toplantı modelini düzenle"
+
+#: src/tmorganizer/ui/manager/mmodelmanager.py
+msgid "Delete meeting models"
+msgstr "Toplantı modellerini sil"
+
+#: src/tmorganizer/ui/manager/mmodelmanager.py
+msgid "Add model"
+msgstr "Model ekle"
+
+#: src/tmorganizer/ui/manager/mmodelmanager.py
+msgid "Rename model type"
+msgstr "Model türünü yeniden adlandır"
+
+#: src/tmorganizer/ui/manager/mmodelmanager.py
+#, python-brace-format
+msgid "Delete the model?"
+msgid_plural "Delete {num} models?"
+msgstr[0] "Model silinsin mi?"
+msgstr[1] "{num} model silinsin mi?"
+
+#: src/tmorganizer/ui/manager/mmodelmanager.py
+msgid "Delete?"
+msgstr "Silinsin mi?"
+
+#: src/tmorganizer/ui/manager/nodemanager.py
+msgid "All open"
+msgstr "Gelecektekilerin tümü"
+
+#: src/tmorganizer/ui/manager/nodemanager.py
+msgid "Past week"
+msgstr "Geçen hafta"
+
+#: src/tmorganizer/ui/manager/nodemanager.py
+msgid "Current week"
+msgstr "Geçerli hafta"
+
+#: src/tmorganizer/ui/manager/nodemanager.py
+msgid "Next week"
+msgstr "Gelecek hafta"
+
+#: src/tmorganizer/ui/manager/nodemanager.py
+msgid "Current 3-week range"
+msgstr "Geçerli 3 haftalık aralık"
+
+#: src/tmorganizer/ui/manager/nodemanager.py
+msgid "Past year"
+msgstr "Geçen yıl"
+
+#: src/tmorganizer/ui/manager/nodemanager.py
+msgid "Current year"
+msgstr "Geçerli yıl"
+
+#: src/tmorganizer/ui/manager/nodemanager.py
+msgid "Next year"
+msgstr "Gelecek yıl"
+
+#: src/tmorganizer/ui/manager/nodemanager.py
+msgid "Current 3-year range"
+msgstr "Geçerli 3 yıllık aralık"
+
+#: src/tmorganizer/ui/manager/nodemanager.py
+msgid "Manage assignments"
+msgstr "Görevleri yönet"
+
+#: src/tmorganizer/ui/manager/nodemanager.py
+#: src/tmorganizer/ui/manager/studentmanager.py
+msgid "Choose filter columns"
+msgstr "Filtre sütunlarını seç"
+
+#: src/tmorganizer/ui/manager/nodemanager.py
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Clear/Delete"
+msgstr "Temizle/Sil"
+
+#: src/tmorganizer/ui/manager/nodemanager.py
+#: src/tmorganizer/ui/panels/allocationpanel.py
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Name in Student manager"
+msgstr "Öğrenci yöneticisindeki isim"
+
+#: src/tmorganizer/ui/manager/nodemanager.py
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Assistant in Student manager"
+msgstr "Öğrenci yöneticisindeki yardımcı"
+
+#: src/tmorganizer/ui/manager/nodemanager.py
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Send e-mail notification"
+msgstr "E-posta bildirimi gönder"
+
+#: src/tmorganizer/ui/manager/nodemanager.py
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Copy assignments to clipboard"
+msgstr "Görevleri panoya kopyala"
+
+#: src/tmorganizer/ui/manager/nodemanager.py
+#: src/tmorganizer/ui/panels/schedulepanel.py
+#, python-brace-format
+msgid "Clear the object?"
+msgid_plural "Clear {num} objects?"
+msgstr[0] "Nesne temizlensin mi?"
+msgstr[1] "{num} nesne temizlensin mi?"
+
+#: src/tmorganizer/ui/manager/nodemanager.py
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "It resets all student dependent attributes."
+msgstr "Öğrenciye bağlı tüm özellikler sıfırlanır."
+
+#: src/tmorganizer/ui/manager/nodemanager.py
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Delete completely"
+msgstr "Tamamen sil"
+
+#: src/tmorganizer/ui/manager/nodemanager.py
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Clear/Delete?"
+msgstr "Temizlensin/Silinsin mi?"
+
+#: src/tmorganizer/ui/manager/nodemanager.py
+#: src/tmorganizer/ui/panels/schedulepanel.py
+#, python-brace-format
+msgid "Delete the object completely?"
+msgid_plural "Delete {num} objects completely?"
+msgstr[0] "Nesne tamamen silinsin mi?"
+msgstr[1] "{num} nesne tamamen silinsin mi?"
+
+#: src/tmorganizer/ui/manager/nodemanager.py
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Delete completely?"
+msgstr "Tamamen silinsin mi?"
+
+#: src/tmorganizer/ui/manager/nodemanager.py
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Print range..."
+msgstr "Yazdırma aralığı..."
+
+#: src/tmorganizer/ui/manager/nodemanager.py
+msgid "Show empty assignments"
+msgstr "Boş görevleri göster"
+
+#: src/tmorganizer/ui/manager/nodemanager.py
+msgid "Use regular expressions"
+msgstr "Düzenli ifadeler kullan"
+
+#: src/tmorganizer/ui/manager/nodemanager.py
+msgid "include empty"
+msgstr "boşları dahil et"
+
+#: src/tmorganizer/ui/manager/nodemanager.py
+msgid "exclude empty"
+msgstr "boşları hariç tut"
+
+#: src/tmorganizer/ui/manager/studentmanager.py
+msgid "Manage students"
+msgstr "Öğrencileri yönet"
+
+#: src/tmorganizer/ui/manager/studentmanager.py
+msgid "Import student data from extern files"
+msgstr "Öğrenci verilerini harici dosyalardan içe aktar"
+
+#: src/tmorganizer/ui/manager/studentmanager.py
+msgid "Show passive and archived students"
+msgstr "Pasif ve arşivlenmiş öğrencileri göster"
+
+#: src/tmorganizer/ui/manager/studentmanager.py
+msgid "Add new"
+msgstr "Yeni ekle"
+
+#: src/tmorganizer/ui/manager/studentmanager.py
+msgid "Generate abbreviation"
+msgstr "Kısaltma oluştur"
+
+#: src/tmorganizer/ui/manager/studentmanager.py
+msgid "Passive and archived students"
+msgstr "Pasif ve arşivlenmiş öğrenciler"
+
+#: src/tmorganizer/ui/manager/studentmanager.py
+msgid "Duplicate"
+msgstr "Çoğalt"
+
+#: src/tmorganizer/ui/manager/studentmanager.py
+msgid "Delete"
+msgstr "Sil"
+
+#: src/tmorganizer/ui/manager/studentmanager.py
+msgid "Duplicate student"
+msgstr "Öğrenciyi çoğalt"
+
+#: src/tmorganizer/ui/manager/studentmanager.py
+#, python-brace-format
+msgid "Delete the student?"
+msgid_plural "Delete {num} students?"
+msgstr[0] "Öğrenci silinsin mi?"
+msgstr[1] "{num} öğrenci silinsin mi?"
+
+#: src/tmorganizer/ui/manager/studentmanager.py
+msgid "Delete students?"
+msgstr "Öğrenciler silinsin mi?"
+
+#: src/tmorganizer/ui/manager/studentmanager.py
+#, python-brace-format
+msgid "Set abbreviation for this student?"
+msgid_plural "Set abbreviations for {num} students?"
+msgstr[0] "Bu öğrenci için kısaltma belirlensin mi?"
+msgstr[1] "{num} öğrenci için kısaltmalar belirlensin mi?"
+
+#: src/tmorganizer/ui/manager/studentmanager.py
+msgid "(Generated from the firstname)"
+msgstr "(Addan oluşturulur)"
+
+#: src/tmorganizer/ui/manager/studentmanager.py
+msgid "Reset also existing abbreviations"
+msgstr "Mevcut kısaltmaları da sıfırla"
+
+#: src/tmorganizer/ui/manager/studentmanager.py
+msgid "Generate abbreviations?"
+msgstr "Kısaltmalar oluşturulsun mu?"
+
+#: src/tmorganizer/ui/manager/studentmanager.py
+msgid "Print Students"
+msgstr "Öğrencileri yazdır"
+
+#: src/tmorganizer/ui/manager/studentmanager.py
+msgid "Students A4"
+msgstr "Öğrenciler A4"
+
+#: src/tmorganizer/ui/manager/studentmanager.py
+msgid "Import from Google Csv-files"
+msgstr "Google CSV dosyalarından içe aktar"
+
+#: src/tmorganizer/ui/manager/studentmanager.py
+msgid "Import from Outlook Csv-files"
+msgstr "Outlook CSV dosyalarından içe aktar"
+
+#: src/tmorganizer/ui/manager/studentmanager.py
+msgid "Import from vCard-files"
+msgstr "vCard dosyalarından içe aktar"
+
+#: src/tmorganizer/ui/manager/studentmanager.py
+msgid "Import student data"
+msgstr "Öğrenci verilerini içe aktar"
+
+#: src/tmorganizer/ui/manager/studentmanager.py
+msgid "Import failed with error:"
+msgstr "İçe aktarma şu hatayla başarısız oldu:"
+
+#: src/tmorganizer/ui/manager/studentmanager.py
+msgid "Import/update student data"
+msgstr "Öğrenci verilerini içe aktar/güncelle"
+
+#: src/tmorganizer/ui/manager/studentmanager.py
+#, python-brace-format
+msgid "update one existing"
+msgid_plural "update {num} existing"
+msgstr[0] "mevcut birini güncelle"
+msgstr[1] "mevcut {num} tanesini güncelle"
+
+#: src/tmorganizer/ui/nodelist.py
+msgid "Room"
+msgstr "Salon"
+
+#: src/tmorganizer/ui/nodelist.py src/tmorganizer/ui/scheduletree.py
+msgid "Length"
+msgstr "Süre"
+
+#: src/tmorganizer/ui/nodelist.py src/tmorganizer/ui/scheduletree.py
+msgid "Study no."
+msgstr "Ders no."
+
+#: src/tmorganizer/ui/panels/allocationpanel.py
+msgid "Name as meeting filter"
+msgstr "İsmi toplantı filtresi yap"
+
+#: src/tmorganizer/ui/panels/allocationpanel.py
+msgid "Family name as meeting filter"
+msgstr "Soyadını toplantı filtresi yap"
+
+#: src/tmorganizer/ui/panels/schedulepanel.py src/tmorganizer/ui/scheduletree.py
+msgid "Swap"
+msgstr "Yer değiştir"
+
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Block"
+msgstr "Engelle"
+
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Save as meeting model"
+msgstr "Toplantı modeli olarak kaydet"
+
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Duplicate for new room"
+msgstr "Yeni salon için çoğalt"
+
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Paste new nodes"
+msgstr "Yeni düğümler yapıştır"
+
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Cut"
+msgstr "Kes"
+
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Copy"
+msgstr "Kopyala"
+
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Paste"
+msgstr "Yapıştır"
+
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Block meeting"
+msgstr "Toplantıyı engelle"
+
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid ""
+"The meeting has already allocated names.\n"
+"Clear names at blocking?"
+msgstr ""
+"Toplantıda zaten atanmış isimler var.\n"
+"Engellerken isimler temizlensin mi?"
+
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Clear names?"
+msgstr "İsimler temizlensin mi?"
+
+#: src/tmorganizer/ui/panels/schedulepanel.py
+#, python-brace-format
+msgid "One new meeting added!"
+msgid_plural "{num} new meetings added!"
+msgstr[0] "Bir yeni toplantı eklendi!"
+msgstr[1] "{num} yeni toplantı eklendi!"
+
+#: src/tmorganizer/ui/panels/schedulepanel.py
+#, python-brace-format
+msgid "One meeting is ignored, because it exist already!"
+msgid_plural "{num} meetings are ignored, because they exist already!"
+msgstr[0] "Bir toplantı zaten var olduğu için yoksayıldı!"
+msgstr[1] "{num} toplantı zaten var olduğu için yoksayıldı!"
+
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Report"
+msgstr "Rapor"
+
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "New model"
+msgstr "Yeni model"
+
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Add meeting model"
+msgstr "Toplantı modeli ekle"
+
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Without student dependent attributes"
+msgstr "Öğrenciye bağlı özellikler olmadan"
+
+#: src/tmorganizer/ui/panels/schedulepanel.py
+#, python-brace-format
+msgid ""
+"The model '{typ}' exist already.\n"
+"Overwrite?"
+msgstr ""
+"'{typ}' modeli zaten var.\n"
+"Üzerine yazılsın mı?"
+
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Paste:"
+msgstr "Yapıştır:"
+
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Only assignment nodes can have duplicates (maximum 2)."
+msgstr "Yalnızca görev düğümlerinin kopyası olabilir (en fazla 2)."
+
+#: src/tmorganizer/ui/panels/schedulepanel.py
+#, python-brace-format
+msgid "One selected node is ignored!"
+msgid_plural "{num} selected nodes are ignored!"
+msgstr[0] "Seçili bir düğüm yoksayıldı!"
+msgstr[1] "Seçili {num} düğüm yoksayıldı!"
+
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid ""
+"The selection contains Meeting nodes.\n"
+"Copy and cut is not possible!"
+msgstr ""
+"Seçim toplantı düğümleri içeriyor.\n"
+"Kopyalama ve kesme mümkün değil!"
+
+#: src/tmorganizer/ui/panels/schedulepanel.py
+#, python-brace-format
+msgid "Paste node:"
+msgid_plural "Paste {num} nodes:"
+msgstr[0] "Düğüm yapıştır:"
+msgstr[1] "{num} düğüm yapıştır:"
+
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Illegal operation: Destination inside source!"
+msgstr "Geçersiz işlem: Hedef, kaynağın içinde!"
+
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "objects"
+msgstr "nesne"
+
+#: src/tmorganizer/ui/panels/schedulepanel.py
+#, python-brace-format
+msgid "Id: {}"
+msgstr "Kimlik: {}"
+
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Chosen paste mode not allowed on this position!"
+msgstr "Seçilen yapıştırma moduna bu konumda izin verilmiyor!"
+
+#: src/tmorganizer/ui/scheduletree.py
+#, python-brace-format
+msgid "Allocate '{name}' new"
+msgstr "'{name}' yeniden ata"
+
+#: src/tmorganizer/ui/scheduletree.py
+msgid "Swap assignments"
+msgstr "Görevleri değiştir"
+
+#: src/tmorganizer/ui/studentlist.py
+msgid "Abbr. firstname"
+msgstr "Kıs. ad"
+
+#: src/tmorganizer/ui/studentlist.py
+msgid "Mode"
+msgstr "Mod"
+
+#: src/tmorganizer/ui/studentlist.py
+msgid "Gender"
+msgstr "Cinsiyet"
+
+#: src/tmorganizer/utils/admin.py
+msgid "You have write permissions!"
+msgstr "Yazma izniniz var!"
+
+#: src/tmorganizer/utils/admin.py
+msgid "The write permission check is still running ..."
+msgstr "Yazma izni denetimi hâlâ sürüyor ..."
+
+#: src/tmorganizer/utils/ubase.py
+msgid "No help manual found!"
+msgstr "Yardım kılavuzu bulunamadı!"
+

@@ -104,7 +104,7 @@ class AddMeetingDialog(wx.Dialog):
         stbox3 = wx.StaticBox(self, -1, _("Pattern"))
         theme.set_fg(stbox3, "FG_COLOR_TITLE")
 
-        self.st2 = wx.StaticText(stbox3, -1, _("All"))
+        self.st2 = wx.StaticText(stbox3, -1, _("Every"))
 
         items = [str(n) for n in range(1, 31)]
         self.cmb2 = wx.ComboBox(

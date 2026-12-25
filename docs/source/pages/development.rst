@@ -29,8 +29,19 @@ Install `Poedit <https://poedit.net>`_ for the ``.po`` files.
 - Never translate variables: words with a leading ``$`` or ``%`` and words in
   curly brackets ``{}``.
 - Keep line breaks and the approximate length of the source text.
-- After changing a template or ``templates.po``, run
-  ``uv run dev/update_po.py``. It updates and compiles the files.
+- Poedit can be used at any time. It updates ``tmorganizer.po`` from the source
+  code and ``templates.po`` from the file ``templates.pot``.
+
+After changing English texts, run ``uv run dev/update_po.py``. It updates and
+compiles the ``.po`` files of all parts:
+
+- New texts are untranslated and shown in English.
+- Changed texts keep their old translation as a suggestion, which Poedit marks
+  as "needs work". They are shown in English until you confirm it.
+- Removed texts are deleted; the manual keeps them as unused entries.
+
+Then translate the texts and run it again. The quality gate requires that all
+texts of the application are translated.
 
 Documentation and website
 =========================
@@ -45,11 +56,8 @@ built with `Sphinx <https://www.sphinx-doc.org/>`_:
    uv run dev/build_site.py
    # Manual of the application into docs/build/html and docs/build/html-de
    uv run builddoc docs/make.py auto
-   # Extract the English texts into docs/build/gettext
-   uv run sphinx-build -b gettext docs/source docs/build/gettext
 
-After changing the English text, extract it, update the ``.po`` files from the
-new ``.pot`` files with Poedit and translate them.
+After changing the English text, update the translation, see `translating`.
 
 The workflow ``docs.yml`` publishes the website with each version tag. It can
 also be started by hand on GitHub.

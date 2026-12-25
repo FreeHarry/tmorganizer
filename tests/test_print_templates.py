@@ -70,7 +70,7 @@ def test_all_templates_exist() -> None:
 
 
 @pytest.mark.parametrize("name", TEMPLATES)
-@pytest.mark.parametrize("language", i18n.LANGS_PRINTING)
+@pytest.mark.parametrize("language", i18n.LANGS)
 def test_templates_render_completely(
     name: str, language: str, context: dict[str, Any]
 ) -> None:
@@ -87,9 +87,9 @@ def test_templates_render_completely(
 def test_templates_are_translated(name: str, context: dict[str, Any]) -> None:
     titles = {
         render(name, context, lang).partition("<title>")[2].partition("<")[0]
-        for lang in i18n.LANGS_PRINTING
+        for lang in i18n.LANGS
     }
-    assert len(titles) == len(i18n.LANGS_PRINTING)
+    assert len(titles) == len(i18n.LANGS)
 
 
 @pytest.mark.parametrize("name", [t for t in TEMPLATES if t[:3] == "lmm"])

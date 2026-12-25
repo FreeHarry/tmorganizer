@@ -46,7 +46,7 @@ def fresh_cache() -> Iterator[None]:
 # Translation
 
 
-@pytest.mark.parametrize("language", i18n.LANGS_PRINTING)
+@pytest.mark.parametrize("language", i18n.LANGS)
 def test_template_in_each_language(templates: Path, language: str) -> None:
     (templates / "x.html.jinja").write_text(
         "<p>{{ day|localdate }}: {{ name }}, "
@@ -61,7 +61,7 @@ def test_template_in_each_language(templates: Path, language: str) -> None:
     )
 
 
-@given(st.dates(), st.sampled_from(i18n.LANGS_PRINTING))
+@given(st.dates(), st.sampled_from(i18n.LANGS))
 def test_local_date_accepts_all_dates(
     date: datetime.date, language: str
 ) -> None:
@@ -74,7 +74,7 @@ def test_local_date_accepts_all_dates(
 
 def test_weekdays_and_months_are_distinct() -> None:
     first = datetime.date(2026, 6, 1)
-    for language in i18n.LANGS_PRINTING:
+    for language in i18n.LANGS:
         week = [first + datetime.timedelta(days=i) for i in range(7)]
         year = [first.replace(month=i) for i in range(1, 13)]
         assert len({templating.local_date(d, language) for d in week}) == 7

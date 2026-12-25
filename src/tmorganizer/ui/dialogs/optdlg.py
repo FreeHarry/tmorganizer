@@ -175,7 +175,7 @@ class General(wx.Panel):
             -1,
             "",
             size=(-1, -1),
-            choices=i18n.get_install_printlang_names(),
+            choices=i18n.get_installed_lang_names(),
             style=wx.CB_READONLY | wx.CB_SORT,
         )
         self.cmb2.SetStringSelection(
@@ -273,7 +273,7 @@ class General(wx.Panel):
         if conf.transl.language != lang:
             conf.transl.set_language(lang, write_to_file=True)
 
-        printlang = i18n.LANGS_PRINTING[self.cmb2.GetSelection()]
+        printlang = i18n.LANGS[self.cmb2.GetSelection()]
         conf.opt["print/language"] = printlang
 
     def reset_vars(self) -> None:

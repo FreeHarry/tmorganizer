@@ -252,10 +252,22 @@ def test_update_script_starts_cmd(
 
 
 def test_language_names() -> None:
-    assert i18n.get_installed_lang_names() == ["English", "German"]
-    assert "Portuguese" in i18n.get_install_printlang_names()[2]
+    names = i18n.get_installed_lang_names()
+    # The settings dialog sorts the names, but keeps their indexes
+    assert names == sorted(names)
+    assert names[:2] == ["English", "German"]
+    assert "Portuguese" in names[2]
+    assert "Turkish" in names[3]
     assert i18n.get_lang_name("de") == "German"
     assert i18n.get_lang_name("xx-unknown") == "xx-unknown"
+
+
+def test_system_locale_is_checked(monkeypatch: pytest.MonkeyPatch) -> None:
+    german = wx.Locale.FindLanguageInfo("de").Language
+    monkeypatch.setattr(wx.Locale, "IsAvailable", lambda lang: lang == german)
+    assert i18n.has_system_locale("de")
+    assert not i18n.has_system_locale("tr")
+    assert not i18n.has_system_locale("xx-unknown")
 
 
 def test_conf_colours_resolve_and_unknown_fails() -> None:

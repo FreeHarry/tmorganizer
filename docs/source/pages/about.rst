@@ -46,13 +46,13 @@ English user interface.
      - Harald Hanöfner
    * - Portuguese
      - Yes
-     - No
+     - Yes
      - Yes
      - No
      - Mürnseer Thomas
    * - Turkish
      - Yes
-     - No
+     - Yes
      - Yes
      - No
      - Anonymous

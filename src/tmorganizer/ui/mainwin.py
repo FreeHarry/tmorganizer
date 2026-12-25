@@ -1175,6 +1175,11 @@ class BaseFrame(wx.Frame):
                 "You have chosen a different language.\nThe new language is "
                 "used after restarting the {app}."
             ).format(app=PKG_INFO["title"])
+            if not i18n.has_system_locale(conf.transl.language):
+                msg += "\n\n" + _(
+                    "The system locale of this language is not installed.\n"
+                    "Dates are shown in the format of the system."
+                )
         elif theme_name != conf.opt["display/theme"]:
             conf.opt.save()  # write options back now
             msg = _(
@@ -3554,4 +3559,12 @@ class BaseApp(wx.App):
     def InitLocale(self) -> None:
         """Override the original wx method."""
         super().InitLocale()
+        language = conf.transl.language
+        if i18n.has_system_locale(language):
+            self.locale = conf.transl.init_wx_locale()
+            return
+        logger.warning("The system locale for '%s' isn't installed.", language)
+        # Still loads the translations of wx; hide its error dialog
+        no_log = wx.LogNull()
         self.locale = conf.transl.init_wx_locale()
+        del no_log

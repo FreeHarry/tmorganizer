@@ -5,9 +5,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version:  CadManager\n"
+"Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 16:07+0100\n"
+"POT-Creation-Date: 2026-12-25 13:50+0100\n"
 "PO-Revision-Date: 2020-04-05 16:26+0200\n"
 "Last-Translator: Hanöfner Harald\n"
 "Language: de\n"
@@ -18,237 +18,195 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/pages/annotations.rst:3
 msgid "Annotations"
 msgstr "Anmerkungen"
 
-#: ../../source/pages/annotations.rst:5
-msgid "This page contains some additional explanations and specifications to this manual."
+msgid ""
+"This page contains some additional explanations and specifications to this "
+"manual."
 msgstr ""
-"Diese Seite enthält einige zusätzliche Erklärungen und Spezifikationen zu diesem "
-"Handbuch."
+"Diese Seite enthält einige zusätzliche Erklärungen und Spezifikationen zu "
+"diesem Handbuch."
 
-#: ../../source/pages/annotations.rst:11
 msgid "Wildcards"
 msgstr "Wildcards"
 
-#: ../../source/pages/annotations.rst:13
 msgid ""
-"Wildcards are placeholders. They are used to replace or represent one or more "
-"characters and simplify e.g. search engines. The table below shows the Unix "
+"Wildcards are placeholders. They are used to replace or represent one or more"
+" characters and simplify e.g. search engines. The table below shows the Unix "
 "shell-style wildcards supported within the TMOrganizer."
 msgstr ""
-"Wildcards sind Platzhalter. Sie repräsentieren eines oder mehrere Zeichen und "
-"vereinfachen z.B. Suchanfragen. Die Tabelle unten zeigt die Unix shell-style "
-"wildcards, die im TMOrganizer unterstützt werden."
+"Wildcards sind Platzhalter. Sie repräsentieren eines oder mehrere Zeichen und"
+" vereinfachen z.B. Suchanfragen. Die Tabelle unten zeigt die Unix shell-style"
+" wildcards, die im TMOrganizer unterstützt werden."
 
-#: ../../source/pages/annotations.rst:18
 msgid "Wildcard"
 msgstr "Wildcard"
 
-#: ../../source/pages/annotations.rst:1 ../../source/pages/annotations.rst:18
 msgid "Description"
 msgstr "Beschreibung"
 
-#: ../../source/data/regex-chars.csv:1 ../../source/pages/annotations.rst:20
 msgid "``*``"
 msgstr "``*``"
 
-#: ../../source/pages/annotations.rst:20
 msgid "Matches everything."
 msgstr "Steht für alles."
 
-#: ../../source/data/regex-chars.csv:1 ../../source/pages/annotations.rst:22
 msgid "``?``"
 msgstr "``?``"
 
-#: ../../source/pages/annotations.rst:22
 msgid "Matches any single character."
 msgstr "Steht für ein einzelnes Zeichen."
 
-#: ../../source/pages/annotations.rst:24
 msgid "``[seq]``"
 msgstr "``[seq]``"
 
-#: ../../source/pages/annotations.rst:24
 msgid "Matches any character in seq."
 msgstr "Steht für jedes Zeichen innerhalb seq."
 
-#: ../../source/pages/annotations.rst:26
 msgid "``[!seq]``"
 msgstr "``[!seq]``"
 
-#: ../../source/pages/annotations.rst:26
 msgid "Matches any character not in seq."
 msgstr "Steht für jedes Zeichen außerhalb seq."
 
-#: ../../source/pages/annotations.rst:29
 msgid ""
 "The TMOrganizer additional supports the use of multiple wildcard pattern one "
-"after another. You can separate them with a vertical bar (``|``) and each pattern"
-" will be treated isolated (e.g. ``pattern-1|pattern-2``)."
+"after another. You can separate them with a vertical bar (``|``) and each "
+"pattern will be treated isolated (e.g. ``pattern-1|pattern-2``)."
 msgstr ""
 "Der TMOrganizer unterstützt zusätzlich den Gebrauch von multiplen Wildcard-"
 "Mustern hintereinander. Sie lassen sich durch einen senkrechten Strich ``|`` "
 "separieren, wobei dann jedes Muster isoliert betrachtet wird (z.B. "
 "``Muster-1|Muster-2``)."
 
-#: ../../source/pages/annotations.rst:36
 msgid "Regular expressions"
 msgstr "Reguläre Ausdrücke"
 
-#: ../../source/pages/annotations.rst:38
 msgid ""
-"Regular expressions opens are powerful kind of search. The TMOrganizer use the "
-"syntax of the programming language ``Python``. Within a regular expression some "
-"specific characters are metacharacters with a special meaning (e.g. ``| ? + - * ^"
-" \\ $``). The meta-quality can be nullified with a preceding backslash (``\\``). "
-"All other characters are literal."
+"Regular expressions opens are powerful kind of search. The TMOrganizer use "
+"the syntax of the programming language ``Python``. Within a regular "
+"expression some specific characters are metacharacters with a special meaning"
+" (e.g. ``| ? + - * ^ \\ $``). The meta-quality can be nullified with a "
+"preceding backslash (``\\``). All other characters are literal."
 msgstr ""
-"Reguläre Ausdrücke eröffnen eine mächtige Form der Suche. Der TMOrganizer nutzt "
-"die Syntax der Programmiersprache ``Python``. Innerhalb eines regulären Ausdrucks"
-" gibt es bestimmte Metazeichen mit einer speziellen Bedeutung (z.B. ``| ? + - * ^"
-" \\ $``). Die Metaqualität kann aufgehoben werden indem man einen Backslash "
-"(``\\``) davor stellt. Alle anderen Zeichen stehen für sich selbst."
+"Reguläre Ausdrücke eröffnen eine mächtige Form der Suche. Der TMOrganizer "
+"nutzt die Syntax der Programmiersprache ``Python``. Innerhalb eines regulären"
+" Ausdrucks gibt es bestimmte Metazeichen mit einer speziellen Bedeutung (z.B."
+" ``| ? + - * ^ \\ $``). Die Metaqualität kann aufgehoben werden indem man "
+"einen Backslash (``\\``) davor stellt. Alle anderen Zeichen stehen für sich "
+"selbst."
 
-#: ../../source/pages/annotations.rst:44
 msgid ""
 "The following table shows a brief abstract of some important metacharacters "
 "within a regular expressions and its description."
 msgstr ""
-"Die folgende Tabelle zeigte eine kurze Übersicht über die wichtigsten Metazeichen"
-" innerhalb eines regulären Ausdrucks und deren Bedeutung."
+"Die folgende Tabelle zeigte eine kurze Übersicht über die wichtigsten "
+"Metazeichen innerhalb eines regulären Ausdrucks und deren Bedeutung."
 
-#: ../../source/pages/annotations.rst:1
 msgid "Metacharacter"
 msgstr "Metazeichen"
 
-#: ../../source/data/regex-chars.csv:1
 msgid "``^``"
 msgstr "``^``"
 
-#: ../../source/data/regex-chars.csv:1
 msgid "Matches the beginning of a line or string."
 msgstr "Steht für den Start von Zeile oder Text."
 
-#: ../../source/data/regex-chars.csv:1
 msgid "``$``"
 msgstr "``$``"
 
-#: ../../source/data/regex-chars.csv:1
 msgid "Matches the end of a line or string."
 msgstr "Steht für das Ende von Zeile oder Text."
 
-#: ../../source/data/regex-chars.csv:1
 msgid "``\\``"
 msgstr "``\\``"
 
-#: ../../source/data/regex-chars.csv:1
-msgid "Escapes special characters (e.g. ``\\*``, ``\\?``) or signals a special sequence."
+msgid ""
+"Escapes special characters (e.g. ``\\*``, ``\\?``) or signals a special "
+"sequence."
 msgstr ""
 "Hebt die Metaqualität auf (z.B. ``\\*``, ``\\?``) oder signalisiert eine "
 "spezielle Sequenz."
 
-#: ../../source/data/regex-chars.csv:1
 msgid "``.``"
 msgstr "``.``"
 
-#: ../../source/data/regex-chars.csv:1
-msgid "Normally matches any character except a newline. Within ``[]`` the dot is literal."
+msgid ""
+"Normally matches any character except a newline. Within ``[]`` the dot is "
+"literal."
 msgstr ""
 "Steht normalerweise für jedes Zeichen außer dem Zeilenendezeichen. Innerhalb "
 "``[]`` steht es für sich selbst."
 
-#: ../../source/data/regex-chars.csv:1
 msgid "Matches the preceding pattern element 0 or 1 time."
 msgstr "Steht für das vorangehende Element 0 oder 1 mal."
 
-#: ../../source/data/regex-chars.csv:1
 msgid "``+``"
 msgstr "``+``"
 
-#: ../../source/data/regex-chars.csv:1
 msgid "Matches the preceding pattern element 1 or x times."
 msgstr "Steht für das vorangehende Element 1 oder x mal."
 
-#: ../../source/data/regex-chars.csv:1
 msgid "Matches the preceding pattern element 0 or x times."
 msgstr "Steht für das vorangehende Element 0 oder x mal."
 
-#: ../../source/data/regex-chars.csv:1
 msgid "``|``"
 msgstr "``|``"
 
-#: ../../source/data/regex-chars.csv:1
 msgid "Separates alternate possibilities (e.g. ``ABC|abc``)."
 msgstr "Trennt alternative Möglichkeiten (z.B. ``ABC|abc``)."
 
-#: ../../source/data/regex-chars.csv:1
 #, python-brace-format
 msgid "``{M,N}``"
 msgstr "``{M,N}``"
 
-#: ../../source/data/regex-chars.csv:1
 msgid ""
-"Denotes the minimum ``M`` and the maximum ``N`` match count. ``M`` can be 0 and "
-"``N`` can be omitted."
+"Denotes the minimum ``M`` and the maximum ``N`` match count. ``M`` can be 0 "
+"and ``N`` can be omitted."
 msgstr ""
-"Kennzeichnet das Minimum ``M`` und das Maximum ``N`` an Wiederholungen. ``M`` "
-"kann 0 sein und ``N`` kann weggelassen werden."
+"Kennzeichnet das Minimum ``M`` und das Maximum ``N`` an Wiederholungen. ``M``"
+" kann 0 sein und ``N`` kann weggelassen werden."
 
-#: ../../source/data/regex-chars.csv:1
 msgid "``[…]``"
 msgstr "``[…]``"
 
-#: ../../source/data/regex-chars.csv:1
 msgid "Indicates a set of characters."
 msgstr "Kennzeichnet ein Set an Zeichen."
 
-#: ../../source/data/regex-chars.csv:1
 msgid "``[^…]``"
 msgstr "``[^…]``"
 
-#: ../../source/data/regex-chars.csv:1
 msgid "Matches every character except the ones inside the set."
 msgstr "Steht für jedes Zeichen außer für diejenigen innerhalb des Sets."
 
-#: ../../source/data/regex-chars.csv:1
 msgid "``\\d``"
 msgstr "``\\d``"
 
-#: ../../source/data/regex-chars.csv:1
 msgid "Matches a digit. Normally the same as ``[0-9]``."
 msgstr "Steht für eine Ziffer. Entspricht normalerweise ``[0-9]``."
 
-#: ../../source/data/regex-chars.csv:1
 msgid "``\\D``"
 msgstr "``\\D``"
 
-#: ../../source/data/regex-chars.csv:1
 msgid "Matches a non-digit. Normally the same as ``[^0-9]``."
 msgstr "Steht für eine Nicht-Ziffer. Entspricht normalerweise ``[^0-9]``."
 
-#: ../../source/data/regex-chars.csv:1
 msgid "``\\s``"
 msgstr "``\\s``"
 
-#: ../../source/data/regex-chars.csv:1
 msgid "Matches a whitespace character (e.g. blank space, ...)."
 msgstr "Steht für ein Zwischenraumzeichen (z.B. Leerzeichen, ...)."
 
-#: ../../source/data/regex-chars.csv:1
 msgid "``\\S``"
 msgstr "``\\S``"
 
-#: ../../source/data/regex-chars.csv:1
 msgid "Matches anything BUT a whitespace."
 msgstr "Steht für alles was kein Zwischenraumzeichen ist."
 
-#: ../../source/data/regex-chars.csv:1
 msgid "``\\w``"
 msgstr "``\\w``"
 
-#: ../../source/data/regex-chars.csv:1
 msgid ""
 "Matches an alphanumeric character, including ``_``. Normally the same as "
 "``[A-Za-z0-9_]``."
@@ -256,255 +214,196 @@ msgstr ""
 "Steht für ein alpha-numerisches Zeichen, ``_`` eingeschlossen. Entspricht "
 "normalerweise ``[A-Za-z0-9_]``."
 
-#: ../../source/data/regex-chars.csv:1
 msgid "``\\W``"
 msgstr "``\\W``"
 
-#: ../../source/data/regex-chars.csv:1
 msgid ""
 "Matches a non-alphanumeric character, excluding ``_``. Normally the same as "
 "``[^A-Za-z0-9_]``."
 msgstr ""
-"Steht für alles was kein alpha-numerisches Zeichen ist, ``_`` ausgeschlossen. "
-"Entspricht normalerweise ``[^A-Za-z0-9_]``."
+"Steht für alles was kein alpha-numerisches Zeichen ist, ``_`` ausgeschlossen."
+" Entspricht normalerweise ``[^A-Za-z0-9_]``."
 
-#: ../../source/data/regex-chars.csv:1
 msgid "``( )``"
 msgstr "``( )``"
 
-#: ../../source/data/regex-chars.csv:1
 msgid "Groups a series of pattern elements to a single element."
 msgstr "Gruppiert eine Reihe von Elementen zu einem kombinierten Element."
 
-#: ../../source/pages/annotations.rst:52
 msgid ""
-"For further details and information see also `Python Regular Expression Syntax "
-"<https://docs.python.org/3/library/re.html#regular-expression-syntax>`_."
+"For further details and information see also `Python Regular Expression "
+"Syntax <https://docs.python.org/3/library/re.html#regular-expression-"
+"syntax>`_."
 msgstr ""
-"Für weitere Details und Information siehe auch `Python Regular Expression Syntax "
-"<https://docs.python.org/3/library/re.html#regular-expression-syntax>`_."
+"Für weitere Details und Information siehe auch `Python Regular Expression "
+"Syntax <https://docs.python.org/3/library/re.html#regular-expression-"
+"syntax>`_."
 
-#: ../../source/pages/annotations.rst:58
 msgid "Keyboard shortcuts"
 msgstr "Tastenkombinationen"
 
-#: ../../source/pages/annotations.rst:1
 msgid "Shortcut"
 msgstr "Tastenkürzel"
 
-#: ../../source/data/shortcuts.csv:1
 msgid ":steel:`Menubar`"
 msgstr ":steel:`Menübar`"
 
-#: ../../source/data/shortcuts.csv:1
 msgid "CTRL+N"
 msgstr "CTRL+N"
 
-#: ../../source/data/shortcuts.csv:1
 msgid "Open a new project."
 msgstr "Öffnet ein neues Projekt."
 
-#: ../../source/data/shortcuts.csv:1
 msgid "CTRL+O"
 msgstr "CTRL+O"
 
-#: ../../source/data/shortcuts.csv:1
 msgid "Dialog to open an existing project."
 msgstr "Zeigt einen Dialog zum Öffnen eines vorhandenen Projekts."
 
-#: ../../source/data/shortcuts.csv:1
 msgid "CTRL+W"
 msgstr "CTRL+W"
 
-#: ../../source/data/shortcuts.csv:1
 msgid "Close the current project."
 msgstr "Schließt das aktuelle Projekt."
 
-#: ../../source/data/shortcuts.csv:1
 msgid "CTRL+S"
 msgstr "CTRL+S"
 
-#: ../../source/data/shortcuts.csv:1
 msgid "Save the current project."
 msgstr "Speichert das aktuelle Projekt."
 
-#: ../../source/data/shortcuts.csv:1
 msgid "CTRL+E"
 msgstr "CTRL+E"
 
-#: ../../source/data/shortcuts.csv:1
 msgid "Open the project properties."
 msgstr "Öffnet die Projekteigenschaften."
 
-#: ../../source/data/shortcuts.csv:1
 msgid "CTRL+P"
 msgstr "CTRL+P"
 
-#: ../../source/data/shortcuts.csv:1
 msgid "Open the print dialog."
 msgstr "Öffnet den Druck-Auswahl-Dialog."
 
-#: ../../source/data/shortcuts.csv:1
 msgid "F1"
 msgstr "F1"
 
-#: ../../source/data/shortcuts.csv:1
 msgid "Show the help."
 msgstr "Öffnet die Hilfe."
 
-#: ../../source/data/shortcuts.csv:1
 msgid ":steel:`Manager windows`"
 msgstr ":steel:`Verwaltungsfenster`"
 
-#: ../../source/data/shortcuts.csv:1
 msgid "CTRL+Q"
 msgstr "CTRL+Q"
 
-#: ../../source/data/shortcuts.csv:1
 msgid "Detect and set the optimum list column width."
 msgstr "Ermittelt und setzt die optimale Spaltenbreite der Liste."
 
-#: ../../source/data/shortcuts.csv:1
 msgid "CTRL+A"
 msgstr "CTRL+A"
 
-#: ../../source/data/shortcuts.csv:1
 msgid "Select all objects in the list (only if multi selection is allowed)."
 msgstr "Markiert alle Objekte der Liste (nur wenn multiple Selektion erlaubt)."
 
-#: ../../source/data/shortcuts.csv:1
 msgid "CTRL+SHIFT+A"
 msgstr "CTRL+SHIFT+A"
 
-#: ../../source/data/shortcuts.csv:1
 msgid "Deselect all objects in the list."
 msgstr "Demarkiert alle Objekte der Liste."
 
-#: ../../source/data/shortcuts.csv:1
 msgid "DEL"
 msgstr "ENTF"
 
-#: ../../source/data/shortcuts.csv:1
 msgid "Delete or clear the selected objects."
 msgstr "Löschen oder Freigeben der markierten Objekte."
 
-#: ../../source/data/shortcuts.csv:1
 msgid "F2"
 msgstr "F2"
 
-#: ../../source/data/shortcuts.csv:1
 msgid "Open a dialog for editing."
 msgstr "Öffnet den Dialog zum Editieren."
 
-#: ../../source/data/shortcuts.csv:1
 msgid "F5"
 msgstr "F5"
 
-#: ../../source/data/shortcuts.csv:1
 msgid "Reload/refresh the list."
 msgstr "Liste neu laden/aktualisieren."
 
-#: ../../source/data/shortcuts.csv:1
 msgid "F7"
 msgstr "F7"
 
-#: ../../source/data/shortcuts.csv:1
 msgid "Set the focus to the search/filter field."
 msgstr "Setzt den Eingabe-Fokus in die Suchzeile."
 
-#: ../../source/data/shortcuts.csv:1
 msgid ":steel:`Main view`"
 msgstr ":steel:`Hauptansicht`"
 
-#: ../../source/data/shortcuts.csv:1
 msgid "Select all objects in the tree."
 msgstr "Markiert alle Objekte des Baumes."
 
-#: ../../source/data/shortcuts.csv:1
 msgid "Deselect all objects in the tree."
 msgstr "Demarkiert alle Objekte des Baumes."
 
-#: ../../source/data/shortcuts.csv:1
 msgid "CTRL+D"
 msgstr "CTRL+D"
 
-#: ../../source/data/shortcuts.csv:1
 msgid "Duplicate objects for a new room."
 msgstr "Dupliziert Objekte für einen neuen Raum."
 
-#: ../../source/data/shortcuts.csv:1
 msgid "CTRL+I"
 msgstr "CTRL+I"
 
-#: ../../source/data/shortcuts.csv:1
 msgid "Add new nodes."
 msgstr "Neue Knoten hinzufügen."
 
-#: ../../source/data/shortcuts.csv:1
 msgid "CTRL+C"
 msgstr "CTRL+C"
 
-#: ../../source/data/shortcuts.csv:1
 msgid "Copy selected objects."
 msgstr "Markierte Objekte kopieren."
 
-#: ../../source/data/shortcuts.csv:1
 msgid "CTRL+X"
 msgstr "CTRL+X"
 
-#: ../../source/data/shortcuts.csv:1
 msgid "Cut selected objects."
 msgstr "Markierte Objekte ausschneiden."
 
-#: ../../source/data/shortcuts.csv:1
 msgid "CTRL+V"
 msgstr "CTRL+V"
 
-#: ../../source/data/shortcuts.csv:1
 msgid "Insert selected objects."
 msgstr "Markierte Objekte einfügen."
 
-#: ../../source/data/shortcuts.csv:1
 msgid "F3"
 msgstr "F3"
 
-#: ../../source/data/shortcuts.csv:1
 msgid "Jump to the next search result."
 msgstr "Springt zur nächsten Übereinstimmung der Suche."
 
-#: ../../source/data/shortcuts.csv:1
 msgid "SHIFT+F3"
 msgstr "SHIFT+F3"
 
-#: ../../source/data/shortcuts.csv:1
 msgid "Jump to the previous search result."
 msgstr "Springt zur vorherigen Übereinstimmung der Suche."
 
-#: ../../source/data/shortcuts.csv:1
 msgid "Set the focus to the search input."
 msgstr "Setzt den Eingabe-Fokus in das Suchfenster."
 
-#: ../../source/data/shortcuts.csv:1
 msgid "F9"
 msgstr "F9"
 
-#: ../../source/data/shortcuts.csv:1
 msgid "Maximize/restore the Main view window."
 msgstr "Maximieren/Wiederherstellen des Zusammenkunftsbaums der Hauptansicht."
 
-#: ../../source/data/shortcuts.csv:1
 msgid ":steel:`Other`"
 msgstr ":steel:`Sonstige`"
 
-#: ../../source/data/shortcuts.csv:1
 msgid "Open the help manual."
 msgstr "Öffnet die Hilfe."
 
-#: ../../source/data/shortcuts.csv:1
 msgid "ESC"
 msgstr "ESC"
 
-#: ../../source/data/shortcuts.csv:1
 msgid "Close opened dialogs."
 msgstr "Schließt geöffnete Dialoge."
 

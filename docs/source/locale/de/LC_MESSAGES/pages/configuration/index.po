@@ -6,9 +6,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: TMOrganizer 2.3\n"
+"Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-10-29 14:59+0100\n"
+"POT-Creation-Date: 2026-12-25 13:50+0100\n"
 "PO-Revision-Date: 2020-04-05 17:09+0200\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language: de\n"
@@ -17,13 +17,11 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.13.1\n"
+"Generated-By: Babel 2.19.0\n"
 
-#: ../../source/pages/configuration/index.rst:3
 msgid "Configuration"
 msgstr "Konfiguration"
 
-#: ../../source/pages/configuration/index.rst:5
 msgid "This section explains how to configure the TMOrganizer."
 msgstr "Dieser Bereich beschreibt die Konfiguration des TMOrganizer."
 

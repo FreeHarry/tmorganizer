@@ -6,9 +6,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: TMOrganizer 2.7.5\n"
+"Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 16:07+0100\n"
+"POT-Creation-Date: 2026-12-25 13:50+0100\n"
 "PO-Revision-Date: 2026-12-23 16:07+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language: de\n"
@@ -19,164 +19,131 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/pages/about.rst:3
 msgid "About"
 msgstr "Über"
 
-#: ../../source/pages/about.rst:6
 msgid "Contact"
 msgstr "Kontakt"
 
-#: ../../source/pages/about.rst:8 ../../source/pages/about.rst:40
-#: ../../source/pages/about.rst:46
 msgid "Harald Hanöfner"
 msgstr "Harald Hanöfner"
 
-#: ../../source/pages/about.rst:9
 msgid "E-mail: support@tmorganizer.4hy.de"
 msgstr "E-Mail: support@tmorganizer.4hy.de"
 
-#: ../../source/pages/about.rst:11
 msgid ""
-"Error messages, suggestions and feedback are welcome by e-mail or as an `issue on"
-" GitHub <https://github.com/FreeHarry/tmorganizer/issues>`_. Issues are public, "
-"so never attach a TMO-Project or other personal data. For general questions, "
-"please use this manual first."
+"Error messages, suggestions and feedback are welcome by e-mail or as an "
+"`issue on GitHub <https://github.com/FreeHarry/tmorganizer/issues>`_. Issues "
+"are public, so never attach a TMO-Project or other personal data. For general"
+" questions, please use this manual first."
 msgstr ""
-"Fehlermeldungen, Vorschläge und Anregungen sind willkommen, per E-Mail oder als "
-"`Issue auf GitHub <https://github.com/FreeHarry/tmorganizer/issues>`_. Issues "
-"sind öffentlich, hänge deshalb nie ein TMO-Projekt oder andere personenbezogene "
-"Daten an. Bei allgemeinen Fragen bitte zuerst in dieser Hilfe nachsehen."
+"Fehlermeldungen, Vorschläge und Anregungen sind willkommen, per E-Mail oder "
+"als `Issue auf GitHub <https://github.com/FreeHarry/tmorganizer/issues>`_. "
+"Issues sind öffentlich, hänge deshalb nie ein TMO-Projekt oder andere "
+"personenbezogene Daten an. Bei allgemeinen Fragen bitte zuerst in dieser "
+"Hilfe nachsehen."
 
-#: ../../source/pages/about.rst:19
 msgid "Supported languages"
 msgstr "Unterstützte Sprachen"
 
-#: ../../source/pages/about.rst:21
 msgid ""
-"Each language has four parts, which can be translated independently. With little "
-"effort you can, for instance, translate only the print templates and use the "
-"English user interface."
+"Each language has four parts, which can be translated independently. With "
+"little effort you can, for instance, translate only the print templates and "
+"use the English user interface."
 msgstr ""
-"Jede Sprache besteht aus vier Teilen, die unabhängig voneinander übersetzt werden"
-" können. Mit wenig Aufwand lassen sich z.B. nur die Druckvorlagen übersetzen und "
-"dabei die englische Benutzeroberfläche verwenden."
+"Jede Sprache besteht aus vier Teilen, die unabhängig voneinander übersetzt "
+"werden können. Mit wenig Aufwand lassen sich z.B. nur die Druckvorlagen "
+"übersetzen und dabei die englische Benutzeroberfläche verwenden."
 
-#: ../../source/pages/about.rst:29
 msgid "Language"
 msgstr "Sprache"
 
-#: ../../source/pages/about.rst:30
 msgid "Epub import"
 msgstr "Epub-Import"
 
-#: ../../source/pages/about.rst:31
 msgid "User interface"
 msgstr "Benutzeroberfläche"
 
-#: ../../source/pages/about.rst:32
 msgid "Print templates"
 msgstr "Druckvorlagen"
 
-#: ../../source/pages/about.rst:33
 msgid "Manual"
 msgstr "Hilfe"
 
-#: ../../source/pages/about.rst:34
 msgid "Translator"
 msgstr "Übersetzer"
 
-#: ../../source/pages/about.rst:35
 msgid "English"
 msgstr "Englisch"
 
-#: ../../source/pages/about.rst:36 ../../source/pages/about.rst:37
-#: ../../source/pages/about.rst:38 ../../source/pages/about.rst:39
-#: ../../source/pages/about.rst:42 ../../source/pages/about.rst:43
-#: ../../source/pages/about.rst:44 ../../source/pages/about.rst:45
-#: ../../source/pages/about.rst:48 ../../source/pages/about.rst:50
-#: ../../source/pages/about.rst:54 ../../source/pages/about.rst:56
 msgid "Yes"
 msgstr "Ja"
 
-#: ../../source/pages/about.rst:41
 msgid "German"
 msgstr "Deutsch"
 
-#: ../../source/pages/about.rst:47
 msgid "Portuguese"
 msgstr "Portugiesisch"
 
-#: ../../source/pages/about.rst:49 ../../source/pages/about.rst:51
-#: ../../source/pages/about.rst:55 ../../source/pages/about.rst:57
 msgid "No"
 msgstr "Nein"
 
-#: ../../source/pages/about.rst:52
 msgid "Mürnseer Thomas"
 msgstr "Mürnseer Thomas"
 
-#: ../../source/pages/about.rst:53
 msgid "Turkish"
 msgstr "Türkisch"
 
-#: ../../source/pages/about.rst:58
 msgid "Anonymous"
 msgstr "Anonym"
 
-#: ../../source/pages/about.rst:60
 msgid ""
-"Contributions to translations are always welcome, see `translating`. Translators "
-"remain anonymous unless they want to be named. The epub import for a further "
-"language is developed by the author on request."
+"Contributions to translations are always welcome, see `translating`. "
+"Translators remain anonymous unless they want to be named. The epub import "
+"for a further language is developed by the author on request."
 msgstr ""
-"Beiträge zur Übersetzung sind stets willkommen, siehe `translating`. Übersetzer "
-"bleiben anonym, außer sie möchten genannt werden. Den Epub-Import für eine "
-"weitere Sprache entwickelt der Autor auf Anfrage."
+"Beiträge zur Übersetzung sind stets willkommen, siehe `translating`. "
+"Übersetzer bleiben anonym, außer sie möchten genannt werden. Den Epub-Import "
+"für eine weitere Sprache entwickelt der Autor auf Anfrage."
 
-#: ../../source/pages/about.rst:65
 msgid "Licence and warranty"
 msgstr "Lizenz und Gewährleistung"
 
-#: ../../source/pages/about.rst:67
 msgid ""
 "The TMOrganizer is free software under the `MIT licence "
 "<https://github.com/FreeHarry/tmorganizer/blob/main/LICENSE.txt>`_. It is "
-"provided \"as is\", without warranty of any kind. The author isn't liable for "
-"data loss or other damages caused by using it. The development is entirely at the"
-" discretion of the author; there is no claim to support."
+"provided \"as is\", without warranty of any kind. The author isn't liable for"
+" data loss or other damages caused by using it. The development is entirely "
+"at the discretion of the author; there is no claim to support."
 msgstr ""
 "Der TMOrganizer ist freie Software unter der `MIT-Lizenz "
-"<https://github.com/FreeHarry/tmorganizer/blob/main/LICENSE.txt>`_. Er wird \"wie"
-" er ist\" und ohne jegliche Gewährleistung bereitgestellt. Der Autor haftet nicht"
-" für Datenverlust oder andere Schäden, die durch die Nutzung entstehen. Die "
-"Weiterentwicklung liegt ausschließlich im Ermessen des Autors; es besteht kein "
-"Anspruch auf Support."
+"<https://github.com/FreeHarry/tmorganizer/blob/main/LICENSE.txt>`_. Er wird "
+"\"wie er ist\" und ohne jegliche Gewährleistung bereitgestellt. Der Autor "
+"haftet nicht für Datenverlust oder andere Schäden, die durch die Nutzung "
+"entstehen. Die Weiterentwicklung liegt ausschließlich im Ermessen des Autors;"
+" es besteht kein Anspruch auf Support."
 
-#: ../../source/pages/about.rst:74
 msgid "Website"
 msgstr "Webseite"
 
-#: ../../source/pages/about.rst:76
 msgid ""
-"The content of this website has been compiled with care. However, no liability is"
-" assumed for its correctness, completeness and up-to-dateness."
+"The content of this website has been compiled with care. However, no "
+"liability is assumed for its correctness, completeness and up-to-dateness."
 msgstr ""
 "Die Inhalte dieser Webseite wurden mit Sorgfalt erstellt. Dennoch wird keine "
 "Gewähr für ihre Richtigkeit, Vollständigkeit und Aktualität übernommen."
 
-#: ../../source/pages/about.rst:79
 msgid ""
 "The website links to websites of third parties, whose content is the "
-"responsibility of their providers. No infringements were recognizable when the "
-"links were set. If one becomes known, the link will be removed immediately."
+"responsibility of their providers. No infringements were recognizable when "
+"the links were set. If one becomes known, the link will be removed "
+"immediately."
 msgstr ""
-"Die Webseite verlinkt auf Webseiten Dritter, für deren Inhalte die jeweiligen "
-"Anbieter verantwortlich sind. Zum Zeitpunkt der Verlinkung waren keine "
+"Die Webseite verlinkt auf Webseiten Dritter, für deren Inhalte die jeweiligen"
+" Anbieter verantwortlich sind. Zum Zeitpunkt der Verlinkung waren keine "
 "Rechtsverstöße erkennbar. Wird ein solcher bekannt, wird der Link umgehend "
 "entfernt."
 
-#: ../../source/pages/about.rst:83
 msgid ""
 "The use of the contact details for unsolicited advertising is expressly "
 "prohibited."
@@ -184,50 +151,47 @@ msgstr ""
 "Der Verwendung der Kontaktdaten für unverlangte Werbung wird ausdrücklich "
 "widersprochen."
 
-#: ../../source/pages/about.rst:89
 msgid "Data protection"
 msgstr "Datenschutz"
 
-#: ../../source/pages/about.rst:91
 msgid ""
-"The author doesn't collect any personal data with this website. It is hosted by "
-"GitHub Pages; GitHub logs the IP address of visitors for security purposes, see "
-"the `privacy statement of GitHub <https://docs.github.com/en/site-policy/privacy-"
-"policies/github-general-privacy-statement>`_."
+"The author doesn't collect any personal data with this website. It is hosted "
+"by GitHub Pages; GitHub logs the IP address of visitors for security "
+"purposes, see the `privacy statement of GitHub <https://docs.github.com/en"
+"/site-policy/privacy-policies/github-general-privacy-statement>`_."
 msgstr ""
-"Der Autor erhebt mit dieser Webseite keine personenbezogenen Daten. Sie wird von "
-"GitHub Pages bereitgestellt; GitHub protokolliert aus Sicherheitsgründen die IP-"
-"Adresse der Besucher, siehe die `Datenschutzerklärung von GitHub "
-"<https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-"
-"statement>`_."
+"Der Autor erhebt mit dieser Webseite keine personenbezogenen Daten. Sie wird "
+"von GitHub Pages bereitgestellt; GitHub protokolliert aus Sicherheitsgründen "
+"die IP-Adresse der Besucher, siehe die `Datenschutzerklärung von GitHub "
+"<https://docs.github.com/en/site-policy/privacy-policies/github-general-"
+"privacy-statement>`_."
 
-#: ../../source/pages/about.rst:96
 msgid ""
-"The TMOrganizer stores your data only on your computer or in the folders that you"
-" choose. It connects to the internet only to:"
+"The TMOrganizer stores your data only on your computer or in the folders that"
+" you choose. It connects to the internet only to:"
 msgstr ""
-"Der TMOrganizer speichert deine Daten nur auf deinem Computer oder in den von dir"
-" gewählten Ordnern. Er verbindet sich nur mit dem Internet, um:"
+"Der TMOrganizer speichert deine Daten nur auf deinem Computer oder in den von"
+" dir gewählten Ordnern. Er verbindet sich nur mit dem Internet, um:"
 
-#: ../../source/pages/about.rst:99
 msgid "check for updates and download them from GitHub, see `check_updates`,"
-msgstr "auf GitHub nach Updates zu suchen und sie herunterzuladen, siehe `check_updates`,"
+msgstr ""
+"auf GitHub nach Updates zu suchen und sie herunterzuladen, siehe "
+"`check_updates`,"
 
-#: ../../source/pages/about.rst:100
 msgid "send e-mail notifications over your own mail server,"
 msgstr "Benachrichtigungen per E-Mail über deinen eigenen Mailserver zu senden,"
 
-#: ../../source/pages/about.rst:101
-msgid "check whether your cloud service is reachable, if you enable `write_perm_check`."
+msgid ""
+"check whether your cloud service is reachable, if you enable "
+"`write_perm_check`."
 msgstr ""
 "zu prüfen, ob dein Cloud-Dienst erreichbar ist, falls du `write_perm_check` "
 "aktivierst."
 
-#: ../../source/pages/about.rst:104
 msgid ""
 "E-mails can have security vulnerabilities during transmission. A complete "
 "protection of the data against access by third parties isn't possible."
 msgstr ""
-"Die Übertragung von E-Mails kann Sicherheitslücken aufweisen. Ein lückenloser "
-"Schutz der Daten vor dem Zugriff Dritter ist nicht möglich."
+"Die Übertragung von E-Mails kann Sicherheitslücken aufweisen. Ein lückenloser"
+" Schutz der Daten vor dem Zugriff Dritter ist nicht möglich."
 

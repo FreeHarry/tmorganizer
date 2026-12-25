@@ -7,7 +7,7 @@ import pytest
 import wx
 
 from tests.conftest import Modals, flush_events
-from tmorganizer import conf
+from tmorganizer import conf, i18n
 from tmorganizer.ui import mainwin
 from tmorganizer.utils import asynchro, auto_update
 
@@ -116,6 +116,54 @@ def test_multi_allocate_without_students(
 ) -> None:
     mainframe.multi_allocate([])
     assert modals.titles()[-1] == "Information: No students in the list!"
+
+
+@pytest.mark.parametrize("is_available", [True, False])
+def test_language_switch_hints_at_missing_locale(
+    mainframe: mainwin.BaseFrame,
+    monkeypatch: pytest.MonkeyPatch,
+    is_available: bool,
+) -> None:
+    class OptionDlg(wx.Dialog):
+        def ShowModal(self) -> int:  # noqa: N802 - overrides the wx API
+            monkeypatch.setattr(conf.transl, "_language", "tr")
+            return wx.ID_CANCEL
+
+    offers: list[str] = []
+    monkeypatch.setattr(
+        mainwin.optdlg, "OptionDlg", lambda *_args: OptionDlg(mainframe)
+    )
+    monkeypatch.setattr(i18n, "has_system_locale", lambda _lang: is_available)
+    monkeypatch.setattr(
+        "ablib.ui.restart.offer", lambda _win, msg, _func: offers.append(msg)
+    )
+    mainframe.open_option_dlg(wx.CommandEvent())
+    assert len(offers) == 1
+    assert "different language" in offers[0]
+    assert ("system locale" in offers[0]) is not is_available
+
+
+@pytest.mark.parametrize("is_available", [True, False])
+def test_missing_locale_is_logged_without_dialog(
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+    is_available: bool,
+) -> None:
+    def init_wx_locale() -> str:
+        logging_states.append(wx.Log.IsEnabled())
+        return "locale"
+
+    logging_states: list[bool] = []
+    monkeypatch.setattr(wx.App, "InitLocale", lambda _self: None)
+    monkeypatch.setattr(i18n, "has_system_locale", lambda _lang: is_available)
+    monkeypatch.setattr(conf.transl, "init_wx_locale", init_wx_locale)
+    app = mainwin.BaseApp.__new__(mainwin.BaseApp)
+    app.InitLocale()
+    assert app.locale == "locale"
+    # Without an active log, wx shows no error dialog
+    assert logging_states == [is_available]
+    assert wx.Log.IsEnabled()
+    assert ("isn't installed" in caplog.text) is not is_available
 
 
 def test_update_check_reports_new_version(

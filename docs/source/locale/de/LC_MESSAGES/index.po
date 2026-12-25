@@ -6,9 +6,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: TMOrganizer 2.3\n"
+"Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 16:07+0100\n"
+"POT-Creation-Date: 2026-12-25 13:50+0100\n"
 "PO-Revision-Date: 2023-10-29 15:17+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language: de\n"
@@ -19,59 +19,50 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/index.rst:3
 msgid "TMOrganizer documentation"
 msgstr "TMOrganizer Dokumentation"
 
-#: ../../source/index.rst:5
 msgid ""
-"TMOrganizer (The Meeting Organizer) is a desktop application for planning"
-" and managing congregation meetings and student assignments. It combines "
+"TMOrganizer (The Meeting Organizer) is a desktop application for planning and"
+" managing congregation meetings and student assignments. It combines "
 "scheduling, student management, printing and e-mail notifications in one "
 "program and keeps all data in a local project file. TMOrganizer is an "
 "independent project, free and open source."
 msgstr ""
-"TMOrganizer (The Meeting Organizer) ist eine Desktop-Anwendung zur "
-"Planung und Verwaltung von Versammlungszusammenkünften und "
-"Teilnehmeraufgaben. Sie vereint Terminplanung, Teilnehmerverwaltung, "
-"Druck und E-Mail-Benachrichtigungen in einem Programm und speichert alle "
-"Daten in einer lokalen Projektdatei. TMOrganizer ist ein unabhängiges "
-"Projekt, kostenlos und quelloffen."
+"TMOrganizer (The Meeting Organizer) ist eine Desktop-Anwendung zur Planung "
+"und Verwaltung von Versammlungszusammenkünften und Teilnehmeraufgaben. Sie "
+"vereint Terminplanung, Teilnehmerverwaltung, Druck und E-Mail-"
+"Benachrichtigungen in einem Programm und speichert alle Daten in einer "
+"lokalen Projektdatei. TMOrganizer ist ein unabhängiges Projekt, kostenlos und"
+" quelloffen."
 
-#: ../../source/index.rst:11
 msgid "Main window with students, meetings, assignments and details"
 msgstr "Hauptfenster mit Teilnehmern, Zusammenkünften, Aufgaben und Details"
 
-#: ../../source/index.rst:14
 msgid "`/pages/download`: get the program and install it."
 msgstr "`/pages/download`: das Programm herunterladen und installieren."
 
-#: ../../source/index.rst:15
 msgid "`/pages/intro`: features and first steps."
 msgstr "`/pages/intro`: Funktionen und erste Schritte."
 
-#: ../../source/index.rst:16
 msgid "`/pages/about`: contact, supported languages and legal notes."
 msgstr "`/pages/about`: Kontakt, unterstützte Sprachen und rechtliche Hinweise."
 
-#: ../../source/index.rst:18
 msgid ""
 "This user manual contains a detailed description about the handling and "
-"functionality of the program and gives you more information or insight "
-"into its dynamics."
+"functionality of the program and gives you more information or insight into "
+"its dynamics."
 msgstr ""
-"In dieser Programmhilfe ist die Handhabung und Funktionsweise des "
-"Programms ausführlich beschrieben."
+"In dieser Programmhilfe ist die Handhabung und Funktionsweise des Programms "
+"ausführlich beschrieben."
 
-#: ../../source/index.rst:22
 msgid ""
-"My wish is that this tool helps you simplify your tasks and you maybe "
-"even will have fun using it!"
+"My wish is that this tool helps you simplify your tasks and you maybe even "
+"will have fun using it!"
 msgstr ""
-"Mein Wunsch ist das dieses Tool dir hilft die Aufgaben zu vereinfachen "
-"und du vielleicht sogar Spaß dabei hast!"
+"Mein Wunsch ist das dieses Tool dir hilft die Aufgaben zu vereinfachen und du"
+" vielleicht sogar Spaß dabei hast!"
 
-#: ../../source/index.rst:26
 msgid "Table of Contents"
 msgstr "Inhaltsverzeichnis"
 

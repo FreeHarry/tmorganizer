@@ -1,30 +1,56 @@
-"""Update the translations of the templates (gettext domain 'templates').
+"""Update the translations of the application, its templates and the manual.
 
-Extracts the texts into the pot file, merges them into the po files and
-compiles these. Texts no longer used are dropped.
+Extracts the texts, merges them into the po files and compiles these. New
+texts are untranslated, changed ones keep their old translation as a fuzzy
+suggestion; neither gets into the mo files. ``--check`` skips the manual.
 
 Usage: uv run dev/update_po.py [--check]
 """
 
 import argparse
+import copy
 import datetime
 import io
 import sys
+import tempfile
 from pathlib import Path
 
-from babel.messages.catalog import Catalog
+from babel.messages.catalog import Catalog, Message
 from babel.messages.extract import extract_from_file
 from babel.messages.mofile import read_mo, write_mo
 from babel.messages.pofile import read_po, write_po
+from build_site import DOCS, LANGUAGES
+from sphinx.cmd.build import main as sphinx_build
 
 from tmorganizer import PKG_INFO, i18n
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src" / "tmorganizer"
 LOCALE_DIR = SRC / "locale"
-POT_FILE = LOCALE_DIR / f"{i18n.TEMPLATES_DOMAIN}.pot"
 SOURCE_LANG = "en"
 JINJA_OPTIONS = {"trimmed": "true", "silent": "false"}
+TEMPLATE_ENGINE = SRC / "templating.py"  # its texts belong to the templates
+
+APP_DOMAIN = PKG_INFO["name"]
+DOMAINS = {  # {domain: header comment}
+    APP_DOMAIN: "Texts of the user interface of",
+    i18n.TEMPLATES_DOMAIN: "Texts of the templates in",
+}
+MANUAL_COMMENT = "Texts of the manual of"
+
+# Let Poedit update the app's texts from the source code. The templates have
+# no search path, because Poedit can't extract texts from Jinja files.
+POEDIT_HEADERS = {
+    "X-Poedit-SourceCharset": "UTF-8",
+    "X-Poedit-Basepath": "../../../../..",
+    "X-Poedit-Flags-xgettext": (
+        "--keyword=pgettext:1c,2 --keyword=npgettext:1c,2,3"
+    ),
+    "X-Poedit-SearchPath-0": SRC.relative_to(ROOT).as_posix(),
+    "X-Poedit-SearchPathExcluded-0": (
+        TEMPLATE_ENGINE.relative_to(ROOT).as_posix()
+    ),
+}
 
 type Texts = dict[tuple[object, str | None], object]
 
@@ -32,27 +58,37 @@ type Texts = dict[tuple[object, str | None], object]
 # Catalogues
 
 
-def new_catalog(lang: str | None = None) -> Catalog:
-    """Return an empty catalogue with the header data of the project."""
+def new_catalog(domain: str, lang: str | None = None) -> Catalog:
+    """Return an empty catalogue with the header data of the project.
+
+    An unknown ``domain`` is a page of the manual.
+    """
     title = PKG_INFO["title"]
     return Catalog(
         locale=lang,
         project=title,
         version=PKG_INFO["version"],
-        header_comment=f"# Texts of the templates in {title}",
+        header_comment=f"# {DOMAINS.get(domain, MANUAL_COMMENT)} {title}",
         charset="utf-8",
         fuzzy=False,
     )
 
 
-def extract() -> Catalog:
-    """Return the texts of all templates and of the template engine."""
-    catalog = new_catalog()
-    sources = [(SRC / "templating.py", "python", {})]
-    sources += [
-        (path, "jinja2.ext:babel_extract", JINJA_OPTIONS)
-        for path in sorted((SRC / "templates").rglob("*.jinja"))
-    ]
+def extract(domain: str) -> Catalog:
+    """Return the texts of ``domain`` from the source code or templates."""
+    catalog = new_catalog(domain)
+    if domain == APP_DOMAIN:
+        sources = [
+            (path, "python", {})
+            for path in sorted(SRC.rglob("*.py"))
+            if path != TEMPLATE_ENGINE
+        ]
+    else:
+        sources = [(TEMPLATE_ENGINE, "python", {})]
+        sources += [
+            (path, "jinja2.ext:babel_extract", JINJA_OPTIONS)
+            for path in sorted((SRC / "templates").rglob("*.jinja"))
+        ]
     for path, method, options in sources:
         location = path.relative_to(ROOT).as_posix()
         for lineno, message, comments, context in extract_from_file(
@@ -70,50 +106,80 @@ def extract() -> Catalog:
 def load(path: Path, lang: str | None = None) -> Catalog:
     """Return the catalogue of a po or pot file; empty if it is missing."""
     if not path.exists():
-        return new_catalog(lang)
+        return new_catalog(path.stem, lang)
     with path.open("rb") as fobj:
         return read_po(fobj, locale=lang)
 
 
-def texts(catalog: Catalog, compiled: bool = False) -> Texts:
-    """Return the translations by id and context.
+def texts(catalog: Catalog) -> Texts:
+    """Return the translations by id and context."""
 
-    With ``compiled``, only those which belong into a mo file.
-    """
+    def key(value: object) -> object:
+        # Plural forms are lists or tuples, depending on their source
+        return tuple(value) if isinstance(value, list) else value
+
     return {
-        (message.id, message.context): message.string or ""
+        (key(message.id), message.context): key(message.string or "")
         for message in catalog
         if message.id
-        and not (compiled and (message.fuzzy or not message.string))
     }
+
+
+def is_finished(message: Message) -> bool:
+    """Return whether the text is translated in all forms and not fuzzy."""
+    forms = message.string
+    if isinstance(forms, str) or forms is None:
+        forms = [forms]
+    return all(forms) and not message.fuzzy
+
+
+def finished(catalog: Catalog) -> Catalog:
+    """Return a copy with only those texts which belong into a mo file."""
+    result = copy.deepcopy(catalog)
+    for message in catalog:
+        if message.id and not is_finished(message):
+            result.delete(message.id, message.context)
+    return result
 
 
 def save(path: Path, catalog: Catalog) -> None:
     """Write a po or pot file without line numbers, to keep diffs small."""
+    catalog.project = PKG_INFO["title"]
+    catalog.version = PKG_INFO["version"]
     buffer = io.BytesIO()
-    write_po(buffer, catalog, width=80, include_lineno=False)
+    write_po(
+        buffer, catalog, width=80, include_lineno=False, include_previous=True
+    )
+    content = buffer.getvalue().decode("utf-8")
+    if path.name == f"{APP_DOMAIN}.po":
+        # Babel drops headers it doesn't know
+        last = '"Content-Transfer-Encoding: 8bit\\n"\n'
+        extra = "".join(f'"{k}: {v}\\n"\n' for k, v in POEDIT_HEADERS.items())
+        content = content.replace(last, last + extra, 1)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(buffer.getvalue())
+    path.write_text(content, encoding="utf-8", newline="\n")
 
 
 # ============================================================================ #
 # Command line
 
 
-def update_language(lang: str, template: Catalog, check: bool) -> list[Path]:
-    """Update the po and mo file of ``lang``; return the outdated files.
+def update_language(
+    po_file: Path, lang: str, template: Catalog, check: bool = False
+) -> list[Path]:
+    """Update ``po_file`` and its mo file; return the outdated files.
 
-    With ``check``, nothing is written.
+    The old translation of a changed text is kept as a fuzzy one. With
+    ``check``, nothing is written.
     """
-    po_file = LOCALE_DIR / lang / "LC_MESSAGES" / POT_FILE.name
-    po_file = po_file.with_suffix(".po")
     mo_file = po_file.with_suffix(".mo")
     outdated = []
 
     catalog = load(po_file, lang)
     before = texts(catalog)
-    catalog.update(template, no_fuzzy_matching=True)
-    catalog.obsolete.clear()
+    catalog.update(template)
+    if po_file.stem in DOMAINS:  # the manual keeps its unused translations
+        catalog.obsolete.clear()
     if not po_file.exists() or texts(catalog) != before:
         outdated.append(po_file)
         if not check:
@@ -123,39 +189,78 @@ def update_language(lang: str, template: Catalog, check: bool) -> list[Path]:
     if mo_file.exists():
         with mo_file.open("rb") as fobj:
             compiled = texts(read_mo(fobj))
-    if compiled != texts(catalog, compiled=True):
+    result = finished(catalog)
+    if compiled != texts(result):
         outdated.append(mo_file)
         if not check:
             with mo_file.open("wb") as fobj:
-                write_mo(fobj, catalog)
+                write_mo(fobj, result)
 
-    missing = sum(1 for m in catalog if m.id and not m.string)
+    missing = len(catalog) - len(result)
     if missing:
-        print(f"{lang}: {missing} untranslated texts")
+        name = f"{po_file.stem}, {lang}"
+        print(f"{name}: {missing} untranslated or fuzzy texts")
     return outdated
+
+
+def update_domain(domain: str, check: bool) -> list[Path]:
+    """Update the files of ``domain``; return the outdated ones.
+
+    With ``check``, nothing is written.
+    """
+    template = extract(domain)
+    pot_file = LOCALE_DIR / f"{domain}.pot"
+    outdated = []
+    if not pot_file.exists() or texts(load(pot_file)) != texts(template):
+        outdated.append(pot_file)
+        if not check:
+            template.creation_date = datetime.datetime.now().astimezone()
+            save(pot_file, template)
+    for lang in i18n.LANGS:
+        if lang != SOURCE_LANG:
+            po_file = LOCALE_DIR / lang / "LC_MESSAGES" / f"{domain}.po"
+            outdated += update_language(po_file, lang, template, check)
+    return outdated
+
+
+def update_manual() -> list[Path]:
+    """Update the files of the manual; return the changed ones.
+
+    Raise :exc:`RuntimeError` if Sphinx fails.
+    """
+    changed = []
+    with tempfile.TemporaryDirectory() as tempdir:
+        # Without locations, as they would contain local paths
+        options = ["-q", "-b", "gettext", "-D", "gettext_location=0"]
+        if sphinx_build([*options, str(DOCS / "source"), tempdir]):
+            raise RuntimeError("Sphinx can't extract the texts of the manual.")
+        for pot_file in sorted(Path(tempdir).rglob("*.pot")):
+            template = load(pot_file)
+            page = pot_file.relative_to(tempdir).with_suffix(".po")
+            for lang in LANGUAGES:
+                if lang != SOURCE_LANG:
+                    folder = DOCS / "source" / "locale" / lang / "LC_MESSAGES"
+                    changed += update_language(folder / page, lang, template)
+    return changed
 
 
 def main() -> int:
     """Update or check all files; return the exit code."""
     parser = argparse.ArgumentParser(
-        description="Update the translations of the templates."
+        description="Update the translations of app, templates and manual."
     )
     parser.add_argument(
-        "--check", action="store_true", help="only report outdated files"
+        "--check",
+        action="store_true",
+        help="only report outdated files of app and templates",
     )
     check = parser.parse_args().check
 
-    template = extract()
     outdated = []
-    if not POT_FILE.exists() or texts(load(POT_FILE)) != texts(template):
-        outdated.append(POT_FILE)
-        if not check:
-            template.creation_date = datetime.datetime.now().astimezone()
-            save(POT_FILE, template)
-    for lang in i18n.LANGS_PRINTING:
-        if lang != SOURCE_LANG:
-            outdated += update_language(lang, template, check)
-
+    for domain in DOMAINS:
+        outdated += update_domain(domain, check)
+    if not check:
+        outdated += update_manual()
     for path in outdated:
         state = "outdated" if check else "updated"
         print(f"{state}: {path.relative_to(ROOT)}")
