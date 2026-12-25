@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 13:50+0100\n"
+"POT-Creation-Date: 2026-12-25 20:02+0100\n"
 "PO-Revision-Date: 2026-12-25 13:50+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language: de\n"
@@ -139,6 +139,11 @@ msgid "E-mail texts use variables like '{{ n_name }}'; own texts are reset."
 msgstr ""
 "E-Mail-Texte verwenden Variablen wie '{{ n_name }}'; eigene Texte werden "
 "zurückgesetzt."
+
+msgid "The bundled manual equals the website, with a language menu on each page."
+msgstr ""
+"Das mitgelieferte Handbuch entspricht der Website, mit einem Sprachmenü auf "
+"jeder Seite."
 
 msgid "Removed"
 msgstr "Entfernt"
@@ -377,6 +382,45 @@ msgid "Escape special characters in calendar entries (.ics) and fold long lines.
 msgstr ""
 "Sonderzeichen in Kalendereinträgen (.ics) werden maskiert und lange Zeilen "
 "umbrochen."
+
+msgid "Closing no longer discards the changes if saving failed."
+msgstr ""
+
+msgid "Save as: keep dots in the name; upper and lower case matter on Linux."
+msgstr ""
+
+msgid "Project files can't run foreign code; access check for names with '[ ]'."
+msgstr ""
+
+msgid "Import from another project shows reading errors."
+msgstr ""
+
+msgid "Portuguese workbooks: detect more studies and talks with the audience."
+msgstr ""
+
+msgid "Editing several blockers or absences on Linux no longer moves them to today."
+msgstr ""
+
+msgid "Weekly pattern for new meetings no longer skips the last week."
+msgstr ""
+
+msgid "Edit several assignments: keep assistant types, gaps and notifications."
+msgstr ""
+
+msgid "Settings keep numbers above 100, e.g. the warning period."
+msgstr ""
+
+msgid "Clearing the selected name removes the assistant, too."
+msgstr ""
+
+msgid "A changed allocation note alone can be saved."
+msgstr ""
+
+msgid "Deleting meeting models no longer loses meetings at the same time."
+msgstr ""
+
+msgid "Correct wording of some English messages."
+msgstr ""
 
 msgid "[2.7.4] - 2025-02-01"
 msgstr "[2.7.4] - 2025-02-01"

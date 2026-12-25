@@ -2036,12 +2036,11 @@ class BaseFrame(wx.Frame):
     # ========== #
 
     def show_help(self, evt: wx.CommandEvent) -> None:
-        subpath = "index.html"
-        ubase.open_docu_path(subpath)
+        ablib.ospath.open_default_webbrowser(ubase.get_manual_url())
 
     def show_changelog(self, evt: wx.CommandEvent) -> None:
-        subpath = Path("pages", "md-includes", "changelog.html")
-        ubase.open_docu_path(subpath)
+        url = ubase.get_manual_url(conf.WEB_PAGE_CHANGELOG)
+        ablib.ospath.open_default_webbrowser(url)
 
     def show_user_configdir(self, evt: wx.CommandEvent) -> None:
         ablib.ospath.startfile(conf.CONFIGDIR_USER)
@@ -2137,7 +2136,7 @@ class BaseFrame(wx.Frame):
             "update_info.html.jinja",
             message=msg,
             newversion=str(latestversion),
-            downloadurl=ubase.get_web_url_lang_domain("pages/download.html"),
+            downloadurl=ubase.get_web_url_lang_domain(conf.WEB_PAGE_DOWNLOAD),
             iconfile=conf.UPDICON,
         )
 

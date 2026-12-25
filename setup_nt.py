@@ -20,6 +20,8 @@ HERE = Path(__file__).resolve().parent
 NAME = "tmorganizer"
 BUILDDIR = HERE / "build"
 SRCDIR = Path("src", NAME)
+SCRIPTS = HERE / "dev" / "scripts"
+SITE = HERE / "docs" / "build" / "site"
 INNO_SETUP_EXE = "iscc.exe"
 INNO_SETUP_SCRIPT = HERE / "setup.iss"
 PKG_DATA_MAP: pkginfo.DataMap = {
@@ -52,12 +54,9 @@ PKG_ZIP_DATA_MAP: pkginfo.DataMap = {
 
 
 def post_process() -> None:
-    """Do some necessary post operations."""
-    print("** Copy html documentation to installers build dir...")
-    docdir_dst = BUILDDIR / "docs"
-    buildpkg.copy_doc(HERE, docdir_dst)
-    print("Done")
-    print()
+    """Add the manual; build the installer, if possible."""
+    print("** Copy the manual...")
+    shutil.copytree(SITE, BUILDDIR / "docs", dirs_exist_ok=True)
 
     print("** Build the Windows installer with 'Inno Setup'...")
     if shutil.which(INNO_SETUP_EXE):
@@ -76,11 +75,13 @@ def post_process() -> None:
 
 # Download missing third-party files (VC_redist, WeasyPrint).
 subprocess.run(  # noqa: S603 - own interpreter and script
-    [
-        sys.executable,
-        str(HERE / "dev" / "scripts" / "fetch_assets.py"),
-        "all",
-    ],
+    [sys.executable, str(SCRIPTS / "fetch_assets.py"), "all"],
+    check=True,
+)
+
+# Build the website, which is also the manual.
+subprocess.run(  # noqa: S603 - own interpreter and script
+    [sys.executable, str(SCRIPTS / "build_site.py")],
     check=True,
 )
 
@@ -116,6 +117,6 @@ setup_args = {
 }
 setup(**setup_args)
 
-# Post processing: Build html documentation and the windows installer.
+# Post processing: Add the manual and build the windows installer.
 print()
 post_process()

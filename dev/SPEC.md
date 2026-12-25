@@ -38,8 +38,8 @@
 - Contacts (CSV, vCard) → `utils.fileio` → students.
 - Project → `utils.fileio` → CSV files for NW Scheduler.
 - GitHub releases → `utils.asynchro` → `utils.auto_update` → installer.
-- `docs/` → `dev/scripts/build_site.py` → GitHub Pages (en, de), on version
-  tags.
+- `docs/` → `dev/scripts/build_site.py` → `docs/build/site` (en, de) → GitHub
+  Pages (on version tags) and the Windows build (`setup_nt.py`).
 
 ## Decisions
 
@@ -50,4 +50,6 @@
 - Print templates can't load files from the network.
 - Tests run headless (Xvfb), fake modal dialogs and block writes outside
   temp dirs.
-- The website is the manual; releases and installers are on GitHub.
+- The website is the manual; the app bundles a snapshot of it and opens the
+  website only if the snapshot is missing.
+- Releases and installers are on GitHub.

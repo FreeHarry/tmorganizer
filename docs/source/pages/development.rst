@@ -52,15 +52,14 @@ built with `Sphinx <https://www.sphinx-doc.org/>`_:
 
 .. code-block:: bash
 
-   # Website into docs/build/site
+   # Into docs/build/site
    uv run dev/scripts/build_site.py
-   # Manual of the application into docs/build/html and docs/build/html-de
-   uv run builddoc docs/make.py auto
 
 After changing the English text, update the translation, see `translating`.
 
 The workflow ``docs.yml`` publishes the website with each version tag. It can
-also be started by hand on GitHub.
+also be started by hand on GitHub. The Windows build includes a copy of the
+website as the manual of the program.
 
 Building
 ========
@@ -69,7 +68,7 @@ Building
 
    uv run buildpkg .
 
-It builds the manual, the source package and the wheel into
+It builds the source package and the wheel into
 ``dist-pkg/tmorganizer-<version>``. On Windows, it also builds the executable
 with `cx_Freeze <https://cx-freeze.readthedocs.io/>`_ and the installer with
 `Inno Setup <https://jrsoftware.org/isinfo.php>`_ 6.3 or later. Third-party files

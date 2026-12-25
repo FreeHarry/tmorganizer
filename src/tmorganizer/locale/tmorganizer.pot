@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-25 15:38+0100\n"
+"POT-Creation-Date: 2026-12-25 19:40+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -513,7 +513,7 @@ msgstr ""
 #: src/tmorganizer/ui/dialogs/maildlg.py src/tmorganizer/ui/dialogs/nameeditdlg.py
 #: src/tmorganizer/ui/dialogs/optdlg.py src/tmorganizer/ui/dialogs/printdlg.py
 #: src/tmorganizer/ui/mainwin.py src/tmorganizer/ui/manager/mmodelmanager.py
-#: src/tmorganizer/ui/panels/schedulepanel.py src/tmorganizer/utils/ubase.py
+#: src/tmorganizer/ui/panels/schedulepanel.py
 msgid "Information"
 msgstr ""
 
@@ -3077,9 +3077,5 @@ msgstr ""
 
 #: src/tmorganizer/utils/admin.py
 msgid "The write permission check is still running ..."
-msgstr ""
-
-#: src/tmorganizer/utils/ubase.py
-msgid "No help manual found!"
 msgstr ""
 

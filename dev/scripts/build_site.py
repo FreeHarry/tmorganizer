@@ -2,7 +2,8 @@
 """Build the website: the manual in all languages plus a start page.
 
 Run ``uv run dev/scripts/build_site.py``. The site goes to ``docs/build/site``;
-warnings are errors. It needs only the dependency group 'docs'.
+warnings are errors. The Windows build bundles it as the manual of the
+application. It needs only the dependency group 'docs'.
 """
 
 import shutil
@@ -15,7 +16,8 @@ DOCS = Path(__file__).resolve().parent.parent.parent / "docs"
 SITE = DOCS / "build" / "site"
 LANGUAGES = {"en": "English", "de": "Deutsch"}
 
-# Keeps the language folders of the application's links, e.g. '/de'
+# Keeps the language folders of the application's links, e.g. '/de'. The
+# links name 'index.html', as local folders have no default page.
 START_PAGE = """\
 <!DOCTYPE html>
 <html lang="en">
@@ -24,9 +26,11 @@ START_PAGE = """\
     <title>TMOrganizer</title>
     <script>
       const lang = navigator.language.startsWith("de") ? "de" : "en";
-      location.replace(lang + "/");
+      location.replace(lang + "/index.html");
     </script>
-    <noscript><meta http-equiv="refresh" content="0; url=en/"></noscript>
+    <noscript>
+      <meta http-equiv="refresh" content="0; url=en/index.html">
+    </noscript>
   </head>
   <body>
     <p>{links}</p>
@@ -54,7 +58,8 @@ def main() -> int:
         if code:
             return code
     links = " | ".join(
-        f'<a href="{lang}/">{name}</a>' for lang, name in LANGUAGES.items()
+        f'<a href="{lang}/index.html">{name}</a>'
+        for lang, name in LANGUAGES.items()
     )
     start_page = START_PAGE.format(links=links)
     (SITE / "index.html").write_text(start_page, encoding="utf-8")

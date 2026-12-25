@@ -13,7 +13,6 @@ import wx.adv
 from hypothesis import given
 from hypothesis import strategies as st
 
-from tests.conftest import Modals
 from tmorganizer import conf
 from tmorganizer.utils import ubase
 
@@ -120,10 +119,41 @@ def test_cloud_app_running() -> None:
     assert not ubase.is_cloud_app_running("no-such-process-*-x")
 
 
-def test_web_url_per_language(monkeypatch: pytest.MonkeyPatch) -> None:
-    assert ubase.get_web_url_lang_domain() == f"{conf.WEB_URL}/en"
-    monkeypatch.setattr(conf.transl, "_language", "de")
-    assert ubase.get_web_url_lang_domain("faq") == f"{conf.WEB_URL}/de/faq"
+@pytest.mark.parametrize(
+    ("lang", "folder"), [("en", "en"), ("de", "de"), ("pt_PT", "en")]
+)
+def test_web_url_per_language(
+    monkeypatch: pytest.MonkeyPatch, lang: str, folder: str
+) -> None:
+    monkeypatch.setattr(conf.transl, "_language", lang)
+    url = f"{conf.WEB_URL}/{folder}/"
+    assert ubase.get_web_url_lang_domain() == url
+    assert ubase.get_web_url_lang_domain("faq") == f"{url}faq"
+
+
+@pytest.mark.parametrize(
+    ("lang", "folder"), [("en", "en"), ("de", "de"), ("pt_PT", "en")]
+)
+def test_manual_url_is_bundled_page(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, lang: str, folder: str
+) -> None:
+    docs = tmp_path / "with space"
+    for name in ("en", "de"):
+        (docs / name).mkdir(parents=True)
+        (docs / name / "index.html").touch()
+    monkeypatch.setattr(conf, "DOC_DIR", docs)
+    monkeypatch.setattr(conf.transl, "_language", lang)
+    url = ubase.get_manual_url()
+    assert url.startswith("file:///")
+    assert url.endswith(f"/with%20space/{folder}/index.html")
+
+
+def test_manual_url_of_missing_page_is_website(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(conf, "DOC_DIR", tmp_path)
+    url = ubase.get_manual_url("faq.html")
+    assert url == f"{conf.WEB_URL}/en/faq.html"
 
 
 # ============================================================================ #
@@ -491,21 +521,3 @@ def test_combo_box_items(frame: wx.Frame) -> None:
     assert plain.GetStringSelection() == "y"
     ubase.set_combo_box_items(plain, ["x", "z"])
     assert plain.GetStringSelection() == "z"
-
-
-def test_docu_path_opens_browser(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, offline: list[str]
-) -> None:
-    (tmp_path / "html").mkdir()
-    (tmp_path / "html" / "index.html").touch()
-    monkeypatch.setattr(conf, "DOC_DIR", tmp_path)
-    ubase.open_docu_path("index.html")
-    assert offline == [f"file:///{tmp_path / 'html' / 'index.html'}"]
-
-
-def test_docu_path_missing_shows_message(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, modals: Modals
-) -> None:
-    monkeypatch.setattr(conf, "DOC_DIR", tmp_path)
-    ubase.open_docu_path("index.html")
-    assert modals.titles() == ["Information: No help manual found!"]

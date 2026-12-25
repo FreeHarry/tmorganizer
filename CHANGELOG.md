@@ -38,6 +38,7 @@ All notable changes to TMOrganizer will be documented in this file.
 - Download VC_redist, WeasyPrint and test epub files if missing.
 - More German texts in shared dialogs; ablib translates them now.
 - E-mail texts use variables like '{{ n_name }}'; own texts are reset.
+- The bundled manual equals the website, with a language menu on each page.
 
 ### Removed
 - 'Save as XML file', the converter setting and own '.xsl' print templates.

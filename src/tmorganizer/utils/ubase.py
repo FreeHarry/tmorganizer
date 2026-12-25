@@ -120,18 +120,29 @@ def get_cloud_dir_match(path: str) -> tuple[str, str] | tuple[None, None]:
     return None, None
 
 
+def _get_web_language() -> str:
+    """Return the current language or, if missing on the website, English."""
+    lang = conf.transl.language
+    return lang if lang in conf.WEB_LANGUAGES else conf.WEB_LANGUAGES[0]
+
+
 def get_web_url_lang_domain(page: str = "") -> str:
     """Return the web url of ``page`` for the current language.
 
     Without ``page``, it is the url of the start page.
     """
-    lang = conf.transl.language
-    domain = "en"
-    if lang in ("de",):
-        domain = lang
-    if page:
-        return f"{conf.WEB_URL}/{domain}/{page}"
-    return f"{conf.WEB_URL}/{domain}"
+    return f"{conf.WEB_URL}/{_get_web_language()}/{page}"
+
+
+def get_manual_url(page: str = "index.html") -> str:
+    """Return the url of ``page`` in the bundled manual.
+
+    If the page isn't bundled, it is the url on the website.
+    """
+    path = Path(conf.DOC_DIR, _get_web_language(), page)
+    if path.is_file():
+        return path.as_uri()
+    return get_web_url_lang_domain(page)
 
 
 # ============================================================================ #
@@ -689,28 +700,3 @@ def set_combo_box_items(
     else:
         cmb.SetStringSelection(sel)
     cmb.Thaw()
-
-
-def open_docu_path(subpath: str | Path) -> None:
-    """Open ``subpath`` in the html documentation of the current language.
-
-    Falls back to the English documentation.
-    """
-    htmlfile = None
-    for lang in (f"html-{conf.transl.language}", "html", ""):
-        path = Path(conf.DOC_DIR, lang, subpath)
-        if path.exists():
-            htmlfile = path
-            break
-
-    if not htmlfile:
-        dlg = wx.MessageDialog(
-            None,
-            _("No help manual found!"),
-            _("Information"),
-            wx.OK | wx.ICON_INFORMATION,
-        )
-        dlg.ShowModal()
-        return
-
-    ablib.ospath.open_default_webbrowser(f"file:///{htmlfile}")

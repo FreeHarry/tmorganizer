@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-25 15:38+0100\n"
+"POT-Creation-Date: 2026-12-25 19:40+0100\n"
 "PO-Revision-Date: 2026-12-25 13:50+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language: pt_PT\n"
@@ -533,7 +533,7 @@ msgstr "É necessário selecionar pelo menos um estudante!"
 #: src/tmorganizer/ui/dialogs/maildlg.py src/tmorganizer/ui/dialogs/nameeditdlg.py
 #: src/tmorganizer/ui/dialogs/optdlg.py src/tmorganizer/ui/dialogs/printdlg.py
 #: src/tmorganizer/ui/mainwin.py src/tmorganizer/ui/manager/mmodelmanager.py
-#: src/tmorganizer/ui/panels/schedulepanel.py src/tmorganizer/utils/ubase.py
+#: src/tmorganizer/ui/panels/schedulepanel.py
 msgid "Information"
 msgstr "Informação"
 
@@ -3165,8 +3165,4 @@ msgstr "Tem permissões de escrita!"
 #: src/tmorganizer/utils/admin.py
 msgid "The write permission check is still running ..."
 msgstr "A verificação das permissões de escrita ainda está em curso ..."
-
-#: src/tmorganizer/utils/ubase.py
-msgid "No help manual found!"
-msgstr "Manual de ajuda não encontrado!"
 

@@ -60,8 +60,7 @@ uv run tmorganizer
 | Single test | `uv run pytest tests/test_x.py::test_y` |
 | Fetch the files for the Windows build | `uv run dev/scripts/fetch_assets.py` |
 | Update the translations (app, templates, manual) | `uv run dev/scripts/update_po.py` |
-| Build the documentation (website) | `uv run dev/scripts/build_site.py` |
-| Build the manual of the application | `uv run builddoc docs/make.py auto` |
+| Build the documentation (website and manual) | `uv run dev/scripts/build_site.py` |
 | Build all packages | `uv run buildpkg .` |
 
 Building, translating and releasing are described on the page

@@ -354,7 +354,7 @@ Info
 Help
 ----
 
-Opens the user manual in the webbrowser.
+Opens the user manual of your version in the webbrowser. It also works offline.
 
 Changelog
 ---------
@@ -382,7 +382,7 @@ Homepage
 --------
 
 Opens the Homepage of the TMOrganizer in the current browser of the operating
-system.
+system. It contains the manual of the newest version.
 
 .. _check_updates:
 

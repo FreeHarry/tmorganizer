@@ -99,6 +99,53 @@ def test_menu_cancelled(mainframe: mainwin.BaseFrame, path: str) -> None:
     assert mainframe
 
 
+@pytest.mark.parametrize("lang", ["en", "de"])
+@pytest.mark.parametrize(
+    ("path", "page"),
+    [
+        ("Info/Help", "index.html"),
+        ("Info/Changelog", conf.WEB_PAGE_CHANGELOG),
+    ],
+)
+def test_menu_opens_bundled_manual(
+    mainframe: mainwin.BaseFrame,
+    offline: list[str],
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    path: str,
+    page: str,
+    lang: str,
+) -> None:
+    file = tmp_path / lang / page
+    file.parent.mkdir(parents=True)
+    file.touch()
+    monkeypatch.setattr(conf, "DOC_DIR", tmp_path)
+    monkeypatch.setattr(conf.transl, "_language", lang)
+    fire(mainframe, find_menu(mainframe, path))
+    assert offline == [file.as_uri()]
+
+
+@pytest.mark.parametrize(
+    ("path", "page"),
+    [
+        ("Info/Help", "index.html"),
+        ("Info/Changelog", conf.WEB_PAGE_CHANGELOG),
+        ("Info/Homepage", ""),
+    ],
+)
+def test_menu_opens_website_without_manual(
+    mainframe: mainwin.BaseFrame,
+    offline: list[str],
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    path: str,
+    page: str,
+) -> None:
+    monkeypatch.setattr(conf, "DOC_DIR", tmp_path)
+    fire(mainframe, find_menu(mainframe, path))
+    assert offline == [f"{conf.WEB_URL}/en/{page}"]
+
+
 def test_new_project_closes_the_open_one(
     mainframe: mainwin.BaseFrame, modals: Modals
 ) -> None:

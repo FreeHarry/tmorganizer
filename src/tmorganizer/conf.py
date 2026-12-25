@@ -69,6 +69,9 @@ theme.add_colors(COLORS)
 
 # Web access and Email url's
 WEB_URL = "https://freeharry.github.io/tmorganizer"
+WEB_LANGUAGES = ("en", "de")  # the first one is the fallback
+WEB_PAGE_CHANGELOG = "pages/md-includes/CHANGELOG.html"
+WEB_PAGE_DOWNLOAD = "pages/download.html"
 WEB_VERSION_CHECK_URL = (
     "https://api.github.com/repos/FreeHarry/tmorganizer/releases/latest"
 )
@@ -227,10 +230,11 @@ LICENSEFILE = Path(PKG_INFO["projdir"], "LICENSE.txt")
 CHANGELOGFILE = Path(PKG_INFO["projdir"], "CHANGELOG.md")
 APPICON = Path(APPDIR, "resources", "app.ico")
 UPDICON = Path(APPDIR, "resources", "update.ico")
+# A copy of the website
 if hasattr(sys, "frozen"):
     DOC_DIR = Path(APPDIR, "docs")
 else:
-    DOC_DIR = Path(PKG_INFO["projdir"], "docs", "build")
+    DOC_DIR = Path(PKG_INFO["projdir"], "docs", "build", "site")
 
 for path in [CONFIGDIR_USER, TEMPLDIR_USER]:
     path.mkdir(parents=True, exist_ok=True)
