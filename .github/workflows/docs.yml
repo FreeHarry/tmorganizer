@@ -23,7 +23,7 @@ jobs:
         with:
           enable-cache: false # a poisoned cache could get into the site
       # Only the docs group: ablib is no public package
-      - run: uv run --frozen --only-group docs dev/build_site.py
+      - run: uv run --frozen --only-group docs dev/scripts/build_site.py
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: docs/build/site/

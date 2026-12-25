@@ -4,7 +4,7 @@ Extracts the texts, merges them into the po files and compiles these. New
 texts are untranslated, changed ones keep their old translation as a fuzzy
 suggestion; neither gets into the mo files. ``--check`` skips the manual.
 
-Usage: uv run dev/update_po.py [--check]
+Usage: uv run dev/scripts/update_po.py [--check]
 """
 
 import argparse
@@ -24,7 +24,7 @@ from sphinx.cmd.build import main as sphinx_build
 
 from tmorganizer import PKG_INFO, i18n
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 SRC = ROOT / "src" / "tmorganizer"
 LOCALE_DIR = SRC / "locale"
 SOURCE_LANG = "en"
@@ -265,7 +265,7 @@ def main() -> int:
         state = "outdated" if check else "updated"
         print(f"{state}: {path.relative_to(ROOT)}")
     if check and outdated:
-        print("Run: uv run dev/update_po.py", file=sys.stderr)
+        print("Run: uv run dev/scripts/update_po.py", file=sys.stderr)
         return 1
     return 0
 

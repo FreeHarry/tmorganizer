@@ -32,8 +32,8 @@ Install `Poedit <https://poedit.net>`_ for the ``.po`` files.
 - Poedit can be used at any time. It updates ``tmorganizer.po`` from the source
   code and ``templates.po`` from the file ``templates.pot``.
 
-After changing English texts, run ``uv run dev/update_po.py``. It updates and
-compiles the ``.po`` files of all parts:
+After changing English texts, run ``uv run dev/scripts/update_po.py``. It updates
+and compiles the ``.po`` files of all parts:
 
 - New texts are untranslated and shown in English.
 - Changed texts keep their old translation as a suggestion, which Poedit marks
@@ -53,7 +53,7 @@ built with `Sphinx <https://www.sphinx-doc.org/>`_:
 .. code-block:: bash
 
    # Website into docs/build/site
-   uv run dev/build_site.py
+   uv run dev/scripts/build_site.py
    # Manual of the application into docs/build/html and docs/build/html-de
    uv run builddoc docs/make.py auto
 
@@ -73,7 +73,7 @@ It builds the manual, the source package and the wheel into
 ``dist-pkg/tmorganizer-<version>``. On Windows, it also builds the executable
 with `cx_Freeze <https://cx-freeze.readthedocs.io/>`_ and the installer with
 `Inno Setup <https://jrsoftware.org/isinfo.php>`_ 6.3 or later. Third-party files
-are downloaded by ``dev/fetch_assets.py``.
+are downloaded by ``dev/scripts/fetch_assets.py``.
 
 Releasing
 =========

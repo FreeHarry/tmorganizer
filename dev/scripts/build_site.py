@@ -1,7 +1,7 @@
 #!/usr/bin/env -S uv run
 """Build the website: the manual in all languages plus a start page.
 
-Run ``uv run dev/build_site.py``. The site goes to ``docs/build/site``;
+Run ``uv run dev/scripts/build_site.py``. The site goes to ``docs/build/site``;
 warnings are errors. It needs only the dependency group 'docs'.
 """
 
@@ -11,7 +11,7 @@ from pathlib import Path
 
 from sphinx.cmd.build import main as sphinx_build
 
-DOCS = Path(__file__).resolve().parent.parent / "docs"
+DOCS = Path(__file__).resolve().parent.parent.parent / "docs"
 SITE = DOCS / "build" / "site"
 LANGUAGES = {"en": "English", "de": "Deutsch"}
 

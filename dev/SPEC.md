@@ -38,7 +38,8 @@
 - Contacts (CSV, vCard) → `utils.fileio` → students.
 - Project → `utils.fileio` → CSV files for NW Scheduler.
 - GitHub releases → `utils.asynchro` → `utils.auto_update` → installer.
-- `docs/` → `dev/build_site.py` → GitHub Pages (en, de), on version tags.
+- `docs/` → `dev/scripts/build_site.py` → GitHub Pages (en, de), on version
+  tags.
 
 ## Decisions
 

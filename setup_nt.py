@@ -76,7 +76,12 @@ def post_process() -> None:
 
 # Download missing third-party files (VC_redist, WeasyPrint).
 subprocess.run(  # noqa: S603 - own interpreter and script
-    [sys.executable, str(HERE / "dev" / "fetch_assets.py"), "all"], check=True
+    [
+        sys.executable,
+        str(HERE / "dev" / "scripts" / "fetch_assets.py"),
+        "all",
+    ],
+    check=True,
 )
 
 # Build setup and run it.

@@ -19,7 +19,7 @@ def steps(fix: bool) -> list[list[str]]:
         ["ruff", "check", "--fix"] if fix else ["ruff", "check"],
         ["docinspector"],
         ["ty", "check"],
-        ["python", "dev/update_po.py", "--check"],
+        ["python", "dev/scripts/update_po.py", "--check"],
         ["uv", "run", "pytest", "--cov"],
     ]
 

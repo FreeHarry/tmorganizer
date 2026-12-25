@@ -8,7 +8,7 @@ from types import ModuleType
 import pytest
 from babel.messages.catalog import Catalog
 
-DEV = Path(__file__).parent.parent / "dev"
+SCRIPTS = Path(__file__).parent.parent / "dev" / "scripts"
 OLD = "The project was saved in the user directory."
 CHANGED = "The project was saved in the user directory!"
 
@@ -19,7 +19,7 @@ CHANGED = "The project was saved in the user directory!"
 @pytest.fixture
 def update_po(monkeypatch: pytest.MonkeyPatch) -> ModuleType:
     """Return the script as module."""
-    monkeypatch.syspath_prepend(str(DEV))
+    monkeypatch.syspath_prepend(str(SCRIPTS))
     return importlib.import_module("update_po")
 
 
