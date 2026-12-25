@@ -24,8 +24,7 @@
   which runs as a subprocess.
 - `mailing`: e-mail notifications via SMTP over SSL; password in keyring.
 - `utils`: helpers (`ubase`), file import/export, keyring and permissions
-  (`admin`), update check (`asynchro`), Windows auto-update, conversion of
-  old mail texts (`mailupgrade`).
+  (`admin`), update check (`asynchro`), Windows auto-update.
 - `ui`: main window, panels, lists, trees, drag and drop, dialogs, managers,
   icons (`ui.imglib`); holds the visible wx parts, except some message and
   file dialogs in `core.project`, `printing`, `mailing` and `utils.ubase`.

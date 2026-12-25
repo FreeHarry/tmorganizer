@@ -25,7 +25,6 @@ from ablib.ui import theme
 from wx.lib import scrolledpanel
 
 from tmorganizer import PKG_INFO
-from tmorganizer.utils import mailupgrade
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -129,21 +128,6 @@ def get_user_config_dir() -> Path:
     return path
 
 
-def upgrade_template_paths[T](paths: Mapping[str, T]) -> dict[str, T]:
-    """Return ``paths`` with the new names of the app's own xsl templates.
-
-    The keys are paths of print templates.
-    """
-    upgraded = {}
-    for path, value in paths.items():
-        old = Path(path)
-        new = TEMPLDIR_PRINT / f"{old.stem}{TEMPLATE_SUFFIX}"
-        if old.parent == TEMPLDIR and old.suffix == ".xsl" and new.is_file():
-            path = str(new)
-        upgraded[path] = value
-    return upgraded
-
-
 def load_options(
     fname: Path, default: Mapping[str, object], version: str
 ) -> ablib.cfgfile.CfgFile:
@@ -204,13 +188,18 @@ def load_options(
             opt.reset(default, "print/outputPaths")
 
         if savedversion < ablib.pkginfo.Version("2.8a0"):
-            for name, upgrade in (
-                ("email/notifySubj", mailupgrade.upgrade_subjects),
-                ("email/notifyMsg", mailupgrade.upgrade_msgs),
-            ):
-                opt[name] = upgrade(opt[name])
+            # Their old variable syntax is no longer supported
+            opt.reset(default, "email/notifySubj", "email/notifyMsg")
+            # The app's own print templates were renamed
             for name in ("print/selHistory", "print/outputPaths"):
-                opt[name] = upgrade_template_paths(opt[name])
+                upgraded = {}
+                for fpath, value in opt[name].items():
+                    old = Path(fpath)
+                    new = TEMPLDIR_PRINT / f"{old.stem}{TEMPLATE_SUFFIX}"
+                    is_own = old.parent == TEMPLDIR and old.suffix == ".xsl"
+                    key = str(new) if is_own and new.is_file() else fpath
+                    upgraded[key] = value
+                opt[name] = upgraded
 
     # Tidy orphaned options; do it after all other modifications
     opt.tidy(default)
