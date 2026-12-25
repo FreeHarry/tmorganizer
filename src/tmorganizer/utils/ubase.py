@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import calendar
 import contextlib
 import datetime
 import fnmatch
@@ -477,13 +478,17 @@ def conv_dt(
 def add_month2dt(
     dt_or_date: datetime.date, months: int, day: int | None = None
 ) -> datetime.date:
-    """Return the date ``months`` later; with ``day`` given, on that day."""
+    """Return the date ``months`` later; with ``day`` given, on that day.
+
+    A day beyond the end of the month becomes its last day.
+    """
     year, month = dt_or_date.year, dt_or_date.month + months
     while month > 12:
         month -= 12
         year += 1
     if day is None:
         day = dt_or_date.day
+    day = min(day, calendar.monthrange(year, month)[1])
     return dt_or_date.replace(year, month, day)
 
 

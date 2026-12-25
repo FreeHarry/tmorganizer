@@ -81,6 +81,7 @@ from __future__ import annotations
 import ctypes
 import datetime
 import fnmatch
+import glob
 import io
 import logging
 import os
@@ -527,7 +528,8 @@ class Project:
         if not self.fname:
             return None
         fpath = Path(self.fname)
-        pattern = self.access_file_templ.format(fpath.name, "*")
+        name = glob.escape(fpath.name)
+        pattern = self.access_file_templ.format(name, "*")
         # Sorted by appid, which is random
         return sorted(str(p) for p in fpath.parent.glob(pattern))
 
@@ -777,11 +779,14 @@ class Project:
         if not fname:
             self.fname = self.access_file = None
             return
-        if self.fname and self.fname.lower() == fname.lower():
+        # Kept as str; not resolve(): it would map network drives to UNC
+        fname = os.path.normpath(Path(fname).absolute())
+        if self.fname and os.path.normcase(self.fname) == os.path.normcase(
+            fname
+        ):
             return
 
-        # Kept as str; not resolve(): it would map network drives to UNC
-        self.fname = os.path.normpath(Path(fname).absolute())
+        self.fname = fname
         uuid = ubase.get_uuid().hex
         fpath = Path(self.fname)
         self.access_file = str(
@@ -913,7 +918,8 @@ class RestrictedUnpickler(pickle.Unpickler):
     def find_class(self, module: str, name: str) -> object:
         """Load only what :data:`SAVE_OBJECTS` allows.
 
-        Raise :exc:`pickle.UnpicklingError` for anything else.
+        From a whole module, only its own classes are allowed. Raise
+        :exc:`pickle.UnpicklingError` for anything else.
         """
         if module in SAVE_OBJECTS or (module, name) in SAVE_OBJECTS:
             # The following code piece is deprecated starting from
@@ -928,7 +934,13 @@ class RestrictedUnpickler(pickle.Unpickler):
                 elif name in ("Student", "JNode", "FNode", "MNode"):
                     module = "tmorganizer.core.units"
             # <= end of temporary code piece
-            return super().find_class(module, name)
+            # A dotted name would reach the imports of the module, e.g. 'os'
+            if "." not in name:
+                obj = super().find_class(module, name)
+                if (module, name) in SAVE_OBJECTS or (
+                    isinstance(obj, type) and obj.__module__ == module
+                ):
+                    return obj
         raise pickle.UnpicklingError(  # forbid all other
             f"global '{module}.{name}' is forbidden"
         )

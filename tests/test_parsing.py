@@ -7,9 +7,15 @@ from pathlib import Path
 import pytest
 import requests
 
+from tests import factory
 from tmorganizer import conf
 from tmorganizer.core import units
-from tmorganizer.parsing import epubparser, epubsimplifier
+from tmorganizer.parsing import (
+    epubparser,
+    epubsimplifier,
+    models_2024,
+    pbase,
+)
 
 # Epub test files are downloaded from jw.org and cached here
 CACHE_DIR = Path(__file__).parent / "cache" / "epub"
@@ -190,6 +196,13 @@ def test_correct_whitespaces_collapses_and_removes() -> None:
     text = " a\u00a0\u00a0b\u00adc\u200bd \n e "
     assert epubparser.correct_whitespaces(text) == " a bcd e "
     assert epubparser.correct_whitespaces(text, strip=True) == "a bcd e"
+
+
+def test_portuguese_study_with_comma() -> None:
+    pattern = models_2024.pt.TpmLmm().study
+    for text in ("(lmd lição 1 ponto 2)", "(lmd lição 1, ponto 2)"):
+        match = factory.present(pbase.re_search(pattern, text))
+        assert "2" in match.groupdict().values()
 
 
 def test_weeks_of_month_skip_incomplete_first_week() -> None:

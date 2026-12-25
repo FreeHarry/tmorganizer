@@ -59,7 +59,7 @@ class TpmLmm(TpmLmmBase):
         self.study = [
             r"\( *(?P<src>th) *lição *(?P<num>\d{1,2}) *\)",
             (
-                r"\( *(?P<src>lmd) *lição *(?P<num>\d{1,2})([, ]ponto "
+                r"\( *(?P<src>lmd) *lição *(?P<num>\d{1,2})([, ]*ponto "
                 r"*(?P<point>\d{1,2}))? *\)"
             ),
         ]
@@ -92,7 +92,7 @@ class TpmLmm(TpmLmmBase):
             # Field ministry
             if nindex[0] == 3:
                 if re_search("Vídeo", node.title) or re_search(
-                    "com.+da? assistência", node.scheme
+                    "com.+d?a assistência", node.scheme
                 ):
                     node.typ = 4
                 elif re_search("Iniciar conversas", node.title) or re_search(

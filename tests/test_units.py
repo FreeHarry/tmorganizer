@@ -61,6 +61,13 @@ def test_study_str_without_name(proj: project.Project) -> None:
     assert units.get_study_str("be", None) == ""
 
 
+@pytest.mark.parametrize("study", [0, -1])
+def test_study_str_ignores_invalid_numbers(
+    proj: project.Project, study: int
+) -> None:
+    assert units.get_study_str("th", study) == ""
+
+
 def test_study_str_of_mixed_studies(proj: project.Project) -> None:
     joker = conf.JOKER
     assert units.get_study_str("th", joker, joker) == ""

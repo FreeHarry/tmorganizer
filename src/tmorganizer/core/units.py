@@ -96,7 +96,7 @@ def get_study_str(
 
     study_names = studies.get(study_src, [])
     study_name = ""
-    if isinstance(study, int):
+    if isinstance(study, int) and study > 0:
         with contextlib.suppress(IndexError):
             study_name = study_names[study - 1]
 

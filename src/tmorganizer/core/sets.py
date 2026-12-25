@@ -590,9 +590,8 @@ class Meetings:
         for node in self.sorted(True):
             if node.name == oldname:
                 node.name = newname
-            for _i, assistant in enumerate(list(node.assistants)):
-                if assistant == oldname and oldname != newname:
-                    node.assistants[newname] = node.assistants.pop(oldname)
+            if oldname in node.assistants:
+                node.replace_assistant(oldname, newname)
         self.__core_buf_upd_queue.update((1, 2))
 
 
@@ -631,9 +630,8 @@ class MeetingModels:
         for node in self.iter_all():
             if node.name == oldname:
                 node.name = newname
-            for _i, assistant in enumerate(list(node.assistants)):
-                if assistant == oldname and oldname != newname:
-                    node.assistants[newname] = node.assistants.pop(oldname)
+            if oldname in node.assistants:
+                node.replace_assistant(oldname, newname)
 
 
 class MeetingBlocker:

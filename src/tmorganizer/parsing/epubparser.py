@@ -56,7 +56,7 @@ LANGUAGE_SYNONYMS = {
     "jw-tpo": "pt",
 }
 
-LANGUAGE_SYNONYMS_FILENAME = {  # not implemented yet
+LANGUAGE_SYNONYMS_FILENAME = {
     "_e_": "en",
     "_x_": "de",
     "_t_": "pt",

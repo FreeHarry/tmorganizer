@@ -339,6 +339,18 @@ def test_add_month_sets_month_and_day(date: datetime.date, months: int) -> None:
     assert result.year * 12 + result.month - 1 == total
 
 
+@given(
+    st.dates(datetime.date(2000, 1, 1), datetime.date(2090, 1, 1)),
+    st.integers(0, 40),
+)
+def test_add_month_stays_within_month(date: datetime.date, months: int) -> None:
+    result = ubase.add_month2dt(date, months)
+    total = date.year * 12 + date.month - 1 + months
+    assert result.year * 12 + result.month - 1 == total
+    is_last_day = (result + datetime.timedelta(1)).day == 1
+    assert result.day == date.day or (result.day < date.day and is_last_day)
+
+
 def test_add_month_without_day() -> None:
     assert ubase.add_month2dt(datetime.date(2026, 11, 5), 3) == (
         datetime.date(2027, 2, 5)

@@ -98,7 +98,7 @@ class TpmLmm(TpmLmmBase):
             # Field ministry
             if nindex[0] == 3:
                 if re_search("Vídeo", node.title) or re_search(
-                    "com.+da? assistência", node.scheme
+                    "com.+d?a assistência", node.scheme
                 ):
                     node.typ = 4
                 elif re_search(

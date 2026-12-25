@@ -379,6 +379,13 @@ def test_lock_retries_and_gives_up(
     assert caplog.text.count("AccessFileWriteError") == 2
 
 
+def test_access_files_of_name_with_brackets(tmp_path: Path) -> None:
+    p = project.Project(str(tmp_path / "Plan [2026].tmo"))
+    name = p.access_file_templ.format("Plan [2026].tmo", "app-1")
+    (tmp_path / name).write_text("2026\napp-1\nRuth\n", encoding="utf-8")
+    assert len(factory.present(p.list_access_files())) == 1
+
+
 def test_purge_by_patterns(proj: project.Project) -> None:
     folder = Path(factory.present(proj.fname)).parent
     for appid, user in (("app-1", "Ruth"), ("app-2", "Ezra")):
@@ -404,9 +411,13 @@ def test_unreadable_access_file_is_logged(
 def test_set_fname_keeps_access_file_for_same_name(
     proj: project.Project,
 ) -> None:
-    access = proj.access_file
-    proj.set_fname(factory.present(proj.fname).upper())
+    access, fname = proj.access_file, factory.present(proj.fname)
+    proj.set_fname(fname)
     assert proj.access_file == access
+    # Another case is another file, except on Windows
+    proj.set_fname(fname.upper())
+    is_same = os.path.normcase(fname.upper()) == os.path.normcase(fname)
+    assert (proj.access_file == access) is is_same
     proj.set_fname(None)
     assert proj.fname is None
     proj.set_fname("x.tmo")
@@ -445,6 +456,17 @@ def test_new_revision(proj: project.Project) -> None:
 def test_restricted_unpickler_refuses_foreign_globals() -> None:
     with pytest.raises(pickle.UnpicklingError, match="forbidden"):
         project.restricted_loads(pickle.dumps(os.getcwd))
+
+
+@pytest.mark.parametrize("name", [b"os.getpid", b"restricted_loads"])
+def test_restricted_unpickler_refuses_non_classes(name: bytes) -> None:
+    # Protocol 4: push module and name, get the global, call it
+    module = b"tmorganizer.core.project"
+    data = b"\x80\x04"
+    for text in (module, name):
+        data += b"\x8c" + bytes([len(text)]) + text
+    with pytest.raises(pickle.UnpicklingError, match="forbidden"):
+        project.restricted_loads(data + b"\x93)R.")
 
 
 def test_restricted_unpickler_maps_legacy_module() -> None:

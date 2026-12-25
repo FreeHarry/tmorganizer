@@ -176,7 +176,10 @@ def load_options(
                 "alist/sgroupsSel",
                 "alist/atypesSel",
             )
-            opt["lastFile"] = opt["lastFile"][1]
+            last = opt["lastFile"]
+            opt["lastFile"] = (
+                last[1] if isinstance(last, list | tuple) else None
+            )
 
         if savedversion < ablib.pkginfo.Version("2.5"):
             opt.reset(default, "perspective")
