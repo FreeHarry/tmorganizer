@@ -104,10 +104,7 @@ class ImportList(baselist.BaseList[ImportData]):
 
 
 class ImportDialog(wx.Dialog):
-    """Dialog to choose the meetings to import, with day, time and lengths.
-
-    ``epubdata`` holds the (meeting, metadata) tuples of the workbooks.
-    """
+    """Dialog to choose the meetings to import, with day, time and lengths."""
 
     def __init__(
         self,
@@ -116,6 +113,7 @@ class ImportDialog(wx.Dialog):
         epubdata: list[tuple[units.MNode, dict[str, list[str]]]],
         mtyp: int,
     ) -> None:
+        """List ``epubdata``, the (meeting, metadata) tuples of workbooks."""
         super().__init__(
             parent,
             -1,

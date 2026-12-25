@@ -34,10 +34,7 @@ _filter_cols = []
 
 
 class StudentManager(wx.Dialog):
-    """Dialog to filter, add, edit, import and print the students.
-
-    ``select_names`` are selected at start.
-    """
+    """Dialog to filter, add, edit, import and print the students."""
 
     def __init__(
         self,
@@ -45,6 +42,7 @@ class StudentManager(wx.Dialog):
         select_names: list[str] | None = None,
         title: str = _("Manage students"),
     ) -> None:
+        """Select ``select_names`` at start."""
         super().__init__(
             parent,
             -1,

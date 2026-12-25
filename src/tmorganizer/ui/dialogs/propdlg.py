@@ -42,10 +42,7 @@ def set_stc_linenum_margin_width(
 
 
 class PropertiesDialog(wx.Dialog):
-    """Dialog to edit the project properties, one page per topic.
-
-    Without ``page``, the last one is shown.
-    """
+    """Dialog to edit the project properties, one page per topic."""
 
     def __init__(
         self,
@@ -55,6 +52,7 @@ class PropertiesDialog(wx.Dialog):
         title: str = _("Edit project properties"),
         style: int = wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
     ) -> None:
+        """Show the given ``page``, or else the last one."""
         super().__init__(parent, -1, title, (-1, -1), (700, 550), style=style)
         self.SetIcon(ui.get_main_frame().GetIcon())
 

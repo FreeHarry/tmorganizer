@@ -22,12 +22,7 @@ if TYPE_CHECKING:
 
 
 class Column:
-    """Column of a tree: label, width, alignment and value accessors.
-
-    ``getter`` and ``setter`` read and change the value of a node. ``typ`` is
-    the value type, 'string' or 'bool'. ``bmp_name`` is the header image in
-    :mod:`imglib`.
-    """
+    """Column of a tree: label, width, alignment and value accessors."""
 
     def __init__(
         self,
@@ -39,6 +34,12 @@ class Column:
         typ: str = "string",
         bmp_name: str | None = None,
     ) -> None:
+        """Set the properties of the column.
+
+        ``getter`` and ``setter`` read and change the value of a node. ``typ``
+        is the value type, 'string' or 'bool'. ``bmp_name`` is the header image
+        in :mod:`imglib`.
+        """
         self.label = label
         self.width = width
         self.align = align
@@ -49,12 +50,7 @@ class Column:
 
 
 class Level:
-    """Tree item that links a data object to its position in the tree.
-
-    ``pos`` is the indentation level; the root is 0. Without ``name``, the
-    column getters provide the text. Only a ``container`` may have children.
-    ``image`` is used if ``data`` has none.
-    """
+    """Tree item that links a data object to its position in the tree."""
 
     def __init__(
         self,
@@ -65,6 +61,12 @@ class Level:
         container: bool = False,
         image: int | None = None,
     ) -> None:
+        """Set the position and content; the item starts without children.
+
+        ``pos`` is the indentation level; the root is 0. Without ``name``, the
+        column getters provide the text. Only a ``container`` may have children.
+        ``image`` is used if ``data`` has none.
+        """
         self.pos = pos  # the position of the level indentation (root is 0)
         self.name = name
         self.data = data  # the data object linked to this level

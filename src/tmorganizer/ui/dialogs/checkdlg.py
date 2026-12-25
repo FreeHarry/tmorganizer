@@ -152,10 +152,7 @@ class CheckDialog(wx.Dialog):
 
 
 class CheckPopup(wx.PopupTransientWindow):
-    """Popup with a check list.
-
-    ``endfunc`` is called with the checked items at closing.
-    """
+    """Popup with a check list."""
 
     def __init__(
         self,
@@ -163,6 +160,7 @@ class CheckPopup(wx.PopupTransientWindow):
         choices: list[str] | None = None,
         endfunc: Callable[[list[int]], None] | None = None,
     ) -> None:
+        """Set ``endfunc``, called with the checked items at closing."""
         if choices is None:
             choices = []
         super().__init__(parent, flags=wx.NO_BORDER | wx.PU_CONTAINS_CONTROLS)

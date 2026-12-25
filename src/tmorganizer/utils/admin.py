@@ -19,7 +19,7 @@ KEYRING_SERVICE = "TMOrganizer"
 
 
 class PwdStore:
-    """Load and store a password in the keyring of the operating system.
+    """Store for a password in the keyring of the operating system.
 
     E.g. the Windows Credential Locker or the Secret Service on Linux.
     """

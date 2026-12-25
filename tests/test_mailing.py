@@ -24,7 +24,7 @@ TODAY = factory.FIRST_MEETING - datetime.timedelta(days=7)
 
 
 class FakeSMTP:
-    """Record logins and mails instead of sending them."""
+    """SMTP session that records logins and mails instead of sending them."""
 
     sent: ClassVar[list[tuple[str, list[str], str]]] = []
     fail_to: ClassVar[set[str]] = set()

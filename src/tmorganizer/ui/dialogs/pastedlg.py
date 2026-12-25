@@ -19,10 +19,7 @@ if TYPE_CHECKING:
 
 
 class PasteDialog(wx.Dialog):
-    """Dialog to choose where to paste: before, in or after the node.
-
-    With ``do_add``, it also asks for title, amount and type of new nodes.
-    """
+    """Dialog to choose where to paste: before, in or after the node."""
 
     def __init__(
         self,
@@ -33,6 +30,7 @@ class PasteDialog(wx.Dialog):
         pos: wx.Point = wx.DefaultPosition,
         style: int = wx.DEFAULT_DIALOG_STYLE,
     ) -> None:
+        """With ``do_add``, ask for title, amount and type of new nodes, too."""
         super().__init__(parent, -1, title, pos, (-1, -1), style=style)
         self.SetIcon(ui.get_main_frame().GetIcon())
 

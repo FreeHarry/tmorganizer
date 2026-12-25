@@ -89,10 +89,7 @@ def build_combined_student_groups(
 
 
 class StudentEditDialog(wx.Dialog):
-    """Dialog to create or edit ``students``; mixed values show as jokers.
-
-    ``duplicate`` means that the student is a copy, so it is always new.
-    """
+    """Dialog to create or edit students; mixed values show as jokers."""
 
     def __init__(
         self,
@@ -102,6 +99,10 @@ class StudentEditDialog(wx.Dialog):
         duplicate: bool = False,
         style: int = wx.DEFAULT_DIALOG_STYLE,
     ) -> None:
+        """Fill the fields with the values of ``students``.
+
+        ``duplicate`` means that the student is a copy, so it is always new.
+        """
         super().__init__(parent, -1, title, (-1, -1), (-1, -1), style=style)
         self.SetIcon(ui.get_main_frame().GetIcon())
 

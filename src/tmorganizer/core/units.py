@@ -1189,7 +1189,7 @@ class Node(Base):
 
 
 class FNode(Node):
-    """Represent a Folder Node."""
+    """A section node; it groups the parts of a meeting."""
 
 
 # ============================================================================ #
@@ -1207,7 +1207,7 @@ class JNode(Node):
         comment: str = "",
         length: int | str = "",
     ) -> None:
-        """Set the given attributes and no study; see Node for parameters."""
+        """Set the given attributes and no study; see :class:`Node`."""
         super().__init__(title, name, scheme, comment, length)
 
         self.study_src = ""  # study source; string

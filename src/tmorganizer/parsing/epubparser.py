@@ -124,7 +124,11 @@ def get_weeks2month(year: int, month: int) -> list[list[int]]:
 
 
 class EpubPageParser(html.parser.HTMLParser):
-    """An XHTML to text parser for the pages of a workbook."""
+    """An XHTML to text parser for the pages of a workbook.
+
+    The text gets whitespace (see :func:`correct_whitespaces`), stripped lines
+    and no empty lines.
+    """
 
     def __init__(
         self,
@@ -132,9 +136,6 @@ class EpubPageParser(html.parser.HTMLParser):
         marker: TagHook[str | None] | None = None,
     ) -> None:
         """Set the optional stop and mark hooks.
-
-        The text gets whitespace (see :func:`correct_whitespaces`), strips lines
-        and removes empty lines.
 
         Both hooks take the args (parser, tag, attrs) of the current element and
         return `False` if there is nothing to do. Else ``stopper`` returns a
@@ -285,7 +286,7 @@ class EpubPageParser(html.parser.HTMLParser):
 
 
 class EpubImporter:
-    """Import the meetings of an epub workbook.
+    """Importer for the meetings of an epub workbook.
 
     It detects the tree model by the file's language, then extracts and
     parses the relevant pages.

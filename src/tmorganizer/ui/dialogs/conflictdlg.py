@@ -59,12 +59,7 @@ COLUMNS = (
 
 
 class ConflictData:
-    """One conflict of a node and a name.
-
-    ``ctyp`` is one of the :data:`conf.CONFLICT_TYPES`. With ``is_assistant``,
-    the name is an assistant of the node. ``student`` is `None` if the name is
-    unknown.
-    """
+    """One conflict of a node and a name."""
 
     def __init__(
         self,
@@ -74,6 +69,12 @@ class ConflictData:
         is_assistant: bool,
         student: Student | None = None,
     ) -> None:
+        """Set the conflict type and who is concerned.
+
+        ``ctyp`` is one of the :data:`conf.CONFLICT_TYPES`. With
+        ``is_assistant``, the name is an assistant of the node. ``student`` is
+        `None` if the name is unknown.
+        """
         self.ctyp = ctyp
         self.n = node
         self.name = name

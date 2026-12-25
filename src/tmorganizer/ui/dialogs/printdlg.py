@@ -43,14 +43,12 @@ COLUMNS = (
 
 
 class SelectionHistory:
-    """Recently printed assignment types per template and priority.
-
-    The dict ``history`` is changed in place, so the option keeps it.
-    """
+    """Recently printed assignment types per template and priority."""
 
     def __init__(
         self, history: dict[str, dict[int, list[list[int | str]]]] | None = None
     ) -> None:
+        """Use ``history`` in place, so the option keeps the changes."""
         if history is None:
             history = {}
         self.history = history  # {template: {prio: [[atype, ..], ..]}}
@@ -166,10 +164,7 @@ class TemplateListCtrl(baselist.BaseList[tuple[str, str, bool]]):
 
 
 class ChoiceTemplateDialog(wx.Dialog):
-    """Dialog to choose a print template and what to print.
-
-    ``templates`` holds tuples (path, name, is standard).
-    """
+    """Dialog to choose a print template and what to print."""
 
     def __init__(
         self,
@@ -177,6 +172,7 @@ class ChoiceTemplateDialog(wx.Dialog):
         title: str,
         templates: list[tuple[str, str, bool]],
     ) -> None:
+        """List ``templates``, tuples of (path, name, is standard)."""
         super().__init__(
             parent,
             -1,
@@ -537,13 +533,14 @@ class ChoiceTemplateDialog(wx.Dialog):
 
 
 class ChoiceDatesDialog(wx.Dialog):
-    """Dialog to choose the date range; ``printdata`` sets the default."""
+    """Dialog to choose the date range to print."""
 
     def __init__(
         self,
         parent: wx.Window | None,
         printdata: Sequence[Node] | None = None,
     ) -> None:
+        """Take the default range from the dates of ``printdata``."""
         if printdata is None:
             printdata = []
         super().__init__(

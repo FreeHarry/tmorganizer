@@ -105,11 +105,7 @@ class NotifyList(baselist.BaseList["Combi"]):
 
 
 class MailDialog(wx.Dialog):
-    """Dialog to choose the notifications, the password and a comment.
-
-    ``combis`` are the node-student combinations to notify; ``auto_select``
-    selects all of them at start.
-    """
+    """Dialog to choose the notifications, the password and a comment."""
 
     def __init__(
         self,
@@ -120,6 +116,10 @@ class MailDialog(wx.Dialog):
         globalcomment: str = "",
         auto_select: bool = False,
     ) -> None:
+        """List ``combis``, the node-student combinations to notify.
+
+        ``auto_select`` selects all of them at start.
+        """
         super().__init__(
             parent,
             -1,

@@ -22,17 +22,14 @@ if TYPE_CHECKING:
 
 
 class AllocFilterDialog(wx.Dialog):
-    """Non-modal dialog to filter the students of the allocation list.
-
-    ``updatefunc`` is called without arguments after each change, to apply it
-    at once.
-    """
+    """Non-modal dialog to filter the students of the allocation list."""
 
     def __init__(
         self,
         parent: BaseFrame | wx.Frame,
         updatefunc: Callable[[], None] | None = None,
     ) -> None:
+        """Set ``updatefunc``, called after each change to apply it."""
         super().__init__(
             parent,
             -1,

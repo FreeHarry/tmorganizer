@@ -124,7 +124,7 @@ def build_combined_node(nodes: Sequence[units.Node]) -> units.Node:
 
 
 class NodeEditDialog(wx.Dialog):
-    """Dialog to edit ``nodes``; differing values show as jokers."""
+    """Dialog to edit one or several nodes; differing values show as jokers."""
 
     def __init__(
         self,

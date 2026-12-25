@@ -168,7 +168,7 @@ def hide_file(path: str) -> None:
 
 
 class Project:
-    """Hold all project data; save it to and load it from one file."""
+    """All project data, saved to and loaded from one file."""
 
     def __init__(
         self, fname: str | None = None, show_err_msg: bool = False

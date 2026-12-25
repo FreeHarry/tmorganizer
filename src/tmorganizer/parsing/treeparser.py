@@ -183,7 +183,7 @@ class TreeParserNode:
 
 
 class TreeParser:
-    """Match lines to a tree model; matching lines become nodes."""
+    """Parser that matches lines to a tree model and creates nodes."""
 
     def __init__(self, treemodel: TreeModel) -> None:
         """Use ``treemodel``, one of the registered language models."""

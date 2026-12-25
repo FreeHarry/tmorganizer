@@ -25,10 +25,7 @@ if TYPE_CHECKING:
 
 
 class AddMeetingDialog(wx.Dialog):
-    """Dialog to add meetings from a model in a weekly or monthly pattern.
-
-    The first and last date default to today.
-    """
+    """Dialog to add meetings from a model in a weekly or monthly pattern."""
 
     def __init__(
         self,
@@ -36,6 +33,7 @@ class AddMeetingDialog(wx.Dialog):
         pydt_start: datetime.datetime | None = None,
         pydt_end: datetime.datetime | None = None,
     ) -> None:
+        """Set the first and last date; both default to today."""
         super().__init__(
             parent,
             -1,

@@ -9,7 +9,7 @@ from tmorganizer.ui import mainwin
 
 
 class Launcher:
-    """Create the application with its main window."""
+    """The application with its main window."""
 
     def __init__(self) -> None:
         self.app = mainwin.BaseApp(redirect=False)

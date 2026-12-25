@@ -107,13 +107,14 @@ class NamesList(baselist.BaseList[agents.Allocator]):
 
 
 class NameEditPanel(wx.Panel):
-    """Panel to edit the student and assistants of ``node`` in place."""
+    """Panel to edit the student and assistants of a node."""
 
     def __init__(
         self,
         parent: NameEditDialog | Participants,
         node: units.Node,
     ) -> None:
+        """Edit ``node`` in place."""
         super().__init__(parent, -1)
 
         self.parent = parent
@@ -477,11 +478,12 @@ class NameEditPanel(wx.Panel):
 
 
 class NameEditDialog(wx.Dialog):
-    """Dialog to edit the student and assistants of a copy of ``node``."""
+    """Dialog to edit the student and assistants of a node."""
 
     def __init__(
         self, parent: AllocDialog | wx.Frame, node: units.Node
     ) -> None:
+        """Edit a copy of ``node``."""
         super().__init__(
             parent,
             -1,
@@ -556,11 +558,7 @@ class NameEditDialog(wx.Dialog):
 
 
 class NameChoiceDialog(wx.Dialog):
-    """Dialog to choose names from ``students``.
-
-    With ``node``, the common assignments with its student are shown.
-    ``hide_archived`` leaves archived students out.
-    """
+    """Dialog to choose names from a list of students."""
 
     def __init__(
         self,
@@ -569,6 +567,11 @@ class NameChoiceDialog(wx.Dialog):
         node: units.Node | None = None,
         hide_archived: bool = True,
     ) -> None:
+        """List the ``students``.
+
+        With ``node``, the common assignments with its student are shown.
+        ``hide_archived`` leaves archived students out.
+        """
         super().__init__(
             parent,
             -1,

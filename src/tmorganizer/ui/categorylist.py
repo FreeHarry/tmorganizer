@@ -27,14 +27,15 @@ COLUMNS = (
 
 
 class CategoryData:
-    """One line of the category list.
-
-    ``category`` is 0 for student groups, 1 for assignment types and 2 for
-    assistant types. ``typ`` is 0 for a title, 1 for a value and 2 for a
-    separator. A built-in ``value`` is an `int`, a user-defined one a `str`.
-    """
+    """One line of the category list."""
 
     def __init__(self, category: int, typ: int, value: int | str) -> None:
+        """Set the kind and value of the line.
+
+        ``category`` is 0 for student groups, 1 for assignment types and 2 for
+        assistant types. ``typ`` is 0 for a title, 1 for a value and 2 for a
+        separator. A built-in ``value`` is an `int`, a user-defined one a `str`.
+        """
         self.category = category
         self.typ = typ
         self.value = value

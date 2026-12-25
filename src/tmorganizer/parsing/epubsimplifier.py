@@ -10,7 +10,7 @@ from pathlib import Path
 
 
 class EpubSimplifier:
-    """Remove unneeded files from an epub file."""
+    """Tool that removes unneeded files from an epub file."""
 
     def __init__(self, fname: Path) -> None:
         """Work on the epub file ``fname``."""

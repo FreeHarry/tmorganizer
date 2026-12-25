@@ -131,7 +131,7 @@ Answer = int | Callable[..., int]
 
 
 class MemoryKeyring(keyring.backend.KeyringBackend):
-    """Keep passwords in memory instead of the user's keyring."""
+    """Keyring that keeps passwords in memory instead of the user's one."""
 
     priority = 1
 
@@ -155,7 +155,7 @@ class MemoryKeyring(keyring.backend.KeyringBackend):
 
 
 class Modals:
-    """Answer modal dialogs and popup menus from a script, never blocking.
+    """Script of answers for modal dialogs and popup menus; it never blocks.
 
     Each answer is a return code or a callable that gets the dialog, may fill it
     in and returns the code. Without a scripted answer a dialog returns
@@ -228,7 +228,7 @@ class Modals:
 
 
 class FakeProgressDialog:
-    """Stand in for wx.ProgressDialog; the native one crashes under tests."""
+    """Stand-in for wx.ProgressDialog; the native one crashes under tests."""
 
     def __init__(self, *args: object, **kwargs: object) -> None:
         self.values: list[object] = []
@@ -251,7 +251,7 @@ class FakeProgressDialog:
 
 
 class Evt:
-    """Stand in for a wx event: each keyword is a getter's return value.
+    """Stand-in for a wx event: each keyword is a getter's return value.
 
     Getters not given return `None`; 'Skip' and similar calls do nothing.
     """

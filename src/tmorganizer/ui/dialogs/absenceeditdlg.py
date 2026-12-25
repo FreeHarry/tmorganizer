@@ -27,11 +27,7 @@ if TYPE_CHECKING:
 
 
 class AbsenceEditDialog(wx.Dialog):
-    """Dialog to edit students, date range and comment of absences.
-
-    No start or end date means the selected absences differ there. The comment
-    :data:`conf.JOKER` means differing comments.
-    """
+    """Dialog to edit students, date range and comment of absences."""
 
     def __init__(
         self,
@@ -42,6 +38,11 @@ class AbsenceEditDialog(wx.Dialog):
         comment: str = "",
         students: list[Student] | None = None,
     ) -> None:
+        """Fill the fields with the values the selected absences share.
+
+        A missing ``start`` or ``end`` means that they differ there, and so does
+        the ``comment`` :data:`conf.JOKER`.
+        """
         if students is None:
             students = []
         super().__init__(

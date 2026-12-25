@@ -26,11 +26,7 @@ if TYPE_CHECKING:
 
 
 class BlockerEditDialog(wx.Dialog):
-    """Dialog to edit meeting type, date range and comment of blockers.
-
-    No start or end date means the selected blockers differ there; the dates are
-    then disabled. The comment :data:`conf.JOKER` means differing comments.
-    """
+    """Dialog to edit meeting type, date range and comment of blockers."""
 
     def __init__(
         self,
@@ -41,6 +37,12 @@ class BlockerEditDialog(wx.Dialog):
         end: datetime.date | None = None,
         comment: str = "",
     ) -> None:
+        """Fill the fields with the values the selected blockers share.
+
+        A missing ``start`` or ``end`` means that they differ there; the dates
+        are then disabled. The ``comment`` :data:`conf.JOKER` means differing
+        comments.
+        """
         super().__init__(
             parent,
             -1,

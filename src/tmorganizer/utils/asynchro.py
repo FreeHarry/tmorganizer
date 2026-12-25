@@ -56,9 +56,10 @@ class MonitorThread(threading.Thread):
 
 
 class UpdaterThread(MonitorThread):
-    """Check GitHub for the latest release in the background."""
+    """A background thread that checks GitHub for the latest release."""
 
     def __init__(self) -> None:
+        """Prepare the thread; no version is known at first."""
         self.upd_version: str | None = None
         self.upd_err: Exception | None = None
         super().__init__(target=None)

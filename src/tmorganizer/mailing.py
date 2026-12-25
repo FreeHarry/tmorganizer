@@ -265,7 +265,7 @@ class Email:
 
 
 class EmailNotification(Email):
-    """Notify students of their assignments by e-mail."""
+    """An SMTP session that notifies students of their assignments."""
 
     def __init__(self, parent: BaseFrame | wx.Frame) -> None:
         super().__init__(

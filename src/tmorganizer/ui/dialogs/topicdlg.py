@@ -118,7 +118,7 @@ class TopicList(baselist.BaseList[TopicData]):
 
 
 class TopicChoiceDialog(wx.Dialog):
-    """Dialog to choose a topic from the catalogue for ``node``.
+    """Dialog to choose a topic from the catalogue for a node.
 
     Counter and last date show its allocations in the meeting context.
     """

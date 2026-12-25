@@ -87,9 +87,7 @@ def get_top_nodes(nodes: Iterable[units.Node]) -> set[units.MNode]:
 class ContextNode:
     """A project, meeting node or student for Jinja templates.
 
-    Templates read the values of ``data`` like attributes, e.g.
-    :code:`node.n_title`.
-    ``kind`` is the type of a meeting node: 'MNode', 'FNode' or 'JNode'.
+    Templates read its values like attributes, e.g. :code:`node.n_title`.
     """
 
     def __init__(
@@ -99,6 +97,11 @@ class ContextNode:
         selected: bool = True,
         parent: ContextNode | None = None,
     ) -> None:
+        """Set the values and the place in the tree.
+
+        ``data`` maps the attribute names to their values. ``kind`` is the type
+        of a meeting node: 'MNode', 'FNode' or 'JNode'.
+        """
         self.data = data
         self.kind = kind
         self.selected = selected
@@ -365,7 +368,7 @@ class PrintBase[T: (units.Node, units.Student)]:
 
 
 class PrintTemplate(PrintBase[units.Node]):
-    """Print nodes with a meeting template."""
+    """Printing job for nodes with a meeting template."""
 
     def __init__(
         self,
@@ -506,7 +509,7 @@ class PrintTemplate(PrintBase[units.Node]):
 
 
 class PrintStudents(PrintBase[units.Student]):
-    """Print students with a student template."""
+    """Printing job for students with a student template."""
 
     def __init__(
         self,

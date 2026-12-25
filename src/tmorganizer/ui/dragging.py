@@ -185,9 +185,9 @@ class TreeDropTarget(wx.DropTarget):
 
 
 class DragWindowDropTarget(wx.DropTarget):
-    """Pass the dragging over the drag window on to the drop target.
+    """Drop target of the drag window, which passes all on to another one.
 
-    This happens e.g. if the mouse pointer moves fast into the window.
+    It's needed e.g. if the mouse pointer moves fast into the window.
     """
 
     def __init__(self, droptarget: TreeDropTarget) -> None:
@@ -231,11 +231,7 @@ class DragWindowDropTarget(wx.DropTarget):
 
 
 class DragWindow(wx.Frame):
-    """Show the dragged data next to the mouse pointer.
-
-    ``item`` is the dragged item of the list or tree in ``srcwin``. Dragging
-    over this window is passed to ``droptarget``.
-    """
+    """Window that shows the dragged data next to the mouse pointer."""
 
     def __init__(
         self,
@@ -244,6 +240,10 @@ class DragWindow(wx.Frame):
         item: int | wx.dataview.DataViewItem | None,
         droptarget: TreeDropTarget,
     ) -> None:
+        """Show ``data`` of the dragged ``item`` in the list or tree ``srcwin``.
+
+        Dragging over this window is passed to ``droptarget``.
+        """
         super().__init__(
             wx.GetTopLevelParent(srcwin),
             style=wx.FRAME_TOOL_WINDOW

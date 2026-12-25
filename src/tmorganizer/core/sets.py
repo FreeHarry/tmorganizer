@@ -43,7 +43,7 @@ def msorter(mnode: units.MNode) -> tuple[object, ...]:
 
 
 class Students:
-    """Manage Student objects by id; iterating yields the students."""
+    """Collection of students by id; iterating yields the students."""
 
     def __init__(
         self, students: dict[units.Name, units.Student] | None = None
@@ -179,7 +179,7 @@ class Students:
 
 
 class Meetings:
-    """Manage meetings (MNode objects) in a dict by their ids."""
+    """Collection of meetings (MNode objects) by their ids."""
 
     def __init__(
         self, meetings: dict[units.MeetingId, units.MNode] | None = None
