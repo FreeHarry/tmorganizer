@@ -73,6 +73,8 @@ All notable changes to TMOrganizer will be documented in this file.
 - Keeping the clipboard content at exit failed on Windows with
   'OleFlushClipboard'.
 - Untranslated theme option in the settings.
+- Print status window can be closed when opened from a manager.
+- Print dialog: wrong icon of the assignment types before a selection.
 - A failed save no longer damages the project file.
 - Fix a crash when upgrading old projects.
 - Fix the topic numbering in the speaker export.

@@ -149,8 +149,23 @@ class PrintBase[T: (units.Node, units.Student)]:
         # Set this as pre default; can be changed in temp choice dlg
         self.save_pdf2path = conf.opt["print/openSaveDlg"]
         self.ign_fgbgcolors = conf.opt["print/ignColors"]
+        self.status_dlg: printdlg.ConsoleDialog | None = None
 
     # ========== #
+
+    def _has_modal_parent(self) -> bool:
+        """Return `True` if printing was started in a modal dialog."""
+        top = wx.GetTopLevelParent(self.parent)
+        return isinstance(top, wx.Dialog) and top.IsModal()
+
+    def _wait_for_status(self) -> None:
+        """Wait until the status window is closed, if the parent is modal."""
+        dlg, self.status_dlg = self.status_dlg, None
+        # A destroyed window is false
+        if dlg and self._has_modal_parent():
+            # GTK sends all input to the parent unless this is modal, too
+            dlg.ShowModal()
+            dlg.Destroy()
 
     def _err_message(self, err: BaseException | str) -> None:
         """Show ``err`` in an error message dialog."""
@@ -276,6 +291,7 @@ class PrintBase[T: (units.Node, units.Student)]:
         )
 
         dlg = printdlg.ConsoleDialog(self.parent, _("Printing status..."))
+        self.status_dlg = dlg
         dlg.console.accept_mouse_input(False)
         if conf.opt["print/autoCloseStatus"]:
             dlg.fit_window_to_text(max(map(len, details[:-1])))
@@ -291,11 +307,18 @@ class PrintBase[T: (units.Node, units.Student)]:
         echo("\n".join([*details, "", "Run converter ...", ""]))
 
         lines = []
-        for line in proc.stdout or ():
-            lines.append(line)
-            echo(line.rstrip())
-            wx.GetApp().Yield(onlyIfNeeded=False)
-        proc.wait()
+        dlg.busy = True
+        # Escape would close the modal parent
+        disabler = wx.WindowDisabler(dlg) if self._has_modal_parent() else None
+        try:
+            for line in proc.stdout or ():
+                lines.append(line)
+                echo(line.rstrip())
+                wx.GetApp().Yield(onlyIfNeeded=False)
+            proc.wait()
+        finally:
+            del disabler  # enables the windows again
+            dlg.busy = False
 
         dlg.console.accept_mouse_input(True)
         if proc.returncode:
@@ -479,6 +502,7 @@ class PrintTemplate(PrintBase[units.Node]):
         except Exception as err:
             logger.exception("Print error")
             self._err_message(err)
+        self._wait_for_status()
 
 
 class PrintStudents(PrintBase[units.Student]):
@@ -525,3 +549,4 @@ class PrintStudents(PrintBase[units.Student]):
         except Exception as err:
             logger.exception("Print error")
             self._err_message(err)
+        self._wait_for_status()

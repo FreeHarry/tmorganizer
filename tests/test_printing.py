@@ -5,12 +5,13 @@ import sys
 from collections.abc import Callable
 from pathlib import Path
 from types import SimpleNamespace
+from typing import cast
 
 import pytest
 import wx
 
 from tests import factory
-from tests.conftest import Modals, button_id, fake, flush_events
+from tests.conftest import Evt, Modals, button_id, fake, flush_events
 from tmorganizer import conf, printing, templating
 from tmorganizer.core import project, units
 from tmorganizer.ui.dialogs import checkdlg, printdlg
@@ -66,6 +67,14 @@ def nodes(proj: project.Project) -> list[units.Node]:
 
 
 LIST = conf.TEMPLDIR_PRINT / "uni-list-a4.html.jinja"
+
+
+def status_window(frame: wx.Frame) -> printdlg.ConsoleDialog | None:
+    """Return the open status window of ``frame``, if any."""
+    for win in frame.GetChildren():
+        if isinstance(win, printdlg.ConsoleDialog):
+            return win
+    return None
 
 
 def choose_template(
@@ -409,6 +418,44 @@ def test_print_students(
     assert modals.titles()[-1].startswith("Print error")
 
 
+@pytest.mark.parametrize("fails", [False, True])
+def test_status_window_is_modal_in_modal_dialogs(
+    frame: wx.Frame,
+    proj: project.Project,
+    script: Path,
+    converter: list[str],
+    modals: Modals,
+    monkeypatch: pytest.MonkeyPatch,
+    fails: bool,
+) -> None:
+    conf.opt["print/showStatus"] = True
+    if fails:
+        script.write_text("#!/bin/sh\nexit 1\n", encoding="utf-8")
+    manager = wx.Dialog(frame)
+    monkeypatch.setattr(manager, "IsModal", lambda: True)
+    printer = printing.PrintStudents(frame, "x", [])
+    printer.parent = manager
+    printer.print_it()
+    flush_events()
+    assert modals.titles()[-1] == "Printing status..."
+    assert len(modals.titles()) == 1 + fails
+    assert not modals.shown[-1]  # destroyed
+    assert manager.IsEnabled()
+
+
+def test_status_window_is_not_modal_in_main_window(
+    frame: wx.Frame,
+    proj: project.Project,
+    converter: list[str],
+    modals: Modals,
+) -> None:
+    conf.opt["print/showStatus"] = True
+    conf.opt["print/autoCloseStatus"] = False
+    printing.PrintStudents(frame, "x", []).print_it()
+    assert modals.titles() == []
+    assert status_window(frame)
+
+
 # ============================================================================ #
 # Print dialogs
 
@@ -541,12 +588,42 @@ def test_dates_dialog(frame: wx.Frame, proj: project.Project) -> None:
     printdlg.ChoiceDatesDialog(None).close_window(fake(wx.CommandEvent))
 
 
-def test_console_dialog(frame: wx.Frame) -> None:
+def test_template_dialog_shows_atype_icon_before_selection(
+    frame: wx.Frame, proj: project.Project
+) -> None:
+    dlg = printdlg.ChoiceTemplateDialog(frame, "t", [])
+    shown = dlg.cmb2.GetItemBitmap(0).ConvertToImage().GetData()
+    dlg.build_atype_list()
+    assert shown == dlg.cmb2.GetItemBitmap(0).ConvertToImage().GetData()
+
+
+def test_console_dialog_closes_with_escape(frame: wx.Frame) -> None:
     dlg = printdlg.ConsoleDialog(frame, "status")
     dlg.fit_window_to_text(20)
-    dlg.keystroke_all(fake(wx.KeyEvent, GetKeyCode=wx.WXK_ESCAPE))
+    evt = Evt(GetKeyCode=wx.WXK_ESCAPE)
+    dlg.keystroke_all(cast("wx.KeyEvent", evt))
     flush_events()
-    assert dlg.__class__.__name__ == "ConsoleDialog"
+    assert not dlg
+    assert not evt.skipped
+
+
+def test_console_dialog_stays_open_while_busy(frame: wx.Frame) -> None:
+    dlg = printdlg.ConsoleDialog(frame, "status")
+    dlg.busy = True
+    dlg.close_window(None)
+    flush_events()
+    assert dlg
+
+
+def test_console_dialog_ends_modal_state(
+    frame: wx.Frame, modals: Modals, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    dlg = printdlg.ConsoleDialog(frame, "status")
+    monkeypatch.setattr(dlg, "IsModal", lambda: True)
+    dlg.close_window(None)
+    flush_events()
+    assert modals.ended == [wx.ID_CANCEL]
+    assert dlg
 
 
 def test_file_picker_dialog_without_parent() -> None:

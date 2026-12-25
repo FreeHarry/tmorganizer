@@ -211,7 +211,7 @@ class ChoiceTemplateDialog(wx.Dialog):
         self.cmb2 = BitmapComboBox(
             self, -1, _("All"), size=dlu(self, (75, -1)), style=wx.CB_READONLY
         )
-        self.cmb2.Append("", imglib.bundle(r"tree-sel"))
+        self.cmb2.Append("", imglib.bundle(r"atype"))
         self.cmb2.SetSelection(0)
         self.cmb2.SetToolTip(_("Assignment type priority"))
         self.cmb2.Bind(wx.EVT_COMBOBOX, self.combo_box2)
@@ -636,7 +636,10 @@ class ChoiceDatesDialog(wx.Dialog):
 
 
 class ConsoleDialog(wx.Dialog):
-    """Non-modal window that shows the converter output."""
+    """Window that shows the converter output.
+
+    It can't be closed while :attr:`busy` is set.
+    """
 
     def __init__(self, parent: wx.Window, title: str) -> None:
         super().__init__(
@@ -650,6 +653,7 @@ class ConsoleDialog(wx.Dialog):
         self.SetIcon(ui.get_main_frame().GetIcon())
 
         self.parent = parent
+        self.busy = False
 
         self.Bind(wx.EVT_CLOSE, self.close_window)
         self.Bind(wx.EVT_CHAR_HOOK, self.keystroke_all)
@@ -674,12 +678,18 @@ class ConsoleDialog(wx.Dialog):
         key = evt.GetKeyCode()
         if key == wx.WXK_ESCAPE:
             self.close_window(None)
-        evt.Skip()
+        else:
+            evt.Skip()
 
     def close_window(self, evt: wx.Event | None) -> None:
-        """Save the size and close."""
+        """Save the size and close, unless busy."""
+        if self.busy:
+            return
         conf.opt["dimensions"].save_dim(self)
-        self.Destroy()
+        if self.IsModal():
+            self.EndModal(wx.ID_CANCEL)
+        else:
+            self.Destroy()
 
     # ========== #
 
