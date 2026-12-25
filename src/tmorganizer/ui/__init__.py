@@ -5,10 +5,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, cast
 
 import wx
+from ablib.ui.imglib import ImageLibrary
 
 if TYPE_CHECKING:
     from tmorganizer.ui.mainwin import BaseFrame
 
+imglib = ImageLibrary("tmorganizer")
 
 # ============================================================================ #
 # Main window access

@@ -29,12 +29,21 @@ PKG_DATA_MAP: pkginfo.DataMap = {
     SRCDIR: [
         "recursive-include bin/weasyprint *",
         "recursive-include locale *.mo",
-        "recursive-include resources *",
+        "include resources/*.ico",
         "recursive-include templates *",
     ],
     # The translations of ablib's own texts
     Path(ablib.__file__).parent: [
         "recursive-include locale *.mo",
+    ],
+}
+# ImageLibrary looks for the icons beside the zipped code
+PKG_ZIP_DATA_MAP: pkginfo.DataMap = {
+    (Path(ablib.__file__).parent, "ablib"): [
+        "recursive-include resources/images *",
+    ],
+    (SRCDIR, NAME): [
+        "include resources/images/*.svg",
     ],
 }
 
@@ -83,6 +92,7 @@ setup_args = {
             "path": ["src", *sys.path],
             "optimize": 1,  # keep docstrings!
             "include_files": pkginfo.find_pkg_data_files(PKG_DATA_MAP),
+            "zip_includes": pkginfo.find_pkg_data_files(PKG_ZIP_DATA_MAP),
             "zip_include_packages": ["*"],
             "zip_exclude_packages": [],
             "include_msvcr": False,

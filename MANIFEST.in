@@ -16,6 +16,7 @@ graft tests
 prune dev
 prune docs/build
 prune src/tmorganizer/bin
+prune src/tmorganizer/resources/images/obsolete
 prune tests/cache
 
 global-exclude *.py[cod]

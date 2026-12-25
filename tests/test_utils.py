@@ -280,34 +280,10 @@ def test_conf_colours_resolve_and_unknown_fails() -> None:
 # Images
 
 
-def test_images_in_all_forms() -> None:
-    name = next(iter(imglib.catalog))
-    assert imglib.data(name)
-    assert imglib.pos(name, disabled=True) == imglib.pos(name) + len(
-        imglib.catalog
-    )
-    assert imglib.bundle(name) is imglib.bundle(name)
+@pytest.mark.parametrize("name", list(imglib.catalog))
+def test_icons_are_valid(name: str) -> None:
+    assert imglib.bmp(name).IsOk()
     assert imglib.bmp(name, disabled=True).IsOk()
-    assert imglib.img(name).IsOk()
-    assert imglib.icon(name).IsOk()
-    assert imglib.wximagelist().GetImageCount() == 2 * len(imglib.catalog)
-
-
-def test_image_add_keeps_position() -> None:
-    name = next(iter(imglib.catalog))
-    pos, data = imglib.catalog[name]
-    imglib.add(name, data)
-    assert imglib.catalog[name][0] == pos
-
-
-def test_png_images(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    path = tmp_path / "test.png"
-    wx.Image(4, 4).SaveFile(str(path), wx.BITMAP_TYPE_PNG)
-    monkeypatch.setitem(
-        imglib.catalog, "png-test", [999, base64.b64encode(path.read_bytes())]
-    )
-    assert imglib.bundle("png-test").IsOk()
-    imglib._bundles.pop(("png-test", False, False), None)
 
 
 # ============================================================================ #

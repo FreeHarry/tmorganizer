@@ -407,8 +407,8 @@ class Student(Base):
     ) -> int:
         """Return the student's image for a gui control.
 
-        ``getter`` is a function of :mod:`imglib` and controls the type of the
-        image.
+        ``getter`` is a method of :data:`tmorganizer.ui.imglib` and controls the
+        type of the image.
         """
         if self.is_female():
             name = "student-female"

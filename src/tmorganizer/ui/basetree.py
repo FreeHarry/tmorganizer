@@ -38,7 +38,7 @@ class Column:
 
         ``getter`` and ``setter`` read and change the value of a node. ``typ``
         is the value type, 'string' or 'bool'. ``bmp_name`` is the header image
-        in :mod:`imglib`.
+        in :data:`tmorganizer.ui.imglib`.
         """
         self.label = label
         self.width = width
