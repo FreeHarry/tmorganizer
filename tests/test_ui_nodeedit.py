@@ -81,6 +81,103 @@ def test_combined_nodes(proj: project.Project) -> None:
     assert combined.assistants == {("Dogwood", "Dora"): conf.JOKER}
 
 
+def test_combined_nodes_check_every_assistant(proj: project.Project) -> None:
+    emil, carl = ("Elm", "Emil"), ("Cedar", "Carl")
+    nodes = []
+    for types in ((1, 1), (2, 1), (2, 1), (1, 2)):
+        node = units.JNode("Part")
+        node.assistants = dict(zip((emil, carl), types, strict=True))
+        nodes.append(node)
+    combined = nodeeditdlg.build_combined_node(nodes)
+    assert combined.assistants == {emil: conf.JOKER, carl: conf.JOKER}
+
+
+def test_edit_several_keeps_own_assistant_types(
+    frame: wx.Frame, proj: project.Project
+) -> None:
+    emil, dora = ("Elm", "Emil"), ("Dogwood", "Dora")
+    parts = [week(proj, 0)[7], week(proj, 2)[7]]
+    parts[1].assistants = {dora: 2}
+    dlg = nodeeditdlg.NodeEditDialog(frame, parts)
+    dlg.node.assistants[emil] = 1
+    assert dlg.reset_node() == nodeeditdlg.ID_UPDATE
+    assert [p.assistants for p in parts] == [
+        {dora: 1, emil: 1},
+        {dora: 2, emil: 1},
+    ]
+
+
+def test_edit_several_keeps_own_gaps(
+    frame: wx.Frame, proj: project.Project
+) -> None:
+    parts = [week(proj, 0)[4], week(proj, 2)[4]]
+    parts[1].gap = 3
+    dlg = nodeeditdlg.NodeEditDialog(frame, parts)
+    assert dlg.reset_node() == nodeeditdlg.ID_UNCHANGED
+    assert [p.gap for p in parts] == [0, 3]
+
+
+def far_meetings() -> list[units.MNode]:
+    """Return two notified meetings in the far future, at the same time."""
+    meetings = [
+        factory.make_meeting(datetime.datetime(2090, 1, day, 19, 0))
+        for day in (2, 9)
+    ]
+    for meeting in meetings:
+        meeting.notified = [datetime.datetime(2089, 12, 30)]
+    return meetings
+
+
+def test_edit_several_meetings_unchanged(
+    frame: wx.Frame, proj: project.Project
+) -> None:
+    meetings = far_meetings()
+    dlg = nodeeditdlg.NodeEditDialog(frame, meetings)
+    assert dlg.reset_node() == nodeeditdlg.ID_UNCHANGED
+    assert all(m.notified for m in meetings)
+
+
+def test_edit_several_meetings_time_and_type(
+    frame: wx.Frame, proj: project.Project
+) -> None:
+    meetings = far_meetings()
+    dlg = nodeeditdlg.NodeEditDialog(frame, meetings)
+    dlg.win1.cmb1.SetSelection(dlg.win1.mtypes.index(factory.MODEL))
+    assert dlg.reset_node() == nodeeditdlg.ID_UPDATE
+    assert [m.dt.hour for m in meetings] == [19, 19]
+    assert {m.mtyp for m in meetings} == {factory.MODEL}
+    dlg = nodeeditdlg.NodeEditDialog(frame, meetings)
+    dlg.win1.timectrl.SetTime(20, 30, 0)
+    assert dlg.reset_node() == nodeeditdlg.ID_UPDATE
+    assert [m.dt for m in meetings] == [
+        datetime.datetime(2090, 1, 2, 20, 30),
+        datetime.datetime(2090, 1, 9, 20, 30),
+    ]
+
+
+def test_name_choice_cleared_removes_assistant(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    dlg = nodeeditdlg.NodeEditDialog(frame, [week(proj, 0)[7]])
+    panel = dlg.win2.namepanel
+    assert ("Dogwood", "Dora") in panel.node.assistants
+    modals.push(choose())
+    panel.edit_name(1)
+    assert list(panel.node.assistants) == [("", "")]
+
+
+def test_new_student_recounts_common_assignments(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    dlg = nodeeditdlg.NodeEditDialog(frame, [week(proj, 0)[7]])
+    panel = dlg.win2.namepanel
+    assert panel.assistant_lines[0][2].GetLabel() != "0"
+    modals.push(choose(("Gum", "Gustav")))
+    panel.edit_name(0)
+    assert panel.node.name == ("Gum", "Gustav")
+    assert panel.assistant_lines[0][2].GetLabel() == "0"
+
+
 def test_edit_assignment(
     frame: wx.Frame, proj: project.Project, modals: Modals
 ) -> None:

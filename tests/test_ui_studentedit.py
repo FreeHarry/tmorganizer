@@ -73,6 +73,16 @@ def test_edit_single_student(
     assert ("Cypress", "Carl") in names
 
 
+def test_priority_is_only_mixed_for_several(
+    frame: wx.Frame, proj: project.Project
+) -> None:
+    anna = student(proj, ("Alder", "Anna"))
+    carl = student(proj, ("Cedar", "Carl"))
+    assert sed.StudentEditDialog(frame, [carl]).win3.slider.GetMin() == -30
+    slider = sed.StudentEditDialog(frame, [anna, carl]).win3.slider
+    assert slider.GetValue() == slider.GetMin() == -31
+
+
 def test_edit_rejects_empty_and_existing_names(
     frame: wx.Frame, proj: project.Project, modals: Modals
 ) -> None:

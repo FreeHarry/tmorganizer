@@ -299,7 +299,7 @@ class BlockerManager(wx.Dialog):
                     block_id in conf.get_active_project().mblocker.blockers
                     and not self.is_overwrite_ok(block_id)
                 ):
-                    selids.append(block_id)
+                    selids.append(old_block_id)
                     continue
                 conf.get_active_project().mblocker.blockers.pop(
                     old_block_id, ""
@@ -400,7 +400,7 @@ class BlockerManager(wx.Dialog):
         mtyp, start, end = block_id
         mtyp = get_mtyp_str(mtyp)
         date1, date2 = get_date_str(start), get_date_str(end)
-        msg = _("The blocker '{date}, {mtyp}' exist already.\nOverwrite?")
+        msg = _("The blocker '{date}, {mtyp}' exists already.\nOverwrite?")
         if date1 == date2:
             msg = msg.format(mtyp=mtyp, date=date1)
         else:

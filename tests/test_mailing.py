@@ -271,6 +271,7 @@ def test_mail_dialog(frame: wx.Frame, proj: project.Project) -> None:
     dlg = maildlg.MailDialog(frame, "t", combis, "pw", "hi", auto_select=True)
     flush_events()
     assert dlg.tc1.IsShown()
+    assert dlg.btn_com.GetValue()
     assert dlg.btn_com.GetBitmap().IsOk()
     label = dlg.btn_com.GetLabel()
     dlg.show_comment_field()

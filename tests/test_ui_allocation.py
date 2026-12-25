@@ -9,7 +9,7 @@ import wx
 import wx.dataview
 
 from tests import factory
-from tests.conftest import Modals, fake, flush_events
+from tests.conftest import Modals, StandInFrame, fake, flush_events
 from tmorganizer import conf
 from tmorganizer.core import agents, project, units
 from tmorganizer.ui import dragging, mainwin, scheduletree
@@ -119,6 +119,20 @@ def test_alloc_dialog_keeps_reader_mode(
     dlg.init_work_mode(allocator(berta), allocator(read))
     assert dlg.amodes[dlg.cmb2.GetSelection()][0] == "Reader"
     assert dlg.is_unchanged()
+
+
+def test_alloc_note_alone_marks_the_project_modified(
+    frame: StandInFrame, proj: project.Project
+) -> None:
+    carl = student(("Cedar", "Carl"))
+    dlg = allocdlg.AllocDialog(frame)
+    dlg.init_work_mode(allocator(carl), allocator(week(0)[4]))
+    dlg.commit(button(wx.ID_OK))
+    assert frame.modified == []
+    dlg.tc2.SetValue("Only mornings")
+    dlg.commit(button(wx.ID_OK))
+    assert carl.amsg == "Only mornings"
+    assert frame.modified == [True]
 
 
 def test_alloc_dialog_unchanged_and_edits(

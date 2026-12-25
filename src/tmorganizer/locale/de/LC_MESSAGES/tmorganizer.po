@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-25 13:49+0100\n"
+"POT-Creation-Date: 2026-12-25 15:38+0100\n"
 "PO-Revision-Date: 2026-12-25 13:50+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language: de\n"
@@ -406,7 +406,7 @@ msgstr "Benachrichtigung erneut senden?"
 #: src/tmorganizer/mailing.py
 #, python-brace-format
 msgid ""
-"{student} is is already notified!\n"
+"{student} is already notified!\n"
 "Notify again?"
 msgstr ""
 "{student} wurde bereits benachrichtigt!\n"
@@ -607,7 +607,7 @@ msgid "Meeting model has no name."
 msgstr "Zusammenkunftsvorlage hat keinen Namen."
 
 #: src/tmorganizer/ui/dialogs/addmeetingdlg.py
-msgid "Current configuration produce no dates!"
+msgid "Current configuration produces no dates!"
 msgstr "Die aktuelle Konfiguration erzeugt keine Zusammenkünfte!"
 
 #: src/tmorganizer/ui/dialogs/addmeetingdlg.py
@@ -896,8 +896,8 @@ msgstr ""
 
 #: src/tmorganizer/ui/dialogs/importdlg.py
 #, python-brace-format
-msgid "You have select one meeting. Import?"
-msgid_plural "You have select {num} meetings. Import?"
+msgid "You have selected one meeting. Import?"
+msgid_plural "You have selected {num} meetings. Import?"
 msgstr[0] "Es wurde 1 Zusammenkunft selektiert. Importieren?"
 msgstr[1] "Es wurden {num} Zusammenkünfte selektiert. Importieren?"
 
@@ -1076,7 +1076,7 @@ msgstr[1] "{num} Zusammenkünfte bearbeiten"
 #: src/tmorganizer/ui/dialogs/nodeeditdlg.py
 #, python-brace-format
 msgid "Edit folder"
-msgid_plural "Edit {num} folder"
+msgid_plural "Edit {num} folders"
 msgstr[0] "Ordner bearbeiten"
 msgstr[1] "{num} Ordner bearbeiten"
 
@@ -1303,7 +1303,7 @@ msgid "Show status while printing"
 msgstr "Zeige eine Statusanzeige während des Druckens"
 
 #: src/tmorganizer/ui/dialogs/optdlg.py
-msgid "Close status automatically if the window loose the focus"
+msgid "Close status automatically if the window loses the focus"
 msgstr "Statusanzeige automatisch schließen wenn sie keinen Fokus mehr hat"
 
 #: src/tmorganizer/ui/dialogs/optdlg.py
@@ -1311,19 +1311,19 @@ msgid "Warnings when allocating:"
 msgstr "Warnungen während des Zuweisens:"
 
 #: src/tmorganizer/ui/dialogs/optdlg.py
-msgid "Name exist as student within the warning period"
+msgid "Name exists as student within the warning period"
 msgstr "Name existiert als Teilnehmer innerhalb des Warnzeitraums"
 
 #: src/tmorganizer/ui/dialogs/optdlg.py
-msgid "Name exist as assistant within the warning period"
+msgid "Name exists as assistant within the warning period"
 msgstr "Name existiert als Assistent innerhalb des Warnzeitraums"
 
 #: src/tmorganizer/ui/dialogs/optdlg.py
-msgid "Family name exist as student at same day"
+msgid "Family name exists as student at same day"
 msgstr "Familienname existiert als Teilnehmer am selben Tag"
 
 #: src/tmorganizer/ui/dialogs/optdlg.py
-msgid "Family name exist as assistant at same day"
+msgid "Family name exists as assistant at same day"
 msgstr "Familienname existiert als Assistent am selben Tag"
 
 #: src/tmorganizer/ui/dialogs/optdlg.py
@@ -1618,7 +1618,7 @@ msgstr "Assistenttypen"
 
 #: src/tmorganizer/ui/dialogs/propdlg.py
 #: src/tmorganizer/ui/manager/mmodelmanager.py
-msgid "The item exist already!"
+msgid "The item exists already!"
 msgstr "Der Eintrag existiert bereits!"
 
 #: src/tmorganizer/ui/dialogs/propdlg.py
@@ -1673,7 +1673,7 @@ msgid "Tidy up and trim pasted topics"
 msgstr "Eingefügte Themen bereinigen und trimmen"
 
 #: src/tmorganizer/ui/dialogs/propdlg.py
-msgid "The category exist already!"
+msgid "The category exists already!"
 msgstr "Die Kategorie existiert bereits!"
 
 #: src/tmorganizer/ui/dialogs/propdlg.py
@@ -1719,7 +1719,7 @@ msgstr "Der Teilnehmer existiert bereits!"
 
 #: src/tmorganizer/ui/dialogs/studenteditdlg.py
 msgid ""
-"Student name would changed.\n"
+"Student name would be changed.\n"
 "Synchronize affected assignments?"
 msgstr ""
 "Der Teilnehmername wurde geändert.\n"
@@ -2242,7 +2242,7 @@ msgid "Save TMO-Project as"
 msgstr "TMO-Projekt speichern als"
 
 #: src/tmorganizer/ui/mainwin.py
-msgid "This TMO-Project exist already. Overwrite?"
+msgid "This TMO-Project exists already. Overwrite?"
 msgstr "Dieses TMO-Projekt existiert bereits. Überschreiben?"
 
 #: src/tmorganizer/ui/mainwin.py src/tmorganizer/ui/manager/absencemanager.py
@@ -2652,7 +2652,7 @@ msgstr[1] "{num} abgelaufene Abwesenheiten entfernen?"
 #: src/tmorganizer/ui/manager/absencemanager.py
 #, python-brace-format
 msgid ""
-"The absence '{date}, {name}' exist already.\n"
+"The absence '{date}, {name}' exists already.\n"
 "Overwrite?"
 msgstr ""
 "Die Abwesenheit '{date}, {name}' existiert bereits.\n"
@@ -2703,7 +2703,7 @@ msgstr[1] "{num} Blocker entfernen?"
 #: src/tmorganizer/ui/manager/blockermanager.py
 #, python-brace-format
 msgid ""
-"The blocker '{date}, {mtyp}' exist already.\n"
+"The blocker '{date}, {mtyp}' exists already.\n"
 "Overwrite?"
 msgstr ""
 "Der Blocker '{date}, {mtyp}' existiert bereits.\n"
@@ -3062,7 +3062,7 @@ msgstr[1] "{num} neue Zusammenkünfte hinzugefügt!"
 
 #: src/tmorganizer/ui/panels/schedulepanel.py
 #, python-brace-format
-msgid "One meeting is ignored, because it exist already!"
+msgid "One meeting is ignored, because it exists already!"
 msgid_plural "{num} meetings are ignored, because they exist already!"
 msgstr[0] "1 Zusammenkunft wurde ignoriert, da sie bereits existiert!"
 msgstr[1] "{num} Zusammenkünfte wurden ignoriert, da sie bereits existieren!"
@@ -3086,7 +3086,7 @@ msgstr "Ohne Teilnehmer-spezifische Attribute"
 #: src/tmorganizer/ui/panels/schedulepanel.py
 #, python-brace-format
 msgid ""
-"The model '{typ}' exist already.\n"
+"The model '{typ}' exists already.\n"
 "Overwrite?"
 msgstr ""
 "Die Vorlage '{typ}' existiert bereits.\n"

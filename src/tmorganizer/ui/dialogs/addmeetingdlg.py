@@ -365,7 +365,7 @@ class AddMeetingDialog(wx.Dialog):
 
         dates = self.get_dates()
         if not dates:
-            msg = _("Current configuration produce no dates!")
+            msg = _("Current configuration produces no dates!")
             dlg = wx.MessageDialog(
                 self, msg, _("Information"), wx.OK | wx.ICON_INFORMATION
             )
@@ -499,7 +499,8 @@ class AddMeetingDialog(wx.Dialog):
         # Produce all single dates
         curdt = start
         if imode == 0:
-            # Weekly interval
+            # Weekly interval; from Monday on, to not miss the last week
+            curdt -= datetime.timedelta(curdt.weekday())
             while not is_end(curdt):
                 for wday in wdays:
                     weekdt = curdt + datetime.timedelta(wday - curdt.weekday())

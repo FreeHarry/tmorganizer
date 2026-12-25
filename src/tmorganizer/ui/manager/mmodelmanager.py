@@ -169,6 +169,7 @@ class MModelManager(wx.Dialog):
         dlg.set_font(ubase.get_font())
         dlg.CenterOnParent()
         dlg.ShowModal()
+        dlg.Destroy()
 
     def add_item(self, evt: wx.CommandEvent | None) -> None:
         """Add an empty meeting model."""
@@ -213,6 +214,7 @@ class MModelManager(wx.Dialog):
                 for mnode in conf.get_active_project().meetings:
                     if mnode.mtyp == oldmtyp:
                         mnode.mtyp = newmtyp
+                conf.get_active_project().meetings.update_core_buffers()
 
                 # Move the blockers; an existing one on the new key wins.
                 blockers = conf.get_active_project().mblocker.blockers
@@ -224,11 +226,13 @@ class MModelManager(wx.Dialog):
                 conf.get_active_project().mblocker.update_core_buffers()
 
                 self.is_modify = True  # mark modification
+        dlg.Destroy()
 
     def delete_items(self, evt: wx.CommandEvent | None) -> None:
         """Delete the selected models and their blockers.
 
-        Their meetings lose the model type.
+        Their meetings lose the model type, unless there is already one
+        without type at the same time.
         """
         sel = self.modellist.get_selections_data_tuple()
         if not sel:
@@ -255,9 +259,14 @@ class MModelManager(wx.Dialog):
             self.modellist.Thaw()
             self.modellist.Refresh()
 
-            for mnode in conf.get_active_project().meetings:
-                if mnode.mtyp in itemnames:
+            meetings = conf.get_active_project().meetings
+            idns = {mnode.get_id() for mnode in meetings}
+            for mnode in meetings:
+                # Date and type identify a meeting; a second one would be lost
+                if mnode.mtyp in itemnames and (mnode.dt, 0) not in idns:
                     mnode.mtyp = 0
+                    idns.add(mnode.get_id())
+            meetings.update_core_buffers()
 
             # Drop their blockers; type 0 would block all meetings.
             blockers = conf.get_active_project().mblocker.blockers
@@ -294,7 +303,7 @@ class MModelManager(wx.Dialog):
             return False
         msgdlg = wx.MessageDialog(
             self,
-            _("The item exist already!"),
+            _("The item exists already!"),
             _("Error"),
             wx.OK | wx.ICON_ERROR,
         )

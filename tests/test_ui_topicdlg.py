@@ -63,6 +63,20 @@ def test_topic_choice_search_and_contexts(
     dlg.Destroy()
 
 
+def test_topic_choice_without_matches_keeps_title(
+    frame: wx.Frame, proj: project.Project
+) -> None:
+    node = units.JNode("Peace")
+    node.title_id = 3
+    dlg = topicdlg.TopicChoiceDialog(frame, node)
+    dlg.searchc1.ChangeValue("nothing")
+    dlg.update_topic_list()
+    assert topics(dlg) == []
+    assert dlg.get_selected_topic() == "Peace"
+    assert dlg.get_selected_topic_id() == 3
+    dlg.Destroy()
+
+
 @pytest.mark.parametrize(("search", "joker"), [("", True), ("joy", False)])
 def test_topic_choice_joker_title(
     frame: wx.Frame, proj: project.Project, search: str, joker: bool

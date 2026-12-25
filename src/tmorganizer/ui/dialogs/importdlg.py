@@ -317,8 +317,8 @@ class ImportDialog(wx.Dialog):
 
         # Ask once again before importing the current selection
         msg = ngettext(
-            "You have select one meeting. Import?",
-            "You have select {num} meetings. Import?",
+            "You have selected one meeting. Import?",
+            "You have selected {num} meetings. Import?",
             selcount,
         ).format(num=selcount)
         dlg = wx.MessageDialog(

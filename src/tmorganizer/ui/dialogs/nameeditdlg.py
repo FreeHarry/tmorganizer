@@ -222,8 +222,7 @@ class NameEditPanel(wx.Panel):
             ui.get_main_frame().set_modify(True)
             newname = student.name
             if num == 0:
-                self.node.name = newname
-                self.tc1.SetValue(ubase.dispname(newname))
+                self.set_student_name(newname)
             else:
                 name = self.get_name_list()[num]
                 self.replace_assistant(name, newname)
@@ -382,6 +381,12 @@ class NameEditPanel(wx.Panel):
             theme.set_fg(st_win, None)
         st_win.SetLabel(str(common_alloc_num))
 
+    def set_student_name(self, name: units.Name) -> None:
+        """Set the student; recount the common assignments."""
+        self.node.name = name
+        self.tc1.SetValue(ubase.dispname(name))
+        self.update_assistant_lines()
+
     def replace_assistant(self, name: units.Name, newname: units.Name) -> None:
         """Replace assistant ``name``; the empty slot gets type 1."""
         self.node.replace_assistant(name, newname)
@@ -400,8 +405,7 @@ class NameEditPanel(wx.Panel):
     def remove_name(self, num: int) -> None:
         """Remove name ``num``; the empty last line stays."""
         if num == 0:
-            self.node.name = ("", "")
-            self.tc1.SetValue("")
+            self.set_student_name(("", ""))
         else:
             names = self.get_name_list()
             lastname = names[num]
@@ -445,8 +449,9 @@ class NameEditPanel(wx.Panel):
                 msgdlg.ShowModal()
                 msgdlg.Destroy()
             elif num == 0:
-                self.node.name = newname
-                self.tc1.SetValue(ubase.dispname(newname))
+                self.set_student_name(newname)
+            elif not max(newname):
+                self.remove_name(num)
             elif newname not in self.node.assistants:
                 self.replace_assistant(name, newname)
 

@@ -428,7 +428,7 @@ class AbsenceManager(wx.Dialog):
         """Ask whether to overwrite ``student``'s absence in ``dt_range``."""
         name = student.get_name_str()
         date1, date2 = get_date_str(dt_range[0]), get_date_str(dt_range[1])
-        msg = _("The absence '{date}, {name}' exist already.\nOverwrite?")
+        msg = _("The absence '{date}, {name}' exists already.\nOverwrite?")
         if date1 == date2:
             msg = msg.format(name=name, date=date1)
         else:

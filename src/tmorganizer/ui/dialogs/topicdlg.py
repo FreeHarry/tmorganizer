@@ -387,7 +387,7 @@ class TopicChoiceDialog(wx.Dialog):
     def get_selected_topic_id(self) -> int | str:
         """Return the selected topic id, or the node's one."""
         if not self.topiclist.GetItemCount():
-            return 0
+            return self.node.title_id
         data = self.topiclist.get_selection_data()
         return (data.idn if data else 0) or self.node.title_id
 

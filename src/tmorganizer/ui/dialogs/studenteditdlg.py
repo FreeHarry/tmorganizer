@@ -269,7 +269,7 @@ class StudentEditDialog(wx.Dialog):
                 msgdlg = wx.MessageDialog(
                     self,
                     _(
-                        "Student name would changed.\n"
+                        "Student name would be changed.\n"
                         "Synchronize affected assignments?"
                     ),
                     _("Synchronize?"),
@@ -704,7 +704,7 @@ class StudentAllocation(wx.Panel):
             stbox1,
             -1,
             int(self.student.aprio / 10),
-            -31,
+            -31 if self.student.aprio == -310 else -30,
             30,
             style=wx.SL_HORIZONTAL,
         )

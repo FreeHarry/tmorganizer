@@ -81,6 +81,8 @@ class BlockerEditDialog(wx.Dialog):
         )
         if self.start:
             self.dpc1.SetValue(ubase.conv_pydt2wxdt(self.start))
+        else:
+            self.dpc1.SetValue(wx.DefaultDateTime)  # GTK starts with today
         self.dpc1.Bind(wx.adv.EVT_DATE_CHANGED, self.start_date_changed)
         self.dpc1.Enable(self.dates_enabled)
 
@@ -105,6 +107,8 @@ class BlockerEditDialog(wx.Dialog):
         )
         if self.end:
             self.dpc2.SetValue(ubase.conv_pydt2wxdt(self.end))
+        else:
+            self.dpc2.SetValue(wx.DefaultDateTime)  # GTK starts with today
         self.dpc2.Enable(self.dates_enabled)
 
         stbox2 = wx.StaticBox(self, -1, _("Comment"))
@@ -175,7 +179,8 @@ class BlockerEditDialog(wx.Dialog):
     def duplicate_date(self, evt: wx.MouseEvent) -> None:
         """Copy the start date to the end date."""
         wxdt1 = self.dpc1.GetValue()
-        self.dpc2.SetValue(wxdt1)
+        if wxdt1.IsValid() and self.dpc2.IsEnabled():
+            self.dpc2.SetValue(wxdt1)
         evt.Skip()
 
     def commit(self, evt: wx.CommandEvent) -> None:

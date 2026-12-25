@@ -109,15 +109,11 @@ def build_combined_node(nodes: Sequence[units.Node]) -> units.Node:
         combined_node.assistants = {names[0]: types[0]}
     else:
         # Names are equal: Try to find a combined type for each name
-        resets_to_default = 0
         assistants = dict(zip(names, types, strict=False))
         for node in remaining_nodes:
             for a in node.assistants:
                 if node.assistants[a] != assistants[a]:
                     assistants[a] = default_types[0]
-                    resets_to_default += 1
-            if resets_to_default == len(assistants):
-                break
         combined_node.assistants = assistants
 
     return combined_node
@@ -157,9 +153,9 @@ class NodeEditDialog(wx.Dialog):
             )
         elif self.is_fnode:
             self.SetTitle(
-                ngettext("Edit folder", "Edit {num} folder", len(nodes)).format(
-                    num=len(nodes)
-                )
+                ngettext(
+                    "Edit folder", "Edit {num} folders", len(nodes)
+                ).format(num=len(nodes))
             )
         elif self.is_jnode:
             self.SetTitle(
@@ -291,7 +287,9 @@ class NodeEditDialog(wx.Dialog):
             ):
                 for node in self.nodes:
                     dt = self.node.get_dt()
-                    if is_multi_edit:
+                    if dt == self.orgnode.get_dt():
+                        dt = node.get_dt()
+                    elif is_multi_edit:
                         # In multi mode only the time can be changed
                         dt = node.get_dt().replace(
                             hour=dt.hour, minute=dt.minute
@@ -354,7 +352,10 @@ class NodeEditDialog(wx.Dialog):
                                             for a in node.assistants:
                                                 assistants[a] = typ
                                     elif typ == conf.JOKER:
-                                        assistants[name] = 0
+                                        # Keep the own type
+                                        assistants[name] = node.assistants.get(
+                                            name, 0
+                                        )
                                     else:
                                         assistants[name] = typ
                                 newvalue = assistants
@@ -429,6 +430,7 @@ class Description(wx.Panel):
             stbox1, size=(-1, -1), style=wx.adv.TP_DEFAULT
         )
         self.timectrl.SetTime(common_time.hour, common_time.minute, 0)
+        self.common_hm = (common_time.hour, common_time.minute)
         self.Bind(wx.adv.EVT_TIME_CHANGED, self.time_changed, self.timectrl)
         self.date_changed(None)
 
@@ -475,11 +477,16 @@ class Description(wx.Panel):
         self.Bind(wx.EVT_BUTTON, self.choose_title, self.btn_title)
 
         self.st_gap = wx.StaticText(stbox2, -1, _("Extra:"))
-        self.sc1 = wx.SpinCtrl(stbox2, -1, str(self.node.gap))
+        self.sc1 = wx.SpinCtrl(
+            stbox2,
+            -1,
+            min=-1 if self.node.gap == -1 else 0,
+            max=60,
+            initial=self.node.gap,
+        )
         self.sc1.SetToolTip(
             _("Extra distance to the next assignment (in minutes)")
         )
-        self.sc1.SetRange((self.node.gap == -1 and -1) or 0, 60)
         self.sc1.SetMinSize(
             # Only the width; the height is given by the theme
             wx.Size(
@@ -719,7 +726,9 @@ class Description(wx.Panel):
         self.node.reset_length(self.tc3.GetValue().strip())
         self.node.gap = int(self.sc1.GetValue())
         if self.is_mnode and isinstance(self.node, units.MNode):
-            self.node.dt = self.get_full_dt()
+            # Several meetings share only the time
+            if len(self.nodes) == 1 or self.get_hm_tuple() != self.common_hm:
+                self.node.dt = self.get_full_dt()
             mtyp = self.mtypes[self.cmb1.GetSelection()]
             if mtyp is not None:  # a meeting always has a type
                 self.node.mtyp = mtyp

@@ -335,9 +335,12 @@ class Display(wx.Panel):
         self.Bind(wx.EVT_CHECKBOX, self.check_box5, self.cb11)
 
         self.sc1 = wx.SpinCtrl(
-            stbox1, -1, str(conf.opt["display/foldExpiredMtg"][1])
+            stbox1,
+            -1,
+            min=0,
+            max=999,
+            initial=conf.opt["display/foldExpiredMtg"][1],
         )
-        self.sc1.SetRange(0, 999)
         self.sc1.SetMinSize(
             # Only the width; the height is given by the theme
             wx.Size(
@@ -351,8 +354,9 @@ class Display(wx.Panel):
         self.st1 = wx.StaticText(stbox1, -1, _("days"))
 
         self.st2 = wx.StaticText(stbox1, -1, _("Scope extension:"))
-        self.sc2 = wx.SpinCtrl(stbox1, -1, str(conf.opt["display/scopeExtn"]))
-        self.sc2.SetRange(0, 99999)
+        self.sc2 = wx.SpinCtrl(
+            stbox1, -1, min=0, max=99999, initial=conf.opt["display/scopeExtn"]
+        )
         self.sc2.SetMinSize(
             # Only the width; the height is given by the theme
             wx.Size(
@@ -449,7 +453,7 @@ class Printing(wx.Panel):
         self.cb4 = wx.CheckBox(
             stbox1,
             -1,
-            _("Close status automatically if the window loose the focus"),
+            _("Close status automatically if the window loses the focus"),
         )
         self.cb4.SetValue(conf.opt["print/autoCloseStatus"])
         self.cb4.Enable(conf.opt["print/showStatus"])
@@ -507,22 +511,22 @@ class Warnings(wx.Panel):
         self.st0 = wx.StaticText(stbox1, -1, _("Warnings when allocating:"))
 
         self.cb1 = wx.CheckBox(
-            stbox1, -1, _("Name exist as student within the warning period")
+            stbox1, -1, _("Name exists as student within the warning period")
         )
         self.cb1.SetValue(conf.opt["warning/stdntInPeriod"])
 
         self.cb2 = wx.CheckBox(
-            stbox1, -1, _(r"Name exist as assistant within the warning period")
+            stbox1, -1, _(r"Name exists as assistant within the warning period")
         )
         self.cb2.SetValue(conf.opt["warning/assistInPeriod"])
 
         self.cb3 = wx.CheckBox(
-            stbox1, -1, _("Family name exist as student at same day")
+            stbox1, -1, _("Family name exists as student at same day")
         )
         self.cb3.SetValue(conf.opt["warning/familyNameToStdnt"])
 
         self.cb4 = wx.CheckBox(
-            stbox1, -1, _("Family name exist as assistant at same day")
+            stbox1, -1, _("Family name exists as assistant at same day")
         )
         self.cb4.SetValue(conf.opt["warning/familyNameToAssist"])
 
@@ -547,8 +551,9 @@ class Warnings(wx.Panel):
         self.cb20.SetValue(conf.opt["warning/ignAllocMsgForNew"])
 
         self.st1 = wx.StaticText(stbox1, -1, _("Warning period:"))
-        self.sc1 = wx.SpinCtrl(stbox1, -1, str(conf.opt["warning/period"]))
-        self.sc1.SetRange(0, 1000)
+        self.sc1 = wx.SpinCtrl(
+            stbox1, -1, min=0, max=1000, initial=conf.opt["warning/period"]
+        )
         self.sc1.SetMinSize(
             # Only the width; the height is given by the theme
             wx.Size(
@@ -681,8 +686,9 @@ class Email(wx.Panel):
             stbox1, -1, _("Check period for pending notifications:")
         )
         self.st7 = wx.StaticText(stbox1, -1, _("Maximal"))
-        self.sc1 = wx.SpinCtrl(stbox1, -1, str(conf.opt["email/period"]))
-        self.sc1.SetRange(1, 365)
+        self.sc1 = wx.SpinCtrl(
+            stbox1, -1, min=1, max=365, initial=conf.opt["email/period"]
+        )
         self.sc1.SetMinSize(
             # Only the width; the height is given by the theme
             wx.Size(
@@ -854,8 +860,9 @@ class Backup(wx.Panel):
         self.Bind(wx.EVT_SIZE, self.size_change)
 
         self.st2 = wx.StaticText(stbox1, -1, _("Maximum backups per file:"))
-        self.sc1 = wx.SpinCtrl(stbox1, -1, str(conf.opt["backup/maxnum"]))
-        self.sc1.SetRange(0, 100)
+        self.sc1 = wx.SpinCtrl(
+            stbox1, -1, min=0, max=100, initial=conf.opt["backup/maxnum"]
+        )
         self.sc1.SetMinSize(
             # Only the width; the height is given by the theme
             wx.Size(
@@ -917,6 +924,8 @@ class Backup(wx.Panel):
     def reset_vars(self) -> None:
         """Store the options of the page."""
         conf.opt["backup/dirs"] = [
-            s.strip() for s in self.tc1.GetValue().strip().split("\n")
+            line.strip()
+            for line in self.tc1.GetValue().splitlines()
+            if line.strip()
         ]
         conf.opt["backup/maxnum"] = int(self.sc1.GetValue())

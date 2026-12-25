@@ -354,7 +354,7 @@ class Categories(wx.Panel):
             return False
         msgdlg = wx.MessageDialog(
             self,
-            _("The item exist already!"),
+            _("The item exists already!"),
             _("Error"),
             wx.OK | wx.ICON_ERROR,
         )
@@ -436,7 +436,9 @@ class Categories(wx.Panel):
         if dlg.ShowModal() == wx.ID_OK:
             newname = dlg.get_value()
 
-            if not self.is_list_name_existing(category, data.typ, newname):
+            if newname != oldname and not self.is_list_name_existing(
+                category, data.typ, newname
+            ):
                 data.value = newname
                 self.categorylist.Refresh()
 
@@ -850,7 +852,7 @@ class Topics(wx.Panel):
             return False
         msgdlg = wx.MessageDialog(
             self,
-            _("The category exist already!"),
+            _("The category exists already!"),
             _("Error"),
             wx.OK | wx.ICON_ERROR,
         )
@@ -865,7 +867,7 @@ class Topics(wx.Panel):
         dlg.set_name_collision_func(self.is_category_existing)
         if dlg.ShowModal() == wx.ID_OK:
             newname = dlg.get_value()
-            if not self.tview.IsEmpty():
+            if self.cursel in self.topics or not self.tview.IsEmpty():
                 self.save_topics(self.cursel)
             self.topics.setdefault(newname, [])
             self.update_view(newname)
@@ -876,7 +878,9 @@ class Topics(wx.Panel):
         oldname = self.cursel
         dlg = renamedlg.NameDialog(self, _("Rename category"), oldname)
         dlg.set_allow_empty_value()
-        dlg.set_name_collision_func(self.is_category_existing)
+        dlg.set_name_collision_func(
+            lambda name: name != oldname and self.is_category_existing(name)
+        )
         if dlg.ShowModal() == wx.ID_OK:
             newname = dlg.get_value()
             if newname != oldname:

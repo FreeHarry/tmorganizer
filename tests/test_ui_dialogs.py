@@ -10,7 +10,9 @@ from tests import factory
 from tests.conftest import Modals, fake, flush_events
 from tmorganizer import conf, mailing
 from tmorganizer.core import project, units
+from tmorganizer.ui import mainwin
 from tmorganizer.ui.dialogs import (
+    addmeetingdlg,
     conflictdlg,
     importdlg,
     mailformatdlg,
@@ -194,7 +196,7 @@ def test_properties_category_renames(
     select_value(page, "Lectors")
     modals.push(enter("Lectors"))
     page.rename_item()
-    assert modals.titles()[-1].startswith("Error")
+    assert modals.titles()[-1] == "Rename student group"
     select_value(page, 1)
     page.rename_item()
     dlg.commit(fake(wx.CommandEvent, GetId=wx.ID_OK))
@@ -298,6 +300,63 @@ def test_properties_topics(
     assert proj.properties["topics"] == {
         "Talks": ["Hope for everyone", "Peace"]
     }
+
+
+def test_properties_cleared_topics_stay_cleared(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    dlg = properties(frame, proj)
+    dlg.win4.tview.SetValue("")
+    modals.push(enter("Service talks"))
+    dlg.win4.add_category()
+    dlg.commit(fake(wx.CommandEvent, GetId=wx.ID_OK))
+    assert proj.properties["topics"] == {
+        "Public talks": [],
+        "Service talks": [],
+    }
+
+
+def test_properties_same_topic_name_is_no_collision(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    dlg = properties(frame, proj)
+
+    def confirm(edit: wx.Dialog) -> int:
+        assert isinstance(edit, renamedlg.NameDialog)
+        edit.commit(fake(wx.CommandEvent, GetId=wx.ID_OK))
+        return wx.ID_OK
+
+    modals.push(confirm)
+    dlg.win4.rename_category()
+    assert modals.titles() == ["Rename category"]
+    assert dlg.win4.cursel == "Public talks"
+
+
+@pytest.mark.parametrize(
+    ("end", "days"),
+    [
+        (datetime.datetime(2027, 1, 19, 19), [11, 14, 18]),
+        (datetime.datetime(2027, 1, 21, 19), [11, 14, 18, 21]),
+    ],
+)
+def test_weekly_dates_include_the_last_week(
+    monkeypatch: pytest.MonkeyPatch,
+    mainframe: mainwin.BaseFrame,
+    end: datetime.datetime,
+    days: list[int],
+) -> None:
+    dlg = addmeetingdlg.AddMeetingDialog(mainframe.schedulepanel)
+    start = datetime.datetime(2027, 1, 7, 19)  # a Thursday
+    for name, value in {
+        "get_start": start,
+        "get_end": end,
+        "get_end_mode": 1,
+        "get_interval": 1,
+        "get_interval_mode": 0,
+        "get_week_days": [0, 3],
+    }.items():
+        monkeypatch.setattr(dlg, name, lambda value=value: value)
+    assert [d.day for d in dlg.get_dates()] == [7, *days]
 
 
 def test_properties_topics_empty(

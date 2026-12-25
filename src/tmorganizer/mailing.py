@@ -450,8 +450,7 @@ class EmailNotification(Email):
                             self.parent,
                             _("Notify again?"),
                             msg=_(
-                                "{student} is is already notified!\n"
-                                "Notify again?"
+                                "{student} is already notified!\nNotify again?"
                             ).format(student=name),
                         )
                         msgdlg.CenterOnScreen()

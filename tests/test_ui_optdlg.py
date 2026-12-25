@@ -63,3 +63,21 @@ def test_options_email_format_and_log(
     dlg.close_window(fake(wx.CommandEvent, GetId=wx.ID_CANCEL))
     assert modals.ended[-1] == wx.ID_CANCEL
     dlg.Destroy()
+
+
+def test_options_unchanged_keep_their_values(
+    frame: wx.Frame, proj: project.Project
+) -> None:
+    values: dict[str, object] = {
+        "display/scopeExtn": 365,
+        "display/foldExpiredMtg": [True, 200],
+        "warning/period": 180,
+        "email/period": 150,
+        "backup/dirs": [],
+        "backup/maxnum": 100,
+    }
+    conf.opt.update(values)
+    dlg = optdlg.OptionDlg(frame, "Options")
+    dlg.commit(ok())
+    assert {name: conf.opt[name] for name in values} == values
+    dlg.Destroy()

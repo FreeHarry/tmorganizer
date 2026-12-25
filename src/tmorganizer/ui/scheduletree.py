@@ -18,8 +18,6 @@ from tmorganizer.ui.dialogs import allocdlg, checkdlg, conflictdlg
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    import wx.dataview
-
     from tmorganizer.ui.allocationlist import AllocationList
     from tmorganizer.ui.mainwin import BaseFrame
     from tmorganizer.ui.panels.schedulepanel import SchedulePanel

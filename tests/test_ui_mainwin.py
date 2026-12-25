@@ -2,6 +2,7 @@
 
 import time
 from collections.abc import Iterator
+from pathlib import Path
 
 import pytest
 import wx
@@ -109,6 +110,55 @@ def test_new_project_closes_the_open_one(
     # Closing stores the file as the last one
     assert conf.opt["lastFile"] == fname
     assert conf.get_active_project().fname is None
+
+
+def test_closing_stops_if_saving_fails(
+    mainframe: mainwin.BaseFrame,
+    modals: Modals,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    proj = conf.get_active_project()
+    monkeypatch.setattr(proj, "save", lambda: None)
+    mainframe.set_modify(True)
+    modals.push(wx.ID_YES)
+    assert not mainframe.close_project(None)
+    assert conf.get_active_project() is proj
+    assert mainframe.is_modify
+
+
+def test_save_as_appends_the_suffix(
+    mainframe: mainwin.BaseFrame, modals: Modals, tmp_path: Path
+) -> None:
+    modals.choose(tmp_path / "plan 1.2")
+    assert mainframe.save_project_as(None)
+    assert (tmp_path / "plan 1.2.tmo").exists()
+
+
+def test_failed_save_as_keeps_the_name(
+    mainframe: mainwin.BaseFrame,
+    modals: Modals,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    proj = conf.get_active_project()
+    fname = proj.fname
+    monkeypatch.setattr(proj, "save", lambda: None)
+    modals.choose(tmp_path / "other.tmo")
+    assert not mainframe.save_project_as(None)
+    assert proj.fname == fname
+
+
+def test_backup_with_maximum_zero_makes_none(
+    mainframe: mainwin.BaseFrame, tmp_path: Path
+) -> None:
+    folder = tmp_path / "backup"
+    folder.mkdir()
+    conf.opt["backup/dirs"] = [str(folder)]
+    conf.opt["backup/maxnum"] = 0
+    fname = conf.get_active_project().fname
+    assert fname
+    mainframe.create_backup(fname)
+    assert not list(folder.rglob("*.tmo"))
 
 
 def test_multi_allocate_without_students(

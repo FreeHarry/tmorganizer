@@ -100,6 +100,19 @@ All notable changes to TMOrganizer will be documented in this file.
 - Project info: German window showed a wrong number of assistant types.
 - 'Set defaults' in the mail format editor restores also the subject.
 - Escape special characters in calendar entries (.ics) and fold long lines.
+- Closing no longer discards the changes if saving failed.
+- Save as: keep dots in the name; upper and lower case matter on Linux.
+- Project files can't run foreign code; access check for names with '[ ]'.
+- Import from another project shows reading errors.
+- Portuguese workbooks: detect more studies and talks with the audience.
+- Editing several blockers or absences on Linux no longer moves them to today.
+- Weekly pattern for new meetings no longer skips the last week.
+- Edit several assignments: keep assistant types, gaps and notifications.
+- Settings keep numbers above 100, e.g. the warning period.
+- Clearing the selected name removes the assistant, too.
+- A changed allocation note alone can be saved.
+- Deleting meeting models no longer loses meetings at the same time.
+- Correct wording of some English messages.
 
 ## [2.7.4] - 2025-02-01
 

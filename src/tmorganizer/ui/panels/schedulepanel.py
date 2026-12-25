@@ -337,7 +337,7 @@ class SchedulePanel(wx.Panel):
             ).format(num=len(new_meetings))
             if exist_meetings:
                 msg += "\n" + ngettext(
-                    "One meeting is ignored, because it exist already!",
+                    "One meeting is ignored, because it exists already!",
                     "{num} meetings are ignored, because they exist already!",
                     len(exist_meetings),
                 ).format(num=len(exist_meetings))
@@ -374,7 +374,7 @@ class SchedulePanel(wx.Panel):
             # Name conflict message
             exist = mtyp in conf.get_active_project().mmodels.models
             if exist:
-                msg = _("The model '{typ}' exist already.\nOverwrite?").format(
+                msg = _("The model '{typ}' exists already.\nOverwrite?").format(
                     typ=mtyp
                 )
                 msgdlg = wx.MessageDialog(

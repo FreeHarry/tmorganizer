@@ -213,6 +213,7 @@ class MailDialog(wx.Dialog):
         state = not self.tc1.IsShown()
         name = r"arrow-dn-small" if state else r"arrow-up-small"
         self.btn_com.SetBitmap(imglib.bundle(name))
+        self.btn_com.SetValue(state)
         self.tc1.Show(state)
         if state:
             self.tc1.SetFocus()

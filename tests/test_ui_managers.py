@@ -8,7 +8,7 @@ import wx
 import wx.adv
 
 from tests import factory
-from tests.conftest import Evt, Modals, fake
+from tests.conftest import Evt, Modals, fake, flush_events
 from tmorganizer import conf
 from tmorganizer.core import project, units
 from tmorganizer.ui.dialogs import (
@@ -100,6 +100,20 @@ def test_absence_insert_and_overwrite(
         "Holiday",
     ]
     assert dlg.is_modify
+
+
+def test_absence_edit_keeps_different_dates(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    dlg = absences(frame)
+    (anton,) = named(proj, ("Alder", "Anton"))
+    ranges = set(anton.absences)
+    assert len(ranges) == 2
+    dlg.absencelist.select_all(True)
+    modals.push(dates(None, None, "Shared"))
+    dlg.edit_absences(None)
+    assert set(anton.absences) == ranges
+    assert set(anton.absences.values()) == {"Shared"}
 
 
 def test_absence_edit_dates_and_comment(
@@ -233,7 +247,7 @@ def test_blocker_insert(
     assert proj.mblocker.blockers[0, DAY, DAY] == "Convention"
     modals.push(dates(DAY, DAY, "Again"), wx.ID_NO)
     dlg.insert_blocker(None)
-    assert modals.titles()[-1].endswith(", All' exist already.\nOverwrite?")
+    assert modals.titles()[-1].endswith(", All' exists already.\nOverwrite?")
     modals.push(dates(DAY, DAY, "Again"), wx.ID_YES)
     dlg.insert_blocker(None)
     assert proj.mblocker.blockers[0, DAY, DAY] == "Again"
@@ -267,6 +281,32 @@ def test_blocker_edit(
     assert set(proj.mblocker.blockers.values()) == {"Shared"}
 
 
+def test_blocker_edit_keeps_selection_if_refused(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    dlg = blockers(frame)
+    later = DAY + datetime.timedelta(days=1)
+    proj.mblocker.blockers[0, DAY, DAY] = "One"
+    proj.mblocker.blockers[0, later, later] = "Two"
+    dlg.update_blocker_list()
+    dlg.blockerlist.select_by_function(lambda d: d.comment in ("One", "Two"))
+
+    # The second one is moved, the first refuses to overwrite
+    def answer(edit: wx.Dialog) -> int:
+        assert isinstance(edit, blockereditdlg.BlockerEditDialog)
+        assert edit.start is edit.end is None
+        edit.cmb1.SetSelection(edit.mtypes.index(factory.MODEL))
+        return dates(None, None, conf.JOKER)(edit)
+
+    proj.mblocker.blockers[factory.MODEL, DAY, DAY] = "Three"
+    modals.push(answer, wx.ID_NO)
+    dlg.edit_blockers(None)
+    comments = {d.comment for d in dlg.blockerlist.get_selections_data()}
+    assert comments == {"One", "Two"}
+    assert proj.mblocker.blockers[0, DAY, DAY] == "One"
+    assert proj.mblocker.blockers[factory.MODEL, later, later] == "Two"
+
+
 def test_blocker_delete_and_expired(
     frame: wx.Frame, proj: project.Project, modals: Modals
 ) -> None:
@@ -294,6 +334,9 @@ def test_blocker_edit_dialog(frame: wx.Frame, proj: project.Project) -> None:
     assert dlg.get_end_date() == DAY + datetime.timedelta(days=2)
     dlg.disable_mtyp_and_dates_edit()
     assert not dlg.cmb1.IsEnabled()
+    dates(DAY, None)(dlg)
+    dlg.duplicate_date(fake(wx.MouseEvent))
+    assert dlg.get_end_date() == DAY + datetime.timedelta(days=2)
     dlg.Destroy()
 
 
@@ -371,3 +414,47 @@ def test_arrow_double_click_copies_date(
     assert dlg.sbmp1.GetBitmap().IsOk()
     dlg.sbmp1.ProcessWindowEvent(wx.MouseEvent(wx.wxEVT_LEFT_DCLICK))
     assert dlg.get_end_date() == DAY
+
+
+def test_deleted_models_keep_meetings_at_the_same_time(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    dt = datetime.datetime(2027, 5, 5, 19, 0)
+    for mtyp in ("First", "Second"):
+        model = units.MNode()
+        model.mtyp = mtyp
+        proj.mmodels.models[mtyp] = model
+        meeting = factory.make_meeting(dt)
+        meeting.mtyp = mtyp
+        proj.meetings.set(meeting)
+    count = len(proj.meetings)
+    dlg = mmodelmanager.MModelManager(frame)
+    flush_events()
+    dlg.modellist.select_by_function(lambda d: d[0] in ("First", "Second"))
+    modals.push(wx.ID_YES)
+    dlg.delete_items(None)
+    proj.meetings.update_core_buffers()
+    assert len(proj.meetings) == count
+    assert proj.meetings.get((dt, 0))
+
+
+def test_renamed_model_finds_its_meetings(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    dt = datetime.datetime(2027, 5, 5, 19, 0)
+    meeting = factory.make_meeting(dt)
+    meeting.mtyp = factory.MODEL
+    proj.meetings.set(meeting)
+    dlg = mmodelmanager.MModelManager(frame)
+    flush_events()
+    dlg.modellist.select_all(False)
+    dlg.modellist.select_by_function(lambda d: d[0] == factory.MODEL)
+
+    def rename(edit: wx.Dialog) -> int:
+        assert isinstance(edit, renamedlg.NameDialog)
+        edit.tc1.SetValue("Renamed")
+        return wx.ID_OK
+
+    modals.push(rename)
+    dlg.rename_item(None)
+    assert proj.meetings.get((dt, "Renamed")) is meeting

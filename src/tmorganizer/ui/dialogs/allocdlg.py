@@ -336,9 +336,8 @@ class AllocDialog(wx.Dialog):
             if new_name != old_nname or list(new_assistants.items()) != list(
                 old_assistants.items()
             ):
-                # Write [modified] allocation note back, in case the
-                # student changed
-                self.student.amsg = self.tc2.GetValue().strip()
+                # The student may change below
+                self.store_alloc_note()
 
                 # Find the right student according to the modifications
                 new_sname: units.Name = ("", "")
@@ -395,9 +394,8 @@ class AllocDialog(wx.Dialog):
         """Close, unless conflicts are found and the user goes back."""
         idn = evt.GetId()
 
-        # Write [modified] allocation note back; always
         if getattr(self, "student", None) is not None:
-            self.student.amsg = self.tc2.GetValue().strip()
+            self.store_alloc_note()
 
         if self.is_unchanged():
             if self.multimode:
@@ -432,6 +430,13 @@ class AllocDialog(wx.Dialog):
             self.Destroy()
 
     # ========== #
+
+    def store_alloc_note(self) -> None:
+        """Write a changed allocation note back to the student."""
+        amsg = self.tc2.GetValue().strip()
+        if amsg != self.student.amsg:
+            self.student.amsg = amsg
+            ui.get_main_frame().set_modify(True)
 
     def enable_work_mode(self, state: bool = True) -> None:
         """Enable the inputs, or show the idle multi mode text."""

@@ -918,8 +918,8 @@ class BaseFrame(wx.Frame):
                     if not isinstance(win2point, conf.EXT_SCROLLING_WINS):
                         win2point = win2point.GetParent()
                     if isinstance(win2point, conf.EXT_SCROLLING_WINS):
-                        direction = rotation < 0
-                        win2point.ScrollLines((lines and direction) or -lines)
+                        down = rotation < 0
+                        win2point.ScrollLines(lines if down else -lines)
                         return
         evt.Skip()
 
@@ -1394,7 +1394,8 @@ class BaseFrame(wx.Frame):
     ) -> bool:
         """Save the project if it is modified and writable.
 
-        Without a file name it asks for one. Return `False` if cancelled.
+        Without a file name it asks for one. Return `False` if cancelled or
+        failed.
         """
         if not conf.get_active_project().fname:
             return self.save_project_as(None, called_at_closing)
@@ -1402,21 +1403,23 @@ class BaseFrame(wx.Frame):
             return False
 
         # Check permissions again (could be updated in above clause)
+        saved = True
         if self.is_modify and self.permissions.write:
             self.Enable(False)
             self.set_progress(maxval=conf.get_active_project().get_elem_num())
-            if conf.get_active_project().save():
+            saved = bool(conf.get_active_project().save())
+            if saved:
                 self.set_modify(False)
             self.set_progress(reset=True)
             self.Enable(True)
-        return True
+        return saved
 
     def save_project_as(
         self, evt: wx.CommandEvent | None, called_at_closing: bool = False
     ) -> bool:
         """Ask for a file name and save the project there.
 
-        Return `False` if cancelled.
+        Return `False` if cancelled or failed; the old name is kept then.
         """
         opendir = self.get_cur_work_dir()
         fdlg = wx.FileDialog(
@@ -1430,14 +1433,15 @@ class BaseFrame(wx.Frame):
             return False
 
         path = fdlg.GetPath()
-        path = str(Path(path).with_suffix(".tmo"))
+        if Path(path).suffix.lower() != ".tmo":
+            path += ".tmo"  # not with_suffix(): the name may contain dots
         fdlg.Destroy()
 
         # Ask before overwriting an existing file
         if Path(path).exists():
             msgdlg = wx.MessageDialog(
                 self,
-                _("This TMO-Project exist already. Overwrite?"),
+                _("This TMO-Project exists already. Overwrite?"),
                 _("Overwrite?"),
                 wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION,
             )
@@ -1447,17 +1451,23 @@ class BaseFrame(wx.Frame):
         self.terminate_threads()
 
         conf.get_active_project().unlock()
+        oldname = conf.get_active_project().fname
         conf.get_active_project().set_fname(path)
         self.Enable(False)
         self.set_progress(maxval=conf.get_active_project().get_elem_num())
-        if conf.get_active_project().save():
+        saved = bool(conf.get_active_project().save())
+        if saved:
             self.set_modify(False)
+        else:
+            conf.get_active_project().set_fname(oldname)
         self.set_progress(reset=True)
         self.Enable(True)
 
         # (re)starts thread if application is not at closing
-        if not called_at_closing:
+        if not saved or not called_at_closing:
             self.start_threads()
+        if not saved:
+            return False
 
         conf.opt["lastDir"] = str(Path(path).parent)
         self.SetTitle(f"{self.win_title} [{path}]")
@@ -1707,7 +1717,7 @@ class BaseFrame(wx.Frame):
 
         # Importing students
         try:
-            imp_project = project.Project(importpath)
+            imp_project = project.Project(importpath, True)
             if not imp_project.read(imp_project.read_students):
                 return
             imp_students = imp_project.get_students()
@@ -2360,7 +2370,7 @@ class BaseFrame(wx.Frame):
                 backupdir = ubase.get_abs_dir(
                     backupdir, cwd=conf.CONFIGDIR_USER
                 )
-                if fpath.lower().startswith(backupdir.lower()):
+                if Path(fpath.lower()).is_relative_to(backupdir.lower()):
                     return  # file is already a backup!
                 elif backupdir not in backupdirs:
                     backupdirs.append(backupdir)
@@ -2399,9 +2409,11 @@ class BaseFrame(wx.Frame):
                         backups, key=lambda x: Path(x).stat().st_mtime
                     )
 
-                    if (maxnum and not backups) or int(
-                        Path(fpath).stat().st_mtime
-                    ) != int(Path(backups[-1]).stat().st_mtime):
+                    if maxnum and (
+                        not backups
+                        or int(Path(fpath).stat().st_mtime)
+                        != int(Path(backups[-1]).stat().st_mtime)
+                    ):
                         backupfname = str(Path(backupdir, name))
                         shutil.copy2(fpath, backupfname)
                         backups.append(backupfname)
@@ -3247,7 +3259,7 @@ class BaseFrame(wx.Frame):
             if not markall:
                 if direction == -1:
                     curitem = None
-                elif searchbuf and curselnum <= 1:
+                elif curitem in searchbuf and curselnum <= 1:
                     searchbuf.pop(0)
         else:
             searchbuf = area1 + area2
