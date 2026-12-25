@@ -17,9 +17,14 @@ th, td {
   text-align: left;
 }
 
-/* Language menu next to the light/dark switch */
+/* Language menu between the light/dark switch and the contents button */
+
+.toc-content-icon {
+  order: 2;
+}
 
 .language-menu {
+  order: 1;
   position: relative;
 }
 
@@ -76,4 +81,44 @@ th, td {
 .table-with-centered-text-at-2nd-col th:nth-child(n+2),
 .table-with-centered-text-at-2nd-col td:nth-child(n+2) {
   text-align: center;
+}
+
+/* Narrow windows: also move the page's own buttons into the top bar, beside
+   those that Furo shows there */
+
+@media (max-width: 63em) {
+  .mobile-header .header-right {
+    gap: 2.5rem;
+    padding: 0 .5rem 0 2.5rem;
+  }
+
+  .mobile-header .header-right:has(.no-toc) {
+    padding-right: 2.5rem;
+  }
+
+  .content-icon-container {
+    align-items: center;
+    gap: 2.5rem;
+    height: var(--header-height);
+    margin: 0;
+    pointer-events: none; /* Furo's buttons lie in the gap */
+    position: fixed;
+    right: 2.5rem;
+    top: 0;
+    z-index: 11;
+  }
+
+  .content-icon-container:has(.no-toc) {
+    right: .5rem;
+  }
+
+  .content-icon-container > * {
+    pointer-events: auto;
+  }
+
+  .content-icon-container .view-this-page svg,
+  .language-menu svg {
+    height: 1.5rem;
+    width: 1.5rem;
+  }
 }

@@ -3,8 +3,9 @@
 TMOrganizer (The Meeting Organizer) is a desktop application for planning and
 managing congregation meetings and student assignments. It combines scheduling,
 student management, printing and e-mail notifications in one program and keeps
-all data in a local project file. TMOrganizer is an independent project, free
-and open source.
+all data in a local project file.
+
+TMOrganizer is an independent project, free and open source.
 
 ![Main window](docs/source/images/screenshot.png)
 
