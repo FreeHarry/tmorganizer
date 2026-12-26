@@ -4,7 +4,7 @@
 ; Inno Setup installer script (script encoding must be UTF-8 with BOM)
 
 ; Set global definitions. Some of them will be updated in a temporary duplicate
-; while running the 'setup_nt.py'.
+; while running 'buildpkg'.
 #define MyAppName "TMOrganizer"
 #define MyAppExeName "tmorganizer.exe"
 #define MyAppInstallerMarker "-setup-x64"

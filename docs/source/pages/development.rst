@@ -66,7 +66,7 @@ Building
 
 .. code-block:: bash
 
-   uv run buildpkg .
+   uv run buildpkg
 
 It builds the source package and the wheel into
 ``dist-pkg/tmorganizer-<version>``. On Windows, it also builds the executable

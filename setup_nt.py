@@ -1,4 +1,6 @@
-"""Build the Windows executable and installer with cx_Freeze.
+"""Build the Windows executable with cx_Freeze.
+
+``buildpkg`` adds the installer.
 
 See https://cx-freeze.readthedocs.io/en/latest/index.html
 """
@@ -10,7 +12,6 @@ from pathlib import Path
 
 import ablib
 from ablib import pkginfo
-from ablib.tools import buildpkg
 
 # Windows-only dev dependency, absent on other platforms
 from cx_Freeze import Executable, setup  # ty: ignore[import-not-found]
@@ -22,8 +23,6 @@ BUILDDIR = HERE / "build"
 SRCDIR = Path("src", NAME)
 SCRIPTS = HERE / "dev" / "scripts"
 SITE = HERE / "docs" / "build" / "site"
-INNO_SETUP_EXE = "iscc.exe"
-INNO_SETUP_SCRIPT = HERE / "setup.iss"
 PKG_DATA_MAP: pkginfo.DataMap = {
     "": [
         "include CHANGELOG.md LICENSE.txt",
@@ -48,27 +47,6 @@ PKG_ZIP_DATA_MAP: pkginfo.DataMap = {
         "include resources/images/*.svg",
     ],
 }
-
-# ============================================================================ #
-# Build steps
-
-
-def post_process() -> None:
-    """Add the manual; build the installer, if possible."""
-    print("** Copy the manual...")
-    shutil.copytree(SITE, BUILDDIR / "docs", dirs_exist_ok=True)
-
-    print("** Build the Windows installer with 'Inno Setup'...")
-    if shutil.which(INNO_SETUP_EXE):
-        iss_duplicate = buildpkg.create_iss_duplicate(HERE, INNO_SETUP_SCRIPT)
-        try:
-            argv = [INNO_SETUP_EXE, iss_duplicate]
-            subprocess.run(argv)  # noqa: S603 - Inno Setup, own script
-        finally:
-            iss_duplicate.unlink(missing_ok=True)
-    else:
-        print("Warning: Inno Setup is not on $PATH!")
-
 
 # ============================================================================ #
 # Build
@@ -117,6 +95,5 @@ setup_args = {
 }
 setup(**setup_args)
 
-# Post processing: Add the manual and build the windows installer.
-print()
-post_process()
+print("** Copy the manual...")
+shutil.copytree(SITE, BUILDDIR / "docs", dirs_exist_ok=True)
