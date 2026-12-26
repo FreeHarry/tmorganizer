@@ -93,9 +93,11 @@ Available data
      - The project with its `variables <print_vars>`, e.g.
        ``{{ project.p_congregation }}``.
    * - ``meetings``
-     - The meetings with the selected assignments.
+     - The meetings with the selected assignments; not available when
+       printing from the Student manager.
    * - ``students``
-     - The students who are assigned in these meetings.
+     - The students who are assigned in these meetings. From the Student
+       manager: all students; ``selected`` marks those to print.
    * - ``language``
      - Language of the Print templates, e.g. ``en``.
 

@@ -2,6 +2,7 @@
 
 import datetime
 from collections.abc import Callable
+from unittest import mock
 
 import pytest
 import wx
@@ -16,12 +17,15 @@ from tmorganizer.ui.dialogs import (
     blockereditdlg,
     mmodeleditdlg,
     nameeditdlg,
+    propdlg,
     renamedlg,
 )
 from tmorganizer.ui.manager import (
     absencemanager,
     blockermanager,
     mmodelmanager,
+    nodemanager,
+    studentmanager,
 )
 
 DAY = datetime.date(2027, 3, 1)
@@ -511,3 +515,31 @@ def test_new_model_is_edited_and_kept(
     dlg.add_item(None)
     assert proj.mmodels.models["Brand new"].title == title
     assert dlg.is_modify
+
+
+# ============================================================================ #
+# Shortcuts
+
+
+@pytest.mark.parametrize(
+    ("cls", "handler", "command"),
+    [
+        (absencemanager.AbsenceManager, "absence_list_key", "edit_absences"),
+        (blockermanager.BlockerManager, "blocker_list_key", "edit_blockers"),
+        (mmodelmanager.MModelManager, "key_stroke", "rename_item"),
+        (nodemanager.NodeManager, "key_node_list", "edit_nodes"),
+        (studentmanager.StudentManager, "student_list_key", "edit_students"),
+        (propdlg.Categories, "key_stroke", "rename_item"),
+    ],
+)
+def test_handled_keys_are_not_skipped(
+    cls: type[wx.Window], handler: str, command: str
+) -> None:
+    window = mock.create_autospec(cls, instance=True)
+    evt = Evt(GetKeyCode=wx.WXK_F2)
+    getattr(cls, handler)(window, evt)
+    getattr(window, command).assert_called_once()
+    assert not evt.skipped  # else GTK repeats the key
+    evt = Evt(GetKeyCode=ord("A"))
+    getattr(cls, handler)(window, evt)
+    assert evt.skipped

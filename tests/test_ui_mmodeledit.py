@@ -1,13 +1,14 @@
 """Tests for the meeting model editor."""
 
 from collections.abc import Callable
+from typing import cast
 
 import pytest
 import wx
 import wx.dataview
 
 from tests import factory
-from tests.conftest import Modals, fake, flush_events
+from tests.conftest import Evt, Modals, fake, flush_events
 from tmorganizer import conf
 from tmorganizer.core import project, units
 from tmorganizer.ui.dialogs import mmodeleditdlg, nodeeditdlg, pastedlg
@@ -159,6 +160,18 @@ def test_move_and_copy(
     modals.push(paste("b1_after"))
     dlg.panel.paste_nodes(None)
     assert titles(dlg.get_model()).count(song.title) == 2
+
+
+def test_shortcuts_run_once(
+    dlg: mmodeleditdlg.MModelEditDialog, modals: Modals
+) -> None:
+    evt = Evt(GetKeyCode=ord("I"), ControlDown=True)
+    dlg.panel.key_stroke(cast("wx.KeyEvent", evt))
+    assert modals.titles() == ["Paste new nodes"]
+    assert not evt.skipped  # else GTK repeats the key
+    evt = Evt(GetKeyCode=ord("I"))
+    dlg.panel.key_stroke(cast("wx.KeyEvent", evt))
+    assert evt.skipped
 
 
 def test_delete_node(

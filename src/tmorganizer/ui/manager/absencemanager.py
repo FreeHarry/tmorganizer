@@ -190,7 +190,8 @@ class AbsenceManager(wx.Dialog):
             self.edit_absences(None)
         elif key == wx.WXK_F5:
             self.update_absence_list()
-        evt.Skip()
+        else:
+            evt.Skip()  # not for handled keys: GTK would send them again
 
     def insert_absences(self, evt: wx.CommandEvent | None) -> None:
         """Add an absence to students, starting today."""

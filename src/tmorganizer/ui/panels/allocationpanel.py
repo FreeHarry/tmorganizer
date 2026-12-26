@@ -38,9 +38,6 @@ class AllocationPanel(wx.Panel):
         self.allocationlist = allocationlist.AllocationList(self)
         self.allocationlist.Bind(wx.EVT_RIGHT_DOWN, self.popup_list)
         self.allocationlist.Bind(
-            wx.EVT_LIST_ITEM_RIGHT_CLICK, self.popup_list_item
-        )
-        self.allocationlist.Bind(
             wx.EVT_LIST_ITEM_ACTIVATED, self.show_student_manager
         )
 
@@ -82,13 +79,14 @@ class AllocationPanel(wx.Panel):
     # ========== #
 
     def popup_list(self, evt: wx.MouseEvent) -> None:
-        """Show the list menu, if the click hit no item."""
+        """Show the menu of the clicked items, else the list menu."""
         pos = evt.GetPosition()
         sel = self.allocationlist.select_item_from_point(
             pos, on_item_label=True
         )
+        # No Skip: GTK would send the click again after the menu
         if sel:
-            evt.Skip()
+            self.popup_list_item()
         elif self.allocationlist.GetItemCount():
             popupmenu = wx.Menu()
 
@@ -110,7 +108,7 @@ class AllocationPanel(wx.Panel):
         else:
             evt.Skip()
 
-    def popup_list_item(self, evt: wx.ListEvent) -> None:
+    def popup_list_item(self) -> None:
         """Show the menu of the clicked students."""
         popupmenu = wx.Menu()
 
@@ -143,7 +141,6 @@ class AllocationPanel(wx.Panel):
         self.allocationlist.PopupMenu(popupmenu)
         popupmenu.Destroy()
         self.Update()
-        evt.Skip()
 
     def multi_allocate(self, evt: wx.CommandEvent) -> None:
         """Allocate the selected students, or all, to the selected nodes."""

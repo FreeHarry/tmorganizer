@@ -149,7 +149,8 @@ class MModelManager(wx.Dialog):
             self.rename_item(None)
         elif key == wx.WXK_F5:
             self.update_list()
-        evt.Skip()
+        else:
+            evt.Skip()  # not for handled keys: GTK would send them again
 
     def edit_item(self, evt: wx.CommandEvent | None) -> None:
         """Edit the selected model."""

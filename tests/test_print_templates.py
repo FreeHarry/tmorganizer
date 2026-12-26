@@ -65,8 +65,8 @@ def body(html: str) -> str:
 
 def test_all_templates_exist() -> None:
     names = {f"{name}{conf.TEMPLATE_SUFFIX}" for name in TEMPLATES}
-    standard = {name for name, _title in conf.STD_TEMPLATES}
-    assert names == standard | {"stu-list.html.jinja"}
+    standard = conf.STD_TEMPLATES + conf.STD_TEMPLATES_STUDENTS
+    assert names == {name for name, _title in standard}
 
 
 @pytest.mark.parametrize("name", TEMPLATES)

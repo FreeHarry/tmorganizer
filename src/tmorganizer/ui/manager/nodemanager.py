@@ -105,9 +105,6 @@ class NodeManager(wx.Dialog):
 
         self.nodelist = nodelist.NodeList(self)
         self.nodelist.Bind(wx.EVT_RIGHT_DOWN, self.popup_node_list)
-        self.nodelist.Bind(
-            wx.EVT_LIST_ITEM_RIGHT_CLICK, self.popup_node_list_item
-        )
         self.nodelist.Bind(wx.EVT_LIST_ITEM_ACTIVATED, self.edit_nodes)
         self.nodelist.Bind(wx.EVT_KEY_DOWN, self.key_node_list)
         self.nodelist.Bind(wx.EVT_LIST_CACHE_HINT, self.cache_changed)
@@ -157,14 +154,17 @@ class NodeManager(wx.Dialog):
     # ========== #
 
     def key_stroke(self, evt: wx.KeyEvent) -> None:
-        """Focus the search with F7; reload with F5."""
+        """Focus the search with F7; reload with F5; print with Ctrl+P."""
         key = evt.GetKeyCode()
         if key == wx.WXK_F7:
             self.searchc1.SetFocus()
             self.searchc1.SetInsertionPointEnd()
         elif key == wx.WXK_F5:
             self.update_list()
-        evt.Skip()
+        elif evt.ControlDown() and key == ord("P"):
+            self.choose_print_template(None)
+        else:
+            evt.Skip()  # not for handled keys: GTK would send them again
 
     def key_node_list(self, evt: wx.KeyEvent) -> None:
         """Delete nodes with Del; edit them with F2."""
@@ -173,7 +173,8 @@ class NodeManager(wx.Dialog):
             self.delete_nodes(None)
         elif key == wx.WXK_F2:
             self.edit_nodes(None)
-        evt.Skip()
+        else:
+            evt.Skip()  # not for handled keys: GTK would send them again
 
     def meeting_sel_changed(self, evt: wx.CommandEvent) -> None:
         """Show the nodes of the chosen meeting context."""
@@ -217,23 +218,21 @@ class NodeManager(wx.Dialog):
             self.update_list()
 
     def popup_node_list(self, evt: wx.MouseEvent) -> None:
-        """Show the print menu, if the click hit no item."""
+        """Show the menu of the clicked items, else the print menu."""
         pos = evt.GetPosition()
         sel = self.nodelist.select_item_from_point(pos, on_item_label=True)
+        # No Skip: GTK would send the click again after the menu
         if sel:
-            evt.Skip()
+            self.popup_node_list_item()
         else:
             popupmenu = wx.Menu()
-            submenu = wx.Menu()
-            self.print_submenu(submenu)
-            item = wx.MenuItem(popupmenu, -1, _("Print"), subMenu=submenu)
-            popupmenu.Append(item)
+            self.add_print_items(popupmenu)
 
             self.nodelist.PopupMenu(popupmenu, pos)
             popupmenu.Destroy()
             self.Update()
 
-    def popup_node_list_item(self, evt: wx.ListEvent) -> None:
+    def popup_node_list_item(self) -> None:
         """Show the menu of the clicked nodes."""
         popupmenu = wx.Menu()
 
@@ -265,15 +264,11 @@ class NodeManager(wx.Dialog):
         self.Bind(wx.EVT_MENU, self.copy_assignment_to_clp, item)
 
         popupmenu.AppendSeparator()
-        submenu = wx.Menu()
-        self.print_submenu(submenu)
-        item = wx.MenuItem(popupmenu, -1, _("Print"), subMenu=submenu)
-        popupmenu.Append(item)
+        self.add_print_items(popupmenu)
 
         self.nodelist.PopupMenu(popupmenu)
         popupmenu.Destroy()
         self.Update()
-        evt.Skip()
 
     def toggle_show_empty_nodes(self, evt: wx.CommandEvent) -> None:
         conf.opt["nlist/searchOpt"]["showempty"] = evt.IsChecked()
@@ -492,8 +487,8 @@ class NodeManager(wx.Dialog):
         bmp = imglib.bundle(r"mnode")
         ubase.set_combo_box_items(self.cmb1, items, sel, bmp=bmp)
 
-    def print_submenu(self, popupmenu: wx.Menu) -> None:
-        """Fill ``popupmenu`` with the print commands."""
+    def add_print_items(self, popupmenu: wx.Menu) -> None:
+        """Append the print commands to ``popupmenu``."""
         item = wx.MenuItem(popupmenu, -1, _("Print...") + "\tCtrl+P")
         popupmenu.Append(item)
         self.Bind(wx.EVT_MENU, self.choose_print_template, item)

@@ -39,7 +39,9 @@ Context menu
 Over the context menu (right-mouse-click on a student selection) are diverse
 operations available and they are normally self-explanatory. For instance, you
 can print a list with the data of the selected students. This might be helpful
-for checking the data together with a student.
+for checking the data together with a student. ``Print...`` offers the template
+``Students A4`` and your `User templates <own_templates>`. Without a selection,
+all listed students are printed.
 
 Symbolism and colours
 ---------------------

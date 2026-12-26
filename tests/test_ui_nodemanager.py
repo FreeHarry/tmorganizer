@@ -1,13 +1,14 @@
 """Tests for the node manager."""
 
 from collections.abc import Iterator
+from typing import cast
 
 import ablib.ui.msgdialog
 import pytest
 import wx
 
 from tests import factory
-from tests.conftest import Modals, fake, wait_for
+from tests.conftest import Evt, Modals, fake, wait_for
 from tmorganizer import conf
 from tmorganizer.core import project, units
 from tmorganizer.ui.dialogs import checkdlg, nodeeditdlg
@@ -108,7 +109,7 @@ def test_menus_and_toggles(
 
     modals.pick("Edit")
     pick(manager, ("Gum", "Gustav"))
-    manager.popup_node_list_item(fake(wx.ListEvent))
+    manager.popup_node_list_item()
     assert "Send e-mail notification" in modals.menus[-1]
     monkeypatch.setattr(
         manager.nodelist,
@@ -197,6 +198,20 @@ def test_student_manager_and_clipboard(
     manager.show_names_in_student_manager(None)
     manager.show_ass_in_student_manager(None)
     assert len(modals.shown) == 2
+
+
+def test_print_by_menu_and_shortcut(
+    manager: nodemanager.NodeManager, modals: Modals
+) -> None:
+    pick(manager, ("Gum", "Gustav"))
+    manager.popup_node_list_item()
+    assert modals.menus[-1][-2:] == ["Print...", "Print range..."]
+    manager.key_stroke(fake(wx.KeyEvent, GetKeyCode=ord("P")))
+    assert not modals.shown
+    evt = Evt(GetKeyCode=ord("P"), ControlDown=True)
+    manager.key_stroke(cast("wx.KeyEvent", evt))
+    assert modals.titles() == ["Choose printing template"]
+    assert not evt.skipped  # else GTK repeats the key
 
 
 @pytest.mark.usefixtures("offline")

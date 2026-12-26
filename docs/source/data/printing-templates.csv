@@ -5,3 +5,4 @@
 "LMM Agenda A4",                           "Prints an agenda to the selected nodes (with scheme). The chairman is set automatically for the first prayer, if no name is assigned there."
 "LMM Programme A4",                          "Prints a programme to the selected nodes. The chairman is set automatically for the first prayer, if no name is assigned there."
 "Weekend Meeting A4",                      "Prints a programme that is designed for a Weekend Meeting."
+"Students A4",                             "Prints a list with the data of the selected students. It is only offered in the Student manager."

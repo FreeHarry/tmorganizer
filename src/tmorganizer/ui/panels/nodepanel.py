@@ -48,21 +48,23 @@ class NodePanel(wx.Panel):
         """Handle the shortcuts for copy, cut, paste, delete and edit."""
         key = evt.GetKeyCode()
         if evt.ControlDown():
-            if key == ord("C"):
-                self.copy_nodes(None)
-            elif key == ord("D"):
-                self.duplicate_nodes(None)
-            elif key == ord("I"):
-                self.paste_new_nodes(None)
-            elif key == ord("V"):
-                self.paste_nodes(None)
-            elif key == ord("X"):
-                self.cut_nodes(None)
-        elif key == wx.WXK_DELETE:
-            self.delete_nodes(None)
-        elif key == wx.WXK_F2:
-            self.edit_nodes(None)
-        evt.Skip()
+            commands = {
+                ord("C"): self.copy_nodes,
+                ord("D"): self.duplicate_nodes,
+                ord("I"): self.paste_new_nodes,
+                ord("V"): self.paste_nodes,
+                ord("X"): self.cut_nodes,
+            }
+        else:
+            commands = {
+                wx.WXK_DELETE: self.delete_nodes,
+                wx.WXK_F2: self.edit_nodes,
+            }
+        command = commands.get(key)
+        if command:
+            command(None)  # no Skip: GTK would send the key again
+        else:
+            evt.Skip()
 
     def popup_tree(self, evt: wx.dataview.DataViewEvent) -> None:
         """Show the context menu of the tree."""

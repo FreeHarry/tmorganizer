@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 15:24+0100\n"
+"POT-Creation-Date: 2026-12-26 16:50+0100\n"
 "PO-Revision-Date: 2026-12-25 13:50+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language: de\n"
@@ -148,6 +148,12 @@ msgstr ""
 "Das mitgelieferte Handbuch entspricht der Website, mit einem Sprachmenü auf "
 "jeder Seite."
 
+msgid "Student manager: choose the print template, also from the own ones."
+msgstr "Teilnehmerverwaltung: Die Druckvorlage ist wählbar, auch aus den eigenen."
+
+msgid "Context menus show the print commands directly, without a submenu."
+msgstr "Kontextmenüs zeigen die Druckbefehle direkt, ohne Untermenü."
+
 msgid "Removed"
 msgstr "Entfernt"
 
@@ -273,6 +279,14 @@ msgid "The password tooltip in the settings names the right storage place."
 msgstr ""
 "Der Tooltip des Passworts in den Einstellungen nennt den richtigen "
 "Speicherort."
+
+msgid "Ctrl+P works in the managers; shortcuts without function aren't shown."
+msgstr ""
+"Strg+P funktioniert in den Verwaltungen; Tastenkürzel ohne Funktion werden "
+"nicht mehr angezeigt."
+
+msgid "Shortcuts and context menus open only once on Linux."
+msgstr "Tastenkürzel und Kontextmenüs öffnen sich unter Linux nur noch einmal."
 
 msgid ""
 "Keeping the clipboard content at exit failed on Windows with "

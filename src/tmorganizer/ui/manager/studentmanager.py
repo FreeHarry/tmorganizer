@@ -139,9 +139,6 @@ class StudentManager(wx.Dialog):
         self.studentlist = studentlist.StudentList(self.splitwin)
         self.studentlist.Bind(wx.EVT_LIST_ITEM_ACTIVATED, self.edit_students)
         self.studentlist.Bind(wx.EVT_RIGHT_DOWN, self.popup_studentlist)
-        self.studentlist.Bind(
-            wx.EVT_LIST_ITEM_RIGHT_CLICK, self.popup_student_list_item
-        )
         self.studentlist.Bind(wx.EVT_KEY_DOWN, self.student_list_key)
         self.studentlist.Bind(wx.EVT_LIST_CACHE_HINT, self.cache_changed)
 
@@ -207,14 +204,17 @@ class StudentManager(wx.Dialog):
     # ========== #
 
     def key_stroke(self, evt: wx.KeyEvent) -> None:
-        """Reload with F5; focus the search with F7."""
+        """Reload with F5; focus the search with F7; print with Ctrl+P."""
         key = evt.GetKeyCode()
         if key == wx.WXK_F5:
             self.update_student_list()
         elif key == wx.WXK_F7:
             self.searchc1.SetFocus()
             self.searchc1.SetInsertionPointEnd()
-        evt.Skip()
+        elif evt.ControlDown() and key == ord("P"):
+            self.print_students(None)
+        else:
+            evt.Skip()  # not for handled keys: GTK would send them again
 
     def student_list_key(self, evt: wx.KeyEvent) -> None:
         """Delete students with Del; edit them with F2."""
@@ -223,7 +223,8 @@ class StudentManager(wx.Dialog):
             self.delete_students(None)
         elif key == wx.WXK_F2:
             self.edit_students(None)
-        evt.Skip()
+        else:
+            evt.Skip()  # not for handled keys: GTK would send them again
 
     def search(self, evt: wx.CommandEvent) -> None:
         self.update_student_list()
@@ -267,16 +268,17 @@ class StudentManager(wx.Dialog):
     # ========== #
 
     def popup_studentlist(self, evt: wx.MouseEvent) -> None:
-        """Show the list menu, if the click hit no item."""
+        """Show the menu of the clicked items, else the list menu."""
         pos = evt.GetPosition()
         sel = self.studentlist.select_item_from_point(pos, on_item_label=True)
+        # No Skip: GTK would send the click again after the menu
         if sel:
-            evt.Skip()
+            self.popup_student_list_item()
         else:
             popupmenu = wx.Menu()
             self.studentlist.select_all(False)
 
-            item = wx.MenuItem(popupmenu, -1, _("Add new") + "\tCtrl+I")
+            item = wx.MenuItem(popupmenu, -1, _("Add new"))
             popupmenu.Append(item)
             self.Bind(wx.EVT_MENU, self.add_new_student, item)
 
@@ -296,22 +298,19 @@ class StudentManager(wx.Dialog):
             self.Bind(wx.EVT_MENU, self.show_passive_students, item)
 
             popupmenu.AppendSeparator()
-            submenu = wx.Menu()
-            self.print_submenu(submenu)
-            item = wx.MenuItem(popupmenu, -1, _("Print"), subMenu=submenu)
-            popupmenu.Append(item)
+            self.add_print_items(popupmenu)
 
             self.studentlist.PopupMenu(popupmenu, pos)
             popupmenu.Destroy()
             self.Update()
 
-    def popup_student_list_item(self, evt: wx.ListEvent) -> None:
+    def popup_student_list_item(self) -> None:
         """Show the menu of the clicked students."""
         sel = self.studentlist.get_selections()
 
         popupmenu = wx.Menu()
 
-        item = wx.MenuItem(popupmenu, -1, _("Add new") + "\tCtrl+I")
+        item = wx.MenuItem(popupmenu, -1, _("Add new"))
         popupmenu.Append(item)
         self.Bind(wx.EVT_MENU, self.add_new_student, item)
 
@@ -320,7 +319,7 @@ class StudentManager(wx.Dialog):
         popupmenu.Append(item)
         self.Bind(wx.EVT_MENU, self.edit_students, item)
 
-        item = wx.MenuItem(popupmenu, -1, _("Duplicate") + "\tCtrl+D")
+        item = wx.MenuItem(popupmenu, -1, _("Duplicate"))
         popupmenu.Append(item)
         self.Bind(wx.EVT_MENU, self.duplicate_student, item)
         item.Enable(len(sel) == 1)
@@ -346,15 +345,11 @@ class StudentManager(wx.Dialog):
         self.Bind(wx.EVT_MENU, self.show_passive_students, item)
 
         popupmenu.AppendSeparator()
-        submenu = wx.Menu()
-        self.print_submenu(submenu)
-        item = wx.MenuItem(popupmenu, -1, _("Print"), subMenu=submenu)
-        popupmenu.Append(item)
+        self.add_print_items(popupmenu)
 
         self.studentlist.PopupMenu(popupmenu)
         popupmenu.Destroy()
         self.Update()
-        evt.Skip()
 
     def cache_changed(self, evt: wx.ListEvent | None) -> None:
         """Update the details and the status line after a selection change."""
@@ -598,9 +593,9 @@ class StudentManager(wx.Dialog):
 
     # ========== #
 
-    def print_submenu(self, popupmenu: wx.Menu) -> None:
-        """Fill ``popupmenu`` with the print commands."""
-        item = wx.MenuItem(popupmenu, -1, _("Students A4"))
+    def add_print_items(self, popupmenu: wx.Menu) -> None:
+        """Append the print command to ``popupmenu``."""
+        item = wx.MenuItem(popupmenu, -1, _("Print...") + "\tCtrl+P")
         popupmenu.Append(item)
         self.Bind(wx.EVT_MENU, self.print_students, item)
 

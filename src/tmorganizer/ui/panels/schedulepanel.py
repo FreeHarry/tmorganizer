@@ -150,11 +150,7 @@ class SchedulePanel(nodepanel.NodePanel):
         self.Bind(wx.EVT_MENU, self.copy_assignment_to_clp, item)
 
         popupmenu.AppendSeparator()
-        submenu2 = wx.Menu()
-        self.print_submenu(submenu2)
-        item = wx.MenuItem(popupmenu, -1, _("Print"), subMenu=submenu2)
-        popupmenu.Append(item)
-        item.Enable(bool(selcount))
+        self.add_print_items(popupmenu, enable=bool(selcount))
 
         self.PopupMenu(popupmenu)
         popupmenu.Destroy()
@@ -443,15 +439,17 @@ class SchedulePanel(nodepanel.NodePanel):
         """Delete the meeting from the project."""
         conf.get_active_project().meetings.delete(node)
 
-    def print_submenu(self, popupmenu: wx.Menu) -> None:
-        """Fill ``popupmenu`` with the print commands."""
+    def add_print_items(self, popupmenu: wx.Menu, enable: bool = True) -> None:
+        """Append the print commands to ``popupmenu``."""
         item = wx.MenuItem(popupmenu, -1, _("Print...") + "\tCtrl+P")
         popupmenu.Append(item)
         self.parent.Bind(wx.EVT_MENU, self.choose_print_template, item)
+        item.Enable(enable)
 
         item = wx.MenuItem(popupmenu, -1, _("Print range..."))
         popupmenu.Append(item)
         self.parent.Bind(wx.EVT_MENU, self.print_range, item)
+        item.Enable(enable)
 
     def update_tree(
         self, year: int | None, meeting_types: list[int | str] | None = None

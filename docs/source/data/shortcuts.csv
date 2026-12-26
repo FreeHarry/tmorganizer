@@ -14,6 +14,7 @@
 "F2",                       "Open a dialog for editing."
 "F5",                       "Reload/refresh the list."
 "F7",                       "Set the focus to the search/filter field."
+"CTRL+P",                   "Open the print dialog (Assignment and Student manager)."
 ":steel:`Main view`",       ""
 "CTRL+Q",                   "Detect and set the optimum list column width."
 "CTRL+A",                   "Select all objects in the tree."

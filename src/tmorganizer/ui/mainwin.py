@@ -400,7 +400,7 @@ class BaseFrame(wx.Frame):
         # Tree, list, panel, details
         self.schedulepanel = schedulepanel.SchedulePanel(self)
         self.scheduletree = self.schedulepanel.scheduletree
-        self.schedulepanel.print_submenu(self.m1_submenu1)
+        self.schedulepanel.add_print_items(self.m1_submenu1)
 
         self.allocationpanel = allocationpanel.AllocationPanel(self)
         self.allocationlist = self.allocationpanel.allocationlist
@@ -1511,7 +1511,7 @@ class BaseFrame(wx.Frame):
             tb.SetToolSticky(evt.GetId(), True)
 
             popupmenu = wx.Menu()
-            self.schedulepanel.print_submenu(popupmenu)
+            self.schedulepanel.add_print_items(popupmenu)
 
             # Line up our menu with the button
             rect = tb.GetToolRect(evt.GetId())

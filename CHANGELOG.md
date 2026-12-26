@@ -40,6 +40,8 @@ All notable changes to TMOrganizer will be documented in this file.
 - More German texts in shared dialogs; ablib translates them now.
 - E-mail texts use variables like '{{ n_name }}'; own texts are reset.
 - The bundled manual equals the website, with a language menu on each page.
+- Student manager: choose the print template, also from the own ones.
+- Context menus show the print commands directly, without a submenu.
 
 ### Removed
 - 'Save as XML file', the converter setting and own '.xsl' print templates.
@@ -74,6 +76,8 @@ All notable changes to TMOrganizer will be documented in this file.
   newer data structure.
 - Fix sorting issue on list views.
 - The password tooltip in the settings names the right storage place.
+- Ctrl+P works in the managers; shortcuts without function aren't shown.
+- Shortcuts and context menus open only once on Linux.
 - Keeping the clipboard content at exit failed on Windows with
   'OleFlushClipboard'.
 - Untranslated theme option in the settings.

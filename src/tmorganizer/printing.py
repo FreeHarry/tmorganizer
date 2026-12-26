@@ -17,6 +17,7 @@ from typing import TYPE_CHECKING, Any
 import ablib.ospath
 import ablib.ui.console
 import wx
+from ablib.ui import choicedialog
 
 from tmorganizer import conf, templating
 from tmorganizer.core import sets, units
@@ -24,7 +25,7 @@ from tmorganizer.ui.dialogs import printdlg
 from tmorganizer.utils import ubase
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable, Iterator, Mapping
+    from collections.abc import Callable, Iterable, Iterator, Mapping
 
     from tmorganizer.ui.manager.nodemanager import NodeManager
     from tmorganizer.ui.manager.studentmanager import StudentManager
@@ -68,6 +69,13 @@ def get_converter() -> list[str]:
             f"Converter '{conf.WEASYPRINT_EXE}' does not exist!"
         )
     return [str(conf.WEASYPRINT_EXE)]
+
+
+def get_user_template_dir() -> str:
+    """Return the directory of the user's print templates."""
+    return ubase.get_abs_dir(
+        conf.opt["print/userTempDir"], cwd=conf.CONFIGDIR_USER
+    )
 
 
 def get_top_nodes(nodes: Iterable[units.Node]) -> set[units.MNode]:
@@ -144,6 +152,9 @@ def get_project_context() -> ContextNode:
 class PrintBase[T: (units.Node, units.Student)]:
     """Base of the printing jobs: run the converter and show the pdf."""
 
+    # The supplied templates to choose from, tuples of (file name, name)
+    std_templates: list[tuple[str, str]]
+
     def __init__(self, parent: wx.Window, title: str, data: list[T]) -> None:
         self.parent = parent
         self.title = title
@@ -176,6 +187,20 @@ class PrintBase[T: (units.Node, units.Student)]:
             self.parent, str(err), _("Print error"), wx.OK | wx.ICON_ERROR
         )
         msgdlg.ShowModal()
+
+    def _get_templates(self) -> list[tuple[str, str, bool]]:
+        """Return the templates as tuples of (path, name, is standard)."""
+        templates = []
+        for templ, name in self.std_templates:
+            path = str(conf.TEMPLDIR_PRINT / templ)
+            templates.append((path, name, True))
+        usertempdir = get_user_template_dir()
+        pattern = rf"(?!{HELPER_FILES}).+{re.escape(conf.TEMPLATE_SUFFIX)}$"
+        for templ in ubase.get_files2dir(usertempdir, 1, pattern):
+            path = str(Path(usertempdir, templ))
+            stem = templ[: -len(conf.TEMPLATE_SUFFIX)]
+            templates.append((path, stem, False))
+        return templates
 
     def _choose_pdf_path(self, template: Path, pdf_name: str) -> str | None:
         """Return the output path for ``template``; `None` if cancelled.
@@ -276,6 +301,29 @@ class PrintBase[T: (units.Node, units.Student)]:
             shutil.move(pdfpath_temp, pdfpath)
         ablib.ospath.startfile(pdfpath)
 
+    def _print_template(
+        self, template: str, get_context: Callable[[], Mapping[str, object]]
+    ) -> None:
+        """Print ``template`` with the context; show errors in a message."""
+        # The template dialog may end without a selection
+        templatepath = Path(get_user_template_dir(), template)
+        if not templatepath.is_file():
+            self._err_message(_("Printing template doesn't exist!"))
+            return
+
+        # Detect name (standard name or basename of path)
+        snames = dict(self.std_templates)
+        base = templatepath.name
+        templatename = snames.get(base, base[: -len(conf.TEMPLATE_SUFFIX)])
+
+        try:
+            self._print_pdf(templatepath, templatename, get_context())
+        # Boundary of a user action: any error goes to the user.
+        except Exception as err:
+            logger.exception("Print error")
+            self._err_message(err)
+        self._wait_for_status()
+
     def _convert_with_status(
         self, args: list[str], details: list[str], creationflags: int
     ) -> str | None:
@@ -370,6 +418,8 @@ class PrintBase[T: (units.Node, units.Student)]:
 class PrintTemplate(PrintBase[units.Node]):
     """Printing job for nodes with a meeting template."""
 
+    std_templates = conf.STD_TEMPLATES
+
     def __init__(
         self,
         parent: NodeManager | SchedulePanel | wx.Frame,
@@ -440,9 +490,6 @@ class PrintTemplate(PrintBase[units.Node]):
         With ``template``, a path, there is no choice. ``whole_weeks`` asks for
         the date range.
         """
-        usertempdir = ubase.get_abs_dir(
-            conf.opt["print/userTempDir"], cwd=conf.CONFIGDIR_USER
-        )
         selprio = 0
         atypes = set()
 
@@ -462,19 +509,10 @@ class PrintTemplate(PrintBase[units.Node]):
                 return
 
         if not template:
-            # Collect templates; list like [(path, name, isstd), ..]
-            templates = []
-            for templ, name in conf.STD_TEMPLATES:
-                path = str(conf.TEMPLDIR_PRINT / templ)
-                templates.append((path, name, True))
-            pattern = rf"(?!{HELPER_FILES}).+{re.escape(conf.TEMPLATE_SUFFIX)}$"
-            for templ in ubase.get_files2dir(usertempdir, 1, pattern):
-                path = str(Path(usertempdir, templ))
-                stem = templ[: -len(conf.TEMPLATE_SUFFIX)]
-                templates.append((path, stem, False))
-
             dlg = printdlg.ChoiceTemplateDialog(
-                self.parent, _("Choose printing template"), templates
+                self.parent,
+                _("Choose printing template"),
+                self._get_templates(),
             )
             if dlg.ShowModal() != wx.ID_OK:
                 return
@@ -487,29 +525,15 @@ class PrintTemplate(PrintBase[units.Node]):
             atypes = set(dlg.get_atypes())
             dlg.Destroy()
 
-        # The template dialog may end without a selection
-        templatepath = Path(usertempdir, template)
-        if not templatepath.is_file():
-            self._err_message(_("Printing template doesn't exist!"))
-            return
-
-        # Detect name (standard name or basename of path)
-        snames = dict(conf.STD_TEMPLATES)
-        base = templatepath.name
-        templatename = snames.get(base, base[: -len(conf.TEMPLATE_SUFFIX)])
-
-        try:
-            context = self._get_context(selprio, atypes)
-            self._print_pdf(templatepath, templatename, context)
-        # Boundary of a user action: any error goes to the user.
-        except Exception as err:
-            logger.exception("Print error")
-            self._err_message(err)
-        self._wait_for_status()
+        self._print_template(
+            template, lambda: self._get_context(selprio, atypes)
+        )
 
 
 class PrintStudents(PrintBase[units.Student]):
     """Printing job for students with a student template."""
+
+    std_templates = conf.STD_TEMPLATES_STUDENTS
 
     def __init__(
         self,
@@ -528,6 +552,20 @@ class PrintStudents(PrintBase[units.Student]):
 
     # ========== #
 
+    def _choose_templates(self) -> list[str]:
+        """Return the paths of the templates the user chooses."""
+        templates = self._get_templates()
+        dlg = choicedialog.ChoiceDialog(
+            self.parent,
+            _("Choose printing template"),
+            choices=[name for _path, name, _isstd in templates],
+        )
+        dlg.set_selection([0])
+        answer = dlg.ShowModal()
+        sel = dlg.get_selection() if answer == wx.ID_OK else []
+        dlg.Destroy()
+        return [templates[i][0] for i in sel]
+
     def _get_context(self) -> dict[str, Any]:
         """Return the Jinja context of the project and all students."""
         return {
@@ -543,13 +581,10 @@ class PrintStudents(PrintBase[units.Student]):
 
     # ========== #
 
-    def print_it(self, template: str = "stu-list.html.jinja") -> None:
-        """Print the students with ``template``."""
-        templatepath = conf.TEMPLDIR_PRINT / template
-        try:
-            self._print_pdf(templatepath, _("Students"), self._get_context())
-        # Boundary of a user action: any error goes to the user.
-        except Exception as err:
-            logger.exception("Print error")
-            self._err_message(err)
-        self._wait_for_status()
+    def print_it(self, template: str = "") -> None:
+        """Let the user choose templates and print the students with them.
+
+        With ``template``, a path, there is no choice.
+        """
+        for path in [template] if template else self._choose_templates():
+            self._print_template(path, self._get_context)

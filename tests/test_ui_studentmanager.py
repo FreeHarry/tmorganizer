@@ -2,13 +2,14 @@
 
 from collections.abc import Callable, Iterator
 from pathlib import Path
+from typing import cast
 
 import pytest
 import wx
 import wx.grid
 
 from tests import factory
-from tests.conftest import Modals, fake, flush_events, wait_for
+from tests.conftest import Evt, Modals, fake, flush_events, wait_for
 from tmorganizer import conf
 from tmorganizer.core import project
 from tmorganizer.ui.dialogs import checkdlg, studenteditdlg, studentimportdlg
@@ -168,6 +169,25 @@ def test_generate_abbreviations(
     assert modals.titles()[-1].startswith("Generate abbreviations?")
 
 
+def test_click_on_student_opens_one_menu(
+    manager: studentmanager.StudentManager,
+    modals: Modals,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    select(manager, ("Alder", "Anna"))
+    (item_id,) = manager.studentlist.get_selections()
+    monkeypatch.setattr(
+        manager.studentlist,
+        "HitTest",
+        lambda point: (item_id, wx.LIST_HITTEST_ONITEMLABEL),
+    )
+    evt = Evt(GetPosition=wx.Point(5, 5))
+    manager.popup_studentlist(cast("wx.MouseEvent", evt))
+    assert len(modals.menus) == 1
+    assert "Duplicate" in modals.menus[0]
+    assert not evt.skipped  # else GTK repeats the click
+
+
 def test_menus_and_print(
     manager: studentmanager.StudentManager,
     modals: Modals,
@@ -183,12 +203,13 @@ def test_menus_and_print(
     manager.popup_studentlist(fake(wx.MouseEvent, GetPosition=wx.Point(5, 5)))
     select(manager, ("Elm", "Emil"))
     modals.pick("Passive and archived students")
-    manager.popup_student_list_item(fake(wx.ListEvent))
+    manager.popup_student_list_item()
     assert "Duplicate" in modals.menus[-1]
-    monkeypatch.setattr("tmorganizer.printing.get_converter", lambda: ["/no"])
-    monkeypatch.setattr(conf, "TEMPLDIR_PRINT", conf.TEMPLDIR)
-    manager.print_students(None)
-    assert modals.titles()[-1].startswith("Print error")
+    assert "Print..." in modals.menus[-1]
+    evt = Evt(GetKeyCode=ord("P"), ControlDown=True)
+    manager.key_stroke(cast("wx.KeyEvent", evt))
+    assert not evt.skipped  # else GTK repeats the key
+    assert modals.titles()[-1] == "Choose printing template"
     assert manager.build_import_menu().GetMenuItemCount() == 3
 
 

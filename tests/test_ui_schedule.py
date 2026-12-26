@@ -243,6 +243,7 @@ def test_keys_menus_and_views(
     modals.pick("Name in Student manager")
     panel.popup_tree(fake(wx.dataview.DataViewEvent, GetItem=item))
     assert "Clear/Delete" in modals.menus[-1]
+    assert modals.menus[-1][-2:] == ["Print...", "Print range..."]
     panel.popup_tree(fake(wx.dataview.DataViewEvent, GetItem=None))
     panel.show_ass_in_student_manager(None)
     panel.send_email_notification(None)

@@ -278,7 +278,8 @@ class Categories(wx.Panel):
             self.delete_items()
         elif key == wx.WXK_F2:
             self.rename_item()
-        evt.Skip()
+        else:
+            evt.Skip()  # not for handled keys: GTK would send them again
 
     def popup_menu(self, evt: wx.CommandEvent) -> None:
         """Show the menu to add a category item."""

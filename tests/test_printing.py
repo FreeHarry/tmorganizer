@@ -9,6 +9,7 @@ from typing import cast
 
 import pytest
 import wx
+from ablib.ui import choicedialog
 
 from tests import factory
 from tests.conftest import Evt, Modals, button_id, fake, flush_events
@@ -67,6 +68,7 @@ def nodes(proj: project.Project) -> list[units.Node]:
 
 
 LIST = conf.TEMPLDIR_PRINT / "uni-list-a4.html.jinja"
+STUDENTS = str(conf.TEMPLDIR_PRINT / "stu-list.html.jinja")
 
 
 def status_window(frame: wx.Frame) -> printdlg.ConsoleDialog | None:
@@ -410,12 +412,40 @@ def test_print_students(
 ) -> None:
     students = [factory.present(proj.students.get(("Alder", "Anna")))]
     printer = printing.PrintStudents(frame, "x", students)
+
+    modals.push(wx.ID_OK)  # the first template is selected
     printer.print_it()
     assert converter, modals.titles()
-    assert converter[0].endswith("Students.pdf")
-    printer.ign_fgbgcolors = True
+    assert converter[0].endswith("Students A4.pdf")
     printer.print_it("missing.html.jinja")
     assert modals.titles()[-1].startswith("Print error")
+
+
+def test_print_students_with_own_template(
+    frame: wx.Frame,
+    proj: project.Project,
+    converter: list[str],
+    modals: Modals,
+    user_templates: Path,
+) -> None:
+    (user_templates / "own.html.jinja").write_text(
+        "{% for s in students if s.selected %}{{ s.s_name }}{% endfor %}",
+        encoding="utf-8",
+    )
+    students = [factory.present(proj.students.get(("Alder", "Anna")))]
+
+    def answer(dlg: choicedialog.ChoiceDialog) -> int:
+        assert dlg.choices == ["Students A4", "own"]
+        dlg.lb1.Deselect(0)
+        dlg.set_selection([1])
+        return wx.ID_OK
+
+    modals.push(answer)
+    printing.PrintStudents(frame, "x", students).print_it()
+    assert converter, modals.titles()
+    assert converter[0].endswith("own.pdf")
+    printing.PrintStudents(frame, "x", students).print_it()  # cancelled
+    assert len(converter) == 1
 
 
 @pytest.mark.parametrize("fails", [False, True])
@@ -435,7 +465,7 @@ def test_status_window_is_modal_in_modal_dialogs(
     monkeypatch.setattr(manager, "IsModal", lambda: True)
     printer = printing.PrintStudents(frame, "x", [])
     printer.parent = manager
-    printer.print_it()
+    printer.print_it(STUDENTS)
     flush_events()
     assert modals.titles()[-1] == "Printing status..."
     assert len(modals.titles()) == 1 + fails
@@ -451,7 +481,7 @@ def test_status_window_is_not_modal_in_main_window(
 ) -> None:
     conf.opt["print/showStatus"] = True
     conf.opt["print/autoCloseStatus"] = False
-    printing.PrintStudents(frame, "x", []).print_it()
+    printing.PrintStudents(frame, "x", []).print_it(STUDENTS)
     assert modals.titles() == []
     assert status_window(frame)
 

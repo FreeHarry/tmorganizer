@@ -560,7 +560,7 @@ def test_allocation_panel_menus(
     lst.select_all(False)
     lst.select_by_function(lambda a: a.s.name == ("Alder", "Anton"))
     modals.pick("Family name as meeting filter")
-    panel.popup_list_item(fake(wx.ListEvent))
+    panel.popup_list_item()
     assert mainframe.searchc1.GetValue() == "Alder*"
     panel.select_all_allocations_to_name(None)
     assert "Alder" in mainframe.searchc1.GetValue()

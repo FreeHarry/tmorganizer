@@ -421,6 +421,9 @@ STD_TEMPLATES = [  # related to the path => TEMPLDIR_PRINT
     (r"lmm-program-a4.html.jinja", _("LMM Programme A4")),
     (r"wm-a4.html.jinja", _("Weekend Meeting A4")),
 ]
+STD_TEMPLATES_STUDENTS = [
+    (r"stu-list.html.jinja", _("Students A4")),
+]
 
 # Search modes in the main window search engine
 MW_SEARCH_MODES = {

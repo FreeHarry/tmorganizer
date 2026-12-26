@@ -201,7 +201,8 @@ class BlockerManager(wx.Dialog):
             self.edit_blockers(None)
         elif key == wx.WXK_F5:
             self.update_blocker_list()
-        evt.Skip()
+        else:
+            evt.Skip()  # not for handled keys: GTK would send them again
 
     def insert_blocker(self, evt: wx.CommandEvent | None) -> None:
         """Add a blocker, starting today."""
