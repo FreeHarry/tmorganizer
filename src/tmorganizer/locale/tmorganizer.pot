@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 13:48+0100\n"
+"POT-Creation-Date: 2026-12-26 15:24+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -945,12 +945,6 @@ msgid "Error"
 msgstr ""
 
 #: src/tmorganizer/ui/dialogs/mmodeleditdlg.py
-#: src/tmorganizer/ui/panels/nodepanel.py
-#: src/tmorganizer/ui/panels/schedulepanel.py
-msgid "Paste new nodes"
-msgstr ""
-
-#: src/tmorganizer/ui/dialogs/mmodeleditdlg.py
 #: src/tmorganizer/ui/dialogs/nameeditdlg.py
 #: src/tmorganizer/ui/manager/nodemanager.py
 #: src/tmorganizer/ui/manager/studentmanager.py
@@ -964,9 +958,9 @@ msgid "Duplicate for new room"
 msgstr ""
 
 #: src/tmorganizer/ui/dialogs/mmodeleditdlg.py
-#: src/tmorganizer/ui/manager/nodemanager.py
+#: src/tmorganizer/ui/panels/nodepanel.py
 #: src/tmorganizer/ui/panels/schedulepanel.py
-msgid "Clear/Delete"
+msgid "Paste new nodes"
 msgstr ""
 
 #: src/tmorganizer/ui/dialogs/mmodeleditdlg.py
@@ -983,6 +977,12 @@ msgstr ""
 #: src/tmorganizer/ui/panels/nodepanel.py
 #: src/tmorganizer/ui/panels/schedulepanel.py
 msgid "Paste"
+msgstr ""
+
+#: src/tmorganizer/ui/dialogs/mmodeleditdlg.py
+#: src/tmorganizer/ui/manager/nodemanager.py
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Clear/Delete"
 msgstr ""
 
 #: src/tmorganizer/ui/dialogs/mmodeleditdlg.py
@@ -1389,7 +1389,7 @@ msgid "Port:"
 msgstr ""
 
 #: src/tmorganizer/ui/dialogs/optdlg.py
-msgid "The password (stored encrypted in the local user directory)"
+msgid "The password (stored in the password store of the system)"
 msgstr ""
 
 #: src/tmorganizer/ui/dialogs/optdlg.py

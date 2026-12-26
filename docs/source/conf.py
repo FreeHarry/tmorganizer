@@ -113,5 +113,4 @@ html_css_files = ["furo-custom.css", "colors.css"]
 # ============================================================================ #
 # Options for extensions
 
-autodoc_class_signature = "separated"
 myst_heading_anchors = 4

@@ -2,9 +2,6 @@
 
 A desktop application for planning and managing congregation meetings and
 student assignments.
-
-Keep this metadata consistent with the information
-within 'pyproject.toml'.
 """
 
 from __future__ import annotations

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 13:48+0100\n"
+"POT-Creation-Date: 2026-12-26 15:24+0100\n"
 "PO-Revision-Date: 2026-12-25 13:50+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language: de\n"
@@ -57,7 +57,6 @@ msgstr "Sprachmenü auf jeder Seite der Dokumentation."
 msgid "User interface in Portuguese and Turkish."
 msgstr "Benutzeroberfläche in Portugiesisch und Türkisch."
 
-# | msgid "Meeting context selector in the Assignment manager."
 msgid "Edit meeting models directly in the model manager."
 msgstr "Zusammenkunftsvorlagen direkt im Vorlagenmanager bearbeiten."
 
@@ -165,7 +164,6 @@ msgstr ""
 "Zusammenführen von Teilnehmern eines anderen Projekts mit dem aktuellen "
 "korrigiert."
 
-# | msgid "Update project database to version 1.12.1."
 msgid "Fix upgrading meeting models of projects older than version 1.12.1."
 msgstr ""
 "Aktualisierung von Zusammenkunftsvorlagen aus Projekten vor Version 1.12.1 "
@@ -271,6 +269,11 @@ msgstr ""
 msgid "Fix sorting issue on list views."
 msgstr "Sortierproblem in Listenansichten behoben."
 
+msgid "The password tooltip in the settings names the right storage place."
+msgstr ""
+"Der Tooltip des Passworts in den Einstellungen nennt den richtigen "
+"Speicherort."
+
 msgid ""
 "Keeping the clipboard content at exit failed on Windows with "
 "'OleFlushClipboard'."
@@ -278,7 +281,6 @@ msgstr ""
 "Das Beibehalten der Zwischenablage beim Beenden schlug unter Windows mit "
 "'OleFlushClipboard' fehl."
 
-# | msgid "Enhancements in the Settings."
 msgid "Untranslated theme option in the settings."
 msgstr "Unübersetzte Option für das Farbschema in den Einstellungen."
 
@@ -357,7 +359,6 @@ msgstr "Die Themensuche kennzeichnet ein echtes Thema nicht mehr als gemischten 
 msgid "Readers stay readers when allocated or replaced in the name editor."
 msgstr "Leser bleiben Leser, wenn sie im Namenseditor zugewiesen oder ersetzt werden."
 
-# | msgid "New tab 'Studies' on the Properties dialog."
 msgid "New assistant types in the project properties are active."
 msgstr "Neue Assistenttypen in den Projekteigenschaften sind aktiv."
 
@@ -389,42 +390,58 @@ msgstr ""
 
 msgid "Closing no longer discards the changes if saving failed."
 msgstr ""
+"Beim Schließen gehen die Änderungen nicht mehr verloren, wenn das Speichern "
+"fehlschlug."
 
 msgid "Save as: keep dots in the name; upper and lower case matter on Linux."
 msgstr ""
+"Speichern unter: Punkte im Namen bleiben erhalten; unter Linux zählt die "
+"Groß- und Kleinschreibung."
 
 msgid "Project files can't run foreign code; access check for names with '[ ]'."
 msgstr ""
+"Projektdateien können keinen fremden Code ausführen; Zugriffsprüfung auch für"
+" Namen mit '[ ]'."
 
 msgid "Import from another project shows reading errors."
-msgstr ""
+msgstr "Der Import aus einem anderen Projekt zeigt Lesefehler an."
 
 msgid "Portuguese workbooks: detect more studies and talks with the audience."
 msgstr ""
+"Portugiesische Arbeitshefte: Mehr Lerneinheiten und Besprechungen mit den "
+"Zuhörern werden erkannt."
 
 msgid "Editing several blockers or absences on Linux no longer moves them to today."
 msgstr ""
+"Das Bearbeiten mehrerer Blocker oder Abwesenheiten verschiebt sie unter Linux"
+" nicht mehr auf heute."
 
 msgid "Weekly pattern for new meetings no longer skips the last week."
 msgstr ""
+"Das Wochenmuster für neue Zusammenkünfte lässt die letzte Woche nicht mehr "
+"aus."
 
 msgid "Edit several assignments: keep assistant types, gaps and notifications."
 msgstr ""
+"Mehrere Aufgaben bearbeiten: Assistenttypen, Puffer und Benachrichtigungen "
+"bleiben erhalten."
 
 msgid "Settings keep numbers above 100, e.g. the warning period."
-msgstr ""
+msgstr "Die Einstellungen behalten Zahlen über 100, z.B. beim Warnzeitraum."
 
 msgid "Clearing the selected name removes the assistant, too."
-msgstr ""
+msgstr "Das Leeren des ausgewählten Namens entfernt auch den Assistenten."
 
 msgid "A changed allocation note alone can be saved."
-msgstr ""
+msgstr "Ein geänderter Zuweisungshinweis lässt sich auch allein speichern."
 
 msgid "Deleting meeting models no longer loses meetings at the same time."
 msgstr ""
+"Beim Löschen von Zusammenkunftsvorlagen gehen zeitgleiche Zusammenkünfte "
+"nicht mehr verloren."
 
 msgid "Correct wording of some English messages."
-msgstr ""
+msgstr "Wortlaut einiger englischer Meldungen korrigiert."
 
 msgid "[2.7.4] - 2025-02-01"
 msgstr "[2.7.4] - 2025-02-01"
@@ -1942,11 +1959,6 @@ msgstr "[1.0] - 2016-02-08"
 msgid "Initial release. The birth."
 msgstr "Erstes Release. Die Geburt."
 
-# | msgid "" "The format is based on [Keep a
-# | Changelog](https://keepachangelog.com/en/) and" " this project adheres to the
-# | [version "
-# | "scheme](https://packaging.python.org/en/latest/specifications/version-"
-# | "specifiers/) used for Python software distributions."
 msgid ""
 "The format is based on [Keep a "
 "Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow the "

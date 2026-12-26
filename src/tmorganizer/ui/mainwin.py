@@ -1289,7 +1289,7 @@ class BaseFrame(wx.Frame):
         self.show_main_view()
 
     def fold_unfold_tree(self, evt: wx.CommandEvent) -> None:
-        """Expand the whole tree, or collapse it if it is fully expanded."""
+        """Collapse the expanded tree, else expand it by options or fully."""
         self.scheduletree.Freeze()
 
         folded = []

@@ -26,13 +26,10 @@ are enabled for each node selection and/or multi selection.
 You can duplicate the assignments if you have more than one class room. The
 TMOrganizer can manage up to 3 different classrooms.
 
-Study and exercise can be checked or unchecked accordingly in each columns
-check box.
-
 Saving a complete meeting node as template for future meetings is also possible.
 Click in the context menu on ``Save as meeting model`` and give it a unique name.
-With the `Meeting manager <meetings>` you can later edit the saved template and
-insert new meetings in regard to it.
+In the menu `Meetings <meetings>` you can later edit the saved template and add
+new meetings based on it.
 
 Per drag-and-drop you can set or swap assignments. See below: `do_allocate`.
 

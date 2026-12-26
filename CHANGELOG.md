@@ -73,6 +73,7 @@ All notable changes to TMOrganizer will be documented in this file.
 - Fix opening of old databases (version < 1.7) that already have parts of a
   newer data structure.
 - Fix sorting issue on list views.
+- The password tooltip in the settings names the right storage place.
 - Keeping the clipboard content at exit failed on Windows with
   'OleFlushClipboard'.
 - Untranslated theme option in the settings.

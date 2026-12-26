@@ -230,10 +230,10 @@ when testing new Print templates, because you can retrace errors much easier.
 
 If this option is off, the printing process runs in silent mode.
 
-Close status automatically if the window loose the focus
+Close status automatically if the window loses the focus
 --------------------------------------------------------
 
-Closes the status display automatically if the window loose its focus.
+Closes the status display automatically if the window loses its focus.
 
 .. _warnings:
 
@@ -247,28 +247,28 @@ allocating a student in quick succession. The warnings will be shown in the
 `warn_list`. You can control which warnings are
 active with the following conditions.
 
-Name exist as student within the warning period
------------------------------------------------
+Name exists as student within the warning period
+------------------------------------------------
 
 Shows a warning, if there is already an existing allocation of the complete name
 within the warning period. This warning helps to avoid allocations of the same
 student in quick succession.
 
-Name exist as assistant within the warning period
--------------------------------------------------
+Name exists as assistant within the warning period
+--------------------------------------------------
 
 Shows a warning, if there is already an existing allocation of the complete name
 as assistant within the warning period. This warning helps to avoid allocations
 of the same student in quick succession.
 
-Family name exist as student at same day
-----------------------------------------
+Family name exists as student at same day
+-----------------------------------------
 
 Shows a warning, if there is already an existing allocation of the family name
 on the same day.
 
-Family name exist as assistant at same day
-------------------------------------------
+Family name exists as assistant at same day
+-------------------------------------------
 
 Shows a warning, if there is already an existing allocation of the family name
 as assistant on the same day.

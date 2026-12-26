@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 13:48+0100\n"
+"POT-Creation-Date: 2026-12-26 15:24+0100\n"
 "PO-Revision-Date: 2026-12-25 13:50+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language: de\n"
@@ -555,7 +555,6 @@ msgstr "Start"
 msgid "Pattern"
 msgstr "Muster"
 
-# | msgid "Elder"
 #: src/tmorganizer/ui/dialogs/addmeetingdlg.py
 msgid "Every"
 msgstr "Alle"
@@ -974,12 +973,6 @@ msgid "Error"
 msgstr "Fehler"
 
 #: src/tmorganizer/ui/dialogs/mmodeleditdlg.py
-#: src/tmorganizer/ui/panels/nodepanel.py
-#: src/tmorganizer/ui/panels/schedulepanel.py
-msgid "Paste new nodes"
-msgstr "Neue Knoten einfügen"
-
-#: src/tmorganizer/ui/dialogs/mmodeleditdlg.py
 #: src/tmorganizer/ui/dialogs/nameeditdlg.py
 #: src/tmorganizer/ui/manager/nodemanager.py
 #: src/tmorganizer/ui/manager/studentmanager.py
@@ -993,10 +986,10 @@ msgid "Duplicate for new room"
 msgstr "Dupliziere für neuen Raum"
 
 #: src/tmorganizer/ui/dialogs/mmodeleditdlg.py
-#: src/tmorganizer/ui/manager/nodemanager.py
+#: src/tmorganizer/ui/panels/nodepanel.py
 #: src/tmorganizer/ui/panels/schedulepanel.py
-msgid "Clear/Delete"
-msgstr "Freigeben/Löschen"
+msgid "Paste new nodes"
+msgstr "Neue Knoten einfügen"
 
 #: src/tmorganizer/ui/dialogs/mmodeleditdlg.py
 #: src/tmorganizer/ui/panels/schedulepanel.py
@@ -1013,6 +1006,12 @@ msgstr "Kopieren"
 #: src/tmorganizer/ui/panels/schedulepanel.py
 msgid "Paste"
 msgstr "Einfügen"
+
+#: src/tmorganizer/ui/dialogs/mmodeleditdlg.py
+#: src/tmorganizer/ui/manager/nodemanager.py
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Clear/Delete"
+msgstr "Freigeben/Löschen"
 
 #: src/tmorganizer/ui/dialogs/mmodeleditdlg.py
 #: src/tmorganizer/ui/manager/mmodelmanager.py
@@ -1433,8 +1432,8 @@ msgid "Port:"
 msgstr "Port:"
 
 #: src/tmorganizer/ui/dialogs/optdlg.py
-msgid "The password (stored encrypted in the local user directory)"
-msgstr "Passwort (wird verschlüsselt im lokalen Benutzerverzeichnis gespeichert)"
+msgid "The password (stored in the password store of the system)"
+msgstr "Passwort (wird im Passwortspeicher des Systems gespeichert)"
 
 #: src/tmorganizer/ui/dialogs/optdlg.py
 msgid "Check period for pending notifications:"

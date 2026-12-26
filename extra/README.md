@@ -10,4 +10,4 @@ C++ tools (e.g. Python + wxPython applications). Usually we need the
 
 It is downloaded into this directory automatically when building the Windows
 installer (`setup_nt.py`), or manually with
-`python dev/scripts/fetch_assets.py vcredist`.
+`uv run dev/scripts/fetch_assets.py vcredist`.

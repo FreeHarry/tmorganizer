@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 13:48+0100\n"
+"POT-Creation-Date: 2026-12-26 15:24+0100\n"
 "PO-Revision-Date: 2026-12-25 13:50+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language: tr\n"
@@ -556,7 +556,6 @@ msgstr "Başlangıç"
 msgid "Pattern"
 msgstr "Düzen"
 
-# | msgid "Elder"
 #: src/tmorganizer/ui/dialogs/addmeetingdlg.py
 msgid "Every"
 msgstr "Her"
@@ -974,12 +973,6 @@ msgid "Error"
 msgstr "Hata"
 
 #: src/tmorganizer/ui/dialogs/mmodeleditdlg.py
-#: src/tmorganizer/ui/panels/nodepanel.py
-#: src/tmorganizer/ui/panels/schedulepanel.py
-msgid "Paste new nodes"
-msgstr "Yeni düğümler yapıştır"
-
-#: src/tmorganizer/ui/dialogs/mmodeleditdlg.py
 #: src/tmorganizer/ui/dialogs/nameeditdlg.py
 #: src/tmorganizer/ui/manager/nodemanager.py
 #: src/tmorganizer/ui/manager/studentmanager.py
@@ -993,10 +986,10 @@ msgid "Duplicate for new room"
 msgstr "Yeni salon için çoğalt"
 
 #: src/tmorganizer/ui/dialogs/mmodeleditdlg.py
-#: src/tmorganizer/ui/manager/nodemanager.py
+#: src/tmorganizer/ui/panels/nodepanel.py
 #: src/tmorganizer/ui/panels/schedulepanel.py
-msgid "Clear/Delete"
-msgstr "Temizle/Sil"
+msgid "Paste new nodes"
+msgstr "Yeni düğümler yapıştır"
 
 #: src/tmorganizer/ui/dialogs/mmodeleditdlg.py
 #: src/tmorganizer/ui/panels/schedulepanel.py
@@ -1013,6 +1006,12 @@ msgstr "Kopyala"
 #: src/tmorganizer/ui/panels/schedulepanel.py
 msgid "Paste"
 msgstr "Yapıştır"
+
+#: src/tmorganizer/ui/dialogs/mmodeleditdlg.py
+#: src/tmorganizer/ui/manager/nodemanager.py
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Clear/Delete"
+msgstr "Temizle/Sil"
 
 #: src/tmorganizer/ui/dialogs/mmodeleditdlg.py
 #: src/tmorganizer/ui/manager/mmodelmanager.py
@@ -1433,8 +1432,8 @@ msgid "Port:"
 msgstr "Port:"
 
 #: src/tmorganizer/ui/dialogs/optdlg.py
-msgid "The password (stored encrypted in the local user directory)"
-msgstr "Parola (yerel kullanıcı dizininde şifreli saklanır)"
+msgid "The password (stored in the password store of the system)"
+msgstr "Parola (sistemin parola deposunda saklanır)"
 
 #: src/tmorganizer/ui/dialogs/optdlg.py
 msgid "Check period for pending notifications:"

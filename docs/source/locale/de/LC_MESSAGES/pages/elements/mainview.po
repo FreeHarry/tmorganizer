@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 13:48+0100\n"
+"POT-Creation-Date: 2026-12-26 15:24+0100\n"
 "PO-Revision-Date: 2024-02-25 13:29+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language: de\n"
@@ -69,29 +69,16 @@ msgstr ""
 "TMOrganizer kann bis zur 3 Klassenräume verwalten."
 
 msgid ""
-"Study and exercise can be checked or unchecked accordingly in each columns "
-"check box."
-msgstr ""
-"Lerneinheit und Übung lassen sich direkt über die in den entsprechenden "
-"Spalten liegenden Kästchen abhaken."
-
-# | msgid "" "Saving a complete meeting node as template for future meetings is
-# also
-# | " "possible. Click in the context menu on ``Save as meeting model`` and give
-# it
-# | " "a unique name. With the `Meeting manager <meetings>` you can later insert
-# | new" " meetings in regard to the saved template."
-msgid ""
 "Saving a complete meeting node as template for future meetings is also "
 "possible. Click in the context menu on ``Save as meeting model`` and give it "
-"a unique name. With the `Meeting manager <meetings>` you can later edit the "
-"saved template and insert new meetings in regard to it."
+"a unique name. In the menu `Meetings <meetings>` you can later edit the saved"
+" template and add new meetings based on it."
 msgstr ""
 "Das Abspeichern eines kompletten Zusammenkunftsknoten als Vorlage für "
 "zukünftige Zusammenkünfte ist über den Kontextmenüpunkt ``Als "
-"Zusammenkunftsvorlage speichern`` möglich. Im `Manager für "
-"Zusammenkunftsvorlagen <meetings>` lassen sich die Vorlagen später bearbeiten"
-" und daraus relativ praktisch zukünftige Zusammenkünfte generieren."
+"Zusammenkunftsvorlage speichern`` möglich. Im Menü `Zusammenkünfte "
+"<meetings>` lassen sich die Vorlagen später bearbeiten und daraus neue "
+"Zusammenkünfte hinzufügen."
 
 msgid "Per drag-and-drop you can set or swap assignments. See below: `do_allocate`."
 msgstr ""
@@ -778,4 +765,13 @@ msgstr ""
 
 #~ msgid "|group.png|"
 #~ msgstr "|group.png|"
+
+#~ msgid ""
+#~ "Study and exercise can be checked or"
+#~ " unchecked accordingly in each columns "
+#~ "check box."
+#~ msgstr ""
+#~ "Lerneinheit und Übung lassen sich direkt "
+#~ "über die in den entsprechenden Spalten "
+#~ "liegenden Kästchen abhaken."
 

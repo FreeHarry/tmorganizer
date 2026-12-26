@@ -170,14 +170,15 @@ Opens the `/pages/administration/blockers`.
 Models
 ------
 
-Opens the Meeting manager, with it you can manage already saved meeting
+Opens the Meeting model manager, with it you can manage already saved meeting
 templates of the `meeting_tree`. If you delete or
 rename a template, the meeting type and all corresponding assignments are
 updated as well.
 
 To modify a meeting template, double-click it. In its own tree you can edit,
-add, move, duplicate and delete the nodes via the context menu, as in the
-`meeting_tree`. The changes are saved with ``Ok``.
+add, move, duplicate and delete the nodes with the buttons or, as in the
+`meeting_tree`, with the context menu and the `shortcuts`. The changes are saved
+with ``Ok``.
 
 Add new meetings
 ----------------
@@ -265,7 +266,8 @@ Topic catalogue
 
 This will open the Topic catalogue, which shows how often each default topic was
 already allocated in the past (determined by the title and title-id). The
-allocations can be restricted by meeting context and topic category.
+allocations can be restricted by meeting context and topic category. The search
+field filters the topics.
 
 For managing the default topics please see the `properties`.
 

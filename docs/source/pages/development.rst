@@ -26,8 +26,8 @@ Install `Poedit <https://poedit.net>`_ for the ``.po`` files.
    * - Manual and website
      - ``docs/source/locale/<language>/LC_MESSAGES/``
 
-- Never translate variables: words with a leading ``$`` or ``%`` and words in
-  curly brackets ``{}``.
+- Never translate variables: words with a leading ``%`` and words in curly
+  brackets ``{}``.
 - Keep line breaks and the approximate length of the source text.
 - Poedit can be used at any time. It updates ``tmorganizer.po`` from the source
   code and ``templates.po`` from the file ``templates.pot``.
