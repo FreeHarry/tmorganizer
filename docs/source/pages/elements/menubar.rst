@@ -175,12 +175,9 @@ templates of the `meeting_tree`. If you delete or
 rename a template, the meeting type and all corresponding assignments are
 updated as well.
 
-To modify an existing meeting template the following steps are necessary:
-
-#. Add the model to the meeting tree.
-#. Change the model there.
-#. Save the model back to the model manager.
-#. Remove the model from the meeting tree.
+To modify a meeting template, double-click it. In its own tree you can edit,
+add, move, duplicate and delete the nodes via the context menu, as in the
+`meeting_tree`. The changes are saved with ``Ok``.
 
 Add new meetings
 ----------------

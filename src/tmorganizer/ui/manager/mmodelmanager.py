@@ -4,16 +4,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, override
 
-import ablib.ui.scrollmsgdialog
 import wx
-from ablib.ui import theme
 from ablib.ui.scaling import dlu
 
-from tmorganizer import conf, templating, ui
+from tmorganizer import conf, ui
 from tmorganizer.core import units
 from tmorganizer.ui import baselist, imglib
-from tmorganizer.ui.dialogs import renamedlg
-from tmorganizer.utils import ubase
+from tmorganizer.ui.dialogs import mmodeleditdlg, renamedlg
 
 if TYPE_CHECKING:
     from tmorganizer.ui.mainwin import BaseFrame
@@ -70,7 +67,7 @@ class MModelList(baselist.BaseList[tuple[str, units.MNode]]):
 
 
 class MModelManager(wx.Dialog):
-    """Dialog to add, rename and delete meeting models."""
+    """Dialog to add, edit, rename and delete meeting models."""
 
     def __init__(self, parent: BaseFrame | wx.Frame) -> None:
         super().__init__(
@@ -87,7 +84,7 @@ class MModelManager(wx.Dialog):
         self.is_modify = False
 
         self.modellist = MModelList(self)
-        self.modellist.Bind(wx.EVT_LIST_ITEM_ACTIVATED, self.rename_item)
+        self.modellist.Bind(wx.EVT_LIST_ITEM_ACTIVATED, self.edit_item)
 
         # Buttons
 
@@ -103,7 +100,7 @@ class MModelManager(wx.Dialog):
 
         bmp = imglib.bundle(r"edit")
         item = self.tb1.AddTool(-1, "", bmp, _("Edit meeting model"))
-        self.Bind(wx.EVT_TOOL, self.show_info, item)
+        self.Bind(wx.EVT_TOOL, self.edit_item, item)
 
         self.tb1.AddSeparator()
 
@@ -154,25 +151,20 @@ class MModelManager(wx.Dialog):
             self.update_list()
         evt.Skip()
 
-    def show_info(self, evt: wx.CommandEvent | None) -> None:
-        """Explain how to edit a meeting model."""
-        title = _("Information")
-        dlg = ablib.ui.scrollmsgdialog.ScrolledMessageDialog(
-            self,
-            title,
-            theme.adapt_html(
-                templating.render_scheme("model_manager_info.html.jinja")
-            ),
-            msgmode="WEBVIEW",
-            size=dlu(self, (175, 125)),
-        )
-        dlg.set_font(ubase.get_font())
-        dlg.CenterOnParent()
-        dlg.ShowModal()
-        dlg.Destroy()
+    def edit_item(self, evt: wx.CommandEvent | None) -> None:
+        """Edit the selected model."""
+        sel = self.modellist.get_selections_data_tuple()
+        if not sel:
+            return
+
+        item_id, (mtyp, _mnode) = sel[0]
+        if self.edit_model(mtyp):
+            mnode = conf.get_active_project().mmodels.models[mtyp]
+            self.modellist.set_data_to_index(item_id, (mtyp, mnode))
+            self.modellist.RefreshItem(item_id)
 
     def add_item(self, evt: wx.CommandEvent | None) -> None:
-        """Add an empty meeting model."""
+        """Add an empty meeting model and edit it."""
         title = _("Add model")
 
         dlg = renamedlg.NameDialog(self, title, _("New"))
@@ -184,7 +176,8 @@ class MModelManager(wx.Dialog):
                 newmmodel.mtyp = newmtyp
                 mmodels[newmtyp] = newmmodel
 
-                self.modellist.append_virtual_item((newmtyp, newmmodel))
+                self.edit_model(newmtyp)
+                self.modellist.append_virtual_item((newmtyp, mmodels[newmtyp]))
                 self.is_modify = True  # mark modification
 
         dlg.Destroy()
@@ -296,6 +289,17 @@ class MModelManager(wx.Dialog):
         data = sorted(conf.get_active_project().mmodels.models.items())
         self.modellist.update_list(data)
         self.modellist.SetFocus()
+
+    def edit_model(self, mtyp: str) -> bool:
+        """Let the user edit model ``mtyp``; return whether it was changed."""
+        mmodels = conf.get_active_project().mmodels.models
+        dlg = mmodeleditdlg.MModelEditDialog(self, mtyp, mmodels[mtyp])
+        changed = dlg.ShowModal() == wx.ID_OK and dlg.is_modify
+        if changed:
+            mmodels[mtyp] = dlg.get_model()
+            self.is_modify = True  # mark modification
+        dlg.Destroy()
+        return changed
 
     def is_name_existing(self, typ: str) -> bool:
         """Return `True` and tell the user, if model ``typ`` exists."""

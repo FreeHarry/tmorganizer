@@ -2,17 +2,11 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
-
 import wx
 
 from tmorganizer import ui
 from tmorganizer.core import units
 from tmorganizer.ui import imglib
-
-if TYPE_CHECKING:
-    from tmorganizer.ui.panels.schedulepanel import SchedulePanel
-
 
 # ============================================================================ #
 # Dialog
@@ -23,7 +17,7 @@ class PasteDialog(wx.Dialog):
 
     def __init__(
         self,
-        parent: SchedulePanel,
+        parent: wx.Window,
         title: str,
         message: str,
         do_add: bool = False,

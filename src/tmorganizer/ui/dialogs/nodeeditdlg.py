@@ -25,9 +25,6 @@ from tmorganizer.utils import ubase
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-    from tmorganizer.ui.manager.nodemanager import NodeManager
-    from tmorganizer.ui.panels.schedulepanel import SchedulePanel
-
 # Button return values
 ID_CANCEL = 0
 ID_UPDATE = 1
@@ -128,9 +125,15 @@ class NodeEditDialog(wx.Dialog):
 
     def __init__(
         self,
-        parent: NodeManager | SchedulePanel | wx.Frame | None,
+        parent: wx.Window | None,
         nodes: Sequence[units.Node],
+        is_model: bool = False,
     ) -> None:
+        """Set the nodes to edit.
+
+        ``is_model`` means nodes of a meeting model: their date and meeting type
+        are neither shown nor changed, and there is no conflict check.
+        """
         super().__init__(
             parent,
             -1,
@@ -169,6 +172,7 @@ class NodeEditDialog(wx.Dialog):
         # Variables
         self.parent = parent
         self.nodes = nodes
+        self.is_model = is_model
 
         # Build a combined node; it is a deep copy of first node and reset to
         # defaults if necessary
@@ -186,6 +190,7 @@ class NodeEditDialog(wx.Dialog):
             self.is_mnode,
             self.is_fnode,
             self.is_jnode,
+            is_model,
         )
         self.nb.AddPage(self.win1, _("Description"))
 
@@ -318,6 +323,7 @@ class NodeEditDialog(wx.Dialog):
             # Check for warnings and show them in a dialog
             if (
                 conf.opt["warning/atNodeDlg"]
+                and not self.is_model
                 and len(self.nodes) == 1
                 and conflictdlg.find_conflicts(self.parent, self.node)
             ):
@@ -381,6 +387,7 @@ class Description(wx.Panel):
         is_mnode: bool,
         is_fnode: bool,
         is_jnode: bool,
+        is_model: bool = False,
     ) -> None:
         super().__init__(parent, -1)
 
@@ -391,6 +398,7 @@ class Description(wx.Panel):
         self.is_mnode = is_mnode
         self.is_fnode = is_fnode
         self.is_jnode = is_jnode
+        self.is_model = is_model
 
         # They are filled later
         self.mtypes: list[int | str | None] = []
@@ -582,6 +590,8 @@ class Description(wx.Panel):
         sizer9.Add(sizer7, 1, wx.EXPAND | wx.ALL, 5)
         sizer9.Add(sizer8, 0, wx.EXPAND | wx.ALL, 5)
 
+        sizer9.Show(sizer, not self.is_model)
+
         self.SetSizer(sizer9)
 
     # ========== #
@@ -725,7 +735,11 @@ class Description(wx.Panel):
         self.node.scheme = self.tc4.GetValue().rstrip()
         self.node.reset_length(self.tc3.GetValue().strip())
         self.node.gap = int(self.sc1.GetValue())
-        if self.is_mnode and isinstance(self.node, units.MNode):
+        if (
+            self.is_mnode
+            and not self.is_model
+            and isinstance(self.node, units.MNode)
+        ):
             # Several meetings share only the time
             if len(self.nodes) == 1 or self.get_hm_tuple() != self.common_hm:
                 self.node.dt = self.get_full_dt()

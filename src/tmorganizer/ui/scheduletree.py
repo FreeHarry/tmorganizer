@@ -92,7 +92,56 @@ MOUSE_DRAG_INTERVAL = 30
 # Tree model
 
 
-class TreeModel(basetree.BaseTreeModel):
+def build_levels(nodes: Iterable[units.Node]) -> basetree.Level:
+    """Return the root level of a tree of ``nodes`` and their descendants."""
+
+    def fill_levels(
+        level: basetree.Level, datalist: Iterable[units.Node]
+    ) -> None:
+        for node in datalist:
+            name = ""  # always empty on schedule tree!
+            if isinstance(node, (units.MNode, units.FNode)):
+                container = True
+            elif isinstance(node, units.JNode):
+                container = False
+                if node.children:
+                    container = True
+            else:
+                raise TypeError("Wrong type of data!")
+
+            sublevel = basetree.Level(
+                level.pos + 1, name, node, level, container
+            )
+            level.add_child(sublevel)
+
+            fill_levels(sublevel, node.children)
+
+    root = basetree.Level(0, container=True)
+    fill_levels(root, nodes)
+    return root
+
+
+class NodeTreeModel(basetree.BaseTreeModel):
+    """Tree model of nodes, coloured by their state."""
+
+    @override
+    def GetAttr(
+        self,
+        item: wx.dataview.DataViewItem,
+        col: int,
+        attr: wx.dataview.DataViewItemAttr,
+    ) -> bool:
+        """Override the original wx method."""
+        level = self.item_to_level(item)
+        color = level.get_data().get_fgcolor()
+        attr.SetColour(color)
+        if isinstance(level.data, units.MNode):
+            attr.SetBackgroundColour(conf.BG_COLOR_MEETING)
+            attr.SetBold(True)
+        return True
+
+
+class TreeModel(NodeTreeModel):
     """Tree model of the meetings; toggle columns edit the nodes."""
 
     def __init__(
@@ -113,22 +162,6 @@ class TreeModel(basetree.BaseTreeModel):
         coldata = self.columns[col]
         if coldata.typ == "bool":
             return not level.is_container()
-        return True
-
-    @override
-    def GetAttr(
-        self,
-        item: wx.dataview.DataViewItem,
-        col: int,
-        attr: wx.dataview.DataViewItemAttr,
-    ) -> bool:
-        """Override the original wx method."""
-        level = self.item_to_level(item)
-        color = level.get_data().get_fgcolor()
-        attr.SetColour(color)
-        if isinstance(level.data, units.MNode):
-            attr.SetBackgroundColour(conf.BG_COLOR_MEETING)
-            attr.SetBold(True)
         return True
 
     @override
@@ -294,30 +327,7 @@ class ScheduleTree(basetree.BaseTree):
     # @ablib.etc.timeit_decorator
     def update_tree(self, meetings: Iterable[units.MNode]) -> None:
         """Rebuild the tree from ``meetings`` and fold it by the options."""
-
-        def fill_levels(
-            level: basetree.Level, datalist: Iterable[units.Node]
-        ) -> None:
-            for node in datalist:
-                name = ""  # always empty on schedule tree!
-                if isinstance(node, (units.MNode, units.FNode)):
-                    container = True
-                elif isinstance(node, units.JNode):
-                    container = False
-                    if node.children:
-                        container = True
-                else:
-                    raise TypeError("Wrong type of data!")
-
-                sublevel = basetree.Level(
-                    level.pos + 1, name, node, level, container
-                )
-                level.add_child(sublevel)
-
-                fill_levels(sublevel, node.children)
-
-        lev0 = basetree.Level(0, container=True)
-        fill_levels(lev0, meetings)
+        lev0 = build_levels(meetings)
 
         # Recharge tree
         # self.pymodel.recharge(lev0)

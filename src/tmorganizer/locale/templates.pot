@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-24 14:59+0100\n"
+"POT-Creation-Date: 2026-12-26 13:48+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -368,30 +368,6 @@ msgstr ""
 
 #: src/tmorganizer/templates/schemes/details_student_manager.html.jinja
 msgid "Comment"
-msgstr ""
-
-#: src/tmorganizer/templates/schemes/model_manager_info.html.jinja
-msgid "How to edit a meeting model?"
-msgstr ""
-
-#: src/tmorganizer/templates/schemes/model_manager_info.html.jinja
-msgid "Add the model to the meeting tree"
-msgstr ""
-
-#: src/tmorganizer/templates/schemes/model_manager_info.html.jinja
-msgid "Change the model there"
-msgstr ""
-
-#: src/tmorganizer/templates/schemes/model_manager_info.html.jinja
-msgid "Save the model back to the model manager"
-msgstr ""
-
-#: src/tmorganizer/templates/schemes/model_manager_info.html.jinja
-msgid "Remove the model from the meeting tree"
-msgstr ""
-
-#: src/tmorganizer/templates/schemes/model_manager_info.html.jinja
-msgid "Done!"
 msgstr ""
 
 #: src/tmorganizer/templates/schemes/multi_allocate_info.html.jinja

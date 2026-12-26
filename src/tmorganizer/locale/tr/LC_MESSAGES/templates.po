@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-25 12:54+0100\n"
+"POT-Creation-Date: 2026-12-26 13:48+0100\n"
 "PO-Revision-Date: 2026-12-25 12:54+0100\n"
 "Last-Translator: Tomas Chladek\n"
 "Language: tr\n"
@@ -378,30 +378,6 @@ msgstr "Atama notu"
 #: src/tmorganizer/templates/schemes/details_student_manager.html.jinja
 msgid "Comment"
 msgstr "Açıklama"
-
-#: src/tmorganizer/templates/schemes/model_manager_info.html.jinja
-msgid "How to edit a meeting model?"
-msgstr "Toplantı modeli nasıl düzenlenir?"
-
-#: src/tmorganizer/templates/schemes/model_manager_info.html.jinja
-msgid "Add the model to the meeting tree"
-msgstr "Modeli toplantı ağacına ekleyin"
-
-#: src/tmorganizer/templates/schemes/model_manager_info.html.jinja
-msgid "Change the model there"
-msgstr "Modeli orada değiştirin"
-
-#: src/tmorganizer/templates/schemes/model_manager_info.html.jinja
-msgid "Save the model back to the model manager"
-msgstr "Modeli yeniden model yöneticisine kaydedin"
-
-#: src/tmorganizer/templates/schemes/model_manager_info.html.jinja
-msgid "Remove the model from the meeting tree"
-msgstr "Modeli toplantı ağacından kaldırın"
-
-#: src/tmorganizer/templates/schemes/model_manager_info.html.jinja
-msgid "Done!"
-msgstr "Bitti!"
 
 #: src/tmorganizer/templates/schemes/multi_allocate_info.html.jinja
 msgid "How \"Multi-Allocate\" works ..."

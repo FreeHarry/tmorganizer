@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 20:02+0100\n"
+"POT-Creation-Date: 2026-12-26 13:48+0100\n"
 "PO-Revision-Date: 2025-02-01 20:03+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language: de\n"
@@ -316,22 +316,15 @@ msgstr ""
 "Zusammenkunftstyp aller betroffenen Aufgaben im TMOrganizer entsprechend "
 "aktualisiert."
 
-msgid "To modify an existing meeting template the following steps are necessary:"
+msgid ""
+"To modify a meeting template, double-click it. In its own tree you can edit, "
+"add, move, duplicate and delete the nodes via the context menu, as in the "
+"`meeting_tree`. The changes are saved with ``Ok``."
 msgstr ""
-"Möchte man eine bereits abgespeicherte Vorlage abändern sind folgende "
-"Schritte nötig:"
-
-msgid "Add the model to the meeting tree."
-msgstr "Füge die Vorlage in den Zusammenkunftsbaum ein."
-
-msgid "Change the model there."
-msgstr "Ändere die Vorlage dort."
-
-msgid "Save the model back to the model manager."
-msgstr "Speichere die Vorlage zurück in den Vorlagenmanager."
-
-msgid "Remove the model from the meeting tree."
-msgstr "Lösche die Vorlage wieder vom Zusammenkunftsbaum."
+"Um eine Vorlage zu ändern, klickt man sie doppelt an. In ihrem eigenen Baum "
+"lassen sich die Knoten über das Kontextmenü bearbeiten, hinzufügen, "
+"verschieben, duplizieren und löschen, wie im `meeting_tree`. Mit ``Ok`` "
+"werden die Änderungen gespeichert."
 
 msgid "Add new meetings"
 msgstr "Neue Zusammenkünfte hinzufügen"
@@ -811,4 +804,22 @@ msgstr ""
 #~ "heruntergeladen und installiert werden. Es "
 #~ "wird empfohlen immer mit der aktuellsten "
 #~ "Version zu arbeiten."
+
+#~ msgid "To modify an existing meeting template the following steps are necessary:"
+#~ msgstr ""
+#~ "Möchte man eine bereits abgespeicherte "
+#~ "Vorlage abändern sind folgende Schritte "
+#~ "nötig:"
+
+#~ msgid "Add the model to the meeting tree."
+#~ msgstr "Füge die Vorlage in den Zusammenkunftsbaum ein."
+
+#~ msgid "Change the model there."
+#~ msgstr "Ändere die Vorlage dort."
+
+#~ msgid "Save the model back to the model manager."
+#~ msgstr "Speichere die Vorlage zurück in den Vorlagenmanager."
+
+#~ msgid "Remove the model from the meeting tree."
+#~ msgstr "Lösche die Vorlage wieder vom Zusammenkunftsbaum."
 

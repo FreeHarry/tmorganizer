@@ -2,10 +2,8 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, override
 
-import ablib.etc
-import ablib.ui.msgdialog
 import wx
 import wx.dataview
 from ablib.ui.scaling import dlu
@@ -16,43 +14,37 @@ from tmorganizer.ui import scheduletree
 from tmorganizer.ui.dialogs import (
     addmeetingdlg,
     blockereditdlg,
-    nodeeditdlg,
-    pastedlg,
     renamedlg,
 )
 from tmorganizer.ui.manager import studentmanager
+from tmorganizer.ui.panels import nodepanel
 from tmorganizer.utils import ubase
 
 if TYPE_CHECKING:
+    from collections.abc import Sequence
+
     from tmorganizer.ui.mainwin import BaseFrame
 
 # ============================================================================ #
 # Panel
 
 
-class SchedulePanel(wx.Panel):
+class SchedulePanel(nodepanel.NodePanel):
     """Panel with the schedule tree and its node commands."""
 
+    can_delete_meetings = True
+
     def __init__(self, parent: BaseFrame) -> None:
-        super().__init__(parent, -1)
+        super().__init__(parent)
 
         # Variables
         self.parent = parent  # mainwin; must be instance of mainwin.BaseFrame
 
-        self.copybuf = None
-
         self.scheduletree = scheduletree.ScheduleTree(self, self.parent)
-        self.scheduletree.Bind(
-            wx.dataview.EVT_DATAVIEW_ITEM_ACTIVATED, self.edit_nodes
-        )
+        self.init_tree(self.scheduletree)
         self.scheduletree.Bind(
             wx.dataview.EVT_DATAVIEW_SELECTION_CHANGED, self.sel_changed
         )
-        self.scheduletree.Bind(
-            wx.dataview.EVT_DATAVIEW_ITEM_CONTEXT_MENU, self.popup_tree
-        )
-
-        self.Bind(wx.EVT_CHAR_HOOK, self.key_stroke)
 
         sizer = wx.BoxSizer(wx.VERTICAL)
         sizer.Add(self.scheduletree, 1, wx.EXPAND | wx.ALL, 0)
@@ -61,28 +53,7 @@ class SchedulePanel(wx.Panel):
 
     # ========== #
 
-    def key_stroke(self, evt: wx.KeyEvent) -> None:
-        """Handle the shortcuts for copy, cut, paste, delete and edit."""
-        key = evt.GetKeyCode()
-        if evt.ControlDown():
-            if key == ord("C"):
-                self.copy_nodes(None)
-            elif key == ord("D"):
-                self.duplicate_nodes(None)
-            elif key == ord("I"):
-                self.paste_new_nodes(None)
-            elif key == ord("V"):
-                self.paste_nodes(None)
-            elif key == ord("X"):
-                self.cut_nodes(None)
-        elif key == wx.WXK_DELETE:
-            self.delete_nodes(None)
-        elif key == wx.WXK_F2:
-            self.edit_nodes(None)
-        evt.Skip()
-
-    # ========== #
-
+    @override
     def popup_tree(self, evt: wx.dataview.DataViewEvent) -> None:
         """Show the context menu of the tree."""
         win = self.scheduletree
@@ -208,23 +179,6 @@ class SchedulePanel(wx.Panel):
 
             wx.CallAfter(_reset)
         evt.Skip()
-
-    def edit_nodes(
-        self, evt: wx.CommandEvent | wx.dataview.DataViewEvent | None
-    ) -> None:
-        """Edit the selected nodes in the node dialog."""
-        nodes = self.scheduletree.get_selected_levels_data()
-        if not nodes:
-            return
-
-        dlg = nodeeditdlg.NodeEditDialog(self, nodes)
-        if dlg.ShowModal() == wx.ID_OK:
-            # Nodes are updated inside dialog!
-            conf.get_active_project().meetings.update_core_buffers()
-            self.parent.update_main_view(tree_only_refresh=True)
-            self.parent.set_modify(True)
-            self.reset_copy_buffer()
-        dlg.Destroy()
 
     def swap_nodes(self, evt: wx.CommandEvent | None) -> None:
         """Swap the two selected nodes."""
@@ -405,223 +359,6 @@ class SchedulePanel(wx.Panel):
 
         dlg.Destroy()
 
-    def paste_new_nodes(self, evt: wx.CommandEvent | None) -> None:
-        """Insert new empty nodes at the selected node."""
-        node = self.scheduletree.get_selected_level_data()
-        if not node:
-            return
-
-        pos = self.scheduletree.get_selected_item_rect(True).GetPosition()
-        dlg = pastedlg.PasteDialog(
-            self,
-            _("Paste new nodes"),
-            _("Paste:"),
-            True,
-            wx.Point(pos.x + 200, pos.y + 50),
-        )
-        if dlg.ShowModal() != wx.ID_OK:
-            dlg.Destroy()
-            return
-        dlg.Destroy()
-
-        amount = dlg.get_amount()
-        inodetype = dlg.get_ntyp()
-        pmode = dlg.get_pmode()
-        nodetitle = dlg.get_title()
-        parentnode, ppos = self.get_paste_reference(node, pmode, True)
-        if parentnode is None or ppos is None or inodetype is None:
-            return
-
-        newnodes = []
-        for i in range(amount):
-            newnode = inodetype(title=nodetitle)
-            parentnode.add_child(newnode, ppos + i)
-            newnodes.append(newnode)
-
-        conf.get_active_project().meetings.update_core_buffers()
-        self.parent.update_main_view(alist=False)
-        self.scheduletree.select_to_data(newnodes)
-        self.parent.set_modify(True)
-
-    def duplicate_nodes(self, evt: wx.CommandEvent | None) -> None:
-        """Duplicate the selected assignments for another room."""
-        nodes = self.scheduletree.get_selected_levels_data()
-        if not nodes:
-            return
-
-        duplicates = []
-        illegal = []
-        for node in nodes:
-            if isinstance(node, units.JNode):
-                dnode = node.build_duplicate()
-                if dnode:
-                    duplicates.append(dnode)
-                    continue
-            illegal.append(node)
-
-        if duplicates:
-            conf.get_active_project().meetings.update_core_buffers()
-            self.parent.update_main_view()
-            self.scheduletree.select_to_data(duplicates)
-            self.parent.set_modify(True)
-
-        if illegal:
-            msg = _("Only assignment nodes can have duplicates (maximum 2).")
-            msg += "\n" + ngettext(
-                "One selected node is ignored!",
-                "{num} selected nodes are ignored!",
-                len(illegal),
-            ).format(num=len(illegal))
-            msgdlg = wx.MessageDialog(
-                self, msg, _("Information"), wx.OK | wx.ICON_INFORMATION
-            )
-            msgdlg.ShowModal()
-
-    def delete_nodes(self, evt: wx.CommandEvent | None) -> None:
-        """Clear the selected nodes, or delete them after a second query."""
-        nodes = self.scheduletree.get_selected_levels_data()
-        if not nodes:
-            return
-
-        msg = ngettext(
-            "Clear the object?", "Clear {num} objects?", len(nodes)
-        ).format(num=len(nodes))
-        msg += "\n" + _("It resets all student dependent attributes.")
-        cbox = _("Delete completely")
-        msgdlg = ablib.ui.msgdialog.MsgDlg(
-            self.parent,
-            msg,
-            _("Clear/Delete?"),
-            checks=[(cbox, False)],
-            style=wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION,
-        )
-        msgdlg.SetMinSize(dlu(self, (175, -1)))
-        msgdlg.Fit()
-        msgdlg.CenterOnParent()
-        if msgdlg.ShowModal() == wx.ID_YES:
-            delete_all = msgdlg.get_check_box_state(0)
-
-            if delete_all:
-                # Second user query for safety
-                msg = ngettext(
-                    "Delete the object completely?",
-                    "Delete {num} objects completely?",
-                    len(nodes),
-                ).format(num=len(nodes))
-                msgdlg2 = wx.MessageDialog(
-                    self,
-                    msg,
-                    _("Delete completely?"),
-                    wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION,
-                )
-                if msgdlg2.ShowModal() != wx.ID_YES:
-                    return
-
-                # Delete the top nodes
-                topnodes = self.scheduletree.get_selected_top_levels_data()
-                for node in topnodes:
-                    if isinstance(node, units.MNode):
-                        conf.get_active_project().meetings.delete(node)
-                    elif node.parent:
-                        node.parent.delete_child(node)
-                conf.get_active_project().meetings.update_core_buffers()
-                self.parent.update_main_view()
-                self.reset_copy_buffer()
-
-            else:
-                for node in nodes:
-                    node.clear()
-                conf.get_active_project().meetings.update_core_buffers()
-                self.parent.update_main_view(tree_only_refresh=True)
-
-            self.parent.set_modify(True)
-
-    def copy_nodes(
-        self, evt: wx.CommandEvent | None, do_copy: bool = True
-    ) -> None:
-        """Put the selected top nodes into the copy buffer.
-
-        Without ``do_copy``, they are marked as cut; pasting then moves them.
-        """
-        topnodes = self.scheduletree.get_selected_top_levels_data()
-        if not topnodes:
-            return
-
-        for node in topnodes:
-            if isinstance(node, units.MNode):
-                msg = _(
-                    "The selection contains Meeting nodes.\n"
-                    "Copy and cut is not possible!"
-                )
-                msgdlg = wx.MessageDialog(
-                    self, msg, _("Information"), wx.OK | wx.ICON_INFORMATION
-                )
-                msgdlg.ShowModal()
-                return
-
-        self.copybuf = (topnodes, do_copy)
-
-    def cut_nodes(self, evt: wx.CommandEvent | None) -> None:
-        """Put the selected top nodes into the copy buffer, to move them."""
-        self.copy_nodes(None, False)
-
-    def paste_nodes(self, evt: wx.CommandEvent | None) -> None:
-        """Paste the buffered nodes before, in or after the selected node."""
-        node = self.scheduletree.get_selected_level_data()
-        if not self.copybuf or not node:
-            return
-
-        pastenodes, do_copy = self.copybuf
-
-        pos = self.scheduletree.get_selected_item_rect(True).GetPosition()
-        msg = ngettext(
-            "Paste node:", "Paste {num} nodes:", len(pastenodes)
-        ).format(num=len(pastenodes))
-        dlg = pastedlg.PasteDialog(
-            self, _("Paste"), msg, False, wx.Point(pos.x + 200, pos.y + 50)
-        )
-        if dlg.ShowModal() != wx.ID_OK:
-            dlg.Destroy()
-            return
-        dlg.Destroy()
-
-        pmode = dlg.get_pmode()
-        parentnode, ppos = self.get_paste_reference(node, pmode, True)
-        if parentnode is None or ppos is None:
-            return
-
-        if do_copy:
-            # When copying: duplicate the nodes before pasting
-            pastenodes = [n.get_deepcopy() for n in pastenodes]
-        else:
-            # When cutting: check self-liquidating collision
-            checknode = parentnode
-            while checknode:
-                if checknode in pastenodes:
-                    msg = _("Illegal operation: Destination inside source!")
-                    msgdlg = wx.MessageDialog(
-                        self, msg, _("Information"), wx.OK | wx.ICON_INFORMATION
-                    )
-                    msgdlg.ShowModal()
-                    return
-                checknode = checknode.parent
-
-        for i, pastenode in enumerate(pastenodes):
-            if not do_copy:
-                if pastenode.parent == parentnode and pastenode.pos < ppos:
-                    ppos -= 1  # correct pos when cutting, if parents equal
-                if pastenode.parent:
-                    pastenode.parent.delete_child(pastenode)
-            parentnode.add_child(pastenode, ppos + i)
-
-        if not do_copy:
-            self.reset_copy_buffer()
-
-        conf.get_active_project().meetings.update_core_buffers()
-        self.parent.update_main_view()
-        self.scheduletree.select_to_data(pastenodes)
-        self.parent.set_modify(True)
-
     def send_email_notification(self, evt: wx.CommandEvent | None) -> None:
         """Send notifications for the selected nodes."""
         nodes = self.scheduletree.get_selected_levels_data()
@@ -685,6 +422,27 @@ class SchedulePanel(wx.Panel):
 
     # ========== #
 
+    @override
+    def nodes_changed(
+        self,
+        select: Sequence[units.Node] = (),
+        tree_only_refresh: bool = False,
+        alist: bool = True,
+    ) -> None:
+        """Update the project and the main view."""
+        conf.get_active_project().meetings.update_core_buffers()
+        self.parent.update_main_view(
+            alist=alist, tree_only_refresh=tree_only_refresh
+        )
+        if select:
+            self.scheduletree.select_to_data(select)
+        self.parent.set_modify(True)
+
+    @override
+    def delete_meeting(self, node: units.MNode) -> None:
+        """Delete the meeting from the project."""
+        conf.get_active_project().meetings.delete(node)
+
     def print_submenu(self, popupmenu: wx.Menu) -> None:
         """Fill ``popupmenu`` with the print commands."""
         item = wx.MenuItem(popupmenu, -1, _("Print...") + "\tCtrl+P")
@@ -731,41 +489,3 @@ class SchedulePanel(wx.Panel):
         self.parent.sb.SetStatusText(path, 0)
         self.parent.sb.SetStatusText(_("Id: {}").format(ridstr), 1)
         self.parent.sb.fit_fields(1, maxsize=dlu(self, 125))
-
-    def reset_copy_buffer(self) -> None:
-        self.copybuf = None
-
-    # ========== #
-
-    def get_paste_reference(
-        self,
-        node: units.Node,
-        pmode: int,
-        show_err_msg: bool = False,
-    ) -> tuple[units.Node, int] | tuple[None, None]:
-        """Return the parent and position for pasting at ``node``.
-
-        ``pmode`` is 0 for before, 1 for in and 2 for after the node. If it is
-        not allowed there, return (`None`, `None`); ``show_err_msg`` also tells
-        the user.
-        """
-        reference: tuple[units.Node, int] | tuple[None, None] = (None, None)
-        if isinstance(node.parent, units.JNode):
-            pass  # forbid paste into a jnode!
-        elif pmode == 0:  # before
-            if node.parent:
-                reference = node.parent, node.pos
-        elif pmode == 1:  # in
-            if not isinstance(node, units.JNode):
-                reference = node, len(node.children)
-        elif pmode == 2 and node.parent:  # after
-            reference = node.parent, node.pos + 1
-
-        if show_err_msg and reference[0] is None:
-            msg = _("Chosen paste mode not allowed on this position!")
-            msgdlg = wx.MessageDialog(
-                self, msg, _("Information"), wx.OK | wx.ICON_INFORMATION
-            )
-            msgdlg.ShowModal()
-
-        return reference

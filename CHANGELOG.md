@@ -12,6 +12,7 @@ All notable changes to TMOrganizer will be documented in this file.
   - Add the speaker's congregation info.
 - Language menu on each page of the documentation.
 - User interface in Portuguese and Turkish.
+- Edit meeting models directly in the model manager.
 
 ### Changed
 - Website, downloads and update check moved to GitHub.

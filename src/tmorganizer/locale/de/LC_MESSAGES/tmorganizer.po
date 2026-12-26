@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-25 19:40+0100\n"
+"POT-Creation-Date: 2026-12-26 13:48+0100\n"
 "PO-Revision-Date: 2026-12-25 13:50+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language: de\n"
@@ -236,6 +236,7 @@ msgstr "Liebt Menschen (lmd) - 2023"
 
 #: src/tmorganizer/conf.py src/tmorganizer/ui/dialogs/conflictdlg.py
 #: src/tmorganizer/ui/dialogs/importdlg.py src/tmorganizer/ui/dialogs/maildlg.py
+#: src/tmorganizer/ui/dialogs/mmodeleditdlg.py
 #: src/tmorganizer/ui/manager/mmodelmanager.py src/tmorganizer/ui/nodelist.py
 #: src/tmorganizer/ui/scheduletree.py
 msgid "Title"
@@ -493,6 +494,7 @@ msgstr "Namen wählen"
 #: src/tmorganizer/ui/dialogs/blockereditdlg.py
 #: src/tmorganizer/ui/dialogs/checkdlg.py
 #: src/tmorganizer/ui/dialogs/mailformatdlg.py
+#: src/tmorganizer/ui/dialogs/mmodeleditdlg.py
 #: src/tmorganizer/ui/dialogs/nameeditdlg.py
 #: src/tmorganizer/ui/dialogs/nodeeditdlg.py src/tmorganizer/ui/dialogs/optdlg.py
 #: src/tmorganizer/ui/dialogs/printdlg.py src/tmorganizer/ui/dialogs/propdlg.py
@@ -510,6 +512,7 @@ msgstr "Ok"
 #: src/tmorganizer/ui/dialogs/checkdlg.py src/tmorganizer/ui/dialogs/conflictdlg.py
 #: src/tmorganizer/ui/dialogs/importdlg.py src/tmorganizer/ui/dialogs/maildlg.py
 #: src/tmorganizer/ui/dialogs/mailformatdlg.py
+#: src/tmorganizer/ui/dialogs/mmodeleditdlg.py
 #: src/tmorganizer/ui/dialogs/nameeditdlg.py
 #: src/tmorganizer/ui/dialogs/nodeeditdlg.py src/tmorganizer/ui/dialogs/optdlg.py
 #: src/tmorganizer/ui/dialogs/printdlg.py src/tmorganizer/ui/dialogs/propdlg.py
@@ -531,8 +534,7 @@ msgstr "Mindestens ein Teilnehmer muss selektiert werden!"
 #: src/tmorganizer/ui/dialogs/allocdlg.py src/tmorganizer/ui/dialogs/importdlg.py
 #: src/tmorganizer/ui/dialogs/maildlg.py src/tmorganizer/ui/dialogs/nameeditdlg.py
 #: src/tmorganizer/ui/dialogs/optdlg.py src/tmorganizer/ui/dialogs/printdlg.py
-#: src/tmorganizer/ui/mainwin.py src/tmorganizer/ui/manager/mmodelmanager.py
-#: src/tmorganizer/ui/panels/schedulepanel.py
+#: src/tmorganizer/ui/mainwin.py src/tmorganizer/ui/panels/nodepanel.py
 msgid "Information"
 msgstr "Information"
 
@@ -905,7 +907,8 @@ msgstr[1] "Es wurden {num} Zusammenkünfte selektiert. Importieren?"
 msgid "Start meeting import?"
 msgstr "Import von Zusammenkünften starten?"
 
-#: src/tmorganizer/ui/dialogs/maildlg.py src/tmorganizer/ui/nodelist.py
+#: src/tmorganizer/ui/dialogs/maildlg.py
+#: src/tmorganizer/ui/dialogs/mmodeleditdlg.py src/tmorganizer/ui/nodelist.py
 #: src/tmorganizer/ui/scheduletree.py
 msgid "Notified at"
 msgstr "Benachrichtigt am"
@@ -970,6 +973,60 @@ msgstr ""
 msgid "Error"
 msgstr "Fehler"
 
+#: src/tmorganizer/ui/dialogs/mmodeleditdlg.py
+#: src/tmorganizer/ui/panels/nodepanel.py
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Paste new nodes"
+msgstr "Neue Knoten einfügen"
+
+#: src/tmorganizer/ui/dialogs/mmodeleditdlg.py
+#: src/tmorganizer/ui/dialogs/nameeditdlg.py
+#: src/tmorganizer/ui/manager/nodemanager.py
+#: src/tmorganizer/ui/manager/studentmanager.py
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Edit"
+msgstr "Editieren"
+
+#: src/tmorganizer/ui/dialogs/mmodeleditdlg.py
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Duplicate for new room"
+msgstr "Dupliziere für neuen Raum"
+
+#: src/tmorganizer/ui/dialogs/mmodeleditdlg.py
+#: src/tmorganizer/ui/manager/nodemanager.py
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Clear/Delete"
+msgstr "Freigeben/Löschen"
+
+#: src/tmorganizer/ui/dialogs/mmodeleditdlg.py
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Cut"
+msgstr "Ausschneiden"
+
+#: src/tmorganizer/ui/dialogs/mmodeleditdlg.py
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Copy"
+msgstr "Kopieren"
+
+#: src/tmorganizer/ui/dialogs/mmodeleditdlg.py
+#: src/tmorganizer/ui/panels/nodepanel.py
+#: src/tmorganizer/ui/panels/schedulepanel.py
+msgid "Paste"
+msgstr "Einfügen"
+
+#: src/tmorganizer/ui/dialogs/mmodeleditdlg.py
+#: src/tmorganizer/ui/manager/mmodelmanager.py
+msgid "Edit meeting model"
+msgstr "Zusammenkunftsvorlage bearbeiten"
+
+#: src/tmorganizer/ui/dialogs/mmodeleditdlg.py
+msgid "Discard the changes?"
+msgstr "Die Änderungen verwerfen?"
+
+#: src/tmorganizer/ui/dialogs/mmodeleditdlg.py
+msgid "Discard?"
+msgstr "Verwerfen?"
+
 #: src/tmorganizer/ui/dialogs/nameeditdlg.py
 msgid "Last assignment"
 msgstr "Letzte Aufgabe"
@@ -991,13 +1048,6 @@ msgstr "Gruppe"
 #: src/tmorganizer/ui/dialogs/nameeditdlg.py
 msgid "Assistants (Name/Type)"
 msgstr "Assistenten (Name/Typ)"
-
-#: src/tmorganizer/ui/dialogs/nameeditdlg.py
-#: src/tmorganizer/ui/manager/nodemanager.py
-#: src/tmorganizer/ui/manager/studentmanager.py
-#: src/tmorganizer/ui/panels/schedulepanel.py
-msgid "Edit"
-msgstr "Editieren"
 
 #: src/tmorganizer/ui/dialogs/nameeditdlg.py
 msgid "Remove"
@@ -2726,10 +2776,6 @@ msgid "Rename meeting model"
 msgstr "Zusammenkunftsvorlage umbenennen"
 
 #: src/tmorganizer/ui/manager/mmodelmanager.py
-msgid "Edit meeting model"
-msgstr "Zusammenkunftsvorlage bearbeiten"
-
-#: src/tmorganizer/ui/manager/mmodelmanager.py
 msgid "Delete meeting models"
 msgstr "Lösche Zusammenkunftsvorlagen"
 
@@ -2798,11 +2844,6 @@ msgid "Choose filter columns"
 msgstr "Filterspalten auswählen"
 
 #: src/tmorganizer/ui/manager/nodemanager.py
-#: src/tmorganizer/ui/panels/schedulepanel.py
-msgid "Clear/Delete"
-msgstr "Freigeben/Löschen"
-
-#: src/tmorganizer/ui/manager/nodemanager.py
 #: src/tmorganizer/ui/panels/allocationpanel.py
 #: src/tmorganizer/ui/panels/schedulepanel.py
 msgid "Name in Student manager"
@@ -2823,39 +2864,33 @@ msgstr "Sende E-Mail Benachrichtigung"
 msgid "Copy assignments to clipboard"
 msgstr "Aufgaben in Zwischenablage kopieren"
 
-#: src/tmorganizer/ui/manager/nodemanager.py
-#: src/tmorganizer/ui/panels/schedulepanel.py
+#: src/tmorganizer/ui/manager/nodemanager.py src/tmorganizer/ui/panels/nodepanel.py
 #, python-brace-format
 msgid "Clear the object?"
 msgid_plural "Clear {num} objects?"
 msgstr[0] "Objekt freigeben?"
 msgstr[1] "{num} Objekte freigeben?"
 
-#: src/tmorganizer/ui/manager/nodemanager.py
-#: src/tmorganizer/ui/panels/schedulepanel.py
+#: src/tmorganizer/ui/manager/nodemanager.py src/tmorganizer/ui/panels/nodepanel.py
 msgid "It resets all student dependent attributes."
 msgstr "Teilnehmer-spezifische Attribute werden zurückgesetzt."
 
-#: src/tmorganizer/ui/manager/nodemanager.py
-#: src/tmorganizer/ui/panels/schedulepanel.py
+#: src/tmorganizer/ui/manager/nodemanager.py src/tmorganizer/ui/panels/nodepanel.py
 msgid "Delete completely"
 msgstr "Vollständig löschen"
 
-#: src/tmorganizer/ui/manager/nodemanager.py
-#: src/tmorganizer/ui/panels/schedulepanel.py
+#: src/tmorganizer/ui/manager/nodemanager.py src/tmorganizer/ui/panels/nodepanel.py
 msgid "Clear/Delete?"
 msgstr "Freigeben/Löschen?"
 
-#: src/tmorganizer/ui/manager/nodemanager.py
-#: src/tmorganizer/ui/panels/schedulepanel.py
+#: src/tmorganizer/ui/manager/nodemanager.py src/tmorganizer/ui/panels/nodepanel.py
 #, python-brace-format
 msgid "Delete the object completely?"
 msgid_plural "Delete {num} objects completely?"
 msgstr[0] "Objekt vollständig löschen?"
 msgstr[1] "{num} Objekte vollständig löschen?"
 
-#: src/tmorganizer/ui/manager/nodemanager.py
-#: src/tmorganizer/ui/panels/schedulepanel.py
+#: src/tmorganizer/ui/manager/nodemanager.py src/tmorganizer/ui/panels/nodepanel.py
 msgid "Delete completely?"
 msgstr "Lösche vollständig?"
 
@@ -3005,6 +3040,44 @@ msgstr "Name als Zusammenkunftsfilter"
 msgid "Family name as meeting filter"
 msgstr "Familienname als Zusammenkunftsfilter"
 
+#: src/tmorganizer/ui/panels/nodepanel.py
+msgid "Paste:"
+msgstr "Einfügen:"
+
+#: src/tmorganizer/ui/panels/nodepanel.py
+msgid "Only assignment nodes can have duplicates (maximum 2)."
+msgstr "Nur Aufgabenknoten können Duplikate besitzen (maximal 2)."
+
+#: src/tmorganizer/ui/panels/nodepanel.py
+#, python-brace-format
+msgid "One selected node is ignored!"
+msgid_plural "{num} selected nodes are ignored!"
+msgstr[0] "1 selektierter Knoten wurde ignoriert!"
+msgstr[1] "{num} selektierte Knoten wurden ignoriert!"
+
+#: src/tmorganizer/ui/panels/nodepanel.py
+msgid ""
+"The selection contains Meeting nodes.\n"
+"Copy and cut is not possible!"
+msgstr ""
+"Die Selektion enthält Zusammenkunftsknoten.\n"
+"Kopieren und ausschneiden nicht möglich!"
+
+#: src/tmorganizer/ui/panels/nodepanel.py
+#, python-brace-format
+msgid "Paste node:"
+msgid_plural "Paste {num} nodes:"
+msgstr[0] "Knoten einfügen:"
+msgstr[1] "{num} Knoten einfügen:"
+
+#: src/tmorganizer/ui/panels/nodepanel.py
+msgid "Illegal operation: Destination inside source!"
+msgstr "Unerlaubte Operation: Ziel innerhalb Quelle!"
+
+#: src/tmorganizer/ui/panels/nodepanel.py
+msgid "Chosen paste mode not allowed on this position!"
+msgstr "Der gewählte Einfügemodus ist an dieser Stelle nicht erlaubt!"
+
 #: src/tmorganizer/ui/panels/schedulepanel.py src/tmorganizer/ui/scheduletree.py
 msgid "Swap"
 msgstr "Tauschen"
@@ -3016,26 +3089,6 @@ msgstr "Blockieren"
 #: src/tmorganizer/ui/panels/schedulepanel.py
 msgid "Save as meeting model"
 msgstr "Als Zusammenkunftsvorlage speichern"
-
-#: src/tmorganizer/ui/panels/schedulepanel.py
-msgid "Duplicate for new room"
-msgstr "Dupliziere für neuen Raum"
-
-#: src/tmorganizer/ui/panels/schedulepanel.py
-msgid "Paste new nodes"
-msgstr "Neue Knoten einfügen"
-
-#: src/tmorganizer/ui/panels/schedulepanel.py
-msgid "Cut"
-msgstr "Ausschneiden"
-
-#: src/tmorganizer/ui/panels/schedulepanel.py
-msgid "Copy"
-msgstr "Kopieren"
-
-#: src/tmorganizer/ui/panels/schedulepanel.py
-msgid "Paste"
-msgstr "Einfügen"
 
 #: src/tmorganizer/ui/panels/schedulepanel.py
 msgid "Block meeting"
@@ -3093,40 +3146,6 @@ msgstr ""
 "Überschreiben?"
 
 #: src/tmorganizer/ui/panels/schedulepanel.py
-msgid "Paste:"
-msgstr "Einfügen:"
-
-#: src/tmorganizer/ui/panels/schedulepanel.py
-msgid "Only assignment nodes can have duplicates (maximum 2)."
-msgstr "Nur Aufgabenknoten können Duplikate besitzen (maximal 2)."
-
-#: src/tmorganizer/ui/panels/schedulepanel.py
-#, python-brace-format
-msgid "One selected node is ignored!"
-msgid_plural "{num} selected nodes are ignored!"
-msgstr[0] "1 selektierter Knoten wurde ignoriert!"
-msgstr[1] "{num} selektierte Knoten wurden ignoriert!"
-
-#: src/tmorganizer/ui/panels/schedulepanel.py
-msgid ""
-"The selection contains Meeting nodes.\n"
-"Copy and cut is not possible!"
-msgstr ""
-"Die Selektion enthält Zusammenkunftsknoten.\n"
-"Kopieren und ausschneiden nicht möglich!"
-
-#: src/tmorganizer/ui/panels/schedulepanel.py
-#, python-brace-format
-msgid "Paste node:"
-msgid_plural "Paste {num} nodes:"
-msgstr[0] "Knoten einfügen:"
-msgstr[1] "{num} Knoten einfügen:"
-
-#: src/tmorganizer/ui/panels/schedulepanel.py
-msgid "Illegal operation: Destination inside source!"
-msgstr "Unerlaubte Operation: Ziel innerhalb Quelle!"
-
-#: src/tmorganizer/ui/panels/schedulepanel.py
 msgid "objects"
 msgstr "Objekte"
 
@@ -3134,10 +3153,6 @@ msgstr "Objekte"
 #, python-brace-format
 msgid "Id: {}"
 msgstr "Id: {}"
-
-#: src/tmorganizer/ui/panels/schedulepanel.py
-msgid "Chosen paste mode not allowed on this position!"
-msgstr "Der gewählte Einfügemodus ist an dieser Stelle nicht erlaubt!"
 
 #: src/tmorganizer/ui/scheduletree.py
 #, python-brace-format

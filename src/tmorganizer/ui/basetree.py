@@ -15,7 +15,6 @@ if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
 
     from tmorganizer.core.units import Node
-    from tmorganizer.ui.panels.schedulepanel import SchedulePanel
 
 # ============================================================================ #
 # Tree base classes
@@ -273,7 +272,7 @@ class BaseTree(wx.dataview.DataViewCtrl):
     pymodel: BaseTreeModel
 
     def __init__(
-        self, parent: SchedulePanel, style: int = wx.dataview.DV_MULTIPLE
+        self, parent: wx.Window, style: int = wx.dataview.DV_MULTIPLE
     ) -> None:
         super().__init__(parent, style=style)
 

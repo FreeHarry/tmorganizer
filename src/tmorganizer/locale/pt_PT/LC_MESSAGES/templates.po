@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-25 12:54+0100\n"
+"POT-Creation-Date: 2026-12-26 13:48+0100\n"
 "PO-Revision-Date: 2026-12-25 12:54+0100\n"
 "Last-Translator: Thomas Mürnseer\n"
 "Language: pt_PT\n"
@@ -380,30 +380,6 @@ msgstr "Nota de atribuição"
 #: src/tmorganizer/templates/schemes/details_student_manager.html.jinja
 msgid "Comment"
 msgstr "Comentário"
-
-#: src/tmorganizer/templates/schemes/model_manager_info.html.jinja
-msgid "How to edit a meeting model?"
-msgstr "Como editar um modelo de reunião?"
-
-#: src/tmorganizer/templates/schemes/model_manager_info.html.jinja
-msgid "Add the model to the meeting tree"
-msgstr "Adicione o modelo à árvore de reuniões"
-
-#: src/tmorganizer/templates/schemes/model_manager_info.html.jinja
-msgid "Change the model there"
-msgstr "Altere aí o modelo"
-
-#: src/tmorganizer/templates/schemes/model_manager_info.html.jinja
-msgid "Save the model back to the model manager"
-msgstr "Guarde o modelo de novo no gestor de modelos"
-
-#: src/tmorganizer/templates/schemes/model_manager_info.html.jinja
-msgid "Remove the model from the meeting tree"
-msgstr "Remova o modelo da árvore de reuniões"
-
-#: src/tmorganizer/templates/schemes/model_manager_info.html.jinja
-msgid "Done!"
-msgstr "Pronto!"
 
 #: src/tmorganizer/templates/schemes/multi_allocate_info.html.jinja
 msgid "How \"Multi-Allocate\" works ..."

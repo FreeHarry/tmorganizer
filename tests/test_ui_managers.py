@@ -14,6 +14,7 @@ from tmorganizer.core import project, units
 from tmorganizer.ui.dialogs import (
     absenceeditdlg,
     blockereditdlg,
+    mmodeleditdlg,
     nameeditdlg,
     renamedlg,
 )
@@ -393,7 +394,6 @@ def test_mmodel_add_rename_delete(
     assert meeting.mtyp == 0
     assert dlg.is_modify
     dlg.key_stroke(Evt(GetKeyCode=wx.WXK_F5))
-    dlg.show_info(None)
     dlg.close_window(None, wx.ID_OK)
     assert modals.ended[-1] == wx.ID_OK
 
@@ -458,3 +458,56 @@ def test_renamed_model_finds_its_meetings(
     modals.push(rename)
     dlg.rename_item(None)
     assert proj.meetings.get((dt, "Renamed")) is meeting
+
+
+def clear_and_end(code: int) -> Callable[[wx.Dialog], int]:
+    """Return an answer for the model editor: change it, end with ``code``."""
+
+    def answer(dlg: wx.Dialog) -> int:
+        assert isinstance(dlg, mmodeleditdlg.MModelEditDialog)
+        dlg.get_model().title = "Changed"
+        dlg.panel.nodes_changed()
+        return code
+
+    return answer
+
+
+def test_edited_model_is_stored_only_with_ok(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    models = proj.mmodels.models
+    dlg = mmodelmanager.MModelManager(frame)
+    flush_events()
+    dlg.modellist.select_all(False)
+    dlg.edit_item(None)
+    assert not modals.shown
+    dlg.modellist.select_by_function(lambda d: d[0] == factory.MODEL)
+    modals.push(clear_and_end(wx.ID_CANCEL), wx.ID_OK)
+    dlg.edit_item(None)
+    dlg.edit_item(None)
+    assert models[factory.MODEL].title != "Changed"
+    assert not dlg.is_modify
+    modals.push(clear_and_end(wx.ID_OK))
+    dlg.edit_item(None)
+    assert models[factory.MODEL].title == "Changed"
+    selected = factory.present(dlg.modellist.get_selection_data())
+    assert selected[1] is models[factory.MODEL]
+    assert dlg.is_modify
+
+
+@pytest.mark.parametrize(
+    ("code", "title"), [(wx.ID_OK, "Changed"), (wx.ID_CANCEL, "")]
+)
+def test_new_model_is_edited_and_kept(
+    frame: wx.Frame,
+    proj: project.Project,
+    modals: Modals,
+    code: int,
+    title: str,
+) -> None:
+    dlg = mmodelmanager.MModelManager(frame)
+    flush_events()
+    modals.push(rename_to("Brand new"), clear_and_end(code))
+    dlg.add_item(None)
+    assert proj.mmodels.models["Brand new"].title == title
+    assert dlg.is_modify

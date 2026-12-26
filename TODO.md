@@ -27,7 +27,6 @@ If you have any suggestions or comments, feel free to contact me per mail.
   - Optional: At program closing
 - Offer Tree model definition in an external text file.
 - Implement a filter in UserImportDialog when importing contacts.
-- Edit meetings in the Meeting manager directly.
 - Allow to re-check (validate) warnings for already allocated assignments or
   absent students.
 - Sortable groups and types.

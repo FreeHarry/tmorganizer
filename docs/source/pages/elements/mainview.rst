@@ -31,8 +31,8 @@ check box.
 
 Saving a complete meeting node as template for future meetings is also possible.
 Click in the context menu on ``Save as meeting model`` and give it a unique name.
-With the `Meeting manager <meetings>` you can later insert new
-meetings in regard to the saved template.
+With the `Meeting manager <meetings>` you can later edit the saved template and
+insert new meetings in regard to it.
 
 Per drag-and-drop you can set or swap assignments. See below: `do_allocate`.
 
