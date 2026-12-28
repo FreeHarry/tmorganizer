@@ -25,7 +25,6 @@ If you have any suggestions or comments, feel free to contact me per mail.
 - Auto-Write html or pdf
   - Defined over template, range, output path (Sub-Dialog?)
   - Optional: At program closing
-- Offer Tree model definition in an external text file.
 - Implement a filter in the import dialog of the Student manager.
 - Allow to re-check (validate) warnings for already allocated assignments or
   absent students.

@@ -19,7 +19,7 @@ Everything you need to use the program is in the manual:
 ## Features
 
 - Import the Life and Ministry Meetings from the epub files of jw.org.
-- Create further meetings from your own templates.
+- Create further meetings from supplied or your own templates.
 - Allocate students by drag and drop, with warnings about conflicts.
 - Manage students, absences and assignments with their history.
 - Print programmes and assignment sheets as PDF, or notify by e-mail.
@@ -55,7 +55,7 @@ uv run tmorganizer
 
 | Task | Command |
 |---|---|
-| Quality gate (format, lint, docstrings, types, tests) | `uv run dev/check.py` |
+| Quality gate (format, lint, docstrings, types, translations, tests) | `uv run dev/check.py` |
 | Apply format and lint fixes | `uv run dev/check.py --fix` |
 | Single test | `uv run pytest tests/test_x.py::test_y` |
 | Fetch the files for the Windows build | `uv run dev/scripts/fetch_assets.py` |

@@ -13,7 +13,8 @@
 - `conf`: constants, option defaults and upgrades, translation setup, active
   project `conf.p`.
 - `i18n`: installed languages and their names, gettext domain of templates.
-- `templating`: Jinja environment per language; renders schemes and texts.
+- `templating`: Jinja environment per language; renders schemes, texts and print
+  templates; reads the purpose of the latter.
 - `core.units`: nodes (`MNode` meeting, `FNode` section, `JNode` part) and
   `Student`.
 - `core.sets`: collections of meetings, students, models, blockers.
@@ -36,6 +37,7 @@
 ## Data flow
 
 - Epub → `parsing` → `MNode`s → `core.sets` in `conf.p` → saved `.tmo`.
+- Model file ↔ `core.modelfile` ↔ meeting models in `conf.p`.
 - Student list or tree drag → `Allocator` → `AllocDialog` → node names.
 - Nodes → `printing` → PDF; nodes → `mailing` → SMTP and iCalendar.
 - Contacts (CSV, vCard) → `utils.fileio` → students.

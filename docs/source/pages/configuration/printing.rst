@@ -84,6 +84,9 @@ This template prints the names of all selected assignments:
   templates, e.g. ``style.css``.
 - Unknown variables stay visible in the printout, e.g. ``{{ n_nme }}``.
 
+Templates for versions before 2.8 (``.xsl``) don't work any more and have to be
+created anew.
+
 .. _template_markers:
 
 Purpose of a template
@@ -102,9 +105,6 @@ These lines at the beginning of the file define when the template is offered:
   Ministry Meeting, others by their name. ``"Weekend Meeting"`` stands for this
   name in all languages of the app. Without it, the template prints all types.
 - A template that extends another one needs its own lines.
-
-Templates for versions before 2.8 (``.xsl``) don't work any more and have to be
-created anew.
 
 Available data
 --------------

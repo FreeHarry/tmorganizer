@@ -171,11 +171,12 @@ Models
 ------
 
 Opens the Meeting model manager, with it you can manage already saved meeting
-templates of the `meeting_tree`. If you delete or
-rename a template, the meeting type and all corresponding assignments are
-updated as well.
+templates of the `meeting_tree`.
 
-A copy keeps the meeting type of its original.
+A new template creates a meeting type of the same name. If you rename the
+template, the type is renamed in all meetings and blockers as well. A copy keeps
+the meeting type of its original. If you delete the last template of a type, its
+meetings lose the type and its blockers are deleted.
 
 You can share meeting templates as files: ``Export`` saves each selected one to
 its own file, without names of students and comments. ``Import`` adds templates
