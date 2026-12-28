@@ -12,7 +12,8 @@ from jinja2.exceptions import SecurityError
 
 from tests import factory
 from tmorganizer import conf, i18n, templating
-from tmorganizer.core import project
+from tmorganizer.core import modelfile, project
+from tmorganizer.templating import PrintInfo
 
 DATES = {  # a Sunday; the old Turkish names were shifted by one day
     "en": "Sun, 1 March 2026",
@@ -111,6 +112,48 @@ def test_scheme_uses_gui_language(
     monkeypatch.setattr(conf, "GUI_LANGUAGE", "de")
     result = templating.render_scheme("x.txt.jinja", day="2026-03-01")
     assert result == DATES["de"]
+
+
+@pytest.mark.parametrize(
+    ("source", "info"),
+    [
+        ("<p>{{ meetings }}</p>", PrintInfo()),
+        ('{% set template_for = "students" %}', PrintInfo("students")),
+        (
+            '{% set template_for = "meetings" %}\n'
+            '{% set meeting_types = [1, "Convention"] %}\n'
+            '{% extends "base.html.jinja" %}',
+            PrintInfo("meetings", frozenset({1, "Convention"})),
+        ),
+        # Translations of a supplied model
+        (
+            '{% set meeting_types = ["Weekend Meeting"] %}',
+            PrintInfo(
+                meeting_types=modelfile.get_type_names(
+                    "Zusammenkunft am Wochenende"
+                )
+            ),
+        ),
+        # Only the top level counts
+        ('{% if x %}{% set template_for = "students" %}{% endif %}', None),
+        # Invalid ones count as made for everything
+        ('{% set template_for = "Students" %}', None),
+        ("{% set template_for = x %}", None),
+        ("{% set meeting_types = 1 %}", None),
+        ("{% set meeting_types = [[1]] %}", None),
+        ("{% if %}", None),
+    ],
+)
+def test_print_info(
+    tmp_path: Path, source: str, info: PrintInfo | None
+) -> None:
+    path = tmp_path / "x.html.jinja"
+    path.write_text(source, encoding="utf-8")
+    assert templating.get_print_info(path) == (info or PrintInfo())
+
+
+def test_print_info_of_missing_file(tmp_path: Path) -> None:
+    assert templating.get_print_info(tmp_path / "x") == PrintInfo()
 
 
 def test_missing_scheme(templates: Path) -> None:

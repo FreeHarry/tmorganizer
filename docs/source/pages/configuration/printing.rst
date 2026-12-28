@@ -38,6 +38,10 @@ If you need or want to integrate an additional Default template, please let me,
 the author, know. Perhaps I will add it if your proposal makes sense and would
 work out well within TMOrganizer.
 
+Only the templates that fit the selected meetings or students are offered. If
+meetings of different types are selected, a template prints only those it is made
+for.
+
 Available Default templates
 ---------------------------
 
@@ -80,6 +84,25 @@ This template prints the names of all selected assignments:
   templates, e.g. ``style.css``.
 - Unknown variables stay visible in the printout, e.g. ``{{ n_nme }}``.
 
+.. _template_markers:
+
+Purpose of a template
+---------------------
+
+These lines at the beginning of the file define when the template is offered:
+
+.. code-block:: html+jinja
+
+   {% set template_for = "meetings" %}
+   {% set meeting_types = [1, "Memorial"] %}
+
+- ``template_for`` is ``"meetings"`` or ``"students"`` (Student manager). Without
+  it, the template is offered for both.
+- ``meeting_types`` lists the types of meetings it prints: ``1`` for Life and
+  Ministry Meeting, others by their name. ``"Weekend Meeting"`` stands for this
+  name in all languages of the app. Without it, the template prints all types.
+- A template that extends another one needs its own lines.
+
 Templates for versions before 2.8 (``.xsl``) don't work any more and have to be
 created anew.
 
@@ -93,8 +116,8 @@ Available data
      - The project with its `variables <print_vars>`, e.g.
        ``{{ project.p_congregation }}``.
    * - ``meetings``
-     - The meetings with the selected assignments; not available when
-       printing from the Student manager.
+     - The meetings with the selected assignments; empty when printing from the
+       Student manager.
    * - ``students``
      - The students who are assigned in these meetings. From the Student
        manager: all students; ``selected`` marks those to print.

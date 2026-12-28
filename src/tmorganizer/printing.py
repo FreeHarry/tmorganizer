@@ -12,7 +12,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, override
 
 import ablib.ospath
 import ablib.ui.console
@@ -25,7 +25,13 @@ from tmorganizer.ui.dialogs import printdlg
 from tmorganizer.utils import ubase
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterable, Iterator, Mapping
+    from collections.abc import (
+        Callable,
+        Collection,
+        Iterable,
+        Iterator,
+        Mapping,
+    )
 
     from tmorganizer.ui.manager.nodemanager import NodeManager
     from tmorganizer.ui.manager.studentmanager import StudentManager
@@ -152,9 +158,6 @@ def get_project_context() -> ContextNode:
 class PrintBase[T: (units.Node, units.Student)]:
     """Base of the printing jobs: run the converter and show the pdf."""
 
-    # The supplied templates to choose from, tuples of (file name, name)
-    std_templates: list[tuple[str, str]]
-
     def __init__(self, parent: wx.Window, title: str, data: list[T]) -> None:
         self.parent = parent
         self.title = title
@@ -188,10 +191,14 @@ class PrintBase[T: (units.Node, units.Student)]:
         )
         msgdlg.ShowModal()
 
+    def _is_suitable(self, info: templating.PrintInfo) -> bool:
+        """Return whether a template can print the data of this job."""
+        raise NotImplementedError
+
     def _get_templates(self) -> list[tuple[str, str, bool]]:
-        """Return the templates as tuples of (path, name, is standard)."""
+        """Return the suitable templates: (path, name, is standard)."""
         templates = []
-        for templ, name in self.std_templates:
+        for templ, name in conf.STD_TEMPLATES:
             path = str(conf.TEMPLDIR_PRINT / templ)
             templates.append((path, name, True))
         usertempdir = get_user_template_dir()
@@ -200,7 +207,11 @@ class PrintBase[T: (units.Node, units.Student)]:
             path = str(Path(usertempdir, templ))
             stem = templ[: -len(conf.TEMPLATE_SUFFIX)]
             templates.append((path, stem, False))
-        return templates
+        return [
+            templ
+            for templ in templates
+            if self._is_suitable(templating.get_print_info(Path(templ[0])))
+        ]
 
     def _choose_pdf_path(self, template: Path, pdf_name: str) -> str | None:
         """Return the output path for ``template``; `None` if cancelled.
@@ -302,9 +313,14 @@ class PrintBase[T: (units.Node, units.Student)]:
         ablib.ospath.startfile(pdfpath)
 
     def _print_template(
-        self, template: str, get_context: Callable[[], Mapping[str, object]]
+        self,
+        template: str,
+        get_context: Callable[[templating.PrintInfo], Mapping[str, object]],
     ) -> None:
-        """Print ``template`` with the context; show errors in a message."""
+        """Print ``template`` with the context; show errors in a message.
+
+        ``get_context`` gets what the template is made for.
+        """
         # The template dialog may end without a selection
         templatepath = Path(get_user_template_dir(), template)
         if not templatepath.is_file():
@@ -312,12 +328,13 @@ class PrintBase[T: (units.Node, units.Student)]:
             return
 
         # Detect name (standard name or basename of path)
-        snames = dict(self.std_templates)
+        snames = dict(conf.STD_TEMPLATES)
         base = templatepath.name
         templatename = snames.get(base, base[: -len(conf.TEMPLATE_SUFFIX)])
 
         try:
-            self._print_pdf(templatepath, templatename, get_context())
+            info = templating.get_print_info(templatepath)
+            self._print_pdf(templatepath, templatename, get_context(info))
         # Boundary of a user action: any error goes to the user.
         except Exception as err:
             logger.exception("Print error")
@@ -418,8 +435,6 @@ class PrintBase[T: (units.Node, units.Student)]:
 class PrintTemplate(PrintBase[units.Node]):
     """Printing job for nodes with a meeting template."""
 
-    std_templates = conf.STD_TEMPLATES
-
     def __init__(
         self,
         parent: NodeManager | SchedulePanel | wx.Frame,
@@ -434,17 +449,32 @@ class PrintTemplate(PrintBase[units.Node]):
 
     # ========== #
 
+    @override
+    def _is_suitable(self, info: templating.PrintInfo) -> bool:
+        if info.target == "students":
+            return False
+        mtyps = {node.mtyp for node in get_top_nodes(self.data)}
+        return not info.meeting_types or bool(info.meeting_types & mtyps)
+
     def _get_context(
-        self, selprio: int = 0, atypes: set[int | str] | None = None
+        self,
+        selprio: int = 0,
+        atypes: set[int | str] | None = None,
+        mtyps: Collection[int | str] = (),
     ) -> dict[str, Any]:
         """Return the Jinja context of the project, students and meetings.
 
         If ``selprio`` is 0, all nodes are selected, else only the given ones;
-        ``atypes`` limits them to these types.
+        ``atypes`` limits them to these types. ``mtyps`` leaves out meetings of
+        other types, with their students.
         """
         if atypes is None:
             atypes = set()
-        topnodes = get_top_nodes(self.data)
+        topnodes = {
+            node
+            for node in get_top_nodes(self.data)
+            if not mtyps or node.mtyp in mtyps
+        }
         selnodes = set(self.data)
 
         students = set()
@@ -526,14 +556,13 @@ class PrintTemplate(PrintBase[units.Node]):
             dlg.Destroy()
 
         self._print_template(
-            template, lambda: self._get_context(selprio, atypes)
+            template,
+            lambda info: self._get_context(selprio, atypes, info.meeting_types),
         )
 
 
 class PrintStudents(PrintBase[units.Student]):
     """Printing job for students with a student template."""
-
-    std_templates = conf.STD_TEMPLATES_STUDENTS
 
     def __init__(
         self,
@@ -552,6 +581,10 @@ class PrintStudents(PrintBase[units.Student]):
 
     # ========== #
 
+    @override
+    def _is_suitable(self, info: templating.PrintInfo) -> bool:
+        return info.target != "meetings"
+
     def _choose_templates(self) -> list[str]:
         """Return the paths of the templates the user chooses."""
         templates = self._get_templates()
@@ -569,6 +602,7 @@ class PrintStudents(PrintBase[units.Student]):
     def _get_context(self) -> dict[str, Any]:
         """Return the Jinja context of the project and all students."""
         return {
+            "meetings": [],  # for templates made for everything
             "project": get_project_context(),
             "students": [
                 ContextNode(
@@ -587,4 +621,4 @@ class PrintStudents(PrintBase[units.Student]):
         With ``template``, a path, there is no choice.
         """
         for path in [template] if template else self._choose_templates():
-            self._print_template(path, self._get_context)
+            self._print_template(path, lambda info: self._get_context())

@@ -1,4 +1,6 @@
 {# Midweek meetings, one on each page: with schemes and studies. #}
+{% set template_for = "meetings" %}
+{% set meeting_types = [1] %}
 {% extends "base.html.jinja" %}
 {% import "_midweek.html.jinja" as w %}
 {% import "_macros.html.jinja" as m %}
@@ -25,7 +27,7 @@
 {% block title %}{% trans %}Midweek Meeting Schedule{% endtrans %}{% endblock %}
 {% block content %}
   <div class="agenda">
-  {% for meeting in meetings if meeting.n_mtyp == "1" %}
+  {% for meeting in meetings %}
   <div class="midweek">
 {{ w.meeting_head(meeting) }}
     {% for name, section, parts in [

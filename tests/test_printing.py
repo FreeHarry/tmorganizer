@@ -374,6 +374,71 @@ def test_print_offers_the_user_templates(
     assert offered == [str(Path("sub", "own"))]
 
 
+@pytest.mark.parametrize(
+    ("mtyps", "offered"),
+    [
+        ({factory.LMM}, {"uni", "lmm", "all", "both"}),
+        ({factory.WEEKEND}, {"uni", "wm-", "all", "weekend"}),
+        ({"Memorial"}, {"uni", "all", "both"}),
+        (
+            {factory.LMM, factory.WEEKEND},
+            {"uni", "lmm", "wm-", "all", "both", "weekend"},
+        ),
+    ],
+)
+def test_only_suitable_templates_are_offered(
+    frame: wx.Frame,
+    proj: project.Project,
+    user_templates: Path,
+    mtyps: set[int | str],
+    offered: set[str],
+) -> None:
+    for name, source in {
+        "all": "",
+        "both": '{% set meeting_types = [1, "Memorial"] %}',
+        "weekend": '{% set meeting_types = ["Weekend Meeting"] %}',
+        "students": '{% set template_for = "students" %}',
+    }.items():
+        path = user_templates / f"{name}.html.jinja"
+        path.write_text(source, encoding="utf-8")
+    memorial = units.MNode(factory.FIRST_MEETING)
+    memorial.mtyp = "Memorial"
+    nodes: list[units.Node] = [
+        m for m in [*proj.meetings, memorial] if m.mtyp in mtyps
+    ]
+    templates = printing.PrintTemplate(frame, "x", nodes)._get_templates()
+    names = {Path(t[0]).name[:3] if t[2] else t[1] for t in templates}
+    assert names == offered
+
+
+def test_context_holds_only_meetings_of_the_template_types(
+    frame: wx.Frame, proj: project.Project
+) -> None:
+    printer = printing.PrintTemplate(frame, "x", [*proj.meetings])
+    context = printer._get_context(mtyps={factory.WEEKEND})
+    assert [m["n_mtyp"] for m in context["meetings"]] == [factory.WEEKEND]
+    assert [s["s_name"] for s in context["students"]] == ["Gum Gustav"]
+
+
+def test_given_template_prints_only_its_meeting_types(
+    frame: wx.Frame,
+    proj: project.Project,
+    converter: list[str],
+    script: Path,
+    user_templates: Path,
+) -> None:
+    template = user_templates / "own.html.jinja"
+    template.write_text(
+        '{% set meeting_types = ["Weekend Meeting"] %}{{ meetings|length }}',
+        encoding="utf-8",
+    )
+    printer = printing.PrintTemplate(frame, "x", [*proj.meetings])
+    printer.print_it(str(template))
+    assert len(converter) == 1
+    args = Path(f"{script}.args").read_text(encoding="utf-8").splitlines()
+    assert Path(args[-2]).read_text(encoding="utf-8") == "1"
+
+
 def test_print_whole_weeks(
     frame: wx.Frame,
     nodes: list[units.Node],
@@ -429,8 +494,12 @@ def test_print_students_with_own_template(
     user_templates: Path,
 ) -> None:
     (user_templates / "own.html.jinja").write_text(
-        "{% for s in students if s.selected %}{{ s.s_name }}{% endfor %}",
+        "{% for s in students if s.selected %}{{ s.s_name }}{% endfor %}"
+        "{{ meetings|length }}",
         encoding="utf-8",
+    )
+    (user_templates / "meetings.html.jinja").write_text(
+        '{% set template_for = "meetings" %}', encoding="utf-8"
     )
     students = [factory.present(proj.students.get(("Alder", "Anna")))]
 

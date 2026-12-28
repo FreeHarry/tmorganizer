@@ -1,4 +1,6 @@
 {# Weekend meetings. #}
+{% set template_for = "meetings" %}
+{% set meeting_types = ["Weekend Meeting"] %}
 {% extends "base.html.jinja" %}
 {% import "_macros.html.jinja" as m %}
 {% block title %}{% trans %}Weekend Meeting{% endtrans %}{% endblock %}

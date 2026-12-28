@@ -5,12 +5,15 @@ from __future__ import annotations
 import datetime
 import functools
 import gettext
+import logging
 import re
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, NamedTuple
 
 from jinja2 import (
     DebugUndefined,
     FileSystemLoader,
+    TemplateSyntaxError,
+    nodes,
     pass_eval_context,
     select_autoescape,
 )
@@ -19,12 +22,15 @@ from jinja2.sandbox import SandboxedEnvironment
 from markupsafe import Markup, escape
 
 from tmorganizer import conf, i18n
+from tmorganizer.core import modelfile
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
     from pathlib import Path
 
     from jinja2.nodes import EvalContext
+
+logger = logging.getLogger(__name__)
 
 SCHEMES_DIR = "schemes"  # related to conf.TEMPLDIR
 
@@ -151,6 +157,49 @@ def render_print(path: Path, values: Mapping[str, object]) -> str:
         conf.opt["print/language"], path.parent, conf.TEMPLDIR_PRINT
     )
     return env.get_template(path.name).render(values)
+
+
+class PrintInfo(NamedTuple):
+    """What a print template is made for; by default for everything."""
+
+    target: str = ""  # 'meetings', 'students' or empty for both
+    meeting_types: frozenset[int | str] = frozenset()  # empty for all
+
+
+def get_print_info(path: Path) -> PrintInfo:
+    """Return what the print template ``path`` is made for.
+
+    The file says it with ``{% set template_for = "meetings" %}`` and
+    ``{% set meeting_types = [1, "Memorial"] %}`` at its top level. Invalid
+    files and values are logged and count as made for everything. The name of a
+    supplied meeting model stands for all its translations.
+    """
+    markers: dict[str, object] = {}
+    try:
+        source = path.read_text(encoding="utf-8")
+        tree = get_environment(conf.GUI_LANGUAGE).parse(source)
+        for node in tree.body:
+            if (
+                isinstance(node, nodes.Assign)
+                and isinstance(node.target, nodes.Name)
+                and isinstance(node.node, nodes.Expr)
+            ):
+                name = node.target.name
+                if name in ("template_for", "meeting_types"):
+                    markers[name] = node.node.as_const()
+    except (OSError, ValueError, TemplateSyntaxError, nodes.Impossible) as err:
+        logger.warning("Print template '%s': %s", path, err)
+        return PrintInfo()
+
+    target = markers.get("template_for", "")
+    mtyps = markers.get("meeting_types", [])
+    if target not in ("", "meetings", "students") or not (
+        isinstance(mtyps, list) and all(isinstance(t, int | str) for t in mtyps)
+    ):
+        logger.warning("Print template '%s': invalid %s", path, markers)
+        return PrintInfo()
+    names = frozenset[int | str]().union(*map(modelfile.get_type_names, mtyps))
+    return PrintInfo(str(target), names)
 
 
 def render_text(

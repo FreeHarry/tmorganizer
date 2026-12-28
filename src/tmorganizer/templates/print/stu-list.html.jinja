@@ -1,4 +1,5 @@
 {# The selected students with their contact data. #}
+{% set template_for = "students" %}
 {% extends "base.html.jinja" %}
 {% set selected = students|selectattr("selected")|list %}
 {% block title %}{% trans %}Students{% endtrans %}{% endblock %}

@@ -13,6 +13,8 @@ All notable changes to TMOrganizer will be documented in this file.
 - Language menu on each page of the documentation.
 - User interface in Portuguese and Turkish.
 - Edit meeting models directly in the model manager.
+- Share meeting models as files; some common ones are supplied.
+- Print templates define their purpose; only suitable ones are offered.
 
 ### Changed
 - Website, downloads and update check moved to GitHub.
@@ -42,6 +44,7 @@ All notable changes to TMOrganizer will be documented in this file.
 - The bundled manual equals the website, with a language menu on each page.
 - Student manager: choose the print template, also from the own ones.
 - Context menus show the print commands directly, without a submenu.
+- Paste dialogs reopen with their values if the position isn't allowed.
 
 ### Removed
 - 'Save as XML file', the converter setting and own '.xsl' print templates.

@@ -17,6 +17,8 @@
 - `core.units`: nodes (`MNode` meeting, `FNode` section, `JNode` part) and
   `Student`.
 - `core.sets`: collections of meetings, students, models, blockers.
+- `core.modelfile`: meeting models as JSON files, to share them and to supply
+  some with the app (`resources/models`).
 - `core.agents`: `Allocator`, links a student to a node.
 - `core.project`: project file (`.tmo`, zipped pickle), versions, upgrades.
 - `parsing`: epub workbooks → meeting nodes (`models_2016`, `models_2024`).
@@ -46,8 +48,19 @@
 
 - Project file stays a zipped pickle for backward compatibility; a restricted
   unpickler loads it.
-- Meeting model keys are user names (str); built-in types are ints.
+- Meeting model keys are user names (str); built-in types are ints. A copied
+  model keeps the type of its original.
+- Model files are JSON, not pickle, as those of others can't be trusted.
+- Texts in model files are plain; an optional table `translations` in the header
+  translates them by text and language. Supplied models are written in English
+  and translated into all languages of the app; exports have no table.
+- A project keeps the name of a supplied model in one language, so print
+  templates accept all of them.
+- Print templates state their target and meeting types in the file; without,
+  they suit everything.
 - WeasyPrint is a dependency; Windows uses its bundled program instead.
+- Models of other users are not translated automatically, as the app works
+  offline; the model editor is enough.
 - Print templates can't load files from the network.
 - Tests run headless (Xvfb), fake modal dialogs and block writes outside
   temp dirs.

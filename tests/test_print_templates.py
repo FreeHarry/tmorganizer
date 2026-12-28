@@ -8,8 +8,9 @@ from typing import Any
 import pytest
 import wx
 
+from tests import factory
 from tmorganizer import conf, i18n, printing, templating
-from tmorganizer.core import project
+from tmorganizer.core import modelfile, project
 
 # Not in a test: the import runs ldconfig to find its libraries
 try:
@@ -42,15 +43,21 @@ def context(frame: wx.Frame, proj: project.Project) -> dict[str, Any]:
     nodes = proj.meetings.sorted(subnodes=True)
     students = printing.PrintStudents(frame, "", sorted(proj.students))
     return (
-        printing.PrintTemplate(frame, "", nodes)._get_context()
-        | students._get_context()
+        students._get_context()
+        | printing.PrintTemplate(frame, "", nodes)._get_context()
+        | {"students": students._get_context()["students"]}
     )
 
 
 def render(name: str, values: dict[str, Any], language: str = "en") -> str:
-    """Return the app's template ``name`` as html."""
+    """Return the app's template ``name`` as html, with fitting meetings."""
     conf.opt["print/language"] = language
-    return templating.render_print(FOLDER / f"{name}.html.jinja", values)
+    path = FOLDER / f"{name}.html.jinja"
+    mtyps = {str(t) for t in templating.get_print_info(path).meeting_types}
+    meetings = [
+        m for m in values["meetings"] if not mtyps or m["n_mtyp"] in mtyps
+    ]
+    return templating.render_print(path, values | {"meetings": meetings})
 
 
 def body(html: str) -> str:
@@ -65,8 +72,18 @@ def body(html: str) -> str:
 
 def test_all_templates_exist() -> None:
     names = {f"{name}{conf.TEMPLATE_SUFFIX}" for name in TEMPLATES}
-    standard = conf.STD_TEMPLATES + conf.STD_TEMPLATES_STUDENTS
-    assert names == {name for name, _title in standard}
+    assert names == {name for name, _title in conf.STD_TEMPLATES}
+
+
+@pytest.mark.parametrize("name", TEMPLATES)
+def test_templates_say_what_they_are_for(name: str) -> None:
+    target, mtyps = templating.get_print_info(FOLDER / f"{name}.html.jinja")
+    assert target == ("students" if name == "stu-list" else "meetings")
+    if name == "wm-a4":
+        assert mtyps == modelfile.get_type_names(factory.WEEKEND)
+        assert len(mtyps) == len(i18n.LANGS)
+    else:
+        assert mtyps == ({1} if name.startswith("lmm") else set())
 
 
 @pytest.mark.parametrize("name", TEMPLATES)
@@ -105,6 +122,8 @@ def test_only_selected_nodes_are_shown(
     name: str, context: dict[str, Any]
 ) -> None:
     meeting = context["meetings"][0]
+    if name == "wm-a4":
+        meeting.data["n_mtyp"] = factory.WEEKEND
     first, *others = meeting.iter_all()
     for node in others:
         node.selected = False
@@ -124,7 +143,10 @@ def test_tree_indents_by_level(context: dict[str, Any]) -> None:
 
 
 def test_blocked_meeting_is_marked(context: dict[str, Any]) -> None:
-    for name in ("uni-list-a4", "wm-a4", "lmm-agenda-a4", "lmm-program-a4"):
+    for name in ("uni-list-a4", "lmm-agenda-a4", "lmm-program-a4", "wm-a4"):
+        if name == "wm-a4":
+            for meeting in context["meetings"]:
+                meeting.data["n_mtyp"] = factory.WEEKEND
         text = body(render(name, context))
         assert text.count("Blocker: Circuit assembly") == 1, name
 

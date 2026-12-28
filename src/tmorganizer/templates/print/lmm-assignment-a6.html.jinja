@@ -1,4 +1,6 @@
 {# A sheet for each assignment of the midweek meetings. #}
+{% set template_for = "meetings" %}
+{% set meeting_types = [1] %}
 {% extends "base.html.jinja" %}
 {% set extended = extended|default(false) %}
 {% block title %}
@@ -31,7 +33,7 @@ OUR CHRISTIAN LIFE AND MINISTRY MEETING ASSIGNMENT
 {% endblock %}
 {% block content %}
   {% set nodes = [] %}
-  {% for meeting in meetings if meeting.n_mtyp == "1" %}
+  {% for meeting in meetings %}
   {% for node in [meeting] + meeting.iter_all()|list
      if node.selected and node.n_name %}
   {% set student = students|selectattr("s_name", "eq", node.n_name)|first %}

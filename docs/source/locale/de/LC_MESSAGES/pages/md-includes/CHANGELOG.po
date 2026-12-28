@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 16:50+0100\n"
+"POT-Creation-Date: 2026-12-28 16:21+0100\n"
 "PO-Revision-Date: 2026-12-25 13:50+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language: de\n"
@@ -59,6 +59,12 @@ msgstr "Benutzeroberfläche in Portugiesisch und Türkisch."
 
 msgid "Edit meeting models directly in the model manager."
 msgstr "Zusammenkunftsvorlagen direkt im Vorlagenmanager bearbeiten."
+
+msgid "Share meeting models as files; some common ones are supplied."
+msgstr "Zusammenkunftsvorlagen als Dateien weitergeben; einige gängige sind dabei."
+
+msgid "Print templates define their purpose; only suitable ones are offered."
+msgstr "Druckvorlagen legen ihren Zweck fest; nur passende werden angeboten."
 
 msgid "Changed"
 msgstr "Geändert"
@@ -153,6 +159,9 @@ msgstr "Teilnehmerverwaltung: Die Druckvorlage ist wählbar, auch aus den eigene
 
 msgid "Context menus show the print commands directly, without a submenu."
 msgstr "Kontextmenüs zeigen die Druckbefehle direkt, ohne Untermenü."
+
+msgid "Paste dialogs reopen with their values if the position isn't allowed."
+msgstr "Einfügedialoge öffnen sich mit ihren Werten erneut, wenn die Position nicht erlaubt ist."
 
 msgid "Removed"
 msgstr "Entfernt"
@@ -1991,4 +2000,10 @@ msgstr ""
 
 #~ msgid "Search field for filtering topics in the Topic catalog."
 #~ msgstr ""
+
+#~ msgid "Weekend Meeting as built-in type with a meeting model to use or copy."
+#~ msgstr ""
+#~ "Zusammenkunft am Wochenende als Standardtyp, "
+#~ "mit einer Vorlage zum Verwenden oder "
+#~ "Kopieren."
 
