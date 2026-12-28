@@ -118,6 +118,21 @@ def test_invalid_file_is_refused(
         modelfile.read_model(write(tmp_path / "a.json", **data))
 
 
+def test_types_are_trimmed_and_empty_ones_dropped(tmp_path: Path) -> None:
+    parts = [{"assignment_type": " "}, {"assignment_type": " Service "}]
+    path = write(tmp_path / "a.json", type=" Duty ", parts=parts)
+    model = modelfile.read_model(path)[1]
+    assert model.mtyp == "Duty"
+    assert [child.typ for child in model.children] == [0, "Service"]
+    assert modelfile.read_model(write(path, type=""))[1].mtyp == 0
+
+
+def test_byte_order_mark_is_ignored(tmp_path: Path) -> None:
+    path = write(tmp_path / "a.json")
+    path.write_bytes(b"\xef\xbb\xbf" + path.read_bytes())
+    assert modelfile.read_model(path)[0] == "A"
+
+
 @pytest.mark.parametrize("text", ["", "[]", "\x80", "[" * 200_000])
 def test_other_file_is_refused(tmp_path: Path, text: str) -> None:
     path = tmp_path / "a.json"

@@ -83,13 +83,14 @@ def _get_type(
 ) -> int | str:
     """Return a type of the file: a ``builtin`` one or a translated name.
 
+    An empty name means no type, like 0.
     Raise :exc:`ValueError` if it is invalid.
     """
     if type(value) is int:
         if value and value not in builtin:
             raise ValueError(f"Unknown type: {value!r}")
         return value
-    return _get_text(value, texts)
+    return _get_text(value, texts).strip() or 0
 
 
 def _get_list(value: object) -> list[object]:
@@ -142,7 +143,9 @@ def _load(path: Path) -> Data:
 
     Raise :exc:`ValueError` if it is invalid.
     """
-    data = json.loads(path.read_text(encoding="utf-8"))
+    text = path.read_text(encoding="utf-8")
+    # Some editors on Windows add a byte order mark
+    data = json.loads(text.removeprefix("\ufeff"))
     if not isinstance(data, dict) or data.get("format") != FORMAT:
         raise ValueError("This is no file with a meeting model.")
     if _get_number(data.get("version")) > VERSION:
