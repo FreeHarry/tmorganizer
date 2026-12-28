@@ -175,6 +175,41 @@ templates of the `meeting_tree`. If you delete or
 rename a template, the meeting type and all corresponding assignments are
 updated as well.
 
+A copy keeps the meeting type of its original.
+
+You can share meeting templates as files: ``Export`` saves each selected one to
+its own file, without names of students and comments. ``Import`` adds templates
+from files or a supplied one: Duty Roster, Memorial or Weekend Meeting.
+
+Supplied templates are added in the language of the app; those from files
+usually keep the language of their author. To translate one, rename it and edit
+its nodes.
+
+To share a template in several languages, open its file in a text editor and add
+``translations`` before ``parts``:
+
+.. code-block:: json
+
+   {
+     "format": "tmorganizer-model",
+     "version": 1,
+     "name": "Duty Roster",
+     "translations": {
+       "Duty Roster": {"de": "Dienstplan", "tr": "Görev çizelgesi"},
+       "Service": {"tr": "Hizmet"}
+     },
+     "parts": [
+       {"title": "Audio", "assignment_type": "Service"},
+       {"title": "Video", "assignment_type": "Service"}
+     ]
+   }
+
+- Each text of the file is listed once, exactly as it is written there. Its
+  translations apply wherever it occurs as name, title, scheme or type.
+- The languages are ``en``, ``de``, ``pt_PT`` and ``tr``.
+- ``Import`` uses the language of the app. A text without a translation stays as
+  it is.
+
 To modify a meeting template, double-click it. In its own tree you can edit,
 add, move, duplicate and delete the nodes with the buttons or, as in the
 `meeting_tree`, with the context menu and the `shortcuts`. The changes are saved

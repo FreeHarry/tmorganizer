@@ -99,16 +99,11 @@ class NodePanel(wx.Panel):
             True,
             wx.Point(pos.x + 200, pos.y + 50),
         )
-        if dlg.ShowModal() != wx.ID_OK:
-            dlg.Destroy()
-            return
-        dlg.Destroy()
-
+        parentnode, ppos = self.ask_paste_reference(dlg, node)
         amount = dlg.get_amount()
         inodetype = dlg.get_ntyp()
-        pmode = dlg.get_pmode()
         nodetitle = dlg.get_title()
-        parentnode, ppos = self.get_paste_reference(node, pmode, True)
+        dlg.Destroy()
         if parentnode is None or ppos is None or inodetype is None:
             return
 
@@ -251,13 +246,8 @@ class NodePanel(wx.Panel):
         dlg = pastedlg.PasteDialog(
             self, _("Paste"), msg, False, wx.Point(pos.x + 200, pos.y + 50)
         )
-        if dlg.ShowModal() != wx.ID_OK:
-            dlg.Destroy()
-            return
+        parentnode, ppos = self.ask_paste_reference(dlg, node)
         dlg.Destroy()
-
-        pmode = dlg.get_pmode()
-        parentnode, ppos = self.get_paste_reference(node, pmode, True)
         if parentnode is None or ppos is None:
             return
 
@@ -325,6 +315,22 @@ class NodePanel(wx.Panel):
         self.copybuf = None
 
     # ========== #
+
+    def ask_paste_reference(
+        self, dlg: pastedlg.PasteDialog, node: units.Node
+    ) -> tuple[units.Node, int] | tuple[None, None]:
+        """Show ``dlg`` until its paste mode is allowed at ``node``.
+
+        The dialog keeps its values. Return the parent and position for pasting,
+        or (`None`, `None`) if the user cancels.
+        """
+        while dlg.ShowModal() == wx.ID_OK:
+            parentnode, ppos = self.get_paste_reference(
+                node, dlg.get_pmode(), True
+            )
+            if parentnode is not None and ppos is not None:
+                return parentnode, ppos
+        return None, None
 
     def get_paste_reference(
         self,

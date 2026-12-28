@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 15:24+0100\n"
+"POT-Creation-Date: 2026-12-28 16:44+0100\n"
 "PO-Revision-Date: 2026-12-25 13:50+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language: tr\n"
@@ -39,6 +39,11 @@ msgstr "Google CSV dosyası"
 #: src/tmorganizer/conf.py
 msgid "Html file"
 msgstr "HTML dosyası"
+
+# | msgid "Add meeting model"
+#: src/tmorganizer/conf.py
+msgid "Meeting model"
+msgstr "Toplantı modeli"
 
 #: src/tmorganizer/conf.py
 msgid "Outlook Csv file"
@@ -88,6 +93,10 @@ msgstr "HHİ Program A4"
 #: src/tmorganizer/conf.py
 msgid "Weekend Meeting A4"
 msgstr "Hafta sonu ibadeti A4"
+
+#: src/tmorganizer/conf.py
+msgid "Students A4"
+msgstr "Öğrenciler A4"
 
 #: src/tmorganizer/conf.py
 msgid "Search in all"
@@ -427,6 +436,10 @@ msgid "Save pdf-file"
 msgstr "PDF dosyasını kaydet"
 
 #: src/tmorganizer/printing.py
+msgid "Printing template doesn't exist!"
+msgstr "Yazdırma şablonu mevcut değil!"
+
+#: src/tmorganizer/printing.py
 msgid "Printing status..."
 msgstr "Yazdırma durumu..."
 
@@ -438,19 +451,12 @@ msgstr "Yazdırılacak veri bulunamadı!"
 msgid "Choose printing template"
 msgstr "Yazdırma şablonu seç"
 
-#: src/tmorganizer/printing.py
-msgid "Printing template doesn't exist!"
-msgstr "Yazdırma şablonu mevcut değil!"
-
-#: src/tmorganizer/printing.py src/tmorganizer/ui/mainwin.py
-msgid "Students"
-msgstr "Öğrenciler"
-
 #: src/tmorganizer/ui/allocationlist.py
 #: src/tmorganizer/ui/dialogs/allocfilterdlg.py
 #: src/tmorganizer/ui/dialogs/conflictdlg.py
 #: src/tmorganizer/ui/dialogs/nameeditdlg.py
-#: src/tmorganizer/ui/dialogs/studentimportdlg.py src/tmorganizer/ui/studentlist.py
+#: src/tmorganizer/ui/dialogs/studentimportdlg.py
+#: src/tmorganizer/ui/manager/mmodelmanager.py src/tmorganizer/ui/studentlist.py
 msgid "Name"
 msgstr "İsim"
 
@@ -1559,7 +1565,6 @@ msgstr "Ek seçenekleri göster/gizle"
 
 #: src/tmorganizer/ui/dialogs/printdlg.py src/tmorganizer/ui/mainwin.py
 #: src/tmorganizer/ui/manager/nodemanager.py
-#: src/tmorganizer/ui/manager/studentmanager.py
 #: src/tmorganizer/ui/panels/schedulepanel.py
 msgid "Print"
 msgstr "Yazdır"
@@ -2048,6 +2053,10 @@ msgid "Topic catalogue..."
 msgstr "Konu kataloğu..."
 
 #: src/tmorganizer/ui/mainwin.py
+msgid "Students"
+msgstr "Öğrenciler"
+
+#: src/tmorganizer/ui/mainwin.py
 msgid "Absences..."
 msgstr "Yokluklar..."
 
@@ -2152,6 +2161,7 @@ msgid "About"
 msgstr "Hakkında"
 
 #: src/tmorganizer/ui/mainwin.py src/tmorganizer/ui/manager/nodemanager.py
+#: src/tmorganizer/ui/manager/studentmanager.py
 #: src/tmorganizer/ui/panels/schedulepanel.py
 msgid "Print..."
 msgstr "Yazdır..."
@@ -2296,6 +2306,7 @@ msgstr "Bu TMO projesi zaten var. Üzerine yazılsın mı?"
 
 #: src/tmorganizer/ui/mainwin.py src/tmorganizer/ui/manager/absencemanager.py
 #: src/tmorganizer/ui/manager/blockermanager.py
+#: src/tmorganizer/ui/manager/mmodelmanager.py
 #: src/tmorganizer/ui/panels/schedulepanel.py
 msgid "Overwrite?"
 msgstr "Üzerine yazılsın mı?"
@@ -2768,6 +2779,11 @@ msgstr "Toplantı modeli yöneticisi"
 msgid "Add new meeting model"
 msgstr "Yeni toplantı modeli ekle"
 
+# | msgid "Add meeting model"
+#: src/tmorganizer/ui/manager/mmodelmanager.py
+msgid "Copy meeting model"
+msgstr "Toplantı modelini kopyala"
+
 #: src/tmorganizer/ui/manager/mmodelmanager.py
 msgid "Rename meeting model"
 msgstr "Toplantı modelini yeniden adlandır"
@@ -2776,13 +2792,24 @@ msgstr "Toplantı modelini yeniden adlandır"
 msgid "Delete meeting models"
 msgstr "Toplantı modellerini sil"
 
+# | msgid "Edit meeting model"
+#: src/tmorganizer/ui/manager/mmodelmanager.py
+msgid "Import meeting model"
+msgstr "Toplantı modelini içe aktar"
+
+# | msgid "Edit meeting model"
+#: src/tmorganizer/ui/manager/mmodelmanager.py
+msgid "Export meeting models"
+msgstr "Toplantı modellerini dışa aktar"
+
 #: src/tmorganizer/ui/manager/mmodelmanager.py
 msgid "Add model"
 msgstr "Model ekle"
 
+# | msgid "Pdf file"
 #: src/tmorganizer/ui/manager/mmodelmanager.py
-msgid "Rename model type"
-msgstr "Model türünü yeniden adlandır"
+msgid "From file..."
+msgstr "Dosyadan..."
 
 #: src/tmorganizer/ui/manager/mmodelmanager.py
 #, python-brace-format
@@ -2794,6 +2821,15 @@ msgstr[1] "{num} model silinsin mi?"
 #: src/tmorganizer/ui/manager/mmodelmanager.py
 msgid "Delete?"
 msgstr "Silinsin mi?"
+
+# | msgid "Edit meeting model"
+#: src/tmorganizer/ui/manager/mmodelmanager.py
+msgid "Export meeting model"
+msgstr "Toplantı modelini dışa aktar"
+
+#: src/tmorganizer/ui/manager/mmodelmanager.py
+msgid "These files exist already:"
+msgstr "Bu dosyalar zaten var:"
 
 #: src/tmorganizer/ui/manager/nodemanager.py
 msgid "All open"
@@ -2981,10 +3017,6 @@ msgstr "Kısaltmalar oluşturulsun mu?"
 #: src/tmorganizer/ui/manager/studentmanager.py
 msgid "Print Students"
 msgstr "Öğrencileri yazdır"
-
-#: src/tmorganizer/ui/manager/studentmanager.py
-msgid "Students A4"
-msgstr "Öğrenciler A4"
 
 #: src/tmorganizer/ui/manager/studentmanager.py
 msgid "Import from Google Csv-files"

@@ -11,7 +11,7 @@ from ablib.ui import theme
 from wx.adv import BitmapComboBox, DatePickerCtrl, TimePickerCtrl
 
 from tmorganizer import conf, ui
-from tmorganizer.core import units
+from tmorganizer.core import modelfile, units
 from tmorganizer.ui import imglib
 from tmorganizer.ui.dialogs import checkdlg
 from tmorganizer.utils import ubase
@@ -68,15 +68,21 @@ class AddMeetingDialog(wx.Dialog):
         self.cur_mweeks = [0]
         self.cur_wdays = [pydt_start.weekday()]
 
+        # Offer those of the project first
+        models = conf.get_active_project().mmodels.models
+        self.default_models = {
+            name: mnode
+            for name, mnode in modelfile.get_default_models().items()
+            if name not in models
+        }
+
         stbox1 = wx.StaticBox(self, -1, _("Model"))
         theme.set_fg(stbox1, "FG_COLOR_TITLE")
 
         self.cmb1 = BitmapComboBox(stbox1, -1, "")
         bmp = imglib.bundle(r"mnode")
-        for name, _node in sorted(
-            conf.get_active_project().mmodels.models.items()
-        ):
-            self.cmb1.Append(str(name), bmp)
+        for name in (*sorted(models), *self.default_models):
+            self.cmb1.Append(name, bmp)
         self.cmb1.SetSelection(0)
 
         #
@@ -370,9 +376,11 @@ class AddMeetingDialog(wx.Dialog):
             dlg.ShowModal()
             return
 
-        # Update meeting models if a new meeting model was entered.
-        if name not in conf.get_active_project().mmodels.models:
-            conf.get_active_project().mmodels.models[name] = mmodel
+        # Add a new or a default meeting model to the project.
+        project = conf.get_active_project()
+        if name not in project.mmodels.models:
+            project.mmodels.models[name] = mmodel
+            project.properties["categories"].add_atypes(mmodel)
             self.is_modify = True  # mark modification
 
         self.close_window(evt, wx.ID_OK)
@@ -418,6 +426,8 @@ class AddMeetingDialog(wx.Dialog):
         name = self.cmb1.GetValue()
         if not name:
             item = (None, None)
+        elif name in self.default_models:
+            item = (name, self.default_models[name])
         elif name in conf.get_active_project().mmodels.models:
             item = (name, conf.get_active_project().mmodels.models[name])
         else:
@@ -548,13 +558,12 @@ class AddMeetingDialog(wx.Dialog):
     def get_new_meetings(self) -> list[units.MNode]:
         """Return copies of the model at the chosen dates."""
         meetings = []
-        name, mmodel = self.get_mmodel_item()
-        if name and mmodel:
+        mmodel = self.get_mmodel_item()[1]
+        if mmodel:
             # Generate new meetings
             for dt in self.get_dates():
                 meeting = mmodel.get_deepcopy()
                 meeting.dt = dt
-                meeting.mtyp = name
                 meetings.append(meeting)
 
         return meetings

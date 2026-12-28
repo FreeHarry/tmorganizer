@@ -1,0 +1,40 @@
+{
+  "format": "tmorganizer-model",
+  "version": 1,
+  "name": "Memorial",
+  "translations": {
+    "Memorial": {
+      "de": "Gedächtnismahl",
+      "pt_PT": "Celebração",
+      "tr": "Anma Yemeği"
+    },
+    "Song ??? and Prayer": {
+      "de": "Lied ??? und Gebet",
+      "pt_PT": "Cântico ??? e oração",
+      "tr": "İlahi ??? ve dua"
+    },
+    "Memorial Talk": {
+      "de": "Gedächtnismahlfeier",
+      "pt_PT": "Discurso da Celebração",
+      "tr": "Anma Yemeği konuşması"
+    }
+  },
+  "assignment_type": 2,
+  "parts": [
+    {
+      "title": "Song ??? and Prayer",
+      "assignment_type": 1,
+      "length": 5
+    },
+    {
+      "title": "Memorial Talk",
+      "assignment_type": 3,
+      "length": 45
+    },
+    {
+      "title": "Song ??? and Prayer",
+      "assignment_type": 1,
+      "length": 5
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "tmorganizer-model",
+  "version": 1,
+  "name": "Duty Roster",
+  "translations": {
+    "Duty Roster": {
+      "de": "Dienstplan",
+      "pt_PT": "Escala de serviço",
+      "tr": "Görev çizelgesi"
+    },
+    "Auditorium Attendant": {
+      "de": "Saalordner",
+      "pt_PT": "Indicador do auditório",
+      "tr": "Salon görevlisi"
+    },
+    "Service": {
+      "de": "Service",
+      "pt_PT": "Serviço",
+      "tr": "Hizmet"
+    },
+    "Entrance Attendant": {
+      "de": "Eingangsordner",
+      "pt_PT": "Indicador da entrada",
+      "tr": "Giriş görevlisi"
+    },
+    "Audio Operator": {
+      "de": "Tonregie Audio",
+      "pt_PT": "Operador de áudio",
+      "tr": "Ses görevlisi"
+    },
+    "Media Operator": {
+      "de": "Tonregie Medien",
+      "pt_PT": "Operador de multimédia",
+      "tr": "Medya görevlisi"
+    }
+  },
+  "parts": [
+    {
+      "title": "Auditorium Attendant",
+      "assignment_type": "Service"
+    },
+    {
+      "title": "Entrance Attendant",
+      "assignment_type": "Service"
+    },
+    {
+      "title": "Audio Operator",
+      "assignment_type": "Service"
+    },
+    {
+      "title": "Media Operator",
+      "assignment_type": "Service"
+    }
+  ]
+}

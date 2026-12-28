@@ -259,7 +259,7 @@ class SchedulePanel(nodepanel.NodePanel):
 
         dlg = addmeetingdlg.AddMeetingDialog(self, dlow, dhigh)
         if dlg.ShowModal() == wx.ID_OK:
-            mmodel_name = dlg.get_mmodel_item()[0]
+            mmodel = dlg.get_mmodel_item()[1]
             meetings = dlg.get_new_meetings()
             if dlg.is_modify:
                 # If a new meeting model was added within the dialog.
@@ -274,7 +274,9 @@ class SchedulePanel(nodepanel.NodePanel):
                     new_meetings.append(meeting)
                     conf.get_active_project().meetings.set(meeting)
 
-            self.parent.update_meeting_context(mmodel_name)
+            self.parent.update_meeting_context(
+                mmodel.get_mtyp_str() if mmodel else None
+            )
             if new_meetings:
                 self.parent.update_main_view()
                 self.scheduletree.select_to_data(new_meetings)
@@ -318,14 +320,14 @@ class SchedulePanel(nodepanel.NodePanel):
             checkbox=_("Without student dependent attributes"),
         )
         if dlg.ShowModal() == wx.ID_OK:
-            mtyp = dlg.get_value()
+            name = dlg.get_value()
             clearnames = dlg.get_check_box1_value()
 
             # Name conflict message
-            exist = mtyp in conf.get_active_project().mmodels.models
+            exist = name in conf.get_active_project().mmodels.models
             if exist:
                 msg = _("The model '{typ}' exists already.\nOverwrite?").format(
-                    typ=mtyp
+                    typ=name
                 )
                 msgdlg = wx.MessageDialog(
                     self,
@@ -339,7 +341,8 @@ class SchedulePanel(nodepanel.NodePanel):
 
             newmnode = node.get_deepcopy()
             newmnode.dt = conf.MIN_OUT_DATE
-            newmnode.mtyp = mtyp
+            if not node.mtyp or isinstance(node.mtyp, str):
+                newmnode.mtyp = name
 
             if clearnames:
                 newmnode.clear()
@@ -347,7 +350,7 @@ class SchedulePanel(nodepanel.NodePanel):
                     node.clear()
 
             # Connect and update
-            conf.get_active_project().mmodels.models[mtyp] = newmnode
+            conf.get_active_project().mmodels.models[name] = newmnode
             self.parent.set_modify(True)
 
             if not exist:

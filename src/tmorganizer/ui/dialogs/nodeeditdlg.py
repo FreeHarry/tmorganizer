@@ -688,7 +688,7 @@ class Description(wx.Panel):
         curtyp = self.node.get_mtyp()
         defaults = conf.MEETING_TYPES
         self.mtypes = [0, *sorted(defaults)]
-        self.mtypes.extend(sorted(conf.get_active_project().mmodels.models))
+        self.mtypes.extend(conf.get_active_project().mmodels.get_types())
         if curtyp not in self.mtypes:
             self.mtypes.append(curtyp)
 

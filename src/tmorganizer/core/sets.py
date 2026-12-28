@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import datetime
+import itertools
+import re
 from typing import TYPE_CHECKING, Literal, overload
 
 from tmorganizer import conf
@@ -594,16 +596,35 @@ class Meetings:
                 node.replace_assistant(oldname, newname)
         self.__core_buf_upd_queue.update((1, 2))
 
+    def change_type(
+        self, oldtype: units.MeetingType, newtype: units.MeetingType
+    ) -> None:
+        """Change the type of all meetings with ``oldtype``.
+
+        A meeting keeps it if one with ``newtype`` exists at the same time.
+        """
+        idns = {meeting.get_id() for meeting in self}
+        for meeting in self:
+            # Date and type identify a meeting; a second one would be lost
+            if meeting.mtyp == oldtype and (meeting.dt, newtype) not in idns:
+                meeting.mtyp = newtype
+                idns.add(meeting.get_id())
+        self.update_core_buffers()
+
 
 # ============================================================================ #
 # Meeting models
 
 
 class MeetingModels:
-    """Meeting models by meeting type; templates for new meetings."""
+    """The user's meeting models by name; templates for new meetings.
+
+    Several models can have the same meeting type. A user-defined type has the
+    name of the model it was created with.
+    """
 
     def __init__(self) -> None:
-        # like {meeting typ: meeting, ..}
+        # like {name: meeting, ..}
         self.models: dict[str, units.MNode] = {}
 
     def __iter__(self) -> Iterator[units.Node]:
@@ -621,6 +642,24 @@ class MeetingModels:
     def iter_meetings(self) -> Iterator[units.MNode]:
         """Iterate through all models."""
         yield from self.models.values()
+
+    def get_types(self) -> list[str]:
+        """Return the user-defined meeting types, sorted."""
+        mtyps = {m.mtyp for m in self.models.values()}
+        return sorted(t for t in mtyps if isinstance(t, str))
+
+    def get_copy_name(self, name: str) -> str:
+        """Return ``name`` with the next free counter, e.g. 'Duty (2)'."""
+        base = re.sub(r" \(\d+\)$", "", name)
+        return next(
+            new
+            for i in itertools.count(2)
+            if (new := f"{base} ({i})") not in self.models
+        )
+
+    def get_free_name(self, name: str) -> str:
+        """Return ``name``, if necessary with a counter."""
+        return self.get_copy_name(name) if name in self.models else name
 
     def change_name(self, oldname: units.Name, newname: units.Name) -> None:
         """Change the student and assistant name in all models and subnodes.
@@ -677,6 +716,17 @@ class MeetingBlocker:
                 while start <= end:
                     self._flat_blockers[(mtyp, start)] = comment
                     start += single_day_span
+
+    def change_type(
+        self, oldtype: units.MeetingType, newtype: units.MeetingType
+    ) -> None:
+        """Move the blockers of ``oldtype``; an existing one wins."""
+        for block_id in list(self.blockers):
+            mtyp, start, end = block_id
+            if mtyp == oldtype:
+                comment = self.blockers.pop(block_id)
+                self.blockers.setdefault((newtype, start, end), comment)
+        self.update_core_buffers()
 
     def get_blocker(
         self, mtyp: int | str | None, date: datetime.date

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 15:24+0100\n"
+"POT-Creation-Date: 2026-12-28 16:44+0100\n"
 "PO-Revision-Date: 2026-12-25 13:50+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language: pt_PT\n"
@@ -39,6 +39,11 @@ msgstr "Ficheiro CSV do Google"
 #: src/tmorganizer/conf.py
 msgid "Html file"
 msgstr "Ficheiro HTML"
+
+# | msgid "Add meeting model"
+#: src/tmorganizer/conf.py
+msgid "Meeting model"
+msgstr "Modelo de reunião"
 
 #: src/tmorganizer/conf.py
 msgid "Outlook Csv file"
@@ -88,6 +93,10 @@ msgstr "RVM Programa A4"
 #: src/tmorganizer/conf.py
 msgid "Weekend Meeting A4"
 msgstr "Reunião de fim de semana A4"
+
+#: src/tmorganizer/conf.py
+msgid "Students A4"
+msgstr "Estudantes A4"
 
 #: src/tmorganizer/conf.py
 msgid "Search in all"
@@ -427,6 +436,10 @@ msgid "Save pdf-file"
 msgstr "Guardar ficheiro PDF"
 
 #: src/tmorganizer/printing.py
+msgid "Printing template doesn't exist!"
+msgstr "O modelo de impressão não existe!"
+
+#: src/tmorganizer/printing.py
 msgid "Printing status..."
 msgstr "Estado da impressão..."
 
@@ -438,19 +451,12 @@ msgstr "Não foram encontrados dados para imprimir!"
 msgid "Choose printing template"
 msgstr "Escolher modelo de impressão"
 
-#: src/tmorganizer/printing.py
-msgid "Printing template doesn't exist!"
-msgstr "O modelo de impressão não existe!"
-
-#: src/tmorganizer/printing.py src/tmorganizer/ui/mainwin.py
-msgid "Students"
-msgstr "Estudantes"
-
 #: src/tmorganizer/ui/allocationlist.py
 #: src/tmorganizer/ui/dialogs/allocfilterdlg.py
 #: src/tmorganizer/ui/dialogs/conflictdlg.py
 #: src/tmorganizer/ui/dialogs/nameeditdlg.py
-#: src/tmorganizer/ui/dialogs/studentimportdlg.py src/tmorganizer/ui/studentlist.py
+#: src/tmorganizer/ui/dialogs/studentimportdlg.py
+#: src/tmorganizer/ui/manager/mmodelmanager.py src/tmorganizer/ui/studentlist.py
 msgid "Name"
 msgstr "Nome"
 
@@ -1559,7 +1565,6 @@ msgstr "Mostrar/ocultar opções adicionais"
 
 #: src/tmorganizer/ui/dialogs/printdlg.py src/tmorganizer/ui/mainwin.py
 #: src/tmorganizer/ui/manager/nodemanager.py
-#: src/tmorganizer/ui/manager/studentmanager.py
 #: src/tmorganizer/ui/panels/schedulepanel.py
 msgid "Print"
 msgstr "Imprimir"
@@ -2048,6 +2053,10 @@ msgid "Topic catalogue..."
 msgstr "Catálogo de temas..."
 
 #: src/tmorganizer/ui/mainwin.py
+msgid "Students"
+msgstr "Estudantes"
+
+#: src/tmorganizer/ui/mainwin.py
 msgid "Absences..."
 msgstr "Ausências..."
 
@@ -2152,6 +2161,7 @@ msgid "About"
 msgstr "Acerca de"
 
 #: src/tmorganizer/ui/mainwin.py src/tmorganizer/ui/manager/nodemanager.py
+#: src/tmorganizer/ui/manager/studentmanager.py
 #: src/tmorganizer/ui/panels/schedulepanel.py
 msgid "Print..."
 msgstr "Imprimir..."
@@ -2296,6 +2306,7 @@ msgstr "Este projeto TMO já existe. Substituir?"
 
 #: src/tmorganizer/ui/mainwin.py src/tmorganizer/ui/manager/absencemanager.py
 #: src/tmorganizer/ui/manager/blockermanager.py
+#: src/tmorganizer/ui/manager/mmodelmanager.py
 #: src/tmorganizer/ui/panels/schedulepanel.py
 msgid "Overwrite?"
 msgstr "Substituir?"
@@ -2768,6 +2779,11 @@ msgstr "Gestor de modelos de reunião"
 msgid "Add new meeting model"
 msgstr "Adicionar novo modelo de reunião"
 
+# | msgid "Add meeting model"
+#: src/tmorganizer/ui/manager/mmodelmanager.py
+msgid "Copy meeting model"
+msgstr "Copiar modelo de reunião"
+
 #: src/tmorganizer/ui/manager/mmodelmanager.py
 msgid "Rename meeting model"
 msgstr "Mudar o nome do modelo de reunião"
@@ -2776,13 +2792,24 @@ msgstr "Mudar o nome do modelo de reunião"
 msgid "Delete meeting models"
 msgstr "Eliminar modelos de reunião"
 
+# | msgid "Edit meeting model"
+#: src/tmorganizer/ui/manager/mmodelmanager.py
+msgid "Import meeting model"
+msgstr "Importar modelo de reunião"
+
+# | msgid "Edit meeting model"
+#: src/tmorganizer/ui/manager/mmodelmanager.py
+msgid "Export meeting models"
+msgstr "Exportar modelos de reunião"
+
 #: src/tmorganizer/ui/manager/mmodelmanager.py
 msgid "Add model"
 msgstr "Adicionar modelo"
 
+# | msgid "Pdf file"
 #: src/tmorganizer/ui/manager/mmodelmanager.py
-msgid "Rename model type"
-msgstr "Mudar o nome do tipo de modelo"
+msgid "From file..."
+msgstr "De um ficheiro..."
 
 #: src/tmorganizer/ui/manager/mmodelmanager.py
 #, python-brace-format
@@ -2794,6 +2821,15 @@ msgstr[1] "Eliminar {num} modelos?"
 #: src/tmorganizer/ui/manager/mmodelmanager.py
 msgid "Delete?"
 msgstr "Eliminar?"
+
+# | msgid "Edit meeting model"
+#: src/tmorganizer/ui/manager/mmodelmanager.py
+msgid "Export meeting model"
+msgstr "Exportar modelo de reunião"
+
+#: src/tmorganizer/ui/manager/mmodelmanager.py
+msgid "These files exist already:"
+msgstr "Estes ficheiros já existem:"
 
 #: src/tmorganizer/ui/manager/nodemanager.py
 msgid "All open"
@@ -2981,10 +3017,6 @@ msgstr "Gerar abreviaturas?"
 #: src/tmorganizer/ui/manager/studentmanager.py
 msgid "Print Students"
 msgstr "Imprimir estudantes"
-
-#: src/tmorganizer/ui/manager/studentmanager.py
-msgid "Students A4"
-msgstr "Estudantes A4"
 
 #: src/tmorganizer/ui/manager/studentmanager.py
 msgid "Import from Google Csv-files"

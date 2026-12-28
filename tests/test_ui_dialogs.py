@@ -359,6 +359,45 @@ def test_weekly_dates_include_the_last_week(
     assert [d.day for d in dlg.get_dates()] == [7, *days]
 
 
+def test_new_meetings_get_the_type_of_the_model(
+    mainframe: mainwin.BaseFrame, modals: Modals
+) -> None:
+    models = conf.get_active_project().mmodels.models
+    models["Mine"] = units.MNode(title="Own")
+    models["Mine"].mtyp = factory.WEEKEND
+    dlg = addmeetingdlg.AddMeetingDialog(mainframe.schedulepanel)
+    supplied = ["Duty Roster", "Memorial", "Weekend Meeting"]
+    assert dlg.cmb1.GetStrings() == [factory.MODEL, "Mine", *supplied]
+    for name, mtyp, title in (
+        ("Weekend Meeting", factory.WEEKEND, ""),
+        ("Mine", factory.WEEKEND, "Own"),
+        (factory.MODEL, factory.MODEL, "Isaiah 1-2"),
+        ("Brand new", "Brand new", ""),
+    ):
+        dlg.cmb1.SetValue(name)
+        meeting = dlg.get_new_meetings()[0]
+        assert (meeting.mtyp, meeting.title) == (mtyp, title)
+
+    evt = fake(wx.CommandEvent, GetId=wx.ID_OK)
+    dlg.cmb1.SetValue("Weekend Meeting")
+    dlg.commit(evt)
+    assert dlg.is_modify
+    assert len(models["Weekend Meeting"].children) == 3
+    dlg = addmeetingdlg.AddMeetingDialog(mainframe.schedulepanel)
+    assert dlg.cmb1.GetStrings().count("Weekend Meeting") == 1
+
+
+def test_supplied_model_adds_its_assignment_types(
+    mainframe: mainwin.BaseFrame,
+) -> None:
+    atypes = conf.get_active_project().properties["categories"].atypes
+    assert "Service" not in atypes
+    dlg = addmeetingdlg.AddMeetingDialog(mainframe.schedulepanel)
+    dlg.cmb1.SetValue("Duty Roster")
+    dlg.commit(fake(wx.CommandEvent, GetId=wx.ID_OK))
+    assert atypes["Service"] == 1
+
+
 def test_properties_topics_empty(
     frame: wx.Frame, proj: project.Project, modals: Modals
 ) -> None:

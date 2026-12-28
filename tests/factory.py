@@ -9,7 +9,7 @@ LMM = 1
 FIRST_MEETING = datetime.datetime(2026, 11, 2, 19, 0)
 WEEKS = 12
 BLOCKED_WEEK = 5
-WEEKEND = "Weekend"
+WEEKEND = "Weekend Meeting"
 MODEL = "Midweek"  # models get user names, never type ids
 
 STUDENTS = [

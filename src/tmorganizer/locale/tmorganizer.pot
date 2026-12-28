@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 15:24+0100\n"
+"POT-Creation-Date: 2026-12-28 16:44+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -30,6 +30,10 @@ msgstr ""
 
 #: src/tmorganizer/conf.py
 msgid "Html file"
+msgstr ""
+
+#: src/tmorganizer/conf.py
+msgid "Meeting model"
 msgstr ""
 
 #: src/tmorganizer/conf.py
@@ -79,6 +83,10 @@ msgstr ""
 
 #: src/tmorganizer/conf.py
 msgid "Weekend Meeting A4"
+msgstr ""
+
+#: src/tmorganizer/conf.py
+msgid "Students A4"
 msgstr ""
 
 #: src/tmorganizer/conf.py
@@ -407,6 +415,10 @@ msgid "Save pdf-file"
 msgstr ""
 
 #: src/tmorganizer/printing.py
+msgid "Printing template doesn't exist!"
+msgstr ""
+
+#: src/tmorganizer/printing.py
 msgid "Printing status..."
 msgstr ""
 
@@ -418,19 +430,12 @@ msgstr ""
 msgid "Choose printing template"
 msgstr ""
 
-#: src/tmorganizer/printing.py
-msgid "Printing template doesn't exist!"
-msgstr ""
-
-#: src/tmorganizer/printing.py src/tmorganizer/ui/mainwin.py
-msgid "Students"
-msgstr ""
-
 #: src/tmorganizer/ui/allocationlist.py
 #: src/tmorganizer/ui/dialogs/allocfilterdlg.py
 #: src/tmorganizer/ui/dialogs/conflictdlg.py
 #: src/tmorganizer/ui/dialogs/nameeditdlg.py
-#: src/tmorganizer/ui/dialogs/studentimportdlg.py src/tmorganizer/ui/studentlist.py
+#: src/tmorganizer/ui/dialogs/studentimportdlg.py
+#: src/tmorganizer/ui/manager/mmodelmanager.py src/tmorganizer/ui/studentlist.py
 msgid "Name"
 msgstr ""
 
@@ -1513,7 +1518,6 @@ msgstr ""
 
 #: src/tmorganizer/ui/dialogs/printdlg.py src/tmorganizer/ui/mainwin.py
 #: src/tmorganizer/ui/manager/nodemanager.py
-#: src/tmorganizer/ui/manager/studentmanager.py
 #: src/tmorganizer/ui/panels/schedulepanel.py
 msgid "Print"
 msgstr ""
@@ -2000,6 +2004,10 @@ msgid "Topic catalogue..."
 msgstr ""
 
 #: src/tmorganizer/ui/mainwin.py
+msgid "Students"
+msgstr ""
+
+#: src/tmorganizer/ui/mainwin.py
 msgid "Absences..."
 msgstr ""
 
@@ -2104,6 +2112,7 @@ msgid "About"
 msgstr ""
 
 #: src/tmorganizer/ui/mainwin.py src/tmorganizer/ui/manager/nodemanager.py
+#: src/tmorganizer/ui/manager/studentmanager.py
 #: src/tmorganizer/ui/panels/schedulepanel.py
 msgid "Print..."
 msgstr ""
@@ -2240,6 +2249,7 @@ msgstr ""
 
 #: src/tmorganizer/ui/mainwin.py src/tmorganizer/ui/manager/absencemanager.py
 #: src/tmorganizer/ui/manager/blockermanager.py
+#: src/tmorganizer/ui/manager/mmodelmanager.py
 #: src/tmorganizer/ui/panels/schedulepanel.py
 msgid "Overwrite?"
 msgstr ""
@@ -2689,6 +2699,10 @@ msgid "Add new meeting model"
 msgstr ""
 
 #: src/tmorganizer/ui/manager/mmodelmanager.py
+msgid "Copy meeting model"
+msgstr ""
+
+#: src/tmorganizer/ui/manager/mmodelmanager.py
 msgid "Rename meeting model"
 msgstr ""
 
@@ -2697,11 +2711,19 @@ msgid "Delete meeting models"
 msgstr ""
 
 #: src/tmorganizer/ui/manager/mmodelmanager.py
+msgid "Import meeting model"
+msgstr ""
+
+#: src/tmorganizer/ui/manager/mmodelmanager.py
+msgid "Export meeting models"
+msgstr ""
+
+#: src/tmorganizer/ui/manager/mmodelmanager.py
 msgid "Add model"
 msgstr ""
 
 #: src/tmorganizer/ui/manager/mmodelmanager.py
-msgid "Rename model type"
+msgid "From file..."
 msgstr ""
 
 #: src/tmorganizer/ui/manager/mmodelmanager.py
@@ -2713,6 +2735,14 @@ msgstr[1] ""
 
 #: src/tmorganizer/ui/manager/mmodelmanager.py
 msgid "Delete?"
+msgstr ""
+
+#: src/tmorganizer/ui/manager/mmodelmanager.py
+msgid "Export meeting model"
+msgstr ""
+
+#: src/tmorganizer/ui/manager/mmodelmanager.py
+msgid "These files exist already:"
 msgstr ""
 
 #: src/tmorganizer/ui/manager/nodemanager.py
@@ -2900,10 +2930,6 @@ msgstr ""
 
 #: src/tmorganizer/ui/manager/studentmanager.py
 msgid "Print Students"
-msgstr ""
-
-#: src/tmorganizer/ui/manager/studentmanager.py
-msgid "Students A4"
 msgstr ""
 
 #: src/tmorganizer/ui/manager/studentmanager.py

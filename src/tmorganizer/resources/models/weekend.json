@@ -1,0 +1,46 @@
+{
+  "format": "tmorganizer-model",
+  "version": 1,
+  "name": "Weekend Meeting",
+  "translations": {
+    "Weekend Meeting": {
+      "de": "Zusammenkunft am Wochenende",
+      "pt_PT": "Reunião de fim de semana",
+      "tr": "Hafta sonu ibadeti"
+    },
+    "Song ??? and Prayer": {
+      "de": "Lied ??? und Gebet",
+      "pt_PT": "Cântico ??? e oração",
+      "tr": "İlahi ??? ve dua"
+    },
+    "Topic": {
+      "de": "Thema",
+      "pt_PT": "Tema",
+      "tr": "Konu"
+    },
+    "Watchtower Reader": {
+      "de": "WT-Leser",
+      "pt_PT": "Leitor de A Sentinela",
+      "tr": "Gözcü Kulesi Okuyucusu"
+    }
+  },
+  "assignment_type": 2,
+  "parts": [
+    {
+      "title": "Song ??? and Prayer",
+      "assignment_type": 1,
+      "length": 5
+    },
+    {
+      "title": "Topic",
+      "assignment_type": 3,
+      "length": 30,
+      "gap": 5
+    },
+    {
+      "title": "Watchtower Reader",
+      "assignment_type": 8,
+      "length": 60
+    }
+  ]
+}

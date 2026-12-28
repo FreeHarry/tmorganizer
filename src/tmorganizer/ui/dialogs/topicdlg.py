@@ -303,7 +303,7 @@ class TopicChoiceDialog(wx.Dialog):
         """Fill the meeting context box with the meeting types and models."""
         defaults = conf.MEETING_TYPES
         self.mtypes = [0, *sorted(defaults)]
-        self.mtypes.extend(sorted(conf.get_active_project().mmodels.models))
+        self.mtypes.extend(conf.get_active_project().mmodels.get_types())
 
         items = [str(defaults.get(t, t) or _("All")) for t in self.mtypes]
 

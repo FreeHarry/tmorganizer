@@ -133,6 +133,20 @@ def test_save_as_meeting_model(
     modals.push(answer(name_it), wx.ID_NO)
     panel.save_as_meeting_model(None)
     assert modals.titles()[-1].startswith("Overwrite?")
+    assert model.mtyp == factory.LMM  # a built-in type stays
+
+
+def test_own_meeting_type_becomes_the_name_of_its_model(
+    mainframe: mainwin.BaseFrame, modals: Modals
+) -> None:
+    meeting = week(0)[0]
+    assert isinstance(meeting, units.MNode)
+    meeting.mtyp = "Memorial"
+    select(mainframe, meeting)
+    modals.push(wx.ID_OK)
+    panel_of(mainframe).save_as_meeting_model(None)
+    model = conf.get_active_project().mmodels.models["Memorial"]
+    assert model.mtyp == "Memorial"
 
 
 def test_add_new_meetings(mainframe: mainwin.BaseFrame, modals: Modals) -> None:
@@ -161,9 +175,41 @@ def test_paste_new_nodes(mainframe: mainwin.BaseFrame, modals: Modals) -> None:
     select(mainframe, week(1)[4])
     modals.push(answer(paste_in))
     panel.paste_new_nodes(None)
-    assert modals.titles()[-1] == (
+    assert modals.titles()[-2] == (
         "Information: Chosen paste mode not allowed on this position!"
     )
+
+
+def test_paste_dialog_returns_with_its_values(
+    mainframe: mainwin.BaseFrame, modals: Modals
+) -> None:
+    panel = panel_of(mainframe)
+    part = week(1)[4]
+    folder = part.parent
+    assert folder
+    count = len(folder.children)
+
+    def paste_in(dlg: wx.Dialog) -> None:
+        assert isinstance(dlg, pastedlg.PasteDialog)
+        dlg.tc1.SetValue("Extra part")
+        dlg.sc1.SetValue(2)
+        dlg.cmb1.SetSelection(0)
+        dlg.commit(fake(wx.CommandEvent, GetEventObject=dlg.b1_in))
+
+    def paste_after(dlg: wx.Dialog) -> None:
+        assert isinstance(dlg, pastedlg.PasteDialog)
+        dlg.commit(fake(wx.CommandEvent, GetEventObject=dlg.b1_after))
+
+    select(mainframe, part)
+    modals.push(answer(paste_in), wx.ID_OK, answer(paste_after))
+    panel.paste_new_nodes(None)
+    pastes = [d for d in modals.shown if isinstance(d, pastedlg.PasteDialog)]
+    assert len(pastes) == 2
+    assert pastes[0] is pastes[1]
+    new = folder.children[part.pos + 1 : part.pos + 3]
+    assert [n.title for n in new] == ["Extra part"] * 2
+    assert all(isinstance(n, units.FNode) for n in new)
+    assert len(folder.children) == count + 2
 
 
 def test_clear_and_delete(mainframe: mainwin.BaseFrame, modals: Modals) -> None:

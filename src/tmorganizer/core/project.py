@@ -1016,6 +1016,12 @@ class Categories:
         """Return the current active assistant types."""
         return {t: v for t, v in self.asstypes.items() if v}
 
+    def add_atypes(self, model: units.MNode) -> None:
+        """Add the user-defined assignment types of ``model``, if missing."""
+        for node in (model, *model.iter_all()):
+            if isinstance(node.typ, str):
+                self.atypes.setdefault(node.typ, 1)
+
 
 class Studies(dict[str, list[str]]):
     """Study names per study source."""

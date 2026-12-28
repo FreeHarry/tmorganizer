@@ -2,6 +2,7 @@
 
 import datetime
 from collections.abc import Callable
+from pathlib import Path
 from unittest import mock
 
 import pytest
@@ -11,7 +12,7 @@ import wx.adv
 from tests import factory
 from tests.conftest import Evt, Modals, fake, flush_events
 from tmorganizer import conf
-from tmorganizer.core import project, units
+from tmorganizer.core import modelfile, project, units
 from tmorganizer.ui.dialogs import (
     absenceeditdlg,
     blockereditdlg,
@@ -418,6 +419,169 @@ def test_arrow_double_click_copies_date(
     assert dlg.sbmp1.GetBitmap().IsOk()
     dlg.sbmp1.ProcessWindowEvent(wx.MouseEvent(wx.wxEVT_LEFT_DCLICK))
     assert dlg.get_end_date() == DAY
+
+
+def open_manager(frame: wx.Frame, name: str) -> mmodelmanager.MModelManager:
+    """Return the model manager with model ``name`` selected."""
+    dlg = mmodelmanager.MModelManager(frame)
+    flush_events()
+    dlg.modellist.select_all(False)
+    dlg.modellist.select_by_function(lambda d: d[0] == name)
+    return dlg
+
+
+def test_copied_model_keeps_the_type(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    dlg = open_manager(frame, factory.MODEL)
+    # A used name is refused and asked for again
+    modals.push(rename_to(factory.MODEL), wx.ID_OK, rename_to("Short"))
+    dlg.copy_item(None)
+    assert len(modals.shown) == 3  # no editor
+    copy = proj.mmodels.models["Short"]
+    assert copy is not proj.mmodels.models[factory.MODEL]
+    assert copy.mtyp == factory.MODEL
+    assert proj.mmodels.get_types() == [factory.MODEL]
+    dlg.modellist.select_all(False)
+    dlg.copy_item(None)
+    assert len(modals.shown) == 3
+
+
+def test_renaming_a_type_changes_its_copies(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    models = proj.mmodels.models
+    models["Copy"] = models[factory.MODEL].get_deepcopy()
+    meeting = units.MNode(datetime.datetime(2027, 5, 8, 10))
+    meeting.mtyp = factory.MODEL
+    proj.meetings.set(meeting)
+
+    modals.push(rename_to("Short"))
+    open_manager(frame, "Copy").rename_item(None)
+    assert meeting.mtyp == models["Short"].mtyp == factory.MODEL
+
+    modals.push(rename_to("New type"))
+    open_manager(frame, factory.MODEL).rename_item(None)
+    assert {m.mtyp for m in models.values()} == {"New type"}
+    assert meeting.mtyp == "New type"
+    assert proj.meetings.has(meeting)
+
+
+def test_type_is_deleted_with_its_last_model(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    models = proj.mmodels.models
+    models["Copy"] = models[factory.MODEL].get_deepcopy()
+    meeting = units.MNode(datetime.datetime(2027, 5, 8, 10))
+    meeting.mtyp = factory.MODEL
+    proj.meetings.set(meeting)
+    for name, mtyp in ((factory.MODEL, factory.MODEL), ("Copy", 0)):
+        modals.push(wx.ID_YES)
+        open_manager(frame, name).delete_items(None)
+        assert meeting.mtyp == mtyp
+    assert not models
+
+
+def test_model_with_builtin_type_leaves_the_meetings_alone(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    model = proj.mmodels.models[factory.MODEL]
+    model.mtyp = factory.LMM
+    mtyps = [m.mtyp for m in proj.meetings]
+    blockers = proj.mblocker.blockers.copy()
+    dlg = open_manager(frame, factory.MODEL)
+    modals.push(rename_to("Short"), wx.ID_YES)
+    dlg.rename_item(None)
+    assert proj.mmodels.models == {"Short": model}
+    assert model.mtyp == factory.LMM
+    dlg.delete_items(None)
+    assert not proj.mmodels.models
+    assert [m.mtyp for m in proj.meetings] == mtyps
+    assert proj.mblocker.blockers == blockers
+
+
+def test_supplied_model_is_added_as_own_one(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    dlg = open_manager(frame, factory.MODEL)
+    for name in ("Weekend Meeting", "Weekend Meeting (2)"):
+        modals.pick("Weekend Meeting")
+        dlg.import_item(None)
+        model = proj.mmodels.models[name]
+        assert (model.mtyp, len(model.children)) == ("Weekend Meeting", 3)
+    assert modals.menus[-1][:3] == [
+        "Duty Roster",
+        "Memorial",
+        "Weekend Meeting",
+    ]
+    assert dlg.is_modify
+
+
+def test_models_are_shared_as_files(
+    frame: wx.Frame, proj: project.Project, modals: Modals, tmp_path: Path
+) -> None:
+    path = tmp_path / "model.json"
+    proj.mmodels.models[factory.MODEL].children[0].typ = "Service"
+    dlg = open_manager(frame, factory.MODEL)
+    modals.choose(path)
+    dlg.export_items(None)
+    modals.pick("From file...")
+    modals.choose(path)
+    dlg.import_item(None)
+    copy = proj.mmodels.models[f"{factory.MODEL} (2)"]
+    assert copy.mtyp == factory.MODEL
+    assert proj.properties["categories"].atypes["Service"] == 1
+
+    path.write_text("[]", encoding="utf-8")
+    modals.choose(path)
+    dlg.import_files(None)
+    assert modals.titles()[-1].startswith("Error")
+    assert len(proj.mmodels.models) == 2
+    modals.choose(tmp_path / "missing" / "model.json")
+    dlg.export_items(None)
+    assert modals.titles()[-1].startswith("Error")
+
+
+def test_several_models_are_exported_into_a_folder(
+    frame: wx.Frame, proj: project.Project, modals: Modals, tmp_path: Path
+) -> None:
+    for name in ("Talk: A", "Talk? A"):
+        proj.mmodels.models[name] = units.MNode()
+    dlg = mmodelmanager.MModelManager(frame)
+    flush_events()
+    dlg.modellist.select_by_function(lambda d: d[0].startswith("Talk"))
+    dlg.export_items(None)  # cancelled
+    assert not list(tmp_path.glob("*.json"))
+    modals.choose(tmp_path)
+    dlg.export_items(None)
+    paths = [tmp_path / "Talk_ A.json", tmp_path / "Talk_ A (2).json"]
+    names = {modelfile.read_model(path)[0] for path in paths}
+    assert names == {"Talk: A", "Talk? A"}
+
+    paths[0].write_text("old", encoding="utf-8")
+    modals.choose(tmp_path)
+    modals.push(wx.ID_NO)
+    dlg.export_items(None)
+    assert modals.titles()[-1].startswith("Overwrite?: These files exist")
+    assert paths[0].read_text(encoding="utf-8") == "old"
+    modals.choose(tmp_path)
+    modals.push(wx.ID_YES)
+    dlg.export_items(None)
+    assert modelfile.read_model(paths[0])[0] in names
+
+
+def test_editing_a_model_keeps_its_type(
+    frame: wx.Frame, proj: project.Project, modals: Modals
+) -> None:
+    def change(dlg: wx.Dialog) -> int:
+        assert isinstance(dlg, mmodeleditdlg.MModelEditDialog)
+        dlg.get_model().mtyp = factory.WEEKEND
+        dlg.panel.nodes_changed()
+        return wx.ID_OK
+
+    modals.push(change)
+    assert mmodelmanager.MModelManager(frame).edit_model(factory.MODEL)
+    assert proj.mmodels.models[factory.MODEL].mtyp == factory.MODEL
 
 
 def test_deleted_models_keep_meetings_at_the_same_time(
