@@ -18,12 +18,15 @@ from tmorganizer import PKG_INFO, conf, i18n, printing, templating
 from tmorganizer.core import project, units
 from tmorganizer.ui.dialogs import checkdlg, printdlg
 
-CONVERTER = """#!/bin/sh
-printf '%s\\n' "$@" > "$0.args"
-echo "first line"
-echo "converting" >&2
-for out; do :; done
-printf '%%PDF' > "$out"
+CONVERTER = """
+import sys
+from pathlib import Path
+
+args = "\\n".join(sys.argv[1:])
+Path(__file__).with_suffix(".args").write_text(args, encoding="utf-8")
+print("first line")
+print("converting", file=sys.stderr)
+Path(sys.argv[-1]).write_bytes(b"%PDF")
 """
 VALUES = {"project": {"p_cdt_iso": "2026-11-01T10:00:00"}, "meetings": []}
 
@@ -48,9 +51,8 @@ def user_templates(tmp_path: Path) -> Path:
 def script(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     """Install a fake converter; it stores its arguments beside it."""
     path = tmp_path / "converter"
-    path.write_text(CONVERTER, encoding="utf-8")
-    path.chmod(0o755)
-    monkeypatch.setattr(printing, "get_converter", lambda: [str(path)])
+    program = factory.write_program(path, CONVERTER)
+    monkeypatch.setattr(printing, "get_converter", lambda: [str(program)])
     return path
 
 
@@ -101,6 +103,7 @@ def choose_template(
 
 
 def test_get_converter(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(printing, "os", SimpleNamespace(name="posix"))
     command = printing.get_converter()
     assert command[0] == sys.executable
     assert command[-1] == "weasyprint"
@@ -279,8 +282,8 @@ def test_print_failed_conversion_keeps_old_pdf(
     show_status: bool,
 ) -> None:
     conf.opt["print/showStatus"] = show_status
-    script.write_text(
-        "#!/bin/sh\necho start\necho No font\nexit 1\n", encoding="utf-8"
+    factory.write_program(
+        script, "print('start')\nprint('No font')\nraise SystemExit(1)"
     )
     out = tmp_path / "old.pdf"
     out.write_bytes(b"old")
@@ -551,7 +554,7 @@ def test_status_window_is_modal_in_modal_dialogs(
 ) -> None:
     conf.opt["print/showStatus"] = True
     if fails:
-        script.write_text("#!/bin/sh\nexit 1\n", encoding="utf-8")
+        factory.write_program(script, "raise SystemExit(1)")
     manager = wx.Dialog(frame)
     monkeypatch.setattr(manager, "IsModal", lambda: True)
     printer = printing.PrintStudents(frame, "x", [])

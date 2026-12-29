@@ -10,15 +10,24 @@ import threading
 import time
 import traceback
 from collections import deque
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Sequence
 from pathlib import Path
 from types import TracebackType
 from typing import Any, cast
 
 # The app writes below home, config and temp dirs, partly at import time;
 # point them all to a throwaway root before anything imports the app.
-ROOT = Path(tempfile.mkdtemp(prefix="tmo-tests-")).absolute()
-for _var in ("HOME", "XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_STATE_HOME"):
+# Resolved, as the temp dir may be a link or a short name on Windows.
+ROOT = Path(tempfile.mkdtemp(prefix="tmo-tests-")).resolve()
+for _var in (
+    "HOME",
+    "XDG_CONFIG_HOME",
+    "XDG_DATA_HOME",
+    "XDG_STATE_HOME",
+    "USERPROFILE",
+    "APPDATA",
+    "LOCALAPPDATA",
+):
     (ROOT / _var.lower()).mkdir()
     os.environ[_var] = str(ROOT / _var.lower())
 (ROOT / "tmp").mkdir()
@@ -40,9 +49,9 @@ PROCESS_EVENTS = {"os.system", "os.exec", "os.posix_spawn", "os.spawn"}
 def _writable(path: str | bytes | os.PathLike[str] | int) -> bool:
     if isinstance(path, int):
         return True  # a file descriptor; opened and checked before
-    full = Path(os.path.abspath(os.fsdecode(path)))  # noqa: PTH100 - no I/O
-    if full == Path(os.devnull):
+    if Path(os.fsdecode(path)) == Path(os.devnull):
         return True
+    full = Path(os.path.abspath(os.fsdecode(path)))  # noqa: PTH100 - no I/O
     if full.parent.name == "__pycache__" and ".pyc" in full.name:
         return True  # bytecode cache of an import
     return any(full.is_relative_to(root) for root in WRITABLE)
@@ -69,10 +78,19 @@ def _targets(event: str, args: tuple[Any, ...]) -> list[Any]:
     return []
 
 
+def _get_program(command: str | Sequence[object]) -> object:
+    """Return the program of a command; Windows reports a string."""
+    if not isinstance(command, str):
+        return command[0]
+    if command.startswith('"'):
+        return command[1:].partition('"')[0]
+    return command.partition(" ")[0]
+
+
 def _launches(event: str, args: tuple[Any, ...]) -> list[Any]:
     """Return the programs an audit event starts, except temp ones."""
     if event == "subprocess.Popen":
-        program = args[0] or args[1][0]
+        program = args[0] or _get_program(args[1])
     elif event in PROCESS_EVENTS or event == "os.startfile":
         program = args[0]
     else:

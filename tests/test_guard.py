@@ -1,5 +1,6 @@
 """Tests for the write guard of conftest; probes use nonexistent paths only."""
 
+import contextlib
 import os
 import shutil
 import subprocess
@@ -10,7 +11,15 @@ from pathlib import Path
 import pytest
 import wx
 
-from tests.conftest import GUARD_VIOLATIONS, REPO, ROOT, Modals
+from tests import factory
+from tests.conftest import (
+    GUARD_VIOLATIONS,
+    REPO,
+    ROOT,
+    Modals,
+    _get_program,
+)
+from tmorganizer import conf
 from tmorganizer.utils import ubase
 
 PROBE = REPO / "no-such-guard-probe"
@@ -56,18 +65,31 @@ def test_guard_blocks_repo_writes(action: Callable[[], object]) -> None:
     ],
 )
 def test_guard_blocks_programs(action: Callable[[], object]) -> None:
-    try:
-        with pytest.raises(PermissionError, match="start programs"):
-            action()
-    finally:
-        GUARD_VIOLATIONS.clear()
+    # On Windows, 'webbrowser' catches the error itself
+    with contextlib.suppress(PermissionError):
+        action()
+    violations = GUARD_VIOLATIONS[:]
+    GUARD_VIOLATIONS.clear()
+    assert violations
+    assert all("start programs" in v for v in violations)
+
+
+@pytest.mark.parametrize(
+    ("command", "program"),
+    [
+        (["a b", "c"], "a b"),
+        ('"a b" c', "a b"),
+        ("a b", "a"),
+        ("a", "a"),
+    ],
+)
+def test_guard_finds_program(command: str | list[str], program: str) -> None:
+    assert _get_program(command) == program
 
 
 def test_guard_allows_temp_programs(tmp_path: Path) -> None:
-    script = tmp_path / "ok"
-    script.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
-    script.chmod(0o755)
-    assert subprocess.run([script], check=False).returncode == 0
+    program = factory.write_program(tmp_path / "ok", "raise SystemExit(3)")
+    assert subprocess.run([program], check=False).returncode == 3
 
 
 def test_guard_allows_temp_writes(tmp_path: Path) -> None:
@@ -83,7 +105,7 @@ def test_environment_is_isolated() -> None:
         REPO
     )
     assert Path.home().is_relative_to(ROOT)
-    assert Path(os.environ["XDG_CONFIG_HOME"]).is_relative_to(ROOT)
+    assert conf.CONFIGDIR_USER.is_relative_to(ROOT)
 
 
 def test_unscripted_dialog_path_raises(modals: Modals) -> None:

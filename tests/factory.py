@@ -1,6 +1,8 @@
-"""Build a small fictional project for tests."""
+"""Build a small fictional project and fake programs for tests."""
 
 import datetime
+import os
+import sys
 from pathlib import Path
 
 from tmorganizer.core import project, units
@@ -40,6 +42,24 @@ def kind[T](value: object, cls: type[T]) -> T:
     """Return ``value``; fail the test if it is no ``cls``."""
     assert isinstance(value, cls)
     return value
+
+
+def write_program(path: Path, source: str) -> Path:
+    """Write a program that runs the Python ``source``; return its path.
+
+    The code is in ``path`` with the suffix ``.py``.
+    """
+    code = path.with_suffix(".py")
+    code.write_text(source, encoding="utf-8")
+    # -S: no site-packages, whose coverage hook could print something
+    command = f'"{sys.executable}" -I -S "{code}"'
+    if os.name == "nt":
+        path = path.with_suffix(".bat")
+        path.write_text(f"@{command} %*\n", encoding="utf-8")
+    else:
+        path.write_text(f'#!/bin/sh\nexec {command} "$@"\n', encoding="utf-8")
+        path.chmod(0o755)
+    return path
 
 
 def make_students() -> list[units.Student]:
