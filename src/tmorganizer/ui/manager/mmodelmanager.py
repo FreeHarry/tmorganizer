@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING, override
 import wx
 from ablib.ui.scaling import dlu
 
-from tmorganizer import conf, ui
+from tmorganizer import conf, i18n, ui
 from tmorganizer.core import mmodelfile, units
 from tmorganizer.ui import baselist, imglib
 from tmorganizer.ui.dialogs import mmodeleditdlg, renamedlg
@@ -272,7 +272,7 @@ class MModelManager(wx.Dialog):
             for path, (name, mnode) in zip(paths, mmodels, strict=False):
                 mmodelfile.write_mmodel(path, name, mnode)
         except OSError as err:
-            self.show_error(str(err))
+            self.show_error(_("Export failed with error:") + f"\n{err}")
 
     def rename_item(self, evt: wx.CommandEvent | None) -> None:
         """Rename the selected model.
@@ -384,7 +384,9 @@ class MModelManager(wx.Dialog):
             file = mmodelfile.MModelFile(path)
             mmodel = file.get_mmodel()
         except (OSError, ValueError) as err:
-            self.show_error(str(err))
+            self.show_error(
+                _("Import failed with error:") + f"\n{i18n.get_error_text(err)}"
+            )
             return
         project = conf.get_active_project()
         name = project.mmodels.get_free_name(file.name)

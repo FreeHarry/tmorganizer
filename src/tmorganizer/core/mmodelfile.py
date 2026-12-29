@@ -12,11 +12,12 @@ import json
 import re
 from pathlib import Path
 
-from tmorganizer import conf
+from tmorganizer import conf, i18n
 from tmorganizer.core import units
 
 FORMAT = "tmorganizer-meeting-model"
 VERSION = 1
+TOO_DEEP = i18n.TrText("The file has too many levels.")
 
 type Data = dict[str, object]
 type Texts = dict[str, str]  # {text of the file or language: translation}
@@ -132,7 +133,7 @@ class MModelFile:
         try:
             self._data = self._load()
         except RecursionError as err:
-            raise ValueError("The file has too many levels.") from err
+            raise ValueError(TOO_DEEP) from err
         translations = self._get_translations()
         self._texts: Texts = {
             text: texts[conf.GUI_LANGUAGE]
@@ -143,7 +144,7 @@ class MModelFile:
         name = _get_plain_text(self._data.get("name"))
         self.name = self._get_text(name).strip()
         if not self.name:
-            raise ValueError("The meeting model has no name.")
+            raise ValueError(i18n.TrText("Meeting model has no name."))
         # The name with all its translations
         self.names = frozenset({name, *translations.get(name, {}).values()})
 
@@ -158,9 +159,13 @@ class MModelFile:
         # Some editors on Windows add a byte order mark
         data = json.loads(text.removeprefix("\ufeff"))
         if not isinstance(data, dict) or data.get("format") != FORMAT:
-            raise ValueError("This is no file with a meeting model.")
+            raise ValueError(
+                i18n.TrText("This is no file with a meeting model.")
+            )
         if _get_number(data.get("version")) > VERSION:
-            raise ValueError("The file needs a newer version of the app.")
+            raise ValueError(
+                i18n.TrText("The file needs a newer version of the app.")
+            )
         return data
 
     def _get_translations(self) -> dict[str, Texts]:
@@ -226,7 +231,11 @@ class MModelFile:
                 or isinstance(node.parent, units.JNode)
                 or len(node.children) == 2
             ):
-                raise ValueError(f"Too many levels or rooms: {node.title!r}")
+                raise ValueError(
+                    i18n.TrText(
+                        "Too many levels or rooms: '{title}'", title=node.title
+                    )
+                )
             child = units.FNode() if is_section else units.JNode()
             node.add_child(child)
             self._fill_node(child, part)
@@ -245,7 +254,7 @@ class MModelFile:
         try:
             self._fill_node(mmodel, self._data)
         except RecursionError as err:
-            raise ValueError("The file has too many levels.") from err
+            raise ValueError(TOO_DEEP) from err
         return mmodel
 
 

@@ -9,6 +9,7 @@ import runpy
 import subprocess
 import sys
 import threading
+import traceback
 from pathlib import Path
 
 import keyring
@@ -268,6 +269,28 @@ def test_system_locale_is_checked(monkeypatch: pytest.MonkeyPatch) -> None:
     assert i18n.has_system_locale("de")
     assert not i18n.has_system_locale("tr")
     assert not i18n.has_system_locale("xx-unknown")
+
+
+@pytest.mark.parametrize("name", ["a.epub", "{file}.epub", "{", "%s"])
+def test_error_text_is_english_for_logs_and_translated_for_users(
+    monkeypatch: pytest.MonkeyPatch, name: str
+) -> None:
+    monkeypatch.setitem(
+        i18n.__dict__, "_", {"Bad file '{file}'": "Datei '{file}' defekt"}.get
+    )
+    err = ValueError(i18n.TrText("Bad file '{file}'", file=name))
+    assert str(err) == f"Bad file '{name}'"
+    assert traceback.format_exception(err) == [
+        f"ValueError: Bad file '{name}'\n"
+    ]
+    assert i18n.get_error_text(err) == f"Datei '{name}' defekt"
+
+
+def test_other_errors_keep_their_text() -> None:
+    assert i18n.get_error_text(ValueError("internal")) == "internal"
+    assert i18n.get_error_text(ValueError()) == ""
+    err = PermissionError(13, "denied", "a.tmo")
+    assert i18n.get_error_text(err) == str(err)
 
 
 def test_conf_colours_resolve_and_unknown_fails() -> None:

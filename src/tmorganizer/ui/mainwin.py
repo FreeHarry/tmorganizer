@@ -1769,7 +1769,11 @@ class BaseFrame(wx.Frame):
         except Exception as err:
             logger.exception("Student import error")
             msgdlg = wx.MessageDialog(
-                self, f"{err}", _("Import error"), wx.OK | wx.ICON_ERROR
+                self,
+                _("Import failed with error:")
+                + f"\n{i18n.get_error_text(err)}",
+                _("Import error"),
+                wx.OK | wx.ICON_ERROR,
             )
             msgdlg.ShowModal()
             return
@@ -1933,7 +1937,8 @@ class BaseFrame(wx.Frame):
                 ).format(app=PKG_INFO["title"])
                 msgdlg = wx.MessageDialog(
                     self,
-                    _("Import error:") + f"\n{err}\n\n{contact_info}",
+                    _("Import error:")
+                    + f"\n{i18n.get_error_text(err)}\n\n{contact_info}",
                     _("Import error"),
                     wx.OK | wx.ICON_ERROR,
                 )

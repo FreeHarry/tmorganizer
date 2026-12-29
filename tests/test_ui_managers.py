@@ -535,11 +535,14 @@ def test_models_are_shared_as_files(
     path.write_text("[]", encoding="utf-8")
     modals.choose(path)
     dlg.import_files(None)
-    assert modals.titles()[-1].startswith("Error")
+    assert modals.titles()[-1] == (
+        "Error: Import failed with error:\n"
+        "This is no file with a meeting model."
+    )
     assert len(proj.mmodels.models) == 2
     modals.choose(tmp_path / "missing" / "model.json")
     dlg.export_items(None)
-    assert modals.titles()[-1].startswith("Error")
+    assert modals.titles()[-1].startswith("Error: Export failed with error:\n")
 
 
 def test_exported_model_gets_a_suffix(

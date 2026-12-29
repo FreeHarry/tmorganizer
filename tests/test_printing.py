@@ -1,5 +1,6 @@
 """Tests for printing: context, template choice and the pdf converter."""
 
+import gettext
 import os
 import sys
 from collections.abc import Callable
@@ -13,7 +14,7 @@ from ablib.ui import choicedialog
 
 from tests import factory
 from tests.conftest import Evt, Modals, button_id, fake, flush_events
-from tmorganizer import conf, printing, templating
+from tmorganizer import PKG_INFO, conf, i18n, printing, templating
 from tmorganizer.core import project, units
 from tmorganizer.ui.dialogs import checkdlg, printdlg
 
@@ -262,7 +263,7 @@ def test_print_refuses_folder_as_output_path(
     (folder / "keep.txt").touch()
     conf.opt["print/outputPaths"] = {str(LIST): str(folder)}
     printer = printing.PrintTemplate(frame, "x", nodes)
-    with pytest.raises(IsADirectoryError, match="is a directory"):
+    with pytest.raises(IsADirectoryError, match="is a folder"):
         printer._print_pdf(LIST, "list", VALUES)
     assert [p.name for p in folder.iterdir()] == ["keep.txt"]
     assert converter == []
@@ -324,6 +325,27 @@ def test_print_missing_converter_shows_error(
     modals.push(choose_template("uni-tree-a4.html.jinja"))
     printing.PrintTemplate(frame, "x", nodes).print_it()
     assert modals.titles()[-1].startswith("Print error: Converter")
+
+
+def test_print_error_is_translated_but_logged_in_english(
+    frame: wx.Frame,
+    nodes: list[units.Node],
+    converter: list[str],
+    modals: Modals,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    german = gettext.translation(PKG_INFO["name"], conf.LOCALEDIR, ["de"])
+    monkeypatch.setitem(i18n.__dict__, "_", german.gettext)
+    conf.opt["print/outputPaths"] = {str(LIST): str(tmp_path)}
+    printing.PrintTemplate(frame, "x", nodes).print_it(str(LIST))
+    assert modals.titles() == [
+        f"Print error: Der Pdf-Ausgabepfad '{tmp_path}' ist ein Ordner!"
+    ]
+    assert f"Pdf output path '{tmp_path}' is a folder!" in caplog.text
+    assert "Ordner" not in caplog.text
+    assert converter == []
 
 
 def test_print_shows_errors_of_own_templates(

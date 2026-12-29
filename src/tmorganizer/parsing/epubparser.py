@@ -15,7 +15,7 @@ import zipfile
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from tmorganizer import conf
+from tmorganizer import conf, i18n
 from tmorganizer.core import units
 from tmorganizer.parsing import pbase, tpmodels_2016, tpmodels_2024, treeparser
 
@@ -561,8 +561,10 @@ class EpubImporter:
             and year_metadata != year_publication
         ):
             raise ValueError(
-                "Could not detect a unique year specification in "
-                f"file '{fbase}'!"
+                i18n.TrText(
+                    "Could not detect a unique year in file '{file}'!",
+                    file=fbase,
+                )
             )
 
         return year
@@ -589,8 +591,11 @@ class EpubImporter:
         debug(f"[CHOSEN PARSER LANG]\n{lang}")
         if tpmodel_cls is None:
             raise ValueError(
-                f"No tree parser model found for language <{lang}> of file "
-                f"'{fbase}'"
+                i18n.TrText(
+                    "The language <{lang}> of file '{file}' is not supported.",
+                    lang=lang,
+                    file=fbase,
+                )
             )
         tpmodel = tpmodel_cls()
 
@@ -638,7 +643,9 @@ class EpubImporter:
 
         # Additional checks
         if not meetings:
-            raise ValueError(f"File '{fbase}' could not be verified!")
+            raise ValueError(
+                i18n.TrText("File '{file}' could not be verified!", file=fbase)
+            )
 
         # The parser assumes that meetings in an epubfile are imported in blocks
         # of months, so check if all weeks within these month blocks were found.

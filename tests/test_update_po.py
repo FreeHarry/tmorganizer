@@ -97,8 +97,14 @@ def test_check_writes_nothing(update_po: ModuleType, po_file: Path) -> None:
     assert translate(po_file, OLD) == "Gespeichert."
 
 
+def test_error_texts_are_extracted(update_po: ModuleType) -> None:
+    catalog = update_po.extract(update_po.APP_DOMAIN)
+    assert "Invalid database file!" in catalog
+
+
 def test_poedit_finds_the_source_code(
     update_po: ModuleType, po_file: Path
 ) -> None:
     text = po_file.read_text(encoding="utf-8")
+    assert "--keyword=TrText" in text
     assert '"X-Poedit-SearchPath-0: src/tmorganizer\\n"' in text

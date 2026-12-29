@@ -48,6 +48,8 @@ Rules ruff and ty cannot enforce. Line length 80 (ruff).
 
 1. Comments, docstrings and messages in British English with correct
    grammar and spelling; fix errors in lines you touch.
+2. Keep logs in English; wrap exception messages that users can act on in
+   `i18n.TrText`, show them with `i18n.get_error_text`.
 
 ## Code
 

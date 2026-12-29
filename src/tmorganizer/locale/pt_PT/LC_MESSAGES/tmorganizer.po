@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 16:44+0100\n"
+"POT-Creation-Date: 2026-12-29 11:00+0100\n"
 "PO-Revision-Date: 2026-12-25 13:50+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language: pt_PT\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-Basepath: ../../../../..\n"
-"X-Poedit-Flags-xgettext: --keyword=pgettext:1c,2 --keyword=npgettext:1c,2,3\n"
+"X-Poedit-Flags-xgettext: --keyword=pgettext:1c,2 --keyword=npgettext:1c,2,3 --keyword=TrText\n"
 "X-Poedit-SearchPath-0: src/tmorganizer\n"
 "X-Poedit-SearchPathExcluded-0: src/tmorganizer/templating.py\n"
 "Generated-By: Babel 2.19.0\n"
@@ -303,6 +303,28 @@ msgstr[1] "{num:+d} dias"
 msgid "Overdue"
 msgstr "Em atraso"
 
+#: src/tmorganizer/core/mmodelfile.py
+msgid "The file has too many levels."
+msgstr "O ficheiro tem demasiados níveis."
+
+#: src/tmorganizer/core/mmodelfile.py src/tmorganizer/ui/dialogs/addmeetingdlg.py
+msgid "Meeting model has no name."
+msgstr "O modelo de reunião não tem nome."
+
+# | msgid "Save as meeting model"
+#: src/tmorganizer/core/mmodelfile.py
+msgid "This is no file with a meeting model."
+msgstr "Este ficheiro não contém um modelo de reunião."
+
+#: src/tmorganizer/core/mmodelfile.py
+msgid "The file needs a newer version of the app."
+msgstr "O ficheiro requer uma versão mais recente da aplicação."
+
+#: src/tmorganizer/core/mmodelfile.py
+#, python-brace-format
+msgid "Too many levels or rooms: '{title}'"
+msgstr "Demasiados níveis ou salas: '{title}'"
+
 #: src/tmorganizer/core/project.py
 msgid "Chairman"
 msgstr "Presidente"
@@ -316,6 +338,10 @@ msgid "Assistant"
 msgstr "Ajudante"
 
 #: src/tmorganizer/core/project.py
+msgid "Invalid database file!"
+msgstr "Ficheiro de base de dados inválido!"
+
+#: src/tmorganizer/core/project.py
 msgid "Project opening error"
 msgstr "Erro ao abrir o projeto"
 
@@ -326,6 +352,24 @@ msgstr "Erro ao ler o projeto"
 #: src/tmorganizer/core/project.py
 msgid "Project writing error"
 msgstr "Erro ao gravar o projeto"
+
+#: src/tmorganizer/core/project.py
+#, python-brace-format
+msgid ""
+"The database version seems to be outdated or corrupted.\n"
+"In important cases, please contact the author of {app} for support!"
+msgstr ""
+"A versão da base de dados parece estar desatualizada ou danificada.\n"
+"Em casos importantes, contacte o autor de {app} para obter ajuda!"
+
+#: src/tmorganizer/core/project.py
+#, python-brace-format
+msgid ""
+"Database version is newer than application version.\n"
+"Please update to the latest {app} version!"
+msgstr ""
+"A versão da base de dados é mais recente do que a da aplicação.\n"
+"Atualize para a versão mais recente de {app}!"
 
 #: src/tmorganizer/core/units.py
 msgid "male"
@@ -427,6 +471,27 @@ msgstr ""
 msgid "E-mail notification report"
 msgstr "Relatório das notificações por e-mail"
 
+#: src/tmorganizer/parsing/epubparser.py
+#, python-brace-format
+msgid "Could not detect a unique year in file '{file}'!"
+msgstr "Não foi possível detetar um ano único no ficheiro '{file}'!"
+
+#: src/tmorganizer/parsing/epubparser.py
+#, python-brace-format
+msgid "The language <{lang}> of file '{file}' is not supported."
+msgstr "O idioma <{lang}> do ficheiro '{file}' não é suportado."
+
+#: src/tmorganizer/parsing/epubparser.py
+#, python-brace-format
+msgid "File '{file}' could not be verified!"
+msgstr "Não foi possível verificar o ficheiro '{file}'!"
+
+# | msgid "Printing template doesn't exist!"
+#: src/tmorganizer/printing.py
+#, python-brace-format
+msgid "Converter '{path}' does not exist!"
+msgstr "O conversor '{path}' não existe!"
+
 #: src/tmorganizer/printing.py
 msgid "Print error"
 msgstr "Erro de impressão"
@@ -434,6 +499,21 @@ msgstr "Erro de impressão"
 #: src/tmorganizer/printing.py
 msgid "Save pdf-file"
 msgstr "Guardar ficheiro PDF"
+
+#: src/tmorganizer/printing.py
+#, python-brace-format
+msgid "Pdf output folder '{path}' does not exist!"
+msgstr "A pasta de destino do pdf '{path}' não existe!"
+
+#: src/tmorganizer/printing.py
+#, python-brace-format
+msgid "Pdf output path '{path}' is a folder!"
+msgstr "O caminho de destino do pdf '{path}' é uma pasta!"
+
+#: src/tmorganizer/printing.py
+#, python-brace-format
+msgid "The pdf could not be created: {error}"
+msgstr "Não foi possível criar o pdf: {error}"
 
 #: src/tmorganizer/printing.py
 msgid "Printing template doesn't exist!"
@@ -609,10 +689,6 @@ msgid "{num} meeting at {time} on {date1}"
 msgid_plural "{num} meetings at {time} between {date1} and {date2}"
 msgstr[0] "{num} reunião às {time} em {date1}"
 msgstr[1] "{num} reuniões às {time} entre {date1} e {date2}"
-
-#: src/tmorganizer/ui/dialogs/addmeetingdlg.py
-msgid "Meeting model has no name."
-msgstr "O modelo de reunião não tem nome."
 
 #: src/tmorganizer/ui/dialogs/addmeetingdlg.py
 msgid "Current configuration produces no dates!"
@@ -2354,6 +2430,11 @@ msgstr "Selecione os estudantes que quer importar ..."
 msgid "Import choice"
 msgstr "Seleção da importação"
 
+#: src/tmorganizer/ui/mainwin.py src/tmorganizer/ui/manager/mmodelmanager.py
+#: src/tmorganizer/ui/manager/studentmanager.py
+msgid "Import failed with error:"
+msgstr "A importação falhou com o erro:"
+
 #: src/tmorganizer/ui/mainwin.py src/tmorganizer/ui/manager/studentmanager.py
 msgid "Import error"
 msgstr "Erro de importação"
@@ -2811,6 +2892,11 @@ msgstr "Adicionar modelo"
 msgid "From file..."
 msgstr "De um ficheiro..."
 
+# | msgid "Import failed with error:"
+#: src/tmorganizer/ui/manager/mmodelmanager.py
+msgid "Export failed with error:"
+msgstr "A exportação falhou com o erro:"
+
 #: src/tmorganizer/ui/manager/mmodelmanager.py
 #, python-brace-format
 msgid "Delete the model?"
@@ -3033,10 +3119,6 @@ msgstr "Importar de ficheiros vCard"
 #: src/tmorganizer/ui/manager/studentmanager.py
 msgid "Import student data"
 msgstr "Importar dados de estudantes"
-
-#: src/tmorganizer/ui/manager/studentmanager.py
-msgid "Import failed with error:"
-msgstr "A importação falhou com o erro:"
 
 #: src/tmorganizer/ui/manager/studentmanager.py
 msgid "Import/update student data"

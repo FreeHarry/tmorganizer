@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 16:44+0100\n"
+"POT-Creation-Date: 2026-12-29 11:00+0100\n"
 "PO-Revision-Date: 2026-12-25 13:50+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language: tr\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-Basepath: ../../../../..\n"
-"X-Poedit-Flags-xgettext: --keyword=pgettext:1c,2 --keyword=npgettext:1c,2,3\n"
+"X-Poedit-Flags-xgettext: --keyword=pgettext:1c,2 --keyword=npgettext:1c,2,3 --keyword=TrText\n"
 "X-Poedit-SearchPath-0: src/tmorganizer\n"
 "X-Poedit-SearchPathExcluded-0: src/tmorganizer/templating.py\n"
 "Generated-By: Babel 2.19.0\n"
@@ -303,6 +303,28 @@ msgstr[1] "{num:+d} gün"
 msgid "Overdue"
 msgstr "Gecikmiş"
 
+#: src/tmorganizer/core/mmodelfile.py
+msgid "The file has too many levels."
+msgstr "Dosyada çok fazla düzey var."
+
+#: src/tmorganizer/core/mmodelfile.py src/tmorganizer/ui/dialogs/addmeetingdlg.py
+msgid "Meeting model has no name."
+msgstr "Toplantı modelinin adı yok."
+
+# | msgid "Save as meeting model"
+#: src/tmorganizer/core/mmodelfile.py
+msgid "This is no file with a meeting model."
+msgstr "Bu dosya bir toplantı modeli içermiyor."
+
+#: src/tmorganizer/core/mmodelfile.py
+msgid "The file needs a newer version of the app."
+msgstr "Dosya, uygulamanın daha yeni bir sürümünü gerektiriyor."
+
+#: src/tmorganizer/core/mmodelfile.py
+#, python-brace-format
+msgid "Too many levels or rooms: '{title}'"
+msgstr "Çok fazla düzey veya salon: '{title}'"
+
 #: src/tmorganizer/core/project.py
 msgid "Chairman"
 msgstr "Başkanlık eden"
@@ -316,6 +338,10 @@ msgid "Assistant"
 msgstr "Yardımcı"
 
 #: src/tmorganizer/core/project.py
+msgid "Invalid database file!"
+msgstr "Geçersiz veritabanı dosyası!"
+
+#: src/tmorganizer/core/project.py
 msgid "Project opening error"
 msgstr "Proje açma hatası"
 
@@ -326,6 +352,24 @@ msgstr "Proje okuma hatası"
 #: src/tmorganizer/core/project.py
 msgid "Project writing error"
 msgstr "Proje yazma hatası"
+
+#: src/tmorganizer/core/project.py
+#, python-brace-format
+msgid ""
+"The database version seems to be outdated or corrupted.\n"
+"In important cases, please contact the author of {app} for support!"
+msgstr ""
+"Veritabanı sürümü eski veya bozuk görünüyor.\n"
+"Önemli durumlarda destek için lütfen {app} yazarına başvurun!"
+
+#: src/tmorganizer/core/project.py
+#, python-brace-format
+msgid ""
+"Database version is newer than application version.\n"
+"Please update to the latest {app} version!"
+msgstr ""
+"Veritabanı sürümü uygulama sürümünden daha yeni.\n"
+"Lütfen en yeni {app} sürümüne güncelleyin!"
 
 #: src/tmorganizer/core/units.py
 msgid "male"
@@ -427,6 +471,27 @@ msgstr ""
 msgid "E-mail notification report"
 msgstr "E-posta bildirim raporu"
 
+#: src/tmorganizer/parsing/epubparser.py
+#, python-brace-format
+msgid "Could not detect a unique year in file '{file}'!"
+msgstr "'{file}' dosyasında tek bir yıl belirlenemedi!"
+
+#: src/tmorganizer/parsing/epubparser.py
+#, python-brace-format
+msgid "The language <{lang}> of file '{file}' is not supported."
+msgstr "'{file}' dosyasının dili <{lang}> desteklenmiyor."
+
+#: src/tmorganizer/parsing/epubparser.py
+#, python-brace-format
+msgid "File '{file}' could not be verified!"
+msgstr "'{file}' dosyası doğrulanamadı!"
+
+# | msgid "Printing template doesn't exist!"
+#: src/tmorganizer/printing.py
+#, python-brace-format
+msgid "Converter '{path}' does not exist!"
+msgstr "Dönüştürücü '{path}' mevcut değil!"
+
 #: src/tmorganizer/printing.py
 msgid "Print error"
 msgstr "Yazdırma hatası"
@@ -434,6 +499,21 @@ msgstr "Yazdırma hatası"
 #: src/tmorganizer/printing.py
 msgid "Save pdf-file"
 msgstr "PDF dosyasını kaydet"
+
+#: src/tmorganizer/printing.py
+#, python-brace-format
+msgid "Pdf output folder '{path}' does not exist!"
+msgstr "Pdf çıktı klasörü '{path}' mevcut değil!"
+
+#: src/tmorganizer/printing.py
+#, python-brace-format
+msgid "Pdf output path '{path}' is a folder!"
+msgstr "Pdf çıktı yolu '{path}' bir klasör!"
+
+#: src/tmorganizer/printing.py
+#, python-brace-format
+msgid "The pdf could not be created: {error}"
+msgstr "Pdf oluşturulamadı: {error}"
 
 #: src/tmorganizer/printing.py
 msgid "Printing template doesn't exist!"
@@ -609,10 +689,6 @@ msgid "{num} meeting at {time} on {date1}"
 msgid_plural "{num} meetings at {time} between {date1} and {date2}"
 msgstr[0] "{date1} tarihinde saat {time} için {num} toplantı"
 msgstr[1] "{date1} ile {date2} arasında saat {time} için {num} toplantı"
-
-#: src/tmorganizer/ui/dialogs/addmeetingdlg.py
-msgid "Meeting model has no name."
-msgstr "Toplantı modelinin adı yok."
 
 #: src/tmorganizer/ui/dialogs/addmeetingdlg.py
 msgid "Current configuration produces no dates!"
@@ -2354,6 +2430,11 @@ msgstr "İçe aktarmak istediğiniz öğrencileri seçin ..."
 msgid "Import choice"
 msgstr "İçe aktarma seçimi"
 
+#: src/tmorganizer/ui/mainwin.py src/tmorganizer/ui/manager/mmodelmanager.py
+#: src/tmorganizer/ui/manager/studentmanager.py
+msgid "Import failed with error:"
+msgstr "İçe aktarma şu hatayla başarısız oldu:"
+
 #: src/tmorganizer/ui/mainwin.py src/tmorganizer/ui/manager/studentmanager.py
 msgid "Import error"
 msgstr "İçe aktarma hatası"
@@ -2811,6 +2892,11 @@ msgstr "Model ekle"
 msgid "From file..."
 msgstr "Dosyadan..."
 
+# | msgid "Import failed with error:"
+#: src/tmorganizer/ui/manager/mmodelmanager.py
+msgid "Export failed with error:"
+msgstr "Dışa aktarma şu hatayla başarısız oldu:"
+
 #: src/tmorganizer/ui/manager/mmodelmanager.py
 #, python-brace-format
 msgid "Delete the model?"
@@ -3033,10 +3119,6 @@ msgstr "vCard dosyalarından içe aktar"
 #: src/tmorganizer/ui/manager/studentmanager.py
 msgid "Import student data"
 msgstr "Öğrenci verilerini içe aktar"
-
-#: src/tmorganizer/ui/manager/studentmanager.py
-msgid "Import failed with error:"
-msgstr "İçe aktarma şu hatayla başarısız oldu:"
 
 #: src/tmorganizer/ui/manager/studentmanager.py
 msgid "Import/update student data"

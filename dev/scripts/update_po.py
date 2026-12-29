@@ -16,7 +16,7 @@ import tempfile
 from pathlib import Path
 
 from babel.messages.catalog import Catalog, Message
-from babel.messages.extract import extract_from_file
+from babel.messages.extract import DEFAULT_KEYWORDS, extract_from_file
 from babel.messages.mofile import read_mo, write_mo
 from babel.messages.pofile import read_po, write_po
 from build_site import DOCS, LANGUAGES
@@ -30,6 +30,7 @@ LOCALE_DIR = SRC / "locale"
 SOURCE_LANG = "en"
 JINJA_OPTIONS = {"trimmed": "true", "silent": "false"}
 TEMPLATE_ENGINE = SRC / "templating.py"  # its texts belong to the templates
+KEYWORDS = {**DEFAULT_KEYWORDS, i18n.TrText.__name__: None}
 
 APP_DOMAIN = PKG_INFO["name"]
 DOMAINS = {  # {domain: header comment}
@@ -44,7 +45,8 @@ POEDIT_HEADERS = {
     "X-Poedit-SourceCharset": "UTF-8",
     "X-Poedit-Basepath": "../../../../..",
     "X-Poedit-Flags-xgettext": (
-        "--keyword=pgettext:1c,2 --keyword=npgettext:1c,2,3"
+        "--keyword=pgettext:1c,2 --keyword=npgettext:1c,2,3 "
+        f"--keyword={i18n.TrText.__name__}"
     ),
     "X-Poedit-SearchPath-0": SRC.relative_to(ROOT).as_posix(),
     "X-Poedit-SearchPathExcluded-0": (
@@ -92,7 +94,7 @@ def extract(domain: str) -> Catalog:
     for path, method, options in sources:
         location = path.relative_to(ROOT).as_posix()
         for lineno, message, comments, context in extract_from_file(
-            method, path, options=options
+            method, path, keywords=KEYWORDS, options=options
         ):
             catalog.add(
                 message,

@@ -94,7 +94,7 @@ from typing import IO, TYPE_CHECKING, Literal, NamedTuple, TypedDict, overload
 
 import wx
 
-from tmorganizer import PKG_INFO, conf
+from tmorganizer import PKG_INFO, conf, i18n
 from tmorganizer.core import sets, units
 from tmorganizer.parsing import epubparser
 from tmorganizer.utils import ubase
@@ -218,7 +218,9 @@ class Project:
 
     def __show_err_msg(self, err: Exception, title: str) -> None:
         """Show an error message with ``title`` as its caption."""
-        msgdlg = wx.MessageDialog(None, str(err), title, wx.OK | wx.ICON_ERROR)
+        msgdlg = wx.MessageDialog(
+            None, i18n.get_error_text(err), title, wx.OK | wx.ICON_ERROR
+        )
         msgdlg.ShowModal()
 
     def __get_project_info(self, mode: str, duration: float) -> str:
@@ -407,7 +409,7 @@ class Project:
                     with zipfile.ZipFile(self.fname, "r") as zfile_obj:
                         self.read_initdata(zfile_obj)
                 else:
-                    raise ValueError("Invalid database file!")
+                    raise ValueError(i18n.TrText("Invalid database file!"))
 
             # Open flag is also set when no filename was given. This allows to
             # work with a file that is not saved yet.
@@ -671,17 +673,22 @@ class Project:
             # This message appears if the version info can't be read as
             # zipfile object. Normally it indicates a db-version < 1.3
             raise ValueError(
-                "The database version seems to be "
-                "outdated or corrupted.\nIn important cases, please contact "
-                "the author of {app} for support!".format(app=PKG_INFO["title"])
+                i18n.TrText(
+                    "The database version seems to be outdated or corrupted.\n"
+                    "In important cases, please contact the author of {app} "
+                    "for support!",
+                    app=PKG_INFO["title"],
+                )
             ) from err
 
         # Check if opened database can be read with this application version
         if self.version > DATA_VERSION:
             raise ValueError(
-                "Database version is newer than "
-                "application version.\nPlease update to the latest "
-                "{app} version!".format(app=PKG_INFO["title"])
+                i18n.TrText(
+                    "Database version is newer than application version.\n"
+                    "Please update to the latest {app} version!",
+                    app=PKG_INFO["title"],
+                )
             )
 
         # Second read the database revision info

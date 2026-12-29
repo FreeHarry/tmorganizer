@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 16:44+0100\n"
+"POT-Creation-Date: 2026-12-29 11:00+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -294,6 +294,27 @@ msgstr[1] ""
 msgid "Overdue"
 msgstr ""
 
+#: src/tmorganizer/core/mmodelfile.py
+msgid "The file has too many levels."
+msgstr ""
+
+#: src/tmorganizer/core/mmodelfile.py src/tmorganizer/ui/dialogs/addmeetingdlg.py
+msgid "Meeting model has no name."
+msgstr ""
+
+#: src/tmorganizer/core/mmodelfile.py
+msgid "This is no file with a meeting model."
+msgstr ""
+
+#: src/tmorganizer/core/mmodelfile.py
+msgid "The file needs a newer version of the app."
+msgstr ""
+
+#: src/tmorganizer/core/mmodelfile.py
+#, python-brace-format
+msgid "Too many levels or rooms: '{title}'"
+msgstr ""
+
 #: src/tmorganizer/core/project.py
 msgid "Chairman"
 msgstr ""
@@ -307,6 +328,10 @@ msgid "Assistant"
 msgstr ""
 
 #: src/tmorganizer/core/project.py
+msgid "Invalid database file!"
+msgstr ""
+
+#: src/tmorganizer/core/project.py
 msgid "Project opening error"
 msgstr ""
 
@@ -316,6 +341,20 @@ msgstr ""
 
 #: src/tmorganizer/core/project.py
 msgid "Project writing error"
+msgstr ""
+
+#: src/tmorganizer/core/project.py
+#, python-brace-format
+msgid ""
+"The database version seems to be outdated or corrupted.\n"
+"In important cases, please contact the author of {app} for support!"
+msgstr ""
+
+#: src/tmorganizer/core/project.py
+#, python-brace-format
+msgid ""
+"Database version is newer than application version.\n"
+"Please update to the latest {app} version!"
 msgstr ""
 
 #: src/tmorganizer/core/units.py
@@ -406,12 +445,47 @@ msgstr ""
 msgid "E-mail notification report"
 msgstr ""
 
+#: src/tmorganizer/parsing/epubparser.py
+#, python-brace-format
+msgid "Could not detect a unique year in file '{file}'!"
+msgstr ""
+
+#: src/tmorganizer/parsing/epubparser.py
+#, python-brace-format
+msgid "The language <{lang}> of file '{file}' is not supported."
+msgstr ""
+
+#: src/tmorganizer/parsing/epubparser.py
+#, python-brace-format
+msgid "File '{file}' could not be verified!"
+msgstr ""
+
+#: src/tmorganizer/printing.py
+#, python-brace-format
+msgid "Converter '{path}' does not exist!"
+msgstr ""
+
 #: src/tmorganizer/printing.py
 msgid "Print error"
 msgstr ""
 
 #: src/tmorganizer/printing.py
 msgid "Save pdf-file"
+msgstr ""
+
+#: src/tmorganizer/printing.py
+#, python-brace-format
+msgid "Pdf output folder '{path}' does not exist!"
+msgstr ""
+
+#: src/tmorganizer/printing.py
+#, python-brace-format
+msgid "Pdf output path '{path}' is a folder!"
+msgstr ""
+
+#: src/tmorganizer/printing.py
+#, python-brace-format
+msgid "The pdf could not be created: {error}"
 msgstr ""
 
 #: src/tmorganizer/printing.py
@@ -588,10 +662,6 @@ msgid "{num} meeting at {time} on {date1}"
 msgid_plural "{num} meetings at {time} between {date1} and {date2}"
 msgstr[0] ""
 msgstr[1] ""
-
-#: src/tmorganizer/ui/dialogs/addmeetingdlg.py
-msgid "Meeting model has no name."
-msgstr ""
 
 #: src/tmorganizer/ui/dialogs/addmeetingdlg.py
 msgid "Current configuration produces no dates!"
@@ -2297,6 +2367,11 @@ msgstr ""
 msgid "Import choice"
 msgstr ""
 
+#: src/tmorganizer/ui/mainwin.py src/tmorganizer/ui/manager/mmodelmanager.py
+#: src/tmorganizer/ui/manager/studentmanager.py
+msgid "Import failed with error:"
+msgstr ""
+
 #: src/tmorganizer/ui/mainwin.py src/tmorganizer/ui/manager/studentmanager.py
 msgid "Import error"
 msgstr ""
@@ -2727,6 +2802,10 @@ msgid "From file..."
 msgstr ""
 
 #: src/tmorganizer/ui/manager/mmodelmanager.py
+msgid "Export failed with error:"
+msgstr ""
+
+#: src/tmorganizer/ui/manager/mmodelmanager.py
 #, python-brace-format
 msgid "Delete the model?"
 msgid_plural "Delete {num} models?"
@@ -2946,10 +3025,6 @@ msgstr ""
 
 #: src/tmorganizer/ui/manager/studentmanager.py
 msgid "Import student data"
-msgstr ""
-
-#: src/tmorganizer/ui/manager/studentmanager.py
-msgid "Import failed with error:"
 msgstr ""
 
 #: src/tmorganizer/ui/manager/studentmanager.py

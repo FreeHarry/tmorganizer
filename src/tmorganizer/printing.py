@@ -19,7 +19,7 @@ import ablib.ui.console
 import wx
 from ablib.ui import choicedialog
 
-from tmorganizer import conf, templating
+from tmorganizer import conf, i18n, templating
 from tmorganizer.core import sets, units
 from tmorganizer.ui.dialogs import printdlg
 from tmorganizer.utils import ubase
@@ -72,7 +72,9 @@ def get_converter() -> list[str]:
         return [sys.executable, "-P", "-m", "weasyprint"]
     if not conf.WEASYPRINT_EXE.exists():
         raise FileNotFoundError(
-            f"Converter '{conf.WEASYPRINT_EXE}' does not exist!"
+            i18n.TrText(
+                "Converter '{path}' does not exist!", path=conf.WEASYPRINT_EXE
+            )
         )
     return [str(conf.WEASYPRINT_EXE)]
 
@@ -186,8 +188,9 @@ class PrintBase[T: (units.Node, units.Student)]:
 
     def _err_message(self, err: BaseException | str) -> None:
         """Show ``err`` in an error message dialog."""
+        msg = err if isinstance(err, str) else i18n.get_error_text(err)
         msgdlg = wx.MessageDialog(
-            self.parent, str(err), _("Print error"), wx.OK | wx.ICON_ERROR
+            self.parent, msg, _("Print error"), wx.OK | wx.ICON_ERROR
         )
         msgdlg.ShowModal()
 
@@ -244,11 +247,16 @@ class PrintBase[T: (units.Node, units.Student)]:
         if pdfpath:
             if not Path(pdfpath).parent.exists():
                 raise FileNotFoundError(
-                    f"Pdf output dir '{Path(pdfpath).parent}' does not exist!"
+                    i18n.TrText(
+                        "Pdf output folder '{path}' does not exist!",
+                        path=Path(pdfpath).parent,
+                    )
                 )
             elif Path(pdfpath).is_dir():
                 raise IsADirectoryError(
-                    f"Pdf output path '{pdfpath}' is a directory!"
+                    i18n.TrText(
+                        "Pdf output path '{path}' is a folder!", path=pdfpath
+                    )
                 )
         return pdfpath
 
@@ -304,7 +312,11 @@ class PrintBase[T: (units.Node, units.Student)]:
 
         if output is not None:
             last_line = output.strip().rpartition("\n")[2]
-            raise RuntimeError(f"The pdf could not be created: {last_line}")
+            raise RuntimeError(
+                i18n.TrText(
+                    "The pdf could not be created: {error}", error=last_line
+                )
+            )
 
         # Move pdf-file from tempdir to the target dir and open it with the
         # default app.

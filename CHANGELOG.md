@@ -45,6 +45,7 @@ All notable changes to TMOrganizer will be documented in this file.
 - Student manager: choose the print template, also from the own ones.
 - Context menus show the print commands directly, without a submenu.
 - Paste dialogs reopen with their values if the position isn't allowed.
+- Error messages for users are translated.
 
 ### Removed
 - 'Save as XML file', the converter setting and own '.xsl' print templates.
