@@ -141,6 +141,7 @@ def test_scheme_uses_gui_language(
         ("{% set template_for = x %}", None),
         ("{% set meeting_types = 1 %}", None),
         ("{% set meeting_types = [[1]] %}", None),
+        ("{% set meeting_types = {[]: 1} %}", None),
         ("{% if %}", None),
     ],
 )

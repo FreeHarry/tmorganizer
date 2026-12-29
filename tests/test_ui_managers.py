@@ -542,6 +542,23 @@ def test_models_are_shared_as_files(
     assert modals.titles()[-1].startswith("Error")
 
 
+def test_exported_model_gets_a_suffix(
+    frame: wx.Frame, proj: project.Project, modals: Modals, tmp_path: Path
+) -> None:
+    path = tmp_path / "v1.2.json"
+    dlg = open_manager(frame, factory.MODEL)
+    modals.choose(tmp_path / "v1.2")
+    dlg.export_items(None)
+    assert mmodelfile.MModelFile(path).name == factory.MODEL
+
+    path.write_text("old", encoding="utf-8")
+    modals.choose(tmp_path / "v1.2")
+    modals.push(wx.ID_NO)
+    dlg.export_items(None)
+    assert modals.titles()[-1].startswith("Overwrite?")
+    assert path.read_text(encoding="utf-8") == "old"
+
+
 def test_several_models_are_exported_into_a_folder(
     frame: wx.Frame, proj: project.Project, modals: Modals, tmp_path: Path
 ) -> None:

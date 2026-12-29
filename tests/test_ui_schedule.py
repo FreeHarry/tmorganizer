@@ -149,6 +149,23 @@ def test_own_meeting_type_becomes_the_name_of_its_model(
     assert model.mtyp == "Memorial"
 
 
+def test_overwritten_model_updates_the_meeting_context(
+    mainframe: mainwin.BaseFrame, modals: Modals
+) -> None:
+    model = units.MNode()
+    model.mtyp = factory.LMM
+    conf.get_active_project().mmodels.models["Memorial"] = model
+    meeting = week(0)[0]
+    assert isinstance(meeting, units.MNode)
+    meeting.mtyp = "Memorial"
+    select(mainframe, meeting)
+    mainframe.update_meeting_context()
+    assert "Memorial" not in mainframe.mtypes
+    modals.push(wx.ID_OK, wx.ID_YES)
+    panel_of(mainframe).save_as_meeting_model(None)
+    assert "Memorial" in mainframe.mtypes
+
+
 def test_add_new_meetings(mainframe: mainwin.BaseFrame, modals: Modals) -> None:
     select(mainframe, week(8)[0])
     count = len(conf.get_active_project().meetings)

@@ -433,7 +433,7 @@ class PrintBase[T: (units.Node, units.Student)]:
 
 
 class PrintTemplate(PrintBase[units.Node]):
-    """Printing job for nodes with a meeting template."""
+    """Printing job for nodes with a print template for meetings."""
 
     def __init__(
         self,

@@ -91,7 +91,7 @@ def get_file_names(names: list[str]) -> list[str]:
     files: list[str] = []
     used: set[str] = set()
     for name in names:
-        stem = re.sub(r'[\\/:*?"<>|]', "_", name)
+        stem = re.sub(r'[\x00-\x1f\\/:*?"<>|]', "_", name)
         file = f"{stem}.json"
         count = 2
         while file.casefold() in used:

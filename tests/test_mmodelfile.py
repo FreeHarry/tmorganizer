@@ -247,8 +247,8 @@ def test_other_types_have_one_name() -> None:
     assert mmodelfile.get_type_names(1) == {1}
 
 
-@given(st.lists(st.text(alphabet="aA:/ (2)", min_size=1, max_size=6)))
+@given(st.lists(st.text(alphabet="aA:/ (2)\0\n", min_size=1, max_size=6)))
 def test_file_names_are_valid_and_differ(names: list[str]) -> None:
     files = mmodelfile.get_file_names(names)
     assert len({file.casefold() for file in files}) == len(names)
-    assert not any(char in file for file in files for char in ":/")
+    assert not any(char in file for file in files for char in ":/\0\n")

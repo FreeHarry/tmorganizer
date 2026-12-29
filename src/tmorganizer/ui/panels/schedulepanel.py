@@ -324,8 +324,7 @@ class SchedulePanel(nodepanel.NodePanel):
             clearnames = dlg.get_check_box1_value()
 
             # Name conflict message
-            exist = name in conf.get_active_project().mmodels.models
-            if exist:
+            if name in conf.get_active_project().mmodels.models:
                 msg = _("The model '{typ}' exists already.\nOverwrite?").format(
                     typ=name
                 )
@@ -352,9 +351,7 @@ class SchedulePanel(nodepanel.NodePanel):
             # Connect and update
             conf.get_active_project().mmodels.models[name] = newmnode
             self.parent.set_modify(True)
-
-            if not exist:
-                self.parent.update_meeting_context()
+            self.parent.update_meeting_context()
 
         dlg.Destroy()
 

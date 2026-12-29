@@ -471,7 +471,7 @@ class NodeManager(wx.Dialog):
     # ========== #
 
     def update_meeting_context(self, sel: str | None = None) -> None:
-        """Fill the meeting context box with the meeting types and models."""
+        """Fill the meeting context box with the meeting types."""
         defaults = conf.MEETING_TYPES
         self.mtypes = [0, *sorted(defaults)]
         self.mtypes.extend(conf.get_active_project().mmodels.get_types())

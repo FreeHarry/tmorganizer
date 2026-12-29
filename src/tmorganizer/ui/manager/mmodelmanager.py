@@ -393,17 +393,28 @@ class MModelManager(wx.Dialog):
         self.append_mmodel(name)
 
     def ask_export_file(self, file: str) -> list[Path]:
-        """Let the user choose where to save ``file``; empty if cancelled."""
+        """Let the user choose where to save ``file``.
+
+        Return its path with suffix; empty if cancelled or if an existing file
+        shall not be overwritten.
+        """
         dlg = wx.FileDialog(
             self,
             _("Export meeting model"),
             defaultFile=file,
             wildcard=ubase.get_fd_wildcards("MMODEL"),
-            style=wx.FD_SAVE | wx.FD_OVERWRITE_PROMPT,
+            style=wx.FD_SAVE,
         )
-        paths = [Path(dlg.GetPath())] if dlg.ShowModal() == wx.ID_OK else []
+        path = dlg.GetPath() if dlg.ShowModal() == wx.ID_OK else ""
         dlg.Destroy()
-        return paths
+        if not path:
+            return []
+
+        # GTK adds no suffix
+        if Path(path).suffix.lower() != ".json":
+            path += ".json"  # not with_suffix(): the name may contain dots
+        paths = [Path(path)]
+        return paths if self.confirm_overwriting(paths) else []
 
     def ask_export_folder(self, files: list[str]) -> list[Path]:
         """Let the user choose the folder for ``files``.
@@ -418,18 +429,21 @@ class MModelManager(wx.Dialog):
             return []
 
         paths = [folder / file for file in files]
+        return paths if self.confirm_overwriting(paths) else []
+
+    def confirm_overwriting(self, paths: list[Path]) -> bool:
+        """Return whether ``paths`` can be written; ask if some exist."""
         existing = [path.name for path in paths if path.exists()]
-        if existing:
-            msg = _("These files exist already:") + "\n" + "\n".join(existing)
-            msgdlg = wx.MessageDialog(
-                self,
-                msg,
-                _("Overwrite?"),
-                wx.YES_NO | wx.NO_DEFAULT | wx.ICON_WARNING,
-            )
-            if msgdlg.ShowModal() != wx.ID_YES:
-                return []
-        return paths
+        if not existing:
+            return True
+        msg = _("These files exist already:") + "\n" + "\n".join(existing)
+        msgdlg = wx.MessageDialog(
+            self,
+            msg,
+            _("Overwrite?"),
+            wx.YES_NO | wx.NO_DEFAULT | wx.ICON_WARNING,
+        )
+        return msgdlg.ShowModal() == wx.ID_YES
 
     def edit_mmodel(self, name: str) -> bool:
         """Let the user edit model ``name``; return whether it was changed."""

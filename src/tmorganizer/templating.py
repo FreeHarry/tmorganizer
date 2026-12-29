@@ -187,7 +187,13 @@ def get_print_info(path: Path) -> PrintInfo:
                 name = node.target.name
                 if name in ("template_for", "meeting_types"):
                     markers[name] = node.node.as_const()
-    except (OSError, ValueError, TemplateSyntaxError, nodes.Impossible) as err:
+    except (
+        OSError,
+        ValueError,
+        TypeError,  # e.g. a list as key of a dict
+        TemplateSyntaxError,
+        nodes.Impossible,
+    ) as err:
         logger.warning("Print template '%s': %s", path, err)
         return PrintInfo()
 
