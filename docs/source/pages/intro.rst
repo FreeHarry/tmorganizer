@@ -27,7 +27,7 @@ Highlights
 
 - Organization and administration of meetings.
 - Import Live-And-Ministry-Meetings of epub-files from jw.org.
-- Meeting templates
+- Meeting models
 - Easy creation of various new meeting forms within any desired pattern.
 - Support of several class rooms.
 - Add, copy, cut and insert within the Meeting tree.
@@ -105,7 +105,7 @@ How do I create and edit a TMO-Project?
    functions from the `/pages/elements/menubar` or `/pages/elements/toolbar`.
    Existing `Default templates <default_templ>` are available for
    general tasks or you can create your own `User templates <default_templ>`.
-#. Extend the TMOrganizer with your self-created meeting templates just as you
+#. Extend the TMOrganizer with your self-created meeting models just as you
    like and use those the same way as explained above.
 #. Don't forget to save changes of the TMO-Project before/while closing!
 

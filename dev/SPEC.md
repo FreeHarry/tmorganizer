@@ -32,7 +32,7 @@
   `panels.nodepanel` (node commands shared by schedule and model editor),
   icons (`ui.imglib`, an `ImageLibrary` of `resources/images`); holds the
   visible wx parts, except some message and file dialogs in `core.project`,
-  `printing`, `mailing` and `utils.ubase`.
+  `printing` and `mailing`.
 
 ## Data flow
 
@@ -50,6 +50,8 @@
 
 - Project file stays a zipped pickle for backward compatibility; a restricted
   unpickler loads it.
+- Code names a meeting model `mmodel`; `model` alone is a tree model of the
+  parser or a wx data model.
 - Meeting model keys are user names (str); built-in types are ints. A copied
   model keeps the type of its original.
 - Model files are JSON, not pickle, as those of others can't be trusted.

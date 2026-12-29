@@ -112,7 +112,7 @@ Meeting context
 
 Select the context of displayed meetings and show them based on whose meeting
 type in the `meeting_tree`. The types correspond to the meetings founded in
-`Meeting templates <meetings>`. There you can create meetings as you need them.
+`Meeting models <meetings>`. There you can create meetings as you need them.
 
 .. _search_engine:
 

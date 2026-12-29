@@ -171,22 +171,22 @@ Models
 ------
 
 Opens the Meeting model manager, with it you can manage already saved meeting
-templates of the `meeting_tree`.
+models of the `meeting_tree`.
 
-A new template creates a meeting type of the same name. If you rename the
-template, the type is renamed in all meetings and blockers as well. A copy keeps
-the meeting type of its original. If you delete the last template of a type, its
+A new model creates a meeting type of the same name. If you rename the
+model, the type is renamed in all meetings and blockers as well. A copy keeps
+the meeting type of its original. If you delete the last model of a type, its
 meetings lose the type and its blockers are deleted.
 
-You can share meeting templates as files: ``Export`` saves each selected one to
-its own file, without names of students and comments. ``Import`` adds templates
+You can share meeting models as files: ``Export`` saves each selected one to
+its own file, without names of students and comments. ``Import`` adds models
 from files or a supplied one: Duty Roster, Memorial or Weekend Meeting.
 
-Supplied templates are added in the language of the app; those from files
+Supplied models are added in the language of the app; those from files
 usually keep the language of their author. To translate one, rename it and edit
 its nodes.
 
-To share a template in several languages, open its file in a text editor and add
+To share a model in several languages, open its file in a text editor and add
 ``translations`` before ``parts``:
 
 .. code-block:: json
@@ -211,7 +211,7 @@ To share a template in several languages, open its file in a text editor and add
 - ``Import`` uses the language of the app. A text without a translation stays as
   it is.
 
-To modify a meeting template, double-click it. In its own tree you can edit,
+To modify a meeting model, double-click it. In its own tree you can edit,
 add, move, duplicate and delete the nodes with the buttons or, as in the
 `meeting_tree`, with the context menu and the `shortcuts`. The changes are saved
 with ``Ok``.
@@ -219,12 +219,12 @@ with ``Ok``.
 Add new meetings
 ----------------
 
-Facilitates the adding of new meetings based on meeting templates. It opens the
+Facilitates the adding of new meetings based on meeting models. It opens the
 Meeting generator where you can define exactly (with the criteria ``Start``,
 ``Pattern`` and ``End``), when and how often the new meetings should be added to
 the `meeting_tree`.
 
-Meeting templates do offer a fast and efficient possibility to create new,
+Meeting models offer a fast and efficient way to create new,
 user-defined meetings.
 
 Import LM-Meetings from .epub
