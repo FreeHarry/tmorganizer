@@ -5,6 +5,7 @@
 See https://cx-freeze.readthedocs.io/en/latest/index.html
 """
 
+import importlib
 import shutil
 import subprocess
 import sys
@@ -13,8 +14,8 @@ from pathlib import Path
 import ablib
 from ablib import pkginfo
 
-# Windows-only dev dependency, absent on other platforms
-from cx_Freeze import Executable, setup  # ty: ignore[import-not-found]
+# Imported dynamically, as the type checker finds it only on Windows
+cx_freeze = importlib.import_module("cx_Freeze")
 
 # Some constants
 HERE = Path(__file__).resolve().parent
@@ -85,7 +86,7 @@ setup_args = {
         },
     },
     "executables": [
-        Executable(
+        cx_freeze.Executable(
             script=Path(SRCDIR, "__main__.py"),
             init_script="console",
             base="gui",
@@ -94,7 +95,7 @@ setup_args = {
         ),
     ],
 }
-setup(**setup_args)
+cx_freeze.setup(**setup_args)
 
 print("** Copy the manual...")
 shutil.copytree(SITE, BUILDDIR / "docs", dirs_exist_ok=True)
