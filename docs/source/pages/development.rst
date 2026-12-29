@@ -24,7 +24,7 @@ Install `Poedit <https://poedit.net>`_ for the ``.po`` files.
    * - Print templates, messages and information texts
      - ``src/tmorganizer/locale/<language>/LC_MESSAGES/templates.po``
    * - Supplied meeting models
-     - ``src/tmorganizer/resources/models/*.json``, table ``translations``
+     - ``src/tmorganizer/resources/mmodels/*.json``, table ``translations``
    * - Manual and website
      - ``docs/source/locale/<language>/LC_MESSAGES/``
 

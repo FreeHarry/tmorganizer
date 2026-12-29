@@ -53,8 +53,8 @@ msgstr "``src/tmorganizer/locale/<language>/LC_MESSAGES/templates.po``"
 msgid "Supplied meeting models"
 msgstr "Mitgelieferte Zusammenkunftsvorlagen"
 
-msgid "``src/tmorganizer/resources/models/*.json``, table ``translations``"
-msgstr "``src/tmorganizer/resources/models/*.json``, Tabelle ``translations``"
+msgid "``src/tmorganizer/resources/mmodels/*.json``, table ``translations``"
+msgstr "``src/tmorganizer/resources/mmodels/*.json``, Tabelle ``translations``"
 
 msgid "Manual and website"
 msgstr "Hilfe und Website"

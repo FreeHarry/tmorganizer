@@ -18,8 +18,8 @@
 - `core.units`: nodes (`MNode` meeting, `FNode` section, `JNode` part) and
   `Student`.
 - `core.sets`: collections of meetings, students, models, blockers.
-- `core.modelfile`: meeting models as JSON files, to share them and to supply
-  some with the app (`resources/models`).
+- `core.mmodelfile`: meeting models as JSON files, to share them and to supply
+  some with the app (`resources/mmodels`).
 - `core.agents`: `Allocator`, links a student to a node.
 - `core.project`: project file (`.tmo`, zipped pickle), versions, upgrades.
 - `parsing`: epub workbooks → meeting nodes (`models_2016`, `models_2024`).
@@ -37,7 +37,7 @@
 ## Data flow
 
 - Epub → `parsing` → `MNode`s → `core.sets` in `conf.p` → saved `.tmo`.
-- Model file ↔ `core.modelfile` ↔ meeting models in `conf.p`.
+- Model file ↔ `core.mmodelfile` ↔ meeting models in `conf.p`.
 - Student list or tree drag → `Allocator` → `AllocDialog` → node names.
 - Nodes → `printing` → PDF; nodes → `mailing` → SMTP and iCalendar.
 - Contacts (CSV, vCard) → `utils.fileio` → students.

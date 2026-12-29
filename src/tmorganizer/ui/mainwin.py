@@ -179,7 +179,7 @@ class BaseFrame(wx.Frame):
 
         item = wx.MenuItem(self.menu2, -1, _("Models..."))
         self.menu2.Append(item)
-        self.Bind(wx.EVT_MENU, self.open_model_manager, item)
+        self.Bind(wx.EVT_MENU, self.open_mmodel_manager, item)
 
         item = wx.MenuItem(self.menu2, -1, _("Add new meetings..."))
         self.menu2.Append(item)
@@ -1191,7 +1191,7 @@ class BaseFrame(wx.Frame):
         if msg:
             ablib.ui.restart.offer(self, msg, self.restart)
 
-    def open_model_manager(self, evt: wx.CommandEvent) -> None:
+    def open_mmodel_manager(self, evt: wx.CommandEvent) -> None:
         dlg = mmodelmanager.MModelManager(self)
         dlg.ShowModal()
         if dlg.is_modify:

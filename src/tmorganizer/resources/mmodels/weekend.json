@@ -1,5 +1,5 @@
 {
-  "format": "tmorganizer-model",
+  "format": "tmorganizer-meeting-model",
   "version": 1,
   "name": "Weekend Meeting",
   "translations": {

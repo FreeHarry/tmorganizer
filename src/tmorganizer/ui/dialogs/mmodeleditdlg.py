@@ -33,7 +33,7 @@ COLUMNS = (
 # Tree
 
 
-class ModelTree(basetree.BaseTree):
+class MModelTree(basetree.BaseTree):
     """Tree of a meeting model."""
 
     def __init__(self, parent: wx.Window) -> None:
@@ -43,9 +43,9 @@ class ModelTree(basetree.BaseTree):
 
     # ========== #
 
-    def update_tree(self, model: units.MNode) -> None:
-        """Rebuild the tree from ``model`` and expand it."""
-        level = scheduletree.build_levels([model])
+    def update_tree(self, mmodel: units.MNode) -> None:
+        """Rebuild the tree from ``mmodel`` and expand it."""
+        level = scheduletree.build_levels([mmodel])
         self.update_model(scheduletree.NodeTreeModel(level, COLUMNS))
         self.expand_all()
 
@@ -54,26 +54,26 @@ class ModelTree(basetree.BaseTree):
 # Panel
 
 
-class ModelPanel(nodepanel.NodePanel):
+class MModelPanel(nodepanel.NodePanel):
     """Panel with the tree of a meeting model and its commands."""
 
-    def __init__(self, parent: wx.Window, model: units.MNode) -> None:
-        """Edit ``model`` in place."""
+    def __init__(self, parent: wx.Window, mmodel: units.MNode) -> None:
+        """Edit ``mmodel`` in place."""
         super().__init__(parent)
 
-        self.model = model
+        self.mmodel = mmodel
         self.is_modify = False
 
-        self.modeltree = ModelTree(self)
-        self.modeltree.SetMinSize(dlu(self, (350, 150)))
-        self.init_tree(self.modeltree)
+        self.mmodeltree = MModelTree(self)
+        self.mmodeltree.SetMinSize(dlu(self, (350, 150)))
+        self.init_tree(self.mmodeltree)
 
         sizer = wx.BoxSizer(wx.VERTICAL)
-        sizer.Add(self.modeltree, 1, wx.EXPAND)
+        sizer.Add(self.mmodeltree, 1, wx.EXPAND)
         self.SetSizer(sizer)
 
-        self.modeltree.update_tree(model)
-        self.modeltree.select_to_data([model])
+        self.mmodeltree.update_tree(mmodel)
+        self.mmodeltree.select_to_data([mmodel])
 
     # ========== #
 
@@ -84,8 +84,8 @@ class ModelPanel(nodepanel.NodePanel):
         if not treeitem:
             return
 
-        is_single = self.modeltree.GetSelectedItemsCount() == 1
-        is_subnode = self.modeltree.item_to_level(treeitem).pos > 1
+        is_single = self.mmodeltree.GetSelectedItemsCount() == 1
+        is_subnode = self.mmodeltree.item_to_level(treeitem).pos > 1
 
         popupmenu = wx.Menu()
         for entry in (
@@ -136,10 +136,10 @@ class ModelPanel(nodepanel.NodePanel):
     ) -> None:
         """Update the tree and mark the model as modified."""
         if tree_only_refresh:
-            self.modeltree.refresh_tree()
+            self.mmodeltree.refresh_tree()
         else:
-            self.modeltree.update_tree(self.model)
-            self.modeltree.select_to_data(select or [self.model])
+            self.mmodeltree.update_tree(self.mmodel)
+            self.mmodeltree.select_to_data(select or [self.mmodel])
         self.is_modify = True
 
     @override
@@ -147,7 +147,7 @@ class ModelPanel(nodepanel.NodePanel):
         self, nodes: Sequence[units.Node]
     ) -> nodeeditdlg.NodeEditDialog:
         """Return the dialog to edit ``nodes`` without their date."""
-        return nodeeditdlg.NodeEditDialog(self, nodes, is_model=True)
+        return nodeeditdlg.NodeEditDialog(self, nodes, is_mmodel=True)
 
 
 # ============================================================================ #
@@ -158,9 +158,9 @@ class MModelEditDialog(wx.Dialog):
     """Dialog to edit a copy of a meeting model."""
 
     def __init__(
-        self, parent: wx.Window, name: str, model: units.MNode
+        self, parent: wx.Window, name: str, mmodel: units.MNode
     ) -> None:
-        """Edit a copy of ``model``; ``name`` is shown in the title."""
+        """Edit a copy of ``mmodel``; ``name`` is shown in the title."""
         super().__init__(
             parent,
             -1,
@@ -169,7 +169,7 @@ class MModelEditDialog(wx.Dialog):
         )
         self.SetIcon(ui.get_main_frame().GetIcon())
 
-        self.panel = ModelPanel(self, model.get_deepcopy())
+        self.panel = MModelPanel(self, mmodel.get_deepcopy())
 
         self.tb1 = wx.ToolBar(self, -1, style=wx.TB_FLAT | wx.TB_NODIVIDER)
         for name, label, handler in (
@@ -205,7 +205,7 @@ class MModelEditDialog(wx.Dialog):
         self.Layout()
 
         conf.opt["dimensions"].load_dim(self)
-        self.panel.modeltree.SetFocus()
+        self.panel.mmodeltree.SetFocus()
 
     # ========== #
 
@@ -239,6 +239,6 @@ class MModelEditDialog(wx.Dialog):
 
     # ========== #
 
-    def get_model(self) -> units.MNode:
+    def get_mmodel(self) -> units.MNode:
         """Return the edited copy."""
-        return self.panel.model
+        return self.panel.mmodel

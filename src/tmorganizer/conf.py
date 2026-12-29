@@ -222,7 +222,7 @@ CONFIGDIR_USER = get_user_config_dir()
 CONFIGFILE = CONFIGDIR_USER / "options.cfg"
 TEMPLDIR = Path(APPDIR, "templates")
 TEMPLDIR_PRINT = TEMPLDIR / "print"
-MODELDIR = Path(APPDIR, "resources", "models")
+MMODELDIR = Path(APPDIR, "resources", "mmodels")
 TEMPLDIR_USER = CONFIGDIR_USER / "templates"
 WEASYPRINT_EXE = Path(APPDIR, "bin", "weasyprint", "weasyprint.exe")
 
@@ -402,7 +402,7 @@ WILDCARDS = {
     "EPUB": _("Epub file") + " (*.epub)|*.epub",
     "GOOGLE_CSV": _("Google Csv file") + " (*.csv)|*.csv",
     "HTM": _("Html file") + " (*.htm;*.html)|*.htm;*.html",
-    "MODEL": _("Meeting model") + " (*.json)|*.json",
+    "MMODEL": _("Meeting model") + " (*.json)|*.json",
     "OUTLOOK_CSV": _("Outlook Csv file") + " (*.csv)|*.csv",
     "PDF": _("Pdf file") + " (*.pdf)|*.pdf",
     "TMO": _("{app} file").format(app=PKG_INFO["title"]) + " (*.tmo)|*.tmo",

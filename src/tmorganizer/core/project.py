@@ -1016,9 +1016,9 @@ class Categories:
         """Return the current active assistant types."""
         return {t: v for t, v in self.asstypes.items() if v}
 
-    def add_atypes(self, model: units.MNode) -> None:
-        """Add the user-defined assignment types of ``model``, if missing."""
-        for node in (model, *model.iter_all()):
+    def add_atypes(self, mmodel: units.MNode) -> None:
+        """Add the user-defined assignment types of ``mmodel``, if missing."""
+        for node in (mmodel, *mmodel.iter_all()):
             if isinstance(node.typ, str):
                 self.atypes.setdefault(node.typ, 1)
 

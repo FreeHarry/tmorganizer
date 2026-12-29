@@ -10,7 +10,7 @@ import wx
 
 from tests import factory
 from tmorganizer import conf, i18n, printing, templating
-from tmorganizer.core import modelfile, project
+from tmorganizer.core import mmodelfile, project
 
 # Not in a test: the import runs ldconfig to find its libraries
 try:
@@ -80,7 +80,7 @@ def test_templates_say_what_they_are_for(name: str) -> None:
     target, mtyps = templating.get_print_info(FOLDER / f"{name}.html.jinja")
     assert target == ("students" if name == "stu-list" else "meetings")
     if name == "wm-a4":
-        assert mtyps == modelfile.get_type_names(factory.WEEKEND)
+        assert mtyps == mmodelfile.get_type_names(factory.WEEKEND)
         assert len(mtyps) == len(i18n.LANGS)
     else:
         assert mtyps == ({1} if name.startswith("lmm") else set())

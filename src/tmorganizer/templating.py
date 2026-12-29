@@ -22,7 +22,7 @@ from jinja2.sandbox import SandboxedEnvironment
 from markupsafe import Markup, escape
 
 from tmorganizer import conf, i18n
-from tmorganizer.core import modelfile
+from tmorganizer.core import mmodelfile
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -198,7 +198,7 @@ def get_print_info(path: Path) -> PrintInfo:
     ):
         logger.warning("Print template '%s': invalid %s", path, markers)
         return PrintInfo()
-    names = frozenset[int | str]().union(*map(modelfile.get_type_names, mtyps))
+    names = frozenset[int | str]().union(*map(mmodelfile.get_type_names, mtyps))
     return PrintInfo(str(target), names)
 
 

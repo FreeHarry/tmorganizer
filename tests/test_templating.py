@@ -12,7 +12,7 @@ from jinja2.exceptions import SecurityError
 
 from tests import factory
 from tmorganizer import conf, i18n, templating
-from tmorganizer.core import modelfile, project
+from tmorganizer.core import mmodelfile, project
 from tmorganizer.templating import PrintInfo
 
 DATES = {  # a Sunday; the old Turkish names were shifted by one day
@@ -129,7 +129,7 @@ def test_scheme_uses_gui_language(
         (
             '{% set meeting_types = ["Weekend Meeting"] %}',
             PrintInfo(
-                meeting_types=modelfile.get_type_names(
+                meeting_types=mmodelfile.get_type_names(
                     "Zusammenkunft am Wochenende"
                 )
             ),

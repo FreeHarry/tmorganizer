@@ -9,7 +9,7 @@ import wx
 from ablib.ui.scaling import dlu
 
 from tmorganizer import conf, ui
-from tmorganizer.core import modelfile, units
+from tmorganizer.core import mmodelfile, units
 from tmorganizer.ui import baselist, imglib
 from tmorganizer.ui.dialogs import mmodeleditdlg, renamedlg
 from tmorganizer.utils import ubase
@@ -17,7 +17,7 @@ from tmorganizer.utils import ubase
 if TYPE_CHECKING:
     from tmorganizer.ui.mainwin import BaseFrame
 
-type ModelItem = tuple[str, units.MNode]  # name, model
+type MModelItem = tuple[str, units.MNode]  # name, model
 
 COLUMNS = (
     baselist.Column(
@@ -56,7 +56,7 @@ COLUMNS = (
 # Model list
 
 
-class MModelList(baselist.BaseList[ModelItem]):
+class MModelList(baselist.BaseList[MModelItem]):
     """List of the meeting models."""
 
     def __init__(self, parent: MModelManager) -> None:
@@ -93,8 +93,8 @@ class MModelManager(wx.Dialog):
         self.parent = parent
         self.is_modify = False
 
-        self.modellist = MModelList(self)
-        self.modellist.Bind(wx.EVT_LIST_ITEM_ACTIVATED, self.edit_item)
+        self.mmodellist = MModelList(self)
+        self.mmodellist.Bind(wx.EVT_LIST_ITEM_ACTIVATED, self.edit_item)
 
         # Buttons
 
@@ -143,7 +143,7 @@ class MModelManager(wx.Dialog):
 
         # Sizing
         sizer = wx.BoxSizer(wx.VERTICAL)
-        sizer.Add(self.modellist, 1, wx.EXPAND | wx.ALL, 0)
+        sizer.Add(self.mmodellist, 1, wx.EXPAND | wx.ALL, 0)
 
         sizer2 = wx.BoxSizer(wx.HORIZONTAL)
         sizer2.Add(self.tb1, 0, wx.EXPAND | wx.RIGHT, 20)
@@ -178,15 +178,15 @@ class MModelManager(wx.Dialog):
 
     def edit_item(self, evt: wx.CommandEvent | None) -> None:
         """Edit the selected model."""
-        sel = self.modellist.get_selections_data_tuple()
+        sel = self.mmodellist.get_selections_data_tuple()
         if not sel:
             return
 
         item_id, (name, _mnode) = sel[0]
-        if self.edit_model(name):
+        if self.edit_mmodel(name):
             mnode = conf.get_active_project().mmodels.models[name]
-            self.modellist.set_data_to_index(item_id, (name, mnode))
-            self.modellist.RefreshItem(item_id)
+            self.mmodellist.set_data_to_index(item_id, (name, mnode))
+            self.mmodellist.RefreshItem(item_id)
 
     def add_item(self, evt: wx.CommandEvent | None) -> None:
         """Add an empty meeting model and edit it."""
@@ -199,14 +199,14 @@ class MModelManager(wx.Dialog):
                 mnode = units.MNode()
                 mnode.mtyp = name
                 conf.get_active_project().mmodels.models[name] = mnode
-                self.edit_model(name)
-                self.append_model(name)
+                self.edit_mmodel(name)
+                self.append_mmodel(name)
 
         dlg.Destroy()
 
     def copy_item(self, evt: wx.CommandEvent | None) -> None:
         """Copy the selected model under a new name; the type stays."""
-        sel = self.modellist.get_selections_data_tuple()
+        sel = self.mmodellist.get_selections_data_tuple()
         if not sel:
             return
 
@@ -219,17 +219,19 @@ class MModelManager(wx.Dialog):
             newname = dlg.get_value()
             if not self.is_name_existing(newname):
                 mmodels.models[newname] = mnode.get_deepcopy()
-                self.append_model(newname)
+                self.append_mmodel(newname)
                 break
         dlg.Destroy()
 
     def import_item(self, evt: wx.CommandEvent | None) -> None:
         """Let the user add a supplied model or one from files."""
         popupmenu = wx.Menu()
-        for path, name in modelfile.get_default_files().items():
-            item = popupmenu.Append(-1, name)
+        for file in mmodelfile.get_default_files():
+            item = popupmenu.Append(-1, file.name)
             self.Bind(
-                wx.EVT_MENU, lambda _evt, path=path: self.add_file(path), item
+                wx.EVT_MENU,
+                lambda _evt, path=file.path: self.add_file(path),
+                item,
             )
         popupmenu.AppendSeparator()
         item = popupmenu.Append(-1, _("From file..."))
@@ -242,7 +244,7 @@ class MModelManager(wx.Dialog):
         dlg = wx.FileDialog(
             self,
             _("Import meeting model"),
-            wildcard=ubase.get_fd_wildcards("MODEL", "ALL"),
+            wildcard=ubase.get_fd_wildcards("MMODEL", "ALL"),
             style=wx.FD_OPEN | wx.FD_FILE_MUST_EXIST | wx.FD_MULTIPLE,
         )
         if dlg.ShowModal() == wx.ID_OK:
@@ -255,20 +257,20 @@ class MModelManager(wx.Dialog):
 
         The user chooses the file of a single model, or the folder of several.
         """
-        models = [
-            data for _id, data in self.modellist.get_selections_data_tuple()
+        mmodels = [
+            data for _id, data in self.mmodellist.get_selections_data_tuple()
         ]
-        if not models:
+        if not mmodels:
             return
 
-        files = modelfile.get_file_names([name for name, _mnode in models])
-        if len(models) == 1:
+        files = mmodelfile.get_file_names([name for name, _mnode in mmodels])
+        if len(mmodels) == 1:
             paths = self.ask_export_file(files[0])
         else:
             paths = self.ask_export_folder(files)
         try:
-            for path, (name, mnode) in zip(paths, models, strict=False):
-                modelfile.write_model(path, name, mnode)
+            for path, (name, mnode) in zip(paths, mmodels, strict=False):
+                mmodelfile.write_mmodel(path, name, mnode)
         except OSError as err:
             self.show_error(str(err))
 
@@ -278,7 +280,7 @@ class MModelManager(wx.Dialog):
         If the model gave a meeting type its name, the type is renamed in all
         models, meetings and blockers, too.
         """
-        sel = self.modellist.get_selections_data_tuple()
+        sel = self.mmodellist.get_selections_data_tuple()
         if not sel:
             return
 
@@ -289,16 +291,16 @@ class MModelManager(wx.Dialog):
             newname = dlg.get_value()
             if newname != oldname and not self.is_name_existing(newname):
                 project = conf.get_active_project()
-                models = project.mmodels.models
-                models[newname] = models.pop(oldname)
+                mmodels = project.mmodels.models
+                mmodels[newname] = mmodels.pop(oldname)
                 if mnode.mtyp == oldname:
-                    for model in models.values():
-                        if model.mtyp == oldname:
-                            model.mtyp = newname
+                    for mmodel in mmodels.values():
+                        if mmodel.mtyp == oldname:
+                            mmodel.mtyp = newname
                     project.meetings.change_type(oldname, newname)
                     project.mblocker.change_type(oldname, newname)
-                self.modellist.set_data_to_index(item_id, (newname, mnode))
-                self.modellist.Refresh()
+                self.mmodellist.set_data_to_index(item_id, (newname, mnode))
+                self.mmodellist.Refresh()
                 self.is_modify = True  # mark modification
         dlg.Destroy()
 
@@ -309,7 +311,7 @@ class MModelManager(wx.Dialog):
         Its meetings lose the type, unless there is already one without type at
         the same time.
         """
-        sel = self.modellist.get_selections_data_tuple()
+        sel = self.mmodellist.get_selections_data_tuple()
         if not sel:
             return
 
@@ -323,16 +325,16 @@ class MModelManager(wx.Dialog):
             wx.YES_NO | wx.NO_DEFAULT | wx.ICON_INFORMATION,
         )
         if msgdlg.ShowModal() == wx.ID_YES:
-            self.modellist.Freeze()
+            self.mmodellist.Freeze()
             mtyps = set()
             while sel:
                 item_id, (name, mnode) = sel.pop(-1)
-                self.modellist.delete_virtual_item(item_id)
+                self.mmodellist.delete_virtual_item(item_id)
                 if isinstance(mnode.mtyp, str):
                     mtyps.add(mnode.mtyp)
                 conf.get_active_project().mmodels.models.pop(name)
-            self.modellist.Thaw()
-            self.modellist.Refresh()
+            self.mmodellist.Thaw()
+            self.mmodellist.Refresh()
 
             mtyps.difference_update(
                 conf.get_active_project().mmodels.get_types()
@@ -367,27 +369,28 @@ class MModelManager(wx.Dialog):
     def update_list(self) -> None:
         """Fill the list with the models."""
         data = sorted(conf.get_active_project().mmodels.models.items())
-        self.modellist.update_list(data)
-        self.modellist.SetFocus()
+        self.mmodellist.update_list(data)
+        self.mmodellist.SetFocus()
 
-    def append_model(self, name: str) -> None:
+    def append_mmodel(self, name: str) -> None:
         """Show the new model ``name`` in the list."""
         mnode = conf.get_active_project().mmodels.models[name]
-        self.modellist.append_virtual_item((name, mnode))
+        self.mmodellist.append_virtual_item((name, mnode))
         self.is_modify = True  # mark modification
 
     def add_file(self, path: Path) -> None:
         """Add the model of a file, with a counter if its name is used."""
         try:
-            name, mnode = modelfile.read_model(path)
+            file = mmodelfile.MModelFile(path)
+            mmodel = file.get_mmodel()
         except (OSError, ValueError) as err:
             self.show_error(str(err))
             return
         project = conf.get_active_project()
-        name = project.mmodels.get_free_name(name)
-        project.mmodels.models[name] = mnode
-        project.properties["categories"].add_atypes(mnode)
-        self.append_model(name)
+        name = project.mmodels.get_free_name(file.name)
+        project.mmodels.models[name] = mmodel
+        project.properties["categories"].add_atypes(mmodel)
+        self.append_mmodel(name)
 
     def ask_export_file(self, file: str) -> list[Path]:
         """Let the user choose where to save ``file``; empty if cancelled."""
@@ -395,7 +398,7 @@ class MModelManager(wx.Dialog):
             self,
             _("Export meeting model"),
             defaultFile=file,
-            wildcard=ubase.get_fd_wildcards("MODEL"),
+            wildcard=ubase.get_fd_wildcards("MMODEL"),
             style=wx.FD_SAVE | wx.FD_OVERWRITE_PROMPT,
         )
         paths = [Path(dlg.GetPath())] if dlg.ShowModal() == wx.ID_OK else []
@@ -428,15 +431,15 @@ class MModelManager(wx.Dialog):
                 return []
         return paths
 
-    def edit_model(self, name: str) -> bool:
+    def edit_mmodel(self, name: str) -> bool:
         """Let the user edit model ``name``; return whether it was changed."""
         mmodels = conf.get_active_project().mmodels.models
         dlg = mmodeleditdlg.MModelEditDialog(self, name, mmodels[name])
         changed = dlg.ShowModal() == wx.ID_OK and dlg.is_modify
         if changed:
-            model = dlg.get_model()
-            model.mtyp = mmodels[name].mtyp  # not to be changed there
-            mmodels[name] = model
+            mmodel = dlg.get_mmodel()
+            mmodel.mtyp = mmodels[name].mtyp  # not to be changed there
+            mmodels[name] = mmodel
             self.is_modify = True  # mark modification
         dlg.Destroy()
         return changed

@@ -31,7 +31,7 @@ PKG_DATA_MAP: pkginfo.DataMap = {
         "recursive-include bin/weasyprint *",
         "recursive-include locale *.mo",
         "include resources/*.ico",
-        "include resources/models/*.json",
+        "include resources/mmodels/*.json",
         "recursive-include templates *",
     ],
     # The translations of ablib's own texts

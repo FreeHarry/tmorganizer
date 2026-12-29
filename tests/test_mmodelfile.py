@@ -1,4 +1,4 @@
-"""Tests for tmorganizer.core.modelfile."""
+"""Tests for tmorganizer.core.mmodelfile."""
 
 import json
 from pathlib import Path
@@ -10,14 +10,19 @@ from hypothesis import strategies as st
 
 from tests import factory
 from tmorganizer import conf, i18n
-from tmorganizer.core import modelfile, project, units
+from tmorganizer.core import mmodelfile, project, units
 
 
 def write(path: Path, **data: object) -> Path:
     """Write a model file with ``data``."""
-    head = {"format": modelfile.FORMAT, "version": 1, "name": "A"}
+    head = {"format": mmodelfile.FORMAT, "version": 1, "name": "A"}
     path.write_text(json.dumps(head | data), encoding="utf-8")
     return path
+
+
+def read(path: Path) -> units.MNode:
+    """Return the model of a file."""
+    return mmodelfile.MModelFile(path).get_mmodel()
 
 
 def describe(node: units.Node) -> list[object]:
@@ -66,10 +71,18 @@ def test_written_model_is_read_again(tmp_path: Path) -> None:
     section.add_child(part)
     part.build_duplicate()
     path = tmp_path / "a.json"
-    modelfile.write_model(path, "My Memorial", model)
-    name, copy = modelfile.read_model(path)
-    assert (name, copy.mtyp) == ("My Memorial", "Memorial")
+    mmodelfile.write_mmodel(path, "My Memorial", model)
+    file = mmodelfile.MModelFile(path)
+    copy = file.get_mmodel()
+    assert (file.name, copy.mtyp) == ("My Memorial", "Memorial")
     assert describe(copy) == describe(model)
+
+
+def test_each_model_of_a_file_is_new(tmp_path: Path) -> None:
+    file = mmodelfile.MModelFile(write(tmp_path / "a.json", parts=[{}]))
+    model = file.get_mmodel()
+    model.children[0].title = "Changed"
+    assert file.get_mmodel().children[0].title == ""
 
 
 def test_file_has_no_personal_data(
@@ -80,7 +93,7 @@ def test_file_has_no_personal_data(
     meeting.comment = "Private"
     names = {n for node in meeting.iter_all() for n in node.name if n}
     assert names
-    modelfile.write_model(path, "A", meeting)
+    mmodelfile.write_mmodel(path, "A", meeting)
     text = path.read_text(encoding="utf-8")
     assert "Private" not in text
     assert not [n for n in names if n in text]
@@ -115,22 +128,22 @@ def test_invalid_file_is_refused(
     tmp_path: Path, data: dict[str, object]
 ) -> None:
     with pytest.raises(ValueError):  # noqa: PT011 - any message
-        modelfile.read_model(write(tmp_path / "a.json", **data))
+        read(write(tmp_path / "a.json", **data))
 
 
 def test_types_are_trimmed_and_empty_ones_dropped(tmp_path: Path) -> None:
     parts = [{"assignment_type": " "}, {"assignment_type": " Service "}]
     path = write(tmp_path / "a.json", type=" Duty ", parts=parts)
-    model = modelfile.read_model(path)[1]
+    model = read(path)
     assert model.mtyp == "Duty"
     assert [child.typ for child in model.children] == [0, "Service"]
-    assert modelfile.read_model(write(path, type=""))[1].mtyp == 0
+    assert read(write(path, type="")).mtyp == 0
 
 
 def test_byte_order_mark_is_ignored(tmp_path: Path) -> None:
     path = write(tmp_path / "a.json")
     path.write_bytes(b"\xef\xbb\xbf" + path.read_bytes())
-    assert modelfile.read_model(path)[0] == "A"
+    assert mmodelfile.MModelFile(path).name == "A"
 
 
 @pytest.mark.parametrize("text", ["", "[]", "\x80", "[" * 200_000])
@@ -138,7 +151,17 @@ def test_other_file_is_refused(tmp_path: Path, text: str) -> None:
     path = tmp_path / "a.json"
     path.write_text(text, encoding="latin-1")
     with pytest.raises(ValueError):  # noqa: PT011 - any message
-        modelfile.read_model(path)
+        mmodelfile.MModelFile(path)
+
+
+def test_too_deep_sections_are_refused(tmp_path: Path) -> None:
+    path = write(tmp_path / "a.json", parts=["x"])
+    depth = 2000
+    parts = '{"kind": "section", "parts": [' * depth + "]}" * depth
+    text = path.read_text(encoding="utf-8").replace('"x"', parts)
+    path.write_text(text, encoding="utf-8")
+    with pytest.raises(ValueError, match="too many levels"):
+        read(path)
 
 
 @pytest.mark.parametrize("lang", [*i18n.LANGS, "xx"])
@@ -146,17 +169,17 @@ def test_default_models_are_translated(
     monkeypatch: pytest.MonkeyPatch, lang: str
 ) -> None:
     monkeypatch.setattr(conf, "GUI_LANGUAGE", lang)
-    models = modelfile.get_default_models()
+    models = mmodelfile.get_default_mmodels()
     names = ["Duty Roster", "Memorial", "Weekend Meeting"]
     assert len(models) == len(names)
     for english, (name, model) in zip(names, models.items(), strict=True):
         assert model.mtyp == name
-        assert name in modelfile.get_type_names(english)
+        assert name in mmodelfile.get_type_names(english)
         assert (name == english) is (lang in {"en", "xx"})
 
 
 @pytest.mark.parametrize(
-    "path", list(conf.MODELDIR.glob("*.json")), ids=lambda path: path.stem
+    "path", list(conf.MMODELDIR.glob("*.json")), ids=lambda path: path.stem
 )
 def test_default_models_have_all_translations(path: Path) -> None:
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -200,8 +223,9 @@ def test_translations_apply_to_all_texts(
         title="D",
         parts=[part, part],
     )
-    name, model = modelfile.read_model(path)
-    assert (name, model.mtyp, model.title) == ("A-de", "B-de", "D")
+    file = mmodelfile.MModelFile(path)
+    model = file.get_mmodel()
+    assert (file.name, model.mtyp, model.title) == ("A-de", "B-de", "D")
     assert [(c.title, c.scheme, c.typ) for c in model.children] == [
         ("B-de", "C", "B-de")
     ] * 2
@@ -210,7 +234,7 @@ def test_translations_apply_to_all_texts(
 def test_default_models_have_their_parts() -> None:
     assert {
         name: [(c.typ, c.length[0], c.gap) for c in model.children]
-        for name, model in modelfile.get_default_models().items()
+        for name, model in mmodelfile.get_default_mmodels().items()
     } == {
         "Duty Roster": [("Service", 0, 0)] * 4,
         "Memorial": [(1, 5, 0), (3, 45, 0), (1, 5, 0)],
@@ -219,12 +243,12 @@ def test_default_models_have_their_parts() -> None:
 
 
 def test_other_types_have_one_name() -> None:
-    assert modelfile.get_type_names("Convention") == {"Convention"}
-    assert modelfile.get_type_names(1) == {1}
+    assert mmodelfile.get_type_names("Convention") == {"Convention"}
+    assert mmodelfile.get_type_names(1) == {1}
 
 
 @given(st.lists(st.text(alphabet="aA:/ (2)", min_size=1, max_size=6)))
 def test_file_names_are_valid_and_differ(names: list[str]) -> None:
-    files = modelfile.get_file_names(names)
+    files = mmodelfile.get_file_names(names)
     assert len({file.casefold() for file in files}) == len(names)
     assert not any(char in file for file in files for char in ":/")

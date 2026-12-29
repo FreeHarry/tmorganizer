@@ -192,7 +192,7 @@ To share a template in several languages, open its file in a text editor and add
 .. code-block:: json
 
    {
-     "format": "tmorganizer-model",
+     "format": "tmorganizer-meeting-model",
      "version": 1,
      "name": "Duty Roster",
      "translations": {

@@ -11,7 +11,7 @@ from ablib.ui import theme
 from wx.adv import BitmapComboBox, DatePickerCtrl, TimePickerCtrl
 
 from tmorganizer import conf, ui
-from tmorganizer.core import modelfile, units
+from tmorganizer.core import mmodelfile, units
 from tmorganizer.ui import imglib
 from tmorganizer.ui.dialogs import checkdlg
 from tmorganizer.utils import ubase
@@ -69,11 +69,11 @@ class AddMeetingDialog(wx.Dialog):
         self.cur_wdays = [pydt_start.weekday()]
 
         # Offer those of the project first
-        models = conf.get_active_project().mmodels.models
-        self.default_models = {
+        mmodels = conf.get_active_project().mmodels.models
+        self.default_mmodels = {
             name: mnode
-            for name, mnode in modelfile.get_default_models().items()
-            if name not in models
+            for name, mnode in mmodelfile.get_default_mmodels().items()
+            if name not in mmodels
         }
 
         stbox1 = wx.StaticBox(self, -1, _("Model"))
@@ -81,7 +81,7 @@ class AddMeetingDialog(wx.Dialog):
 
         self.cmb1 = BitmapComboBox(stbox1, -1, "")
         bmp = imglib.bundle(r"mnode")
-        for name in (*sorted(models), *self.default_models):
+        for name in (*sorted(mmodels), *self.default_mmodels):
             self.cmb1.Append(name, bmp)
         self.cmb1.SetSelection(0)
 
@@ -426,8 +426,8 @@ class AddMeetingDialog(wx.Dialog):
         name = self.cmb1.GetValue()
         if not name:
             item = (None, None)
-        elif name in self.default_models:
-            item = (name, self.default_models[name])
+        elif name in self.default_mmodels:
+            item = (name, self.default_mmodels[name])
         elif name in conf.get_active_project().mmodels.models:
             item = (name, conf.get_active_project().mmodels.models[name])
         else:

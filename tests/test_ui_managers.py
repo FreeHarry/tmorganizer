@@ -12,7 +12,7 @@ import wx.adv
 from tests import factory
 from tests.conftest import Evt, Modals, fake, flush_events
 from tmorganizer import conf
-from tmorganizer.core import modelfile, project, units
+from tmorganizer.core import mmodelfile, project, units
 from tmorganizer.ui.dialogs import (
     absenceeditdlg,
     blockereditdlg,
@@ -380,7 +380,7 @@ def test_mmodel_add_rename_delete(
     later = day + datetime.timedelta(1)
     proj.mblocker.blockers[factory.MODEL, later, later] = "Old"
     proj.mblocker.blockers["Weekday", later, later] = "Kept"
-    dlg.modellist.select_by_function(lambda d: d[0] == factory.MODEL)
+    dlg.mmodellist.select_by_function(lambda d: d[0] == factory.MODEL)
     modals.push(rename_to("Weekday"))
     dlg.key_stroke(fake(wx.KeyEvent, GetKeyCode=wx.WXK_F2))
     assert "Weekday" in proj.mmodels.models
@@ -425,8 +425,8 @@ def open_manager(frame: wx.Frame, name: str) -> mmodelmanager.MModelManager:
     """Return the model manager with model ``name`` selected."""
     dlg = mmodelmanager.MModelManager(frame)
     flush_events()
-    dlg.modellist.select_all(False)
-    dlg.modellist.select_by_function(lambda d: d[0] == name)
+    dlg.mmodellist.select_all(False)
+    dlg.mmodellist.select_by_function(lambda d: d[0] == name)
     return dlg
 
 
@@ -442,7 +442,7 @@ def test_copied_model_keeps_the_type(
     assert copy is not proj.mmodels.models[factory.MODEL]
     assert copy.mtyp == factory.MODEL
     assert proj.mmodels.get_types() == [factory.MODEL]
-    dlg.modellist.select_all(False)
+    dlg.mmodellist.select_all(False)
     dlg.copy_item(None)
     assert len(modals.shown) == 3
 
@@ -549,13 +549,13 @@ def test_several_models_are_exported_into_a_folder(
         proj.mmodels.models[name] = units.MNode()
     dlg = mmodelmanager.MModelManager(frame)
     flush_events()
-    dlg.modellist.select_by_function(lambda d: d[0].startswith("Talk"))
+    dlg.mmodellist.select_by_function(lambda d: d[0].startswith("Talk"))
     dlg.export_items(None)  # cancelled
     assert not list(tmp_path.glob("*.json"))
     modals.choose(tmp_path)
     dlg.export_items(None)
     paths = [tmp_path / "Talk_ A.json", tmp_path / "Talk_ A (2).json"]
-    names = {modelfile.read_model(path)[0] for path in paths}
+    names = {mmodelfile.MModelFile(path).name for path in paths}
     assert names == {"Talk: A", "Talk? A"}
 
     paths[0].write_text("old", encoding="utf-8")
@@ -567,7 +567,7 @@ def test_several_models_are_exported_into_a_folder(
     modals.choose(tmp_path)
     modals.push(wx.ID_YES)
     dlg.export_items(None)
-    assert modelfile.read_model(paths[0])[0] in names
+    assert mmodelfile.MModelFile(paths[0]).name in names
 
 
 def test_editing_a_model_keeps_its_type(
@@ -575,12 +575,12 @@ def test_editing_a_model_keeps_its_type(
 ) -> None:
     def change(dlg: wx.Dialog) -> int:
         assert isinstance(dlg, mmodeleditdlg.MModelEditDialog)
-        dlg.get_model().mtyp = factory.WEEKEND
+        dlg.get_mmodel().mtyp = factory.WEEKEND
         dlg.panel.nodes_changed()
         return wx.ID_OK
 
     modals.push(change)
-    assert mmodelmanager.MModelManager(frame).edit_model(factory.MODEL)
+    assert mmodelmanager.MModelManager(frame).edit_mmodel(factory.MODEL)
     assert proj.mmodels.models[factory.MODEL].mtyp == factory.MODEL
 
 
@@ -598,7 +598,7 @@ def test_deleted_models_keep_meetings_at_the_same_time(
     count = len(proj.meetings)
     dlg = mmodelmanager.MModelManager(frame)
     flush_events()
-    dlg.modellist.select_by_function(lambda d: d[0] in ("First", "Second"))
+    dlg.mmodellist.select_by_function(lambda d: d[0] in ("First", "Second"))
     modals.push(wx.ID_YES)
     dlg.delete_items(None)
     proj.meetings.update_core_buffers()
@@ -615,8 +615,8 @@ def test_renamed_model_finds_its_meetings(
     proj.meetings.set(meeting)
     dlg = mmodelmanager.MModelManager(frame)
     flush_events()
-    dlg.modellist.select_all(False)
-    dlg.modellist.select_by_function(lambda d: d[0] == factory.MODEL)
+    dlg.mmodellist.select_all(False)
+    dlg.mmodellist.select_by_function(lambda d: d[0] == factory.MODEL)
 
     def rename(edit: wx.Dialog) -> int:
         assert isinstance(edit, renamedlg.NameDialog)
@@ -633,7 +633,7 @@ def clear_and_end(code: int) -> Callable[[wx.Dialog], int]:
 
     def answer(dlg: wx.Dialog) -> int:
         assert isinstance(dlg, mmodeleditdlg.MModelEditDialog)
-        dlg.get_model().title = "Changed"
+        dlg.get_mmodel().title = "Changed"
         dlg.panel.nodes_changed()
         return code
 
@@ -646,10 +646,10 @@ def test_edited_model_is_stored_only_with_ok(
     models = proj.mmodels.models
     dlg = mmodelmanager.MModelManager(frame)
     flush_events()
-    dlg.modellist.select_all(False)
+    dlg.mmodellist.select_all(False)
     dlg.edit_item(None)
     assert not modals.shown
-    dlg.modellist.select_by_function(lambda d: d[0] == factory.MODEL)
+    dlg.mmodellist.select_by_function(lambda d: d[0] == factory.MODEL)
     modals.push(clear_and_end(wx.ID_CANCEL), wx.ID_OK)
     dlg.edit_item(None)
     dlg.edit_item(None)
@@ -658,7 +658,7 @@ def test_edited_model_is_stored_only_with_ok(
     modals.push(clear_and_end(wx.ID_OK))
     dlg.edit_item(None)
     assert models[factory.MODEL].title == "Changed"
-    selected = factory.present(dlg.modellist.get_selection_data())
+    selected = factory.present(dlg.mmodellist.get_selection_data())
     assert selected[1] is models[factory.MODEL]
     assert dlg.is_modify
 

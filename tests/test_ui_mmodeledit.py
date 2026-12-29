@@ -33,7 +33,7 @@ def dlg(frame: wx.Frame, model: units.MNode) -> mmodeleditdlg.MModelEditDialog:
 
 def select(dlg: mmodeleditdlg.MModelEditDialog, *nodes: units.Node) -> None:
     """Select exactly ``nodes`` in the tree of ``dlg``."""
-    tree = dlg.panel.modeltree
+    tree = dlg.panel.mmodeltree
     tree.select_to_data(nodes, unselect_others=True)
     assert set(tree.get_selected_levels_data()) == set(nodes)
 
@@ -76,7 +76,7 @@ def delete_completely(dlg: wx.Dialog) -> int:
 
 def test_tree_shows_no_date(dlg: mmodeleditdlg.MModelEditDialog) -> None:
     conf.opt["display/indicate_exact_time"] = True
-    tree = dlg.panel.modeltree
+    tree = dlg.panel.mmodeltree
     texts = [
         tree.pymodel.get_str_value(item, 0) for item, _ in tree.iter_tree()
     ]
@@ -88,10 +88,10 @@ def test_edit_changes_only_the_copy(
     dlg: mmodeleditdlg.MModelEditDialog, model: units.MNode, modals: Modals
 ) -> None:
     before = titles(model)
-    select(dlg, dlg.get_model().children[0])
+    select(dlg, dlg.get_mmodel().children[0])
     modals.push(retitle)
     dlg.panel.key_stroke(fake(wx.KeyEvent, GetKeyCode=wx.WXK_F2))
-    assert titles(dlg.get_model())[0] == "Retitled"
+    assert titles(dlg.get_mmodel())[0] == "Retitled"
     assert titles(model) == before
     dlg.commit(None)
     assert dlg.is_modify
@@ -101,7 +101,7 @@ def test_edit_changes_only_the_copy(
 def test_meeting_keeps_date_and_type(
     dlg: mmodeleditdlg.MModelEditDialog, modals: Modals
 ) -> None:
-    meeting = dlg.get_model()
+    meeting = dlg.get_mmodel()
     meeting.dt = conf.MIN_OUT_DATE
     count = len(conf.get_active_project().meetings)
 
@@ -121,7 +121,7 @@ def test_meeting_keeps_date_and_type(
 def test_edit_ignores_conflicts(
     dlg: mmodeleditdlg.MModelEditDialog, modals: Modals
 ) -> None:
-    node = dlg.get_model().children[0]
+    node = dlg.get_mmodel().children[0]
     node.name = ("Dogwood", "Dora")  # has an allocation message
     select(dlg, node)
     modals.push(retitle)
@@ -134,12 +134,12 @@ def test_paste_new_and_duplicate(
     dlg: mmodeleditdlg.MModelEditDialog, model: units.MNode, modals: Modals
 ) -> None:
     before = titles(model)
-    select(dlg, dlg.get_model())
+    select(dlg, dlg.get_mmodel())
     modals.push(paste("b1_in"))
     dlg.panel.paste_new_nodes(None)
-    node = dlg.get_model().children[-1]
+    node = dlg.get_mmodel().children[-1]
     assert node.title == "Extra part"
-    assert dlg.panel.modeltree.get_selected_level_data() is node
+    assert dlg.panel.mmodeltree.get_selected_level_data() is node
     dlg.panel.duplicate_nodes(None)
     assert len(node.children) == 1
     assert titles(model) == before
@@ -148,18 +148,18 @@ def test_paste_new_and_duplicate(
 def test_move_and_copy(
     dlg: mmodeleditdlg.MModelEditDialog, modals: Modals
 ) -> None:
-    song, comments = dlg.get_model().children[:2]
+    song, comments = dlg.get_mmodel().children[:2]
     select(dlg, song)
     dlg.panel.cut_nodes(None)
     select(dlg, comments)
     modals.push(paste("b1_after"))
     dlg.panel.paste_nodes(None)
-    assert dlg.get_model().children[:2] == [comments, song]
+    assert dlg.get_mmodel().children[:2] == [comments, song]
     select(dlg, song)
     dlg.panel.copy_nodes(None)
     modals.push(paste("b1_after"))
     dlg.panel.paste_nodes(None)
-    assert titles(dlg.get_model()).count(song.title) == 2
+    assert titles(dlg.get_mmodel()).count(song.title) == 2
 
 
 def test_shortcuts_run_once(
@@ -177,17 +177,17 @@ def test_shortcuts_run_once(
 def test_delete_node(
     dlg: mmodeleditdlg.MModelEditDialog, modals: Modals
 ) -> None:
-    song = dlg.get_model().children[0]
+    song = dlg.get_mmodel().children[0]
     select(dlg, song)
     modals.push(delete_completely, wx.ID_YES)
     dlg.panel.delete_nodes(None)
-    assert song.title not in titles(dlg.get_model())
+    assert song.title not in titles(dlg.get_mmodel())
 
 
 def test_meeting_is_only_cleared(
     dlg: mmodeleditdlg.MModelEditDialog, modals: Modals
 ) -> None:
-    meeting = dlg.get_model()
+    meeting = dlg.get_mmodel()
     meeting.name = ("Alder", "Anton")
     count = len(meeting.children)
     select(dlg, meeting, meeting.children[0])
@@ -204,7 +204,7 @@ def test_cancel_asks_only_after_a_change(
     dlg.cancel(None)
     assert modals.ended == [wx.ID_CANCEL]
     assert not modals.shown
-    select(dlg, dlg.get_model())
+    select(dlg, dlg.get_mmodel())
     modals.push(wx.ID_YES, wx.ID_NO)
     dlg.panel.delete_nodes(None)
     dlg.cancel(None)
@@ -219,9 +219,9 @@ def test_context_menu(
     dlg: mmodeleditdlg.MModelEditDialog, modals: Modals
 ) -> None:
     panel = dlg.panel
-    song = dlg.get_model().children[0]
+    song = dlg.get_mmodel().children[0]
     select(dlg, song)
-    item = panel.modeltree.get_selected_item()
+    item = panel.mmodeltree.get_selected_item()
     modals.pick("Duplicate for new room")
     panel.popup_tree(fake(wx.dataview.DataViewEvent, GetItem=item))
     assert "Clear/Delete" in modals.menus[-1]
