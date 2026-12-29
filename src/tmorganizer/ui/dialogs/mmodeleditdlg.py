@@ -175,7 +175,11 @@ class MModelEditDialog(wx.Dialog):
         for name, label, handler in (
             ("add", _("Paste new nodes"), self.panel.paste_new_nodes),
             ("edit", _("Edit"), self.panel.edit_nodes),
-            ("door", _("Duplicate for new room"), self.panel.duplicate_nodes),
+            (
+                "door-duplicate",
+                _("Duplicate for new room"),
+                self.panel.duplicate_nodes,
+            ),
             ("delete", _("Clear/Delete"), self.panel.delete_nodes),
         ):
             if name == "delete":
