@@ -26,7 +26,7 @@ Highlights
 ==========
 
 - Organization and administration of meetings.
-- Import Live-And-Ministry-Meetings of epub-files from jw.org.
+- Import meetings from epub files.
 - Meeting models
 - Easy creation of various new meeting forms within any desired pattern.
 - Support of several class rooms.

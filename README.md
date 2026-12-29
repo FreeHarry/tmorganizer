@@ -18,7 +18,7 @@ Everything you need to use the program is in the manual:
 
 ## Features
 
-- Import the Life and Ministry Meetings from the epub files of jw.org.
+- Import meetings from epub files.
 - Create further meetings from supplied or your own meeting models.
 - Allocate students by drag and drop, with warnings about conflicts.
 - Manage students, absences and assignments with their history.

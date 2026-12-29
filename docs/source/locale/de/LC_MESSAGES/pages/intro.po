@@ -71,8 +71,8 @@ msgstr "Highlights"
 msgid "Organization and administration of meetings."
 msgstr "Planung und Verwaltung von Zusammenkünften."
 
-msgid "Import Live-And-Ministry-Meetings of epub-files from jw.org."
-msgstr "Import der Leben-und-Dienst-Zusammenkünfte aus Epub-Dateien von jw.org."
+msgid "Import meetings from epub files."
+msgstr "Import von Zusammenkünften aus Epub-Dateien."
 
 msgid "Meeting models"
 msgstr "Zusammenkunftsvorlagen"
