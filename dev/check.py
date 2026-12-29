@@ -19,7 +19,8 @@ def steps(fix: bool) -> list[list[str]]:
         ["ruff", "check", "--fix"] if fix else ["ruff", "check"],
         ["docinspector"],
         ["ty", "check"],
-        ["python", "dev/scripts/update_po.py", "--check"],
+        # On Windows, "python" would be the one outside the environment
+        [sys.executable, "dev/scripts/update_po.py", "--check"],
         ["uv", "run", "pytest", "--cov"],
     ]
 
