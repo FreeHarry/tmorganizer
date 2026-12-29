@@ -41,9 +41,9 @@ other personal data.
 
 ## Development
 
-Requirements: Python >= 3.13.4, [uv](https://docs.astral.sh/uv/) and the
-author's library `ablib`, checked out next to this repository. `ablib` isn't
-public yet; please ask for it.
+Requirements: Python >= 3.13.4, [uv](https://docs.astral.sh/uv/) and git. uv
+fetches the author's library [ablib](https://github.com/FreeHarry/ablib) from its
+GitHub release.
 
 ```bash
 git clone https://github.com/FreeHarry/tmorganizer
@@ -75,7 +75,7 @@ Building, translating and releasing are described on the page
 | `docs/` | Documentation, also the website |
 | `dev/` | Quality gate, build scripts, [code style](dev/STYLE.md), [spec](dev/SPEC.md) |
 | `.claude/`, `CLAUDE.md` | Rules and skills for Claude Code |
-| `.github/` | Workflow that publishes the website |
+| `.github/` | Workflows: quality gate on Linux and Windows, website |
 
 - Development happens on `main`; each version gets an annotated tag `v*`.
 - The quality gate must pass before each commit.

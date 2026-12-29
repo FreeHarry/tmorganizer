@@ -22,7 +22,7 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: false # a poisoned cache could get into the site
-      # Only the docs group: ablib is no public package
+      # Only the docs group: the app isn't needed
       - run: uv run --frozen --only-group docs dev/scripts/build_site.py
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:

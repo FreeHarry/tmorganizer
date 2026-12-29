@@ -10,6 +10,7 @@ authors = [{name = "Harald Hanöfner", email = "support@tmorganizer.4hy.de"}]
 classifiers = [
   "Development Status :: 5 - Production/Stable",
   "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
   "Intended Audience :: End Users/Desktop",
   "Topic :: Utilities",
   "Programming Language :: Python",
@@ -118,4 +119,4 @@ required-version = ">=0.13"
 preview-features = ["audit-command", "centralized-project-envs"]
 
 [tool.uv.sources]
-ablib = {path = "../ablib", editable = true}
+ablib = {git = "https://github.com/FreeHarry/ablib", tag = "v2.2.1"}
