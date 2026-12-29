@@ -1,5 +1,6 @@
 """Tests for the print templates: contents, languages and real PDFs."""
 
+import importlib
 import re
 from collections.abc import Iterator
 from pathlib import Path
@@ -14,7 +15,7 @@ from tmorganizer.core import mmodelfile, project
 
 # Not in a test: the import runs ldconfig to find its libraries
 try:
-    import weasyprint
+    weasyprint = importlib.import_module("weasyprint")
 except (ImportError, OSError):  # Windows uses the bundled program instead
     weasyprint = None
 
