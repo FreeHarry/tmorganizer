@@ -147,7 +147,7 @@ class Level:
         return self.left()
 
 
-class BaseTreeModel(wx.dataview.PyDataViewModel):
+class BaseDVModel(wx.dataview.PyDataViewModel):
     """Data model of a tree built from Level objects."""
 
     def __init__(self, data: Level, columns: tuple[Column, ...]) -> None:
@@ -268,8 +268,8 @@ class BaseTreeModel(wx.dataview.PyDataViewModel):
 class BaseTree(wx.dataview.DataViewCtrl):
     """Multi-selection tree with helpers for levels, selection and styles."""
 
-    # Set by update_model, which subclasses call at construction.
-    pymodel: BaseTreeModel
+    # Set by update_dvmodel, which subclasses call at construction.
+    dvmodel: BaseDVModel
 
     def __init__(
         self, parent: wx.Window, style: int = wx.dataview.DV_MULTIPLE
@@ -352,19 +352,19 @@ class BaseTree(wx.dataview.DataViewCtrl):
 
     # ========== #
 
-    def update_model(self, model: BaseTreeModel) -> None:
-        """Replace the model; clears the selection first."""
-        if getattr(self, "pymodel", None) is not None:
-            # Clear all selections before updating the model. Otherwise 'old'
-            # selections can cause unpredictable errors!
+    def update_dvmodel(self, dvmodel: BaseDVModel) -> None:
+        """Replace the data model; clears the selection first."""
+        if getattr(self, "dvmodel", None) is not None:
+            # Clear all selections before updating the data model. Otherwise
+            # 'old' selections can cause unpredictable errors!
             self.UnselectAll()
 
-            del self.pymodel
+            del self.dvmodel
 
-        # Associate new model
-        self.pymodel = model
-        self.AssociateModel(self.pymodel)
-        self.pymodel.DecRef()
+        # Associate the new data model
+        self.dvmodel = dvmodel
+        self.AssociateModel(self.dvmodel)
+        self.dvmodel.DecRef()
 
     def create_columns(self, columns: tuple[Column, ...]) -> None:
         """Append the columns; the first one shows an icon."""
@@ -396,46 +396,46 @@ class BaseTree(wx.dataview.DataViewCtrl):
                 acol.SetBitmap(imglib.bundle(data.bmp_name))
 
     def is_container(self, item: wx.dataview.DataViewItem) -> bool:
-        return self.pymodel.IsContainer(item)
+        return self.dvmodel.IsContainer(item)
 
     def item_to_level(self, item: wx.dataview.DataViewItem) -> Level:
-        return self.pymodel.item_to_level(item)
+        return self.dvmodel.item_to_level(item)
 
     def items_to_levels(
         self, items: Iterable[wx.dataview.DataViewItem]
     ) -> dict[Level, wx.dataview.DataViewItem]:
-        return {self.pymodel.item_to_level(item): item for item in items}
+        return {self.dvmodel.item_to_level(item): item for item in items}
 
     def level_to_item(self, level: Level) -> wx.dataview.DataViewItem:
-        return self.pymodel.level_to_item(level)
+        return self.dvmodel.level_to_item(level)
 
     def levels_to_items(
         self, levels: Iterable[Level]
     ) -> dict[wx.dataview.DataViewItem, Level]:
-        return {self.pymodel.level_to_item(level): level for level in levels}
+        return {self.dvmodel.level_to_item(level): level for level in levels}
 
     def iter_tree(
         self, item: wx.dataview.DataViewItem | None = None
     ) -> Iterator[tuple[wx.dataview.DataViewItem, Level]]:
         """Yield (item, level) for all levels below ``item`` or the root."""
-        data = self.pymodel.item_to_level(item) if item else self.pymodel.data
+        data = self.dvmodel.item_to_level(item) if item else self.dvmodel.data
         for level in data.iter_all():
-            yield self.pymodel.level_to_item(level), level
+            yield self.dvmodel.level_to_item(level), level
 
     def iter_children(
         self, item: wx.dataview.DataViewItem | None = None
     ) -> Iterator[tuple[wx.dataview.DataViewItem, Level]]:
         """Yield (item, level) for the children of ``item`` or the root."""
-        data = self.pymodel.item_to_level(item) if item else self.pymodel.data
+        data = self.dvmodel.item_to_level(item) if item else self.dvmodel.data
         for level in data.iter_children():
-            yield self.pymodel.level_to_item(level), level
+            yield self.dvmodel.level_to_item(level), level
 
     def iter_selection(
         self,
     ) -> Iterator[tuple[wx.dataview.DataViewItem, Level]]:
         """Yield (item, level) for the selected items."""
         for item in self.GetSelections():
-            level = self.pymodel.item_to_level(item)
+            level = self.dvmodel.item_to_level(item)
             yield item, level
 
     def iter_selection_tops(
@@ -444,14 +444,14 @@ class BaseTree(wx.dataview.DataViewCtrl):
         """Yield (item, level) for selected items with no selected ancestor."""
         sel = self.GetSelections()
         for item in sel:
-            parent = self.pymodel.GetParent(item)
+            parent = self.dvmodel.GetParent(item)
             while parent != wx.dataview.NullDataViewItem:
                 if parent not in sel:
-                    parent = self.pymodel.GetParent(parent)
+                    parent = self.dvmodel.GetParent(parent)
                 else:
                     break
             if parent == wx.dataview.NullDataViewItem:
-                level = self.pymodel.item_to_level(item)
+                level = self.dvmodel.item_to_level(item)
                 yield item, level
 
     def iter_selection_tree(
@@ -464,7 +464,7 @@ class BaseTree(wx.dataview.DataViewCtrl):
             if level.children:
                 for sublevel in level.iter_all():
                     if sublevel not in items2levels:
-                        yield self.pymodel.level_to_item(sublevel), sublevel
+                        yield self.dvmodel.level_to_item(sublevel), sublevel
 
     def post_selection_changed_event(
         self, item: wx.dataview.DataViewItem | None = None
@@ -551,7 +551,7 @@ class BaseTree(wx.dataview.DataViewCtrl):
         item = self.GetSelection()
         if not item.IsOk():
             return None
-        return self.pymodel.item_to_level(item)
+        return self.dvmodel.item_to_level(item)
 
     def get_selected_levels(self) -> list[Level]:
         return [level for item, level in self.iter_selection()]
@@ -564,7 +564,7 @@ class BaseTree(wx.dataview.DataViewCtrl):
         item = self.GetSelection()
         if not item.IsOk():
             return None
-        return self.pymodel.item_to_level(item).data
+        return self.dvmodel.item_to_level(item).data
 
     def get_selected_levels_data(self) -> list[Node]:
         return [level.get_data() for item, level in self.iter_selection()]
@@ -606,21 +606,21 @@ class BaseTree(wx.dataview.DataViewCtrl):
         self, item: wx.dataview.DataViewItem | None = None
     ) -> None:
         """Redraw ``item``, or the root, with all descendants."""
-        item and self.pymodel.ItemChanged(item)
+        item and self.dvmodel.ItemChanged(item)
         for subitem, _level in self.iter_tree(item):
-            self.pymodel.ItemChanged(subitem)
+            self.dvmodel.ItemChanged(subitem)
 
     def refresh_tree_selection(self) -> None:
         """Redraw the selected items with all descendants."""
         items2levels = self.items_to_levels(self.GetSelections())
         for item in items2levels.values():
-            self.pymodel.ItemChanged(item)
+            self.dvmodel.ItemChanged(item)
             for subitem, sublevel in self.iter_tree(item):
                 if sublevel not in items2levels:
-                    self.pymodel.ItemChanged(subitem)
+                    self.dvmodel.ItemChanged(subitem)
 
     def refresh_item(self, item: wx.dataview.DataViewItem) -> None:
-        self.pymodel.ItemChanged(item)
+        self.dvmodel.ItemChanged(item)
 
     def ensure_visible_at_display_line(
         self, item: wx.dataview.DataViewItem, lineno: int = 3
@@ -634,10 +634,10 @@ class BaseTree(wx.dataview.DataViewCtrl):
         self, item: wx.dataview.DataViewItem | None = None
     ) -> wx.dataview.DataViewItem:
         """Return the first child of ``item`` or of the root."""
-        data = self.pymodel.item_to_level(item) if item else self.pymodel.data
+        data = self.dvmodel.item_to_level(item) if item else self.dvmodel.data
         if data.children:
-            return self.pymodel.level_to_item(data.children[0])
-        return self.pymodel.level_to_item(data)
+            return self.dvmodel.level_to_item(data.children[0])
+        return self.dvmodel.level_to_item(data)
 
     def get_first_visible_item(self) -> wx.dataview.DataViewItem:
         """Return the item at the top of the view."""
@@ -656,25 +656,25 @@ class BaseTree(wx.dataview.DataViewCtrl):
         self, item: wx.dataview.DataViewItem | None = None
     ) -> wx.dataview.DataViewItem:
         """Return the last item below ``item`` or the root."""
-        data = self.pymodel.item_to_level(item) if item else self.pymodel.data
-        return self.pymodel.level_to_item(data.get_lowest_child())
+        data = self.dvmodel.item_to_level(item) if item else self.dvmodel.data
+        return self.dvmodel.level_to_item(data.get_lowest_child())
 
     def get_last_top_item(self) -> wx.dataview.DataViewItem:
         """Return the last top-level item."""
-        data = self.pymodel.data
+        data = self.dvmodel.data
         children = data.children
         if children:
             data = children[-1]
-        return self.pymodel.level_to_item(data)
+        return self.dvmodel.level_to_item(data)
 
     def get_last_top_expanded_item(self) -> wx.dataview.DataViewItem:
         """Return the last item shown, following expanded top items."""
         item = self.get_last_top_item()
         while self.IsExpanded(item):
-            data = self.pymodel.item_to_level(item)
+            data = self.dvmodel.item_to_level(item)
             if not data.children:
                 break
-            item = self.pymodel.level_to_item(data.children[-1])
+            item = self.dvmodel.level_to_item(data.children[-1])
         return item
 
     # ========== #

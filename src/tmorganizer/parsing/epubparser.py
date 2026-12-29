@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING
 
 from tmorganizer import conf
 from tmorganizer.core import units
-from tmorganizer.parsing import models_2016, models_2024, pbase, treeparser
+from tmorganizer.parsing import pbase, tpmodels_2016, tpmodels_2024, treeparser
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -32,25 +32,27 @@ logger = logging.getLogger(__name__)
 # is 'True', a logfile is written into 'conf.CONFIGDIR_USER'.
 DEBUG = False
 
-# Registered tree models for year 2016 to 2023 (use correct language codes!)
-REGISTERED_TP_MODELS_2016 = {
-    "en": models_2016.en.TpmLmm,
-    "de": models_2016.de.TpmLmm,
-    "pt": models_2016.pt.TpmLmm,
-    "tr": models_2016.tr.TpmLmm,
+# Registered tree parser models for year 2016 to 2023 (use correct language
+# codes!)
+REGISTERED_TPMODELS_2016 = {
+    "en": tpmodels_2016.en.TpmLmm,
+    "de": tpmodels_2016.de.TpmLmm,
+    "pt": tpmodels_2016.pt.TpmLmm,
+    "tr": tpmodels_2016.tr.TpmLmm,
 }
 
-# Registered tree models for year 2024 and upwards (use correct language codes!)
-REGISTERED_TP_MODELS_2024 = {
-    "en": models_2024.en.TpmLmm,
-    "de": models_2024.de.TpmLmm,
-    "pt": models_2024.pt.TpmLmm,
-    "tr": models_2024.tr.TpmLmm,
+# Registered tree parser models for year 2024 and upwards (use correct language
+# codes!)
+REGISTERED_TPMODELS_2024 = {
+    "en": tpmodels_2024.en.TpmLmm,
+    "de": tpmodels_2024.de.TpmLmm,
+    "pt": tpmodels_2024.pt.TpmLmm,
+    "tr": tpmodels_2024.tr.TpmLmm,
 }
 
 # Supported languages over all years.
-SUPPORTED_LANGUAGES = set(REGISTERED_TP_MODELS_2016)
-SUPPORTED_LANGUAGES.update(REGISTERED_TP_MODELS_2024)
+SUPPORTED_LANGUAGES = set(REGISTERED_TPMODELS_2016)
+SUPPORTED_LANGUAGES.update(REGISTERED_TPMODELS_2024)
 
 LANGUAGE_SYNONYMS = {
     "jw-tpo": "pt",
@@ -288,7 +290,7 @@ class EpubPageParser(html.parser.HTMLParser):
 class EpubImporter:
     """Importer for the meetings of an epub workbook.
 
-    It detects the tree model by the file's language, then extracts and
+    It detects the tree parser model by the file's language, then extracts and
     parses the relevant pages.
     """
 
@@ -566,40 +568,42 @@ class EpubImporter:
         return year
 
     def get_meetings(self, lang: str = "") -> list[units.MNode]:
-        """Return the meetings, parsed with the tree model of the language.
+        """Return the meetings, parsed with the language's tree parser model.
 
         Without ``lang``, the language is detected. Raise :exc:`ValueError` if
-        no tree model is registered for it.
+        no tree parser model is registered for it.
         """
         fbase = Path(self.fname).name
 
-        # Detect the year of the meeting workbook and select the model buffer.
+        # Detect the year of the meeting workbook and select the tree parser
+        # models.
         year = self.get_year()
         if year < 2024:
-            registered_models = REGISTERED_TP_MODELS_2016
+            registered_tpmodels = REGISTERED_TPMODELS_2016
         else:
-            registered_models = REGISTERED_TP_MODELS_2024
+            registered_tpmodels = REGISTERED_TPMODELS_2024
 
-        # Choose the tree model for the detected language
+        # Choose the tree parser model for the detected language
         lang = self.get_lang(lang)
-        treemodel_cls = registered_models.get(lang)
+        tpmodel_cls = registered_tpmodels.get(lang)
         debug(f"[CHOSEN PARSER LANG]\n{lang}")
-        if treemodel_cls is None:
+        if tpmodel_cls is None:
             raise ValueError(
-                f"No tree model found for language <{lang}> of file '{fbase}'"
+                f"No tree parser model found for language <{lang}> of file "
+                f"'{fbase}'"
             )
-        treemodel = treemodel_cls()
+        tpmodel = tpmodel_cls()
 
-        # Define a second treemodel in English. It will be used for page
+        # Define a second tpmodel in English. It will be used for page
         # detecting, because of partially missing title and name translations
         # from English to the destination language in epub file.
-        treemodel2 = None
+        tpmodel2 = None
         if lang != "en":
-            treemodel2 = registered_models["en"]()
+            tpmodel2 = registered_tpmodels["en"]()
 
         def page_checker(tm_attr: str, s: str) -> re.Match[str] | None:
-            """Check given string to given treemodel(s) regex attribute."""
-            for tm in (treemodel, treemodel2):
+            """Check given string to given tpmodel(s) regex attribute."""
+            for tm in (tpmodel, tpmodel2):
                 if tm:
                     regex = getattr(tm, tm_attr)
                     match = pbase.re_search(regex, s)
@@ -607,10 +611,10 @@ class EpubImporter:
                         return match
             return None
 
-        # Parse relevant pages depending on the tree model conditions
+        # Parse relevant pages depending on the tree parser model conditions
         meetings: list[units.MNode] = []
         months = []
-        parser = treeparser.TreeParser(treemodel)
+        parser = treeparser.TreeParser(tpmodel)
         for name, page, pagefile in self.pages:
             debug(f"[PAGE FILE]\n{pagefile} [{name}]")
 

@@ -1,4 +1,4 @@
-"""A tree parser: matches text to a tree model and builds the node tree."""
+"""A tree parser: matches text to a tree parser model, builds the node tree."""
 
 from __future__ import annotations
 
@@ -13,15 +13,15 @@ from tmorganizer.parsing import pbase
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-    from tmorganizer.parsing.models_2016 import mbase as mbase16
-    from tmorganizer.parsing.models_2024 import mbase as mbase24
+    from tmorganizer.parsing.tpmodels_2016 import mbase as mbase16
+    from tmorganizer.parsing.tpmodels_2024 import mbase as mbase24
 
-    type TreeModel = mbase16.TpmLmmBase | mbase24.TpmLmmBase
+    type TPModel = mbase16.TpmLmmBase | mbase24.TpmLmmBase
 
 logger = logging.getLogger(__name__)
 
-# The available node match states when comparing the tree model against the
-# given data lines.
+# The available node match states when comparing the tree parser model against
+# the given data lines.
 NODE_FIRSTLINE_MATCH = 0
 NODE_SUBLINE_MATCH = 1
 NODE_MISS_MATCH = 2
@@ -39,7 +39,7 @@ def _regex_key(regex: re.Pattern[str] | list[str] | None) -> object:
 
 
 class TreeParserNode:
-    """A node of the tree model, linked to the units nodes it matched.
+    """A node of the tree parser model, linked to the units nodes it matched.
 
     The first child is the "right" node; the next sibling, or else the
     next sibling of an ancestor, is the "left" node.
@@ -183,11 +183,11 @@ class TreeParserNode:
 
 
 class TreeParser:
-    """Parser that matches lines to a tree model and creates nodes."""
+    """Parser that matches lines to a tree parser model and creates nodes."""
 
-    def __init__(self, treemodel: TreeModel) -> None:
-        """Use ``treemodel``, one of the registered language models."""
-        self.treemodel = treemodel
+    def __init__(self, tpmodel: TPModel) -> None:
+        """Use ``tpmodel``, one of the registered tree parser models."""
+        self.tpmodel = tpmodel
 
         self.__tree = TreeParserNode()
 
@@ -196,7 +196,7 @@ class TreeParser:
     def __reset(self) -> None:
         """Reset the tree parser to its initial state."""
         self.__tree = TreeParserNode()
-        self.__gen_tree(self.__tree, self.treemodel.tree)
+        self.__gen_tree(self.__tree, self.tpmodel.tree)
 
     def __gen_tree(
         self,
@@ -204,7 +204,7 @@ class TreeParser:
         tree: list[pbase.TpmPattern],
         curlevel: int = 0,
     ) -> None:
-        """Generate the initial tree from the tree model.
+        """Generate the initial tree from the tree parser model.
 
         Raise :exc:`ValueError` if a level or a splitter of the model is not
         allowed.
@@ -277,9 +277,9 @@ class TreeParser:
         """Match ``lines`` from ``node`` on as (node, line, match_state) tuples.
 
         If ``greedy_mode`` is set and a node is greedy, optional nodes are used
-        (if matching) as long as the remaining nodes of the tree model match the
-        remaining lines. Else they are only used before the next non-optional
-        left node matches the same line.
+        (if matching) as long as the remaining nodes of the tree parser model
+        match the remaining lines. Else they are only used before the next
+        non-optional left node matches the same line.
 
         Caution: The greedy mode can intensely increase the runtime!
         """
@@ -321,9 +321,10 @@ class TreeParser:
             # Node didn't match remaining lines or there are no lines at all.
             else:
                 if not node.optional:
-                    # Stop walking. The tree model doesn't match/fit completely.
-                    # We will reject also all trailing/subsequent lines because
-                    # it is not possible to find the proper end of this object.
+                    # Stop walking. The tree parser model doesn't match/fit
+                    # completely. We will reject also all trailing/subsequent
+                    # lines because it is not possible to find the proper end of
+                    # this object.
                     line = ""
                     yield node, line, NODE_MISS_MATCH
                     break
@@ -362,7 +363,7 @@ class TreeParser:
         Without a match, it is now. Raise :exc:`ValueError` if the month is
         unknown.
         """
-        match = pbase.re_search(self.treemodel.dt, text)
+        match = pbase.re_search(self.tpmodel.dt, text)
         if not match:
             return datetime.datetime.today()
 
@@ -370,7 +371,7 @@ class TreeParser:
         month = None
         monthname = match.group("month")
         if monthname:
-            for i, m in enumerate(self.treemodel.months):
+            for i, m in enumerate(self.tpmodel.months):
                 if pbase.re_search(m, monthname):
                     month = i + 1
                     break
@@ -387,7 +388,7 @@ class TreeParser:
 
     def __extract_title(self, text: str) -> str:
         """Extract and return the title from the given text."""
-        match = pbase.re_search(self.treemodel.title, text)
+        match = pbase.re_search(self.tpmodel.title, text)
         title = match.group("title") if match else text
 
         # Remove and reject marker, length and study definition
@@ -400,7 +401,7 @@ class TreeParser:
 
     def __extract_scheme(self, text: str) -> str:
         """Extract and return the scheme from the given text."""
-        match = pbase.re_search(self.treemodel.scheme, text)
+        match = pbase.re_search(self.tpmodel.scheme, text)
         if not match:
             return ""
         scheme = match.group("scheme")
@@ -414,11 +415,11 @@ class TreeParser:
 
     def __extract_length(self, text: str, group: int | str = 0) -> str:
         """Return the ``group`` of the length's match in ``text``."""
-        return self.__extract_text(self.treemodel.length, text, group)
+        return self.__extract_text(self.tpmodel.length, text, group)
 
     def __extract_study(self, text: str) -> str:
         """Extract and return the study definition from the given text."""
-        return self.__extract_text(self.treemodel.study, text)
+        return self.__extract_text(self.tpmodel.study, text)
 
     def __extract_text(
         self, pattern: pbase.PatternSpec, text: str, group: int | str = 0
@@ -452,8 +453,9 @@ class TreeParser:
     ) -> list[units.Node]:
         """Parse ``lines`` and return the top nodes, usually meetings.
 
-        Dates are set relative to ``year``. If the tree model stops matching, no
-        nodes are returned, or those parsed before with ``allow_uncomplete``.
+        Dates are set relative to ``year``. If the tree parser model stops
+        matching, no nodes are returned, or those parsed before with
+        ``allow_uncomplete``.
         """
         self.__reset()
         top_linked_objs = []
@@ -463,9 +465,12 @@ class TreeParser:
         start = self.__tree.nextnode()
         for node, line, node_state in self.__walk_node(start, lines):
             if node_state == NODE_MISS_MATCH:
-                # Node parsing stopped; the tree model doesn't match completely
+                # Node parsing stopped; the tree parser model doesn't match
+                # completely
                 logger.warning(
-                    "Tree model doesn't match completely! It stops at %s", node
+                    "Tree parser model doesn't match completely! "
+                    "It stops at %s",
+                    node,
                 )
                 if allow_uncomplete:
                     break
@@ -511,9 +516,9 @@ class TreeParser:
                     )
                     if isinstance(linked_obj, units.JNode):
                         src, num, point = self.__extract_groups(
-                            self.treemodel.study, tpart, ["src", "num", "point"]
+                            self.tpmodel.study, tpart, ["src", "num", "point"]
                         )
-                        src = self.treemodel.study_src_repl.get(src, src)
+                        src = self.tpmodel.study_src_repl.get(src, src)
                         study_id = (src, int(num or 0), int(point or 0))
                         linked_obj.set_study_id(study_id)
 
@@ -528,7 +533,7 @@ class TreeParser:
             # Determine and fix the assignment type to the top node
             # and all its children.
             for linked_obj in node.linked_objs:
-                self.treemodel.determine_atype(linked_obj)
+                self.tpmodel.determine_atype(linked_obj)
                 top_linked_objs.append(linked_obj)
 
         return top_linked_objs

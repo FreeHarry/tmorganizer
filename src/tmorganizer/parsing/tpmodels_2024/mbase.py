@@ -1,16 +1,16 @@
-"""Base of the LMM (life and ministry meeting) models, 2016 to 2023."""
+"""LMM (life and ministry meeting) tree parser model base from 2024."""
 
 from tmorganizer.core.units import MNode, Node, NodeIndex
 from tmorganizer.parsing.pbase import PatternSpec, TpmPattern
 
 # ============================================================================ #
-# Tree model base
+# Tree parser model base
 
 
 class TpmLmmBase:
-    """Base of the language-specific tree models."""
+    """Base of the language-specific tree parser models."""
 
-    # Set by the language models; the patterns are regular expressions.
+    # Set by the language-specific models; the patterns are regular expressions.
     months: list[str]  # exactly 12 items
     name: list[str]
     dt: PatternSpec

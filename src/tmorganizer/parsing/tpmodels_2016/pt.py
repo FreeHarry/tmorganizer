@@ -1,15 +1,15 @@
-"""The LMM model for PORTUGUESE (Portugal and Brazil), 2016 to 2023."""
+"""LMM tree parser model for PORTUGUESE (Portugal and Brazil), 2016 to 2023."""
 
 from tmorganizer.core.units import FNode, JNode, MNode, Node
-from tmorganizer.parsing.models_2016.mbase import TpmLmmBase
 from tmorganizer.parsing.pbase import NODE_MARK, TpmPattern, re_search
+from tmorganizer.parsing.tpmodels_2016.mbase import TpmLmmBase
 
 # ============================================================================ #
-# Portuguese tree model
+# Portuguese tree parser model
 
 
 class TpmLmm(TpmLmmBase):
-    """Tree model of the Portuguese workbook."""
+    """Tree parser model of the Portuguese workbook."""
 
     def __init__(self) -> None:
         # Define language-specific months; the list must be exactly 12 items
@@ -73,7 +73,8 @@ class TpmLmm(TpmLmmBase):
         # Map of {source: source_repl, ..} for study source correction.
         self.study_src_repl = {"Leitura e Ensino": "th", "Melhore": "th"}
 
-        # Proper tree model representation with treenode-title-regex searchers
+        # Proper tree parser model representation with treenode-title-regex
+        # searchers
         self.tree = [
             TpmPattern(0, MNode, 1, common.copy()),
             TpmPattern(1, JNode, 2, "^" + NODE_MARK),

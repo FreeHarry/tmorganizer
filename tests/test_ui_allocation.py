@@ -413,7 +413,7 @@ def test_mouse_drag_states(
     assert tree.is_dragging()
     assert tree.get_drop_target_window(wx.Point(-50, -50)) is None
     tree.watch_mouse_drag()
-    tree.drag_model = None
+    tree.drag_dvmodel = None
     tree.watch_mouse_drag()
     assert not tree.is_dragging()
     alist = mainframe.allocationlist

@@ -39,14 +39,14 @@ class MModelTree(basetree.BaseTree):
     def __init__(self, parent: wx.Window) -> None:
         super().__init__(parent)
         self.create_columns(COLUMNS)
-        self.update_model(scheduletree.NodeTreeModel(basetree.Level(), COLUMNS))
+        self.update_dvmodel(scheduletree.NodeDVModel(basetree.Level(), COLUMNS))
 
     # ========== #
 
     def update_tree(self, mmodel: units.MNode) -> None:
         """Rebuild the tree from ``mmodel`` and expand it."""
         level = scheduletree.build_levels([mmodel])
-        self.update_model(scheduletree.NodeTreeModel(level, COLUMNS))
+        self.update_dvmodel(scheduletree.NodeDVModel(level, COLUMNS))
         self.expand_all()
 
 

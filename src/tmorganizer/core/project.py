@@ -354,13 +354,13 @@ class Project:
             # Try to correct the right type for all existing assignments
             lang = conf.opt["print/language"]
             lang = epubparser.LANGUAGE_SYNONYMS.get(lang, lang)
-            treemodel_cls = epubparser.REGISTERED_TP_MODELS_2016.get(lang)
+            tpmodel_cls = epubparser.REGISTERED_TPMODELS_2016.get(lang)
             if (
-                treemodel_cls is not None
+                tpmodel_cls is not None
                 and isinstance(data, units.MNode)
                 and data.get_mtyp() == 1
             ):
-                treemodel_cls().determine_atype(data)
+                tpmodel_cls().determine_atype(data)
             # Correct wrong meeting model mtyp
             if isinstance(data, sets.MeetingModels):
                 for name, mnode in data.models.items():

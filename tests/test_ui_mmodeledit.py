@@ -78,7 +78,7 @@ def test_tree_shows_no_date(dlg: mmodeleditdlg.MModelEditDialog) -> None:
     conf.opt["display/indicate_exact_time"] = True
     tree = dlg.panel.mmodeltree
     texts = [
-        tree.pymodel.get_str_value(item, 0) for item, _ in tree.iter_tree()
+        tree.dvmodel.get_str_value(item, 0) for item, _ in tree.iter_tree()
     ]
     assert texts[0] == f"{factory.MODEL} - Isaiah 1-2 (5 min.)"
     assert texts[1] == "Song 1 and Prayer (5 min.)"

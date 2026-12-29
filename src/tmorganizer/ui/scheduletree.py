@@ -89,7 +89,7 @@ COLUMNS = (
 MOUSE_DRAG_INTERVAL = 30
 
 # ============================================================================ #
-# Tree model
+# Data model
 
 
 def build_levels(nodes: Iterable[units.Node]) -> basetree.Level:
@@ -121,8 +121,8 @@ def build_levels(nodes: Iterable[units.Node]) -> basetree.Level:
     return root
 
 
-class NodeTreeModel(basetree.BaseTreeModel):
-    """Tree model of nodes, coloured by their state."""
+class NodeDVModel(basetree.BaseDVModel):
+    """Data model of nodes, coloured by their state."""
 
     @override
     def GetAttr(
@@ -141,8 +141,8 @@ class NodeTreeModel(basetree.BaseTreeModel):
         return True
 
 
-class TreeModel(NodeTreeModel):
-    """Tree model of the meetings; toggle columns edit the nodes."""
+class ScheduleDVModel(NodeDVModel):
+    """Data model of the meetings; toggle columns edit the nodes."""
 
     def __init__(
         self,
@@ -193,7 +193,7 @@ class ScheduleTree(basetree.BaseTree):
         self.parent = parent
         self.mainwin = mainwin
         self.dragwin: dragging.DragWindow | None = None
-        self.drag_model: basetree.BaseTreeModel | None = None
+        self.drag_dvmodel: basetree.BaseDVModel | None = None
         # Last point, result and tick of a mouse drag
         self.mouse_drag_state: tuple[wx.Point | None, int, int] = (
             None,
@@ -202,7 +202,9 @@ class ScheduleTree(basetree.BaseTree):
         )
 
         self.create_columns(COLUMNS)
-        self.update_model(TreeModel(basetree.Level(), COLUMNS, self.mainwin))
+        self.update_dvmodel(
+            ScheduleDVModel(basetree.Level(), COLUMNS, self.mainwin)
+        )
 
         self.droptarget = dragging.TreeDropTarget(self)
         self.SetDropTarget(self.droptarget)
@@ -330,8 +332,8 @@ class ScheduleTree(basetree.BaseTree):
         lev0 = build_levels(meetings)
 
         # Recharge tree
-        # self.pymodel.recharge(lev0)
-        self.update_model(TreeModel(lev0, COLUMNS, self.mainwin))
+        # self.dvmodel.recharge(lev0)
+        self.update_dvmodel(ScheduleDVModel(lev0, COLUMNS, self.mainwin))
 
         # Smart tree expanding (depending on the folding options)
         self.smart_expand()
@@ -403,7 +405,7 @@ class ScheduleTree(basetree.BaseTree):
     ) -> None:
         """Start dragging the item of the source window; watch the mouse."""
         if self.prepare_drag(srcwin, item):
-            self.drag_model = self.pymodel
+            self.drag_dvmodel = self.dvmodel
             self.mouse_drag_state = (None, wx.DragMove, 0)
             wx.CallLater(MOUSE_DRAG_INTERVAL, self.watch_mouse_drag)
 
@@ -411,7 +413,10 @@ class ScheduleTree(basetree.BaseTree):
         """Pass the mouse state to the drop target, like a drag and drop."""
         if not self or not self.dragwin:
             return
-        if wx.GetKeyState(wx.WXK_ESCAPE) or self.pymodel is not self.drag_model:
+        if (
+            wx.GetKeyState(wx.WXK_ESCAPE)
+            or self.dvmodel is not self.drag_dvmodel
+        ):
             # Cancelled, or the tree was updated and its items are invalid
             self.end_drag()
             return

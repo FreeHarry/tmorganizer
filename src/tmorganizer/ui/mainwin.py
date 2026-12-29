@@ -3245,7 +3245,7 @@ class BaseFrame(wx.Frame):
             # Combine the values of the selected columns, separated by one
             # blank, to a single search value.
             value = " ".join(
-                self.scheduletree.pymodel.get_str_value(item, col)
+                self.scheduletree.dvmodel.get_str_value(item, col)
                 for col in columns
             )
             match = regex.match(value)

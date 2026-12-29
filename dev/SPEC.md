@@ -22,7 +22,7 @@
   some with the app (`resources/mmodels`).
 - `core.agents`: `Allocator`, links a student to a node.
 - `core.project`: project file (`.tmo`, zipped pickle), versions, upgrades.
-- `parsing`: epub workbooks → meeting nodes (`models_2016`, `models_2024`).
+- `parsing`: epub workbooks → meeting nodes (`tpmodels_2016`, `tpmodels_2024`).
 - `printing`: Jinja templates (`templates/print/`) → html → PDF by WeasyPrint,
   which runs as a subprocess.
 - `mailing`: e-mail notifications via SMTP over SSL; password in keyring.
@@ -50,8 +50,8 @@
 
 - Project file stays a zipped pickle for backward compatibility; a restricted
   unpickler loads it.
-- Code names a meeting model `mmodel`; `model` alone is a tree model of the
-  parser or a wx data model.
+- Code names a meeting model `mmodel`, a tree parser model `tpmodel` and a wx
+  data model `dvmodel`.
 - Meeting model keys are user names (str); built-in types are ints. A copied
   model keeps the type of its original.
 - Model files are JSON, not pickle, as those of others can't be trusted.

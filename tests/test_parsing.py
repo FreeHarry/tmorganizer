@@ -13,8 +13,8 @@ from tmorganizer.core import units
 from tmorganizer.parsing import (
     epubparser,
     epubsimplifier,
-    models_2024,
     pbase,
+    tpmodels_2024,
 )
 
 # Epub test files are downloaded from jw.org and cached here
@@ -199,7 +199,7 @@ def test_correct_whitespaces_collapses_and_removes() -> None:
 
 
 def test_portuguese_study_with_comma() -> None:
-    pattern = models_2024.pt.TpmLmm().study
+    pattern = tpmodels_2024.pt.TpmLmm().study
     for text in ("(lmd lição 1 ponto 2)", "(lmd lição 1, ponto 2)"):
         match = factory.present(pbase.re_search(pattern, text))
         assert "2" in match.groupdict().values()
