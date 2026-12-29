@@ -42,3 +42,6 @@ docs/build/
 /extra/VC_redist.x64.exe
 /src/tmorganizer/bin/
 /tests/cache/
+
+# Lock files of open projects, with the name of the user
+.*.access
