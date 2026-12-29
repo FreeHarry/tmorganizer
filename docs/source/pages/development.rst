@@ -76,6 +76,9 @@ with `cx_Freeze <https://cx-freeze.readthedocs.io/>`_ and the installer with
 `Inno Setup <https://jrsoftware.org/isinfo.php>`_ 6.3 or later. Third-party files
 are downloaded by ``dev/scripts/fetch_assets.py``.
 
+The workflow ``ci.yml`` builds the installer with each push to ``main`` and tests
+it with ``dev/scripts/test_installer.py``.
+
 Releasing
 =========
 

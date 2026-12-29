@@ -1,7 +1,7 @@
 """Tests for the print templates: contents, languages and real PDFs."""
 
-import importlib
 import re
+import subprocess
 from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
@@ -12,12 +12,6 @@ import wx
 from tests import factory
 from tmorganizer import conf, i18n, printing, templating
 from tmorganizer.core import mmodelfile, project
-
-# Not in a test: the import runs ldconfig to find its libraries
-try:
-    weasyprint = importlib.import_module("weasyprint")
-except (ImportError, OSError):  # Windows uses the bundled program instead
-    weasyprint = None
 
 FOLDER = conf.TEMPLDIR_PRINT
 TEMPLATES = sorted(
@@ -218,18 +212,24 @@ def test_own_template_extends_the_base(
 
 
 @pytest.mark.parametrize("name", TEMPLATES)
-def test_page_size_and_count(name: str, context: dict[str, Any]) -> None:
-    if weasyprint is None:
-        pytest.skip("WeasyPrint is not available")
-    document = weasyprint.HTML(string=render(name, context)).render()
-    sizes = {
-        (round(p.width / 96 * 25.4), round(p.height / 96 * 25.4))
-        for p in document.pages
-    }
-    assert sizes == {A6 if name.endswith("a6") else A4}
+def test_page_size_and_count(
+    name: str,
+    context: dict[str, Any],
+    pdf_converter: list[str],
+    tmp_path: Path,
+) -> None:
+    html, pdf = tmp_path / "in.html", tmp_path / "out.pdf"
+    html.write_text(render(name, context), encoding="utf-8")
+    command = [*pdf_converter, "--uncompressed-pdf", str(html), str(pdf)]
+    subprocess.run(command, check=True)
+    boxes = re.findall(
+        rb"/MediaBox \[0 0 ([\d.]+) ([\d.]+)\]", pdf.read_bytes()
+    )
+    pages = [tuple(round(float(v) / 72 * 25.4) for v in box) for box in boxes]
+    assert set(pages) == {A6 if name.endswith("a6") else A4}
     midweek = [m for m in context["meetings"] if m["n_mtyp"] == "1"]
     if name == "lmm-agenda-a4":
-        assert len(document.pages) == len(midweek)
+        assert len(pages) == len(midweek)
     elif name.endswith("a6"):
         named = [n for m in midweek for n in (m, *m.iter_all()) if n["n_name"]]
-        assert len(document.pages) == len(named)
+        assert len(pages) == len(named)

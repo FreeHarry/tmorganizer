@@ -75,7 +75,7 @@ Building, translating and releasing are described on the page
 | `docs/` | Documentation, also the website |
 | `dev/` | Quality gate, build scripts, [code style](dev/STYLE.md), [spec](dev/SPEC.md) |
 | `.claude/`, `CLAUDE.md` | Rules and skills for Claude Code |
-| `.github/` | Workflows: quality gate on Linux and Windows, website |
+| `.github/` | Workflows: quality gate on Linux and Windows, installer test, website |
 
 - Development happens on `main`; each version gets an annotated tag `v*`.
 - The quality gate must pass before each commit.

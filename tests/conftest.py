@@ -43,6 +43,7 @@ WRITABLE = [ROOT, REPO / "tests" / "cache", REPO / ".hypothesis"]
 WRITE_FLAGS = os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND
 GUARD = {"on": False}
 GUARD_VIOLATIONS: list[str] = []
+ALLOWED_PROGRAMS: set[str] = set()  # see the fixture 'pdf_converter'
 PROCESS_EVENTS = {"os.system", "os.exec", "os.posix_spawn", "os.spawn"}
 
 
@@ -95,6 +96,8 @@ def _launches(event: str, args: tuple[Any, ...]) -> list[Any]:
         program = args[0]
     else:
         return []
+    if program in ALLOWED_PROGRAMS:
+        return []
     if (
         isinstance(program, (str, bytes, os.PathLike))
         and Path(os.fsdecode(program)).is_absolute()
@@ -131,7 +134,7 @@ from ablib.lrtscheduler import LrtScheduler  # noqa: E402 - guard first
 APPS: list[wx.App] = []
 
 from tests import factory  # noqa: E402 - guard first
-from tmorganizer import conf  # noqa: E402 - guard first
+from tmorganizer import conf, printing  # noqa: E402 - guard first
 from tmorganizer.core import project  # noqa: E402 - guard first
 from tmorganizer.ui import mainwin  # noqa: E402 - guard first
 
@@ -462,6 +465,18 @@ def proj(tmp_path: Path) -> project.Project:
     p = factory.build_project(tmp_path / "sample.tmo")
     conf.set_activ_project(p)
     return p
+
+
+@pytest.fixture
+def pdf_converter() -> Iterator[list[str]]:
+    """Return the command of the real converter; the test may start it."""
+    try:
+        command = printing.get_converter()
+    except FileNotFoundError:
+        pytest.skip("run dev/scripts/fetch_assets.py weasyprint")
+    ALLOWED_PROGRAMS.add(command[0])
+    yield command
+    ALLOWED_PROGRAMS.clear()
 
 
 @pytest.fixture
