@@ -46,9 +46,11 @@ All notable changes to TMOrganizer will be documented in this file.
 - Context menus show the print commands directly, without a submenu.
 - Paste dialogs reopen with their values if the position isn't allowed.
 - Error messages for users are translated.
+- Packages never contain `.env` or `*.pem` files.
 
 ### Removed
 - 'Save as XML file', the converter setting and own '.xsl' print templates.
+- Start with `python src/tmorganizer`; use `uv run tmorganizer`.
 
 ### Fixed
 - Fix merging students of another project into the current one.

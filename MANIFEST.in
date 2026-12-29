@@ -19,4 +19,7 @@ prune src/tmorganizer/bin
 prune src/tmorganizer/resources/images/obsolete
 prune tests/cache
 
-global-exclude *.py[cod]
+# Needs dev/, which is not packaged
+exclude tests/test_post_edit.py
+
+global-exclude *.py[cod] .env .env.* *.pem
