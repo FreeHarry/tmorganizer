@@ -1,9 +1,8 @@
 name: CI
 
 on:
-  push:
-    branches: [main]
   pull_request:
+  workflow_call: # by nightly.yml and docs.yml
   workflow_dispatch:
 
 permissions:

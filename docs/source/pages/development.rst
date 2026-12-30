@@ -60,8 +60,8 @@ built with `Sphinx <https://www.sphinx-doc.org/>`_:
 After changing the English text, update the translation, see `translating`.
 
 The workflow ``docs.yml`` publishes the website with each version tag. It can
-also be started by hand on GitHub. The Windows build includes a copy of the
-website as the manual of the program.
+also be started by hand on GitHub. In both cases, it runs all tests first. The
+Windows build includes a copy of the website as the manual of the program.
 
 Building
 ========
@@ -77,8 +77,11 @@ Windows, it also builds the executable with
 `Inno Setup <https://jrsoftware.org/isinfo.php>`_ 6.3 or later. Third-party files
 are downloaded by ``dev/scripts/fetch_assets.py``.
 
-The workflow ``ci.yml`` builds the installer with each push to ``main`` and tests
-it with ``dev/scripts/test_installer.py``.
+The workflow ``ci.yml`` runs the quality gate on Linux and Windows, builds the
+installer and tests it with ``dev/scripts/test_installer.py``. It runs for pull
+requests, before the website is published, nightly and by hand
+(``gh workflow run ci.yml``), but not with each push. The workflow
+``nightly.yml`` tests a new commit up to three times, until it passes.
 
 Releasing
 =========
@@ -91,7 +94,7 @@ specifiers
 #. Bump the version, complete ``CHANGELOG.md`` and its translation, run the
    quality gate, commit and create the annotated tag ``v<version>``. The Claude
    skill ``release`` does this.
-#. Push the tag. This publishes the website.
+#. Push the tag. This runs all tests and publishes the website if they pass.
 #. Build the packages on Windows and test the installer.
 #. Create the GitHub release for the tag together with the installer and the zip
    file. The TMOrganizer offers the update as soon as the release exists, so
