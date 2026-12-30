@@ -6,7 +6,8 @@
 ## Commands
 
 - Setup: `uv sync`
-- Gate: `uv run dev/scripts/check.py` (`--fix` applies format/lint fixes)
+- Gate: `uv run dev/scripts/check.py` (`--fix` applies format/lint fixes
+  and updates the translation files)
 - Single test: `uv run pytest tests/test_x.py::test_y`
 - Build: `uv run dev/scripts/build_dist.py` (`--help`: single steps)
 - Bump: `uv version --bump patch|minor|major`
@@ -27,3 +28,6 @@
    (Keep a Changelog 1.1.0 sections), max 80 chars, never wrapped; extend
    a similar entry by condensing it, never by growing it. Add the
    `[Unreleased]` heading with its first entry; never leave it empty.
+9. English text changed (app, templates, manual, changelog) → run
+   `uv run dev/scripts/update_po.py`, draft the missing translations and list
+   them in your report. Only this project's `check.py` checks translations.

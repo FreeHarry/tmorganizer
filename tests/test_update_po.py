@@ -128,6 +128,38 @@ def test_check_includes_the_manual(
     assert update_po.update_manual(check=True) == []
 
 
+def test_check_fails_if_any_part_is_outdated(
+    update_po: ModuleType, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    outdated: dict[str, list[Path]] = {"app": [], "manual": []}
+    monkeypatch.setattr(update_po, "ROOT", tmp_path)
+    monkeypatch.setattr(update_po, "DOMAINS", ["app"])
+    monkeypatch.setattr(
+        update_po, "update_domain", lambda name, _check: outdated[name]
+    )
+    monkeypatch.setattr(
+        update_po, "update_manual", lambda _check: outdated["manual"]
+    )
+    monkeypatch.setattr("sys.argv", ["update_po.py", "--check"])
+    assert update_po.main() == 0
+    for files in outdated.values():
+        files.append(tmp_path / "de.po")
+        assert update_po.main() == 1
+        files.clear()
+
+
+def test_gate_updates_only_with_fix(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    gate = importlib.import_module("check")
+    update = ["uv", "run", "dev/scripts/update_po.py"]
+    check = [*update, "--check"]
+    assert [cmd for cmd in gate.steps(False) if update[-1] in cmd] == [check]
+    assert [cmd for cmd in gate.steps(True) if update[-1] in cmd] == [
+        update,
+        check,
+    ]
+
+
 def test_error_texts_are_extracted(update_po: ModuleType) -> None:
     catalog = update_po.extract(update_po.APP_DOMAIN)
     assert "Invalid database file!" in catalog

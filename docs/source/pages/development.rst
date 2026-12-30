@@ -87,10 +87,10 @@ The version is defined only in ``pyproject.toml`` and follows the `Python versio
 specifiers
 <https://packaging.python.org/en/latest/specifications/version-specifiers/>`_.
 
-#. Check that the translations and the screenshot are up to date.
-#. Bump the version, complete ``CHANGELOG.md``, run the quality gate, commit and
-   create the annotated tag ``v<version>``. The Claude skill ``release`` does
-   this.
+#. Check that the screenshot is up to date.
+#. Bump the version, complete ``CHANGELOG.md`` and its translation, run the
+   quality gate, commit and create the annotated tag ``v<version>``. The Claude
+   skill ``release`` does this.
 #. Push the tag. This publishes the website.
 #. Build the packages on Windows and test the installer.
 #. Create the GitHub release for the tag together with the installer and the zip

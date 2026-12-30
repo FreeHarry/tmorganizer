@@ -1,8 +1,9 @@
 #!/usr/bin/env -S uv run
 """Quality gate: format, lint, docstrings, types, translations, tests.
 
-Run ``uv run dev/scripts/check.py`` (``--fix`` applies format and lint fixes).
-Stops at the first failing step. Exit code 0 = all passed.
+Run ``uv run dev/scripts/check.py`` (``--fix`` applies format and lint fixes
+and updates the translation files, but doesn't translate). Stops at the first
+failing step. Exit code 0 = all passed.
 """
 
 import subprocess
@@ -14,12 +15,14 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 
 def steps(fix: bool) -> list[list[str]]:
     """Return the commands of the gate in execution order."""
+    update_po = ["uv", "run", "dev/scripts/update_po.py"]
     return [
         ["ruff", "format"] if fix else ["ruff", "format", "--check"],
         ["ruff", "check", "--fix"] if fix else ["ruff", "check"],
         ["docinspector"],
         ["ty", "check"],
-        ["uv", "run", "dev/scripts/update_po.py", "--check"],
+        *([update_po] if fix else []),
+        [*update_po, "--check"],
         ["uv", "run", "pytest", "--cov"],
     ]
 

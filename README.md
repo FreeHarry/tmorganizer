@@ -56,7 +56,7 @@ uv run tmorganizer
 | Task | Command |
 |---|---|
 | Quality gate (format, lint, docstrings, types, translations, tests) | `uv run dev/scripts/check.py` |
-| Apply format and lint fixes | `uv run dev/scripts/check.py --fix` |
+| Apply format and lint fixes, update the translation files | `uv run dev/scripts/check.py --fix` |
 | Single test | `uv run pytest tests/test_x.py::test_y` |
 | Fetch the files for the Windows build | `uv run dev/scripts/fetch_assets.py` |
 | Update the translations (app, templates, manual) | `uv run dev/scripts/update_po.py` |
