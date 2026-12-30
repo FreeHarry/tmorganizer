@@ -55,13 +55,13 @@ uv run tmorganizer
 
 | Task | Command |
 |---|---|
-| Quality gate (format, lint, docstrings, types, translations, tests) | `uv run dev/check.py` |
-| Apply format and lint fixes | `uv run dev/check.py --fix` |
+| Quality gate (format, lint, docstrings, types, translations, tests) | `uv run dev/scripts/check.py` |
+| Apply format and lint fixes | `uv run dev/scripts/check.py --fix` |
 | Single test | `uv run pytest tests/test_x.py::test_y` |
 | Fetch the files for the Windows build | `uv run dev/scripts/fetch_assets.py` |
 | Update the translations (app, templates, manual) | `uv run dev/scripts/update_po.py` |
 | Build the documentation (website and manual) | `uv run dev/scripts/build_site.py` |
-| Build all packages into `dist/` | `uv run dev/build_dist.py` |
+| Build all packages into `dist/` (`--help` lists single steps) | `uv run dev/scripts/build_dist.py` |
 
 Building, translating and releasing are described on the page
 [Development](https://freeharry.github.io/tmorganizer/en/pages/development.html).

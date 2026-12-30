@@ -195,7 +195,7 @@ def test_download_app_checks_installer(
         requests, "get", lambda url, stream, timeout: Response(chunks=good)
     )
     path = auto_update.download_app(tmp_path, "2.8")
-    assert path.name == "tmorganizer-2.8-setup-x64.exe"
+    assert path.name == "tmorganizer-2.8-win-installer.exe"
     monkeypatch.setattr(
         requests, "get", lambda url, stream, timeout: Response(chunks=[b"MZ"])
     )

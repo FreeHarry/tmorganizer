@@ -83,7 +83,7 @@ source-exclude = [
   "/tests/test_update_po.py",
 ]
 
-# The data files of the app are listed in dev/build_dist.py
+# The data files of the app are listed in dev/scripts/build_dist.py
 [[tool.cxfreeze.executables]]
 script = "src/tmorganizer/__main__.py"
 init-script = "console"

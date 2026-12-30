@@ -25,10 +25,10 @@ URL → clone it into the scratchpad. Never commit; never touch `<ref>`.
 
 ## Manifest
 
-- Copy: `dev/STYLE.md`, `dev/check.py`, `dev/hooks/`, `dev/githooks/`,
+- Copy: `dev/STYLE.md`, `dev/scripts/check.py`, `dev/hooks/`, `dev/githooks/`,
   `.claude/settings.json`, `.claude/skills/{align,handoff,release,spec}/`.
 - Optional, GitHub releases: `.github/workflows/release.yml`,
-  `dev/release_notes.py`.
+  `dev/scripts/release_notes.py`.
 - Merge: `CLAUDE.md` (Commands, Rules; keep the target's own sections),
   `pyproject.toml` (`[tool.*]`, groups `lint` and `test`; coverage `source` =
   own package), `.gitignore` entries, `.python-version`, `CHANGELOG.md`
@@ -59,7 +59,7 @@ URL → clone it into the scratchpad. Never commit; never touch `<ref>`.
    - Coverage: only if below `fail_under`; baseline it or add tests.
 7. Apply the choices. Coverage baseline = the measured value; only raise it.
 8. Run `uv sync`, `git config core.hooksPath dev/githooks`,
-   `uv run dev/check.py --fix`; fix or report what still fails.
+   `uv run dev/scripts/check.py --fix`; fix or report what still fails.
 9. `dev/SPEC.md` missing or empty → run the `spec` skill.
 10. Show `git status --short`, the reference version used and a one-line
     summary per decision.

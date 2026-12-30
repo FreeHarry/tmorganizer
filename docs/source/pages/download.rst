@@ -11,9 +11,9 @@ Download the `latest version
 .. list-table::
    :widths: auto
 
-   * - ``tmorganizer-<version>-setup-x64.exe``
+   * - ``tmorganizer-<version>-win-installer.exe``
      - Installer for Windows (recommended)
-   * - ``tmorganizer-<version>-winnt.zip``
+   * - ``tmorganizer-<version>-win-app.zip``
      - Program for Windows without installer
 
 Versions up to 2.7.4 are available on the `old website

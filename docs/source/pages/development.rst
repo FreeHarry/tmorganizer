@@ -68,11 +68,12 @@ Building
 
 .. code-block:: bash
 
-   uv run dev/build_dist.py
+   uv run dev/scripts/build_dist.py
 
-It builds the source package and the wheel into
-``dist/tmorganizer-<version>``. On Windows, it also builds the executable
-with `cx_Freeze <https://cx-freeze.readthedocs.io/>`_ and the installer with
+It builds the source package, the wheel and a zip file of the website into
+``dist/tmorganizer-<version>``; ``--help`` lists flags for single steps. On
+Windows, it also builds the executable with
+`cx_Freeze <https://cx-freeze.readthedocs.io/>`_ and the installer with
 `Inno Setup <https://jrsoftware.org/isinfo.php>`_ 6.3 or later. Third-party files
 are downloaded by ``dev/scripts/fetch_assets.py``.
 
@@ -97,4 +98,6 @@ specifiers
    never create it without the installer.
 
 Versions up to 2.7.4 look for updates on the old website. To reach them, upload
-the installer there too and set the version in ``builds/latestversion``.
+the installer to ``builds/`` there, renamed to
+``tmorganizer-<version>-setup-x64.exe``, and set the version in
+``builds/latestversion``.

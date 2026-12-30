@@ -78,7 +78,7 @@ WEB_VERSION_CHECK_URL = (
 WEB_TIMEOUT = 10  # seconds
 WEB_DOWNLOAD_PATTERN = (
     "https://github.com/FreeHarry/tmorganizer/releases/download/"
-    "v{version}/tmorganizer-{version}-setup-x64.exe"
+    "v{version}/tmorganizer-{version}-win-installer.exe"
 )
 SUPPORT_EMAIL = "support@tmorganizer.4hy.de"
 

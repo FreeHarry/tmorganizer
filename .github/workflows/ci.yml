@@ -35,7 +35,7 @@ jobs:
       - name: Fetch the WeasyPrint program that the app uses on Windows
         if: runner.os == 'Windows'
         run: uv run --locked dev/scripts/fetch_assets.py weasyprint
-      - run: uv run --locked dev/check.py
+      - run: uv run --locked dev/scripts/check.py
 
   installer:
     runs-on: windows-latest
@@ -49,6 +49,6 @@ jobs:
       - name: Build the installer
         run: |
           $env:PATH += ";${env:ProgramFiles(x86)}\Inno Setup 6"
-          uv run --locked dev/build_dist.py app
+          uv run --locked dev/scripts/build_dist.py --win-app --win-installer
       - name: Install, start, print and uninstall
         run: uv run --locked dev/scripts/test_installer.py

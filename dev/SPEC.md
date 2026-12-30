@@ -45,7 +45,7 @@
 - Project → `utils.fileio` → CSV files for NW Scheduler.
 - GitHub releases → `utils.asynchro` → `utils.auto_update` → installer.
 - `docs/` → `dev/scripts/build_site.py` → `docs/build/site` (en, de) → GitHub
-  Pages (on version tags) and the Windows build (`dev/build_dist.py`).
+  Pages (on version tags) and the Windows build (`dev/scripts/build_dist.py`).
 
 ## Decisions
 

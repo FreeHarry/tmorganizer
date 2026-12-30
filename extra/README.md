@@ -9,5 +9,5 @@ C++ tools (e.g. Python + wxPython applications). Usually we need the
 - See also: https://cx-freeze.readthedocs.io/en/latest/faq.html#microsoft-visual-c-redistributable-package
 
 It is downloaded into this directory automatically when building the packages
-on Windows (`uv run dev/build_dist.py`), or manually with
+on Windows (`uv run dev/scripts/build_dist.py`), or manually with
 `uv run dev/scripts/fetch_assets.py vcredist`.

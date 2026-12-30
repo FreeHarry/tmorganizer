@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 20:02+0100\n"
+"POT-Creation-Date: 2026-12-30 13:54+0100\n"
 "PO-Revision-Date: 2026-12-23 16:07+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language: de\n"
@@ -33,14 +33,14 @@ msgstr ""
 "<https://github.com/FreeHarry/tmorganizer/releases/latest>`_ von GitHub "
 "herunter:"
 
-msgid "``tmorganizer-<version>-setup-x64.exe``"
-msgstr "``tmorganizer-<version>-setup-x64.exe``"
+msgid "``tmorganizer-<version>-win-installer.exe``"
+msgstr "``tmorganizer-<version>-win-installer.exe``"
 
 msgid "Installer for Windows (recommended)"
 msgstr "Installationsprogramm für Windows (empfohlen)"
 
-msgid "``tmorganizer-<version>-winnt.zip``"
-msgstr "``tmorganizer-<version>-winnt.zip``"
+msgid "``tmorganizer-<version>-win-app.zip``"
+msgstr "``tmorganizer-<version>-win-app.zip``"
 
 msgid "Program for Windows without installer"
 msgstr "Programm für Windows ohne Installation"
@@ -108,4 +108,3 @@ msgstr ""
 
 msgid "A PDF reader that opens files with the extension ``.pdf``."
 msgstr "Ein PDF-Reader, der Dateien mit der Endung ``.pdf`` öffnet."
-

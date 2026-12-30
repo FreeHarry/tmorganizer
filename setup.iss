@@ -3,15 +3,17 @@
 ;
 ; Inno Setup installer script (UTF-8; without BOM it needs version 6.3 or later)
 
-; Set global definitions. 'dev/build_dist.py' passes the version.
+; Set global definitions. 'dev/scripts/build_dist.py' passes the version, the
+; folder of the app and the output folder.
 #define MyAppName "TMOrganizer"
 #define MyAppExeName "tmorganizer.exe"
-#define MyAppInstallerMarker "-setup-x64"
 #ifndef MyAppVersion
   #define MyAppVersion "0.0.0"
 #endif
 #define MyAppPublisher "Harald Hanöfner"
-#define MyAppSourceDir "build"
+#ifndef MyAppSourceDir
+  #define MyAppSourceDir "build"
+#endif
 #define MyAppLicense "LICENSE.txt"
 
 [Setup]
@@ -22,8 +24,9 @@ AppPublisher={#MyAppPublisher}
 DefaultDirName={autopf64}\{#MyAppName}
 DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=no
-OutputDir={#MyAppSourceDir}{#MyAppInstallerMarker}
-OutputBaseFilename={#LowerCase(MyAppName)}-{#MyAppVersion}{#MyAppInstallerMarker}
+OutputDir=dist
+; The update of the app downloads this name, see 'conf.py'
+OutputBaseFilename={#LowerCase(MyAppName)}-{#MyAppVersion}-win-installer
 LicenseFile={#MyAppLicense}
 SetupIconFile={#MyAppSourceDir}\resources\app.ico
 VersionInfoVersion={#MyAppVersion}
