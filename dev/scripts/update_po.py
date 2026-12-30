@@ -2,7 +2,8 @@
 
 Extracts the texts, merges them into the po files and compiles these. New
 texts are untranslated, changed ones keep their old translation as a fuzzy
-suggestion; neither gets into the mo files. ``--check`` skips the manual.
+suggestion; neither gets into the mo files. ``--check`` writes nothing and
+fails if files are outdated or texts aren't translated.
 
 Usage: uv run dev/scripts/update_po.py [--check]
 """
@@ -172,7 +173,7 @@ def update_language(
     """Update ``po_file`` and its mo file; return the outdated files.
 
     The old translation of a changed text is kept as a fuzzy one. With
-    ``check``, nothing is written.
+    ``check``, nothing is written and unfinished files are returned as well.
     """
     mo_file = po_file.with_suffix(".mo")
     outdated = []
@@ -202,13 +203,15 @@ def update_language(
     if missing:
         name = f"{po_file.stem}, {lang}"
         print(f"{name}: {missing} untranslated or fuzzy texts")
+        if check and po_file not in outdated:
+            outdated.append(po_file)
     return outdated
 
 
 def update_domain(domain: str, check: bool) -> list[Path]:
     """Update the files of ``domain``; return the outdated ones.
 
-    With ``check``, nothing is written.
+    ``check`` works as in :func:`update_language`.
     """
     template = extract(domain)
     pot_file = LOCALE_DIR / f"{domain}.pot"
@@ -225,12 +228,13 @@ def update_domain(domain: str, check: bool) -> list[Path]:
     return outdated
 
 
-def update_manual() -> list[Path]:
-    """Update the files of the manual; return the changed ones.
+def update_manual(check: bool) -> list[Path]:
+    """Update the files of the manual; return the outdated ones.
 
-    Raise :exc:`RuntimeError` if Sphinx fails.
+    ``check`` works as in :func:`update_language`. Raise :exc:`RuntimeError` if
+    Sphinx fails.
     """
-    changed = []
+    outdated = []
     with tempfile.TemporaryDirectory() as tempdir:
         # Without locations, as they would contain local paths
         options = ["-q", "-b", "gettext", "-D", "gettext_location=0"]
@@ -242,8 +246,10 @@ def update_manual() -> list[Path]:
             for lang in LANGUAGES:
                 if lang != SOURCE_LANG:
                     folder = DOCS / "source" / "locale" / lang / "LC_MESSAGES"
-                    changed += update_language(folder / page, lang, template)
-    return changed
+                    outdated += update_language(
+                        folder / page, lang, template, check
+                    )
+    return outdated
 
 
 def main() -> int:
@@ -254,20 +260,23 @@ def main() -> int:
     parser.add_argument(
         "--check",
         action="store_true",
-        help="only report outdated files of app and templates",
+        help="only report outdated files and missing translations",
     )
     check = parser.parse_args().check
 
     outdated = []
     for domain in DOMAINS:
         outdated += update_domain(domain, check)
-    if not check:
-        outdated += update_manual()
+    outdated += update_manual(check)
     for path in outdated:
-        state = "outdated" if check else "updated"
+        state = "outdated or unfinished" if check else "updated"
         print(f"{state}: {path.relative_to(ROOT)}")
     if check and outdated:
-        print("Run: uv run dev/scripts/update_po.py", file=sys.stderr)
+        print(
+            "Run uv run dev/scripts/update_po.py, translate the texts and run "
+            "it again.",
+            file=sys.stderr,
+        )
         return 1
     return 0
 

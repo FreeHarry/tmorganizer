@@ -43,7 +43,7 @@ and compiles the ``.po`` files of all parts:
 - Removed texts are deleted; the manual keeps them as unused entries.
 
 Then translate the texts and run it again. The quality gate requires that all
-texts of the application are translated.
+texts of the application and the manual are translated.
 
 Documentation and website
 =========================

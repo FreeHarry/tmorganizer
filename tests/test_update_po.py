@@ -97,6 +97,37 @@ def test_check_writes_nothing(update_po: ModuleType, po_file: Path) -> None:
     assert translate(po_file, OLD) == "Gespeichert."
 
 
+def test_check_reports_unfinished_texts(
+    update_po: ModuleType, po_file: Path
+) -> None:
+    new = template(CHANGED)
+    update_po.update_language(po_file, "de", new)
+    assert update_po.update_language(po_file, "de", new) == []
+    assert update_po.update_language(po_file, "de", new, check=True) == [
+        po_file
+    ]
+
+
+def test_check_includes_the_manual(
+    update_po: ModuleType, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def extract(args: list[str]) -> int:
+        update_po.save(Path(args[-1], "pages", "intro.pot"), template(OLD))
+        return 0
+
+    monkeypatch.setattr(update_po, "sphinx_build", extract)
+    monkeypatch.setattr(update_po, "DOCS", tmp_path)
+    folder = tmp_path / "source" / "locale" / "de" / "LC_MESSAGES" / "pages"
+    page = folder / "intro.po"
+    assert page in update_po.update_manual(check=True)
+    assert not page.exists()
+    catalog = update_po.new_catalog(page.stem, "de")
+    catalog.add(OLD, "Gespeichert.")
+    update_po.save(page, catalog)
+    update_po.update_manual(check=False)
+    assert update_po.update_manual(check=True) == []
+
+
 def test_error_texts_are_extracted(update_po: ModuleType) -> None:
     catalog = update_po.extract(update_po.APP_DOMAIN)
     assert "Invalid database file!" in catalog
