@@ -3,33 +3,36 @@
 ;
 ; Inno Setup installer script (UTF-8; without BOM it needs version 6.3 or later)
 
-; Set global definitions. 'dev/scripts/build_dist.py' passes the version, the
-; folder of the app and the output folder.
+; Settings of this project
 #define MyAppName "TMOrganizer"
 #define MyAppExeName "tmorganizer.exe"
-#ifndef MyAppVersion
-  #define MyAppVersion "0.0.0"
-#endif
 #define MyAppPublisher "Harald Hanöfner"
-#ifndef MyAppSourceDir
-  #define MyAppSourceDir "build"
-#endif
 #define MyAppLicense "LICENSE.txt"
+
+; Derived from 'pyproject.toml' and the folders of 'dev/scripts/build_dist.py'
+#define MyAppVersion StringChange(ReadIni(AddBackslash(SourcePath) + "pyproject.toml", "project", "version"), '"', '')
+#define MyAppOutputDir AddBackslash(SourcePath) + "dist\" + LowerCase(MyAppName) + "-" + MyAppVersion
+#define MyAppSourceDir MyAppOutputDir + "\win-app"
+#if !FileExists(MyAppSourceDir + "\" + MyAppExeName)
+  #error No app of this version, run dev/scripts/build_dist.py --win-app
+#endif
 
 [Setup]
 AppId={{1F396DA5-B3D1-4031-BB7D-9C412A4A6A39}
 AppName={#MyAppName}
+AppVersion={#MyAppVersion}
 AppVerName={#MyAppName}
 AppPublisher={#MyAppPublisher}
 DefaultDirName={autopf64}\{#MyAppName}
 DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=no
-OutputDir=dist
+OutputDir={#MyAppOutputDir}
 ; The update of the app downloads this name, see 'conf.py'
 OutputBaseFilename={#LowerCase(MyAppName)}-{#MyAppVersion}-win-installer
 LicenseFile={#MyAppLicense}
 SetupIconFile={#MyAppSourceDir}\resources\app.ico
-VersionInfoVersion={#MyAppVersion}
+; Must be numeric, but MyAppVersion can be '2.9.0rc1': use the exe's file version
+VersionInfoVersion={#GetVersionNumbersString(MyAppSourceDir + "\" + MyAppExeName)}
 Compression=lzma
 SolidCompression=yes
 DisableDirPage=no

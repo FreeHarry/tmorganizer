@@ -23,6 +23,7 @@ All notable changes to TMOrganizer will be documented in this file.
 - Colours follow the system theme, also on Windows; a switch needs a restart.
 - A message offers to restart after a theme or language change.
 - New option to use the system, light or dark theme.
+- Windows shows the version of the app in the list of installed apps.
 - Improve build process for the package and the documentation.
 - Version and development dependencies are defined in `pyproject.toml`.
 - Documentation theme changed to [furo](https://pradyunsg.me/furo).

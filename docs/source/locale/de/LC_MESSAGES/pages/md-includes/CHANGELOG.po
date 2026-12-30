@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 15:06+0100\n"
+"POT-Creation-Date: 2026-12-30 16:47+0100\n"
 "PO-Revision-Date: 2026-12-25 13:50+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language: de\n"
@@ -89,6 +89,9 @@ msgstr ""
 
 msgid "New option to use the system, light or dark theme."
 msgstr "Neue Option für das System-, helle oder dunkle Farbschema."
+
+msgid "Windows shows the version of the app in the list of installed apps."
+msgstr "Windows zeigt die Version der App in der Liste der installierten Apps an."
 
 msgid "Improve build process for the package and the documentation."
 msgstr "Erstellungsprozess für die Pakete und die Dokumentation verbessert."
