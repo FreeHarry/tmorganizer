@@ -1,4 +1,4 @@
-"""Test the installer built by :code:`buildpkg`, on Windows in CI only.
+"""Test the installer built by :code:`dev/build_dist.py`, on Windows in CI only.
 
 Installs the app, opens a project with it, creates a PDF and uninstalls it.
 It writes the options of the current user, so it refuses to run elsewhere.
@@ -73,7 +73,7 @@ def print_log(path: Path) -> None:
 
 def install(app: Path, temp: Path) -> None:
     """Install the app silently and check its files."""
-    folder = ROOT / "dist-pkg" / f"{NAME}-{PKG_INFO['version']}"
+    folder = ROOT / "dist" / f"{NAME}-{PKG_INFO['version']}"
     installers = list(folder.glob("*-setup-x64.exe"))
     check(len(installers) == 1, "one installer was built")
     log = temp / "setup.log"

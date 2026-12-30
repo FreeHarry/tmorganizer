@@ -1110,15 +1110,6 @@ wheels = [
 ]
 
 [[package]]
-name = "pip"
-version = "26.3.1"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/a0/8b/08f444d34df3d628402a0ab6ba23de930808fe69f56f4a6cd25aecbf7609/pip-26.3.1.tar.gz", hash = "sha256:ee241985dd691cdaad474d27452e5014a546fb24b174c8b6419f8b77792c6a79", size = 1934584, upload-time = "2026-12-10T06:47:35.631Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/81/58/267b69da183283de67d6f1567dca30b7725f556a5a96451a096e426097e4/pip-26.3.1-py3-none-any.whl", hash = "sha256:5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb", size = 1951159, upload-time = "2026-12-10T06:47:33.919Z" },
-]
-
-[[package]]
 name = "pluggy"
 version = "1.7.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1608,22 +1599,18 @@ dependencies = [
 [package.dev-dependencies]
 dev = [
     { name = "babel" },
-    { name = "build" },
     { name = "cx-freeze", marker = "sys_platform == 'win32'" },
     { name = "docinspector" },
     { name = "furo" },
     { name = "hypothesis" },
     { name = "myst-parser" },
-    { name = "pip" },
     { name = "pytest" },
     { name = "pytest-cov" },
     { name = "pytest-xvfb" },
     { name = "ruff" },
-    { name = "setuptools" },
     { name = "sphinx" },
     { name = "sphinx-copybutton" },
     { name = "ty" },
-    { name = "wheel" },
 ]
 docs = [
     { name = "furo" },
@@ -1657,22 +1644,18 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "babel", specifier = ">=2.19.0" },
-    { name = "build", specifier = ">=1.6.1" },
     { name = "cx-freeze", marker = "sys_platform == 'win32'", specifier = ">=8.6" },
     { name = "docinspector", specifier = ">=0.2.0" },
     { name = "furo", specifier = ">=2025.12.19" },
     { name = "hypothesis", specifier = ">=6.177.0" },
     { name = "myst-parser", specifier = ">=5.2.0" },
-    { name = "pip", specifier = ">=26.3.1" },
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "pytest-cov", specifier = ">=7.1.0" },
     { name = "pytest-xvfb", specifier = ">=3.1.1" },
     { name = "ruff", specifier = ">=0.17.7" },
-    { name = "setuptools", specifier = ">=84.2.1" },
     { name = "sphinx", specifier = ">=9.2.0" },
     { name = "sphinx-copybutton", specifier = ">=0.5.2" },
     { name = "ty", specifier = ">=1.4.0" },
-    { name = "wheel", specifier = ">=0.48.0" },
 ]
 docs = [
     { name = "furo", specifier = ">=2025.12.19" },

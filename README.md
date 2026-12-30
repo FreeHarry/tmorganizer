@@ -61,7 +61,7 @@ uv run tmorganizer
 | Fetch the files for the Windows build | `uv run dev/scripts/fetch_assets.py` |
 | Update the translations (app, templates, manual) | `uv run dev/scripts/update_po.py` |
 | Build the documentation (website and manual) | `uv run dev/scripts/build_site.py` |
-| Build all packages | `uv run buildpkg` |
+| Build all packages into `dist/` | `uv run dev/build_dist.py` |
 
 Building, translating and releasing are described on the page
 [Development](https://freeharry.github.io/tmorganizer/en/pages/development.html).

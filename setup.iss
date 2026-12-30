@@ -1,14 +1,15 @@
 ; Author and Copyright © Harald Hanöfner
 ; MIT License
 ;
-; Inno Setup installer script (script encoding must be UTF-8 with BOM)
+; Inno Setup installer script (UTF-8; without BOM it needs version 6.3 or later)
 
-; Set global definitions. Some of them will be updated in a temporary duplicate
-; while running 'buildpkg'.
+; Set global definitions. 'dev/build_dist.py' passes the version.
 #define MyAppName "TMOrganizer"
 #define MyAppExeName "tmorganizer.exe"
 #define MyAppInstallerMarker "-setup-x64"
-#define MyAppVersion "0.0.0"
+#ifndef MyAppVersion
+  #define MyAppVersion "0.0.0"
+#endif
 #define MyAppPublisher "Harald Hanöfner"
 #define MyAppSourceDir "build"
 #define MyAppLicense "LICENSE.txt"

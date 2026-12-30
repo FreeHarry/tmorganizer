@@ -68,10 +68,10 @@ Building
 
 .. code-block:: bash
 
-   uv run buildpkg
+   uv run dev/build_dist.py
 
 It builds the source package and the wheel into
-``dist-pkg/tmorganizer-<version>``. On Windows, it also builds the executable
+``dist/tmorganizer-<version>``. On Windows, it also builds the executable
 with `cx_Freeze <https://cx-freeze.readthedocs.io/>`_ and the installer with
 `Inno Setup <https://jrsoftware.org/isinfo.php>`_ 6.3 or later. Third-party files
 are downloaded by ``dev/scripts/fetch_assets.py``.

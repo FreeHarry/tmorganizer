@@ -49,6 +49,6 @@ jobs:
       - name: Build the installer
         run: |
           $env:PATH += ";${env:ProgramFiles(x86)}\Inno Setup 6"
-          uv run --locked buildpkg --no-docs --no-sdist --no-wheel
+          uv run --locked dev/build_dist.py app
       - name: Install, start, print and uninstall
         run: uv run --locked dev/scripts/test_installer.py

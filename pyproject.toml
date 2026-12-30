@@ -1,6 +1,6 @@
 [build-system]
-build-backend = "setuptools.build_meta"
-requires = ["setuptools"]
+build-backend = "uv_build"
+requires = ["uv_build>=0.14.0,<0.15"]
 
 [project]
 name = "tmorganizer"
@@ -40,11 +40,7 @@ Repository = "https://github.com/FreeHarry/tmorganizer"
 [dependency-groups]
 dev = [
   "babel>=2.19.0",
-  "build>=1.6.1",
   "cx-freeze>=8.6 ; sys_platform == 'win32'",
-  "pip>=26.3.1",
-  "setuptools>=84.2.1",
-  "wheel>=0.48.0",
   {include-group = "docs"},
   {include-group = "lint"},
   {include-group = "test"},
@@ -67,11 +63,41 @@ test = [
   "pytest-xvfb>=3.1.1",
 ]
 
-[tool.setuptools]
-zip-safe = false
+[tool.uv.build-backend]
+source-include = ["CHANGELOG.md", "docs/**", "src/*.pyi", "tests/**"]
+# uv_build ignores .gitignore, so secrets and local files are excluded here as
+# well. The excluded tests need dev/, which is not packaged.
+source-exclude = [
+  ".env",
+  ".env.*",
+  "*.pem",
+  "/docs/build",
+  "/src/tmorganizer/bin",
+  "/src/tmorganizer/resources/images/obsolete",
+  "/tests/cache",
+  "/tests/test_build_dist.py",
+  "/tests/test_docs.py",
+  "/tests/test_post_edit.py",
+  "/tests/test_project.py",
+  "/tests/test_update_po.py",
+]
 
-[tool.setuptools.packages.find]
-where = ["src"]
+# The data files of the app are listed in dev/build_dist.py
+[[tool.cxfreeze.executables]]
+script = "src/tmorganizer/__main__.py"
+init-script = "console"
+base = "gui"
+target-name = "tmorganizer"
+icon = "src/tmorganizer/resources/app.ico"
+
+[tool.cxfreeze.build_exe]
+excludes = ["tkinter", "numpy", "matplotlib", "PIL"]
+include-msvcr = false
+optimize = 1 # keeps docstrings
+replace-paths = [["*", ""]]
+silent = true
+zip-include-packages = ["*"]
+zip-exclude-packages = []
 
 [tool.ruff]
 builtins = ["_", "ngettext", "pgettext", "npgettext"]
