@@ -2,9 +2,9 @@
 """Build all packages into ``dist/<name>-<version>``.
 
 Run ``uv run dev/build_dist.py [source|app ...]``; without a step, all of them
-run. The app is only built on Windows and contains the website as manual.
-Stops at the first error. Exit code 0 = all built. Options of the tools are in
-``pyproject.toml``.
+run. The app is only built on Windows, else skipped; it contains the website as
+manual. Stops at the first error. Exit code 0 = no error. Options of the tools
+are in ``pyproject.toml``.
 """
 
 import argparse
@@ -85,7 +85,7 @@ def find_files(
 ) -> list[tuple[Path, Path]]:
     """Return the data files as (source, destination).
 
-    Raise :exc:`FileNotFoundError` if a package or files are missing.
+    Raise :exc:`FileNotFoundError` if a package, a folder or files are missing.
     """
     found = []
     for name, patterns in table.items():

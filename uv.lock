@@ -1644,7 +1644,7 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "babel", specifier = ">=2.19.0" },
-    { name = "cx-freeze", marker = "sys_platform == 'win32'", specifier = ">=8.6" },
+    { name = "cx-freeze", marker = "sys_platform == 'win32'", specifier = ">=8.7" },
     { name = "docinspector", specifier = ">=0.2.0" },
     { name = "furo", specifier = ">=2025.12.19" },
     { name = "hypothesis", specifier = ">=6.177.0" },

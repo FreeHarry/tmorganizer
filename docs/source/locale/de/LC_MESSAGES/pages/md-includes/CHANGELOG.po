@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TMOrganizer 2.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 11:00+0100\n"
+"POT-Creation-Date: 2026-12-30 12:40+0100\n"
 "PO-Revision-Date: 2026-12-25 13:50+0100\n"
 "Last-Translator: Harald Hanöfner\n"
 "Language: de\n"
@@ -168,6 +168,9 @@ msgstr ""
 msgid "Error messages for users are translated."
 msgstr "Fehlermeldungen für Benutzer sind übersetzt."
 
+msgid "Packages never contain `.env`, `*.pem` or lock files."
+msgstr "Pakete enthalten nie `.env`-, `*.pem`- oder Sperrdateien."
+
 msgid "Removed"
 msgstr "Entfernt"
 
@@ -175,6 +178,9 @@ msgid "'Save as XML file', the converter setting and own '.xsl' print templates.
 msgstr ""
 "'Als XML-Datei speichern', die Konverter-Einstellung und eigene "
 "'.xsl'-Druckvorlagen."
+
+msgid "Start with `python src/tmorganizer`; use `uv run tmorganizer`."
+msgstr "Start mit `python src/tmorganizer`; nutze `uv run tmorganizer`."
 
 msgid "Fixed"
 msgstr "Behoben"

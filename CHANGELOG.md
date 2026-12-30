@@ -46,7 +46,7 @@ All notable changes to TMOrganizer will be documented in this file.
 - Context menus show the print commands directly, without a submenu.
 - Paste dialogs reopen with their values if the position isn't allowed.
 - Error messages for users are translated.
-- Packages never contain `.env` or `*.pem` files.
+- Packages never contain `.env`, `*.pem` or lock files.
 
 ### Removed
 - 'Save as XML file', the converter setting and own '.xsl' print templates.

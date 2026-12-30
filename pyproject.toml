@@ -40,7 +40,7 @@ Repository = "https://github.com/FreeHarry/tmorganizer"
 [dependency-groups]
 dev = [
   "babel>=2.19.0",
-  "cx-freeze>=8.6 ; sys_platform == 'win32'",
+  "cx-freeze>=8.7 ; sys_platform == 'win32'",
   {include-group = "docs"},
   {include-group = "lint"},
   {include-group = "test"},
@@ -71,6 +71,7 @@ source-exclude = [
   ".env",
   ".env.*",
   "*.pem",
+  ".*.access",
   "/docs/build",
   "/src/tmorganizer/bin",
   "/src/tmorganizer/resources/images/obsolete",
