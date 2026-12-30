@@ -73,7 +73,8 @@ Building, translating and releasing are described on the page
 | `src/tmorganizer/` | Application |
 | `tests/` | pytest tests |
 | `docs/` | Documentation, also the website |
-| `dev/` | Quality gate, build scripts, [code style](dev/STYLE.md), [spec](dev/SPEC.md) |
+| `dev/` | [Code style](dev/STYLE.md), [spec](dev/SPEC.md), hooks |
+| `dev/scripts/` | Quality gate, build and translation scripts |
 | `.claude/`, `CLAUDE.md` | Rules and skills for Claude Code |
 | `.github/` | Workflows: quality gate on Linux and Windows, installer test, website |
 

@@ -3,7 +3,7 @@
 - Microsoft Visual C++ Redistributable (for the Windows installer)
 - WeasyPrint for Windows (creates the PDFs in the Windows version)
 
-Usage: python dev/scripts/fetch_assets.py [vcredist|weasyprint|all] [--force]
+Usage: uv run dev/scripts/fetch_assets.py [vcredist|weasyprint|all] [--force]
 """
 
 import argparse

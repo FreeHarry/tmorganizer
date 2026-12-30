@@ -6,10 +6,8 @@ All notable changes to TMOrganizer will be documented in this file.
 
 ### Added
 - Search field for filtering topics in the Topic catalogue.
-- Data export into Csv-files, for importing them later in [NW Scheduler](https://nwscheduler.com/how-to/getting-started/import-from-csv).
-- Print template 'Weekend Meeting A4'
-  - Remove the speaker's phone number.
-  - Add the speaker's congregation info.
+- Data export into CSV files, to import them in NW Scheduler.
+- Print template 'Weekend Meeting A4': congregation of the speaker, no phone.
 - Language menu on each page of the documentation.
 - User interface in Portuguese and Turkish.
 - Edit meeting models directly in the model manager.
@@ -22,15 +20,11 @@ All notable changes to TMOrganizer will be documented in this file.
 - Icons are SVG graphics now, also in the manual; sized by the system font.
 - Window sizes and column widths follow the system font (dialog units).
 - The details window is narrower when it is next to the assignment list.
-- Colours follow the system theme (light or dark), also on Windows. A switched
-  system theme is used after a restart.
-- After a theme or language change (in the settings or the system) a message
-  offers to restart now. It waits until no process is running and no dialog is
-  open.
+- Colours follow the system theme, also on Windows; a switch needs a restart.
+- A message offers to restart after a theme or language change.
 - New option to use the system, light or dark theme.
 - Improve build process for the package and the documentation.
-- Handle the version specifier and the development dependencies also within the
-  `pyproject.toml` file.
+- Version and development dependencies are defined in `pyproject.toml`.
 - Documentation theme changed to [furo](https://pradyunsg.me/furo).
 - Update documentation and add project logo.
 - Rename `doc` to `docs`, to follow the python package guidelines.
@@ -47,6 +41,7 @@ All notable changes to TMOrganizer will be documented in this file.
 - Paste dialogs reopen with their values if the position isn't allowed.
 - Error messages for users are translated.
 - Packages never contain `.env`, `*.pem` or lock files.
+- The installer is now named `tmorganizer-<version>-win-installer.exe`.
 
 ### Removed
 - 'Save as XML file', the converter setting and own '.xsl' print templates.
@@ -61,31 +56,24 @@ All notable changes to TMOrganizer will be documented in this file.
 - Keep the end date of absences when upgrading projects older than 1.7.
 - Fix too small or clipped windows, dialogs, columns and fields on Linux.
 - Fix an error on Linux when dragging a student onto an assignment.
-- Show the details window while dragging on Linux. It is semi-transparent
-  and follows the theme on all platforms.
+- Show the details window while dragging on Linux; it follows the theme.
 - Dragging doesn't stop, if the mouse is moved fast into the drag window.
-- The drag window shows, if the drop is allowed or blocked. The cursor stays
-  unchanged.
+- The drag window, not the cursor, shows if the drop is allowed or blocked.
 - Fix a wxGTK assertion when selecting a meeting tree item.
 - Cancel dragging on Linux, if the meeting tree was updated meanwhile.
 - Don't call the GUI from the notify thread.
 - Pane captions use readable text colours with light GTK themes.
-- Drag and drop within the meeting tree works also on Linux (e.g. for swapping
-  assignments).
+- Drag and drop within the meeting tree also works on Linux.
 - Fix the invisible text cursor in the Project properties on dark themes.
-- Fix unreadable selected text in the Project properties and the mail format
-  editor.
-- Fixed an issue where changes to only the topic number were ignored in the
-  Assignment-Edit-Dialog.
+- Fix unreadable selected text in Project properties and mail format editor.
+- Changing only the topic number of an assignment is no longer ignored.
 - Fix broken import of 'Google Csv-files' in Student manager.
-- Fix opening of old databases (version < 1.7) that already have parts of a
-  newer data structure.
+- Fix opening of databases before 1.7 with parts of a newer structure.
 - Fix sorting issue on list views.
 - The password tooltip in the settings names the right storage place.
 - Ctrl+P works in the managers; shortcuts without function aren't shown.
 - Shortcuts and context menus open only once on Linux.
-- Keeping the clipboard content at exit failed on Windows with
-  'OleFlushClipboard'.
+- Fix the error 'OleFlushClipboard' on Windows when closing the app.
 - Untranslated theme option in the settings.
 - No error dialog at each start if the system locale of the language is missing.
 - Add new meetings: 'Every' instead of 'All' in the pattern.
