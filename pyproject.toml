@@ -76,14 +76,35 @@ source-exclude = [
   "/src/tmorganizer/bin",
   "/src/tmorganizer/resources/images/obsolete",
   "/tests/cache",
-  "/tests/test_build_dist.py",
+  "/tests/test_builddist.py",
   "/tests/test_docs.py",
   "/tests/test_post_edit.py",
   "/tests/test_project.py",
   "/tests/test_update_po.py",
 ]
 
-# The data files of the app are listed in dev/scripts/build_dist.py
+[tool.ablib.builddist]
+docs-script = "dev/scripts/build_site.py"
+docs-output = "docs/build/site"
+win-app-pre-scripts = [["dev/scripts/fetch_assets.py", "all"]]
+
+# Data files beside the executable
+[tool.ablib.builddist.files]
+"." = ["CHANGELOG.md", "LICENSE.txt"]
+tmorganizer = [
+  "bin/weasyprint/**",
+  "locale/**/*.mo",
+  "resources/*.ico",
+  "resources/mmodels/*.json",
+  "templates/**",
+]
+ablib = ["locale/**/*.mo"]
+
+# Data files in library.zip, below the package name
+[tool.ablib.builddist.zip-files]
+ablib = ["resources/images/**"]
+tmorganizer = ["resources/images/*.svg"]
+
 [[tool.cxfreeze.executables]]
 script = "src/tmorganizer/__main__.py"
 init-script = "console"
@@ -146,4 +167,4 @@ required-version = ">=0.13"
 preview-features = ["audit-command", "centralized-project-envs"]
 
 [tool.uv.sources]
-ablib = {git = "https://github.com/FreeHarry/ablib", tag = "v2.2.1"}
+ablib = {path = "../ablib", editable = true}

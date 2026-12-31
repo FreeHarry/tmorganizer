@@ -9,12 +9,12 @@
 #define MyAppPublisher "Harald Hanöfner"
 #define MyAppLicense "LICENSE.txt"
 
-; Derived from 'pyproject.toml' and the folders of 'dev/scripts/build_dist.py'
+; Derived from 'pyproject.toml' and the folders of 'builddist'
 #define MyAppVersion StringChange(ReadIni(AddBackslash(SourcePath) + "pyproject.toml", "project", "version"), '"', '')
 #define MyAppOutputDir AddBackslash(SourcePath) + "dist\" + LowerCase(MyAppName) + "-" + MyAppVersion
 #define MyAppSourceDir MyAppOutputDir + "\win-app"
 #if !FileExists(MyAppSourceDir + "\" + MyAppExeName)
-  #error No app of this version, run dev/scripts/build_dist.py --win-app
+  #error No app of this version, run builddist --win-app
 #endif
 
 [Setup]

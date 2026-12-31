@@ -1,4 +1,4 @@
-"""Test the installer built by :code:`build_dist.py`, on Windows in CI only.
+"""Test the installer built by :code:`builddist`, on Windows in CI only.
 
 Installs the app, opens a project with it, creates a PDF and uninstalls it.
 It writes the options of the current user, so it refuses to run elsewhere.

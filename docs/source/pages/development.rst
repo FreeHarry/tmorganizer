@@ -68,7 +68,7 @@ Building
 
 .. code-block:: bash
 
-   uv run dev/scripts/build_dist.py
+   uv run builddist
 
 It builds the source package, the wheel and a zip file of the website into
 ``dist/tmorganizer-<version>``; ``--help`` lists flags for single steps. On

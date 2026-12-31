@@ -9,7 +9,7 @@
 - Gate: `uv run dev/scripts/check.py` (`--fix` applies format/lint fixes
   and updates the translation files)
 - Single test: `uv run pytest tests/test_x.py::test_y`
-- Build: `uv run dev/scripts/build_dist.py` (`--help`: single steps)
+- Build: `uv run builddist` (`--help`: single steps)
 - Bump: `uv version --bump patch|minor|major`
 
 ## Rules
