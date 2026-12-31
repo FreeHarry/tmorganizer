@@ -167,4 +167,4 @@ required-version = ">=0.13"
 preview-features = ["audit-command", "centralized-project-envs"]
 
 [tool.uv.sources]
-ablib = {path = "../ablib", editable = true}
+ablib = {git = "https://github.com/FreeHarry/ablib", tag = "v2.3.0"}

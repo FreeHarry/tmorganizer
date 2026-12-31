@@ -27,53 +27,11 @@ resolution-markers = [
 
 [[package]]
 name = "ablib"
-version = "2.2.1"
-source = { editable = "../ablib" }
+version = "2.3.0"
+source = { git = "https://github.com/FreeHarry/ablib?tag=v2.3.0#766149bb49a83554bb943e6b932e174e1db38f24" }
 dependencies = [
     { name = "packaging" },
     { name = "pywin32", marker = "sys_platform == 'win32'" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "packaging", specifier = ">=26.4" },
-    { name = "pywin32", marker = "sys_platform == 'win32'", specifier = ">=312" },
-    { name = "wxpython", marker = "extra == 'gui'", specifier = ">=4.4.0" },
-]
-provides-extras = ["gui"]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "docinspector", specifier = ">=0.2.0" },
-    { name = "furo", specifier = ">=2025.12.19" },
-    { name = "hypothesis", specifier = ">=6.177.0" },
-    { name = "myst-parser", specifier = ">=5.2.0" },
-    { name = "pytest", specifier = ">=9.2.0" },
-    { name = "pytest-cov", specifier = ">=7.1.0" },
-    { name = "pytest-xvfb", specifier = ">=3.1.1" },
-    { name = "ruff", specifier = ">=0.17.7" },
-    { name = "sphinx", specifier = ">=9.2.0" },
-    { name = "sphinx-copybutton", specifier = ">=0.5.2" },
-    { name = "ty", specifier = ">=1.4.0" },
-    { name = "types-pywin32", specifier = ">=312.0.0.20261223" },
-]
-docs = [
-    { name = "furo", specifier = ">=2025.12.19" },
-    { name = "myst-parser", specifier = ">=5.2.0" },
-    { name = "sphinx", specifier = ">=9.2.0" },
-    { name = "sphinx-copybutton", specifier = ">=0.5.2" },
-]
-lint = [
-    { name = "docinspector", specifier = ">=0.2.0" },
-    { name = "ruff", specifier = ">=0.17.7" },
-    { name = "ty", specifier = ">=1.4.0" },
-    { name = "types-pywin32", specifier = ">=312.0.0.20261223" },
-]
-test = [
-    { name = "hypothesis", specifier = ">=6.177.0" },
-    { name = "pytest", specifier = ">=9.2.0" },
-    { name = "pytest-cov", specifier = ">=7.1.0" },
-    { name = "pytest-xvfb", specifier = ">=3.1.1" },
 ]
 
 [[package]]
@@ -1648,7 +1606,7 @@ test = [
 
 [package.metadata]
 requires-dist = [
-    { name = "ablib", editable = "../ablib" },
+    { name = "ablib", git = "https://github.com/FreeHarry/ablib?tag=v2.3.0" },
     { name = "jinja2", specifier = ">=3.1.6" },
     { name = "keyring", specifier = ">=25.7.0" },
     { name = "psutil", specifier = ">=7.2.2" },
